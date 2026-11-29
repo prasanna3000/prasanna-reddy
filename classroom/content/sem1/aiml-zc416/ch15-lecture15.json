@@ -170,6 +170,143 @@
           ]
         },
         {
+          "type": "widget",
+          "widget": "svm-margin",
+          "config": {
+            "data": "sep2025",
+            "soft": true
+          }
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Hinge loss max(0, 1 − y·f) against y·f",
+            "height": 260,
+            "xlim": [
+              -2.3,
+              3.0
+            ],
+            "ylim": [
+              -0.3,
+              3.6
+            ],
+            "xlabel": "y·f(x)",
+            "ylabel": "loss",
+            "caption": "Read the loss off y·f: beyond the margin (y·f ≥ 1) it is 0; inside the band (0 < y·f < 1) it is between 0 and 1; misclassified (y·f < 0) it is above 1. Dots: Sep 2025 Model A, y·f = 1.5, 2.5, −0.5, 0.5 → losses 0, 0, 1.5, 0.5 (sum 2).",
+            "series": [
+              {
+                "fx": "max(0, 1 - x)",
+                "domain": [
+                  -2.2,
+                  3.0
+                ],
+                "n": 208,
+                "kind": "line",
+                "color": "white",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    -0.3
+                  ],
+                  [
+                    0,
+                    3.6
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    -0.3
+                  ],
+                  [
+                    1,
+                    3.6
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.5,
+                    0
+                  ],
+                  [
+                    2.5,
+                    0
+                  ],
+                  [
+                    -0.5,
+                    1.5
+                  ],
+                  [
+                    0.5,
+                    0.5
+                  ]
+                ],
+                "kind": "dots",
+                "color": "orange",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    -2.2,
+                    3.35
+                  ]
+                ],
+                "kind": "text",
+                "text": "misclassified: loss > 1",
+                "color": "pink",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    0.05,
+                    1.25
+                  ]
+                ],
+                "kind": "text",
+                "text": "inside band",
+                "color": "orange",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    1.1,
+                    0.35
+                  ]
+                ],
+                "kind": "text",
+                "text": "beyond margin: 0",
+                "color": "green",
+                "dx": 0
+              }
+            ]
+          }
+        },
+        {
           "type": "h",
           "text": "Fastest path (about 60 min)"
         },
@@ -232,6 +369,222 @@
           ]
         },
         {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Effect of C: one mislabelled point",
+            "height": 280,
+            "equal": true,
+            "xlim": [
+              0.2,
+              6.2
+            ],
+            "ylim": [
+              -0.2,
+              5.4
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "The −1 point at (2.2, 3) sits among the +1 points. Large C (orange) punishes every slack, so it bends to classify it and gets a thin margin. Small C (blue) accepts one slack and keeps a wide margin, which usually generalises better on noisy data.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -42.2264,
+                    -40.8264
+                  ],
+                  [
+                    48.6264,
+                    50.0264
+                  ],
+                  [
+                    48.6264,
+                    48.0264
+                  ],
+                  [
+                    -42.2264,
+                    -42.8264
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.1
+              },
+              {
+                "points": [
+                  [
+                    -42.2264,
+                    -41.8264
+                  ],
+                  [
+                    48.6264,
+                    49.0264
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 2.4,
+                "label": "small C"
+              },
+              {
+                "points": [
+                  [
+                    -42.2264,
+                    -40.8264
+                  ],
+                  [
+                    48.6264,
+                    50.0264
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 1.2,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -42.2264,
+                    -42.8264
+                  ],
+                  [
+                    48.6264,
+                    48.0264
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 1.2,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -57.2696,
+                    -14.5809
+                  ],
+                  [
+                    63.6696,
+                    21.7009
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 2.4,
+                "label": "large C"
+              },
+              {
+                "points": [
+                  [
+                    -57.2696,
+                    -14.3309
+                  ],
+                  [
+                    63.6696,
+                    21.9509
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 1.2,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -57.2696,
+                    -14.8309
+                  ],
+                  [
+                    63.6696,
+                    21.4509
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 1.2,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    3.4
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    1.5,
+                    4.6
+                  ],
+                  [
+                    3,
+                    4.4
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    5,
+                    2
+                  ],
+                  [
+                    4.5,
+                    0.5
+                  ],
+                  [
+                    5.5,
+                    1.5
+                  ],
+                  [
+                    2.2,
+                    3.0
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    2.2,
+                    3.0
+                  ]
+                ],
+                "kind": "text",
+                "text": "mislabelled −1",
+                "color": "pink",
+                "dx": 12,
+                "dy": 16
+              }
+            ]
+          }
+        },
+        {
           "type": "h",
           "text": "Fastest path (about 20 min)"
         },
@@ -274,6 +627,184 @@
           "items": [
             "Saurabh sir: **P45** (1-D hard margin via KKT), **Companion Q6** (1-D, adding a point), **Q8** (two points from scratch), **Q9** (five points on a line), **Q10** (the trap), **KKT set P15** (capstone)."
           ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "2023 DS makeup Q2A: only the closest pair decides",
+            "height": 290,
+            "equal": true,
+            "xlim": [
+              -5,
+              6.5
+            ],
+            "ylim": [
+              -4,
+              7
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "Support vectors (2, 2) and (−1, −1) sit on the dashed margin lines x₁ + x₂ = 4 and x₁ + x₂ = −2. The boundary x₁ + x₂ = 1 is their perpendicular bisector; w = (⅓, ⅓), b = −⅓, margin 3/√2 ≈ 2.12. Moving any other point (outside the band) changes nothing; removing (2, 2) moves the boundary.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -47.4264,
+                    51.4264
+                  ],
+                  [
+                    48.9264,
+                    -44.9264
+                  ],
+                  [
+                    48.9264,
+                    -50.9264
+                  ],
+                  [
+                    -47.4264,
+                    45.4264
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.14
+              },
+              {
+                "points": [
+                  [
+                    -47.4264,
+                    48.4264
+                  ],
+                  [
+                    48.9264,
+                    -47.9264
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    -47.4264,
+                    51.4264
+                  ],
+                  [
+                    48.9264,
+                    -44.9264
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -47.4264,
+                    45.4264
+                  ],
+                  [
+                    48.9264,
+                    -50.9264
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    3
+                  ],
+                  [
+                    5,
+                    6
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    -4,
+                    -2
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "kind": "text",
+                "text": "SV",
+                "color": "yellow",
+                "dx": -26,
+                "dy": -4
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    -1
+                  ]
+                ],
+                "kind": "text",
+                "text": "SV",
+                "color": "pink",
+                "dx": 10,
+                "dy": 0
+              },
+              {
+                "points": [
+                  [
+                    -4.8,
+                    6.5
+                  ]
+                ],
+                "kind": "text",
+                "text": "x₁ + x₂ = 1",
+                "color": "white",
+                "dx": 0
+              }
+            ]
+          }
         },
         {
           "type": "h",
@@ -326,6 +857,167 @@
           ]
         },
         {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "2022 regular Q1c: all three points are support vectors",
+            "height": 260,
+            "equal": true,
+            "xlim": [
+              -3,
+              2
+            ],
+            "ylim": [
+              0,
+              5
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "From the dual: α = (1, ½, ½), all > 0, so every point is a support vector and lies on a margin line. w = Σαᵢyᵢxᵢ = (−1, 1), b = −3: boundary x₂ = x₁ + 3, margins x₂ = x₁ + 4 and x₂ = x₁ + 2.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -45.4264,
+                    -41.4264
+                  ],
+                  [
+                    44.4264,
+                    48.4264
+                  ],
+                  [
+                    44.4264,
+                    46.4264
+                  ],
+                  [
+                    -45.4264,
+                    -43.4264
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.14
+              },
+              {
+                "points": [
+                  [
+                    -45.4264,
+                    -42.4264
+                  ],
+                  [
+                    44.4264,
+                    47.4264
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    -45.4264,
+                    -41.4264
+                  ],
+                  [
+                    44.4264,
+                    48.4264
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -45.4264,
+                    -43.4264
+                  ],
+                  [
+                    44.4264,
+                    46.4264
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    3
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    3
+                  ]
+                ],
+                "kind": "text",
+                "text": "α₁ = 1",
+                "color": "yellow",
+                "dx": -58,
+                "dy": 0
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "kind": "text",
+                "text": "α₂ = ½",
+                "color": "pink",
+                "dx": 10
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                "kind": "text",
+                "text": "α₃ = ½",
+                "color": "pink",
+                "dx": 10
+              }
+            ]
+          }
+        },
+        {
           "type": "h",
           "text": "Fastest path (about 60 min)"
         },
@@ -351,7 +1043,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Positive: (2, 2), (4, 3), (5, 3), (5, 6). Negative: (−1, −1), (−3, −3), (−4, −2). (i) Find the support vectors. Is the data linearly separable? [1M] (ii) Find the decision boundary. [3M] (iii) What happens to the boundary if (2, 2) is removed? [1M]"
+          "text": "Consider the data of two classes:\nPositive points: (2, 2), (4, 3), (5, 3), (5, 6)\nNegative points: (−1, −1), (−3, −3), (−4, −2)\n\n(i) Find the support vectors. Is the data linearly separable? [1 mark]\n(ii) Find the decision boundary. [3 marks]\n(iii) What will happen to the decision boundary if you remove the point (2, 2)? [1 mark]"
         }
       ],
       "steps": [
@@ -388,7 +1080,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Points (x, y, class): (−1, 3, +), (1, 3, −), (−1, 1, −). With multipliers α₁, α₂, α₃, set up the Lagrangian dual in the fewest variables and terms, and find the optimal hyperplane by calculus."
+          "text": "We are given three points and their classifications in the format (x, y, category):\n(−1, 3, +),  (1, 3, −),  (−1, 1, −)\nWe would like to find a separating hyperplane wᵀx + b = 0 using SVM. Let αᵢ, 1 ≤ i ≤ 3, be the Lagrangian multipliers for the given points.\n\n• Set up the Lagrangian dual objective for this problem in terms of only the Lagrangian parameters, as a polynomial in the fewest number of variables and the fewest number of terms.\n• If possible, find the optimal separating hyperplane from this expression using the methods of calculus.\n\nGive adequate justifications. [8 Marks]"
         }
       ],
       "steps": [
@@ -409,7 +1101,7 @@
           "text": "w = Σαᵢyᵢxᵢ = 1(−1, 3) − 0.5(1, 3) − 0.5(−1, 1) = **(−1, 1)**. From wᵀx₁ + b = 1 at (−1, 3): 1 + 3 + b = 1 ⇒ **b = −3**."
         },
         {
-          "label": "Check",
+          "label": "Optional · Check",
           "text": "(1, 3): −1 + 3 − 3 = −1 ✓. (−1, 1): 1 + 1 − 3 = −1 ✓. All three are support vectors."
         }
       ],
@@ -427,7 +1119,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Problem (A) is the usual hard-margin dual on n points. Problem (B) adds a point xₙ₊₁ = ½(xᵢ + xⱼ) for two points of the same class, with yₙ₊₁ = yᵢ. Show the optimal value of (B) is ≥ the optimal value of (A)."
+          "text": "Problem (A), on data (x₁, y₁), …, (xₙ, yₙ), with each yᵢ = ±1 and each xᵢ an n × 1 vector:\nmax Σᵢ₌₁ⁿ αᵢ − Σᵢ₌₁ⁿ Σⱼ₌₁ⁿ αᵢαⱼ xᵢ·xⱼ\nsubject to Σᵢ₌₁ⁿ αᵢyᵢ = 0, αᵢ ≥ 0 for all i.\nThe variables are the αᵢ.\n\nProblem (B) is the same with one more point:\nmax Σᵢ₌₁ⁿ⁺¹ αᵢ − Σᵢ₌₁ⁿ⁺¹ Σⱼ₌₁ⁿ⁺¹ αᵢαⱼ xᵢ·xⱼ\nsubject to Σᵢ₌₁ⁿ⁺¹ αᵢyᵢ = 0, αᵢ ≥ 0 for 1 ≤ i ≤ n + 1,\nwhere x_{n+1} = ½(xᵢ + xⱼ) for some i and j with yᵢ = yⱼ, and y_{n+1} = yᵢ.\n\nShow that the maximum value of the objective function for problem (B) is greater than or equal to the maximum value for problem (A). Justify your solution mathematically. [3 Marks]\n\n(The paper writes the objective without the ½; it does not change the argument.)"
         }
       ],
       "steps": [
@@ -437,14 +1129,14 @@
         },
         {
           "label": "Same value",
-          "text": "Every term in (B)'s objective that is new contains αₙ₊₁ = 0, so this feasible point gives exactly O_A."
+          "text": "Every term in (B)'s objective that is new contains αₙ₊₁ = 0, so this feasible point gives exactly O_{A}."
         },
         {
           "label": "Conclude",
-          "text": "The optimum of a maximisation problem is ≥ the value at any feasible point, so **O_B ≥ O_A**."
+          "text": "The optimum of a maximisation problem is ≥ the value at any feasible point, so **O_{B} ≥ O_{A}**."
         }
       ],
-      "answer": "(α*, 0) is feasible for (B) with value O_A, so the maximum of (B) is at least O_A.",
+      "answer": "(α*, 0) is feasible for (B) with value O_{A}, so the maximum of (B) is at least O_{A}.",
       "priority": "must",
       "priorityWhy": "Asked twice: previous batch (Apr 2023) Q1 and Sep 2024 regular Q(A)"
     },
@@ -458,7 +1150,46 @@
       "problem": [
         {
           "type": "p",
-          "text": "X1 (3, 3) +1, X2 (5, 5) +1, X3 (3, 0) −1, X4 (5, 0) −1. (a) Soft-margin primal with slacks ξᵢ and C. [1M] (b) Show it equals min ½‖w‖² + CΣmax(0, 1 − yᵢ(wᵀxᵢ + b)). [2M] (c) For w = (1, −1), b = 0: yᵢ(wᵀxᵢ + b) for each point [2M], hinge loss of each [1M], total objective for C = 1 [1M]."
+          "text": "Consider the following training dataset in ℝ²:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "x₁",
+            "x₂",
+            "Class y"
+          ],
+          "rows": [
+            [
+              "X₁",
+              "3",
+              "3",
+              "+1"
+            ],
+            [
+              "X₂",
+              "5",
+              "5",
+              "+1"
+            ],
+            [
+              "X₃",
+              "3",
+              "0",
+              "−1"
+            ],
+            [
+              "X₄",
+              "5",
+              "0",
+              "−1"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(a) Let w = (w₁, w₂)ᵀ ∈ ℝ² be the weight vector, b ∈ ℝ the bias term, ξᵢ ≥ 0 (i = 1, 2, 3, 4) the slack variables, and C > 0 the regularization parameter. Write the primal optimization problem for the soft-margin Support Vector Machine for the given dataset. [1M]\n(b) Show that the soft-margin SVM problem can be written in the unconstrained form\nmin_{w,b} ½‖w‖² + C Σᵢ₌₁⁴ max(0, 1 − yᵢ(wᵀxᵢ + b)). [2M]\n(c) Suppose w = (1, −1) and b = 0.\n  1. Compute yᵢ(wᵀxᵢ + b) for each data point. [2M]\n  2. Compute the hinge loss for each point. [1M]\n  3. Determine the total objective value for C = 1. [1M]"
         }
       ],
       "steps": [
@@ -496,7 +1227,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "x₁ (0, 0) −1, x₂ (2, 2) +1, x₃ (2, 0) −1, x₄ (0, 2) +1; C = 1. Model A: w = (1, 1), b = −1.5. Model B: w = (1, −1), b = 0. (a) ½‖w‖² for each. [1M] (b) Hinge loss of each point and the sum. [3M] (c) Total objective; which model is better? [1M] (d) For the better model: margin errors and correctly classified points. [2M]"
+          "text": "Consider the following soft-margin SVM problem. You are given a 2-dimensional data set and labels:\nx₁ = (0, 0), y₁ = −1\nx₂ = (2, 2), y₂ = 1\nx₃ = (2, 0), y₃ = −1\nx₄ = (0, 2), y₄ = 1\n\nWe use the soft-margin SVM objective with C = 1:\nmin ½‖w‖² + C Σᵢ₌₁⁴ max(0, 1 − yᵢ(wᵀxᵢ + b))\n\nTwo classifiers are proposed:\nModel A: w = (1, 1) and b = −1.5\nModel B: w = (1, −1) and b = 0\n\n(a) For each model compute the margin term ½‖w‖². [1M]\n(b) For each data point, compute the hinge loss lᵢ = max(0, 1 − yᵢ(wᵀxᵢ + b)), then sum them. [3M]\n(c) Compute the total objective values for Model A and Model B, and state which model is better. [1M]\n(d) For the better model you determined in (c), which points have margin errors and which points are correctly classified? [2M]"
         }
       ],
       "steps": [
@@ -535,7 +1266,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Samples (y, y′): (0.5, 1) and (1, −1), where y′ is the prediction. Find the hinge loss of each and say which is misclassified."
+          "text": "For each of the following data samples, find the hinge loss. Also indicate which is the misclassified sample. [2 marks]\n| y | y′ |\n| 0.5 | 1 |\n| 1 | −1 |\n(y′ is the prediction.)"
         }
       ],
       "steps": [
@@ -570,7 +1301,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Noisy-sensor data in two classes, SVM with a quadratic kernel and parameter C. (a) Sketch a boundary for small C. (b) For large C. (c) Mark a point whose wrong label would not affect the boundary. (d) One whose wrong label would. (e) High or low C for this data? [1M each]"
+          "text": "You received data from a noisy sensor. The data consists of two classes (* and o). You train an SVM classifier with a quadratic kernel (polynomial of degree 2), with C the regularisation parameter used to build a hard-margin / soft-margin classifier.\nDraw a rough replica of the figure and highlight your answers on it. Give proper justification for each answer.\n\n(a) Draw a possible decision boundary for a small value of C.\n(b) Draw a possible decision boundary for a large value of C.\n(c) Highlight one point which, if it had a wrong label when given to you, would not affect the decision boundary.\n(d) Highlight one point which, if it had a wrong label when given to you, would affect the decision boundary.\n(e) Would you prefer a high value of C or a low value of C, given the nature of the problem?\n[1 mark × 5]"
         }
       ],
       "steps": [

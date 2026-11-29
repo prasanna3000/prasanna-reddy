@@ -100,10 +100,10 @@
         {
           "type": "steps",
           "items": [
-            "**Mean subtraction** (p. 18): centre each column.",
-            "**Standardisation** (p. 19): divide each column by its standard deviation σ_d, when columns are in different units (see the slide example in Lecture 12: x₂ swamps x₁).",
-            "**Eigendecomposition** (p. 21): S, its eigenvalues and orthonormal eigenvectors; sort by λ.",
-            "**Projection** (p. 22–23): a new point x* is standardised with the **training** μ and σ, then z* = Bᵀx*, x̃* = BBᵀx*."
+            "**Mean subtraction** (p. 18): centre each column, x − μ.",
+            "**Standardisation** (p. 19): divide each column by its standard deviation σ_{d}. **Slides only:** Saurabh sir said not to standardise in the end-sem PCA question. Centre, but don't standardise unless the question asks.",
+            "**Eigendecomposition** (p. 21): S = (1/N)X̂ᵀX̂, its eigenvalues and unit eigenvectors; sort by λ, biggest first.",
+            "**Projection** (p. 22–23): keep the top M eigenvectors as the columns of B, then code and rebuild (below)."
           ]
         },
         {
@@ -122,22 +122,65 @@
                   "x̃",
                   "=",
                   "μ + Bz"
+                ],
+                [
+                  "x̃",
+                  "=",
+                  "μ + BBᵀ(x − μ)"
                 ]
               ],
-              "note": "B = [b₁ … b_M]: the M top eigenvectors as columns. BᵀB = I, but BBᵀ ≠ I (it is the projector)."
+              "note": "z has M numbers; x̃ is back to D numbers; the third line is the first two in one. B = [b₁ … b_{M}], the top M unit eigenvectors as columns (D × M). Saurabh sir writes it **Q_{k} = [q₁ … q_{k}]** (P42 uses Q₂); some keys write W. BᵀB = I, but BBᵀ ≠ I: it is the projection onto the kept directions."
+            },
+            {
+              "label": "If the data was standardised (only when the question asks)",
+              "ref": "p. 22",
+              "lines": [
+                [
+                  "x̂_{d}",
+                  "=",
+                  "(x_{d} − μ_{d}) / σ_{d}"
+                ],
+                [
+                  "z",
+                  "=",
+                  "Bᵀx̂"
+                ],
+                [
+                  "x̃_{d}",
+                  "=",
+                  "μ_{d} + σ_{d}·(BBᵀx̂)_{d}"
+                ]
+              ],
+              "note": "Standardise a new point with the **training** μ and σ. The slides stop at BBᵀx̂, which is still in standardised units: multiply back by σ and add μ (the last line) to return to the original units."
+            },
+            {
+              "label": "Each code and how they relate",
+              "lines": [
+                [
+                  "Var(zₘ)",
+                  "=",
+                  "λₘ"
+                ],
+                [
+                  "Cov(z)",
+                  "=",
+                  "BᵀSB = diag(λ₁, …, λ_{M})"
+                ]
+              ],
+              "note": "With 1/N. Each new feature's variance is its eigenvalue (the exam-day rule \"verify Var(Y₁) = λ₁\"). The off-diagonals are 0, so the components are uncorrelated."
             },
             {
               "label": "How much is kept",
               "lines": [
                 [
-                  "share of M PCs",
+                  "share kept",
                   "=",
-                  "(λ₁ + … + λ_M) / (λ₁ + … + λ_D)"
+                  "(λ₁ + … + λ_{M}) / tr S"
                 ],
                 [
-                  "λ₁ + … + λ_D",
+                  "tr S",
                   "=",
-                  "tr S"
+                  "λ₁ + … + λ_{D}"
                 ]
               ],
               "note": "Choose the smallest M that reaches the target (90%, 95%)."
@@ -148,25 +191,15 @@
                 [
                   "average ‖x − x̃‖²",
                   "=",
-                  "λ_{M+1} + … + λ_D"
+                  "λ_{M+1} + … + λ_{D}"
                 ],
                 [
-                  "one point",
-                  ":",
-                  "‖x − x̃‖² = sum of its squared scores on the dropped PCs"
-                ]
-              ]
-            },
-            {
-              "label": "Components are uncorrelated",
-              "lines": [
-                [
-                  "Cov(Z)",
+                  "one point ‖x − x̃‖²",
                   "=",
-                  "WᵀSW = Λ"
+                  "z²_{M+1} + … + z²_{D}"
                 ]
               ],
-              "note": "Off-diagonal 0: the new features carry no repeated information."
+              "note": "Average = the sum of the dropped eigenvalues; one point = its squared scores on the dropped PCs. Exact when S = (1/N)X̂ᵀX̂ (your rule); with N − 1 the average error is (N − 1)/N times the dropped λ."
             }
           ]
         },
@@ -174,17 +207,147 @@
           "type": "note",
           "color": "red",
           "label": "Where marks are lost",
-          "text": "Keeping PCs in the order they appear in S instead of by λ · standardising a test point with its own statistics · forgetting to add μ back · expecting BBᵀ = I."
+          "text": "Keeping PCs in the order they appear in S instead of by λ · forgetting to add μ back (and to multiply by σ if you standardised) · standardising a test point with its own statistics · expecting BBᵀ = I."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Companion Q3: project, rebuild, and the error is the dropped score",
+            "height": 320,
+            "equal": true,
+            "xlim": [
+              0.55,
+              1.85
+            ],
+            "ylim": [
+              1.35,
+              2.25
+            ],
+            "xlabel": "standardised x₁",
+            "ylabel": "standardised x₂",
+            "caption": "x*(std) = (1, 2). Kept direction α₁ = (0.6, 0.8): score z* = 2.2, rebuild x̃* = 2.2α₁ = (1.32, 1.76). The residual r = (−0.32, 0.24) points along the dropped direction α₂ = (−0.8, 0.6): ‖r‖² = 0.16 = z₂² = 0.4². Pythagoras: ‖x‖² = z*² + z₂² = 4.84 + 0.16 = 5.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -36.0,
+                    -48.0
+                  ],
+                  [
+                    36.6,
+                    48.8
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 1.8
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1.32,
+                    1.76
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 2.2,
+                "dash": [
+                  4,
+                  3
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    1.32,
+                    1.76
+                  ]
+                ],
+                "kind": "dots",
+                "color": "green",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "kind": "text",
+                "text": "x*(std) = (1, 2)",
+                "color": "yellow",
+                "dx": -10,
+                "dy": -10,
+                "align": "right"
+              },
+              {
+                "points": [
+                  [
+                    1.32,
+                    1.76
+                  ]
+                ],
+                "kind": "text",
+                "text": "x̃* = (1.32, 1.76)",
+                "color": "green",
+                "dx": 10,
+                "dy": 6
+              },
+              {
+                "points": [
+                  [
+                    1.16,
+                    1.88
+                  ]
+                ],
+                "kind": "text",
+                "text": "r ∥ α₂: ‖r‖² = 0.16",
+                "color": "orange",
+                "dx": 10,
+                "dy": -12
+              },
+              {
+                "points": [
+                  [
+                    1.12,
+                    1.49
+                  ]
+                ],
+                "kind": "text",
+                "text": "α₁ line (kept direction)",
+                "color": "blue",
+                "dx": 10
+              }
+            ]
+          }
         },
         {
           "type": "h",
-          "text": "Fastest path (about 45 min)"
+          "text": "Fastest path (about 30 min)"
         },
         {
           "type": "steps",
           "items": [
             "**Read:** `Lecture_13.pdf` p. 17–25; Companion §10–§11.",
-            "**Do:** P42, Companion Q3, Companion Q6."
+            "**Do:** P42, then Companion Q3 (Saurabh sir's Must do). Companion Q4 and Q6 only if things go worse."
           ]
         }
       ]
@@ -244,9 +407,14 @@
           "type": "list",
           "items": [
             "At most N − 1 eigenvalues are non-zero (centring removes one degree of freedom).",
-            "Always **normalise** Xc (or Xᵀu).",
-            "To turn an eigenvalue of XXᵀ (without 1/N) into a variance, divide by N."
+            "Always **normalise** Xc (or Xᵀu)."
           ]
+        },
+        {
+          "type": "note",
+          "color": "blue",
+          "label": "Why you divide by N (P43)",
+          "text": "The variance along a PC is an eigenvalue **of S**, not of the small matrix.\n• XXᵀ and XᵀX share their non-zero eigenvalues.\n• S has a 1/N in front, so eigenvalue of S = eigenvalue of XXᵀ ÷ N.\n• P43 uses K = XXᵀ (no 1/N): λ(K) = 18 ⇒ variance = 18/3 = **6**.\n• If K already has the 1/N (K = (1/N)XXᵀ, as in Companion Q5), its eigenvalues **are** the variances: do not divide again.\n**Check the shapes and the 1/N before you divide.**"
         },
         {
           "type": "h",
@@ -283,9 +451,9 @@
                   "(1/N)UΣΣᵀUᵀ"
                 ],
                 [
-                  "λ_d",
+                  "λ_{d}",
                   "=",
-                  "σ_d² / N"
+                  "σ_{d}² / N"
                 ]
               ],
               "note": "Slides store points as columns: the PCs are the columns of **U**. With points as rows (Companion Q7) they are the columns of **V**. Pick the factor whose vectors have D entries."
@@ -295,17 +463,17 @@
               "ref": "p. 8–9",
               "lines": [
                 [
-                  "X̃_M",
+                  "X̃_{M}",
                   "=",
-                  "U_M Σ_M V_Mᵀ   (keep the M largest σ)"
+                  "U_{M} Σ_{M} V_{M}ᵀ   (keep the M largest σ)"
                 ],
                 [
-                  "‖X − X̃_M‖₂",
+                  "‖X − X̃_{M}‖₂",
                   "=",
                   "σ_{M+1}"
                 ],
                 [
-                  "‖X − X̃_M‖_F",
+                  "‖X − X̃_{M}‖_{F}",
                   "=",
                   "√(σ²_{M+1} + … )"
                 ]
@@ -316,6 +484,231 @@
         {
           "type": "p",
           "text": "**Why software uses the SVD:** forming XᵀX squares the numbers and loses precision; the SVD of X gives the same PCs without it."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Companion Q7: scree plot and the 95% rule",
+            "height": 260,
+            "xlim": [
+              0.4,
+              4.6
+            ],
+            "ylim": [
+              0,
+              110
+            ],
+            "xlabel": "component m",
+            "ylabel": "% of variance",
+            "caption": "λ = σ²/N = 4, 1, 0.25, 0.01 (total 5.26). Bars: each component's share. Line: running total 76.05%, 95.06%, 99.81%, 100%. The first M where the line crosses the dashed 95% is M = 2.",
+            "series": [
+              {
+                "points": [
+                  [
+                    0.75,
+                    0
+                  ],
+                  [
+                    1.25,
+                    0
+                  ],
+                  [
+                    1.25,
+                    76.0456
+                  ],
+                  [
+                    0.75,
+                    76.0456
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.55
+              },
+              {
+                "points": [
+                  [
+                    1.75,
+                    0
+                  ],
+                  [
+                    2.25,
+                    0
+                  ],
+                  [
+                    2.25,
+                    19.0114
+                  ],
+                  [
+                    1.75,
+                    19.0114
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.55
+              },
+              {
+                "points": [
+                  [
+                    2.75,
+                    0
+                  ],
+                  [
+                    3.25,
+                    0
+                  ],
+                  [
+                    3.25,
+                    4.7529
+                  ],
+                  [
+                    2.75,
+                    4.7529
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.55
+              },
+              {
+                "points": [
+                  [
+                    3.75,
+                    0
+                  ],
+                  [
+                    4.25,
+                    0
+                  ],
+                  [
+                    4.25,
+                    0.1901
+                  ],
+                  [
+                    3.75,
+                    0.1901
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.55
+              },
+              {
+                "points": [
+                  [
+                    0.4,
+                    95
+                  ],
+                  [
+                    4.6,
+                    95
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    76.0456
+                  ],
+                  [
+                    2,
+                    95.057
+                  ],
+                  [
+                    3,
+                    99.8099
+                  ],
+                  [
+                    4,
+                    100.0
+                  ]
+                ],
+                "kind": "path",
+                "color": "yellow",
+                "width": 2.2,
+                "radius": 4.5
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    76.0456
+                  ]
+                ],
+                "kind": "text",
+                "text": "76.05%",
+                "color": "yellow",
+                "dx": 0,
+                "dy": -14,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    95.057
+                  ]
+                ],
+                "kind": "text",
+                "text": "95.06%",
+                "color": "yellow",
+                "dx": 0,
+                "dy": -14,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    3,
+                    99.8099
+                  ]
+                ],
+                "kind": "text",
+                "text": "99.81%",
+                "color": "yellow",
+                "dx": 0,
+                "dy": -14,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    4,
+                    100.0
+                  ]
+                ],
+                "kind": "text",
+                "text": "100.00%",
+                "color": "yellow",
+                "dx": 0,
+                "dy": -14,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    4.55,
+                    90
+                  ]
+                ],
+                "kind": "text",
+                "text": "95%",
+                "color": "orange",
+                "dx": 0,
+                "align": "right"
+              }
+            ]
+          }
         },
         {
           "type": "h",
@@ -380,6 +773,200 @@
           ]
         },
         {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "2022 regular Q1(a): scaling a feature moves PC1 (not just rescales it)",
+            "height": 320,
+            "equal": true,
+            "xlim": [
+              -0.15,
+              1.1
+            ],
+            "ylim": [
+              -0.05,
+              1.05
+            ],
+            "caption": "S = [[2, 1], [1, 2]] has PC1 (1, 1)/√2 (white). Scale feature 2 by α₂ = 2: the new covariance is RSR = [[2, 2], [2, 8]]. The naive guess, the old PC scaled to (1, 2)/√5 (pink), is not its eigenvector; the true new PC1 is (2, 3 + √13) normalised ≈ (0.29, 0.96) (yellow), with λ₁ = 5 + √13. Only rotations (QᵀQ = I) carry PCs along unchanged.",
+            "series": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.7071,
+                    0.7071
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2
+              },
+              {
+                "points": [
+                  [
+                    0.7071,
+                    0.7071
+                  ],
+                  [
+                    0.6888,
+                    0.6393
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2
+              },
+              {
+                "points": [
+                  [
+                    0.7071,
+                    0.7071
+                  ],
+                  [
+                    0.6393,
+                    0.6888
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.4472,
+                    0.8944
+                  ]
+                ],
+                "kind": "line",
+                "color": "pink",
+                "width": 2.2
+              },
+              {
+                "points": [
+                  [
+                    0.4472,
+                    0.8944
+                  ],
+                  [
+                    0.4513,
+                    0.8243
+                  ]
+                ],
+                "kind": "line",
+                "color": "pink",
+                "width": 2.2
+              },
+              {
+                "points": [
+                  [
+                    0.4472,
+                    0.8944
+                  ],
+                  [
+                    0.3887,
+                    0.8556
+                  ]
+                ],
+                "kind": "line",
+                "color": "pink",
+                "width": 2.2
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.2898,
+                    0.9571
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    0.2898,
+                    0.9571
+                  ],
+                  [
+                    0.3056,
+                    0.8887
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    0.2898,
+                    0.9571
+                  ],
+                  [
+                    0.2386,
+                    0.9089
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    0.7071,
+                    0.7071
+                  ]
+                ],
+                "kind": "text",
+                "text": "old PC1 (1, 1)/√2",
+                "color": "white",
+                "dx": 10
+              },
+              {
+                "points": [
+                  [
+                    0.4472,
+                    0.8944
+                  ]
+                ],
+                "kind": "text",
+                "text": "naive guess (1, 2)/√5",
+                "color": "pink",
+                "dx": 10,
+                "dy": 2
+              },
+              {
+                "points": [
+                  [
+                    0.2898,
+                    0.9571
+                  ]
+                ],
+                "kind": "text",
+                "text": "true new PC1 ≈ (0.29, 0.96)",
+                "color": "yellow",
+                "dx": -10,
+                "dy": 0,
+                "align": "right"
+              }
+            ]
+          }
+        },
+        {
           "type": "h",
           "text": "Fastest path (about 20 min)"
         },
@@ -403,7 +990,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Centred 3-feature data have covariance S = [[3, 1, 0], [1, 3, 0], [0, 0, 1]]. A centred point is x = (2, 0, 1). (a) Eigenvalues and unit eigenvectors of S. (b) Fraction of total variance kept by the top two PCs. (c) The 2-D code z and the reconstruction x̃. (d) The reconstruction error ‖x − x̃‖ and the average squared error over the data. (Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+          "text": "Centred 3-feature data have covariance\nS = [[3, 1, 0], [1, 3, 0], [0, 0, 1]]\nA centred point is x = [[2], [0], [1]].\n\n(a) Find the eigenvalues and unit eigenvectors of S.\n(b) What fraction of the total variance do the top two PCs keep?\n(c) Project x onto the top-two PC plane: give the 2-D code z and the reconstruction x̃.\n(d) Find the reconstruction error ‖x − x̃‖ and the average squared error over the data.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 42)"
         }
       ],
       "steps": [
@@ -417,11 +1004,11 @@
         },
         {
           "label": "Notation",
-          "text": "Saurabh sir's symbols: qᵢ = unit eigenvectors, Q_k = [q₁ … q_k], z = code, x̃ = reconstruction."
+          "text": "Saurabh sir's symbols: qᵢ = unit eigenvectors, Q_{k} = [q₁ … q_{k}] (the kept ones as columns), z = code, x̃ = reconstruction.\n**Every vector is a column**, e.g. x = [[2], [0], [1]]."
         },
         {
           "label": "STEP 1 · (a) Eigen",
-          "text": "Formula: **det(S − λI) = 0**\nS − λI = [[3 − λ, 1, 0], [1, 3 − λ, 0], [0, 0, 1 − λ]]\nExpand along row 3 (it has two zeros): det = (1 − λ)·[(3 − λ)(3 − λ) − 1·1]\n    = (1 − λ)[(3 − λ)² − 1] = 0\n(3 − λ)² = 1 ⇒ 3 − λ = ±1 ⇒ λ = 2 or 4;   1 − λ = 0 ⇒ λ = 1\nSorted: **λ₁ = 4, λ₂ = 2, λ₃ = 1**\nCheck: 4 + 2 + 1 = 7 = tr S ✓;  4·2·1 = 8 = det S = 1·(9 − 1) ✓\nFormula: **(S − λI)q = 0**, q = (v₁, v₂, v₃). With 3 features use two rows, not one.\n**λ₁ = 4:** S − 4I = [[−1, 1, 0], [1, −1, 0], [0, 0, −3]] ⇒ −v₁ + v₂ = 0 and −3v₃ = 0 ⇒ v₂ = v₁, v₃ = 0 ⇒ (1, 1, 0) ⇒ **q₁ = (1, 1, 0)/√2**\n**λ₂ = 2:** S − 2I = [[1, 1, 0], [1, 1, 0], [0, 0, −1]] ⇒ v₁ + v₂ = 0 and −v₃ = 0 ⇒ (1, −1, 0) ⇒ **q₂ = (1, −1, 0)/√2**\n**λ₃ = 1:** S − I = [[2, 1, 0], [1, 2, 0], [0, 0, 0]] ⇒ 2v₁ + v₂ = 0 and v₁ + 2v₂ = 0 ⇒ v₁ = v₂ = 0, v₃ free ⇒ **q₃ = (0, 0, 1)**\nCheck: q₁·q₂ = q₁·q₃ = q₂·q₃ = 0 ✓"
+          "text": "Formula: **det(S − λI) = 0**\nS − λI = [[3 − λ, 1, 0], [1, 3 − λ, 0], [0, 0, 1 − λ]]\nExpand along row 3 (it has two zeros): det = (1 − λ)·[(3 − λ)(3 − λ) − 1·1]\n    = (1 − λ)[(3 − λ)² − 1] = 0\n(3 − λ)² = 1 ⇒ 3 − λ = ±1 ⇒ λ = 2 or 4;   1 − λ = 0 ⇒ λ = 1\nSorted: **λ₁ = 4, λ₂ = 2, λ₃ = 1**\n*Optional check:* 4 + 2 + 1 = 7 = tr S ✓;  4·2·1 = 8 = det S = 1·(9 − 1) ✓\n\nFormula: **(S − λI)q = 0**, with q = [[v₁], [v₂], [v₃]]. With 3 features use two rows, not one.\n**λ₁ = 4:** [[−1, 1, 0], [1, −1, 0], [0, 0, −3]] · [[v₁], [v₂], [v₃]] = [[0], [0], [0]] ⇒ −v₁ + v₂ = 0 and −3v₃ = 0 ⇒ v₂ = v₁, v₃ = 0\n    [[1], [1], [0]], length √2 ⇒ **q₁ = (1/√2)·[[1], [1], [0]]**\n**λ₂ = 2:** [[1, 1, 0], [1, 1, 0], [0, 0, −1]] · [[v₁], [v₂], [v₃]] = [[0], [0], [0]] ⇒ v₁ + v₂ = 0 and −v₃ = 0\n    [[1], [−1], [0]], length √2 ⇒ **q₂ = (1/√2)·[[1], [−1], [0]]**\n**λ₃ = 1:** [[2, 1, 0], [1, 2, 0], [0, 0, 0]] · [[v₁], [v₂], [v₃]] = [[0], [0], [0]] ⇒ 2v₁ + v₂ = 0 and v₁ + 2v₂ = 0 ⇒ v₁ = v₂ = 0, v₃ free\n    **q₃ = [[0], [0], [1]]**\n*Optional check:* q₁ᵀq₂ = q₁ᵀq₃ = q₂ᵀq₃ = 0 ✓"
         },
         {
           "label": "STEP 2 · (b) Fraction kept",
@@ -429,23 +1016,23 @@
         },
         {
           "label": "STEP 3 · (c) Code",
-          "text": "z₁ = q₁ᵀx = (2 + 0)/√2 = √2\nz₂ = q₂ᵀx = (2 − 0)/√2 = √2\n**z = (√2, √2)**"
+          "text": "Keep the top two: Q₂ = [q₁  q₂] = (1/√2)·[[1, 1], [1, −1], [0, 0]]   (3 × 2)\nFormula: **z = Q₂ᵀx**   (2 × 3)·(3 × 1) = 2 × 1, two numbers instead of three\nz = (1/√2)·[[1, 1, 0], [1, −1, 0]] · [[2], [0], [1]] = (1/√2)·[[1·2 + 1·0 + 0·1], [1·2 + (−1)·0 + 0·1]] = (1/√2)·[[2], [2]]\n**z = [[√2], [√2]]**   (z₁ = q₁ᵀx = √2, z₂ = q₂ᵀx = √2)"
         },
         {
           "label": "STEP 4 · (c) Rebuild",
-          "text": "x̃ = z₁q₁ + z₂q₂ = (1, 1, 0) + (1, −1, 0) = **(2, 0, 0)**"
+          "text": "Formula: **x̃ = Q₂z = z₁q₁ + z₂q₂**   (3 × 2)·(2 × 1) = 3 × 1, back to three numbers\nx̃ = √2·(1/√2)·[[1], [1], [0]] + √2·(1/√2)·[[1], [−1], [0]] = [[1], [1], [0]] + [[1], [−1], [0]]\n**x̃ = [[2], [0], [0]]**"
         },
         {
           "label": "STEP 5 · (d) Error",
-          "text": "x − x̃ = (0, 0, 1) ⇒ ‖x − x̃‖ = **1**\nAverage squared error over the data = dropped eigenvalue λ₃ = **1**"
+          "text": "x − x̃ = [[2], [0], [1]] − [[2], [0], [0]] = [[0], [0], [1]] ⇒ ‖x − x̃‖ = √(0² + 0² + 1²) = **1**\n(It is exactly x's part along the dropped q₃: z₃ = q₃ᵀx = 1.)\nAverage squared error over the data = the dropped eigenvalue λ₃ = **1**"
         },
         {
           "label": "Answers at a glance",
-          "text": "λ = 4, 2, 1; 6/7 ≈ 85.71%; z = (√2, √2); x̃ = (2, 0, 0); error 1; average 1."
+          "text": "λ = 4, 2, 1;  share kept 6/7 ≈ 85.71%\nq₁ = (1/√2)·[[1], [1], [0]],  q₂ = (1/√2)·[[1], [−1], [0]],  q₃ = [[0], [0], [1]]\nz = [[√2], [√2]],  x̃ = [[2], [0], [0]],  ‖x − x̃‖ = 1,  average squared error = 1"
         },
         {
           "label": "Where marks are lost",
-          "text": "• Keeping the PCs in the order they appear in S instead of by eigenvalue.\n• Forgetting to multiply back by Q_k for the reconstruction."
+          "text": "• Keeping the PCs in the order they appear in S instead of by eigenvalue.\n• Forgetting to multiply back by Q_{k} for the reconstruction."
         }
       ],
       "answer": "λ = 4, 2, 1; keep 6/7; z = (√2, √2), x̃ = (2, 0, 0), error 1.",
@@ -461,44 +1048,60 @@
       "problem": [
         {
           "type": "p",
-          "text": "Training means μ = (4, 10), standard deviations σ = (2, 5). On standardised data the kept component is α₁ = (3/5, 4/5) and the dropped one α₂ = (−4/5, 3/5). New point x* = (6, 20). (a) Standardise x*, saying which μ, σ you use. [1M] (b) Score z* = α₁ᵀx* and reconstruction x̃* = α₁α₁ᵀx* (standardised scale). [2M] (c) Squared reconstruction error; check it equals the squared score on α₂. [2M] (Companion §15, Question 3)"
+          "text": "A PCA is fitted on a two-variable training set.\nTraining means μ = [[4], [10]], training standard deviations σ = [[2], [5]].\nOn the standardised data the retained component is α₁ = [[3/5], [4/5]] and the discarded one is α₂ = [[−4/5], [3/5]].\nA new observation x* = [[6], [20]] arrives.\n\n(a) Standardise x*, stating clearly which mean and standard deviation you use and why. [1 Mark]\n(b) Compute the score z* = α₁ᵀx* and the reconstruction x̃* = α₁α₁ᵀx* (both on the standardised scale). [2 Marks]\n(c) Compute the squared reconstruction error, and verify that it equals the squared score along the discarded direction. [2 Marks]\n\n(Saurabh sir's Lecture 13 Companion §15, Question 3)"
         }
       ],
       "steps": [
         {
           "label": "What is tested",
-          "text": "The slides' last two steps (`Lecture_13.pdf` p. 22–23): standardise with the **training** statistics, then project."
+          "text": "The slides' last two steps (`Lecture_13.pdf` p. 22–23): standardise the new point with the **training** statistics, then project it onto the kept PC and rebuild it."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Saurabh sir: the only idea is that μ and σ come from training; after that it is arithmetic.\n(a) standardise → (b) one dot product for z*, then z*α₁ → (c) get the residual once by subtraction, then confirm it with the score on α₂ (the two must agree)."
         },
         {
           "label": "Notation",
-          "text": "Companion symbols: α₁, α₂ = unit PCs, z* = score, x̃* = reconstruction."
+          "text": "Companion symbols: α₁ = kept unit PC, α₂ = dropped unit PC, x*(std) = standardised new point, z* = score on α₁, z₂ = score on α₂, x̃* = reconstruction, r = residual."
         },
         {
-          "label": "STEP 1 · (a) Standardise  [1M]",
-          "text": "Use the training μ and σ (a single new point has no mean of its own):\nx*(std) = ((6 − 4)/2, (20 − 10)/5) = **(1, 2)**"
+          "label": "STEP 1 · (a) Which μ and σ, and why  [1M]",
+          "text": "Use the **training** μ and σ:\n• a single new point has no mean or spread of its own;\n• using test statistics would leak information from the test set into the model."
         },
         {
-          "label": "STEP 2 · (b) Score  [1M]",
-          "text": "z* = (3/5)(1) + (4/5)(2) = 3/5 + 8/5 = **2.2**"
+          "label": "STEP 2 · (a) Standardise",
+          "text": "x*(std) = [[(x₁ − μ₁)/σ₁], [(x₂ − μ₂)/σ₂]]\n= [[(6 − 4)/2], [(20 − 10)/5]]\n= [[2/2], [10/5]]\n= **[[1], [2]]**"
         },
         {
-          "label": "STEP 3 · (b) Reconstruction  [1M]",
-          "text": "x̃* = z*α₁ = 2.2 × (0.6, 0.8) = **(1.32, 1.76)**"
+          "label": "STEP 3 · (b) Score  [part of 2M]",
+          "text": "z* = α₁ᵀ x*(std)\n= [3/5  4/5] · [[1], [2]]\n= (3/5)(1) + (4/5)(2)\n= 3/5 + 8/5\n= 11/5 = **2.2**"
         },
         {
-          "label": "STEP 4 · (c) Error  [2M]",
-          "text": "r = (1 − 1.32, 2 − 1.76) = (−0.32, 0.24)\n‖r‖² = 0.1024 + 0.0576 = **0.16**\nScore on α₂: −4/5 + 6/5 = 2/5 = 0.4 ⇒ 0.4² = 0.16 ✓ (Pythagoras: what is dropped is exactly the error)"
+          "label": "STEP 4 · (b) Reconstruction  [part of 2M]",
+          "text": "x̃* = α₁α₁ᵀ x*(std) = z* α₁ (the bracket α₁ᵀx*(std) is just z*)\n= 2.2 · [[0.6], [0.8]]\n= [[2.2 × 0.6], [2.2 × 0.8]]\n= **[[1.32], [1.76]]**  (standardised scale)\nNote: x*(std) = [[1], [2]] but x̃* = [[1.32], [1.76]]: close, not exact, because only one of the two directions was kept."
+        },
+        {
+          "label": "STEP 5 · (c) Residual and squared error  [part of 2M]",
+          "text": "r = x*(std) − x̃*\n= [[1], [2]] − [[1.32], [1.76]]\n= [[1 − 1.32], [2 − 1.76]]\n= [[−0.32], [0.24]]\n‖r‖² = (−0.32)² + (0.24)²\n= 0.1024 + 0.0576\n= **0.16**"
+        },
+        {
+          "label": "STEP 6 · (c) Verify with the dropped direction  [part of 2M]",
+          "text": "The question asks for this check, so it earns marks.\nz₂ = α₂ᵀ x*(std)\n= [−4/5  3/5] · [[1], [2]]\n= (−4/5)(1) + (3/5)(2)\n= −4/5 + 6/5\n= 2/5 = 0.4\nz₂² = 0.4² = **0.16** = ‖r‖² ✓\nWhy they agree: α₁, α₂ are an orthonormal basis, so ‖x*(std)‖² = z*² + z₂² (Pythagoras). Whatever you do not keep shows up exactly as the error."
+        },
+        {
+          "label": "Optional · Check the basis",
+          "text": "*Optional check:* only if the two numbers in STEP 5–6 disagree.\nα₁ᵀα₂ = (3/5)(−4/5) + (4/5)(3/5) = −12/25 + 12/25 = 0 ✓\n‖α₁‖ = √((3/5)² + (4/5)²) = √(9/25 + 16/25) = 1 ✓ (same for α₂)"
         },
         {
           "label": "Answers at a glance",
-          "text": "(1, 2); z* = 2.2; x̃* = (1.32, 1.76); error 0.16 = 0.4²."
+          "text": "(a) training μ, σ ⇒ x*(std) = [[1], [2]]\n(b) z* = 2.2, x̃* = [[1.32], [1.76]]\n(c) ‖r‖² = 0.16 = z₂² = 0.4² ✓"
         },
         {
           "label": "Where marks are lost",
-          "text": "• Standardising the new point with its own values or with test statistics.\n• Forgetting that x̃* is on the standardised scale (undo with σ and μ only if asked)."
+          "text": "• Standardising the new point with its own values or with test statistics, or not saying why (the 1 mark in (a) is for the reason).\n• Forgetting that x̃* is on the standardised scale (undo with σ and μ only if asked).\n• In (c), giving only ‖r‖² and skipping the z₂² check the question asks for."
         }
       ],
-      "answer": "x* → (1, 2); z* = 2.2; x̃* = (1.32, 1.76); error 0.16.",
+      "answer": "x*(std) = [[1], [2]]; z* = 2.2; x̃* = [[1.32], [1.76]]; error 0.16 = 0.4².",
       "priority": "must",
       "priorityWhy": "Saurabh sir: the end-sem PCA question will be a straight numerical; practise Companion Q1–Q3"
     },
@@ -511,7 +1114,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Σ has eigenvalues 4.5, 2.1, 0.9, 0.4, 0.1. (a) Total variance and tr Σ. [1M] (b) Share of the first two PCs; the fewest PCs for at least 90%. [2M] (c) With W = all five unit eigenvectors and Z = XW, show Cov(Z) is diagonal; what are its entries? [2M] (Companion §15, Question 6)"
+          "text": "The covariance matrix Σ of a five-variable dataset has eigenvalues\nλ₁ = 4.5,  λ₂ = 2.1,  λ₃ = 0.9,  λ₄ = 0.4,  λ₅ = 0.1.\n\n(a) State the total variance in the data and the value of tr(Σ). [1 Mark]\n(b) Find the proportion of variance explained by the first two components, and the smallest number of components needed to retain at least 90%. [2 Marks]\n(c) Let W hold all five orthonormal eigenvectors as columns and let Z = XW be the component scores. Show that Cov(Z) is diagonal, and state its diagonal entries. What does this tell you about the components? [2 Marks]\n\n(Saurabh sir's Lecture 13 Companion §15, Question 6)"
         }
       ],
       "steps": [
@@ -549,7 +1152,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Σ = [[4, 2, 0], [2, 4, 0], [0, 0, 3]]. (a) Without the full cubic, find all eigenvalues; check with tr and det. [2M] (b) The three unit eigenvectors; check they are orthogonal. [2M] (c) Y₁ and Var(Y₁); keeping Y₁ and Y₂, which variable is rebuilt exactly and what is lost? [2M] (Companion §15, Question 4)"
+          "text": "A three-variable random vector X = [[X₁], [X₂], [X₃]] has covariance matrix\nΣ = [[4, 2, 0], [2, 4, 0], [0, 0, 3]]\n\n(a) Without expanding the full cubic det(Σ − λI) = 0, explain what the pattern of zeros in Σ tells you about X₃, and hence write down all three eigenvalues. Verify your list against tr(Σ) and det(Σ). [2 Marks]\n(b) Obtain the three normalised eigenvectors and confirm that they are mutually orthogonal. [2 Marks]\n(c) Write down Y₁ explicitly and state Var(Y₁). Then show that if only Y₁ and Y₂ are kept, X₃ is reconstructed exactly while X₁ and X₂ are not; identify the quantity that is lost and verify that its variance is λ₃. [2 Marks]\n\n(Saurabh sir's Lecture 13 Companion §15, Question 4)"
         }
       ],
       "steps": [
@@ -587,7 +1190,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Three centred observations in ℝ⁴ are the rows of X = [[1, 1, 0, 2], [1, −1, 2, 0], [−2, 0, −2, −2]]. Avoid the 4 × 4 covariance. (a) Check the data are centred; K = XXᵀ. (b) Verify (1, 1, −2), (1, −1, 0), (1, 1, 1) are eigenvectors of K; eigenvalues? (c) First principal direction u₁ = Xᵀv₁/‖Xᵀv₁‖. (d) Variance along u₁ (S = (1/N)XᵀX) and the rank of S. (Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+          "text": "Three centred observations in ℝ⁴ form the rows of\nX = [[1, 1, 0, 2], [1, −1, 2, 0], [−2, 0, −2, −2]]\nForming the 4 × 4 covariance is to be avoided.\n\n(a) Check that the data are centred and compute the Gram matrix K = XXᵀ.\n(b) Verify that [[1], [1], [−2]], [[1], [−1], [0]], [[1], [1], [1]] are eigenvectors of K and give the eigenvalues.\n(c) Recover the first principal direction u₁ = Xᵀv₁ / ‖Xᵀv₁‖.\n(d) Give the variance along u₁ (with S = (1/N)XᵀX) and the rank of S.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 43)"
         }
       ],
       "steps": [
@@ -604,24 +1207,24 @@
           "text": "Saurabh sir stores points as **rows** here, so K = XXᵀ is N × N (3 × 3) and S = (1/N)XᵀX is D × D (4 × 4)."
         },
         {
-          "label": "STEP 1 · (a) Centred, K",
-          "text": "Column sums: 1 + 1 − 2 = 0, 1 − 1 + 0 = 0, 0 + 2 − 2 = 0, 2 + 0 − 2 = 0 ✓\nK = row dot products: **[[6, 0, −6], [0, 6, −6], [−6, −6, 12]]**"
+          "label": "STEP 1 · (a) Centred, and K = XXᵀ",
+          "text": "Rows of X: r₁ = (1, 1, 0, 2), r₂ = (1, −1, 2, 0), r₃ = (−2, 0, −2, −2).\n\n**Centred?** Add each column down:\ncolumn 1: 1 + 1 − 2 = 0\ncolumn 2: 1 − 1 + 0 = 0\ncolumn 3: 0 + 2 − 2 = 0\ncolumn 4: 2 + 0 − 2 = 0 ✓ (every column mean is 0)\n\n**K = XXᵀ:** entry Kᵢⱼ = rᵢ · rⱼ (row dot row).\nK₁₁ = r₁·r₁ = 1 + 1 + 0 + 4 = 6\nK₁₂ = r₁·r₂ = 1 − 1 + 0 + 0 = 0\nK₁₃ = r₁·r₃ = −2 + 0 + 0 − 4 = −6\nK₂₂ = r₂·r₂ = 1 + 1 + 4 + 0 = 6\nK₂₃ = r₂·r₃ = −2 + 0 − 4 + 0 = −6\nK₃₃ = r₃·r₃ = 4 + 0 + 4 + 4 = 12\nK is symmetric, so K₂₁ = K₁₂, K₃₁ = K₁₃, K₃₂ = K₂₃.\nK = **[[6, 0, −6], [0, 6, −6], [−6, −6, 12]]**"
         },
         {
-          "label": "STEP 2 · (b) Eigenvalues",
-          "text": "K(1, 1, −2) = (6 + 0 + 12, 0 + 6 + 12, −6 − 6 − 24) = (18, 18, −36) = 18(1, 1, −2)\nK(1, −1, 0) = (6, −6, 0) = 6(1, −1, 0)\nK(1, 1, 1) = (0, 0, 0) = 0\n**λ = 18, 6, 0**"
+          "label": "STEP 2 · (b) Verify the eigenvectors and read off λ",
+          "text": "Test: v is an eigenvector if Kv comes out as a number × v. That number is λ.\n\n**v = [[1], [1], [−2]]**\nKv = [[6, 0, −6], [0, 6, −6], [−6, −6, 12]] · [[1], [1], [−2]]\nrow 1: 6(1) + 0(1) + (−6)(−2) = 6 + 0 + 12 = 18\nrow 2: 0(1) + 6(1) + (−6)(−2) = 0 + 6 + 12 = 18\nrow 3: (−6)(1) + (−6)(1) + 12(−2) = −6 − 6 − 24 = −36\nKv = [[18], [18], [−36]] = 18 · [[1], [1], [−2]] ✓ ⇒ **λ₁ = 18**\n\n**v = [[1], [−1], [0]]**\nrow 1: 6(1) + 0(−1) + (−6)(0) = 6\nrow 2: 0(1) + 6(−1) + (−6)(0) = −6\nrow 3: (−6)(1) + (−6)(−1) + 12(0) = −6 + 6 + 0 = 0\nKv = [[6], [−6], [0]] = 6 · [[1], [−1], [0]] ✓ ⇒ **λ₂ = 6**\n\n**v = [[1], [1], [1]]**\nrow 1: 6(1) + 0(1) + (−6)(1) = 0\nrow 2: 0(1) + 6(1) + (−6)(1) = 0\nrow 3: (−6)(1) + (−6)(1) + 12(1) = 0\nKv = [[0], [0], [0]] = 0 · [[1], [1], [1]] ✓ ⇒ **λ₃ = 0**\n\n**λ = 18, 6, 0**\n*Optional check:* 18 + 6 + 0 = 24 = tr K = 6 + 6 + 12 ✓"
         },
         {
-          "label": "STEP 3 · (c) u₁",
-          "text": "Xᵀ(1, 1, −2) = 1·r₁ + 1·r₂ − 2·r₃ = (1 + 1 + 4, 1 − 1 + 0, 0 + 2 + 4, 2 + 0 + 4) = (6, 0, 6, 6)\n‖(6, 0, 6, 6)‖ = √108 = 6√3 ⇒ **u₁ = (1, 0, 1, 1)/√3**"
+          "label": "STEP 3 · (c) u₁ = Xᵀv₁ / ‖Xᵀv₁‖",
+          "text": "Take v₁ = [[1], [1], [−2]] (the λ = 18 eigenvector). Normalising v₁ first is not needed: the scale cancels when we divide by the length.\nXᵀv₁ = 1·r₁ + 1·r₂ − 2·r₃ (the rows of X become the columns of Xᵀ):\nentry 1: 1 + 1 − 2(−2) = 1 + 1 + 4 = 6\nentry 2: 1 − 1 − 2(0) = 0\nentry 3: 0 + 2 − 2(−2) = 0 + 2 + 4 = 6\nentry 4: 2 + 0 − 2(−2) = 2 + 0 + 4 = 6\nXᵀv₁ = [[6], [0], [6], [6]]\n‖Xᵀv₁‖ = √(36 + 0 + 36 + 36) = √108 = 6√3\n**u₁ = (1/√3)·[[1], [0], [1], [1]]**"
         },
         {
-          "label": "STEP 4 · (d)",
-          "text": "Variance along u₁ = λ/N = 18/3 = **6**\nS has non-zero eigenvalues 18/3 = 6 and 6/3 = 2 ⇒ **rank 2**"
+          "label": "STEP 4 · (d) Variance along u₁, and rank S",
+          "text": "**Why divide by N here?** λ = 18 is an eigenvalue of **K = XXᵀ**, not of S.\n• XXᵀ and XᵀX share their non-zero eigenvalues (18 and 6).\n• S = (1/N)XᵀX, so S's eigenvalues are those numbers divided by N.\n• The variance along a PC is the eigenvalue **of S** (Var(z₁) = λ₁ of S, as in Lecture 12).\n\nEigenvalues of S: 18/3 = **6**, 6/3 = **2**, and the rest 0.\nVariance along u₁ = λ₁(S) = 18/N = 18/3 = **6**\n\n*Optional check* (straight from the definition, 1/N Σ zₙ²): zₙ = u₁ᵀrₙ\nz₁ = (1/√3)(1 + 0 + 0 + 2) = 3/√3 = √3\nz₂ = (1/√3)(1 + 0 + 2 + 0) = 3/√3 = √3\nz₃ = (1/√3)(−2 + 0 − 2 − 2) = −6/√3 = −2√3\n(1/3)(3 + 3 + 12) = 18/3 = 6 ✓\n\n**Rank of S:** S has 2 non-zero eigenvalues (6 and 2), so **rank S = 2**.\nThis shortcut is safe because S is symmetric: rank = number of non-zero eigenvalues. (For a non-symmetric matrix it can fail.)\nIt also matches rank S = rank X ≤ N − 1 = 2 for 3 centred points."
         },
         {
           "label": "Answers at a glance",
-          "text": "K = [[6, 0, −6], [0, 6, −6], [−6, −6, 12]]; λ = 18, 6, 0; u₁ = (1, 0, 1, 1)/√3; variance 6; rank 2."
+          "text": "(a) centred ✓; K = [[6, 0, −6], [0, 6, −6], [−6, −6, 12]]\n(b) λ = 18, 6, 0 for [[1], [1], [−2]], [[1], [−1], [0]], [[1], [1], [1]]\n(c) u₁ = (1/√3)·[[1], [0], [1], [1]]\n(d) variance 6; rank S = 2"
         },
         {
           "label": "Where marks are lost",
@@ -641,7 +1244,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "D = 12,000 genes, N = 40 samples; centred X is 40 × 12,000 (rows = samples), Σ = (1/N)XᵀX. (a) Size and memory of Σ (8-byte doubles); why not eigendecompose it directly? [2M] (b) Show that if Σw = λw then u = Xw satisfies Ku = λu with K = (1/N)XXᵀ; size of K? [2M] (c) Recover w from u; the largest possible number of non-zero eigenvalues of Σ? [2M] (Companion §15, Question 5)"
+          "text": "A gene-expression study records D = 12,000 genes on N = 40 tissue samples.\nThe centred data matrix X has size 40 × 12,000 (rows are samples).\nThe covariance matrix is Σ = (1/N)XᵀX.\n\n(a) State the size of Σ and the memory required to hold it in 8-byte doubles. Explain why a direct eigendecomposition is impractical. [2 Marks]\n(b) Show that if Σw = λw, then u = Xw satisfies Ku = λu, where K = (1/N)XXᵀ. State the size of K. [2 Marks]\n(c) Given an eigenvector u of K, recover the corresponding eigenvector of Σ and state the normalisation required. What is the largest possible number of non-zero eigenvalues of Σ? [2 Marks]\n\n(Saurabh sir's Lecture 13 Companion §15, Question 5)"
         }
       ],
       "steps": [
@@ -678,7 +1281,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "x₁, …, x₂₀ ∈ ℝ¹⁰²⁴ and S = Σxᵢxᵢᵀ (1024 × 1024). A function eig() only handles symmetric matrices with fewer than 32 rows. (a) How do you get the eigenvalues of S? [1.5M] (b) The eigenvectors? [1.5M]"
+          "text": "A data scientist has a dataset x₁, x₂, …, x_{N} where each xᵢ ∈ ℝ¹⁰²⁴ and N = 20.\nHe wants the eigenvalues of\nS = Σᵢ₌₁ᴺ xᵢxᵢᵀ  (S is 1024 × 1024)\nHe has an Octave function [P, D] = eig(A) that returns the eigenvectors and eigenvalues of a square symmetric matrix A, **but only if A has fewer than 32 rows**. (eig(A) returns P ∈ ℝⁿˣⁿ of eigenvectors and a diagonal D ∈ ℝⁿˣⁿ of eigenvalues.)\n\n(a) How will you use eig(A) to find the eigenvalues of S, overcoming the fact that S has 1000 rows? Give the mathematical reasoning. [1.5 marks]\n(b) How will you use eig(A) to find the eigenvectors of S, overcoming the fact that S has 1000 rows? Give the mathematical reasoning. [1.5 marks]\n\n(The paper says \"1000 rows\"; S actually has 1024. It makes no difference to the answer.)"
         }
       ],
       "steps": [
@@ -724,36 +1327,72 @@
       "problem": [
         {
           "type": "p",
-          "text": "Centred X has N = 100 rows, D = 4 columns, singular values 20, 10, 5, 1. (a) Eigenvalues of Σ = (1/N)XᵀX; where are the principal directions in X = UΣₛVᵀ? [2M] (b) Share of the first two PCs; the fewest PCs for at least 95%. [2M] (c) Best rank-2 approximation; its error in the spectral and Frobenius norms. [2M] (Companion §15, Question 7)"
+          "text": "The centred data matrix X has N = 100 rows and D = 4 columns.\nIts singular values are\nσ₁ = 20,  σ₂ = 10,  σ₃ = 5,  σ₄ = 1.\n(Σₛ is the diagonal matrix of singular values, to keep it distinct from the covariance Σ.)\n\n(a) Obtain the eigenvalues of Σ = (1/N)XᵀX, and state where the principal directions appear in the decomposition X = UΣₛVᵀ. [2 Marks]\n(b) Find the proportion of variance explained by the first two components, and the smallest number of components retaining at least 95%. [2 Marks]\n(c) Write down the best rank-2 approximation of X, and compute the resulting error in both the spectral and the Frobenius norm. [2 Marks]\n\n(Saurabh sir's Lecture 13 Companion §15, Question 7)"
         }
       ],
       "steps": [
         {
           "label": "What is tested",
-          "text": "λ = σ²/N (`Lecture_13.pdf` p. 6–7) and Eckart–Young (p. 8–9)."
+          "text": "• (a) The link between SVD and PCA: λ = σ²/N (`Lecture_13.pdf` p. 6–7), and which of U, V holds the directions.\n• (b) Eigenvalues as a variance budget: shares and the smallest M (Lecture 12).\n• (c) Eckart–Young: the best rank-k approximation and its error (p. 8–9, Lecture 5 Type 3)."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Saurabh sir: \"One formula does part (a): λ_{d} = σ_{d}²/N.\"\n(a) derive λ = σ²/N from XᵀX → divide each σ² by N → say why the directions are in V.\n(b) add the λ's → cumulative shares → first M that reaches 95%.\n(c) keep the first two SVD terms → the error is made of the dropped σ's."
         },
         {
           "label": "Notation",
-          "text": "Σₛ = the diagonal matrix of singular values (to keep it apart from the covariance Σ). Points are rows here, so the directions are the columns of **V**. (The slides store points as columns and find them in U.)"
+          "text": "• X: 100 × 4, points as **rows** (N = 100 samples, D = 4 features), already centred.\n• X = UΣₛVᵀ (thin SVD): U is 100 × 4, Σₛ = diag(20, 10, 5, 1) is 4 × 4, V is 4 × 4.\n• Σₛ = matrix of singular values; Σ = covariance (1/N)XᵀX. Two different things.\n• uₘ, vₘ = m-th columns of U, V."
         },
         {
-          "label": "STEP 1 · (a) λ = σ²/N",
-          "text": "λ = 400/100, 100/100, 25/100, 1/100 = **4, 1, 0.25, 0.01**\nPrincipal directions = columns of V (they live in feature space, D = 4 entries)."
+          "label": "STEP 1 · (a) Why λ = σ²/N",
+          "text": "Put the SVD into the covariance:\nΣ = (1/N)XᵀX\n= (1/N)(UΣₛVᵀ)ᵀ(UΣₛVᵀ)\n= (1/N) VΣₛᵀ UᵀU ΣₛVᵀ\n= (1/N) V Σₛ² Vᵀ   (UᵀU = I, and Σₛ is diagonal)\n= V (Σₛ²/N) Vᵀ\nThis is an eigendecomposition QΛQᵀ with Q = V and Λ = Σₛ²/N.\nSo **λ_{d} = σ_{d}²/N**, and the eigenvectors of Σ are the columns of V."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "Total = 5.26; first two (4 + 1)/5.26 = **95.06%**; PC1 alone 76.05% < 95% ⇒ **M = 2**"
+          "label": "STEP 2 · (a) The four eigenvalues  [part of 2M]",
+          "text": "N = 100:\nλ₁ = σ₁²/N = 20²/100 = 400/100 = **4**\nλ₂ = σ₂²/N = 10²/100 = 100/100 = **1**\nλ₃ = σ₃²/N = 5²/100 = 25/100 = **0.25**\nλ₄ = σ₄²/N = 1²/100 = 1/100 = **0.01**"
         },
         {
-          "label": "STEP 3 · (c) Eckart–Young",
-          "text": "X̃₂ = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ (truncate the SVD)\nSpectral error = σ₃ = **5**; Frobenius error = √(σ₃² + σ₄²) = √26 ≈ **5.10**"
+          "label": "STEP 3 · (a) Where the principal directions are  [part of 2M]",
+          "text": "The principal directions are the **columns of V** (the right singular vectors v₁, …, v₄).\nWhy V and not U: a direction must live in feature space, so it needs D = 4 entries.\n• V is 4 × 4: each column has 4 entries ✓ (one per feature)\n• U is 100 × 4: each column has 100 entries (one per sample) ✗\nSTEP 1 shows it directly: Σ = V(Σₛ²/N)Vᵀ.\n(If the data were stored as columns, X would be 4 × 100 and the directions would be the columns of U, as on the slides.)"
+        },
+        {
+          "label": "STEP 4 · (b) Total variance",
+          "text": "Total variance = λ₁ + λ₂ + λ₃ + λ₄\n= 4 + 1 + 0.25 + 0.01\n= **5.26**\n*Optional check:* (σ₁² + σ₂² + σ₃² + σ₄²)/N = (400 + 100 + 25 + 1)/100 = 526/100 = 5.26 ✓"
+        },
+        {
+          "label": "STEP 5 · (b) Share of the first two  [part of 2M]",
+          "text": "(λ₁ + λ₂) / total = (4 + 1)/5.26 = 5/5.26 = 0.9506 = **95.06%**"
+        },
+        {
+          "label": "STEP 6 · (b) Smallest M for at least 95%  [part of 2M]",
+          "text": "Cumulative shares:\n| M | kept variance | share |\n| 1 | 4 | 4/5.26 = 76.05% |\n| 2 | 4 + 1 = 5 | 5/5.26 = 95.06% |\n| 3 | 5.25 | 5.25/5.26 = 99.81% |\n| 4 | 5.26 | 100% |\nM = 1 gives 76.05% < 95% ✗\nM = 2 gives 95.06% ≥ 95% ✓\n⇒ **M = 2**"
+        },
+        {
+          "label": "STEP 7 · (c) Best rank-2 approximation  [part of 2M]",
+          "text": "By the Eckart–Young theorem, the best rank-2 approximation is the SVD cut after two terms (the two largest σ's):\nX̃₂ = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ\n= 20·u₁v₁ᵀ + 10·u₂v₂ᵀ\nIn matrix form: X̃₂ = U₂ · diag(20, 10) · V₂ᵀ, where U₂ = first two columns of U (100 × 2) and V₂ = first two columns of V (4 × 2).\nShape check: (100 × 2)(2 × 2)(2 × 4) = 100 × 4 ✓, same as X."
+        },
+        {
+          "label": "STEP 8 · (c) What is left over",
+          "text": "The full SVD is X = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ + σ₃u₃v₃ᵀ + σ₄u₄v₄ᵀ, so\nX − X̃₂ = σ₃u₃v₃ᵀ + σ₄u₄v₄ᵀ = 5·u₃v₃ᵀ + 1·u₄v₄ᵀ\nThe error matrix is itself an SVD with singular values **5 and 1** (the dropped ones)."
+        },
+        {
+          "label": "STEP 9 · (c) Spectral norm error  [part of 2M]",
+          "text": "‖·‖₂ = the largest singular value (Lecture 5).\n‖X − X̃₂‖₂ = largest of {5, 1} = σ₃ = **5**"
+        },
+        {
+          "label": "STEP 10 · (c) Frobenius norm error  [part of 2M]",
+          "text": "‖·‖_{F}² = sum of the squared singular values (Lecture 5).\n‖X − X̃₂‖_{F} = √(σ₃² + σ₄²)\n= √(5² + 1²)\n= √(25 + 1)\n= **√26 ≈ 5.10**\nNo rank-2 matrix gets closer to X than X̃₂, in either norm."
         },
         {
           "label": "Answers at a glance",
-          "text": "λ = 4, 1, 0.25, 0.01 (columns of V); 95.06%, M = 2; X̃₂ = U₂Σ₂V₂ᵀ, errors 5 and √26."
+          "text": "(a) λ = σ²/N = 4, 1, 0.25, 0.01; directions = columns of V\n(b) first two keep 95.06%; M = 2\n(c) X̃₂ = 20u₁v₁ᵀ + 10u₂v₂ᵀ; ‖X − X̃₂‖₂ = 5, ‖X − X̃₂‖_{F} = √26 ≈ 5.10"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing λ = σ (forgetting to square) or λ = σ² (forgetting ÷N).\n• Saying the directions are in U when the points are rows: check which matrix has D rows.\n• Using σ's instead of λ's for the variance shares: 30/36 is not the answer; use σ²: 500/526.\n• Spectral error = σ₃ only (not σ₃ + σ₄); Frobenius error needs the square root of the sum of squares."
         }
       ],
-      "answer": "λ = σ²/N = 4, 1, 0.25, 0.01; M = 2; errors 5 and √26.",
+      "answer": "λ = 4, 1, 0.25, 0.01 (columns of V); 95.06%, M = 2; X̃₂ = 20u₁v₁ᵀ + 10u₂v₂ᵀ, errors 5 and √26 ≈ 5.10.",
       "priority": "optional",
       "priorityWhy": "Saurabh sir: Companion Q4–Q7 only if things go worse (after Q1–Q3 and the papers)"
     },
@@ -765,7 +1404,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "PCA on x₁, …, x_N gives directions b₁, …, b_D. The data become yᵢ = Qxᵢ + μ with QᵀQ = I and μ constant. Find the new principal components in terms of the old ones. How much variance does the first PC capture compared with before?"
+          "text": "Let x₁, x₂, …, x_{N} be N points on which we perform PCA, finding the principal component directions b₁, b₂, …, b_{D}.\nThe data are now transformed to\nyᵢ = Qxᵢ + μ,  where QᵀQ = I and μ is a constant vector.\n\n• Determine the principal components of the transformed points y₁, …, y_{N} in terms of the old ones.\n• How much variance does the first principal component of the transformed points account for, compared with the first principal component of the original points?\n\nJustify your answer with mathematical arguments. (Marks not printed.)"
         }
       ],
       "steps": [
@@ -779,15 +1418,15 @@
         },
         {
           "label": "STEP 2 · New covariance",
-          "text": "S_y = (1/N)Σ Q(xᵢ − x̄)(xᵢ − x̄)ᵀQᵀ = **QS_xQᵀ**"
+          "text": "S_{y} = (1/N)Σ Q(xᵢ − x̄)(xᵢ − x̄)ᵀQᵀ = **QS_{x}Qᵀ**"
         },
         {
           "label": "STEP 3 · New eigenvectors",
-          "text": "S_y(Qbⱼ) = QS_xQᵀQbⱼ = QS_xbⱼ = λⱼ(Qbⱼ) ⇒ new PCs are **Qbⱼ**, same eigenvalues."
+          "text": "S_{y}(Qbⱼ) = QS_{x}QᵀQbⱼ = QS_{x}bⱼ = λⱼ(Qbⱼ) ⇒ new PCs are **Qbⱼ**, same eigenvalues."
         },
         {
           "label": "STEP 4 · Variance",
-          "text": "λ₁ unchanged and tr S_y = tr S_x ⇒ PC1 captures **the same amount and the same share**."
+          "text": "λ₁ unchanged and tr S_{y} = tr S_{x} ⇒ PC1 captures **the same amount and the same share**."
         },
         {
           "label": "Answers at a glance",
@@ -810,7 +1449,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(a) Every point (x₁, …, x_D) becomes (α₁x₁, …, α_Dx_D). Is it enough to scale each old eigenvector the same way? [5M] (b) Given the old covariance, can the new one be computed in O(D²)? [3M]"
+          "text": "(a) A data scientist works on N > 10000 mean-centred data points in D > 100 dimensions and obtains the top 10 principal components.\nHis manager says every data point (x₁, x₂, …, x_{D}) must be transformed to (α₁x₁, α₂x₂, …, α_{D}x_{D}), where α₁, …, α_{D} are fixed constants.\nThe data scientist believes he can simply change each eigenvector (b₁, b₂, …, b_{D}) to (α₁b₁, α₂b₂, …, α_{D}b_{D}) to get the new principal directions.\nIs he correct? Give a mathematical justification if so; otherwise explain why he is wrong. [5 Marks]\n\n(b) A data scientist has N points in D dimensions and has computed the covariance matrix for PCA.\nEach point (x₁, …, x_{D}) must now be transformed to (α₁x₁, …, α_{D}x_{D}) with fixed constants α₁, …, α_{D}.\nHe thinks he can compute the modified covariance matrix in only O(D²) time, given the old covariance matrix.\nIs he justified? If so, demonstrate the method; otherwise show why he is incorrect. [3 Marks]"
         }
       ],
       "steps": [
@@ -820,7 +1459,7 @@
         },
         {
           "label": "Notation",
-          "text": "R = diag(α₁, …, α_D); points as columns of X; SΛSᵀ = old covariance's eigendecomposition. Here αᵢ are scaling constants."
+          "text": "R = diag(α₁, …, α_{D}); points as columns of X; SΛSᵀ = old covariance's eigendecomposition. Here αᵢ are scaling constants."
         },
         {
           "label": "STEP 1 · (a) New covariance  [3M]",
@@ -855,7 +1494,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Data points belong to two classes. Is it always true that, after projecting onto PC1, the classes can be separated by a threshold? [2M]"
+          "text": "You have data points belonging to two classes.\n\nWill it always be true that, if the data is projected onto the first principal component, it can be classified into the two classes by a simple threshold?\nExplain why it is true, or give a counter-example if it is false. [2 Marks]"
         }
       ],
       "steps": [
@@ -892,7 +1531,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = diag(2, 4, 4); power method from x = (0, 0.5, 1). Which eigenvalue and eigenvector does it converge to? [2M] (`Lecture_13.pdf` p. 13: xₖ₊₁ = Sxₖ/‖Sxₖ‖)"
+          "text": "You are given\nA = [[2, 0, 0], [0, 4, 0], [0, 0, 4]]\nYou use an iterative technique (e.g. the power method) to get the eigenvector of the dominant eigenvalue, starting from x = [[0], [0.5], [1]].\n\nTo which eigenvalue and eigenvector will the algorithm likely converge? Give reasons for your answer. [2 Marks]\n\n(Power method, `Lecture_13.pdf` p. 13: xₖ₊₁ = Axₖ / ‖Axₖ‖)"
         }
       ],
       "steps": [
@@ -935,8 +1574,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "z = Bᵀ(x − μ);   x̃ = μ + Bz;   kept = Σ_{m≤M} λₘ / tr S;   average error = Σ_{m>M} λₘ",
-          "caption": "New point: standardise with the training μ and σ"
+          "text": "z = Bᵀ(x − μ);   x̃ = μ + Bz;   Var(zₘ) = λₘ;   kept = Σ_{m≤M} λₘ / tr S;   average error = Σ_{m>M} λₘ (1/N)",
+          "caption": "B = Q_{k} (Saurabh sir). Exam: centre, don't standardise unless asked"
         }
       ]
     },
@@ -969,7 +1608,7 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "λ_d = σ_d²/N;   X̃_M = U_MΣ_MV_Mᵀ;   ‖X − X̃_M‖₂ = σ_{M+1}",
+          "text": "λ_{d} = σ_{d}²/N;   X̃_{M} = U_{M}Σ_{M}V_{M}ᵀ;   ‖X − X̃_{M}‖₂ = σ_{M+1}",
           "caption": "`Lecture_13.pdf` p. 6–9"
         }
       ]
@@ -986,7 +1625,7 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "y = Qx + μ (QᵀQ = I) ⇒ S_y = QSQᵀ, PCs Qbⱼ, same λ;   scaling R ⇒ RSR, PCs change",
+          "text": "y = Qx + μ (QᵀQ = I) ⇒ S_{y} = QSQᵀ, PCs Qbⱼ, same λ;   scaling R ⇒ RSR, PCs change",
           "caption": "Power iteration: xₖ₊₁ = Sxₖ/‖Sxₖ‖ → top eigenvector"
         }
       ]
@@ -1001,7 +1640,7 @@
     {
       "tag": "Formula",
       "front": "Average reconstruction error of M components",
-      "back": "Sum of the dropped eigenvalues λ_{M+1} + … + λ_D"
+      "back": "Sum of the dropped eigenvalues λ_{M+1} + … + λ_{D}"
     },
     {
       "tag": "Trap",
@@ -1016,7 +1655,7 @@
     {
       "tag": "Formula",
       "front": "Eigenvalues from singular values",
-      "back": "λ_d = σ_d² / N"
+      "back": "λ_{d} = σ_{d}² / N"
     },
     {
       "tag": "Formula",
@@ -1122,12 +1761,12 @@
     },
     {
       "name": "SVD link",
-      "formula": "λ_d = σ_d²/N",
+      "formula": "λ_{d} = σ_{d}²/N",
       "note": "p. 6"
     },
     {
       "name": "Eckart–Young",
-      "formula": "X̃_M = U_MΣ_MV_Mᵀ; ‖X − X̃_M‖₂ = σ_{M+1}",
+      "formula": "X̃_{M} = U_{M}Σ_{M}V_{M}ᵀ; ‖X − X̃_{M}‖₂ = σ_{M+1}",
       "note": "p. 8–9"
     },
     {
@@ -1160,7 +1799,7 @@
           ],
           [
             "B, W",
-            "Q_k, V_M",
+            "Q_{k}, V_{M}",
             "matrix of the kept unit eigenvectors (columns)"
           ],
           [
@@ -1174,7 +1813,7 @@
             "rebuilt point"
           ],
           [
-            "σ_d",
+            "σ_{d}",
             "singular value",
             "of the data matrix X"
           ],

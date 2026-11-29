@@ -22,28 +22,28 @@
        "Q1",
        "Eigenvalues, P and D, singular values of B with BᵀB = A",
        "8 (5 Lecture 4 + 3 Lecture 5)",
-       "[Open →](#/sem1/aiml-zc416/ch05/f-eigen/0)"
+       "[Open →](#/sem1/aiml-zc416/ch05/f-eigen/1)"
       ],
       [
        "Sep 2025 regular",
        "Q2(a)",
        "Full SVD of a 3 × 2 matrix",
        "4",
-       "[Open →](#/sem1/aiml-zc416/ch05/f-svd/7)"
+       "[Open →](#/sem1/aiml-zc416/ch05/f-svd/8)"
       ],
       [
        "Previous batch (Apr 2023)",
        "Q4",
        "SVD when the columns are orthogonal",
-       "5",
-       "[Open →](#/sem1/aiml-zc416/ch05/f-svd/13)"
+       "~5 (not printed)",
+       "[Open →](#/sem1/aiml-zc416/ch05/f-svd/14)"
       ],
       [
        "2022 regular",
        "Q2(b)",
        "tr(AᵀA) = Σσ² (prove or disprove)",
        "4",
-       "[Open →](#/sem1/aiml-zc416/ch05/f-theory/18)"
+       "[Open →](#/sem1/aiml-zc416/ch05/f-theory/19)"
       ]
      ],
      "leftCols": 3
@@ -59,6 +59,12 @@
      "label": "What to expect",
      "color": "red",
      "text": "**The SVD by hand of a small matrix (2 × 2, 3 × 2 or 2 × 3)** is the main type. Second: diagonalise a 3 × 3 symmetric matrix with a repeated eigenvalue, then a one-line singular-value part. Must do: the 8 problems marked **Must do**, about 2¾ hours."
+    },
+    {
+     "type": "note",
+     "label": "Optional steps",
+     "color": "blue",
+     "text": "Lines marked *Optional check* and steps labelled **Optional ·** only verify your answer or show another route. They earn no marks: write them only if you have time."
     }
    ]
   },
@@ -84,7 +90,7 @@
       "**Orthogonal matrices only rotate.** Example [[cos θ, −sin θ], [sin θ, cos θ]]: det = cos²θ + sin²θ = 1, so areas do not change.",
       "**Symmetric A (spectral theorem):** eigenvalues are real and eigenvectors perpendicular ⇒ P is orthogonal ⇒ P⁻¹ = Pᵀ ⇒ **A = PDPᵀ**.",
       "**SVD for any shape:** AAᵀ and AᵀA are always symmetric, so they have perpendicular eigenvectors: **U from AAᵀ, V from AᵀA**, and they **share** the non-zero eigenvalues.",
-      "**His board example:** A = [[3, 2, 2], [2, 3, −2]] → AAᵀ = [[17, 8], [8, 17]] → λ = 25, 9 → σ = 5, 3. [Full solution →](#/sem1/aiml-zc416/ch05/f-svd/6)",
+      "**His board example:** A = [[3, 2, 2], [2, 3, −2]] → AAᵀ = [[17, 8], [8, 17]] → λ = 25, 9 → σ = 5, 3. [Full solution →](#/sem1/aiml-zc416/ch05/f-svd/7)",
       "**Use the smaller matrix:** \"Whatever is easier, AAᵀ or AᵀA, use that. Whatever reduces your calculation.\"",
       "**Σ:** same shape as A, biggest σ first, always positive. Column 1 of U and V goes with σ₁, column 2 with σ₂.",
       "**Third vector of V (3 × 3):** take the **cross product** of the first two. Or use vᵢ = Aᵀuᵢ/σᵢ for the first two.",
@@ -95,7 +101,7 @@
      "type": "note",
      "label": "One thing to say more carefully than in class",
      "color": "blue",
-     "text": "In answer to a question he said you cannot diagonalise when two eigenvalues are the same. That is only true when the repeated λ has **too few eigenvectors** (Sourabh P13). A repeated λ with enough eigenvectors is fine: [Feb 2026 Q1](#/sem1/aiml-zc416/ch05/f-eigen/0) (λ = 4 twice) and [Sourabh P12](#/sem1/aiml-zc416/ch05/f-eigen/1) are both diagonalisable. Write the eigenvector-count reason in the exam."
+     "text": "In answer to a question he said you cannot diagonalise when two eigenvalues are the same. That is only true when the repeated λ has **too few eigenvectors** (Sourabh P13). A repeated λ with enough eigenvectors is fine: [Feb 2026 Q1](#/sem1/aiml-zc416/ch05/f-eigen/1) (λ = 4 twice) and [Sourabh P12](#/sem1/aiml-zc416/ch05/f-eigen/2) are both diagonalisable. Write the eigenvector-count reason in the exam."
     }
    ]
   },
@@ -191,14 +197,171 @@
      ]
     },
     {
+     "type": "widget",
+     "widget": "plot-figure",
+     "config": {
+      "title": "Sourabh P14: A stretches its eigenvectors, nothing else",
+      "height": 300,
+      "equal": true,
+      "xlim": [
+       -6.5,
+       6.5
+      ],
+      "ylim": [
+       -4,
+       4
+      ],
+      "xlabel": "x₁",
+      "ylabel": "x₂",
+      "caption": "Dashed: the unit circle. Solid: where A = [[5, 2], [2, 2]] sends it. The eigenvectors q₁ = (2, 1)/√5 and q₂ = (−1, 2)/√5 keep their direction and are only stretched, by λ₁ = 6 and λ₂ = 1. That is A = QΛQᵀ: rotate to the q-axes, stretch by λ, rotate back.",
+      "series": [
+       {
+        "px": "1*cos(t)",
+        "py": "1*sin(t)",
+        "kind": "line",
+        "color": "blue",
+        "width": 1.6,
+        "dash": [
+         4,
+         4
+        ]
+       },
+       {
+        "px": "5*cos(t)+2*sin(t)",
+        "py": "2*cos(t)+2*sin(t)",
+        "kind": "line",
+        "color": "white",
+        "width": 2.2
+       },
+       {
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          5.3666,
+          2.6833
+         ]
+        ],
+        "kind": "line",
+        "color": "yellow",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          5.3666,
+          2.6833
+         ],
+         [
+          5.1725,
+          2.3906
+         ]
+        ],
+        "kind": "line",
+        "color": "yellow",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          5.3666,
+          2.6833
+         ],
+         [
+          5.0159,
+          2.7036
+         ]
+        ],
+        "kind": "line",
+        "color": "yellow",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          -0.4472,
+          0.8944
+         ]
+        ],
+        "kind": "line",
+        "color": "orange",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          -0.4472,
+          0.8944
+         ],
+         [
+          -0.2381,
+          0.7558
+         ]
+        ],
+        "kind": "line",
+        "color": "orange",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          -0.4472,
+          0.8944
+         ],
+         [
+          -0.4617,
+          0.644
+         ]
+        ],
+        "kind": "line",
+        "color": "orange",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          5.3666,
+          2.6833
+         ]
+        ],
+        "kind": "text",
+        "text": "Aq₁ = 6q₁",
+        "color": "yellow",
+        "dx": 8,
+        "dy": -10
+       },
+       {
+        "points": [
+         [
+          -0.4472,
+          0.8944
+         ]
+        ],
+        "kind": "text",
+        "text": "Aq₂ = 1·q₂",
+        "color": "orange",
+        "dx": -8,
+        "dy": -12,
+        "align": "right"
+       }
+      ]
+     }
+    },
+    {
      "type": "h",
      "text": "Fastest path (about 50 min)"
     },
     {
      "type": "steps",
      "items": [
-      "**Do:** [Feb 2026 Q1](#/sem1/aiml-zc416/ch05/f-eigen/0), then [Sourabh P12](#/sem1/aiml-zc416/ch05/f-eigen/1).",
-      "**Do:** [Sourabh P14](#/sem1/aiml-zc416/ch05/f-eigen/2) for powers and the inverse."
+      "**Do:** [Feb 2026 Q1](#/sem1/aiml-zc416/ch05/f-eigen/1), then [Sourabh P12](#/sem1/aiml-zc416/ch05/f-eigen/2).",
+      "**Do:** [Sourabh P14](#/sem1/aiml-zc416/ch05/f-eigen/3) for powers and the inverse."
      ]
     }
    ]
@@ -288,15 +451,262 @@
      "text": "When two of the three vectors are known, the third is **a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁)**, divided by its length. It is perpendicular to both automatically. Solving \"⊥ to both\" by equations gives the same vector (up to sign)."
     },
     {
+     "type": "widget",
+     "widget": "plot-figure",
+     "config": {
+      "title": "Sourabh P15: SVD = rotate (Vᵀ), stretch (Σ), rotate (U)",
+      "height": 310,
+      "equal": true,
+      "xlim": [
+       -7,
+       7
+      ],
+      "ylim": [
+       -7,
+       7
+      ],
+      "xlabel": "x₁",
+      "ylabel": "x₂",
+      "caption": "A = [[3, 0], [4, 5]] sends the unit circle (dashed) to an ellipse. The right singular vectors v₁ = (1, 1)/√2, v₂ = (−1, 1)/√2 (orange, on the circle) land on the ellipse's axes: Av₁ = σ₁u₁ with σ₁ = √45 ≈ 6.71, Av₂ = σ₂u₂ with σ₂ = √5 ≈ 2.24. σ₁ is the longest stretch: ‖A‖₂ = σ₁.",
+      "series": [
+       {
+        "px": "1*cos(t)",
+        "py": "1*sin(t)",
+        "kind": "line",
+        "color": "blue",
+        "width": 1.6,
+        "dash": [
+         4,
+         4
+        ]
+       },
+       {
+        "px": "3*cos(t)",
+        "py": "4*cos(t)+5*sin(t)",
+        "kind": "line",
+        "color": "white",
+        "width": 2.2
+       },
+       {
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          0.7071,
+          0.7071
+         ]
+        ],
+        "kind": "line",
+        "color": "orange",
+        "width": 2
+       },
+       {
+        "points": [
+         [
+          0.7071,
+          0.7071
+         ],
+         [
+          0.6417,
+          0.4649
+         ]
+        ],
+        "kind": "line",
+        "color": "orange",
+        "width": 2
+       },
+       {
+        "points": [
+         [
+          0.7071,
+          0.7071
+         ],
+         [
+          0.4649,
+          0.6417
+         ]
+        ],
+        "kind": "line",
+        "color": "orange",
+        "width": 2
+       },
+       {
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          -0.7071,
+          0.7071
+         ]
+        ],
+        "kind": "line",
+        "color": "orange",
+        "width": 2
+       },
+       {
+        "points": [
+         [
+          -0.7071,
+          0.7071
+         ],
+         [
+          -0.4649,
+          0.6417
+         ]
+        ],
+        "kind": "line",
+        "color": "orange",
+        "width": 2
+       },
+       {
+        "points": [
+         [
+          -0.7071,
+          0.7071
+         ],
+         [
+          -0.6417,
+          0.4649
+         ]
+        ],
+        "kind": "line",
+        "color": "orange",
+        "width": 2
+       },
+       {
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          2.1213,
+          6.364
+         ]
+        ],
+        "kind": "line",
+        "color": "yellow",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          2.1213,
+          6.364
+         ],
+         [
+          2.191,
+          6.0197
+         ]
+        ],
+        "kind": "line",
+        "color": "yellow",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          2.1213,
+          6.364
+         ],
+         [
+          1.859,
+          6.1304
+         ]
+        ],
+        "kind": "line",
+        "color": "yellow",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          -2.1213,
+          0.7071
+         ]
+        ],
+        "kind": "line",
+        "color": "green",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          -2.1213,
+          0.7071
+         ],
+         [
+          -1.7771,
+          0.7768
+         ]
+        ],
+        "kind": "line",
+        "color": "green",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          -2.1213,
+          0.7071
+         ],
+         [
+          -1.8878,
+          0.4448
+         ]
+        ],
+        "kind": "line",
+        "color": "green",
+        "width": 2.6
+       },
+       {
+        "points": [
+         [
+          2.1213,
+          6.364
+         ]
+        ],
+        "kind": "text",
+        "text": "σ₁u₁ = Av₁",
+        "color": "yellow",
+        "dx": 10,
+        "dy": 0
+       },
+       {
+        "points": [
+         [
+          -2.1213,
+          0.7071
+         ]
+        ],
+        "kind": "text",
+        "text": "σ₂u₂ = Av₂",
+        "color": "green",
+        "dx": -10,
+        "dy": -12,
+        "align": "right"
+       }
+      ]
+     }
+    },
+    {
      "type": "h",
      "text": "Fastest path (about 75 min)"
     },
     {
      "type": "steps",
      "items": [
-      "**Do first:** [Saurabh sir's class example](#/sem1/aiml-zc416/ch05/f-svd/6) (2 × 3, the one he solved on the board).",
-      "**Do:** [Sourabh P15](#/sem1/aiml-zc416/ch05/f-svd/8) (2 × 2), then [Sep 2025 Q2(a)](#/sem1/aiml-zc416/ch05/f-svd/7) (3 × 2).",
-      "**Do:** [Sourabh P16](#/sem1/aiml-zc416/ch05/f-svd/9) (2 × 3, start from AAᵀ)."
+      "**Do first:** [Saurabh sir's class example](#/sem1/aiml-zc416/ch05/f-svd/7) (2 × 3, the one he solved on the board).",
+      "**Do:** [Sourabh P15](#/sem1/aiml-zc416/ch05/f-svd/9) (2 × 2), then [Sep 2025 Q2(a)](#/sem1/aiml-zc416/ch05/f-svd/8) (3 × 2).",
+      "**Do:** [Sourabh P16](#/sem1/aiml-zc416/ch05/f-svd/10) (2 × 3, start from AAᵀ)."
      ]
     }
    ]
@@ -358,13 +768,105 @@
      ]
     },
     {
+     "type": "widget",
+     "widget": "plot-figure",
+     "config": {
+      "title": "Sourabh P17: rank-1 keeps σ₁², drops σ₂²",
+      "height": 240,
+      "xlim": [
+       0.3,
+       2.7
+      ],
+      "ylim": [
+       0,
+       5
+      ],
+      "ylabel": "σ²",
+      "caption": "A = [[1, 1], [1, 1], [1, −1]] has σ₁ = 2, σ₂ = √2. The squared Frobenius norm is σ₁² + σ₂² = 4 + 2 = 6. The best rank-1 approximation A₁ = σ₁u₁v₁ᵀ keeps 4/6 ≈ 66.7%. Its errors use only what was dropped: ‖A − A₁‖₂ = σ₂ = √2 and the Frobenius error = √(σ₂²) = √2.",
+      "series": [
+       {
+        "points": [
+         [
+          0.7,
+          0
+         ],
+         [
+          1.3,
+          0
+         ],
+         [
+          1.3,
+          4
+         ],
+         [
+          0.7,
+          4
+         ]
+        ],
+        "kind": "fill",
+        "color": "yellow",
+        "alpha": 0.55
+       },
+       {
+        "points": [
+         [
+          1.7,
+          0
+         ],
+         [
+          2.3,
+          0
+         ],
+         [
+          2.3,
+          2
+         ],
+         [
+          1.7,
+          2
+         ]
+        ],
+        "kind": "fill",
+        "color": "pink",
+        "alpha": 0.35
+       },
+       {
+        "points": [
+         [
+          1,
+          4.3
+         ]
+        ],
+        "kind": "text",
+        "text": "σ₁² = 4 kept",
+        "color": "white",
+        "dx": 0,
+        "align": "center"
+       },
+       {
+        "points": [
+         [
+          2,
+          2.3
+         ]
+        ],
+        "kind": "text",
+        "text": "σ₂² = 2 dropped",
+        "color": "pink",
+        "dx": 0,
+        "align": "center"
+       }
+      ]
+     }
+    },
+    {
      "type": "h",
      "text": "Fastest path (about 20 min)"
     },
     {
      "type": "steps",
      "items": [
-      "**Do:** [Sourabh P17](#/sem1/aiml-zc416/ch05/f-lowrank/14)."
+      "**Do:** [Sourabh P17](#/sem1/aiml-zc416/ch05/f-lowrank/15)."
      ]
     }
    ]
@@ -417,6 +919,210 @@
       "**Why every matrix has an SVD:** AᵀA is always symmetric, so it always has perpendicular eigenvectors.",
       "**PCA link:** centred data X̂ = UΣVᵀ ⇒ S = (1/N)X̂ᵀX̂ = V(Σ²/N)Vᵀ: the columns of V are the PCs and **λ = σ²/N**. For a PCA numerical, still use det(S − λI) ([Lecture 12](#/sem1/aiml-zc416/ch12/lesson/4))."
      ]
+    },
+    {
+     "type": "widget",
+     "widget": "plot-figure",
+     "config": {
+      "title": "Sheet Problem 17: symmetric A, σ = |λ|",
+      "height": 240,
+      "xlim": [
+       0.2,
+       4.8
+      ],
+      "ylim": [
+       -1.6,
+       3.8
+      ],
+      "caption": "A = [[1, 2], [2, 1]] has eigenvalues 3 and −1, but singular values 3 and 1: singular values are never negative. For a symmetric matrix σᵢ = |λᵢ|, U and V share the eigenvectors, and the sign of the −1 moves into U (u₂ = −v₂).",
+      "series": [
+       {
+        "points": [
+         [
+          0.2,
+          0
+         ],
+         [
+          4.8,
+          0
+         ]
+        ],
+        "kind": "line",
+        "color": "faint",
+        "width": 1.4
+       },
+       {
+        "points": [
+         [
+          0.7,
+          0
+         ],
+         [
+          1.3,
+          0
+         ],
+         [
+          1.3,
+          3
+         ],
+         [
+          0.7,
+          3
+         ]
+        ],
+        "kind": "fill",
+        "color": "blue",
+        "alpha": 0.55
+       },
+       {
+        "points": [
+         [
+          1.5,
+          0
+         ],
+         [
+          2.1,
+          0
+         ],
+         [
+          2.1,
+          -1
+         ],
+         [
+          1.5,
+          -1
+         ]
+        ],
+        "kind": "fill",
+        "color": "pink",
+        "alpha": 0.55
+       },
+       {
+        "points": [
+         [
+          2.9,
+          0
+         ],
+         [
+          3.5,
+          0
+         ],
+         [
+          3.5,
+          3
+         ],
+         [
+          2.9,
+          3
+         ]
+        ],
+        "kind": "fill",
+        "color": "yellow",
+        "alpha": 0.55
+       },
+       {
+        "points": [
+         [
+          3.7,
+          0
+         ],
+         [
+          4.3,
+          0
+         ],
+         [
+          4.3,
+          1
+         ],
+         [
+          3.7,
+          1
+         ]
+        ],
+        "kind": "fill",
+        "color": "yellow",
+        "alpha": 0.55
+       },
+       {
+        "points": [
+         [
+          1.4,
+          -1.35
+         ]
+        ],
+        "kind": "text",
+        "text": "eigenvalues λ",
+        "color": "white",
+        "dx": 0,
+        "align": "center"
+       },
+       {
+        "points": [
+         [
+          3.6,
+          -1.35
+         ]
+        ],
+        "kind": "text",
+        "text": "singular values σ",
+        "color": "white",
+        "dx": 0,
+        "align": "center"
+       },
+       {
+        "points": [
+         [
+          1,
+          3.25
+         ]
+        ],
+        "kind": "text",
+        "text": "3",
+        "color": "white",
+        "dx": 0,
+        "align": "center"
+       },
+       {
+        "points": [
+         [
+          1.8,
+          -0.75
+         ]
+        ],
+        "kind": "text",
+        "text": "−1",
+        "color": "white",
+        "dx": 0,
+        "align": "center"
+       },
+       {
+        "points": [
+         [
+          3.2,
+          3.25
+         ]
+        ],
+        "kind": "text",
+        "text": "3",
+        "color": "white",
+        "dx": 0,
+        "align": "center"
+       },
+       {
+        "points": [
+         [
+          4,
+          1.25
+         ]
+        ],
+        "kind": "text",
+        "text": "1",
+        "color": "white",
+        "dx": 0,
+        "align": "center"
+       }
+      ]
+     }
     }
    ]
   }
@@ -432,7 +1138,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [[3, 1, 0], [1, 3, 0], [0, 0, 4]].\n(a) Find all eigenvalues and eigenvectors. [5M]\n(b) Find a diagonal D and an invertible P with AP = PD. [2M]\n(c) An upper-triangular B satisfies BᵀB = A. Find the singular values of B. [1M]"
+     "text": "Consider the matrix\nA = [[3, 1, 0], [1, 3, 0], [0, 0, 4]]\n\n(a) Find all eigenvalues and eigenvectors of A. [5M]\n(b) Using (a), find a diagonal matrix D and an invertible matrix P such that AP = PD. [2M]\n(c) Find the singular values of the matrix\nB = [[√3, 1/√3, 0], [0, √(8/3), 0], [0, 0, 2]]. [1M]"
     }
    ],
    "steps": [
@@ -442,11 +1148,11 @@
     },
     {
      "label": "Plan of attack",
-     "text": "Row 3 has two zeros: expand det(A − λI) along it. Solve (A − λI)v = 0 for each λ. Put the eigenvectors in P **in the same order** as the λ in D. For (c) you never need B itself."
+     "text": "Row 3 has two zeros: expand det(A − λI) along it. Solve (A − λI)v = 0 for each λ. Put the eigenvectors in P **in the same order** as the λ in D. For (c), work out BᵀB: it comes out equal to A, so the eigenvalues from (a) finish it."
     },
     {
      "label": "STEP 1 · (a) Eigenvalues  [2M]",
-     "text": "Formula: **det(A − λI) = 0**\nA − λI = [[3 − λ, 1, 0], [1, 3 − λ, 0], [0, 0, 4 − λ]]\nExpand along row 3 (two zeros): det = (4 − λ)·[(3 − λ)(3 − λ) − 1·1]\n    = (4 − λ)[(3 − λ)² − 1]\n    = (4 − λ)(λ² − 6λ + 8)\n    = (4 − λ)(λ − 2)(λ − 4) = 0\n**λ = 2, 4, 4** (4 is repeated)\nCheck: 2 + 4 + 4 = 10 = tr A = 3 + 3 + 4 ✓;  2·4·4 = 32 = det A = 4·(9 − 1) ✓"
+     "text": "Formula: **det(A − λI) = 0**\nA − λI = [[3 − λ, 1, 0], [1, 3 − λ, 0], [0, 0, 4 − λ]]\nExpand along row 3 (two zeros): det = (4 − λ)·[(3 − λ)(3 − λ) − 1·1]\n    = (4 − λ)[(3 − λ)² − 1]\n    = (4 − λ)(λ² − 6λ + 8)\n    = (4 − λ)(λ − 2)(λ − 4) = 0\n**λ = 2, 4, 4** (4 is repeated)\n*Optional check:* 2 + 4 + 4 = 10 = tr A = 3 + 3 + 4 ✓;  2·4·4 = 32 = det A = 4·(9 − 1) ✓"
     },
     {
      "label": "STEP 2 · (a) λ = 2  [1.5M]",
@@ -458,11 +1164,11 @@
     },
     {
      "label": "STEP 4 · (b) P and D  [2M]",
-     "text": "Eigenvectors as the columns of P, eigenvalues on D **in the same order**:\nP = [[1, 1, 0], [−1, 1, 0], [0, 0, 1]],   D = [[2, 0, 0], [0, 4, 0], [0, 0, 4]]\nCheck column 1: A·(1, −1, 0) = (3 − 1, 1 − 3, 0) = (2, −2, 0) = 2·(1, −1, 0) ✓\nP is invertible: three independent columns (det P = 1·1 − 1·(−1) = 2 ≠ 0)."
+     "text": "Eigenvectors as the columns of P, eigenvalues on D **in the same order**:\nP = [[1, 1, 0], [−1, 1, 0], [0, 0, 1]],   D = [[2, 0, 0], [0, 4, 0], [0, 0, 4]]\n*Optional check:* column 1: A·(1, −1, 0) = (3 − 1, 1 − 3, 0) = (2, −2, 0) = 2·(1, −1, 0) ✓\nP is invertible: three independent columns (det P = 1·1 − 1·(−1) = 2 ≠ 0)."
     },
     {
      "label": "STEP 5 · (c) Singular values of B  [1M]",
-     "text": "Formula: **σᵢ(B) = √(eigenvalues of BᵀB)**\nBᵀB = A, whose eigenvalues are 4, 4, 2\nσ = √4, √4, √2 = **2, 2, √2**"
+     "text": "**What B is:** a second matrix **printed in the question**. It is upper-triangular (only zeros below the diagonal). You do not find B; you are given it.\nFormula: **σᵢ(B) = √(eigenvalues of BᵀB)**\nBᵀ = [[√3, 0, 0], [1/√3, √(8/3), 0], [0, 0, 2]]\nBᵀB, row of Bᵀ × column of B:\n(1, 1): √3·√3 + 0 + 0 = 3\n(1, 2): √3·(1/√3) + 0 + 0 = 1   (and (2, 1) = 1, BᵀB is symmetric)\n(2, 2): (1/√3)·(1/√3) + √(8/3)·√(8/3) + 0 = 1/3 + 8/3 = 3\n(3, 3): 0 + 0 + 2·2 = 4;   all other entries are 0\nBᵀB = [[3, 1, 0], [1, 3, 0], [0, 0, 4]] = **A**\nSo the eigenvalues of BᵀB are the ones from (a): 4, 4, 2\nσ = √4, √4, √2 = **2, 2, √2**\nWhy the paper built B like this: A = BᵀB is the Cholesky factorisation of A (Lecture 4), so part (c) reuses part (a)."
     },
     {
      "label": "Answers at a glance",
@@ -470,7 +1176,7 @@
     },
     {
      "label": "Where marks are lost",
-     "text": "• Giving only **one** eigenvector for λ = 4: it has two free variables.\n• Writing P's columns in a different order from D's diagonal.\n• (c) Answering 4, 4, 2: those are σ², not σ."
+     "text": "• Giving only **one** eigenvector for λ = 4: it has two free variables.\n• Writing P's columns in a different order from D's diagonal.\n• (c) Answering 4, 4, 2: those are σ², not σ.\n• (c) Giving B's diagonal entries (√3, √(8/3), 2): those are B's **eigenvalues**, not its singular values."
     }
    ],
    "answer": "λ = 2, 4, 4; P = [[1, 1, 0], [−1, 1, 0], [0, 0, 1]], D = diag(2, 4, 4); σ(B) = 2, 2, √2.",
@@ -486,7 +1192,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [[2, 0, 1], [0, 3, 0], [1, 0, 2]].\n(a) Find all eigenvalues and a basis of each eigenspace.\n(b) Find an invertible P and diagonal D with AP = PD. Is A orthogonally diagonalisable?\n(c) Using the eigenvalues only, find det(A), trace(A) and the eigenvalues of A² − 2A.\n(d) Find the singular values of A.\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+     "text": "A = [[2, 0, 1], [0, 3, 0], [1, 0, 2]]\n\n(a) Find all eigenvalues and a basis of each eigenspace.\n(b) Find an invertible P and diagonal D with AP = PD. Is A orthogonally diagonalisable?\n(c) Using the eigenvalues only, find det(A), trace(A) and the eigenvalues of A² − 2A.\n(d) Find the singular values of A.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 12)"
     }
    ],
    "steps": [
@@ -500,7 +1206,7 @@
     },
     {
      "label": "STEP 1 · (a) Eigenvalues",
-     "text": "Formula: **det(A − λI) = 0**\nA − λI = [[2 − λ, 0, 1], [0, 3 − λ, 0], [1, 0, 2 − λ]]\nExpand along row 2: det = (3 − λ)·[(2 − λ)(2 − λ) − 1·1]\n    = (3 − λ)[(2 − λ)² − 1]\n(2 − λ)² = 1 ⇒ 2 − λ = ±1 ⇒ λ = 1 or 3\n**λ = 1, 3, 3**\nCheck: 1 + 3 + 3 = 7 = 2 + 3 + 2 ✓"
+     "text": "Formula: **det(A − λI) = 0**\nA − λI = [[2 − λ, 0, 1], [0, 3 − λ, 0], [1, 0, 2 − λ]]\nExpand along row 2: det = (3 − λ)·[(2 − λ)(2 − λ) − 1·1]\n    = (3 − λ)[(2 − λ)² − 1]\n(2 − λ)² = 1 ⇒ 2 − λ = ±1 ⇒ λ = 1 or 3\n**λ = 1, 3, 3**\n*Optional check:* 1 + 3 + 3 = 7 = 2 + 3 + 2 ✓"
     },
     {
      "label": "STEP 2 · (a) Eigenvectors",
@@ -540,7 +1246,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [[5, 2], [2, 2]].\n(a) Find the eigenvalues and orthonormal eigenvectors of A.\n(b) Write the spectral decomposition A = λ₁q₁q₁ᵀ + λ₂q₂q₂ᵀ with both rank-one matrices written out.\n(c) Use it to compute A⁻¹ and A³.\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+     "text": "A = [[5, 2], [2, 2]]\n\n(a) Find the eigenvalues and orthonormal eigenvectors of A.\n(b) Write the spectral decomposition A = λ₁q₁q₁ᵀ + λ₂q₂q₂ᵀ with both rank-one matrices written out.\n(c) Use it to compute A⁻¹ and A³.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 14)"
     }
    ],
    "steps": [
@@ -558,19 +1264,19 @@
     },
     {
      "label": "STEP 2 · (a) Unit eigenvectors",
-     "text": "Formula: **(A − λI)v = 0**\n**λ = 6:** A − 6I = [[−1, 2], [2, −4]] ⇒ −v₁ + 2v₂ = 0 ⇒ v₁ = 2v₂ ⇒ (2, 1), length √5 ⇒ **q₁ = (2, 1)/√5**\n**λ = 1:** A − I = [[4, 2], [2, 1]] ⇒ 4v₁ + 2v₂ = 0 ⇒ v₂ = −2v₁ ⇒ (1, −2), length √5 ⇒ **q₂ = (1, −2)/√5**\nCheck q₁·q₂ = (2 − 2)/5 = 0 ✓"
+     "text": "Formula: **(A − λI)v = 0**\n**λ = 6:** A − 6I = [[−1, 2], [2, −4]] ⇒ −v₁ + 2v₂ = 0 ⇒ v₁ = 2v₂ ⇒ (2, 1), length √5 ⇒ **q₁ = (2, 1)/√5**\n**λ = 1:** A − I = [[4, 2], [2, 1]] ⇒ 4v₁ + 2v₂ = 0 ⇒ v₂ = −2v₁ ⇒ (1, −2), length √5 ⇒ **q₂ = (1, −2)/√5**\n*Optional check:* q₁·q₂ = (2 − 2)/5 = 0 ✓"
     },
     {
      "label": "STEP 3 · (b) The two projections",
-     "text": "q₁q₁ᵀ = (1/5)·(2, 1)ᵀ(2, 1) = (1/5)[[4, 2], [2, 1]]\nq₂q₂ᵀ = (1/5)·(1, −2)ᵀ(1, −2) = (1/5)[[1, −2], [−2, 4]]\nA = 6·(1/5)[[4, 2], [2, 1]] + 1·(1/5)[[1, −2], [−2, 4]]\n  = (1/5)[[24 + 1, 12 − 2], [12 − 2, 6 + 4]] = (1/5)[[25, 10], [10, 10]] = [[5, 2], [2, 2]] ✓"
+     "text": "**Rule:** q qᵀ = column × row = a 2 × 2 matrix. Entry (i, j) = (entry i of q) × (entry j of q).\n\n**q₁q₁ᵀ**, with q₁ = (1/√5)·(2, 1):\nq₁q₁ᵀ = (1/√5)(1/√5) · [[2], [1]] · [[2, 1]]\n      = (1/5) · [[2·2, 2·1], [1·2, 1·1]]\n      = **(1/5) · [[4, 2], [2, 1]]**\n\n**q₂q₂ᵀ**, with q₂ = (1/√5)·(1, −2):\nq₂q₂ᵀ = (1/5) · [[1], [−2]] · [[1, −2]]\n      = (1/5) · [[1·1, 1·(−2)], [(−2)·1, (−2)·(−2)]]\n      = **(1/5) · [[1, −2], [−2, 4]]**\n\n**Add them, each times its λ:**\nA = λ₁ · q₁q₁ᵀ + λ₂ · q₂q₂ᵀ\n  = 6 · (1/5)[[4, 2], [2, 1]] + 1 · (1/5)[[1, −2], [−2, 4]]\n  = (1/5)[[24, 12], [12, 6]] + (1/5)[[1, −2], [−2, 4]]\n  = (1/5)[[25, 10], [10, 10]]\n  = [[5, 2], [2, 2]] ✓ (the original A)"
     },
     {
      "label": "STEP 4 · (c) A⁻¹ (k = −1)",
-     "text": "A⁻¹ = (1/6)q₁q₁ᵀ + (1/1)q₂q₂ᵀ\n  = (1/5)[[4/6 + 1, 2/6 − 2], [2/6 − 2, 1/6 + 4]] = (1/5)[[5/3, −5/3], [−5/3, 25/6]]\n  = **[[1/3, −1/3], [−1/3, 5/6]]**\nCheck row 1 of A·A⁻¹: 5·(1/3) + 2·(−1/3) = 1;  5·(−1/3) + 2·(5/6) = 0 ✓"
+     "text": "**Rule:** same projections, eigenvalues raised to the power −1 (so 6 → 1/6, 1 → 1).\n\nA⁻¹ = (1/6) · q₁q₁ᵀ + 1 · q₂q₂ᵀ\n    = (1/6) · (1/5)[[4, 2], [2, 1]] + (1/5)[[1, −2], [−2, 4]]\n    = (1/5)[[4/6, 2/6], [2/6, 1/6]] + (1/5)[[1, −2], [−2, 4]]\n    = (1/5)[[4/6 + 1, 2/6 − 2], [2/6 − 2, 1/6 + 4]]\n    = (1/5)[[5/3, −5/3], [−5/3, 25/6]]\n    = **[[1/3, −1/3], [−1/3, 5/6]]**\n\n*Optional check:* row 1 of A·A⁻¹ = (5·(1/3) + 2·(−1/3),  5·(−1/3) + 2·(5/6)) = (1, 0) ✓"
     },
     {
      "label": "STEP 5 · (c) A³ (k = 3)",
-     "text": "A³ = 6³q₁q₁ᵀ + 1³q₂q₂ᵀ = 216·(1/5)[[4, 2], [2, 1]] + (1/5)[[1, −2], [−2, 4]]\n  = (1/5)[[864 + 1, 432 − 2], [432 − 2, 216 + 4]] = (1/5)[[865, 430], [430, 220]]\n  = **[[173, 86], [86, 44]]**"
+     "text": "**Rule:** same projections, eigenvalues cubed (6³ = 216, 1³ = 1).\n\nA³ = 216 · q₁q₁ᵀ + 1 · q₂q₂ᵀ\n   = 216 · (1/5)[[4, 2], [2, 1]] + (1/5)[[1, −2], [−2, 4]]\n   = (1/5)[[864, 432], [432, 216]] + (1/5)[[1, −2], [−2, 4]]\n   = (1/5)[[865, 430], [430, 220]]\n   = **[[173, 86], [86, 44]]**"
     },
     {
      "label": "Answers at a glance",
@@ -594,7 +1300,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [[1, 4], [2, 3]] (not symmetric).\n(a) Find P and D with A = PDP⁻¹, and P⁻¹.\n(b) Use the decomposition to find A³.\n(`Lecture_5.pdf` p. 5 and the Lecture 5 Companion, Part 2)"
+     "text": "A = [[1, 4], [2, 3]]  (not symmetric)\n\n(a) Find P and D with A = PDP⁻¹, and P⁻¹.\n(b) Use the decomposition to find A³.\n\n(`Lecture_5.pdf` p. 5 and the Lecture 5 Companion, Part 2)"
     }
    ],
    "steps": [
@@ -640,7 +1346,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "Using diagonalisation, find a closed form for Aⁿ and evaluate A⁴, where A = [[2, −1], [−1, 2]].\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 10, 4 marks)"
+     "text": "Using diagonalisation, derive a closed form for Aⁿ and evaluate A⁴, where\nA = [[2, −1], [−1, 2]]\n\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 10, 4 marks)"
     }
    ],
    "steps": [
@@ -654,7 +1360,7 @@
     },
     {
      "label": "STEP 3 · n = 4",
-     "text": "3⁴ = 81 ⇒ A⁴ = (1/2)[[82, −80], [−80, 82]] = **[[41, −40], [−40, 41]]**\nCheck n = 1: (1/2)[[4, −2], [−2, 4]] = A ✓"
+     "text": "3⁴ = 81 ⇒ A⁴ = (1/2)[[82, −80], [−80, 82]] = **[[41, −40], [−40, 41]]**\n*Optional check:* n = 1: (1/2)[[4, −2], [−2, 4]] = A ✓"
     },
     {
      "label": "Answers at a glance",
@@ -674,7 +1380,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [[2, 1, 0], [0, 2, 0], [0, 0, 3]].\n(a) Write the eigenvalues with their algebraic multiplicities.\n(b) Find each eigenspace, its basis and its dimension (geometric multiplicity).\n(c) Is A diagonalisable? Give the reason in one line.\n(d) Are the columns of A independent? Find det(A) and the eigenvalues of A⁻¹.\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+     "text": "A = [[2, 1, 0], [0, 2, 0], [0, 0, 3]]\n\n(a) Write the eigenvalues with their algebraic multiplicities.\n(b) Find each eigenspace, its basis and its dimension (geometric multiplicity).\n(c) Is A diagonalisable? Give the reason in one line.\n(d) Are the columns of A independent? Find det(A) and the eigenvalues of A⁻¹.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 13)"
     }
    ],
    "steps": [
@@ -716,7 +1422,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "Find the singular value decomposition A = UΣVᵀ of A = [[3, 2, 2], [2, 3, −2]].\n(The example Saurabh sir solved on the board in the 5 Sep lecture. He said: \"Do practice these questions because this is one of the most important problems that you will be facing in exam.\")"
+     "text": "Find the singular value decomposition A = UΣVᵀ of\nA = [[3, 2, 2], [2, 3, −2]]\n\n(The example Saurabh sir solved on the board in the 5 Sep lecture. He said: \"Do practice these questions because this is one of the most important problems that you will be facing in exam.\")"
     }
    ],
    "steps": [
@@ -730,7 +1436,7 @@
     },
     {
      "label": "Notation",
-     "text": "His symbols: B = AAᵀ (the matrix whose eigenvalues we find), σ = singular values, U = left, V = right singular vectors."
+     "text": "His symbols: **B = AAᵀ** in this problem only (the matrix whose eigenvalues we find; not the B of Feb 2026 Q1), σ = singular values, U = left, V = right singular vectors.\n**Every vector here is a column** (n × 1). They are written standing up, e.g. u₁ = (1/√2)·[[1], [1]]. A row appears only as a transpose, e.g. v₁ᵀ."
     },
     {
      "label": "STEP 1 · B = AAᵀ (row × row of A)",
@@ -746,27 +1452,27 @@
     },
     {
      "label": "STEP 4 · U: eigenvectors of B",
-     "text": "Formula: **(B − λI)u = 0**, u = (x, y)\n**λ = 25:** B − 25I = [[−8, 8], [8, −8]] ⇒ −8x + 8y = 0 ⇒ x = y ⇒ (1, 1), length √2 ⇒ **u₁ = (1, 1)/√2**\n**λ = 9:** B − 9I = [[8, 8], [8, 8]] ⇒ 8x + 8y = 0 ⇒ x = −y ⇒ (−1, 1) ⇒ **u₂ = (−1, 1)/√2**\nColumn order follows Σ: column 1 goes with 5, column 2 with 3.\nU = [[1/√2, −1/√2], [1/√2, 1/√2]]"
+     "text": "Formula: **(B − λI)u = 0**, with u = [[x], [y]] (a column)\n\n**λ = 25:** B − 25I = [[−8, 8], [8, −8]]\n[[−8, 8], [8, −8]] · [[x], [y]] = [[0], [0]] ⇒ −8x + 8y = 0 ⇒ x = y\nTake y = 1: [[1], [1]], length √(1² + 1²) = √2 ⇒ **u₁ = (1/√2) · [[1], [1]]**\n\n**λ = 9:** B − 9I = [[8, 8], [8, 8]]\n[[8, 8], [8, 8]] · [[x], [y]] = [[0], [0]] ⇒ 8x + 8y = 0 ⇒ x = −y\nTake y = 1: [[−1], [1]], length √2 ⇒ **u₂ = (1/√2) · [[−1], [1]]**\n\nPut the columns side by side, in the same order as Σ (column 1 goes with 5, column 2 with 3):\n**U = [u₁  u₂] = [[1/√2, −1/√2], [1/√2, 1/√2]]**"
     },
     {
      "label": "STEP 5 · v₁ and v₂ from vᵢ = Aᵀuᵢ/σᵢ",
-     "text": "Why: A = UΣVᵀ ⇒ Aᵀ = VΣᵀUᵀ ⇒ Aᵀuᵢ = σᵢvᵢ\nAᵀu₁ = (1/√2)·(3 + 2, 2 + 3, 2 − 2) = (5, 5, 0)/√2\nv₁ = (5, 5, 0)/(5√2) ⇒ **v₁ = (1, 1, 0)/√2**\nAᵀu₂ = (1/√2)·(−3 + 2, −2 + 3, −2 − 2) = (−1, 1, −4)/√2\nv₂ = (−1, 1, −4)/(3√2) ⇒ **v₂ = (−1, 1, −4)/(3√2)**\nCheck lengths: (1 + 1 + 0)/2 = 1 ✓;  (1 + 1 + 16)/18 = 1 ✓"
+     "text": "**Formula: vᵢ = Aᵀuᵢ / σᵢ**\nWhy: A = UΣVᵀ ⇒ Aᵀ = VΣᵀUᵀ ⇒ AᵀU = VΣᵀ ⇒ Aᵀuᵢ = σᵢvᵢ\n\n**The pieces:** Aᵀ = [[3, 2], [2, 3], [2, −2]] (rows of A become columns, 3 × 2)\nShapes: (3 × 2) · (2 × 1) = 3 × 1, so a column with 2 entries gives a column with 3 entries.\n\n**v₁:** keep the 1/√2 of u₁ outside and multiply Aᵀ by the column [[1], [1]], one row of Aᵀ at a time:\n| Row of Aᵀ | × [[1], [1]] | Result |\n| (3, 2) | 3·1 + 2·1 | **5** |\n| (2, 3) | 2·1 + 3·1 | **5** |\n| (2, −2) | 2·1 + (−2)·1 | **0** |\nAᵀu₁ = (1/√2) · [[3, 2], [2, 3], [2, −2]] · [[1], [1]] = (1/√2) · [[5], [5], [0]]\nDivide by σ₁ = 5: v₁ = (1/(5√2)) · [[5], [5], [0]] ⇒ **v₁ = (1/√2) · [[1], [1], [0]]**\n\n**v₂:** multiply Aᵀ by the column [[−1], [1]]:\n| Row of Aᵀ | × [[−1], [1]] | Result |\n| (3, 2) | 3·(−1) + 2·1 | **−1** |\n| (2, 3) | 2·(−1) + 3·1 | **1** |\n| (2, −2) | 2·(−1) + (−2)·1 | **−4** |\nAᵀu₂ = (1/√2) · [[3, 2], [2, 3], [2, −2]] · [[−1], [1]] = (1/√2) · [[−1], [1], [−4]]\nDivide by σ₂ = 3: **v₂ = (1/(3√2)) · [[−1], [1], [−4]]**\n\n*Optional check:* lengths (1 + 1 + 0)/2 = 1 ✓;  (1 + 1 + 16)/18 = 1 ✓"
     },
     {
      "label": "STEP 6 · v₃ by the cross product (his trick)",
-     "text": "v₃ must be perpendicular to v₁ and v₂, and **a × b is always perpendicular to both a and b**.\nUse the unscaled vectors a = (1, 1, 0), b = (−1, 1, −4):\na × b = (a₂b₃ − a₃b₂,  a₃b₁ − a₁b₃,  a₁b₂ − a₂b₁)\n  = (1·(−4) − 0·1,  0·(−1) − 1·(−4),  1·1 − 1·(−1)) = (−4, 4, 2)\nDivide by its length √(16 + 16 + 4) = 6 ⇒ **v₃ = (−2, 2, 1)/3**\nCheck Av₃ = (1/3)(−6 + 4 + 2, −4 + 6 − 2) = (0, 0) ✓ (v₃ is the direction A crushes, σ₃ = 0)"
+     "text": "v₃ must be perpendicular to v₁ and v₂, and **a × b is always perpendicular to both a and b**.\nUse the columns without their scale factors: a = [[1], [1], [0]], b = [[−1], [1], [−4]]\na × b = [[a₂b₃ − a₃b₂], [a₃b₁ − a₁b₃], [a₁b₂ − a₂b₁]]\n      = [[1·(−4) − 0·1], [0·(−1) − 1·(−4)], [1·1 − 1·(−1)]] = [[−4], [4], [2]]\nLength √(16 + 16 + 4) = 6 ⇒ v₃ = (1/6) · [[−4], [4], [2]] ⇒ **v₃ = (1/3) · [[−2], [2], [1]]**\n*Optional check:* Av₃ = (1/3) · [[3, 2, 2], [2, 3, −2]] · [[−2], [2], [1]] = (1/3) · [[−6 + 4 + 2], [−4 + 6 − 2]] = [[0], [0]] ✓ (v₃ is the direction A crushes, σ₃ = 0)"
     },
     {
      "label": "STEP 7 · Assemble",
-     "text": "U = [[1/√2, −1/√2], [1/√2, 1/√2]]   (2 × 2)\nΣ = [[5, 0, 0], [0, 3, 0]]   (2 × 3)\nV = [[1/√2, −1/(3√2), −2/3], [1/√2, 1/(3√2), 2/3], [0, −4/(3√2), 1/3]]   (3 × 3)\n**A = UΣVᵀ**. Check: σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ = (5/2)[[1, 1, 0], [1, 1, 0]] + (1/2)[[1, −1, 4], [−1, 1, −4]] = [[3, 2, 2], [2, 3, −2]] ✓"
+     "text": "Stand the vectors side by side as columns:\nU = [u₁  u₂] = [[1/√2, −1/√2], [1/√2, 1/√2]]   (2 × 2)\nΣ = [[5, 0, 0], [0, 3, 0]]   (2 × 3)\nV = [v₁  v₂  v₃] = [[1/√2, −1/(3√2), −2/3], [1/√2, 1/(3√2), 2/3], [0, −4/(3√2), 1/3]]   (3 × 3)\n**A = UΣVᵀ**\n*Optional check:* σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ (column × row = 2 × 3 each) = (5/2)·[[1, 1, 0], [1, 1, 0]] + (1/2)·[[1, −1, 4], [−1, 1, −4]] = [[3, 2, 2], [2, 3, −2]] ✓"
     },
     {
-     "label": "His other route for V",
+     "label": "Optional · His other route for V",
      "text": "He also said you can find V as the eigenvectors of AᵀA = [[13, 12, 2], [12, 13, −2], [2, −2, 8]] for λ = 25 and 9. That works, but an eigenvector can come out as −v (here (1, −1, 4) instead of (−1, 1, −4)), and then UΣVᵀ ≠ A. **If you find U and V separately, fix the sign with uᵢ = Avᵢ/σᵢ.** vᵢ = Aᵀuᵢ/σᵢ avoids the problem."
     },
     {
      "label": "Answers at a glance",
-     "text": "σ = 5, 3; U = [(1, 1)/√2, (−1, 1)/√2]; Σ = [[5, 0, 0], [0, 3, 0]]; V = [(1, 1, 0)/√2, (−1, 1, −4)/(3√2), (−2, 2, 1)/3]."
+     "text": "σ = 5, 3;  Σ = [[5, 0, 0], [0, 3, 0]]\nu₁ = (1/√2)·[[1], [1]],  u₂ = (1/√2)·[[−1], [1]]\nv₁ = (1/√2)·[[1], [1], [0]],  v₂ = (1/(3√2))·[[−1], [1], [−4]],  v₃ = (1/3)·[[−2], [2], [1]]"
     },
     {
      "label": "Where marks are lost",
@@ -786,7 +1492,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [[−2, 0], [1, 1], [1, −1]]. Find the singular value decomposition A = UΣVᵀ. [4M]\n(Part (b), the PCA part, is on [Lecture 12](#/sem1/aiml-zc416/ch12/f-full/2).)"
+     "text": "Let\nA = [[−2, 0], [1, 1], [1, −1]]\n\n(a) Find the singular value decomposition of A = UΣVᵀ. [4M]\n\n(Part (b), the PCA part, is on [Lecture 12](#/sem1/aiml-zc416/ch12/f-full/3).)"
     }
    ],
    "steps": [
@@ -800,7 +1506,7 @@
     },
     {
      "label": "Notation",
-     "text": "σᵢ = singular values, vᵢ = right singular vectors (columns of V), uᵢ = left singular vectors (columns of U)."
+     "text": "σᵢ = singular values, vᵢ = right singular vectors (columns of V), uᵢ = left singular vectors (columns of U).\n**Every vector here is a column**, written standing up with its scale factor outside, e.g. (1/√2)·[[1], [1]]."
     },
     {
      "label": "STEP 1 · AᵀA (row × column)",
@@ -812,23 +1518,23 @@
     },
     {
      "label": "STEP 3 · V",
-     "text": "Formula: **(AᵀA − λI)v = 0**\nλ = 6: [[0, 0], [0, −4]]v = 0 ⇒ −4v₂ = 0 ⇒ **v₁ = (1, 0)**\nλ = 2: [[4, 0], [0, 0]]v = 0 ⇒ 4v₁ = 0 ⇒ **v₂ = (0, 1)**\nV = [[1, 0], [0, 1]] = I (AᵀA was already diagonal)"
+     "text": "Formula: **(AᵀA − λI)v = 0**, with v = [[x], [y]]\n**λ = 6:** [[0, 0], [0, −4]] · [[x], [y]] = [[0], [0]] ⇒ −4y = 0 ⇒ y = 0, x free ⇒ **v₁ = [[1], [0]]**\n**λ = 2:** [[4, 0], [0, 0]] · [[x], [y]] = [[0], [0]] ⇒ 4x = 0 ⇒ x = 0, y free ⇒ **v₂ = [[0], [1]]**\nV = [v₁  v₂] = [[1, 0], [0, 1]] = I (AᵀA was already diagonal)"
     },
     {
      "label": "STEP 4 · U from uᵢ = Avᵢ/σᵢ",
-     "text": "Av₁ = column 1 of A = (−2, 1, 1) ⇒ **u₁ = (−2, 1, 1)/√6**\nAv₂ = column 2 of A = (0, 1, −1) ⇒ **u₂ = (0, 1, −1)/√2**\nCheck u₁·u₂ = (0 + 1 − 1)/√12 = 0 ✓"
+     "text": "A·[[1], [0]] picks column 1 of A, and A·[[0], [1]] picks column 2:\nAv₁ = [[−2, 0], [1, 1], [1, −1]] · [[1], [0]] = [[−2], [1], [1]] ⇒ ÷ σ₁ = √6 ⇒ **u₁ = (1/√6)·[[−2], [1], [1]]**\nAv₂ = [[−2, 0], [1, 1], [1, −1]] · [[0], [1]] = [[0], [1], [−1]] ⇒ ÷ σ₂ = √2 ⇒ **u₂ = (1/√2)·[[0], [1], [−1]]**\n*Optional check:* u₁ᵀu₂ = (1/√12)·(−2·0 + 1·1 + 1·(−1)) = 0 ✓"
     },
     {
      "label": "STEP 5 · Complete U (u₃)",
-     "text": "U must be 3 × 3, so find u₃ = (p, q, r) with u₃ ⊥ u₁ and u₃ ⊥ u₂:\n⊥ u₂: q − r = 0 ⇒ q = r\n⊥ u₁: −2p + q + r = 0 ⇒ −2p + 2q = 0 ⇒ p = q\nTake (1, 1, 1), length √3 ⇒ **u₃ = (1, 1, 1)/√3**"
+     "text": "U must be 3 × 3, so find u₃ = [[p], [q], [r]] with u₃ ⊥ u₁ and u₃ ⊥ u₂ (dot product 0):\n⊥ u₂: 0·p + 1·q + (−1)·r = 0 ⇒ q = r\n⊥ u₁: −2p + q + r = 0 ⇒ −2p + 2q = 0 ⇒ p = q\nTake q = 1: [[1], [1], [1]], length √3 ⇒ **u₃ = (1/√3)·[[1], [1], [1]]**\n(Saurabh sir's shortcut gives the same: [[−2], [1], [1]] × [[0], [1], [−1]] = [[1·(−1) − 1·1], [1·0 − (−2)·(−1)], [(−2)·1 − 1·0]] = [[−2], [−2], [−2]], i.e. −2·[[1], [1], [1]].)"
     },
     {
      "label": "STEP 6 · Assemble",
-     "text": "Σ has the shape of A (3 × 2): Σ = [[√6, 0], [0, √2], [0, 0]]\nU = [[−2/√6, 0, 1/√3], [1/√6, 1/√2, 1/√3], [1/√6, −1/√2, 1/√3]],   V = I\nCheck: UΣ = [σ₁u₁  σ₂u₂] = [(−2, 1, 1)  (0, 1, −1)] = A, and Vᵀ = I ⇒ UΣVᵀ = A ✓"
+     "text": "Σ has the shape of A (3 × 2): Σ = [[√6, 0], [0, √2], [0, 0]]\nU = [u₁  u₂  u₃] = [[−2/√6, 0, 1/√3], [1/√6, 1/√2, 1/√3], [1/√6, −1/√2, 1/√3]],   V = I\n*Optional check:* UΣ = [σ₁u₁  σ₂u₂] = [[−2, 0], [1, 1], [1, −1]] = A, and Vᵀ = I ⇒ UΣVᵀ = A ✓"
     },
     {
      "label": "Answers at a glance",
-     "text": "σ = √6, √2; U = [(−2, 1, 1)/√6, (0, 1, −1)/√2, (1, 1, 1)/√3]; Σ = [[√6, 0], [0, √2], [0, 0]]; V = I."
+     "text": "σ = √6, √2;  Σ = [[√6, 0], [0, √2], [0, 0]];  V = I\nu₁ = (1/√6)·[[−2], [1], [1]],  u₂ = (1/√2)·[[0], [1], [−1]],  u₃ = (1/√3)·[[1], [1], [1]]"
     },
     {
      "label": "Where marks are lost",
@@ -849,7 +1555,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [[3, 0], [4, 5]].\n(a) Compute AᵀA and its eigenvalues; hence the singular values of A.\n(b) Find the singular vectors and write the SVD A = UΣVᵀ (state the shapes).\n(c) Verify ‖A‖²_{F} = σ₁² + σ₂² and state rank(A).\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+     "text": "A = [[3, 0], [4, 5]]\n\n(a) Compute AᵀA and its eigenvalues; hence the singular values of A.\n(b) Find the singular vectors and write the SVD A = UΣVᵀ (state the shapes).\n(c) Verify ‖A‖²_{F} = σ₁² + σ₂² and state rank(A).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 15)"
     }
    ],
    "steps": [
@@ -871,15 +1577,15 @@
     },
     {
      "label": "STEP 3 · (b) V",
-     "text": "Formula: **(AᵀA − λI)v = 0**\nλ = 45: [[−20, 20], [20, −20]]v = 0 ⇒ v₁ = v₂ ⇒ **v₁ = (1, 1)/√2**\nλ = 5: [[20, 20], [20, 20]]v = 0 ⇒ v₁ = −v₂ ⇒ **v₂ = (1, −1)/√2**"
+     "text": "Formula: **(AᵀA − λI)v = 0**, with v = [[x], [y]]\n**λ = 45:** [[−20, 20], [20, −20]] · [[x], [y]] = [[0], [0]] ⇒ −20x + 20y = 0 ⇒ x = y ⇒ [[1], [1]], length √2 ⇒ **v₁ = (1/√2)·[[1], [1]]**\n**λ = 5:** [[20, 20], [20, 20]] · [[x], [y]] = [[0], [0]] ⇒ 20x + 20y = 0 ⇒ x = −y ⇒ [[1], [−1]] ⇒ **v₂ = (1/√2)·[[1], [−1]]**"
     },
     {
      "label": "STEP 4 · (b) U from uᵢ = Avᵢ/σᵢ",
-     "text": "Av₁ = (1/√2)·(3 + 0, 4 + 5) = (3, 9)/√2\nu₁ = (3, 9)/(√2·3√5) = (1, 3)/√10 ⇒ **u₁ = (1, 3)/√10**\nAv₂ = (1/√2)·(3 − 0, 4 − 5) = (3, −1)/√2\nu₂ = (3, −1)/(√2·√5) ⇒ **u₂ = (3, −1)/√10**\nCheck u₁·u₂ = (3 − 3)/10 = 0 ✓"
+     "text": "**u₁:** Av₁ = (1/√2)·[[3, 0], [4, 5]]·[[1], [1]] = (1/√2)·[[3·1 + 0·1], [4·1 + 5·1]] = (1/√2)·[[3], [9]]\nu₁ = Av₁ / σ₁ = (1/(√2·3√5))·[[3], [9]] = (1/√10)·[[1], [3]] ⇒ **u₁ = (1/√10)·[[1], [3]]**\n**u₂:** Av₂ = (1/√2)·[[3, 0], [4, 5]]·[[1], [−1]] = (1/√2)·[[3·1 + 0·(−1)], [4·1 + 5·(−1)]] = (1/√2)·[[3], [−1]]\nu₂ = Av₂ / σ₂ = (1/(√2·√5))·[[3], [−1]] ⇒ **u₂ = (1/√10)·[[3], [−1]]**\n*Optional check:* u₁ᵀu₂ = (1/10)(1·3 + 3·(−1)) = 0 ✓"
     },
     {
      "label": "STEP 5 · (b) Assemble",
-     "text": "U = [[1/√10, 3/√10], [3/√10, −1/√10]],  Σ = [[3√5, 0], [0, √5]],  V = [[1/√2, 1/√2], [1/√2, −1/√2]]  (all 2 × 2)"
+     "text": "Stand the vectors side by side as columns:\nU = [u₁  u₂] = [[1/√10, 3/√10], [3/√10, −1/√10]],  Σ = [[3√5, 0], [0, √5]],  V = [v₁  v₂] = [[1/√2, 1/√2], [1/√2, −1/√2]]  (all 2 × 2)"
     },
     {
      "label": "STEP 6 · (c) Frobenius check and rank",
@@ -887,7 +1593,7 @@
     },
     {
      "label": "Answers at a glance",
-     "text": "σ = 3√5, √5; U = [(1, 3)/√10, (3, −1)/√10], V = [(1, 1)/√2, (1, −1)/√2]; ‖A‖²_{F} = 50; rank 2."
+     "text": "σ = 3√5, √5;  ‖A‖²_{F} = 50;  rank 2\nu₁ = (1/√10)·[[1], [3]],  u₂ = (1/√10)·[[3], [−1]]\nv₁ = (1/√2)·[[1], [1]],  v₂ = (1/√2)·[[1], [−1]]"
     },
     {
      "label": "Where marks are lost",
@@ -908,7 +1614,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [[1, 1, 0], [0, 1, 1]].\n(a) Compute AAᵀ and its eigenvalues; hence the singular values of A.\n(b) Find the singular vectors and write the SVD A = UΣVᵀ (state the shapes).\n(c) Verify ‖A‖²_{F} = σ₁² + σ₂² and state rank(A).\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`; also Problem 12 of Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`)"
+     "text": "A = [[1, 1, 0], [0, 1, 1]]\n\n(a) Compute AAᵀ and its eigenvalues; hence the singular values of A.\n(b) Find the singular vectors and write the SVD A = UΣVᵀ (state the shapes).\n(c) Verify ‖A‖²_{F} = σ₁² + σ₂² and state rank(A).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 16); also Problem 12 of Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`"
     }
    ],
    "steps": [
@@ -930,19 +1636,19 @@
     },
     {
      "label": "STEP 3 · (b) U",
-     "text": "Formula: **(AAᵀ − λI)u = 0**\nλ = 3: [[−1, 1], [1, −1]]u = 0 ⇒ u₁ = u₂ ⇒ **u₁ = (1, 1)/√2**\nλ = 1: [[1, 1], [1, 1]]u = 0 ⇒ u₁ = −u₂ ⇒ **u₂ = (1, −1)/√2**"
+     "text": "Formula: **(AAᵀ − λI)u = 0**, with u = [[x], [y]]\n**λ = 3:** [[−1, 1], [1, −1]] · [[x], [y]] = [[0], [0]] ⇒ x = y ⇒ **u₁ = (1/√2)·[[1], [1]]**\n**λ = 1:** [[1, 1], [1, 1]] · [[x], [y]] = [[0], [0]] ⇒ x = −y ⇒ **u₂ = (1/√2)·[[1], [−1]]**"
     },
     {
      "label": "STEP 4 · (b) V from vᵢ = Aᵀuᵢ/σᵢ",
-     "text": "Why: A = UΣVᵀ ⇒ Aᵀ = VΣᵀUᵀ ⇒ AᵀU = VΣᵀ ⇒ Aᵀuᵢ = σᵢvᵢ\nAᵀ = [[1, 0], [1, 1], [0, 1]]\nAᵀu₁ = (1/√2)·(1, 1 + 1, 1) = (1, 2, 1)/√2 ⇒ v₁ = (1, 2, 1)/(√2·√3) ⇒ **v₁ = (1, 2, 1)/√6**\nAᵀu₂ = (1/√2)·(1, 1 − 1, −1) = (1, 0, −1)/√2 ⇒ **v₂ = (1, 0, −1)/√2**"
+     "text": "Why: A = UΣVᵀ ⇒ Aᵀ = VΣᵀUᵀ ⇒ AᵀU = VΣᵀ ⇒ Aᵀuᵢ = σᵢvᵢ\nAᵀ = [[1, 0], [1, 1], [0, 1]] (3 × 2), so a column with 2 entries gives a column with 3\n**v₁:** Aᵀu₁ = (1/√2)·[[1, 0], [1, 1], [0, 1]]·[[1], [1]] = (1/√2)·[[1·1 + 0·1], [1·1 + 1·1], [0·1 + 1·1]] = (1/√2)·[[1], [2], [1]]\n÷ σ₁ = √3 ⇒ **v₁ = (1/√6)·[[1], [2], [1]]**\n**v₂:** Aᵀu₂ = (1/√2)·[[1, 0], [1, 1], [0, 1]]·[[1], [−1]] = (1/√2)·[[1·1 + 0·(−1)], [1·1 + 1·(−1)], [0·1 + 1·(−1)]] = (1/√2)·[[1], [0], [−1]]\n÷ σ₂ = 1 ⇒ **v₂ = (1/√2)·[[1], [0], [−1]]**"
     },
     {
      "label": "STEP 5 · (b) v₃ from the null space",
-     "text": "V is 3 × 3 and only two v came from σ. The third solves Av = 0:\nv₁ + v₂ = 0 and v₂ + v₃ = 0 ⇒ take v₂ = −1: v₁ = 1, v₃ = 1 ⇒ (1, −1, 1)\nLength √3 ⇒ **v₃ = (1, −1, 1)/√3**\nCheck v₃·v₁ = (1 − 2 + 1) = 0 ✓;  v₃·v₂ = (1 − 1) = 0 ✓"
+     "text": "V is 3 × 3 and only two v came from σ. The third solves Av = 0, with v = [[x], [y], [z]]:\n[[1, 1, 0], [0, 1, 1]] · [[x], [y], [z]] = [[0], [0]] ⇒ x + y = 0 and y + z = 0\nTake y = −1: x = 1, z = 1 ⇒ [[1], [−1], [1]], length √3 ⇒ **v₃ = (1/√3)·[[1], [−1], [1]]**\n(Cross product gives the same: [[1], [2], [1]] × [[1], [0], [−1]] = [[2·(−1) − 1·0], [1·1 − 1·(−1)], [1·0 − 2·1]] = [[−2], [2], [−2]] = −2·[[1], [−1], [1]].)\n*Optional check:* v₃ᵀv₁ ∝ 1 − 2 + 1 = 0 ✓;  v₃ᵀv₂ ∝ 1 + 0 − 1 = 0 ✓"
     },
     {
      "label": "STEP 6 · (b) Assemble",
-     "text": "U = [[1/√2, 1/√2], [1/√2, −1/√2]] (2 × 2)\nΣ = [[√3, 0, 0], [0, 1, 0]] (2 × 3, same shape as A)\nV = [[1/√6, 1/√2, 1/√3], [2/√6, 0, −1/√3], [1/√6, −1/√2, 1/√3]] (3 × 3)"
+     "text": "U = [u₁  u₂] = [[1/√2, 1/√2], [1/√2, −1/√2]] (2 × 2)\nΣ = [[√3, 0, 0], [0, 1, 0]] (2 × 3, same shape as A)\nV = [v₁  v₂  v₃] = [[1/√6, 1/√2, 1/√3], [2/√6, 0, −1/√3], [1/√6, −1/√2, 1/√3]] (3 × 3)"
     },
     {
      "label": "STEP 7 · (c) Check and rank",
@@ -950,7 +1656,7 @@
     },
     {
      "label": "Answers at a glance",
-     "text": "σ = √3, 1; U = [(1, 1)/√2, (1, −1)/√2]; V = [(1, 2, 1)/√6, (1, 0, −1)/√2, (1, −1, 1)/√3]; Σ 2 × 3; rank 2."
+     "text": "σ = √3, 1;  Σ = [[√3, 0, 0], [0, 1, 0]];  rank 2\nu₁ = (1/√2)·[[1], [1]],  u₂ = (1/√2)·[[1], [−1]]\nv₁ = (1/√6)·[[1], [2], [1]],  v₂ = (1/√2)·[[1], [0], [−1]],  v₃ = (1/√3)·[[1], [−1], [1]]"
     },
     {
      "label": "Where marks are lost",
@@ -970,7 +1676,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "Find the SVD of A = [[1, 0, 1], [−2, 1, 0]]. (`Lecture_5.pdf` p. 17–21)"
+     "text": "Find the SVD of\nA = [[1, 0, 1], [−2, 1, 0]]\n\n(`Lecture_5.pdf` p. 17–21)"
     }
    ],
    "steps": [
@@ -988,19 +1694,19 @@
     },
     {
      "label": "STEP 3 · U",
-     "text": "λ = 6: [[−4, −2], [−2, −1]]u = 0 ⇒ −4u₁ − 2u₂ = 0 ⇒ u₂ = −2u₁ ⇒ **u₁ = (1, −2)/√5**\nλ = 1: [[1, −2], [−2, 4]]u = 0 ⇒ u₁ = 2u₂ ⇒ **u₂ = (2, 1)/√5**"
+     "text": "With u = [[x], [y]]:\n**λ = 6:** [[−4, −2], [−2, −1]] · [[x], [y]] = [[0], [0]] ⇒ −4x − 2y = 0 ⇒ y = −2x ⇒ **u₁ = (1/√5)·[[1], [−2]]**\n**λ = 1:** [[1, −2], [−2, 4]] · [[x], [y]] = [[0], [0]] ⇒ x = 2y ⇒ **u₂ = (1/√5)·[[2], [1]]**"
     },
     {
      "label": "STEP 4 · V from vᵢ = Aᵀuᵢ/σᵢ",
-     "text": "Aᵀ = [[1, −2], [0, 1], [1, 0]]\nAᵀu₁ = (1/√5)(1 + 4, −2, 1) = (5, −2, 1)/√5 ⇒ v₁ = (5, −2, 1)/(√5·√6) = **(5, −2, 1)/√30**\nAᵀu₂ = (1/√5)(2 − 2, 1, 2) = (0, 1, 2)/√5 ⇒ **v₂ = (0, 1, 2)/√5**\nv₃ from Av = 0: v₁ + v₃ = 0, −2v₁ + v₂ = 0 ⇒ (1, 2, −1) ⇒ **v₃ = (1, 2, −1)/√6** (the slides print −v₃, which is equally right)"
+     "text": "Aᵀ = [[1, −2], [0, 1], [1, 0]]\n**v₁:** Aᵀu₁ = (1/√5)·[[1, −2], [0, 1], [1, 0]]·[[1], [−2]] = (1/√5)·[[1 + 4], [0 − 2], [1 + 0]] = (1/√5)·[[5], [−2], [1]]\n÷ σ₁ = √6 ⇒ **v₁ = (1/√30)·[[5], [−2], [1]]**\n**v₂:** Aᵀu₂ = (1/√5)·[[1, −2], [0, 1], [1, 0]]·[[2], [1]] = (1/√5)·[[2 − 2], [0 + 1], [2 + 0]] = (1/√5)·[[0], [1], [2]]\n÷ σ₂ = 1 ⇒ **v₂ = (1/√5)·[[0], [1], [2]]**\n**v₃** from Av = 0: x + z = 0 and −2x + y = 0 ⇒ x = 1: [[1], [2], [−1]] ⇒ **v₃ = (1/√6)·[[1], [2], [−1]]** (the slides print −v₃, which is equally right)"
     },
     {
      "label": "STEP 5 · Assemble",
-     "text": "U = (1/√5)[[1, 2], [−2, 1]],  Σ = [[√6, 0, 0], [0, 1, 0]],  V = [v₁ v₂ v₃]"
+     "text": "U = [u₁  u₂] = (1/√5)·[[1, 2], [−2, 1]],  Σ = [[√6, 0, 0], [0, 1, 0]],  V = [v₁  v₂  v₃]"
     },
     {
      "label": "Answers at a glance",
-     "text": "σ = √6, 1; u₁ = (1, −2)/√5, u₂ = (2, 1)/√5; v₁ = (5, −2, 1)/√30, v₂ = (0, 1, 2)/√5, v₃ = (1, 2, −1)/√6."
+     "text": "σ = √6, 1\nu₁ = (1/√5)·[[1], [−2]],  u₂ = (1/√5)·[[2], [1]]\nv₁ = (1/√30)·[[5], [−2], [1]],  v₂ = (1/√5)·[[0], [1], [2]],  v₃ = (1/√6)·[[1], [2], [−1]]"
     }
    ],
    "answer": "σ = √6, 1; U = (1/√5)[[1, 2], [−2, 1]]; V = [(5, −2, 1)/√30, (0, 1, 2)/√5, (1, 2, −1)/√6].",
@@ -1016,7 +1722,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "Find a full SVD A = UΣVᵀ of A = [[1, 1], [1, 0], [0, 1]], including the third column of U.\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 11, 6 marks)"
+     "text": "Find a full singular value decomposition A = UΣVᵀ of\nA = [[1, 1], [1, 0], [0, 1]]\nincluding the third column of U obtained by orthogonal completion.\n\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 11, 6 marks)"
     }
    ],
    "steps": [
@@ -1026,23 +1732,23 @@
     },
     {
      "label": "STEP 2 · σ and V",
-     "text": "(2 − λ)² − 1 = 0 ⇒ λ = 3, 1 ⇒ **σ₁ = √3, σ₂ = 1**\nλ = 3: [[−1, 1], [1, −1]] ⇒ v₁ = (1, 1)/√2;  λ = 1: [[1, 1], [1, 1]] ⇒ v₂ = (1, −1)/√2"
+     "text": "(2 − λ)² − 1 = 0 ⇒ λ = 3, 1 ⇒ **σ₁ = √3, σ₂ = 1**\nλ = 3: [[−1, 1], [1, −1]] · [[x], [y]] = [[0], [0]] ⇒ x = y ⇒ v₁ = (1/√2)·[[1], [1]]\nλ = 1: [[1, 1], [1, 1]] · [[x], [y]] = [[0], [0]] ⇒ x = −y ⇒ v₂ = (1/√2)·[[1], [−1]]"
     },
     {
      "label": "STEP 3 · U from uᵢ = Avᵢ/σᵢ",
-     "text": "Av₁ = (1/√2)(1 + 1, 1, 1) = (2, 1, 1)/√2 ⇒ u₁ = (2, 1, 1)/(√2·√3) = **(2, 1, 1)/√6**\nAv₂ = (1/√2)(1 − 1, 1, −1) = (0, 1, −1)/√2 ⇒ **u₂ = (0, 1, −1)/√2**"
+     "text": "Av₁ = (1/√2)·[[1, 1], [1, 0], [0, 1]]·[[1], [1]] = (1/√2)·[[1 + 1], [1 + 0], [0 + 1]] = (1/√2)·[[2], [1], [1]] ⇒ ÷ √3 ⇒ **u₁ = (1/√6)·[[2], [1], [1]]**\nAv₂ = (1/√2)·[[1, 1], [1, 0], [0, 1]]·[[1], [−1]] = (1/√2)·[[1 − 1], [1 + 0], [0 − 1]] = (1/√2)·[[0], [1], [−1]] ⇒ ÷ 1 ⇒ **u₂ = (1/√2)·[[0], [1], [−1]]**"
     },
     {
      "label": "STEP 4 · Complete U",
-     "text": "u₃ = (p, q, r): ⊥ u₂ ⇒ q = r;  ⊥ u₁ ⇒ 2p + q + r = 0 ⇒ p = −q\n(−1, 1, 1), length √3 ⇒ **u₃ = (−1, 1, 1)/√3**"
+     "text": "u₃ = [[p], [q], [r]]: ⊥ u₂ ⇒ q − r = 0 ⇒ q = r;  ⊥ u₁ ⇒ 2p + q + r = 0 ⇒ p = −q\nTake q = 1: [[−1], [1], [1]], length √3 ⇒ **u₃ = (1/√3)·[[−1], [1], [1]]**"
     },
     {
      "label": "STEP 5 · Assemble",
-     "text": "Σ = [[√3, 0], [0, 1], [0, 0]];  Vᵀ = (1/√2)[[1, 1], [1, −1]]"
+     "text": "U = [u₁  u₂  u₃],  Σ = [[√3, 0], [0, 1], [0, 0]],  V = [v₁  v₂] = (1/√2)·[[1, 1], [1, −1]]"
     },
     {
      "label": "Answers at a glance",
-     "text": "σ = √3, 1; u₁ = (2, 1, 1)/√6, u₂ = (0, 1, −1)/√2, u₃ = (−1, 1, 1)/√3; V = [(1, 1)/√2, (1, −1)/√2]."
+     "text": "σ = √3, 1;  Σ = [[√3, 0], [0, 1], [0, 0]]\nu₁ = (1/√6)·[[2], [1], [1]],  u₂ = (1/√2)·[[0], [1], [−1]],  u₃ = (1/√3)·[[−1], [1], [1]]\nv₁ = (1/√2)·[[1], [1]],  v₂ = (1/√2)·[[1], [−1]]"
     }
    ],
    "answer": "σ = √3, 1; U = [(2, 1, 1)/√6, (0, 1, −1)/√2, (−1, 1, 1)/√3]; Σ 3 × 2; V = [(1, 1)/√2, (1, −1)/√2].",
@@ -1058,7 +1764,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "(a) Find the SVD of A = [[1, 1], [−1, −1]].\n(b) Show that A is not diagonalisable, yet its SVD exists, and explain why.\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 13, 6 marks)"
+     "text": "A = [[1, 1], [−1, −1]]\n\n(a) Find the SVD of A.\n(b) Show that A is not diagonalisable, yet its SVD still exists, and explain why.\n\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 13, 6 marks)"
     }
    ],
    "steps": [
@@ -1068,15 +1774,15 @@
     },
     {
      "label": "STEP 2 · (a) V and U",
-     "text": "λ = 4: [[−2, 2], [2, −2]] ⇒ v₁ = (1, 1)/√2;  λ = 0: [[2, 2], [2, 2]] ⇒ v₂ = (1, −1)/√2\nu₁ = Av₁/σ₁ = (1/2)·(1/√2)(2, −2) = **(1, −1)/√2**\nu₂ cannot come from Av₂/σ₂ (σ₂ = 0): take the unit vector ⊥ u₁ ⇒ **u₂ = (1, 1)/√2**"
+     "text": "λ = 4: [[−2, 2], [2, −2]] · [[x], [y]] = [[0], [0]] ⇒ x = y ⇒ v₁ = (1/√2)·[[1], [1]]\nλ = 0: [[2, 2], [2, 2]] · [[x], [y]] = [[0], [0]] ⇒ x = −y ⇒ v₂ = (1/√2)·[[1], [−1]]\nu₁ = Av₁/σ₁ = (1/2)·(1/√2)·[[1, 1], [−1, −1]]·[[1], [1]] = (1/(2√2))·[[2], [−2]] ⇒ **u₁ = (1/√2)·[[1], [−1]]**\nu₂ cannot come from Av₂/σ₂ (σ₂ = 0): take the unit column ⊥ u₁ ⇒ **u₂ = (1/√2)·[[1], [1]]**"
     },
     {
      "label": "STEP 3 · (a) Assemble",
-     "text": "U = (1/√2)[[1, 1], [−1, 1]],  Σ = [[2, 0], [0, 0]],  V = (1/√2)[[1, 1], [1, −1]]\nCheck: σ₁u₁v₁ᵀ = 2·(1/2)[[1, 1], [−1, −1]] = A ✓"
+     "text": "U = [u₁  u₂] = (1/√2)·[[1, 1], [−1, 1]],  Σ = [[2, 0], [0, 0]],  V = [v₁  v₂] = (1/√2)·[[1, 1], [1, −1]]\n*Optional check:* σ₁u₁v₁ᵀ (column × row) = 2·(1/2)·[[1], [−1]]·[[1, 1]] = [[1, 1], [−1, −1]] = A ✓"
     },
     {
      "label": "STEP 4 · (b) Not diagonalisable",
-     "text": "det(A − λI) = (1 − λ)(−1 − λ) − (1)(−1) = λ² − 1 + 1 = λ² ⇒ λ = 0 twice\nA − 0I = A has rank 1 ⇒ only one eigenvector, (1, −1) ⇒ 1 < 2 ⇒ **not diagonalisable**"
+     "text": "det(A − λI) = (1 − λ)(−1 − λ) − (1)(−1) = λ² − 1 + 1 = λ² ⇒ λ = 0 twice\nA − 0I = A has rank 1 ⇒ only one eigenvector, [[1], [−1]] ⇒ 1 < 2 ⇒ **not diagonalisable**"
     },
     {
      "label": "STEP 5 · (b) Why the SVD still exists",
@@ -1096,7 +1802,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [mᵢⱼ] is a full-rank n × n real matrix whose columns are orthogonal. Find its singular value decomposition. [5M]"
+     "text": "A linear algebra student has an n × n real matrix A = [mᵢⱼ].\nHelp the student find the singular value decomposition of A if\n• A is **full rank**, and\n• its **columns are orthogonal**.\n\n(Marks are not printed for this question in the scanned paper; the other questions there are about 5 marks.)"
     }
    ],
    "steps": [
@@ -1114,14 +1820,14 @@
     },
     {
      "label": "STEP 2 · V and Σ",
-     "text": "A diagonal matrix's eigenvectors are the standard basis ⇒ **V = I**\nσⱼ = √(dⱼ²) = **‖aⱼ‖** ⇒ Σ = diag(‖a₁‖, …, ‖aₙ‖)\n(To list σ from largest to smallest, reorder: V becomes a permutation matrix.)"
+     "text": "A diagonal matrix's eigenvectors are the standard basis columns e₁ = [[1], [0], [⋮], [0]], e₂ = [[0], [1], [⋮], [0]], … ⇒ **V = I**\nσⱼ = √(dⱼ²) = **‖aⱼ‖** ⇒ Σ = diag(‖a₁‖, …, ‖aₙ‖)\n(To list σ from largest to smallest, reorder: V becomes a permutation matrix.)"
     },
     {
      "label": "STEP 3 · U",
-     "text": "uⱼ = Avⱼ/σⱼ = aⱼ/‖aⱼ‖ ⇒ **U = AΣ⁻¹**: the columns of A, each made unit length"
+     "text": "uⱼ = Avⱼ/σⱼ = Aeⱼ/‖aⱼ‖, and Aeⱼ is column j of A ⇒ uⱼ = aⱼ/‖aⱼ‖\n**U = [a₁/‖a₁‖  a₂/‖a₂‖  …  aₙ/‖aₙ‖] = AΣ⁻¹**: the columns of A, each made unit length"
     },
     {
-     "label": "STEP 4 · Check",
+     "label": "Optional · Check",
      "text": "UΣVᵀ = AΣ⁻¹·Σ·I = A ✓"
     },
     {
@@ -1142,7 +1848,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [[1, 1], [1, 1], [1, −1]].\n(a) Find the singular values of A and the right singular vectors.\n(b) Compute the best rank-one approximation A₁ = σ₁u₁v₁ᵀ.\n(c) Find ‖A − A₁‖_{F} and the fraction of ‖A‖²_{F} ('energy') kept by A₁.\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+     "text": "A = [[1, 1], [1, 1], [1, −1]]\n\n(a) Find the singular values of A and the right singular vectors.\n(b) Compute the best rank-one approximation A₁ = σ₁u₁v₁ᵀ.\n(c) Find ‖A − A₁‖_{F} and the fraction of ‖A‖²_{F} ('energy') kept by A₁.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 17)"
     }
    ],
    "steps": [
@@ -1192,7 +1898,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "For A = [[2, 2], [−1, 1]], find the singular values and the best rank-1 approximation A₁ = σ₁u₁v₁ᵀ.\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 14, 4 marks)"
+     "text": "A = [[2, 2], [−1, 1]]\n\nFind the singular values and the best rank-1 approximation A₁ = σ₁u₁v₁ᵀ.\n\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 14, 4 marks)"
     }
    ],
    "steps": [
@@ -1222,7 +1928,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A matrix has σ₁ = 3, u₁ = v₁ = (1, 1)/√2 and σ₂ = 1, u₂ = v₂ = (1, −1)/√2.\n(a) Rebuild A = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ. (b) Write the best rank-1 approximation and the share of energy it keeps.\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 15, 4 marks)"
+     "text": "A matrix has the SVD data\nσ₁ = 3,  u₁ = v₁ = (1/√2)·[[1], [1]]\nσ₂ = 1,  u₂ = v₂ = (1/√2)·[[1], [−1]]\n\n(a) Reconstruct A = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ.\n(b) Write down the best rank-1 approximation and the relative weight (energy) it keeps.\n\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 15, 4 marks)"
     }
    ],
    "steps": [
@@ -1249,7 +1955,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "Find the spectral norm ‖A‖₂ of A = [[4, 3], [0, 5]] and the right singular vector where it is reached.\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 16, 4 marks)"
+     "text": "Compute the spectral norm ‖A‖₂ of\nA = [[4, 3], [0, 5]]\nand state the corresponding right singular vector.\n\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 16, 4 marks)"
     }
    ],
    "steps": [
@@ -1267,7 +1973,7 @@
     },
     {
      "label": "STEP 3 · Where it is reached",
-     "text": "λ = 40: [[−24, 12], [12, −6]]v = 0 ⇒ −24v₁ + 12v₂ = 0 ⇒ v₂ = 2v₁ ⇒ **v₁ = (1, 2)/√5**\nCheck: A(1, 2) = (10, 10), length 10√2; ÷ √5 ⇒ √40 ✓"
+     "text": "λ = 40: [[−24, 12], [12, −6]]v = 0 ⇒ −24v₁ + 12v₂ = 0 ⇒ v₂ = 2v₁ ⇒ **v₁ = (1, 2)/√5**\n*Optional check:* A(1, 2) = (10, 10), length 10√2; ÷ √5 ⇒ √40 ✓"
     }
    ],
    "answer": "‖A‖₂ = 2√10 ≈ 6.32, along v₁ = (1, 2)/√5.",
@@ -1283,7 +1989,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = UΣVᵀ, ‖Σ‖²_{F} = γ, B = AᵀA and α = B₁₁ + … + Bₙₙ. Prove or disprove:\n(a) G1: α = γ\n(b) G2: α = √γ\n(c) With C = AAᵀ and β = its trace, β = γ². [4M]"
+     "text": "A professor takes a matrix A ∈ ℝⁿˣⁿ with singular value decomposition A = UΣVᵀ (Σ = matrix of singular values), and ‖Σ‖²_{F} = γ (Frobenius norm).\nHe defines B = AᵀA and α = B₁₁ + B₂₂ + … + Bₙₙ.\n• Student G1 claims α = γ.\n• Student G2 claims α = √γ.\n\n(a) Prove or disprove G1's claim.\n(b) Prove or disprove G2's claim.\n(c) With C = AAᵀ and β = C₁₁ + C₂₂ + … + Cₙₙ, prove or disprove β = γ².\n[4M in total]"
     }
    ],
    "steps": [
@@ -1292,16 +1998,20 @@
      "text": "tr(AᵀA) = σ₁² + … + σₙ², using UᵀU = I, VᵀV = I and tr(MN) = tr(NM)."
     },
     {
-     "label": "STEP 1 · γ in terms of σ  [0.5M]",
-     "text": "‖Σ‖²_{F} = sum of squares of all entries of Σ = **σ₁² + σ₂² + … + σₙ² = γ**"
+     "label": "(a) STEP 1 · γ in terms of σ  [0.5M]",
+     "text": "σ₁, σ₂, …, σₙ = the diagonal of Σ\n‖Σ‖²_{F} = sum of squares of all entries of Σ = **σ₁² + σ₂² + … + σₙ² = γ**"
     },
     {
-     "label": "STEP 2 · α = tr(AᵀA)  [0.5M]",
-     "text": "AᵀA = VΣᵀUᵀ·UΣVᵀ = VΣᵀΣVᵀ   (UᵀU = I)\ntr(VΣᵀΣVᵀ) = tr(ΣᵀΣ·VᵀV) = tr(ΣᵀΣ)   (tr(MN) = tr(NM), VᵀV = I)\n= σ₁² + … + σₙ² = **γ**"
+     "label": "(a) STEP 2 · α = tr(AᵀA)  [0.5M]",
+     "text": "AᵀA = VΣᵀUᵀ·UΣVᵀ = VΣᵀΣVᵀ   (UᵀU = I)\nα = tr(VΣᵀΣVᵀ) = tr(ΣᵀΣ·VᵀV) = tr(ΣᵀΣ)   (tr(M₁M₂) = tr(M₂M₁), VᵀV = I)\n= σ₁² + … + σₙ² = **γ** ⇒ **G1 is right**"
     },
     {
-     "label": "STEP 3 · Verdicts",
-     "text": "G1 (α = γ): **true** [1M]\nG2 (α = √γ): **false** in general, since α = γ (equal only if γ = 0 or 1) [1M]\nβ = tr(AAᵀ) = tr(UΣΣᵀUᵀ) = tr(ΣΣᵀ) = γ, so **β = γ² is false** (unless γ = 0 or 1) [1.5M]"
+     "label": "(b) STEP 3 · G2  [1M]",
+     "text": "Repeat STEP 1 [0.5M] and STEP 2 [0.5M]: α = γ.\nSo α = √γ is **false** (it holds only if γ = 0 or 1) ⇒ **G2 is wrong**"
+    },
+    {
+     "label": "(c) STEP 4 · β = tr(AAᵀ)  [2M]",
+     "text": "γ = σ₁² + … + σₙ²  [0.5M]\nAAᵀ = UΣVᵀ·VΣᵀUᵀ = UΣΣᵀUᵀ ⇒ β = tr(UΣΣᵀUᵀ) = tr(ΣΣᵀ·UᵀU) = tr(ΣΣᵀ) = σ₁² + … + σₙ² = **γ**  [1M]\nSo **β ≠ γ²** (unless γ = 0 or 1): the claim is false  [0.5M]"
     },
     {
      "label": "Where marks are lost",
@@ -1312,7 +2022,7 @@
      "text": "The other parts of this question: [2022 regular paper](#/sem1/aiml-zc416/p-es-reg-2022/worked/1)."
     }
    ],
-   "answer": "α = γ (G1 true, G2 false); β = γ, so β = γ² is false.",
+   "answer": "(a) α = γ: G1 right. (b) G2 wrong. (c) β = γ, so β = γ² is false.",
    "priority": "optional",
    "priorityWhy": "Older paper; the identity ‖A‖²_{F} = Σσ² in proof form"
   },
@@ -1326,7 +2036,7 @@
    "problem": [
     {
      "type": "p",
-     "text": "A = [[1, 2], [2, 1]]. (a) Find its eigendecomposition (note the negative eigenvalue). (b) Find its SVD. (c) Explain exactly how the two are related.\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 17, 6 marks)"
+     "text": "A = [[1, 2], [2, 1]]\n\n(a) Find its eigendecomposition (note the negative eigenvalue).\n(b) Find its SVD.\n(c) Explain precisely how the two are related.\n\n(Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`, Problem 17, 6 marks)"
     }
    ],
    "steps": [
@@ -1609,7 +2319,7 @@
   }
  ],
  "readme": {
-  "summary": "**p. N** = PDF page of `Lecture_5.pdf` (the footer shows the same number). **Type 1–4** = the Lecture 5 question types.",
+  "summary": "**p. N** = PDF page of `Lecture_5.pdf` (the footer shows the same number). **Type 1–4** = the Lecture 5 question types. Lines marked *Optional check* verify an answer and earn no marks.",
   "sections": [
    {
     "title": "Symbols",
@@ -1646,7 +2356,7 @@
      ],
      [
       "Â(k)",
-      "A_k, A₁",
+      "A_{k}, A₁",
       "rank-k approximation"
      ]
     ]

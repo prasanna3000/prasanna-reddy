@@ -69,7 +69,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(a) PCA on N > 10000 mean-centred points in D > 100 dimensions gave the top 10 principal components. Every point (x₁, …, x_D) must now be changed to (α₁x₁, …, α_Dx_D) for fixed constants αᵢ. The data scientist says he can just change each eigenvector (b₁, …, b_D) to (α₁b₁, …, α_Db_D). Is he right? [5M]  (b) He has the old covariance matrix. Can he get the covariance matrix of the scaled data in O(D²) time? [3M]  (c) Points (x, y, class): (−1, 3, +), (1, 3, −), (−1, 1, −). With multipliers αᵢ, write the SVM dual objective as a polynomial in the fewest variables and terms, and find the optimal hyperplane wᵀx + b = 0 by calculus. [8M]"
+          "text": "Answer the following questions with justifications.\n\n**(a)** A data scientist works on N > 10000 mean-centred data points in D > 100 dimensions and obtains the top 10 principal components.\nHis manager says every data point (x₁, x₂, …, x_{D}) must be transformed to (α₁x₁, α₂x₂, …, α_{D}x_{D}), where α₁, …, α_{D} are fixed constants.\nThe data scientist believes he can simply change each eigenvector (b₁, b₂, …, b_{D}) to (α₁b₁, α₂b₂, …, α_{D}b_{D}) to get the new principal directions.\nIs he correct? Give a mathematical justification if so; otherwise explain why he is wrong. [5 Marks]\n\n**(b)** A data scientist has N points in D dimensions and has computed the covariance matrix for PCA.\nEach point (x₁, …, x_{D}) must now be transformed to (α₁x₁, …, α_{D}x_{D}) with fixed constants α₁, …, α_{D}.\nHe thinks he can compute the modified covariance matrix in only O(D²) time, given the old covariance matrix.\nIs he justified? If so, demonstrate the method; otherwise show why he is incorrect. [3 Marks]\n\n**(c)** We are given three points and their classifications in the format (x, y, category):\n(−1, 3, +),  (1, 3, −),  (−1, 1, −)\nWe would like to find a separating hyperplane wᵀx + b = 0 using SVM. Let αᵢ, 1 ≤ i ≤ 3, be the Lagrangian multipliers for the given points.\n\n• Set up the Lagrangian dual objective for this problem in terms of only the Lagrangian parameters, as a polynomial in the fewest number of variables and the fewest number of terms.\n• If possible, find the optimal separating hyperplane from this expression using the methods of calculus.\n\nGive adequate justifications. [8 Marks]"
         }
       ],
       "steps": [
@@ -79,7 +79,7 @@
         },
         {
           "label": "Notation",
-          "text": "This paper's symbols: **X** = D × N data matrix (one column per point), **R** = diag(α₁, …, α_D) = the scaling, **S Λ Sᵀ** = the old covariance's eigendecomposition. In (a)–(b) the αᵢ are **scaling constants**, not step sizes. In (c) the αᵢ are the **SVM dual multipliers** (one per point)."
+          "text": "This paper's symbols: **X** = D × N data matrix (one column per point), **R** = diag(α₁, …, α_{D}) = the scaling, **S Λ Sᵀ** = the old covariance's eigendecomposition. In (a)–(b) the αᵢ are **scaling constants**, not step sizes. In (c) the αᵢ are the **SVM dual multipliers** (one per point)."
         },
         {
           "label": "(a) STEP 1 · Write the change as a matrix",
@@ -115,7 +115,7 @@
         },
         {
           "label": "(c) STEP 9 · Calculus  [3M]",
-          "text": "∂L/∂α₂ = 2 − 4α₂ = 0 ⇒ α₂ = 0.5\n∂L/∂α₃ = 2 − 4α₃ = 0 ⇒ α₃ = 0.5\nα₁ = 0.5 + 0.5 = 1 (all ≥ 0 ✓)\nw = Σαᵢyᵢxᵢ = 1(−1, 3) − 0.5(1, 3) − 0.5(−1, 1) = **(−1, 1)**\nb from x₁ (support vector, y = +1): wᵀx₁ + b = 1 ⇒ 4 + b = 1 ⇒ **b = −3**\nCheck x₂: −1 + 3 − 3 = −1 ✓, x₃: 1 + 1 − 3 = −1 ✓\nHyperplane **−x₁ + x₂ − 3 = 0**"
+          "text": "∂L/∂α₂ = 2 − 4α₂ = 0 ⇒ α₂ = 0.5\n∂L/∂α₃ = 2 − 4α₃ = 0 ⇒ α₃ = 0.5\nα₁ = 0.5 + 0.5 = 1 (all ≥ 0 ✓)\nw = Σαᵢyᵢxᵢ = 1(−1, 3) − 0.5(1, 3) − 0.5(−1, 1) = **(−1, 1)**\nb from x₁ (support vector, y = +1): wᵀx₁ + b = 1 ⇒ 4 + b = 1 ⇒ **b = −3**\n*Optional check:* x₂: −1 + 3 − 3 = −1 ✓, x₃: 1 + 1 − 3 = −1 ✓\nHyperplane **−x₁ + x₂ − 3 = 0**"
         },
         {
           "label": "Answers at a glance",
@@ -144,7 +144,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(a) Prove or disprove: (i) f₁(x) = ‖x‖₁ is convex (norm properties); (ii) if g is convex, h(x) = g(Ax + b) is convex (definition). [4M]  (b) A = UΣVᵀ, ‖Σ‖²_F = γ, B = AᵀA, α = B₁₁ + … + Bₙₙ. Prove or disprove: (a) G1: α = γ; (b) G2: α = √γ; (c) with C = AAᵀ and β = its trace, β = γ². [4M]  (c) f(x) = ‖Ax − b‖²₂ + cᵀx + d and g(x) = ‖A₁ᵀA₁x‖²₂ + ‖A₂ᵀx‖²₂. Derive ∇f and ∇g. [4M]"
+          "text": "Answer the following questions with justifications.\n\n**(a)** Assume x ∈ ℝⁿ.\n\n(i) f₁(x) = ‖x‖₁. Prove or disprove that f₁ is a convex function **by using the properties of norms** discussed in the course.\n(ii) Let g(x) be a convex function, A ∈ ℝⁿˣⁿ and b ∈ ℝⁿ. Prove or disprove that h(x) = g(Ax + b) is a convex function **using the definition** of convex functions. [4 marks]\n\n**(b)** A professor takes a matrix A ∈ ℝⁿˣⁿ with singular value decomposition A = UΣVᵀ (Σ = matrix of singular values), and ‖Σ‖²_{F} = γ (Frobenius norm).\nHe defines B = AᵀA and α = B₁₁ + B₂₂ + … + Bₙₙ.\n• Student G1 claims α = γ.\n• Student G2 claims α = √γ.\n\n(a) Prove or disprove G1's claim.\n(b) Prove or disprove G2's claim.\n(c) With C = AAᵀ and β = C₁₁ + C₂₂ + … + Cₙₙ, prove or disprove β = γ².\n[4M in total]\n\n**(c)** Let x ∈ ℝⁿ, c ∈ ℝⁿ, b ∈ ℝⁿ, d ∈ ℝ, and A, A₁, A₂ ∈ ℝⁿˣⁿ. Consider two functions\nf(x) = ‖Ax − b‖₂² + cᵀx + d\ng(x) = ‖A₁ᵀA₁x‖₂² + ‖A₂ᵀx‖₂²\n(i) Derive the gradient of f(x) with respect to x.\n(ii) Derive the gradient of g(x) with respect to x.\n[4 marks]"
         }
       ],
       "steps": [
@@ -162,7 +162,7 @@
         },
         {
           "label": "(b) STEP 2 · γ in terms of σ  [0.5M]",
-          "text": "‖Σ‖²_F = sum of squares of all entries = **σ₁² + σ₂² + … + σₙ² = γ**"
+          "text": "‖Σ‖²_{F} = sum of squares of all entries = **σ₁² + σ₂² + … + σₙ² = γ**"
         },
         {
           "label": "(b) STEP 3 · α = tr(AᵀA)  [0.5M]",
@@ -170,7 +170,7 @@
         },
         {
           "label": "(b) STEP 4 · Verdicts",
-          "text": "G1 (α = γ): **true** [1M].\nG2 (α = √γ): **false** in general, since α = γ (equal only when γ = 0 or 1) [1M].\nβ = tr(AAᵀ) = tr(UΣΣᵀUᵀ) = tr(ΣΣᵀ) = γ, so **β = γ² is false** (unless γ = 0 or 1) [1.5M]."
+          "text": "G1 (α = γ): **true**. Marks: γ = Σσ² [0.5M], α = tr(AᵀA) = γ [0.5M].\nG2 (α = √γ): **false** in general, since α = γ (equal only when γ = 0 or 1). Same two lines [0.5M + 0.5M].\nβ = tr(AAᵀ) = tr(UΣΣᵀUᵀ) = tr(ΣΣᵀ) = γ, so **β = γ² is false** (unless γ = 0 or 1). Marks: γ = Σσ² [0.5M], β = γ [1M], β ≠ γ² [0.5M]."
         },
         {
           "label": "(c) STEP 5 · ∇f  [2M]",
@@ -207,7 +207,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(a) A = [[1, 0, ρ], [0, 1, ρ], [ρ, ρ, 1]]. (i) For which ρ is ⟨x, y⟩_A = xᵀAy an inner product on ℝ³? [3M] (ii) Is x = (1, 0, 0) perpendicular to y = (0, 1, 0) under it? Find all z perpendicular to both. [3M]  (b) f(x) = [xᵀQx, bᵀx]ᵀ, Q 3 × 3 symmetric positive definite, x, b ∈ ℝ³. (i) ∇ₓf. [1M] (ii) Linear approximation of f about (0, 0, 0). [2M]  (c) Find a 2 × 2 matrix M with trace(M) = 0 minimising ‖M − A‖², A = [[1, 0], [0, 2]]. [3M]"
+          "text": "Answer the following questions with justifications.\n\n**(a)** An analysis led to the matrix\nA = [[1, 0, ρ], [0, 1, ρ], [ρ, ρ, 1]]\n(i) Find the conditions on ρ such that ⟨x, y⟩_{A} = xᵀAy is an inner product defined on ℝ³. [3 marks]\n(ii) Is x = [[1], [0], [0]] perpendicular to y = [[0], [1], [0]] with respect to the inner product defined in (i)? Find all z perpendicular to both x and y with respect to that inner product. [3 marks]\n\n**(b)** A data scientist arrived at a model\nf(x) = [xᵀQx, bᵀx]ᵀ\nwhere Q is a 3 × 3 symmetric positive definite matrix and x, b ∈ ℝ³.\n(i) Find the gradient ∇ₓf. [1 mark]\n(ii) To simplify the computation, help him find the linear approximation of f about (0, 0, 0). [2 marks]\n\n**(c)** The Manager asked the data analyst to find a 2 × 2 matrix M with trace(M) = 0 such that (‖M − A‖₂)² is minimum, where\nA = [[1, 0], [0, 2]]\n\nHelp the data analyst in finding M. [3 marks]\n\n(The norm here is taken entry by entry, i.e. the Frobenius norm, as in the solution.)"
         }
       ],
       "steps": [
@@ -229,11 +229,11 @@
         },
         {
           "label": "(a)(ii) STEP 3 · x and y  [1M]",
-          "text": "⟨x, y⟩_A = xᵀAy = A₁₂ = **0** ⇒ yes, perpendicular."
+          "text": "⟨x, y⟩_{A} = xᵀAy = A₁₂ = **0** ⇒ yes, perpendicular."
         },
         {
           "label": "(a)(ii) STEP 4 · All z  [2M]",
-          "text": "z = (z₁, z₂, z₃)\n⟨x, z⟩_A = row 1 of A · z = z₁ + ρz₃ = 0 [0.5M]\n⟨y, z⟩_A = row 2 of A · z = z₂ + ρz₃ = 0 [0.5M]\nPut z₃ = t ⇒ **z = t(−ρ, −ρ, 1), t ∈ ℝ** [1M]"
+          "text": "z = (z₁, z₂, z₃)\n⟨x, z⟩_{A} = row 1 of A · z = z₁ + ρz₃ = 0 [0.5M]\n⟨y, z⟩_{A} = row 2 of A · z = z₂ + ρz₃ = 0 [0.5M]\nPut z₃ = t ⇒ **z = t(−ρ, −ρ, 1), t ∈ ℝ** [1M]"
         },
         {
           "label": "(b)(i) STEP 5 · Jacobian  [1M]",
@@ -241,7 +241,7 @@
         },
         {
           "label": "(b)(ii) STEP 6 · Linear approximation  [2M]",
-          "text": "f(0) = (0, 0) [0.5M]; ∇f(0) = [[0, 0, 0], [bᵀ]] [0.5M]\nT₁f(x) = f(0) + ∇f(0)x = **(0, bᵀx)** [1M]"
+          "text": "f(0) = (0, 0) [0.5M]; ∇f(0) = [[0, 0, 0], [b₁, b₂, b₃]] [0.5M]\nT₁f(x) = f(0) + ∇f(0)x = **(0, bᵀx)** [1M]"
         },
         {
           "label": "(c) STEP 7 · Nearest zero-trace matrix  [3M]",

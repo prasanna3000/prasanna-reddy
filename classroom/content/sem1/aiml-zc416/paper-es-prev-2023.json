@@ -99,7 +99,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "N points, dual SVM: maximise Σαᵢ − ΣᵢΣⱼ αᵢαⱼyᵢyⱼ xᵢ·xⱼ s.t. Σαᵢyᵢ = 0, αᵢ ≥ 0. O_A = optimal value. Add a point (x_{N+1}, y_{N+1}) and solve again: O_B. Which of (a) O_A > O_B, (b) O_A = O_B, (c) O_A < O_B are possible? Justify each."
+          "text": "Let (x₁, y₁), (x₂, y₂), …, (x_{N}, y_{N}) be N points on which we find an SVM classifier using the dual SVM formulation:\nmaximize Σᵢ₌₁ᴺ αᵢ − Σᵢ₌₁ᴺ Σⱼ₌₁ᴺ αᵢαⱼyᵢyⱼ xᵢ·xⱼ\nsubject to Σᵢ₌₁ᴺ αᵢyᵢ = 0,  αᵢ ≥ 0 for all i\n\n• Let O_{A} be the value of the objective function at the optimal solution returned by the dual SVM formulation for this problem.\n• Now we add a new point (x_{N+1}, y_{N+1}) and find an SVM classifier by solving the dual formulation again. Let O_{B} be the value of the objective function at the optimal solution for this problem.\n\nConsidering the three relationships\n(a) O_{A} > O_{B}\n(b) O_{A} = O_{B}\n(c) O_{A} < O_{B}\ndetermine which of these relationships are possible, and give a mathematical argument for your answer in each case."
         }
       ],
       "steps": [
@@ -113,19 +113,19 @@
         },
         {
           "label": "STEP 1 · Old answers still fit the new problem",
-          "text": "Take the old optimum α* = (α₁*, …, α_N*) and add α_{N+1} = 0.\nΣαᵢyᵢ is unchanged (= 0) and every α ≥ 0 ⇒ it is **feasible** for the new problem.\nThe new terms all contain α_{N+1} = 0 ⇒ its objective is exactly **O_A**."
+          "text": "Take the old optimum α* = (α₁*, …, α_{N}*) and add α_{N+1} = 0.\nΣαᵢyᵢ is unchanged (= 0) and every α ≥ 0 ⇒ it is **feasible** for the new problem.\nThe new terms all contain α_{N+1} = 0 ⇒ its objective is exactly **O_{A}**."
         },
         {
-          "label": "STEP 2 · So the new maximum is at least O_A",
-          "text": "The new problem maximises over a set that contains this point ⇒ **O_B ≥ O_A**.\n⇒ **(a) O_A > O_B is impossible.**"
+          "label": "STEP 2 · So the new maximum is at least O_{A}",
+          "text": "The new problem maximises over a set that contains this point ⇒ **O_{B} ≥ O_{A}**.\n⇒ **(a) O_{A} > O_{B} is impossible.**"
         },
         {
-          "label": "STEP 3 · (b) O_A = O_B is possible",
+          "label": "STEP 3 · (b) O_{A} = O_{B} is possible",
           "text": "If the new point is correctly classified and outside the margin (y_{N+1}(wᵀx_{N+1} + b) > 1), the old classifier still satisfies every constraint; α_{N+1} = 0 stays optimal and nothing changes."
         },
         {
-          "label": "STEP 4 · (c) O_A < O_B is possible",
-          "text": "If the new point falls inside the margin or on the wrong side, the old classifier is no longer feasible in the primal. The margin must shrink, ‖w‖ grows, and the optimum (= primal value, by strong duality) goes up.\n(If the data stop being separable, the hard-margin dual is unbounded: O_B = +∞.)"
+          "label": "STEP 4 · (c) O_{A} < O_{B} is possible",
+          "text": "If the new point falls inside the margin or on the wrong side, the old classifier is no longer feasible in the primal. The margin must shrink, ‖w‖ grows, and the optimum (= primal value, by strong duality) goes up.\n(If the data stop being separable, the hard-margin dual is unbounded: O_{B} = +∞.)"
         },
         {
           "label": "Answers at a glance",
@@ -140,7 +140,7 @@
           "text": "Same question: [Lecture 15, Dual tab](#/sem1/aiml-zc416/ch15/f-dual/3)."
         }
       ],
-      "answer": "O_B ≥ O_A always: (a) impossible, (b) and (c) possible.",
+      "answer": "O_{B} ≥ O_{A} always: (a) impossible, (b) and (c) possible.",
       "priority": "must",
       "priorityWhy": "Asked twice: this paper and Sep 2024 regular Q(A)",
       "marks": 5
@@ -153,7 +153,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Solve by Gaussian elimination: 2x₁ + 5x₂ + 2x₃ − 3x₄ = 3; 3x₁ + 6x₂ + 5x₃ + 2x₄ = 2; 4x₁ + 5x₂ + 14x₃ + 14x₄ = 11; 5x₁ + 10x₂ + 8x₃ + 4x₄ = 4. (The question number is cut off in the scan.)"
+          "text": "Solve the system of equations by the Gaussian elimination method:\n2x₁ + 5x₂ + 2x₃ − 3x₄ = 3\n3x₁ + 6x₂ + 5x₃ + 2x₄ = 2\n4x₁ + 5x₂ + 14x₃ + 14x₄ = 11\n5x₁ + 10x₂ + 8x₃ + 4x₄ = 4\n\n(The question number is cut off in the scan.)"
         }
       ],
       "steps": [
@@ -182,7 +182,7 @@
           "text": "½x₄ = 2 ⇒ **x₄ = 4**\n(10/3)x₃ − (5/3)(4) = 40/3 ⇒ 10x₃ − 20 = 40 ⇒ **x₃ = 6**\n−(3/2)x₂ + 2(6) + (13/2)(4) = −5/2 ⇒ −1.5x₂ = −40.5 ⇒ **x₂ = 27**\n2x₁ + 5(27) + 2(6) − 3(4) = 3 ⇒ 2x₁ = −132 ⇒ **x₁ = −66**"
         },
         {
-          "label": "STEP 6 · Check",
+          "label": "STEP 6 · Check (optional)",
           "text": "Equation 4: 5(−66) + 10(27) + 8(6) + 4(4) = −330 + 270 + 48 + 16 = 4 ✓"
         },
         {
@@ -207,7 +207,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = [mᵢⱼ] is a full-rank n × n real matrix whose columns are orthogonal. Find its singular value decomposition."
+          "text": "A linear algebra student has an n × n real matrix A = [mᵢⱼ].\nHelp the student find the singular value decomposition of A if\n• A is **full rank**, and\n• its **columns are orthogonal**.\n\n(Marks are not printed for this question in the scanned paper; the other questions there are about 5 marks.)"
         }
       ],
       "steps": [
@@ -232,7 +232,7 @@
           "text": "uⱼ = Avⱼ/σⱼ = aⱼ/‖aⱼ‖: **U = A Σ⁻¹** (the columns of A, each made unit length)\nUᵀU = I because the columns are orthonormal ✓"
         },
         {
-          "label": "STEP 4 · Check",
+          "label": "STEP 4 · Check (optional)",
           "text": "UΣVᵀ = AΣ⁻¹ΣI = A ✓"
         },
         {
@@ -253,7 +253,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "PCA on x₁, …, x_N gives principal directions b₁, …, b_D. The data become yᵢ = Qxᵢ + μ with QᵀQ = I and μ constant. Find the principal components of the new data in terms of the old ones. How much variance does the first PC capture compared with before?"
+          "text": "Let x₁, x₂, …, x_{N} be N points on which we perform PCA, finding the principal component directions b₁, b₂, …, b_{D}.\nThe data are now transformed to\nyᵢ = Qxᵢ + μ,  where QᵀQ = I and μ is a constant vector.\n\n• Determine the principal components of the transformed points y₁, …, y_{N} in terms of the old ones.\n• How much variance does the first principal component of the transformed points account for, compared with the first principal component of the original points?\n\nJustify your answer with mathematical arguments. (Marks not printed.)"
         }
       ],
       "steps": [
@@ -267,15 +267,15 @@
         },
         {
           "label": "STEP 2 · New covariance",
-          "text": "S_y = (1/N)Σ Q(xᵢ − x̄)(xᵢ − x̄)ᵀQᵀ = **Q S_x Qᵀ**"
+          "text": "S_{y} = (1/N)Σ Q(xᵢ − x̄)(xᵢ − x̄)ᵀQᵀ = **Q S_{x} Qᵀ**"
         },
         {
           "label": "STEP 3 · New eigenvectors",
-          "text": "S_x bⱼ = λⱼbⱼ ⇒ S_y(Qbⱼ) = QS_xQᵀQbⱼ = QS_xbⱼ = λⱼ(Qbⱼ)\nSo the new principal directions are **Qb₁, …, Qb_D**, with the **same eigenvalues** λⱼ (and they are orthonormal, since Q is)."
+          "text": "S_{x} bⱼ = λⱼbⱼ ⇒ S_{y}(Qbⱼ) = QS_{x}QᵀQbⱼ = QS_{x}bⱼ = λⱼ(Qbⱼ)\nSo the new principal directions are **Qb₁, …, Qb_{D}**, with the **same eigenvalues** λⱼ (and they are orthonormal, since Q is)."
         },
         {
           "label": "STEP 4 · Variance captured",
-          "text": "Variance along PC1 = λ₁, unchanged; total = trace(QS_xQᵀ) = trace(S_x), unchanged ⇒ the first PC captures **the same amount and the same fraction** of the variance as before."
+          "text": "Variance along PC1 = λ₁, unchanged; total = trace(QS_{x}Qᵀ) = trace(S_{x}), unchanged ⇒ the first PC captures **the same amount and the same fraction** of the variance as before."
         },
         {
           "label": "Answers at a glance",
@@ -295,7 +295,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Maximise the product of the squares of n features, x₁²x₂²⋯xₙ² (n ≥ 2), subject to x₁² + … + xₙ² ≤ c². Formulate and solve. Use the result to prove (a₁a₂⋯aₙ)^{1/n} ≤ (a₁ + … + aₙ)/n for all aᵢ > 0."
+          "text": "A data analyst modelled the objective function f : ℝⁿ → ℝ as the **product of squares** of n features xᵢ, with n ≥ 2. He has to maximise the objective function such that the **sum of squares** of the n features is less than or equal to c², where c ∈ ℝ.\n\n• Write the mathematical formulation of the problem and solve it.\n• Using the above result, prove the inequality\n(a₁a₂⋯aₙ)^{1/n} ≤ (a₁ + ⋯ + aₙ)/n  for any aᵢ > 0, i = 1, …, n."
         }
       ],
       "steps": [
@@ -349,7 +349,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "H₁ and H₂ are convex sets. (a) Prove or disprove that H₁ ∩ H₂ is convex. (b) Prove or disprove that H₁ ∪ H₂ is convex."
+          "text": "Consider two sets named H₁ and H₂. It is known that these two sets are convex sets.\n\n(a) Prove or disprove that H₁ ∩ H₂ is a convex set. Here ∩ represents the set intersection operation.\n(b) Prove or disprove that H₁ ∪ H₂ is a convex set. Here ∪ represents the set union operation."
         }
       ],
       "steps": [
@@ -391,7 +391,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "a₁, a₂, a₃ ∈ ℝⁿ are linearly independent. b₁ = a₂ − a₃, b₂ = a₁ − a₃, b₃ = a₁ − a₂. Prove or disprove that Q = {b₁, b₂, b₃} is linearly independent. [5M]"
+          "text": "Consider three linearly independent vectors in ℝⁿ named a₁, a₂ and a₃.\nNow construct three vectors\nb₁ = a₂ − a₃,  b₂ = a₁ − a₃,  b₃ = a₁ − a₂\nNow consider the set Q = {b₁, b₂, b₃}. Prove or disprove that the set Q is linearly independent. [5 Marks]"
         }
       ],
       "steps": [
@@ -429,7 +429,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "f(x, y, z) = 2x² − 2xy − 4xz + y² + 2yz + 3z² − 2x + 2z. (a) Write f = xᵀAx − bᵀx with A real symmetric. (b) Find the extremum. (c) Minimum, maximum or saddle? [5M]"
+          "text": "You are given the quadratic polynomial\nf(x, y, z) = 2x² − 2xy − 4xz + y² + 2yz + 3z² − 2x + 2z\n\n(a) Write f(x, y, z) in the form f(x, y, z) = xᵀAx − bᵀx, where x = (x, y, z), A is a real symmetric matrix, and b is a constant vector.\n(b) Find the point (x, y, z) where f(x, y, z) is at an extremum.\n(c) Is this point a minimum, maximum, or a saddle point of some kind?\n[5 Marks]"
         }
       ],
       "steps": [

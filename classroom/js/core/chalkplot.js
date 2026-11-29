@@ -1,8 +1,10 @@
 /* ChalkPlot: a tiny canvas plotter styled like chalk on a board.
    ChalkPlot.draw(canvas, {
-     series: [{ points: [[x,y],...], kind: 'dots'|'line'|'path', color, width, dash, label }],
+     series: [{ points: [[x,y],...], kind: 'dots'|'line'|'path'|'fill'|'squares'|'text', color, width, dash, label }],
+       fill: shaded polygon (alpha, default 0.18) · squares: hollow squares (size) · text: s.text at points[0] (align, dx, dy)
      xlim: [min,max], ylim: [min,max],   // optional, auto otherwise
      xlabel, ylabel, height              // height in CSS px (default 260)
+     equal: true                         // same scale on both axes (widens the shorter range)
    })
 */
 (function () {
@@ -74,8 +76,14 @@
 
     const pad = { l: 52, r: 14, t: 14, b: 40 };
     const W = cssW - pad.l - pad.r, H = cssH - pad.t - pad.b;
-    const [x0, x1] = opts.xlim || extent(series, 0);
-    const [y0, y1] = opts.ylim || extent(series, 1);
+    let [x0, x1] = opts.xlim || extent(series, 0);
+    let [y0, y1] = opts.ylim || extent(series, 1);
+    if (opts.equal) {
+      /* one unit is the same length on both axes, so distances and right angles look right */
+      const k = Math.max((x1 - x0) / W, (y1 - y0) / H);
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      x0 = cx - (k * W) / 2; x1 = cx + (k * W) / 2; y0 = cy - (k * H) / 2; y1 = cy + (k * H) / 2;
+    }
     const X = (x) => pad.l + ((x - x0) / (x1 - x0)) * W;
     const Y = (y) => pad.t + H - ((y - y0) / (y1 - y0)) * H;
 
@@ -117,7 +125,23 @@
       ctx.strokeStyle = color; ctx.fillStyle = color;
       ctx.lineWidth = s.width || 2.4;
       ctx.setLineDash(s.dash || []);
-      if (s.kind === 'dots' || s.kind === 'path') {
+      if (s.kind === 'fill') {
+        if (pts.length > 2) {
+          ctx.save(); ctx.globalAlpha = s.alpha ?? 0.18;
+          ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])))); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+      } else if (s.kind === 'squares') {
+        const h = s.size || 5.5;
+        ctx.lineWidth = s.width || 2;
+        pts.forEach((p) => ctx.strokeRect(X(p[0]) - h, Y(p[1]) - h, 2 * h, 2 * h));
+      } else if (s.kind === 'text') {
+        if (pts.length) {
+          ctx.font = (s.size || 15) + 'px "Patrick Hand", "Comic Sans MS", cursive';
+          ctx.textAlign = s.align || 'left'; ctx.textBaseline = 'middle';
+          ctx.fillText(s.text || '', X(pts[0][0]) + (s.dx ?? 8), Y(pts[0][1]) + (s.dy ?? 0));
+        }
+      } else if (s.kind === 'dots' || s.kind === 'path') {
         if (s.kind === 'path' && pts.length > 1) {
           ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])))); ctx.stroke();
         }

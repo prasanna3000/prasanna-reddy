@@ -1184,3 +1184,8 @@ a.need-chip:hover { background: #e9efec; border-style: solid; }
 
 /* working tables inside solution steps read left to right */
 .nb-step .md-table td, .nb-step .md-table th { text-align: left; }
+
+/* static figures (plot-figure widget) */
+.fig { margin: 14px 0; }
+.fig .board.mini canvas { min-height: 200px; }
+.fig-cap { font-size: .92rem; opacity: .85; margin: 6px 4px 0; line-height: 1.45; }

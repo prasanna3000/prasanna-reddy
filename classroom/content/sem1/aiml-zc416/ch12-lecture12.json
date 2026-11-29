@@ -265,7 +265,7 @@
                   "Bz = BBᵀx   (rebuilt point)"
                 ]
               ],
-              "note": "B = [b₁ … b_M] has orthonormal columns (bᵢᵀbⱼ = 0, bᵢᵀbᵢ = 1)."
+              "note": "B = [b₁ … b_{M}] has orthonormal columns (bᵢᵀbⱼ = 0, bᵢᵀbᵢ = 1)."
             },
             {
               "label": "Centre first",
@@ -465,6 +465,202 @@
               "λ₂ = 0; PC1 is that line, 100% of the variance"
             ]
           ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Mar 2026 Q5: three points on one line, so λ₂ = 0",
+            "height": 330,
+            "equal": true,
+            "xlim": [
+              -1.2,
+              3.2
+            ],
+            "ylim": [
+              2.4,
+              7.6
+            ],
+            "xlabel": "feature 1",
+            "ylabel": "feature 2",
+            "caption": "X rows (0, 3), (1, 5), (2, 7) lie exactly on the line through the mean (1, 5) in direction (1, 2). All the spread is along (1, 2): λ₁ = 10/3 with eigenvector (1, 2); across it there is none: λ₂ = 0 with eigenvector (−2, 1). The 1-D principal subspace is span{(1, 2)}.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -25.8328,
+                    -48.6656
+                  ],
+                  [
+                    28.8328,
+                    60.6656
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 2
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    7
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    5
+                  ]
+                ],
+                "kind": "dots",
+                "color": "pink",
+                "radius": 4
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    1.7155,
+                    6.4311
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    1.7155,
+                    6.4311
+                  ],
+                  [
+                    1.7295,
+                    6.1907
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    1.7155,
+                    6.4311
+                  ],
+                  [
+                    1.5148,
+                    6.298
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    -0.1628,
+                    5.5814
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    -0.1628,
+                    5.5814
+                  ],
+                  [
+                    0.0326,
+                    5.5927
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    -0.1628,
+                    5.5814
+                  ],
+                  [
+                    -0.0546,
+                    5.4183
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    5
+                  ]
+                ],
+                "kind": "text",
+                "text": "mean (1, 5)",
+                "color": "pink",
+                "dx": 12,
+                "dy": 12
+              },
+              {
+                "points": [
+                  [
+                    1.7155,
+                    6.4311
+                  ]
+                ],
+                "kind": "text",
+                "text": "PC1 (1, 2): λ₁ = 10/3",
+                "color": "yellow",
+                "dx": 12
+              },
+              {
+                "points": [
+                  [
+                    -0.1628,
+                    5.5814
+                  ]
+                ],
+                "kind": "text",
+                "text": "(−2, 1): λ₂ = 0",
+                "color": "orange",
+                "dx": -10,
+                "dy": -4,
+                "align": "right"
+              }
+            ]
+          }
         },
         {
           "type": "h",
@@ -874,7 +1070,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Rows are observations: X = [[0, 3], [1, 5], [2, 7]]. (1) Compute the covariance matrix S. [2M] (2) Find the eigenvalues and eigenvectors of S. [3M] (3) Find the 1-dimensional principal subspace. [2M]"
+          "text": "Consider the dataset\nX = [[0, 3], [1, 5], [2, 7]]\nwhere each row represents an observation in ℝ² and the columns represent features.\n\n1. Compute the covariance matrix S of the dataset X. [2M]\n2. Determine the eigenvalues and eigenvectors of S. [3M]\n3. Using Principal Component Analysis (PCA), identify the one-dimensional principal subspace of ℝ² onto which the data should be projected. [2M]"
         }
       ],
       "steps": [
@@ -884,7 +1080,7 @@
         },
         {
           "label": "Plan of attack",
-          "text": "1. Mean of each column, subtract it.\n2. S = (1/N)X_cᵀX_c.\n3. det(S − λI) = 0, then (S − λI)v = 0 for each λ.\n4. The eigenvector of the largest λ spans the principal subspace."
+          "text": "1. Mean of each column, subtract it.\n2. S = (1/N)X_{c}ᵀX_{c}.\n3. det(S − λI) = 0, then (S − λI)v = 0 for each λ.\n4. The eigenvector of the largest λ spans the principal subspace."
         },
         {
           "label": "Notation",
@@ -896,7 +1092,7 @@
         },
         {
           "label": "STEP 2 · Centre",
-          "text": "(0, 3) − (1, 5) = (−1, −2)\n(1, 5) − (1, 5) = (0, 0)\n(2, 7) − (1, 5) = (1, 2)\nCheck: each column sums to 0 ✓"
+          "text": "(0, 3) − (1, 5) = (−1, −2)\n(1, 5) − (1, 5) = (0, 0)\n(2, 7) − (1, 5) = (1, 2)\n*Optional check:* each column sums to 0 ✓"
         },
         {
           "label": "STEP 3 · Covariance  [2M]",
@@ -904,11 +1100,11 @@
         },
         {
           "label": "STEP 4 · Eigenvalues  [1M]",
-          "text": "Formula: **det(S − λI) = 0**\nS − λI = [[2/3 − λ, 4/3], [4/3, 8/3 − λ]]\ndet = (2/3 − λ)(8/3 − λ) − (4/3)(4/3)\n    = 16/9 − (2/3)λ − (8/3)λ + λ² − 16/9\n    = λ² − (10/3)λ\n    = λ(λ − 10/3) = 0\n⇒ **λ₁ = 10/3, λ₂ = 0**\nShortcut (same thing): λ² − (tr S)λ + det S = 0 with tr S = 10/3, det S = 0.\nCheck: λ₁ + λ₂ = 10/3 = tr S ✓, λ₁λ₂ = 0 = det S ✓"
+          "text": "Formula: **det(S − λI) = 0**\nS − λI = [[2/3 − λ, 4/3], [4/3, 8/3 − λ]]\ndet = (2/3 − λ)(8/3 − λ) − (4/3)(4/3)\n    = 16/9 − (2/3)λ − (8/3)λ + λ² − 16/9\n    = λ² − (10/3)λ\n    = λ(λ − 10/3) = 0\n⇒ **λ₁ = 10/3, λ₂ = 0**\nShortcut (same thing): λ² − (tr S)λ + det S = 0 with tr S = 10/3, det S = 0.\n*Optional check:* λ₁ + λ₂ = 10/3 = tr S ✓, λ₁λ₂ = 0 = det S ✓"
         },
         {
           "label": "STEP 5 · Eigenvectors  [2M]",
-          "text": "Formula: **(S − λI)v = 0** for each λ, with v = (v₁, v₂).\n**λ₁ = 10/3:**\nS − (10/3)I = [[2/3 − 10/3, 4/3], [4/3, 8/3 − 10/3]] = [[−8/3, 4/3], [4/3, −2/3]]\n[[−8/3, 4/3], [4/3, −2/3]]·(v₁, v₂) = (0, 0)\nrow 1: −(8/3)v₁ + (4/3)v₂ = 0 ⇒ ×3: −8v₁ + 4v₂ = 0 ⇒ v₂ = 2v₁\nrow 2: (4/3)v₁ − (2/3)v₂ = 0 ⇒ v₂ = 2v₁ (same line: the rows always agree, so one row is enough)\nTake v₁ = 1 ⇒ (1, 2); length √(1² + 2²) = √5 ⇒ **unit v = (1, 2)/√5**\n**λ₂ = 0:**\nS − 0·I = S = [[2/3, 4/3], [4/3, 8/3]]\nrow 1: (2/3)v₁ + (4/3)v₂ = 0 ⇒ v₁ = −2v₂\nTake v₂ = 1 ⇒ (−2, 1); **unit v = (−2, 1)/√5**\nCheck: (1)(−2) + (2)(1) = 0, perpendicular ✓"
+          "text": "Formula: **(S − λI)v = 0** for each λ, with v = (v₁, v₂).\n**λ₁ = 10/3:**\nS − (10/3)I = [[2/3 − 10/3, 4/3], [4/3, 8/3 − 10/3]] = [[−8/3, 4/3], [4/3, −2/3]]\n[[−8/3, 4/3], [4/3, −2/3]]·(v₁, v₂) = (0, 0)\nrow 1: −(8/3)v₁ + (4/3)v₂ = 0 ⇒ ×3: −8v₁ + 4v₂ = 0 ⇒ v₂ = 2v₁\nrow 2: (4/3)v₁ − (2/3)v₂ = 0 ⇒ v₂ = 2v₁ (same line: the rows always agree, so one row is enough)\nTake v₁ = 1 ⇒ (1, 2); length √(1² + 2²) = √5 ⇒ **unit v = (1, 2)/√5**\n**λ₂ = 0:**\nS − 0·I = S = [[2/3, 4/3], [4/3, 8/3]]\nrow 1: (2/3)v₁ + (4/3)v₂ = 0 ⇒ v₁ = −2v₂\nTake v₂ = 1 ⇒ (−2, 1); **unit v = (−2, 1)/√5**\n*Optional check:* (1)(−2) + (2)(1) = 0, perpendicular ✓"
         },
         {
           "label": "STEP 6 · Principal subspace  [2M]",
@@ -936,7 +1132,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Points (2, 0), (0, 2), (3, 3), (−1, −1); use S = (1/N)X_cᵀX_c. (a) Mean and X_c. [1M] (b) S. [1M] (c) Eigenvalues and unit eigenvectors. [2M] (d) The first PC, the scores zₙ, and the fraction of variance it explains. [2M]"
+          "text": "Four observations of two features are\n(2, 0), (0, 2), (3, 3), (−1, −1).\nUse S = (1/N) X_{c}ᵀX_{c}.\n\n(a) Find the mean vector and the centred data matrix X_{c}. [1M]\n(b) Compute the covariance matrix S. [1M]\n(c) Find the eigenvalues and unit eigenvectors of S. [2M]\n(d) Give the first principal component, the 1-D scores zₙ of all points, and the fraction of variance it explains. [2M]\n\n(Saurabh sir's `MFML_ZC416_Practice_Paper.pdf`, Q.5)"
         }
       ],
       "steps": [
@@ -954,7 +1150,7 @@
         },
         {
           "label": "STEP 1 · (a) Mean and centre  [1M]",
-          "text": "x̄ = ((2 + 0 + 3 − 1)/4, (0 + 2 + 3 − 1)/4) = (1, 1)\nX_c rows: (1, −1), (−1, 1), (2, 2), (−2, −2)"
+          "text": "x̄ = ((2 + 0 + 3 − 1)/4, (0 + 2 + 3 − 1)/4) = (1, 1)\nX_{c} rows: (1, −1), (−1, 1), (2, 2), (−2, −2)"
         },
         {
           "label": "STEP 2 · (b) S  [1M]",
@@ -962,15 +1158,15 @@
         },
         {
           "label": "STEP 3 · (c) Eigenvalues  [1M]",
-          "text": "Formula: **det(S − λI) = 0**\nS − λI = [[5/2 − λ, 3/2], [3/2, 5/2 − λ]]\ndet = (5/2 − λ)(5/2 − λ) − (3/2)²\n    = λ² − (5/2 + 5/2)λ + 25/4 − 9/4\n    = λ² − 5λ + 4 = 0\n    = (λ − 4)(λ − 1) = 0\n⇒ **λ₁ = 4, λ₂ = 1**\nCheck: λ₁ + λ₂ = 5 = tr S ✓, λ₁λ₂ = 4 = det S ✓"
+          "text": "Formula: **det(S − λI) = 0**\nS − λI = [[5/2 − λ, 3/2], [3/2, 5/2 − λ]]\ndet = (5/2 − λ)(5/2 − λ) − (3/2)²\n    = λ² − (5/2 + 5/2)λ + 25/4 − 9/4\n    = λ² − 5λ + 4 = 0\n    = (λ − 4)(λ − 1) = 0\n⇒ **λ₁ = 4, λ₂ = 1**\n*Optional check:* λ₁ + λ₂ = 5 = tr S ✓, λ₁λ₂ = 4 = det S ✓"
         },
         {
           "label": "STEP 4 · (c) Unit eigenvectors  [1M]",
-          "text": "Formula: **(S − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 4:**\nS − 4I = [[−3/2, 3/2], [3/2, −3/2]]\nrow 1: −(3/2)v₁ + (3/2)v₂ = 0 ⇒ v₂ = v₁\nrow 2: (3/2)v₁ − (3/2)v₂ = 0 ⇒ the same line ✓\n⇒ (1, 1); length √(1² + 1²) = √2 ⇒ **q₁ = (1, 1)/√2**\n**λ₂ = 1:**\nS − I = [[3/2, 3/2], [3/2, 3/2]]\nrow 1: (3/2)v₁ + (3/2)v₂ = 0 ⇒ v₂ = −v₁\nrow 2: (3/2)v₁ + (3/2)v₂ = 0 ⇒ the same line ✓\n⇒ (1, −1); length √(1² + (−1)²) = √2 ⇒ **q₂ = (1, −1)/√2**\nCheck: q₁ · q₂ = 0, perpendicular ✓"
+          "text": "Formula: **(S − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 4:**\nS − 4I = [[−3/2, 3/2], [3/2, −3/2]]\nrow 1: −(3/2)v₁ + (3/2)v₂ = 0 ⇒ v₂ = v₁\nrow 2: (3/2)v₁ − (3/2)v₂ = 0 ⇒ the same line ✓\n⇒ (1, 1); length √(1² + 1²) = √2 ⇒ **q₁ = (1, 1)/√2**\n**λ₂ = 1:**\nS − I = [[3/2, 3/2], [3/2, 3/2]]\nrow 1: (3/2)v₁ + (3/2)v₂ = 0 ⇒ v₂ = −v₁\nrow 2: (3/2)v₁ + (3/2)v₂ = 0 ⇒ the same line ✓\n⇒ (1, −1); length √(1² + (−1)²) = √2 ⇒ **q₂ = (1, −1)/√2**\n*Optional check:* q₁ · q₂ = 0, perpendicular ✓"
         },
         {
           "label": "STEP 5 · (d) Scores  [1M]",
-          "text": "**What a score is:** where each point's shadow lands on the PC1 line, measured from the mean.\nFormula: **zₙ = q₁ᵀ(xₙ − μ)**   (μ = (1, 1), q₁ = (1/√2, 1/√2) from STEP 4)\nPoint 1: x₁ − μ = (2, 0) − (1, 1) = (1, −1)\nz₁ = (1/√2)(1) + (1/√2)(−1) = 1/√2 − 1/√2 = **0**\nPoint 2: x₂ − μ = (0, 2) − (1, 1) = (−1, 1)\nz₂ = (1/√2)(−1) + (1/√2)(1) = −1/√2 + 1/√2 = **0**\nPoint 3: x₃ − μ = (3, 3) − (1, 1) = (2, 2)\nz₃ = (1/√2)(2) + (1/√2)(2) = 2/√2 + 2/√2 = 4/√2 = **2√2**\nPoint 4: x₄ − μ = (−1, −1) − (1, 1) = (−2, −2)\nz₄ = (1/√2)(−2) + (1/√2)(−2) = −2/√2 − 2/√2 = −4/√2 = **−2√2**\n**z = (0, 0, 2√2, −2√2)**\nCheck: (1/N) Σ zₙ² = (0 + 0 + 8 + 8)/4 = 4 = λ₁ ✓"
+          "text": "**What a score is:** where each point's shadow lands on the PC1 line, measured from the mean.\nFormula: **zₙ = q₁ᵀ(xₙ − μ)**   (μ = (1, 1), q₁ = (1/√2, 1/√2) from STEP 4)\nPoint 1: x₁ − μ = (2, 0) − (1, 1) = (1, −1)\nz₁ = (1/√2)(1) + (1/√2)(−1) = 1/√2 − 1/√2 = **0**\nPoint 2: x₂ − μ = (0, 2) − (1, 1) = (−1, 1)\nz₂ = (1/√2)(−1) + (1/√2)(1) = −1/√2 + 1/√2 = **0**\nPoint 3: x₃ − μ = (3, 3) − (1, 1) = (2, 2)\nz₃ = (1/√2)(2) + (1/√2)(2) = 2/√2 + 2/√2 = 4/√2 = **2√2**\nPoint 4: x₄ − μ = (−1, −1) − (1, 1) = (−2, −2)\nz₄ = (1/√2)(−2) + (1/√2)(−2) = −2/√2 − 2/√2 = −4/√2 = **−2√2**\n**z = (0, 0, 2√2, −2√2)**\n*Optional check:* (1/N) Σ zₙ² = (0 + 0 + 8 + 8)/4 = 4 = λ₁ ✓"
         },
         {
           "label": "STEP 6 · (d) Share  [1M]",
@@ -997,7 +1193,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = [[−2, 0], [1, 1], [1, −1]]. Treat the rows of A as sample data. Find the eigenvalues of the covariance matrix and the direction of maximum variance. [3M]"
+          "text": "Let\nA = [[−2, 0], [1, 1], [1, −1]]\n\n(b) Suppose you consider the matrix A as a data matrix (data is sample data). What are the eigenvalues of the covariance matrix of A? Also determine the direction along which the variance is maximum. [3M]\n\n(Part (a), the SVD of A, is on [Lecture 5](#/sem1/aiml-zc416/ch05/f-svd/8).)"
         }
       ],
       "steps": [
@@ -1051,7 +1247,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Points (1, 1), (2, 3), (3, 2), (4, 4); S = (1/N)X_cᵀX_c. (a) Mean and X_c. (b) S. (c) Eigenvalues and unit eigenvectors. (d) First PC, the 1-D scores, the fraction of variance. (Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+          "text": "Four observations of two features are\n(1, 1), (2, 3), (3, 2), (4, 4).\nUse S = (1/N) X_{c}ᵀX_{c}.\n\n(a) Find the mean vector and the centred data matrix X_{c}.\n(b) Compute the covariance matrix S.\n(c) Find the eigenvalues and unit eigenvectors of S.\n(d) Give the first principal component, the 1-D scores zₙ of all points, and the fraction of variance it explains.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 40)"
         }
       ],
       "steps": [
@@ -1065,11 +1261,11 @@
         },
         {
           "label": "Notation",
-          "text": "Saurabh sir's symbols: x̄ = mean, X_c = centred data, qᵢ = unit eigenvectors, zₙ = scores."
+          "text": "Saurabh sir's symbols: x̄ = mean, X_{c} = centred data, qᵢ = unit eigenvectors, zₙ = scores."
         },
         {
           "label": "STEP 1 · (a)",
-          "text": "x̄ = ((1 + 2 + 3 + 4)/4, (1 + 3 + 2 + 4)/4) = (5/2, 5/2)\nX_c rows: (−3/2, −3/2), (−1/2, 1/2), (1/2, −1/2), (3/2, 3/2)"
+          "text": "x̄ = ((1 + 2 + 3 + 4)/4, (1 + 3 + 2 + 4)/4) = (5/2, 5/2)\nX_{c} rows: (−3/2, −3/2), (−1/2, 1/2), (1/2, −1/2), (3/2, 3/2)"
         },
         {
           "label": "STEP 2 · (b)",
@@ -1077,11 +1273,11 @@
         },
         {
           "label": "STEP 3 · (c)",
-          "text": "Formula: **det(S − λI) = 0**\nS − λI = [[5/4 − λ, 1], [1, 5/4 − λ]]\ndet = (5/4 − λ)(5/4 − λ) − (1)²\n    = λ² − (5/4 + 5/4)λ + 25/16 − 1\n    = λ² − (5/2)λ + 9/16 = 0\n    = (λ − 9/4)(λ − 1/4) = 0\n⇒ **λ₁ = 9/4, λ₂ = 1/4**\nCheck: λ₁ + λ₂ = 5/2 = tr S ✓, λ₁λ₂ = 9/16 = det S ✓\nFormula: **(S − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 9/4:**\nS − (9/4)I = [[−1, 1], [1, −1]]\nrow 1: −v₁ + v₂ = 0 ⇒ v₂ = v₁\nrow 2: v₁ − v₂ = 0 ⇒ the same line ✓\n⇒ (1, 1); length √(1² + 1²) = √2 ⇒ **q₁ = (1, 1)/√2**\n**λ₂ = 1/4:**\nS − (1/4)I = [[1, 1], [1, 1]]\nrow 1: v₁ + v₂ = 0 ⇒ v₂ = −v₁\nrow 2: v₁ + v₂ = 0 ⇒ the same line ✓\n⇒ (1, −1); length √(1² + (−1)²) = √2 ⇒ **q₂ = (1, −1)/√2**\nCheck: q₁ · q₂ = 0, perpendicular ✓"
+          "text": "Formula: **det(S − λI) = 0**\nS − λI = [[5/4 − λ, 1], [1, 5/4 − λ]]\ndet = (5/4 − λ)(5/4 − λ) − (1)²\n    = λ² − (5/4 + 5/4)λ + 25/16 − 1\n    = λ² − (5/2)λ + 9/16 = 0\n    = (λ − 9/4)(λ − 1/4) = 0\n⇒ **λ₁ = 9/4, λ₂ = 1/4**\n*Optional check:* λ₁ + λ₂ = 5/2 = tr S ✓, λ₁λ₂ = 9/16 = det S ✓\nFormula: **(S − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 9/4:**\nS − (9/4)I = [[−1, 1], [1, −1]]\nrow 1: −v₁ + v₂ = 0 ⇒ v₂ = v₁\nrow 2: v₁ − v₂ = 0 ⇒ the same line ✓\n⇒ (1, 1); length √(1² + 1²) = √2 ⇒ **q₁ = (1, 1)/√2**\n**λ₂ = 1/4:**\nS − (1/4)I = [[1, 1], [1, 1]]\nrow 1: v₁ + v₂ = 0 ⇒ v₂ = −v₁\nrow 2: v₁ + v₂ = 0 ⇒ the same line ✓\n⇒ (1, −1); length √(1² + (−1)²) = √2 ⇒ **q₂ = (1, −1)/√2**\n*Optional check:* q₁ · q₂ = 0, perpendicular ✓"
         },
         {
           "label": "STEP 4 · (d)",
-          "text": "**First PC:** q₁ = (1/√2, 1/√2), the unit eigenvector of the largest eigenvalue λ₁ = 9/4 (STEP 3).\n**Scores.** Formula: **zₙ = q₁ᵀ(xₙ − μ)**   (μ = x̄ = (5/2, 5/2))\nPoint 1: x₁ − μ = (1, 1) − (5/2, 5/2) = (−3/2, −3/2)\nz₁ = (1/√2)(−3/2) + (1/√2)(−3/2) = −3/(2√2) − 3/(2√2) = −3/√2 = **−3√2/2**\nPoint 2: x₂ − μ = (2, 3) − (5/2, 5/2) = (−1/2, 1/2)\nz₂ = (1/√2)(−1/2) + (1/√2)(1/2) = −1/(2√2) + 1/(2√2) = **0**\nPoint 3: x₃ − μ = (3, 2) − (5/2, 5/2) = (1/2, −1/2)\nz₃ = (1/√2)(1/2) + (1/√2)(−1/2) = 1/(2√2) − 1/(2√2) = **0**\nPoint 4: x₄ − μ = (4, 4) − (5/2, 5/2) = (3/2, 3/2)\nz₄ = (1/√2)(3/2) + (1/√2)(3/2) = 3/(2√2) + 3/(2√2) = 3/√2 = **3√2/2**\n**z = (−3√2/2, 0, 0, 3√2/2)** ≈ (−2.12, 0, 0, 2.12)\nCheck: (1/N) Σ zₙ² = (9/2 + 0 + 0 + 9/2)/4 = 9/4 = λ₁ ✓\n**Fraction of variance.** Formula: **λ₁ / (λ₁ + λ₂)**\n= (9/4) / (9/4 + 1/4) = (9/4) / (10/4) = 9/10 = **0.9 = 90%**"
+          "text": "**First PC:** q₁ = (1/√2, 1/√2), the unit eigenvector of the largest eigenvalue λ₁ = 9/4 (STEP 3).\n**Scores.** Formula: **zₙ = q₁ᵀ(xₙ − μ)**   (μ = x̄ = (5/2, 5/2))\nPoint 1: x₁ − μ = (1, 1) − (5/2, 5/2) = (−3/2, −3/2)\nz₁ = (1/√2)(−3/2) + (1/√2)(−3/2) = −3/(2√2) − 3/(2√2) = −3/√2 = **−3√2/2**\nPoint 2: x₂ − μ = (2, 3) − (5/2, 5/2) = (−1/2, 1/2)\nz₂ = (1/√2)(−1/2) + (1/√2)(1/2) = −1/(2√2) + 1/(2√2) = **0**\nPoint 3: x₃ − μ = (3, 2) − (5/2, 5/2) = (1/2, −1/2)\nz₃ = (1/√2)(1/2) + (1/√2)(−1/2) = 1/(2√2) − 1/(2√2) = **0**\nPoint 4: x₄ − μ = (4, 4) − (5/2, 5/2) = (3/2, 3/2)\nz₄ = (1/√2)(3/2) + (1/√2)(3/2) = 3/(2√2) + 3/(2√2) = 3/√2 = **3√2/2**\n**z = (−3√2/2, 0, 0, 3√2/2)** ≈ (−2.12, 0, 0, 2.12)\n*Optional check:* (1/N) Σ zₙ² = (9/2 + 0 + 0 + 9/2)/4 = 9/4 = λ₁ ✓\n**Fraction of variance.** Formula: **λ₁ / (λ₁ + λ₂)**\n= (9/4) / (9/4 + 1/4) = (9/4) / (10/4) = 9/10 = **0.9 = 90%**"
         },
         {
           "label": "Answers at a glance",
@@ -1105,7 +1301,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Five points (1, 2), (4, 5), (7, 8), (8, 4), (10, 6). Reduce them from 2-D to 1-D, check the answer three ways, and project a new point (12, 9). (Saurabh sir's `Lecture_13_Companion.pdf` §12)"
+          "text": "Five points in two dimensions:\n(1, 2), (4, 5), (7, 8), (8, 4), (10, 6).\n\n• Reduce this dataset from two dimensions to one.\n• Check the answer three ways.\n• Project a new observation x* = [[12], [9]].\n\n(Saurabh sir's `Lecture_13_Companion.pdf` §12, worked example)"
         }
       ],
       "steps": [
@@ -1127,7 +1323,7 @@
         },
         {
           "label": "STEP 3 · Eigenvalues",
-          "text": "λ² − 14λ + 24 = 0 ⇒ λ = (14 ± 10)/2 ⇒ **12, 2**\nChecks: 12 + 2 = 14 = tr C ✓, 12 × 2 = 24 = det C ✓\nShares: 12/14 = 85.71%, 2/14 = 14.29%"
+          "text": "λ² − 14λ + 24 = 0 ⇒ λ = (14 ± 10)/2 ⇒ **12, 2**\n*Optional check:* 12 + 2 = 14 = tr C ✓, 12 × 2 = 24 = det C ✓\nShares: 12/14 = 85.71%, 2/14 = 14.29%"
         },
         {
           "label": "STEP 4 · Eigenvectors",
@@ -1167,7 +1363,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Observations (2, 3), (4, 7), (6, 5), (8, 9). (a) Mean, centred data, Σ (divide by N). [2M] (b) Eigenvalues and normalised eigenvectors. [2M] (c) First PC score of each observation; verify Var(Y₁) = λ₁; share of total variance. [2M] (Companion §15, Question 1)"
+          "text": "The following four observations are recorded on two variables:\n(2, 3), (4, 7), (6, 5), (8, 9).\n\n(a) Compute the mean vector, write down the centred data matrix, and hence obtain the covariance matrix Σ (divide by N). [2 Marks]\n(b) Determine the eigenvalues of Σ and the corresponding normalised eigenvectors. [2 Marks]\n(c) Obtain the first principal component score for each observation, and verify that Var(Y₁) = λ₁. State the proportion of total variance explained by Y₁. [2 Marks]\n\n(Saurabh sir's Lecture 13 Companion §15, Question 1)"
         }
       ],
       "steps": [
@@ -1185,7 +1381,7 @@
         },
         {
           "label": "STEP 2 · (b)",
-          "text": "Formula: **det(Σ − λI) = 0**\nΣ − λI = [[5 − λ, 4], [4, 5 − λ]]\ndet = (5 − λ)(5 − λ) − (4)²\n    = λ² − (5 + 5)λ + 25 − 16\n    = λ² − 10λ + 9 = 0\n    = (λ − 9)(λ − 1) = 0\n⇒ **λ₁ = 9, λ₂ = 1**\nCheck: λ₁ + λ₂ = 10 = tr Σ ✓, λ₁λ₂ = 9 = det Σ ✓\nFormula: **(Σ − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 9:**\nΣ − 9I = [[−4, 4], [4, −4]]\nrow 1: −4v₁ + 4v₂ = 0 ⇒ v₂ = v₁\nrow 2: 4v₁ − 4v₂ = 0 ⇒ the same line ✓\n⇒ (1, 1); length √(1² + 1²) = √2 ⇒ **α₁ = (1, 1)/√2**\n**λ₂ = 1:**\nΣ − I = [[4, 4], [4, 4]]\nrow 1: 4v₁ + 4v₂ = 0 ⇒ v₂ = −v₁\nrow 2: 4v₁ + 4v₂ = 0 ⇒ the same line ✓\n⇒ (1, −1); length √(1² + (−1)²) = √2 ⇒ **α₂ = (1, −1)/√2**\nCheck: α₁ · α₂ = 0, perpendicular ✓"
+          "text": "Formula: **det(Σ − λI) = 0**\nΣ − λI = [[5 − λ, 4], [4, 5 − λ]]\ndet = (5 − λ)(5 − λ) − (4)²\n    = λ² − (5 + 5)λ + 25 − 16\n    = λ² − 10λ + 9 = 0\n    = (λ − 9)(λ − 1) = 0\n⇒ **λ₁ = 9, λ₂ = 1**\n*Optional check:* λ₁ + λ₂ = 10 = tr Σ ✓, λ₁λ₂ = 9 = det Σ ✓\nFormula: **(Σ − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 9:**\nΣ − 9I = [[−4, 4], [4, −4]]\nrow 1: −4v₁ + 4v₂ = 0 ⇒ v₂ = v₁\nrow 2: 4v₁ − 4v₂ = 0 ⇒ the same line ✓\n⇒ (1, 1); length √(1² + 1²) = √2 ⇒ **α₁ = (1, 1)/√2**\n**λ₂ = 1:**\nΣ − I = [[4, 4], [4, 4]]\nrow 1: 4v₁ + 4v₂ = 0 ⇒ v₂ = −v₁\nrow 2: 4v₁ + 4v₂ = 0 ⇒ the same line ✓\n⇒ (1, −1); length √(1² + (−1)²) = √2 ⇒ **α₂ = (1, −1)/√2**\n*Optional check:* α₁ · α₂ = 0, perpendicular ✓"
         },
         {
           "label": "STEP 3 · (c)",
@@ -1208,7 +1404,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Points read from the figure: (1, 0), (2, 3), (4, 1), (5, 4). Use cov(X) = (1/N)(X − μ)ᵀ(X − μ). (A) Principal components. [5M] (B) Components of the four points along PC1. [2M] (C) Percentage of variance captured by PC1. [1M] (D) If the points are rotated 90° anticlockwise, what are their components along their new PC1? [2M]"
+          "text": "The figure shows 4 points representing some data in ℝ². Read from the figure, they are\n(1, 0), (2, 3), (4, 1), (5, 4).\n\n(A) Find the principal components for the given points. Use cov(X) = (1/N)(X − μ)ᵀ(X − μ). [5 marks]\n(B) Find the components of the four points along their first principal component. [2 marks]\n(C) What is the percentage variance captured by the first principal component? [1 mark]\n(D) If the points are rotated anticlockwise by 90 degrees, what will the components (of the rotated points) along their first principal component be? [2 marks]"
         }
       ],
       "steps": [
@@ -1265,7 +1461,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "X has rows (4, 1), (2, 3), (5, 4), (1, 0). (i) Unit principal component directions; which one would you keep? [4M] (ii) Draw the principal direction and project the four points onto it. [3M] (iii) Rank-1 reconstruction. [1M]"
+          "text": "Consider the following design matrix, representing four sample points Xᵢ ∈ ℝ²:\nX = [[4, 1], [2, 3], [5, 4], [1, 0]]\n\n(i) Compute the unit-length principal component directions of X, and state which principal component you would choose if you were requested to choose just one. Show your computation. [4 Marks]\n(ii) Draw the principal component direction (as a line) and the projections of all four sample points onto the principal direction. [3 Marks]\n(iii) Reconstruct the data using rank-1 approximation. [1 Mark]"
         }
       ],
       "steps": [
@@ -1318,7 +1514,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "X has rows (6, −4), (−3, 5), (−2, 6), (7, −3). (a) Covariance matrix, its unit eigenvectors and eigenvalues. [4M] (b) Project onto one dimension: which subspace, and each point's coordinate. [3M] (c) Sketch. [1M]"
+          "text": "You are given a design matrix:\nX = [[6, −4], [−3, 5], [−2, 6], [7, −3]]\n\n(a) Compute the covariance matrix for the sample points. Then compute the unit eigenvectors, and the corresponding eigenvalues, of the covariance matrix. [4 marks]\n(b) Use PCA to project the sample points onto a one-dimensional space. What one-dimensional subspace are we projecting onto? For each of the four sample points in X, write the coordinate (in principal coordinate space, not in ℝ²) that the point is projected to. [3 marks]\n(c) Draw a rough sketch of the projected points on the principal axis. [1 mark]"
         }
       ],
       "steps": [
@@ -1371,7 +1567,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "X = [[2, −1, −2, 1], [−4, 2, 4, −2]] (columns are points). Student 1: the direction of maximum variance is (1, 0). Student 2: (0, 1). Student 3: both are wrong. Find the direction and decide. [2M]"
+          "text": "A Professor gave a 2-dimensional data matrix (columns are the points)\nX = [[2, −1, −2, 1], [−4, 2, 4, −2]]\nfor dimension reduction.\n\n• Student 1 suggested that the direction of maximum variance is [[1], [0]].\n• Student 2 suggested that the direction of maximum variance is [[0], [1]].\n• Student 3 claimed that both Student 1 and Student 2 are wrong.\n\nFind the correct v that gives the direction of maximum variance and hence decide which student is correct. [2 marks]"
         }
       ],
       "steps": [
@@ -1416,7 +1612,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "The slide example: x₁ = 1.11, 1.21, 1.36, 1.49, 1.63, 1.68, 1.83, 1.88, 1.95 and x₂ = 10, 12, 13, 15, 16, 17, 18, 19, 20. Find S (divide by 9), the first principal component, and the scores z = b₁ᵀ(x − μ). (`Lecture_12.pdf` p. 25–27)"
+          "text": "The slide example: nine points with very different scales.\nx₁ = 1.11, 1.21, 1.36, 1.49, 1.63, 1.68, 1.83, 1.88, 1.95\nx₂ = 10, 12, 13, 15, 16, 17, 18, 19, 20\n\n(a) Find the covariance S (divide by 9).\n(b) Find the first principal component.\n(c) Find the scores z = b₁ᵀ(x − μ).\n\n(`Lecture_12.pdf` p. 25–27)"
         }
       ],
       "steps": [
@@ -1511,11 +1707,11 @@
         },
         {
           "label": "STEP 4 · (c) Eigenvalues",
-          "text": "Formula: **det(C − λI) = 0**\nC − λI = [[5 − λ, 2], [2, 2 − λ]]\ndet = (5 − λ)(2 − λ) − (2)²\n    = λ² − (5 + 2)λ + 10 − 4\n    = λ² − 7λ + 6 = 0\n    = (λ − 6)(λ − 1) = 0\n⇒ **λ₁ = 6, λ₂ = 1**\nCheck: λ₁ + λ₂ = 7 = tr C ✓, λ₁λ₂ = 6 = det C ✓"
+          "text": "Formula: **det(C − λI) = 0**\nC − λI = [[5 − λ, 2], [2, 2 − λ]]\ndet = (5 − λ)(2 − λ) − (2)²\n    = λ² − (5 + 2)λ + 10 − 4\n    = λ² − 7λ + 6 = 0\n    = (λ − 6)(λ − 1) = 0\n⇒ **λ₁ = 6, λ₂ = 1**\n*Optional check:* λ₁ + λ₂ = 7 = tr C ✓, λ₁λ₂ = 6 = det C ✓"
         },
         {
           "label": "STEP 5 · (c) Directions and variances",
-          "text": "Formula: **(C − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 6:**\nC − 6I = [[−1, 2], [2, −4]]\nrow 1: −v₁ + 2v₂ = 0 ⇒ v₁ = 2v₂\nrow 2: 2v₁ − 4v₂ = 0 ⇒ the same line ✓\n⇒ (2, 1); length √(2² + 1²) = √5 ⇒ **w₁ = (2, 1)/√5**\n**λ₂ = 1:**\nC − I = [[4, 2], [2, 1]]\nrow 1: 4v₁ + 2v₂ = 0 ⇒ v₂ = −2v₁\nrow 2: 2v₁ + v₂ = 0 ⇒ the same line ✓\n⇒ (1, −2); length √(1² + (−2)²) = √5 ⇒ **w₂ = (1, −2)/√5**\nCheck: w₁ · w₂ = 0, perpendicular ✓\n**Variances.** Formula: **Var(z) = wᵀCw**. Do it in two moves: first C times w, then w dotted with that.\n| Line | Working | Why |\n|---|---|---|\n| ① | Cw₁ = [[5, 2], [2, 2]] · (2, 1)/√5 | w₁ = (2, 1)/√5 |\n| ② | = (5·2 + 2·1, 2·2 + 2·1)/√5 = (12, 6)/√5 | row 1 · (2, 1), row 2 · (2, 1) |\n| ③ | w₁ᵀ(Cw₁) = (2, 1)/√5 · (12, 6)/√5 | dot w₁ with the result |\n| ④ | = (2·12 + 1·6)/5 = 30/5 = **6** | √5 · √5 = 5 |\n| ⑤ | Var(z₁) = 6 = **λ₁** ✓ | matches the eigenvalue |\n| ⑥ | Cw₂ = (5·1 + 2·(−2), 2·1 + 2·(−2))/√5 = (1, −2)/√5 | w₂ = (1, −2)/√5 |\n| ⑦ | w₂ᵀ(Cw₂) = (1·1 + (−2)(−2))/5 = 5/5 = **1** = **λ₂** ✓ | same two moves |"
+          "text": "Formula: **(C − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 6:**\nC − 6I = [[−1, 2], [2, −4]]\nrow 1: −v₁ + 2v₂ = 0 ⇒ v₁ = 2v₂\nrow 2: 2v₁ − 4v₂ = 0 ⇒ the same line ✓\n⇒ (2, 1); length √(2² + 1²) = √5 ⇒ **w₁ = (2, 1)/√5**\n**λ₂ = 1:**\nC − I = [[4, 2], [2, 1]]\nrow 1: 4v₁ + 2v₂ = 0 ⇒ v₂ = −2v₁\nrow 2: 2v₁ + v₂ = 0 ⇒ the same line ✓\n⇒ (1, −2); length √(1² + (−2)²) = √5 ⇒ **w₂ = (1, −2)/√5**\n*Optional check:* w₁ · w₂ = 0, perpendicular ✓\n**Variances.** Formula: **Var(z) = wᵀCw**. Do it in two moves: first C times w, then w dotted with that.\n| Line | Working | Why |\n|---|---|---|\n| ① | Cw₁ = [[5, 2], [2, 2]] · (2, 1)/√5 | w₁ = (2, 1)/√5 |\n| ② | = (5·2 + 2·1, 2·2 + 2·1)/√5 = (12, 6)/√5 | row 1 · (2, 1), row 2 · (2, 1) |\n| ③ | w₁ᵀ(Cw₁) = (2, 1)/√5 · (12, 6)/√5 | dot w₁ with the result |\n| ④ | = (2·12 + 1·6)/5 = 30/5 = **6** | √5 · √5 = 5 |\n| ⑤ | Var(z₁) = 6 = **λ₁** ✓ | matches the eigenvalue |\n| ⑥ | Cw₂ = (5·1 + 2·(−2), 2·1 + 2·(−2))/√5 = (1, −2)/√5 | w₂ = (1, −2)/√5 |\n| ⑦ | w₂ᵀ(Cw₂) = (1·1 + (−2)(−2))/5 = 5/5 = **1** = **λ₂** ✓ | same two moves |"
         },
         {
           "label": "STEP 6 · (d) Correlation and share",
@@ -1601,7 +1797,7 @@
         },
         {
           "label": "STEP 2 · (b) Corrected",
-          "text": "Line (3) corrected: ∂L/∂w = 2Cw − 2λw = 0 ⇒ **Cw = λw**\nLine (4) stands:\nFormula: **det(C − λI) = 0**\nC − λI = [[5 − λ, 2], [2, 8 − λ]]\ndet = (5 − λ)(8 − λ) − (2)²\n    = λ² − (5 + 8)λ + 40 − 4\n    = λ² − 13λ + 36 = 0\n    = (λ − 9)(λ − 4) = 0\n⇒ **λ₁ = 9, λ₂ = 4**\nCheck: λ₁ + λ₂ = 13 = tr C ✓, λ₁λ₂ = 36 = det C ✓\nFormula: **(C − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 9:**\nC − 9I = [[−4, 2], [2, −1]]\nrow 1: −4v₁ + 2v₂ = 0 ⇒ v₂ = 2v₁\nrow 2: 2v₁ − v₂ = 0 ⇒ the same line ✓\n⇒ (1, 2); length √(1² + 2²) = √5 ⇒ **w₁ = (1, 2)/√5**\n**λ₂ = 4:**\nC − 4I = [[1, 2], [2, 4]]\nrow 1: v₁ + 2v₂ = 0 ⇒ v₁ = −2v₂\nrow 2: 2v₁ + 4v₂ = 0 ⇒ the same line ✓\n⇒ (2, −1); length √(2² + (−1)²) = √5 ⇒ **w₂ = (2, −1)/√5**\nCheck: w₁ · w₂ = 0, perpendicular ✓\nLine (5) corrected: z₁ = w₁ᵀX = **(X₁ + 2X₂)/√5**\nLine (6) corrected: Var(z₁) = w₁ᵀCw₁ = λ₁(w₁ᵀw₁) = **9** (true because w₁ is unit); share 9/13 = **69.2%**"
+          "text": "Line (3) corrected: ∂L/∂w = 2Cw − 2λw = 0 ⇒ **Cw = λw**\nLine (4) stands:\nFormula: **det(C − λI) = 0**\nC − λI = [[5 − λ, 2], [2, 8 − λ]]\ndet = (5 − λ)(8 − λ) − (2)²\n    = λ² − (5 + 8)λ + 40 − 4\n    = λ² − 13λ + 36 = 0\n    = (λ − 9)(λ − 4) = 0\n⇒ **λ₁ = 9, λ₂ = 4**\n*Optional check:* λ₁ + λ₂ = 13 = tr C ✓, λ₁λ₂ = 36 = det C ✓\nFormula: **(C − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 9:**\nC − 9I = [[−4, 2], [2, −1]]\nrow 1: −4v₁ + 2v₂ = 0 ⇒ v₂ = 2v₁\nrow 2: 2v₁ − v₂ = 0 ⇒ the same line ✓\n⇒ (1, 2); length √(1² + 2²) = √5 ⇒ **w₁ = (1, 2)/√5**\n**λ₂ = 4:**\nC − 4I = [[1, 2], [2, 4]]\nrow 1: v₁ + 2v₂ = 0 ⇒ v₁ = −2v₂\nrow 2: 2v₁ + 4v₂ = 0 ⇒ the same line ✓\n⇒ (2, −1); length √(2² + (−1)²) = √5 ⇒ **w₂ = (2, −1)/√5**\n*Optional check:* w₁ · w₂ = 0, perpendicular ✓\nLine (5) corrected: z₁ = w₁ᵀX = **(X₁ + 2X₂)/√5**\nLine (6) corrected: Var(z₁) = w₁ᵀCw₁ = λ₁(w₁ᵀw₁) = **9** (true because w₁ is unit); share 9/13 = **69.2%**"
         },
         {
           "label": "STEP 3 · (c) Direct variance",

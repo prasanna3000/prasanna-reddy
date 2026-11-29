@@ -88,7 +88,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Tower at (0, 0); cost = squared distance; region {7 − 2x + y ≤ 0, 0 ≤ x + y + 5}. (i) Formulate. [1.5M] (ii) Lagrangian. [0.5M] (iii) KKT conditions. [4M] (iv) Solve with KKT. [4M]"
+          "text": "Answer the following questions with justifications.\n\n**(A)** A signal tower is placed at (0, 0). The cost to place a receiver at a point (x, y) is equal to the square of the Euclidean distance from that point to the signal tower. The region of interest is\n{(x, y) | 7 − 2x + y ≤ 0, 0 ≤ x + y + 5}\n\n(i) Help the analyst formulate the optimization problem to find the point at which the cost to place the receiver is minimum in the region of interest. [1.5 Marks]\n(ii) Write down the Lagrangian for the constrained optimization problem obtained in (i). [0.5 Marks]\n(iii) What are the KKT conditions for the problem in (i)? [4 Marks]\n(iv) Using KKT conditions, find the solution for the optimization problem in (i). [4 Marks]"
         }
       ],
       "steps": [
@@ -172,7 +172,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(A) f(x) = ax³ + bx² + cx + d, a > 0. (a) Condition for two distinct critical points; find them and classify. [3M] (b) The zone of attraction of each local minimum under gradient descent. [3M]  (B) min ax + by + cz s.t. px + qy + rz = 0: when is there a solution, how many, and the objective value there? [4M]"
+          "text": "Answer the following questions with justifications.\n\n**(A)** Consider the function\nf(x) = ax³ + bx² + cx + d,  where a > 0.\n(a) Find the condition on a, b, c such that the function has two distinct critical points. Calculate the critical points in terms of a, b, c, and identify the nature of each (maximum or minimum). [3 Marks]\n(b) Define a zone of attraction around each local minimum to be the region around it such that, if gradient descent starts at any point in the region, it ends up at that local minimum. Find the zone of attraction for each local minimum, if any. Justify your answer mathematically. [3 Marks]\n\n**(B)** Consider solving the following constrained optimization problem:\nmin ax + by + cz  subject to  px + qy + rz = 0\n\nUse the theory of Lagrange multipliers to obtain a condition on (a, b, c) and (p, q, r) for when there is a solution to this problem and when there is no solution. How many solutions are there when there is a solution, and what is the value of the objective function at a solution point? [4 Marks]"
         }
       ],
       "steps": [
@@ -206,7 +206,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(A) X has rows (6, −4), (−3, 5), (−2, 6), (7, −3). (a) Covariance matrix, its unit eigenvectors and eigenvalues. [4M] (b) Project onto one dimension: which subspace, and each point's coordinate. [3M] (c) Sketch. [1M]  (B) Is it always true that two classes projected on PC1 can be separated by a threshold? [2M]"
+          "text": "Answer the following with justifications.\n\n**(A)** You are given a design matrix:\nX = [[6, −4], [−3, 5], [−2, 6], [7, −3]]\n\n(a) Compute the covariance matrix for the sample points. Then compute the unit eigenvectors, and the corresponding eigenvalues, of the covariance matrix. [4 marks]\n(b) Use PCA to project the sample points onto a one-dimensional space. What one-dimensional subspace are we projecting onto? For each of the four sample points in X, write the coordinate (in principal coordinate space, not in ℝ²) that the point is projected to. [3 marks]\n(c) Draw a rough sketch of the projected points on the principal axis. [1 mark]\n\n**(B)** You have data points belonging to two classes.\n\nWill it always be true that, if the data is projected onto the first principal component, it can be classified into the two classes by a simple threshold?\nExplain why it is true, or give a counter-example if it is false. [2 Marks]"
         }
       ],
       "steps": [
@@ -249,7 +249,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(A) Noisy-sensor data, quadratic-kernel SVM with parameter C. Sketch a boundary for small C and for large C; mark a point whose wrong label would not / would affect the boundary; high or low C? [5 × 1M]  (B) f(x₁, x₂, x₃) = (2x₁ + x₂, 3x₁ + 7x₂ + 3x₃, 3x₁ + x₂ + x₃). (A) Its matrix in row echelon form. [2M] (B) Basis of the column space. [1M] (C) Basis of the null space. [1M] (D) Independent rows. [1M]"
+          "text": "Answer the following with justifications.\n\n**(A)** You received data from a noisy sensor. The data consists of two classes (* and o). You train an SVM classifier with a quadratic kernel (polynomial of degree 2), with C the regularisation parameter used to build a hard-margin / soft-margin classifier.\nDraw a rough replica of the figure and highlight your answers on it. Give proper justification for each answer.\n\n(a) Draw a possible decision boundary for a small value of C.\n(b) Draw a possible decision boundary for a large value of C.\n(c) Highlight one point which, if it had a wrong label when given to you, would not affect the decision boundary.\n(d) Highlight one point which, if it had a wrong label when given to you, would affect the decision boundary.\n(e) Would you prefer a high value of C or a low value of C, given the nature of the problem?\n[1 mark × 5]\n\n**(B)** A function f : ℝ³ → ℝ³ is given by\nf([x₁, x₂, x₃]ᵀ) = [2x₁ + x₂,  3x₁ + 7x₂ + 3x₃,  3x₁ + x₂ + x₃]ᵀ\nLet A be its matrix.\n(A) Using elementary row operations, write the matrix in its row echelon form. [2 marks]\n(B) Let V be the vector subspace spanned by the columns of A. Give a set of vectors that form a basis for V. What is the number of vectors in this basis set? [1 mark]\n(C) Let V be the vector subspace of vectors x such that Ax = 0. Give a set of vectors that form a basis for V. What is the number of vectors in this basis set? [1 mark]\n(D) Give the set of linearly independent rows of A. What is the number of vectors in this set? [1 mark]"
         }
       ],
       "steps": [

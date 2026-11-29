@@ -1,0 +1,2352 @@
+{
+  "id": "ch03",
+  "title": "Lecture 3 · Norms, Inner Products & Gram–Schmidt",
+  "subtitle": "Lecture 3 · `Lecture_3.pdf` (28 pages) · norms (p. 2), inner products and SPD matrices (p. 3–6), lengths, distances, Cauchy–Schwarz (p. 7–10), angles and orthogonality (p. 11–16), orthogonal matrices (p. 17–19), orthonormal bases and Gram–Schmidt (p. 20–27) · Lecture 3 Companion",
+  "lesson": [
+    {
+      "title": "Where the marks are: Lecture 3",
+      "lead": "Inner products are a pre-mid topic, so the mid-sem papers ask them every time; the end-sem asks them about once per paper.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "End-sem papers"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Question",
+            "What it asked",
+            "Marks",
+            "Solution"
+          ],
+          "leftCols": 3,
+          "rows": [
+            [
+              "Mar 2026 makeup",
+              "Q2",
+              "SPD proof, define ⟨·,·⟩_{A}, not orthogonal, Gram–Schmidt",
+              "8",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-gs/14)"
+            ],
+            [
+              "Feb 2026 regular",
+              "Q3(a)",
+              "Which properties of A make uᵀAv an inner product",
+              "2",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-ip/1)"
+            ],
+            [
+              "2022 regular",
+              "Q3(a)",
+              "For which ρ is xᵀAy an inner product; vectors ⊥ to two others",
+              "6",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-ip/2)"
+            ],
+            [
+              "2022 makeup",
+              "Q3(1)(i)",
+              "Is Σ|xᵢ − yᵢ| a distance? Check every property",
+              "2",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-norm/19)"
+            ],
+            [
+              "Practice Paper (Sourabh sir)",
+              "Q3",
+              "Inner product from A, orthogonality, Gram–Schmidt",
+              "6",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-gs/15)"
+            ],
+            [
+              "Total",
+              "",
+              "**10 / 120** in the last three papers (Mar 2026 Q2 8 + Feb 2026 Q3(a) 2)",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Mid-sem papers (same topic, good practice)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Question",
+            "What it asked",
+            "Marks",
+            "Solution"
+          ],
+          "leftCols": 3,
+          "rows": [
+            [
+              "Dec 2025 regular",
+              "Q4",
+              "Prove A gives an inner product, a distance, an orthogonality check",
+              "~6",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-ip/4)"
+            ],
+            [
+              "Jan 2026 makeup",
+              "Q4",
+              "4 × 4 SPD proof and a distance",
+              "4",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-ip/6)"
+            ],
+            [
+              "2024 regular",
+              "Q2",
+              "A with m on the diagonal and 1 elsewhere is PD; inner product; a norm",
+              "5",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-ip/5)"
+            ],
+            [
+              "2024 makeup",
+              "Q2",
+              "SPD proof, inner product, an angle",
+              "5",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-geom/11)"
+            ],
+            [
+              "Jan 2025 makeup",
+              "Q3",
+              "Is op(x, y) = x₁y₁ − (x₁y₂ + x₂y₁) + 2x₂y₂ an inner product?",
+              "5",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-ip/7)"
+            ],
+            [
+              "Jan 2025 regular (AIML)",
+              "Q4",
+              "Is I − 2vvᵀ orthogonal? symmetric?",
+              "5",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-theory/20)"
+            ],
+            [
+              "Older mid-sem",
+              "Q(2)",
+              "Distance and angle with A = [[5.5, −1.5], [−1.5, 5.5]]",
+              "4",
+              "[Open →](#/sem1/aiml-zc416/ch03/f-geom/12)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Why the card says 10/120",
+          "color": "blue",
+          "text": "The card counts only the three newest end-sem papers (Sep 2025, Feb 2026, Mar 2026). Gram–Schmidt itself is 3 of those 10 marks (Mar 2026 Q2(d)). Saurabh sir's Practice Paper also puts 6 marks here (Q3), so expect one question of about 5–8 marks."
+        },
+        {
+          "type": "note",
+          "label": "What to expect",
+          "color": "red",
+          "text": "One chain, every time: **prove A is symmetric positive definite → define ⟨x, y⟩ = xᵀAy → a length, distance, angle or orthogonality check → (sometimes) Gram–Schmidt in that inner product.** Must do: the 8 problems marked **Must do**, about 2 hours."
+        },
+        {
+          "type": "note",
+          "label": "Optional steps",
+          "color": "blue",
+          "text": "Lines marked *Optional check* and steps labelled **Optional ·** only verify an answer or show another route. They earn no marks: write them only if you have time."
+        }
+      ]
+    },
+    {
+      "title": "Before this lecture",
+      "lead": "Two tools from elsewhere do all the work in this chapter.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "**Dot product and length** (school): xᵀy = x₁y₁ + … + xₙyₙ, ‖x‖ = √(xᵀx).",
+            "**Leading principal minors** (Lecture 4, determinants): D₁ = a₁₁, D₂ = det of the top-left 2 × 2, D₃ = det of the top-left 3 × 3, … A symmetric matrix is positive definite exactly when every Dₖ > 0 (Sylvester's criterion)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Quick check (2 minutes)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "x = (1, 2), y = (3, 4): xᵀy? → *Answer:* 11.",
+            "A = [[3, 1], [1, 3]]: D₁, D₂? → *Answer:* 3 and 9 − 1 = 8, both > 0, so A is positive definite.",
+            "A = [[1, 2], [2, 1]]: positive definite? → *Answer:* no, D₂ = 1 − 4 = −3 < 0."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Type 1 · Norms and distances",
+      "lead": "`Lecture_3.pdf` p. 2, 7–10. Asked as 'prove or disprove that d is a distance' (2022 makeup Q3(1)(i)).",
+      "blocks": [
+        {
+          "type": "eqs",
+          "groups": [
+            {
+              "label": "A norm ‖·‖ must satisfy",
+              "ref": "p. 2",
+              "lines": [
+                [
+                  "‖λx‖",
+                  "=",
+                  "|λ| ‖x‖   (absolutely homogeneous)"
+                ],
+                [
+                  "‖x + y‖",
+                  "≤",
+                  "‖x‖ + ‖y‖   (triangle inequality)"
+                ],
+                [
+                  "‖x‖",
+                  "≥",
+                  "0, and ‖x‖ = 0 only for x = 0"
+                ]
+              ]
+            },
+            {
+              "label": "A distance (metric) d must satisfy",
+              "ref": "p. 10",
+              "lines": [
+                [
+                  "d(x, y)",
+                  "≥",
+                  "0, and d(x, y) = 0 ⇔ x = y"
+                ],
+                [
+                  "d(x, y)",
+                  "=",
+                  "d(y, x)"
+                ],
+                [
+                  "d(x, z)",
+                  "≤",
+                  "d(x, y) + d(y, z)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Manhattan** ‖x‖₁ = Σ|xᵢ|, **Euclidean** ‖x‖₂ = √(Σxᵢ²).",
+            "Every inner product gives a norm ‖x‖ = √⟨x, x⟩ and a distance d(x, y) = ‖x − y‖ (p. 7, 9).",
+            "**Cauchy–Schwarz:** |⟨x, y⟩| ≤ ‖x‖‖y‖ (p. 7–8). It is what makes cos ω = ⟨x, y⟩/(‖x‖‖y‖) lie in [−1, 1]."
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Unit 'circles' of two norms: every point here has length 1",
+            "height": 280,
+            "equal": true,
+            "xlim": [
+              -1.6,
+              1.6
+            ],
+            "ylim": [
+              -1.3,
+              1.3
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "Euclidean ‖x‖₂ = √(x₁² + x₂²) = 1 is the circle. Manhattan ‖x‖₁ = |x₁| + |x₂| = 1 is the diamond. Both are norms (they pass all three tests), but only ‖·‖₂ comes from an inner product: ‖x‖₂ = √⟨x, x⟩ with the dot product. The slides (p. 7): 'not every norm is induced by an inner product, for example the Manhattan norm'.",
+            "series": [
+              {
+                "px": "cos(t)",
+                "py": "sin(t)",
+                "kind": "line",
+                "color": "blue",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    0.72,
+                    0.86
+                  ]
+                ],
+                "kind": "text",
+                "text": "‖x‖₂ = 1",
+                "color": "blue",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    0.2,
+                    0.62
+                  ]
+                ],
+                "kind": "text",
+                "text": "‖x‖₁ = 1",
+                "color": "orange",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    0.7071,
+                    0.7071
+                  ]
+                ],
+                "kind": "dots",
+                "color": "blue",
+                "radius": 4
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    0.5
+                  ]
+                ],
+                "kind": "dots",
+                "color": "orange",
+                "radius": 4
+              }
+            ]
+          }
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "To **disprove** you need one concrete counter-example with numbers. To **prove** you must check all three properties for general vectors; one numerical example proves nothing."
+        },
+        {
+          "type": "h",
+          "text": "Fastest path (about 15 min)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Read:** `Lecture_3.pdf` p. 2, 7–10.",
+            "**Do:** [2022 makeup Q3(1)(i)](#/sem1/aiml-zc416/ch03/f-norm/19)."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Type 2 · Inner product from a matrix",
+      "lead": "`Lecture_3.pdf` p. 3–6 and Lecture 3 Companion §3–4. The first part of almost every Lecture 3 question.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**They give:** a matrix A (or an expression like x₁y₁ − x₁y₂ − x₂y₁ + 2x₂y₂). **They ask:** prove ⟨x, y⟩ = xᵀAy is an inner product, write it out, or find the parameter values that make it one."
+        },
+        {
+          "type": "formula",
+          "text": "⟨x, y⟩_{A} = xᵀAy is an inner product  ⇔  A is symmetric and positive definite",
+          "caption": "Theorem, slides p. 5. Bilinearity is automatic for xᵀAy."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Symmetric:** check A = Aᵀ (aᵢⱼ = aⱼᵢ). This gives ⟨x, y⟩ = ⟨y, x⟩.",
+            "**Positive definite**, any one method: (1) all leading minors D₁, D₂, … > 0; (2) all eigenvalues > 0; (3) write xᵀAx as a sum of squares (completing the square), positive unless x = 0.",
+            "**Define it:** ⟨x, y⟩ = xᵀAy, and multiply out: e.g. A = [[3, 1], [1, 3]] gives 3x₁y₁ + x₁y₂ + x₂y₁ + 3x₂y₂.",
+            "**Reverse direction:** from an expression, coefficient of xᵢyⱼ = aᵢⱼ; the xᵢyᵢ coefficient goes on the diagonal."
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Dec 2025 mid-sem: the unit circle of ⟨x, y⟩ = xᵀAy, A = [[3, −1], [−1, 1]]",
+            "height": 300,
+            "equal": true,
+            "xlim": [
+              -1.7,
+              1.7
+            ],
+            "ylim": [
+              -1.7,
+              1.7
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "Solid: all x with xᵀAx = 3x₁² − 2x₁x₂ + x₂² = 1, the vectors of length 1 in this inner product. Dashed: the ordinary unit circle. A positive-definite A always gives a closed ellipse; an indefinite A would give a hyperbola, with 'lengths' that can be 0 or negative, which is why the test is symmetric + positive definite.",
+            "series": [
+              {
+                "px": "cos(t)",
+                "py": "sin(t)",
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "px": "cos(t)/sqrt(3*cos(t)**2 - 2*cos(t)*sin(t) + sin(t)**2)",
+                "py": "sin(t)/sqrt(3*cos(t)**2 - 2*cos(t)*sin(t) + sin(t)**2)",
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    0.45,
+                    1.55
+                  ]
+                ],
+                "kind": "text",
+                "text": "xᵀAx = 1",
+                "color": "yellow",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    -1.6,
+                    -1.5
+                  ]
+                ],
+                "kind": "text",
+                "text": "dot product: x₁² + x₂² = 1",
+                "color": "white",
+                "dx": 0
+              }
+            ]
+          }
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Positive diagonal entries do **not** prove positive definite: [[1, 2], [2, 1]] has a positive diagonal but D₂ = −3. A non-symmetric A fails even if xᵀAx > 0 for every x (Sheet Q7(c))."
+        },
+        {
+          "type": "h",
+          "text": "Fastest path (about 45 min)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Read:** `Lecture_3.pdf` p. 3–6; Lecture 3 Companion §3–4.",
+            "**Do:** [Feb 2026 Q3(a)](#/sem1/aiml-zc416/ch03/f-ip/1) → [Dec 2025 mid-sem Q4](#/sem1/aiml-zc416/ch03/f-ip/4) → [Sourabh P7](#/sem1/aiml-zc416/ch03/f-ip/3) → [2022 regular Q3(a)](#/sem1/aiml-zc416/ch03/f-ip/2)."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Type 3 · Length, distance, angle and orthogonality",
+      "lead": "`Lecture_3.pdf` p. 7–16; Companion §5. Every formula is the dot-product one with xᵀy replaced by xᵀAy.",
+      "blocks": [
+        {
+          "type": "eqs",
+          "groups": [
+            {
+              "label": "In the inner product ⟨x, y⟩ = xᵀAy",
+              "ref": "p. 7–12",
+              "lines": [
+                [
+                  "‖x‖",
+                  "=",
+                  "√(xᵀAx)"
+                ],
+                [
+                  "d(x, y)",
+                  "=",
+                  "‖x − y‖ = √((x − y)ᵀA(x − y))"
+                ],
+                [
+                  "cos ω",
+                  "=",
+                  "⟨x, y⟩ / (‖x‖ ‖y‖)"
+                ],
+                [
+                  "x ⊥ y",
+                  "⇔",
+                  "xᵀAy = 0"
+                ]
+              ],
+              "note": "Projection of b on the line through a: p = (⟨b, a⟩/⟨a, a⟩) a; the residual b − p is ⊥ a."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Saurabh sir's speed trick",
+          "color": "blue",
+          "text": "Compute **Ay once** (a vector), then each inner product is a plain dot product with it: ⟨x, y⟩ = x · (Ay), ‖y‖² = y · (Ay). For a distance, form w = x − y first, then w · (Aw)."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Slides p. 15–16: perpendicular in one inner product, not in another",
+            "height": 290,
+            "equal": true,
+            "xlim": [
+              -1.6,
+              1.6
+            ],
+            "ylim": [
+              -0.4,
+              2.3
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "x = (1, 1) and y = (−1, 1) are perpendicular under the dot product (1·(−1) + 1·1 = 0). Under A = [[2, 0], [0, 1]]: ⟨x, y⟩_{A} = −2 + 1 = −1 and ‖x‖_{A} = ‖y‖_{A} = √3, so cos ω = −1/3 and ω ≈ 109.5°. The direction that IS A-perpendicular to x is z = (−1, 2), from ⟨x, z⟩_{A} = 2z₁ + z₂ = 0.",
+            "series": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0.9556,
+                    0.8356
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0.8356,
+                    0.9556
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                "kind": "line",
+                "color": "pink",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    1
+                  ],
+                  [
+                    -0.8356,
+                    0.9556
+                  ]
+                ],
+                "kind": "line",
+                "color": "pink",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    1
+                  ],
+                  [
+                    -0.9556,
+                    0.8356
+                  ]
+                ],
+                "kind": "line",
+                "color": "pink",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    -0.8,
+                    1.6
+                  ]
+                ],
+                "kind": "line",
+                "color": "green",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    -0.8,
+                    1.6
+                  ],
+                  [
+                    -0.6205,
+                    1.481
+                  ]
+                ],
+                "kind": "line",
+                "color": "green",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    -0.8,
+                    1.6
+                  ],
+                  [
+                    -0.8125,
+                    1.385
+                  ]
+                ],
+                "kind": "line",
+                "color": "green",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "kind": "text",
+                "text": "x = (1, 1)",
+                "color": "yellow",
+                "dx": 8
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                "kind": "text",
+                "text": "y = (−1, 1): ⊥ for the dot product",
+                "color": "pink",
+                "dx": -8,
+                "dy": -12,
+                "align": "right"
+              },
+              {
+                "points": [
+                  [
+                    -0.8,
+                    1.6
+                  ]
+                ],
+                "kind": "text",
+                "text": "z = (−1, 2): ⊥ under A",
+                "color": "green",
+                "dx": 8,
+                "dy": -6
+              }
+            ]
+          }
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Using the ordinary length √(xᵀx) or the ordinary dot product when the question fixed ⟨·,·⟩_{A}. Orthogonality and angles change with the inner product."
+        },
+        {
+          "type": "h",
+          "text": "Fastest path (about 30 min)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Read:** `Lecture_3.pdf` p. 11–16; Companion §5.",
+            "**Do:** [Sheet Q3](#/sem1/aiml-zc416/ch03/f-geom/9) → [2024 mid-sem makeup Q2](#/sem1/aiml-zc416/ch03/f-geom/11) → [older mid-sem Q(2)](#/sem1/aiml-zc416/ch03/f-geom/12)."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Type 4 · Gram–Schmidt and orthonormal bases",
+      "lead": "`Lecture_3.pdf` p. 20–27; Companion §6. Mar 2026 Q2(d) (3 marks) and Practice Paper Q3(c) (3 marks).",
+      "blocks": [
+        {
+          "type": "eqs",
+          "groups": [
+            {
+              "label": "Gram–Schmidt in the inner product ⟨·,·⟩",
+              "ref": "Companion §6",
+              "lines": [
+                [
+                  "u₁",
+                  "=",
+                  "v₁"
+                ],
+                [
+                  "u₂",
+                  "=",
+                  "v₂ − (⟨v₂, u₁⟩/⟨u₁, u₁⟩) u₁"
+                ],
+                [
+                  "u₃",
+                  "=",
+                  "v₃ − (⟨v₃, u₁⟩/⟨u₁, u₁⟩) u₁ − (⟨v₃, u₂⟩/⟨u₂, u₂⟩) u₂"
+                ],
+                [
+                  "eᵢ",
+                  "=",
+                  "uᵢ / ‖uᵢ‖ = uᵢ / √⟨uᵢ, uᵢ⟩"
+                ]
+              ],
+              "note": "Every ⟨·,·⟩ and every length uses the same inner product (xᵀAy if one is given)."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Orthonormal basis:** ⟨bᵢ, bⱼ⟩ = 0 for i ≠ j and ⟨bᵢ, bᵢ⟩ = 1 (p. 21).",
+            "**Orthogonal matrix Q** (columns orthonormal): QᵀQ = I = QQᵀ, Qᵀ = Q⁻¹; it keeps lengths and angles: ‖Qx‖ = ‖x‖ (p. 17–19).",
+            "**Coordinates** of x in an orthonormal basis: cᵢ = ⟨x, eᵢ⟩, i.e. c = Qᵀx (dot product)."
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Slides p. 22 example: Gram–Schmidt subtracts the shadow",
+            "height": 290,
+            "equal": true,
+            "xlim": [
+              -0.9,
+              4.6
+            ],
+            "ylim": [
+              -0.3,
+              2.3
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "v₁ = (3, 1), v₂ = (2, 2). Keep u₁ = v₁. The shadow of v₂ on u₁ is (⟨v₂, u₁⟩/⟨u₁, u₁⟩)u₁ = (8/10)(3, 1) = (2.4, 0.8). What is left, u₂ = v₂ − shadow = (−0.4, 1.2), is perpendicular to u₁ (−1.2 + 1.2 = 0). Divide each by its length for the orthonormal pair.",
+            "series": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    2.7468,
+                    0.7156
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    2.6268,
+                    1.0756
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1.9112,
+                    1.6712
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1.6712,
+                    1.9112
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2.4,
+                    0.8
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 1.6,
+                "dash": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    2.4,
+                    0.8
+                  ]
+                ],
+                "kind": "dots",
+                "color": "orange",
+                "radius": 4.5
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    -0.4,
+                    1.2
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    -0.4,
+                    1.2
+                  ],
+                  [
+                    -0.2862,
+                    1.0987
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    -0.4,
+                    1.2
+                  ],
+                  [
+                    -0.4302,
+                    1.0507
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "kind": "text",
+                "text": "u₁ = v₁ = (3, 1)",
+                "color": "blue",
+                "dx": 10,
+                "dy": 0
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "kind": "text",
+                "text": "v₂ = (2, 2)",
+                "color": "white",
+                "dx": 8
+              },
+              {
+                "points": [
+                  [
+                    2.4,
+                    0.8
+                  ]
+                ],
+                "kind": "text",
+                "text": "shadow (2.4, 0.8)",
+                "color": "orange",
+                "dx": 0,
+                "dy": 18,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    -0.4,
+                    1.2
+                  ]
+                ],
+                "kind": "text",
+                "text": "u₂ = v₂ − shadow = (−0.4, 1.2)",
+                "color": "yellow",
+                "dx": 8,
+                "dy": -12
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "The slides' elimination route (optional)",
+          "color": "blue",
+          "text": "The slides (p. 22–27) also get an orthogonal basis by Gaussian elimination on [AᵀA | Aᵀ] (A = the vectors as columns): the right-hand rows come out orthogonal. Same answer up to scale; the projection formula above is quicker by hand. See [the slides example](#/sem1/aiml-zc416/ch03/f-gs/18)."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "In a weighted inner product, normalising with the ordinary length √(uᵀu) instead of √(uᵀAu), or using the dot product in the projection coefficient. Also: project v₃ on u₂ (the cleaned vector), not on v₂."
+        },
+        {
+          "type": "h",
+          "text": "Fastest path (about 45 min)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Read:** `Lecture_3.pdf` p. 20–22; Companion §6 (Example 4).",
+            "**Do:** [Practice Paper Q3](#/sem1/aiml-zc416/ch03/f-gs/15) → [Sourabh P10](#/sem1/aiml-zc416/ch03/f-gs/16) → [Mar 2026 Q2](#/sem1/aiml-zc416/ch03/f-gs/14) (timed, 28 min)."
+          ]
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Inner product · Feb 2026 Q3(a): which properties make uᵀAv an inner product (2 marks)",
+      "tags": [
+        "Past paper",
+        "Feb 2026"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let A = [[3, 1], [1, 3]]. An inner product on ℝ² is defined by ⟨u, v⟩ = uᵀAv, for u, v ∈ ℝ².\n\n(a) State and prove the necessary properties of the matrix A such that ⟨u, v⟩ = uᵀAv defines an inner product on ℝ². [2M]\n\n(Parts (b)–(d), the receiver problem, its dual and KKT, are Lecture 11: [open them](#/sem1/aiml-zc416/ch11/f-lagrange/10).)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The theorem on slide p. 5: xᵀAy is an inner product exactly when A is symmetric and positive definite. You must **name** both properties and **prove** both for this A."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Name the two properties → symmetric: compare a₁₂ and a₂₁ → positive definite: leading minors D₁, D₂."
+        },
+        {
+          "label": "STEP 1 · Name the properties  [0.5M]",
+          "text": "⟨u, v⟩ = uᵀAv is an inner product if and only if A is\n• **symmetric** (A = Aᵀ), and\n• **positive definite** (uᵀAu > 0 for every u ≠ 0).\nBilinearity holds automatically for uᵀAv."
+        },
+        {
+          "label": "STEP 2 · Symmetric  [0.5M]",
+          "text": "Aᵀ = [[3, 1], [1, 3]] = A, since a₁₂ = a₂₁ = 1.\nSo ⟨u, v⟩ = uᵀAv = (uᵀAv)ᵀ = vᵀAᵀu = vᵀAu = ⟨v, u⟩ ✓"
+        },
+        {
+          "label": "STEP 3 · Positive definite  [1M]",
+          "text": "Leading principal minors:\nD₁ = det[3] = 3 > 0\nD₂ = det [[3, 1], [1, 3]] = 3·3 − 1·1 = 9 − 1 = 8 > 0\nAll leading minors are positive ⇒ A is **positive definite**."
+        },
+        {
+          "label": "Optional · Completing the square",
+          "text": "*Optional check:* uᵀAu = 3u₁² + 2u₁u₂ + 3u₂² = 2u₁² + 2u₂² + (u₁ + u₂)², a sum of squares that is 0 only when u₁ = u₂ = 0 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "A must be symmetric and positive definite. A = Aᵀ; D₁ = 3 > 0, D₂ = 8 > 0 ⇒ ⟨u, v⟩ = uᵀAv is an inner product."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Only naming the properties without proving them for this A (the key gives 0.5 + 0.5 + 1).\n• Saying 'diagonal entries are positive, so PD': not a valid test."
+        }
+      ],
+      "answer": "A must be symmetric and positive definite; A = Aᵀ, D₁ = 3, D₂ = 8 > 0.",
+      "priority": "must",
+      "priorityWhy": "Asked in a recent end-sem paper (Feb 2026)"
+    },
+    {
+      "title": "Inner product · 2022 regular Q3(a): for which ρ is xᵀAy an inner product? (6 marks)",
+      "tags": [
+        "Past paper",
+        "2022"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "An analysis led to the matrix\nA = [[1, 0, ρ], [0, 1, ρ], [ρ, ρ, 1]]\n\n(i) Find the conditions on ρ such that ⟨x, y⟩_{A} = xᵀAy is an inner product defined on ℝ³. [3 marks]\n(ii) Is x = [[1], [0], [0]] perpendicular to y = [[0], [1], [0]] with respect to the inner product defined in (i)? Find all z perpendicular to both x and y with respect to that inner product. [3 marks]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "A parameter in the matrix: inner product ⇔ symmetric + positive definite, solved as an inequality in ρ; then orthogonality in ⟨·,·⟩_{A}, which is two linear equations."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "(i) symmetric for every ρ → positive definite: leading minors as functions of ρ → solve D₃ > 0.\n(ii) ⟨x, y⟩_{A} = xᵀAy with unit vectors picks out one entry of A → ⊥ to both = two equations → one free variable."
+        },
+        {
+          "label": "STEP 1 · (i) Symmetric",
+          "text": "a₁₃ = a₃₁ = ρ and a₂₃ = a₃₂ = ρ ⇒ A = Aᵀ for every ρ."
+        },
+        {
+          "label": "STEP 2 · (i) Leading minors  [2M]",
+          "text": "D₁ = 1 > 0\nD₂ = det [[1, 0], [0, 1]] = 1 > 0\nD₃ = det A = 1·(1·1 − ρ·ρ) − 0 + ρ·(0·ρ − 1·ρ)\n= (1 − ρ²) − ρ²\n= 1 − 2ρ²"
+        },
+        {
+          "label": "STEP 3 · (i) Condition on ρ  [1M]",
+          "text": "Need D₃ > 0:\n1 − 2ρ² > 0 ⇒ ρ² < ½ ⇒ **−1/√2 < ρ < 1/√2**\n(D₁ and D₂ are 1 for every ρ.)"
+        },
+        {
+          "label": "Optional · Eigenvalue route",
+          "text": "*Optional check:* det(A − λI) = (1 − λ)[(1 − λ)² − 2ρ²] = 0 ⇒ λ = 1, 1 + √2ρ, 1 − √2ρ. All > 0 ⇔ |ρ| < 1/√2, the same answer."
+        },
+        {
+          "label": "STEP 4 · (ii) Is x ⊥ y?  [1M]",
+          "text": "Ay = A·[[0], [1], [0]] = column 2 of A = [[0], [1], [ρ]]\n⟨x, y⟩_{A} = xᵀ(Ay) = [1  0  0]·[[0], [1], [ρ]] = 0\n⇒ **yes, x ⊥ y** in this inner product."
+        },
+        {
+          "label": "STEP 5 · (ii) All z ⊥ to both  [2M]",
+          "text": "Let z = [[z₁], [z₂], [z₃]]. Az = [[z₁ + ρz₃], [z₂ + ρz₃], [ρz₁ + ρz₂ + z₃]]\n⟨x, z⟩_{A} = xᵀ(Az) = z₁ + ρz₃ = 0 ⇒ z₁ = −ρz₃\n⟨y, z⟩_{A} = yᵀ(Az) = z₂ + ρz₃ = 0 ⇒ z₂ = −ρz₃\nPut z₃ = t:\n**z = t·[[−ρ], [−ρ], [1]], t ∈ ℝ**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(i) |ρ| < 1/√2. (ii) ⟨x, y⟩_{A} = 0, so x ⊥ y; z = t(−ρ, −ρ, 1)ᵀ."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Stopping at D₁, D₂ (both are 1) and missing that D₃ = 1 − 2ρ² decides it.\n• Writing ρ < 1/√2 only: ρ = −1 also fails.\n• Using the dot product in (ii): it gives z = t(0, 0, 1), which is wrong here."
+        }
+      ],
+      "answer": "(i) −1/√2 < ρ < 1/√2; (ii) x ⊥ y; z = t(−ρ, −ρ, 1)ᵀ.",
+      "priority": "must",
+      "priorityWhy": "End-sem question with a parameter: the hardest inner-product variant"
+    },
+    {
+      "title": "Inner product · Sourabh P7: an inner product from a 3 × 3 matrix",
+      "tags": [
+        "Sourabh sir",
+        "P7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let\nA = [[2, 1, 0], [1, 2, 1], [0, 1, 2]]\nand define ⟨x, y⟩_{A} = xᵀAy on ℝ³.\n\n(a) Show that A is symmetric positive definite, so ⟨·, ·⟩_{A} is an inner product.\n(b) Write ⟨x, y⟩_{A} explicitly in terms of xᵢ, yᵢ.\n(c) For u = [[1], [k], [0]] and v = [[1], [1], [1]], find k so that u ⊥ v under ⟨·, ·⟩_{A}, and the k for the ordinary dot product.\n(d) Compute ‖v‖_{A} and the ordinary ‖v‖.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 7)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Positive definiteness by leading minors, expanding xᵀAy, and how orthogonality depends on the inner product."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "(a) A = Aᵀ, then D₁, D₂, D₃ → (b) multiply out xᵀAy, nine terms, zeros dropped → (c) compute Av once, dot with u → (d) vᵀ(Av)."
+        },
+        {
+          "label": "STEP 1 · (a) Symmetric and positive definite",
+          "text": "Aᵀ = A (a₁₂ = a₂₁ = 1, a₂₃ = a₃₂ = 1, a₁₃ = a₃₁ = 0).\nD₁ = 2 > 0\nD₂ = 2·2 − 1·1 = 3 > 0\nD₃ = 2(2·2 − 1·1) − 1(1·2 − 1·0) + 0 = 6 − 2 = 4 > 0\nAll > 0 ⇒ positive definite ⇒ ⟨·,·⟩_{A} is an inner product."
+        },
+        {
+          "label": "STEP 2 · (b) Written out",
+          "text": "⟨x, y⟩_{A} = Σᵢ Σⱼ aᵢⱼ xᵢ yⱼ\n= 2x₁y₁ + x₁y₂ + x₂y₁ + 2x₂y₂ + x₂y₃ + x₃y₂ + 2x₃y₃"
+        },
+        {
+          "label": "STEP 3 · (c) k for ⟨·,·⟩_{A}",
+          "text": "Av = [[2 + 1 + 0], [1 + 2 + 1], [0 + 1 + 2]] = [[3], [4], [3]]\n⟨u, v⟩_{A} = uᵀ(Av) = 1·3 + k·4 + 0·3 = 3 + 4k\n3 + 4k = 0 ⇒ **k = −3/4**"
+        },
+        {
+          "label": "STEP 4 · (c) k for the dot product",
+          "text": "u·v = 1·1 + k·1 + 0·1 = 1 + k = 0 ⇒ **k = −1**\nDifferent k: orthogonality depends on the inner product."
+        },
+        {
+          "label": "STEP 5 · (d) Lengths",
+          "text": "‖v‖²_{A} = vᵀ(Av) = 1·3 + 1·4 + 1·3 = 10 ⇒ **‖v‖_{A} = √10 ≈ 3.162**\n‖v‖² = 1 + 1 + 1 = 3 ⇒ **‖v‖ = √3 ≈ 1.732**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) D = 2, 3, 4 > 0. (c) k = −3/4 (A), k = −1 (dot). (d) √10 and √3."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Checking only the diagonal for PD.\n• Forgetting the cross terms x₁y₂ + x₂y₁ in (b)."
+        }
+      ],
+      "answer": "(a) D₁, D₂, D₃ = 2, 3, 4 > 0; (c) k = −3/4 under A, −1 for the dot product; (d) √10, √3.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's own problem, the full Type 2 + Type 3 chain"
+    },
+    {
+      "title": "Inner product · Dec 2025 mid-sem Q4: define, distance, orthogonality",
+      "tags": [
+        "Mid-sem",
+        "Dec 2025"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider the matrix\nA = [[3, −1], [−1, 1]]\n\n(a) Define an inner product on ℝ² using A by ⟨X, Y⟩ = XᵀAY. What are the properties of A that ensure ⟨X, Y⟩ = XᵀAY is an inner product? Prove those properties of A. [3M]\n(b) Using this inner product, find the distance between the vectors [[1], [−1]] and [[2], [1]]. [2M]\n(c) Verify whether the vectors [[−1], [2]] and [[2], [1]] are orthogonal with respect to the inner product defined in (a).\n\n(Mid-sem, Dec 2025 regular; solved by Saurabh sir in `MFML_regular_Dec_2025_Solutions_by_Saurabh.pdf`, Q5)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The whole Type 2 + Type 3 chain in 2-D: prove SPD, then a distance and an orthogonality check in that inner product."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "(a) symmetric + D₁, D₂ → (b) w = u − v, then wᵀ(Aw) → (c) compute Ay once, dot with x."
+        },
+        {
+          "label": "STEP 1 · (a) Symmetric  [1M]",
+          "text": "a₁₂ = a₂₁ = −1 ⇒ A = Aᵀ."
+        },
+        {
+          "label": "STEP 2 · (a) Positive definite  [2M]",
+          "text": "D₁ = det[3] = 3 > 0\nD₂ = det [[3, −1], [−1, 1]] = 3·1 − (−1)(−1) = 3 − 1 = 2 > 0\n⇒ A is positive definite, so ⟨X, Y⟩ = XᵀAY is an inner product."
+        },
+        {
+          "label": "Optional · Completing the square",
+          "text": "*Optional check* (Saurabh sir's Method 2): XᵀAX = 3x₁² − 2x₁x₂ + x₂² = 2x₁² + (x₁ − x₂)² > 0 for X ≠ 0 ✓"
+        },
+        {
+          "label": "STEP 3 · (b) Difference vector  [½M]",
+          "text": "u = [[1], [−1]], v = [[2], [1]]\nw = u − v = [[1 − 2], [−1 − 1]] = [[−1], [−2]]"
+        },
+        {
+          "label": "STEP 4 · (b) Distance  [1½M]",
+          "text": "Aw = [[3(−1) + (−1)(−2)], [(−1)(−1) + 1(−2)]] = [[−3 + 2], [1 − 2]] = [[−1], [−1]]\n‖w‖²_{A} = wᵀ(Aw) = (−1)(−1) + (−2)(−1) = 1 + 2 = 3\nd(u, v) = **√3**"
+        },
+        {
+          "label": "STEP 5 · (c) Orthogonality",
+          "text": "x = [[−1], [2]], y = [[2], [1]]\nAy = [[3·2 + (−1)·1], [(−1)·2 + 1·1]] = [[5], [−1]]\n⟨x, y⟩_{A} = xᵀ(Ay) = (−1)(5) + (2)(−1) = −5 − 2 = **−7 ≠ 0**\n⇒ **not orthogonal** in this inner product."
+        },
+        {
+          "label": "Optional check · the dot product",
+          "text": "*Optional check:* x·y = −2 + 2 = 0, so they ARE orthogonal under the dot product: the inner product changes the answer."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) A symmetric, D₁ = 3, D₂ = 2 ⇒ inner product. (b) √3. (c) ⟨x, y⟩_{A} = −7 ⇒ not orthogonal."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Computing the distance with the ordinary length: √(1 + 4) = √5 is wrong here.\n• Answering (c) with the dot product (0)."
+        }
+      ],
+      "answer": "(a) A = Aᵀ, D₁ = 3, D₂ = 2 > 0; (b) √3; (c) ⟨x, y⟩_{A} = −7, not orthogonal.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir solved it in full; the most common Lecture 3 question shape"
+    },
+    {
+      "title": "Inner product · 2024 mid-sem Q2: A = [[m, 1, 1], [1, m, 1], [1, 1, m]] (5 marks)",
+      "tags": [
+        "Mid-sem",
+        "2024"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider the matrix\nA = [[m, 1, 1], [1, m, 1], [1, 1, m]], where m ≥ 2 is a positive integer.\n\n(a) Prove that A is a positive definite matrix. [3M]\n(b) Using this matrix A, find an inner product on ℝ³. [1M]\n(c) Using the inner product defined in (b), find the norm of the vector [[1], [−1], [−2]]. [1M]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Positive definiteness with a parameter: the minors must be shown positive for every m ≥ 2, not just one value."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Leading minors as polynomials in m → factor D₃ → write ⟨x, y⟩ → ‖x‖² = xᵀ(Ax)."
+        },
+        {
+          "label": "STEP 1 · (a) Leading minors  [3M]",
+          "text": "A is symmetric.\nD₁ = m > 0 (m ≥ 2)\nD₂ = m·m − 1·1 = m² − 1 = (m − 1)(m + 1) > 0 for m ≥ 2\nD₃ = m(m² − 1) − 1(m − 1) + 1(1 − m)\n= m³ − m − m + 1 + 1 − m\n= m³ − 3m + 2\n= (m − 1)²(m + 2) > 0 for m ≥ 2\nAll > 0 ⇒ A is positive definite."
+        },
+        {
+          "label": "Optional check · factorisation",
+          "text": "*Optional check:* (m − 1)²(m + 2) = (m² − 2m + 1)(m + 2) = m³ − 3m + 2 ✓. At m = 2: D = 2, 3, 4."
+        },
+        {
+          "label": "STEP 2 · (b) Inner product  [1M]",
+          "text": "⟨x, y⟩ = xᵀAy = m(x₁y₁ + x₂y₂ + x₃y₃) + (x₁y₂ + x₂y₁) + (x₁y₃ + x₃y₁) + (x₂y₃ + x₃y₂)"
+        },
+        {
+          "label": "STEP 3 · (c) Norm of x = (1, −1, −2)  [1M]",
+          "text": "Ax = [[m − 1 − 2], [1 − m − 2], [1 − 1 − 2m]] = [[m − 3], [−m − 1], [−2m]]\n‖x‖² = xᵀ(Ax) = 1(m − 3) + (−1)(−m − 1) + (−2)(−2m)\n= m − 3 + m + 1 + 4m\n= 6m − 2\n‖x‖ = **√(6m − 2)** (e.g. √10 for m = 2)"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) D₁ = m, D₂ = m² − 1, D₃ = (m − 1)²(m + 2), all > 0. (c) √(6m − 2)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Checking only m = 2: the question says every m ≥ 2.\n• Not factoring D₃, so its sign is not clear."
+        }
+      ],
+      "answer": "D₃ = (m − 1)²(m + 2) > 0; ‖(1, −1, −2)‖ = √(6m − 2).",
+      "priority": "optional",
+      "priorityWhy": "Mid-sem; the parameter version, good practice for proofs"
+    },
+    {
+      "title": "Inner product · Jan 2026 mid-sem makeup Q4: a 4 × 4 SPD matrix and a distance (4 marks)",
+      "tags": [
+        "Mid-sem",
+        "Jan 2026"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let\nA = [[2, 1, 0, 0], [1, 3, 0, 0], [0, 0, 4, 1], [0, 0, 1, 2]]\n\n(a) Prove that A is a symmetric, positive definite matrix. [2M]\n(b) Using this matrix A, define an inner product on ℝ⁴. Using this inner product, compute the distance between [[−2], [0], [1], [−1]] and [[−2], [2], [1], [0]]. [2M]\n\n(Mid-sem makeup; solved by Saurabh sir in `MFML_makeup_Dec_2025_Solutions_by_Saurabh.pdf`, Q4)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Leading minors of a block-diagonal 4 × 4 matrix, then a distance in that inner product."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Symmetric → D₁, D₂, D₃, D₄ (blocks make D₃ and D₄ quick) → w = u − v → wᵀ(Aw)."
+        },
+        {
+          "label": "STEP 1 · (a) Symmetric",
+          "text": "a₁₂ = a₂₁ = 1, a₃₄ = a₄₃ = 1, all other off-diagonal entries 0 ⇒ A = Aᵀ."
+        },
+        {
+          "label": "STEP 2 · (a) Leading minors",
+          "text": "D₁ = 2 > 0\nD₂ = 2·3 − 1·1 = 5 > 0\nD₃ = 4 × D₂ = 4 × 5 = 20 > 0 (row 3 of the 3 × 3 block is (0, 0, 4))\nD₄ = det A = det [[2, 1], [1, 3]] × det [[4, 1], [1, 2]] = 5 × (8 − 1) = 35 > 0\n⇒ positive definite."
+        },
+        {
+          "label": "STEP 3 · (b) Inner product and difference",
+          "text": "⟨x, y⟩ = xᵀAy.\nu = [[−2], [0], [1], [−1]], v = [[−2], [2], [1], [0]]\nw = u − v = [[0], [−2], [0], [−1]]"
+        },
+        {
+          "label": "STEP 4 · (b) Distance",
+          "text": "Aw = [[2·0 + 1·(−2)], [1·0 + 3·(−2)], [4·0 + 1·(−1)], [1·0 + 2·(−1)]] = [[−2], [−6], [−1], [−2]]\n‖w‖²_{A} = wᵀ(Aw) = 0·(−2) + (−2)(−6) + 0·(−1) + (−1)(−2) = 0 + 12 + 0 + 2 = 14\nd(u, v) = **√14**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "D = 2, 5, 20, 35 > 0; distance √14."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the 'Definition (0.5M)' line: write ⟨x, y⟩ = xᵀAy before the distance.\n• Using the ordinary length √(4 + 1) = √5."
+        }
+      ],
+      "answer": "D = 2, 5, 20, 35 > 0; distance √14.",
+      "priority": "optional",
+      "priorityWhy": "Mid-sem; same shape as Dec 2025 Q4 in 4-D"
+    },
+    {
+      "title": "Inner product · Jan 2025 mid-sem makeup Q3: is op(x, y) an inner product? (5 marks)",
+      "tags": [
+        "Mid-sem",
+        "Jan 2025"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let x = [[x₁], [x₂]], y = [[y₁], [y₂]] ∈ ℝ². Define\nop(x, y) = x₁y₁ − (x₁y₂ + x₂y₁) + 2x₂y₂\n\nIs op an inner product? Give adequate justification for your answer. [5 Marks]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The reverse direction: read the matrix A off an expression, then apply the SPD test."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Coefficient of xᵢyⱼ = aᵢⱼ → A → symmetric? → positive definite (minors or eigenvalues)."
+        },
+        {
+          "label": "STEP 1 · Read off A  [2M]",
+          "text": "op(x, y) = Σ aᵢⱼ xᵢ yⱼ:\ncoefficient of x₁y₁ = 1 ⇒ a₁₁ = 1\ncoefficient of x₁y₂ = −1 ⇒ a₁₂ = −1\ncoefficient of x₂y₁ = −1 ⇒ a₂₁ = −1\ncoefficient of x₂y₂ = 2 ⇒ a₂₂ = 2\nA = [[1, −1], [−1, 2]], so op(x, y) = xᵀAy."
+        },
+        {
+          "label": "STEP 2 · Positive definite  [3M]",
+          "text": "A = Aᵀ (a₁₂ = a₂₁ = −1).\nD₁ = 1 > 0\nD₂ = 1·2 − (−1)(−1) = 2 − 1 = 1 > 0\n⇒ A is symmetric positive definite ⇒ **op is an inner product.**"
+        },
+        {
+          "label": "Optional · Eigenvalues (and a key error)",
+          "text": "*Optional check:* det(A − λI) = (1 − λ)(2 − λ) − 1 = λ² − 3λ + 1 = 0 ⇒ λ = (3 ± √5)/2 ≈ 2.618, 0.382, both > 0 ✓\n⚠ The printed key writes λ² − 3λ + 2 = 0 (eigenvalues 2 and 1): it dropped the −1 from the off-diagonal product. The conclusion is still right."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "A = [[1, −1], [−1, 2]], symmetric, D₁ = 1, D₂ = 1 > 0 ⇒ op is an inner product."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Putting −2 off the diagonal (the whole −(x₁y₂ + x₂y₁) on one entry) instead of −1 and −1."
+        }
+      ],
+      "answer": "A = [[1, −1], [−1, 2]], D₁ = D₂ = 1 > 0 ⇒ op is an inner product.",
+      "priority": "optional",
+      "priorityWhy": "Mid-sem; the reverse direction (expression → matrix)"
+    },
+    {
+      "title": "Inner product · Sheet Q7: which of three matrices give an inner product (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Sheet Q7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For each matrix M, decide whether ⟨x, y⟩ = xᵀMy defines a valid inner product on ℝ². Justify using the three requirements (bilinear, symmetric, positive definite); when it fails, exhibit a witness.\n(a) M = [[1, 2], [2, 1]]\n(b) M = [[2, 1], [1, 3]]\n(c) M = [[1, 1], [0, 1]]\n[2 M each]\n\n(Saurabh sir's `Practice_Problems_Lectur3.pdf`, Q7, 6 marks)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Both ways an xᵀMy can fail: not positive definite, or not symmetric. A failure needs a concrete witness."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Bilinear is automatic → symmetric? → leading minors → if it fails, plug in a vector that shows it."
+        },
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Symmetric ✓. D₁ = 1 > 0, D₂ = 1 − 4 = −3 < 0 ⇒ **not** positive definite.\nWitness x = [[1], [−1]]: Mx = [[−1], [1]], xᵀMx = (1)(−1) + (−1)(1) = −2 < 0.\n⇒ **not an inner product.**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "Symmetric ✓. D₁ = 2 > 0, D₂ = 6 − 1 = 5 > 0 ⇒ positive definite.\n⇒ **a valid inner product.**"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "M ≠ Mᵀ: m₁₂ = 1 but m₂₁ = 0.\nWitness: ⟨e₁, e₂⟩ = m₁₂ = 1 but ⟨e₂, e₁⟩ = m₂₁ = 0 ⇒ symmetry fails.\n⇒ **not an inner product** (even though xᵀMx = x₁² + x₁x₂ + x₂² > 0)."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) no (D₂ = −3; xᵀMx = −2 at (1, −1)); (b) yes; (c) no (not symmetric)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Saying 'no' without a witness vector.\n• Calling (c) an inner product because xᵀMx > 0: symmetry is a separate requirement."
+        }
+      ],
+      "answer": "(a) no; (b) yes; (c) no (not symmetric).",
+      "priority": "optional",
+      "priorityWhy": "Both failure modes in one problem"
+    },
+    {
+      "title": "Length & angle · Sheet Q3: perpendicular in the dot product, 60° under A (4 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Sheet Q3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let A = [[2, 1], [1, 2]] and define a new inner product on ℝ² by ⟨x, y⟩_{A} = xᵀAy.\n\n(a) Show A is symmetric positive definite, so ⟨·, ·⟩_{A} is a genuine inner product. [1M]\n(b) The vectors x = [[1], [0]] and y = [[0], [1]] are orthogonal in the dot product. Are they still orthogonal under ⟨·, ·⟩_{A}? Find the angle between them in this new inner product. [2M]\n(c) Find a vector y′ = [[a], [1]] that is orthogonal to x with respect to ⟨·, ·⟩_{A}. [1M]\n\n(Saurabh sir's `Practice_Problems_Lectur3.pdf`, Q3, 4 marks)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Angle and orthogonality in a weighted inner product."
+        },
+        {
+          "label": "STEP 1 · (a)",
+          "text": "A = Aᵀ; D₁ = 2 > 0, D₂ = 4 − 1 = 3 > 0 ⇒ SPD ⇒ inner product."
+        },
+        {
+          "label": "STEP 2 · (b) Inner product",
+          "text": "Ay = [[1], [2]] (column 2 of A)\n⟨x, y⟩_{A} = xᵀ(Ay) = 1·1 + 0·2 = 1 ≠ 0 ⇒ **not orthogonal** under A."
+        },
+        {
+          "label": "STEP 3 · (b) Angle",
+          "text": "‖x‖²_{A} = xᵀAx = a₁₁ = 2 ⇒ ‖x‖_{A} = √2\n‖y‖²_{A} = a₂₂ = 2 ⇒ ‖y‖_{A} = √2\ncos θ = ⟨x, y⟩_{A} / (‖x‖_{A} ‖y‖_{A}) = 1/(√2·√2) = ½ ⇒ **θ = 60°**"
+        },
+        {
+          "label": "STEP 4 · (c)",
+          "text": "xᵀA = [1  0]A = [2  1]\n⟨x, y′⟩_{A} = [2  1]·[[a], [1]] = 2a + 1 = 0 ⇒ a = −½ ⇒ **y′ = [[−½], [1]]**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) D = 2, 3. (b) ⟨x, y⟩_{A} = 1, θ = 60°. (c) y′ = (−½, 1)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using ‖x‖ = 1 (ordinary length) in the cosine."
+        }
+      ],
+      "answer": "(b) not orthogonal, θ = 60°; (c) y′ = (−½, 1).",
+      "priority": "optional",
+      "priorityWhy": "Angles under A, short"
+    },
+    {
+      "title": "Length & angle · Sourabh P8: weighted lengths, distance and angle",
+      "tags": [
+        "Sourabh sir",
+        "P8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "On ℝ³ define ⟨x, y⟩ = x₁y₁ + 2x₂y₂ + 3x₃y₃. Let u = [[1], [1], [1]], v = [[3], [0], [−1]].\n\n(a) Write the matrix A with ⟨x, y⟩ = xᵀAy.\n(b) Compute ‖u‖, ‖v‖ and the distance d(u, v) in this inner product.\n(c) Find the angle between u and v in this inner product, and under the dot product.\n(d) Find α such that v − αu ⊥ u (projection coefficient).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 8)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Norms, distances and angles from a weighted inner product, and the projection coefficient."
+        },
+        {
+          "label": "STEP 1 · (a)",
+          "text": "A = diag(1, 2, 3): symmetric with positive diagonal (a diagonal matrix is PD exactly when its diagonal is positive)."
+        },
+        {
+          "label": "STEP 2 · (b) Lengths",
+          "text": "⟨u, u⟩ = 1·1 + 2·1 + 3·1 = 6 ⇒ ‖u‖ = √6 ≈ 2.449\n⟨v, v⟩ = 1·9 + 2·0 + 3·1 = 12 ⇒ ‖v‖ = √12 ≈ 3.464"
+        },
+        {
+          "label": "STEP 3 · (b) Distance",
+          "text": "u − v = [[−2], [1], [2]]\n⟨u − v, u − v⟩ = 1·4 + 2·1 + 3·4 = 18 ⇒ d(u, v) = √18 ≈ 4.243"
+        },
+        {
+          "label": "STEP 4 · (c) Angles",
+          "text": "⟨u, v⟩ = 1·3 + 2·0 + 3·(−1) = 0 ⇒ cos θ = 0 ⇒ **θ = 90°** in this inner product.\nDot product: u·v = 3 + 0 − 1 = 2, ‖u‖ = √3, ‖v‖ = √10\ncos θ = 2/√30 ≈ 0.3651 ⇒ θ ≈ 68.58°"
+        },
+        {
+          "label": "STEP 5 · (d)",
+          "text": "α = ⟨v, u⟩/⟨u, u⟩ = 0/6 = **0**: v is already ⊥ u."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) diag(1, 2, 3). (b) √6, √12, √18. (c) 90° here, 68.58° under the dot product. (d) α = 0."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Squaring the weights (wᵢ²) instead of using wᵢ.\n• Giving the dot-product angle when the question fixed another inner product."
+        }
+      ],
+      "answer": "√6, √12, d = √18; 90° (here) vs 68.58° (dot); α = 0.",
+      "priority": "optional",
+      "priorityWhy": "Saurabh sir's lengths-and-angles drill"
+    },
+    {
+      "title": "Length & angle · 2024 mid-sem makeup Q2: SPD, inner product, an angle (5 marks)",
+      "tags": [
+        "Mid-sem",
+        "2024"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider the matrix\nA = [[1, 0, 0], [0, 2, −1], [0, −1, 2]]\n\n(a) Prove that A is a symmetric positive definite matrix. [3M]\n(b) Using this matrix A, find an inner product on ℝ³. [1M]\n(c) Using the inner product defined in (b), find the angle between the vectors [[1], [−1], [−2]] and [[3], [0], [1]]. [1M]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "PD by completing the square (the key's method), then an angle that turns out to be 90°."
+        },
+        {
+          "label": "STEP 1 · (a) Symmetric",
+          "text": "a₂₃ = a₃₂ = −1, other off-diagonal entries 0 ⇒ A = Aᵀ."
+        },
+        {
+          "label": "STEP 2 · (a) Positive definite  [2M]",
+          "text": "For X = [[x₁], [x₂], [x₃]] ≠ 0:\nAX = [[x₁], [2x₂ − x₃], [−x₂ + 2x₃]]\nXᵀAX = x₁² + x₂(2x₂ − x₃) + x₃(−x₂ + 2x₃)\n= x₁² + 2x₂² − 2x₂x₃ + 2x₃²\n= x₁² + x₂² + x₃² + (x₂ − x₃)² > 0"
+        },
+        {
+          "label": "Optional check · minors",
+          "text": "*Optional check:* D₁ = 1, D₂ = 2, D₃ = 1·(4 − 1) = 3, all > 0 ✓"
+        },
+        {
+          "label": "STEP 3 · (b) Inner product  [1M]",
+          "text": "⟨X, Y⟩ = XᵀAY = x₁y₁ + 2x₂y₂ − x₂y₃ − x₃y₂ + 2x₃y₃"
+        },
+        {
+          "label": "STEP 4 · (c) Angle  [1M]",
+          "text": "a = [[1], [−1], [−2]], b = [[3], [0], [1]]\nAb = [[3], [2·0 − 1], [−0 + 2·1]] = [[3], [−1], [2]]\n⟨a, b⟩ = aᵀ(Ab) = 1·3 + (−1)(−1) + (−2)(2) = 3 + 1 − 4 = 0\n⇒ cos ω = 0 ⇒ **ω = 90°** (orthogonal), no lengths needed."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) XᵀAX = x₁² + x₂² + x₃² + (x₂ − x₃)² > 0. (c) ⟨a, b⟩ = 0 ⇒ 90°."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Computing both lengths before noticing the inner product is 0: wasted time, no extra marks."
+        }
+      ],
+      "answer": "XᵀAX = x₁² + x₂² + x₃² + (x₂ − x₃)² > 0; angle 90°.",
+      "priority": "optional",
+      "priorityWhy": "Mid-sem; PD by completing the square"
+    },
+    {
+      "title": "Length & angle · Older mid-sem Q(2): distance and angle with A = [[5.5, −1.5], [−1.5, 5.5]] (4 marks)",
+      "tags": [
+        "Mid-sem",
+        "Key error"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider an inner product space with inner product ⟨x, y⟩ = xᵀAy, where\nA = [[5.5, −1.5], [−1.5, 5.5]]\nConsider a = [[1], [5]] and b = [[2], [7]].\n\n(a) Find the distance d(a, b) = ‖a − b‖ between a and b, where ‖·‖ is the norm induced by the inner product. (2 marks)\n(b) Find the angle between a and b in this inner product space. (2 marks)\n\n(Older mid-sem, from the crackbitswilp answer key)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Distance and angle in a given inner product; a calculation where the printed key goes wrong."
+        },
+        {
+          "label": "STEP 1 · (a) Difference",
+          "text": "w = a − b = [[1 − 2], [5 − 7]] = [[−1], [−2]]"
+        },
+        {
+          "label": "STEP 2 · (a) Distance",
+          "text": "Aw = [[5.5(−1) − 1.5(−2)], [−1.5(−1) + 5.5(−2)]] = [[−5.5 + 3], [1.5 − 11]] = [[−2.5], [−9.5]]\nd² = wᵀ(Aw) = (−1)(−2.5) + (−2)(−9.5) = 2.5 + 19 = 21.5\nd(a, b) = √21.5 ≈ **4.637**"
+        },
+        {
+          "label": "STEP 3 · (b) The three inner products",
+          "text": "Aa = [[5.5 − 7.5], [−1.5 + 27.5]] = [[−2], [26]] ⇒ ⟨a, a⟩ = aᵀ(Aa) = −2 + 130 = 128\nAb = [[11 − 10.5], [−3 + 38.5]] = [[0.5], [35.5]] ⇒ ⟨b, b⟩ = bᵀ(Ab) = 1 + 248.5 = 249.5\n⟨a, b⟩ = aᵀ(Ab) = 0.5 + 177.5 = 178"
+        },
+        {
+          "label": "STEP 4 · (b) Angle",
+          "text": "cos θ = 178 / (√128 · √249.5) = 178 / (11.314 × 15.796) = 178 / 178.71 ≈ 0.9960\nθ ≈ **5.1°**"
+        },
+        {
+          "label": "Key error",
+          "text": "⚠ The printed key writes cos θ = 0.005573 and θ = 89.6°. Its own numbers give 178/178.71 = 0.996, i.e. θ ≈ 5.1°. a and b point in almost the same direction (both lean steeply up), so a small angle is the sensible answer."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) √21.5 ≈ 4.637. (b) cos θ ≈ 0.996, θ ≈ 5.1°."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Copying a key's final number without checking that it fits its own working."
+        }
+      ],
+      "answer": "d = √21.5 ≈ 4.637; θ ≈ 5.1° (the key's 89.6° is an arithmetic slip).",
+      "priority": "optional",
+      "priorityWhy": "Mid-sem; also shows why you sanity-check an angle"
+    },
+    {
+      "title": "Length & angle · Sheet Q4: projection onto a line in a weighted inner product (5 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Sheet Q4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "On ℝ³ use ⟨x, y⟩_{A} = xᵀAy with A = [[2, 1, 0], [1, 2, 0], [0, 0, 1]] (SPD). Let a = [[1], [−1], [0]] and b = [[1], [0], [2]].\n\n(a) Compute ⟨b, a⟩_{A}, ‖a‖_{A} and ‖b‖_{A}. [2M]\n(b) Find the orthogonal projection p of b onto the line spanned by a, in this inner product. [2M]\n(c) Verify that the residual b − p is A-orthogonal to a. [1M]\n\n(Saurabh sir's `Practice_Problems_Lectur3.pdf`, Q4, 5 marks)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The projection step of Gram–Schmidt on its own: p = (⟨b, a⟩/⟨a, a⟩)a, with every inner product the A-one."
+        },
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Aa = [[2 − 1], [1 − 2], [0]] = [[1], [−1], [0]]\n⟨b, a⟩_{A} = bᵀ(Aa) = 1·1 + 0·(−1) + 2·0 = 1\n‖a‖²_{A} = aᵀ(Aa) = 1 + 1 + 0 = 2 ⇒ ‖a‖_{A} = √2\nAb = [[2], [1], [2]] ⇒ ‖b‖²_{A} = bᵀ(Ab) = 2 + 0 + 4 = 6 ⇒ ‖b‖_{A} = √6"
+        },
+        {
+          "label": "STEP 2 · (b) Projection",
+          "text": "p = (⟨b, a⟩_{A} / ⟨a, a⟩_{A}) a = (1/2)·[[1], [−1], [0]] = **[[½], [−½], [0]]**"
+        },
+        {
+          "label": "STEP 3 · (c) Residual",
+          "text": "r = b − p = [[1 − ½], [0 + ½], [2 − 0]] = [[½], [½], [2]]\n⟨r, a⟩_{A} = rᵀ(Aa) = ½·1 + ½·(−1) + 2·0 = 0 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "⟨b, a⟩ = 1, ‖a‖ = √2, ‖b‖ = √6; p = (½, −½, 0); r ⊥_{A} a."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Dividing by ‖a‖ instead of ⟨a, a⟩ = ‖a‖² in the projection coefficient."
+        }
+      ],
+      "answer": "⟨b, a⟩ = 1, ‖a‖ = √2, ‖b‖ = √6; p = (½, −½, 0).",
+      "priority": "optional",
+      "priorityWhy": "The projection step of Gram–Schmidt in isolation"
+    },
+    {
+      "title": "Gram–Schmidt · Mar 2026 Q2: SPD, inner product, Gram–Schmidt (8 marks)",
+      "tags": [
+        "Past paper",
+        "Mar 2026"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) Prove that the matrix A = [[3, 1, 0], [1, 1, 0], [0, 0, 2]] is a symmetric positive definite matrix. [2M]\n(b) Using this matrix, define an inner product on ℝ³. [1M]\n(c) Show that the vectors v₁ = [[1], [2], [−1]] and v₂ = [[2], [−1], [0]] are not orthogonal with respect to the inner product you defined on ℝ³. [2M]\n(d) Using the Gram–Schmidt orthonormalization process, construct an orthonormal set from v₁ and v₂ with respect to the inner product defined in part (b). [3M]\n\n(Exam hall: [Mar 2026 makeup paper](#/sem1/aiml-zc416/p-es-mkp-2026/worked/2))"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The full Lecture 3 chain in one question: SPD proof → inner product → orthogonality → Gram–Schmidt in that inner product."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "(a) A = Aᵀ, minors → (b) multiply out → (c) compute Av₂ once → (d) Av₁ once gives ⟨v₁, v₁⟩ and ⟨v₂, v₁⟩; subtract, then normalise with the A-norm."
+        },
+        {
+          "label": "STEP 1 · (a) Symmetric  [0.5M]",
+          "text": "a₁₂ = a₂₁ = 1, a₁₃ = a₃₁ = 0, a₂₃ = a₃₂ = 0 ⇒ A = Aᵀ."
+        },
+        {
+          "label": "STEP 2 · (a) Positive definite  [1.5M]",
+          "text": "D₁ = 3 > 0\nD₂ = 3·1 − 1·1 = 2 > 0\nD₃ = det A = 2 × D₂ = 2 × 2 = 4 > 0 (expand along row 3)\n⇒ positive definite."
+        },
+        {
+          "label": "STEP 3 · (b) Inner product  [1M]",
+          "text": "⟨X, Y⟩ = XᵀAY, with\nAY = [[3y₁ + y₂], [y₁ + y₂], [2y₃]]\n⟨X, Y⟩ = x₁(3y₁ + y₂) + x₂(y₁ + y₂) + 2x₃y₃"
+        },
+        {
+          "label": "STEP 4 · (c) Not orthogonal  [2M]",
+          "text": "Av₂ = [[3·2 + 1·(−1) + 0], [1·2 + 1·(−1) + 0], [0 + 0 + 2·0]] = [[5], [1], [0]]\n⟨v₁, v₂⟩ = v₁ᵀ(Av₂) = 1·5 + 2·1 + (−1)·0 = **7 ≠ 0**\n⇒ not orthogonal."
+        },
+        {
+          "label": "STEP 5 · (d) First vector  [1M]",
+          "text": "u₁ = v₁\nAv₁ = [[3 + 2 + 0], [1 + 2 + 0], [0 + 0 − 2]] = [[5], [3], [−2]]\n⟨u₁, u₁⟩ = v₁ᵀ(Av₁) = 1·5 + 2·3 + (−1)(−2) = 5 + 6 + 2 = 13\ne₁ = u₁/√13 = **(1/√13)·[[1], [2], [−1]]**"
+        },
+        {
+          "label": "STEP 6 · (d) Subtract the shadow  [1M]",
+          "text": "⟨v₂, u₁⟩ = v₂ᵀ(Av₁) = 2·5 + (−1)·3 + 0·(−2) = 10 − 3 = 7\nu₂ = v₂ − (⟨v₂, u₁⟩/⟨u₁, u₁⟩) u₁ = [[2], [−1], [0]] − (7/13)·[[1], [2], [−1]]\n= [[(26 − 7)/13], [(−13 − 14)/13], [(0 + 7)/13]] = (1/13)·[[19], [−27], [7]]"
+        },
+        {
+          "label": "STEP 7 · (d) Normalise  [1M]",
+          "text": "Work with ũ₂ = 13u₂ = [[19], [−27], [7]]:\nAũ₂ = [[57 − 27], [19 − 27], [14]] = [[30], [−8], [14]]\n⟨ũ₂, ũ₂⟩ = 19·30 + (−27)(−8) + 7·14 = 570 + 216 + 98 = 884\ne₂ = ũ₂/√884 = **(1/√884)·[[19], [−27], [7]]**   (√884 = 2√221 ≈ 29.73)"
+        },
+        {
+          "label": "Optional check · orthogonality",
+          "text": "*Optional check:* ⟨ũ₂, u₁⟩ = ũ₂ᵀ(Av₁) = 19·5 + (−27)·3 + 7·(−2) = 95 − 81 − 14 = 0 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) D = 3, 2, 4. (b) x₁(3y₁ + y₂) + x₂(y₁ + y₂) + 2x₃y₃. (c) ⟨v₁, v₂⟩ = 7. (d) e₁ = (1, 2, −1)/√13, e₂ = (19, −27, 7)/√884."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Normalising with the ordinary length √(1 + 4 + 1) = √6 instead of √13.\n• Using the dot product v₁·v₂ = 0 in (c) or in the projection: it gives the wrong 'orthogonal' answer.\n• Not scaling u₂ by 13 first: the fractions make the arithmetic slip-prone."
+        }
+      ],
+      "answer": "(c) ⟨v₁, v₂⟩ = 7; (d) e₁ = (1, 2, −1)/√13, e₂ = (19, −27, 7)/√884.",
+      "priority": "must",
+      "priorityWhy": "Asked in a recent end-sem paper (Mar 2026, 8 marks)"
+    },
+    {
+      "title": "Gram–Schmidt · Practice Paper Q3: inner product and Gram–Schmidt (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Practice Paper"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let\nA = [[2, 1, 0], [1, 2, 0], [0, 0, 3]],  ⟨x, y⟩ = xᵀAy,  v₁ = [[1], [0], [0]],  v₂ = [[0], [1], [1]]\n\n(a) Show that ⟨·, ·⟩ is an inner product on ℝ³. [2M]\n(b) Are v₁, v₂ orthogonal (i) under the dot product, (ii) under ⟨·, ·⟩? [1M]\n(c) Construct an orthonormal pair from v₁, v₂ with Gram–Schmidt under ⟨·, ·⟩. [3M]\n\n(Saurabh sir's `MFML_ZC416_Practice_Paper.pdf`, Q.3)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Saurabh sir's own exam-style version of Mar 2026 Q2."
+        },
+        {
+          "label": "STEP 1 · (a)  [2M]",
+          "text": "A = Aᵀ (a₁₂ = a₂₁ = 1).\nD₁ = 2 > 0, D₂ = 4 − 1 = 3 > 0, D₃ = 3 × D₂ = 9 > 0\n⇒ SPD ⇒ ⟨x, y⟩ = xᵀAy is an inner product."
+        },
+        {
+          "label": "STEP 2 · (b)  [1M]",
+          "text": "(i) v₁·v₂ = 0 + 0 + 0 = 0 ⇒ orthogonal under the dot product.\n(ii) Av₁ = [[2], [1], [0]] (column 1 of A); ⟨v₂, v₁⟩ = v₂ᵀ(Av₁) = 0·2 + 1·1 + 1·0 = 1 ≠ 0 ⇒ **not** orthogonal under ⟨·,·⟩."
+        },
+        {
+          "label": "STEP 3 · (c) First vector",
+          "text": "u₁ = v₁; ⟨u₁, u₁⟩ = v₁ᵀ(Av₁) = 2\ne₁ = u₁/√2 = **[[1/√2], [0], [0]]**"
+        },
+        {
+          "label": "STEP 4 · (c) Second vector",
+          "text": "u₂ = v₂ − (⟨v₂, u₁⟩/⟨u₁, u₁⟩)u₁ = [[0], [1], [1]] − (1/2)·[[1], [0], [0]] = [[−½], [1], [1]]\nAu₂ = [[−1 + 1], [−½ + 2], [3]] = [[0], [3/2], [3]]\n⟨u₂, u₂⟩ = (−½)(0) + 1·(3/2) + 1·3 = 9/2 ⇒ ‖u₂‖ = 3/√2\ne₂ = u₂/(3/√2) = (√2/3)·[[−½], [1], [1]] = **[[−√2/6], [√2/3], [√2/3]]**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* ⟨u₂, u₁⟩ = u₂ᵀ(Av₁) = (−½)(2) + 1·1 + 1·0 = 0 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) D = 2, 3, 9. (b) dot: orthogonal; ⟨·,·⟩: not (= 1). (c) e₁ = (1/√2, 0, 0), e₂ = (−√2/6, √2/3, √2/3)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Stopping at u₂ without normalising.\n• Normalising with √(¼ + 1 + 1) = 3/2 (ordinary length) instead of 3/√2."
+        }
+      ],
+      "answer": "e₁ = (1/√2, 0, 0), e₂ = (−√2/6, √2/3, √2/3).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Practice Paper, 6 marks"
+    },
+    {
+      "title": "Gram–Schmidt · Sourabh P10: Gram–Schmidt under a weighted inner product",
+      "tags": [
+        "Sourabh sir",
+        "P10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "On ℝ³ use ⟨x, y⟩ = xᵀAy with A = [[3, 1, 0], [1, 2, 0], [0, 0, 1]] (symmetric positive definite). Let v₁ = [[1], [0], [1]], v₂ = [[1], [1], [0]].\n\n(a) Compute ⟨v₁, v₂⟩ and decide whether the vectors are orthogonal in this inner product and in the dot product.\n(b) Apply Gram–Schmidt (in this inner product) to obtain an orthonormal pair e₁, e₂.\n(c) Verify ⟨e₁, e₂⟩ = 0 and ⟨e₂, e₂⟩ = 1.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 10)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Gram–Schmidt where every dot product is replaced by xᵀAy."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Compute Av₁ once: it gives both ⟨v₁, v₁⟩ and ⟨v₂, v₁⟩. Subtract the shadow, then normalise with the A-norm."
+        },
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Av₁ = [[3 + 0 + 0], [1 + 0 + 0], [0 + 0 + 1]] = [[3], [1], [1]]\n⟨v₂, v₁⟩ = v₂ᵀ(Av₁) = 1·3 + 1·1 + 0·1 = 4 ⇒ not orthogonal under A.\nDot product: v₁·v₂ = 1 + 0 + 0 = 1 ⇒ not orthogonal either."
+        },
+        {
+          "label": "STEP 2 · (b) e₁",
+          "text": "u₁ = v₁; ⟨u₁, u₁⟩ = v₁ᵀ(Av₁) = 3 + 0 + 1 = 4 ⇒ ‖u₁‖ = 2\ne₁ = **(1/2)·[[1], [0], [1]]**"
+        },
+        {
+          "label": "STEP 3 · (b) e₂",
+          "text": "u₂ = v₂ − (4/4)u₁ = [[1 − 1], [1 − 0], [0 − 1]] = [[0], [1], [−1]]\nAu₂ = [[0 + 1 + 0], [0 + 2 + 0], [−1]] = [[1], [2], [−1]]\n⟨u₂, u₂⟩ = 0·1 + 1·2 + (−1)(−1) = 3 ⇒ ‖u₂‖ = √3\ne₂ = **(1/√3)·[[0], [1], [−1]]**"
+        },
+        {
+          "label": "STEP 4 · (c) Checks",
+          "text": "⟨u₂, u₁⟩ = u₂ᵀ(Av₁) = 0·3 + 1·1 + (−1)·1 = 0 ✓ ⇒ ⟨e₁, e₂⟩ = 0\n⟨e₂, e₂⟩ = ⟨u₂, u₂⟩/3 = 3/3 = 1 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) ⟨v₁, v₂⟩_{A} = 4, dot = 1: neither orthogonal. (b) e₁ = (1, 0, 1)/2, e₂ = (0, 1, −1)/√3."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Normalising with the ordinary length (√2 for both) instead of the A-norm.\n• Using the dot product (= 1) in the projection coefficient."
+        }
+      ],
+      "answer": "e₁ = (½, 0, ½), e₂ = (0, 1, −1)/√3.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's weighted Gram–Schmidt, the exact skill in Mar 2026 Q2(d)"
+    },
+    {
+      "title": "Gram–Schmidt · Sourabh P9: three vectors, orthonormal basis and coordinates",
+      "tags": [
+        "Sourabh sir",
+        "P9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let v₁ = [[1], [1], [0]], v₂ = [[1], [0], [1]], v₃ = [[0], [1], [1]], with the dot product.\n\n(a) Use Gram–Schmidt to produce an orthonormal basis e₁, e₂, e₃.\n(b) Form Q = [e₁ e₂ e₃] and state QᵀQ and |det Q|.\n(c) Find the coordinates of x = [[2], [3], [1]] in the new basis and check ‖x‖ is preserved.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 9)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Three-vector Gram–Schmidt, orthogonal matrices, and coordinates via Qᵀx."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Subtract projections one vector at a time; keep the u's unnormalised until the end (fewer roots)."
+        },
+        {
+          "label": "STEP 1 · (a) u₁",
+          "text": "u₁ = v₁ = [[1], [1], [0]], ‖u₁‖² = 2"
+        },
+        {
+          "label": "STEP 2 · (a) u₂",
+          "text": "v₂·u₁ = 1 ⇒ u₂ = v₂ − (1/2)u₁ = [[1 − ½], [0 − ½], [1]] = [[½], [−½], [1]], ‖u₂‖² = ¼ + ¼ + 1 = 3/2"
+        },
+        {
+          "label": "STEP 3 · (a) u₃",
+          "text": "v₃·u₁ = 1, v₃·u₂ = 0 − ½ + 1 = ½\nu₃ = v₃ − (1/2)u₁ − (½ ÷ 3/2)u₂ = v₃ − ½u₁ − ⅓u₂\n= [[0 − ½ − ⅙], [1 − ½ + ⅙], [1 − 0 − ⅓]] = [[−⅔], [⅔], [⅔]], ‖u₃‖² = 4/3"
+        },
+        {
+          "label": "STEP 4 · (a) Normalise",
+          "text": "e₁ = (1/√2)·[[1], [1], [0]], e₂ = (1/√6)·[[1], [−1], [2]], e₃ = (1/√3)·[[−1], [1], [1]]"
+        },
+        {
+          "label": "STEP 5 · (b)",
+          "text": "Columns orthonormal ⇒ QᵀQ = I₃ and |det Q| = 1."
+        },
+        {
+          "label": "STEP 6 · (c) Coordinates",
+          "text": "c = Qᵀx:\nc₁ = e₁·x = (2 + 3)/√2 = 5/√2\nc₂ = e₂·x = (2 − 3 + 2)/√6 = 1/√6\nc₃ = e₃·x = (−2 + 3 + 1)/√3 = 2/√3\n‖c‖² = 25/2 + 1/6 + 4/3 = 75/6 + 1/6 + 8/6 = 14 = ‖x‖² = 4 + 9 + 1 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "e₁ = (1, 1, 0)/√2, e₂ = (1, −1, 2)/√6, e₃ = (−1, 1, 1)/√3; QᵀQ = I; c = (5/√2, 1/√6, 2/√3)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Projecting v₃ onto v₂ instead of u₂.\n• Normalising too early and carrying messy roots."
+        }
+      ],
+      "answer": "e₁ = (1, 1, 0)/√2, e₂ = (1, −1, 2)/√6, e₃ = (−1, 1, 1)/√3; c = (5/√2, 1/√6, 2/√3).",
+      "priority": "optional",
+      "priorityWhy": "Three vectors: longer than any paper has asked"
+    },
+    {
+      "title": "Gram–Schmidt · Slides p. 22: the elimination route on v₁ = (3, 1), v₂ = (2, 2)",
+      "tags": [
+        "Lecture slides"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Turn the basis v₁ = [[3], [1]], v₂ = [[2], [2]] of ℝ² into an orthonormal basis\n(a) by the projection formula, and\n(b) by Gaussian elimination on [AᵀA | Aᵀ], as on the slides, where A = [v₁ v₂].\n\n(`Lecture_3.pdf` p. 22–27)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "That the slides' elimination route and the projection formula give the same orthogonal directions."
+        },
+        {
+          "label": "STEP 1 · (a) Projection formula",
+          "text": "u₁ = v₁ = [[3], [1]], ‖u₁‖² = 10\nv₂·u₁ = 6 + 2 = 8\nu₂ = v₂ − (8/10)u₁ = [[2 − 2.4], [2 − 0.8]] = [[−0.4], [1.2]]\nCheck: u₁·u₂ = −1.2 + 1.2 = 0 ✓"
+        },
+        {
+          "label": "STEP 2 · (a) Normalise",
+          "text": "e₁ = (1/√10)·[[3], [1]], e₂ = u₂/‖u₂‖ = [[−0.4], [1.2]]/√1.6 = (1/√10)·[[−1], [3]]"
+        },
+        {
+          "label": "STEP 3 · (b) The augmented matrix",
+          "text": "A = [[3, 2], [1, 2]], AᵀA = [[10, 8], [8, 8]], Aᵀ = [[3, 1], [2, 2]]\n[AᵀA | Aᵀ] = [[10, 8 | 3, 1], [8, 8 | 2, 2]]"
+        },
+        {
+          "label": "STEP 4 · (b) Eliminate",
+          "text": "R₁ ← R₁/10: [1, 0.8 | 0.3, 0.1]\nR₂ ← R₂ − 8R₁: [0, 1.6 | −0.4, 1.2]\nR₂ ← R₂/1.6: [0, 1 | −0.25, 0.75]\nRight-hand rows: (0.3, 0.1) ∥ (3, 1) and (−0.25, 0.75) ∥ (−1, 3): the same directions as (a) ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "e₁ = (3, 1)/√10, e₂ = (−1, 3)/√10, by either route."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• In an exam, the projection formula is shorter; use elimination only if asked."
+        }
+      ],
+      "answer": "e₁ = (3, 1)/√10, e₂ = (−1, 3)/√10.",
+      "priority": "optional",
+      "priorityWhy": "The slides' own example; the projection route is what papers expect"
+    },
+    {
+      "title": "Norms · 2022 makeup Q3(1)(i): is Σ|xᵢ − yᵢ| a distance? (2 marks)",
+      "tags": [
+        "Past paper",
+        "2022"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let x ∈ ℝⁿ and y ∈ ℝⁿ. Consider the function\nd(x, y) = Σᵢ₌₁ⁿ |xᵢ − yᵢ|\n\nProve or disprove that d(x, y) is a valid distance function by verifying all the properties. [2 marks]\n\n(Exam hall: [2022 makeup paper](#/sem1/aiml-zc416/p-es-mkp-2022/worked/3))"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The three metric properties (slides p. 10), proved for general vectors."
+        },
+        {
+          "label": "STEP 1 · Non-negative, zero only when x = y  [0.5M]",
+          "text": "Each |xᵢ − yᵢ| ≥ 0, so d(x, y) ≥ 0.\nd(x, y) = 0 ⇔ every |xᵢ − yᵢ| = 0 ⇔ xᵢ = yᵢ for all i ⇔ x = y."
+        },
+        {
+          "label": "STEP 2 · Symmetric  [0.5M]",
+          "text": "|xᵢ − yᵢ| = |yᵢ − xᵢ| for every i ⇒ d(x, y) = d(y, x)."
+        },
+        {
+          "label": "STEP 3 · Triangle inequality  [1M]",
+          "text": "For each i, by the triangle inequality for real numbers:\n|xᵢ − yᵢ| = |(xᵢ − zᵢ) + (zᵢ − yᵢ)| ≤ |xᵢ − zᵢ| + |zᵢ − yᵢ|\nAdd over i = 1, …, n:\nd(x, y) ≤ d(x, z) + d(z, y)"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "All three properties hold ⇒ d is a distance (the Manhattan distance, d(x, y) = ‖x − y‖₁)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Checking with one numerical example instead of general vectors.\n• Forgetting the 'd = 0 only when x = y' half of property 1."
+        }
+      ],
+      "answer": "Yes: non-negative (zero iff x = y), symmetric, triangle inequality ⇒ a distance.",
+      "priority": "must",
+      "priorityWhy": "Asked in a recent end-sem paper (2022 makeup); cheap 2 marks"
+    },
+    {
+      "title": "Orthogonal · Jan 2025 mid-sem Q4: is I − 2vvᵀ orthogonal? (5 marks)",
+      "tags": [
+        "Mid-sem",
+        "Jan 2025"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let v, w ∈ ℝⁿˣ¹ be two non-zero vectors and Iₙ the identity matrix.\n\n(a) Consider B = Iₙ − 2(vvᵀ). Prove or disprove whether B is an orthogonal matrix for any v. Also prove/disprove whether B is a symmetric matrix for any v. [1.5 Marks]\n(b) Assume the Euclidean norm of w is 1. Consider C = Iₙ − 2(wwᵀ). Prove or disprove whether C is an orthogonal matrix. [1.5 Marks]\n(c) Show that when the Euclidean norm of v is 1, the rank of Iₙ − vvᵀ is less than n. [2 Marks]\n\n(Mid-sem, Jan 2025 regular, AIML)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The definition of an orthogonal matrix (QᵀQ = I, slides p. 17) applied to the reflection I − 2wwᵀ."
+        },
+        {
+          "label": "STEP 1 · (a) Symmetric",
+          "text": "Bᵀ = Iₙᵀ − 2(vvᵀ)ᵀ = Iₙ − 2(vᵀ)ᵀvᵀ = Iₙ − 2vvᵀ = B ⇒ **symmetric for every v**."
+        },
+        {
+          "label": "STEP 2 · (a) Orthogonal?",
+          "text": "BᵀB = (I − 2vvᵀ)(I − 2vvᵀ) = I − 4vvᵀ + 4v(vᵀv)vᵀ = I + 4(vᵀv − 1)vvᵀ\nThis is I only when vᵀv = 1. Counter-example: v = [[2], [0]]: vᵀv = 4, BᵀB = I + 12vvᵀ ≠ I.\n⇒ **not orthogonal for every v.**\n(The printed key writes I − (vᵀv − 1)(4vvᵀ): a sign slip, same conclusion.)"
+        },
+        {
+          "label": "STEP 3 · (b) Unit w",
+          "text": "CᵀC = I + 4(wᵀw − 1)wwᵀ = I + 4(1 − 1)wwᵀ = I, and C is symmetric so CCᵀ = I too ⇒ **C is orthogonal** (a reflection)."
+        },
+        {
+          "label": "STEP 4 · (c) Rank",
+          "text": "(Iₙ − vvᵀ)v = v − v(vᵀv) = v − v = 0 (since vᵀv = 1)\nv ≠ 0 is in the null space ⇒ nullity ≥ 1 ⇒ rank ≤ n − 1 < n (rank–nullity)."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) symmetric always; orthogonal only if ‖v‖ = 1. (b) orthogonal. (c) v is in the null space ⇒ rank < n."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Claiming B is orthogonal without using ‖v‖ = 1; part (b) exists to show it is needed."
+        }
+      ],
+      "answer": "(a) symmetric always, orthogonal only when ‖v‖ = 1; (b) orthogonal; (c) (I − vvᵀ)v = 0 ⇒ rank < n.",
+      "priority": "optional",
+      "priorityWhy": "Mid-sem theory; orthogonal matrices"
+    }
+  ],
+  "families": [
+    {
+      "id": "ip",
+      "label": "Inner product",
+      "icon": "⟨⟩",
+      "title": "Type 2 · Inner product from a matrix",
+      "lead": "Symmetric + positive definite ⇔ xᵀAy is an inner product.",
+      "problems": [
+        "Inner product ·"
+      ],
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "A = Aᵀ  and  D₁, D₂, … > 0  ⇒  ⟨x, y⟩ = xᵀAy is an inner product",
+          "caption": "slides p. 5; leading minors from Lecture 4"
+        }
+      ]
+    },
+    {
+      "id": "geom",
+      "label": "Length & angle",
+      "icon": "∠",
+      "title": "Type 3 · Length, distance, angle, orthogonality",
+      "lead": "Every formula uses xᵀAy: compute Ay once.",
+      "problems": [
+        "Length & angle ·"
+      ],
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "‖x‖ = √(xᵀAx);  d(x, y) = ‖x − y‖;  cos ω = xᵀAy / (‖x‖‖y‖);  x ⊥ y ⇔ xᵀAy = 0",
+          "caption": "slides p. 7–16"
+        }
+      ]
+    },
+    {
+      "id": "gs",
+      "label": "Gram–Schmidt",
+      "icon": "⊥",
+      "title": "Type 4 · Gram–Schmidt and orthonormal bases",
+      "lead": "Subtract the shadow, then normalise, all in the given inner product.",
+      "problems": [
+        "Gram–Schmidt ·"
+      ],
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "u₂ = v₂ − (⟨v₂, u₁⟩/⟨u₁, u₁⟩)u₁;   eᵢ = uᵢ/√⟨uᵢ, uᵢ⟩",
+          "caption": "Companion §6"
+        }
+      ]
+    },
+    {
+      "id": "norm",
+      "label": "Norms",
+      "icon": "‖‖",
+      "title": "Type 1 · Norms and distances",
+      "lead": "Check all three properties; disprove with one counter-example.",
+      "problems": [
+        "Norms ·"
+      ],
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "d(x, y) ≥ 0 (= 0 ⇔ x = y);  d(x, y) = d(y, x);  d(x, z) ≤ d(x, y) + d(y, z)",
+          "caption": "slides p. 10"
+        }
+      ]
+    },
+    {
+      "id": "theory",
+      "label": "Orthogonal",
+      "icon": "Q",
+      "title": "Orthogonal matrices (theory)",
+      "lead": "QᵀQ = I: lengths and angles are kept.",
+      "problems": [
+        "Orthogonal ·"
+      ],
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "QᵀQ = I = QQᵀ;   ‖Qx‖ = ‖x‖",
+          "caption": "slides p. 17–19"
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "tag": "Theorem",
+      "front": "When is ⟨x, y⟩ = xᵀAy an inner product?",
+      "back": "Exactly when A is symmetric and positive definite (slides p. 5)"
+    },
+    {
+      "tag": "Test",
+      "front": "Quickest test that a symmetric A is positive definite",
+      "back": "All leading principal minors D₁, D₂, … > 0 (Sylvester)"
+    },
+    {
+      "tag": "Definition",
+      "front": "The three properties of an inner product",
+      "back": "Bilinear, symmetric, positive definite (⟨x, x⟩ > 0 for x ≠ 0)"
+    },
+    {
+      "tag": "Formula",
+      "front": "Length and distance in ⟨·,·⟩_{A}",
+      "back": "‖x‖ = √(xᵀAx);  d(x, y) = √((x − y)ᵀA(x − y))"
+    },
+    {
+      "tag": "Formula",
+      "front": "Angle between x and y",
+      "back": "cos ω = ⟨x, y⟩ / (‖x‖ ‖y‖), ω ∈ [0, π]"
+    },
+    {
+      "tag": "Formula",
+      "front": "Gram–Schmidt step for v₂",
+      "back": "u₂ = v₂ − (⟨v₂, u₁⟩/⟨u₁, u₁⟩) u₁, then e₂ = u₂/‖u₂‖"
+    },
+    {
+      "tag": "Trap",
+      "front": "Positive diagonal ⇒ positive definite?",
+      "back": "No: [[1, 2], [2, 1]] has D₂ = −3"
+    },
+    {
+      "tag": "Trap",
+      "front": "Can vectors be ⊥ in one inner product and not another?",
+      "back": "Yes: (1, 1) and (−1, 1) are ⊥ for the dot product, but ⟨x, y⟩ = −1 under diag(2, 1)"
+    },
+    {
+      "tag": "Definition",
+      "front": "The three properties of a distance d",
+      "back": "d ≥ 0 and d = 0 ⇔ x = y; d(x, y) = d(y, x); d(x, z) ≤ d(x, y) + d(y, z)"
+    },
+    {
+      "tag": "Fact",
+      "front": "Is the Manhattan norm ‖x‖₁ induced by an inner product?",
+      "back": "No (slides p. 7); only norms like √⟨x, x⟩ are"
+    },
+    {
+      "tag": "Definition",
+      "front": "Orthogonal matrix Q",
+      "back": "Orthonormal columns: QᵀQ = I = QQᵀ, Qᵀ = Q⁻¹; keeps lengths and angles"
+    },
+    {
+      "tag": "Trick",
+      "front": "Saurabh sir's speed trick for ⟨x, y⟩_{A}",
+      "back": "Compute Ay once, then ⟨x, y⟩ = x · (Ay)"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "numeric",
+      "q": "A = [[3, 1], [1, 3]]. Leading minor D₂?",
+      "answer": 8,
+      "tolerance": 0,
+      "explain": "3·3 − 1·1 = 8 > 0, so A is positive definite.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "A = [[3, −1], [−1, 1]], w = (−1, −2). ‖w‖² in ⟨·,·⟩_{A}?",
+      "answer": 3,
+      "tolerance": 0,
+      "explain": "Aw = (−1, −1); wᵀAw = 1 + 2 = 3 (Dec 2025 mid-sem).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Under A = [[2, 1], [1, 2]], angle between (1, 0) and (0, 1) in degrees?",
+      "answer": 60,
+      "tolerance": 0.5,
+      "explain": "⟨x, y⟩ = 1, both lengths √2, cos = ½.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "2022 regular: largest ρ ≥ 0 for which [[1, 0, ρ], [0, 1, ρ], [ρ, ρ, 1]] is PD is below what value? (2 decimals)",
+      "answer": 0.71,
+      "tolerance": 0.01,
+      "explain": "det = 1 − 2ρ² > 0 ⇒ |ρ| < 1/√2 ≈ 0.707.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Mar 2026 Q2: ⟨v₁, v₁⟩ for v₁ = (1, 2, −1), A = [[3, 1, 0], [1, 1, 0], [0, 0, 2]]?",
+      "answer": 13,
+      "tolerance": 0,
+      "explain": "Av₁ = (5, 3, −2); 5 + 6 + 2 = 13.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Which matrix gives an inner product xᵀMy on ℝ²?",
+      "options": [
+        "[[1, 2], [2, 1]]",
+        "[[2, 1], [1, 3]]",
+        "[[1, 1], [0, 1]]",
+        "[[1, 0], [0, −1]]"
+      ],
+      "answer": 1,
+      "explain": "[[2, 1], [1, 3]] is symmetric with D₁ = 2, D₂ = 5. The others: D₂ < 0, not symmetric, indefinite.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "In Gram–Schmidt with ⟨x, y⟩ = xᵀAy, how do you normalise u?",
+      "options": [
+        "Divide by √(uᵀu)",
+        "Divide by √(uᵀAu)",
+        "Divide by uᵀAu",
+        "No need to normalise"
+      ],
+      "answer": 1,
+      "explain": "The length must come from the same inner product: ‖u‖ = √⟨u, u⟩ = √(uᵀAu).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "d(x, y) = Σ|xᵢ − yᵢ| is…",
+      "options": [
+        "not a distance (fails symmetry)",
+        "a distance",
+        "not a distance (fails the triangle inequality)",
+        "an inner product"
+      ],
+      "answer": 1,
+      "explain": "All three metric properties hold: it is the Manhattan distance ‖x − y‖₁.",
+      "set": "Concepts"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Norm",
+      "formula": "‖λx‖ = |λ|‖x‖;  ‖x + y‖ ≤ ‖x‖ + ‖y‖;  ‖x‖ = 0 ⇔ x = 0",
+      "note": "p. 2"
+    },
+    {
+      "name": "Inner product from A",
+      "formula": "⟨x, y⟩ = xᵀAy, A symmetric positive definite",
+      "note": "p. 5"
+    },
+    {
+      "name": "Positive definite test",
+      "formula": "Leading minors D₁, D₂, … > 0 (or all λ > 0)",
+      "note": "Lecture 4"
+    },
+    {
+      "name": "Induced norm, distance",
+      "formula": "‖x‖ = √⟨x, x⟩;  d(x, y) = ‖x − y‖",
+      "note": "p. 7, 9"
+    },
+    {
+      "name": "Cauchy–Schwarz",
+      "formula": "|⟨x, y⟩| ≤ ‖x‖‖y‖",
+      "note": "p. 7–8"
+    },
+    {
+      "name": "Angle, orthogonality",
+      "formula": "cos ω = ⟨x, y⟩/(‖x‖‖y‖);  x ⊥ y ⇔ ⟨x, y⟩ = 0",
+      "note": "p. 11–14"
+    },
+    {
+      "name": "Orthogonal matrix",
+      "formula": "QᵀQ = I = QQᵀ;  ‖Qx‖ = ‖x‖",
+      "note": "p. 17–19"
+    },
+    {
+      "name": "Gram–Schmidt",
+      "formula": "uₖ = vₖ − Σⱼ<ₖ (⟨vₖ, uⱼ⟩/⟨uⱼ, uⱼ⟩)uⱼ;  eₖ = uₖ/‖uₖ‖",
+      "note": "p. 20–22, Companion §6"
+    }
+  ],
+  "readme": {
+    "summary": "**p. N** = page of `Lecture_3.pdf` (28 pages). **⟨x, y⟩_{A}** = the inner product xᵀAy. Lines marked *Optional check* verify an answer and earn no marks.",
+    "sections": [
+      {
+        "title": "Symbols",
+        "head": [
+          "Here",
+          "Also written as",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "⟨x, y⟩_{A}",
+            "xᵀAy, ⟨X, Y⟩, op(x, y)",
+            "the inner product given by the matrix A"
+          ],
+          [
+            "‖x‖_{A}",
+            "‖x‖",
+            "length in that inner product, √(xᵀAx)"
+          ],
+          [
+            "Dₖ",
+            "leading principal minor",
+            "determinant of the top-left k × k block"
+          ],
+          [
+            "uₖ, eₖ",
+            "",
+            "Gram–Schmidt: orthogonal vectors, then normalised ones"
+          ],
+          [
+            "SPD",
+            "",
+            "symmetric positive definite"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -114,6 +114,574 @@
           ]
         },
         {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "2023 Q2A: φ(x) = x mod 2 turns + − + − into two levels",
+            "height": 240,
+            "xlim": [
+              6.3,
+              10.7
+            ],
+            "ylim": [
+              -1.3,
+              1.7
+            ],
+            "xlabel": "x",
+            "ylabel": "φ(x)",
+            "caption": "Bottom row: the original points 7, 8, 9, 10 alternate, so no threshold on x works. Lifted to φ(x) = x mod 2, the odd (+1) points go to 1 and the even (−1) points to 0, and φ = 0.5 separates them.",
+            "series": [
+              {
+                "points": [
+                  [
+                    7,
+                    -0.9
+                  ],
+                  [
+                    7,
+                    1
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2,
+                "dash": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    8,
+                    -0.9
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2,
+                "dash": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    9,
+                    -0.9
+                  ],
+                  [
+                    9,
+                    1
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2,
+                "dash": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    10,
+                    -0.9
+                  ],
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2,
+                "dash": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    7,
+                    -0.9
+                  ],
+                  [
+                    9,
+                    -0.9
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    8,
+                    -0.9
+                  ],
+                  [
+                    10,
+                    -0.9
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    7,
+                    1
+                  ],
+                  [
+                    9,
+                    1
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    8,
+                    0
+                  ],
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    -53.7,
+                    0.5
+                  ],
+                  [
+                    70.7,
+                    0.5
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    6.4,
+                    0.7
+                  ]
+                ],
+                "kind": "text",
+                "text": "φ = 0.5",
+                "color": "blue",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    6.4,
+                    -0.55
+                  ]
+                ],
+                "kind": "text",
+                "text": "original x",
+                "color": "white",
+                "dx": 0
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Practice Paper Q7: the kernel SVM is f(x) = ½x² − 1",
+            "height": 260,
+            "xlim": [
+              -3.3,
+              3.3
+            ],
+            "ylim": [
+              -1.6,
+              4.2
+            ],
+            "xlabel": "x",
+            "ylabel": "f(x)",
+            "caption": "Training points: x = −2 and 2 (+1) give f = 1, x = 0 (−1) gives f = −1: all three sit exactly on f = ±1, so all are support vectors. f = 0 at x = ±√2 ≈ ±1.41: inside → −1, outside → +1. Test points: f(1) = −0.5 → −1, f(−3) = 3.5 → +1.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -3.3,
+                    0
+                  ],
+                  [
+                    3.3,
+                    0
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.4
+              },
+              {
+                "points": [
+                  [
+                    -1.4142,
+                    -1.6
+                  ],
+                  [
+                    -1.4142,
+                    4.2
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.4142,
+                    -1.6
+                  ],
+                  [
+                    1.4142,
+                    4.2
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "fx": "0.5*x*x - 1",
+                "domain": [
+                  -3.2,
+                  3.2
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.6
+              },
+              {
+                "points": [
+                  [
+                    -2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    -0.5
+                  ],
+                  [
+                    -3,
+                    3.5
+                  ]
+                ],
+                "kind": "dots",
+                "color": "orange",
+                "radius": 5
+              },
+              {
+                "points": [
+                  [
+                    -1.3,
+                    3.6
+                  ]
+                ],
+                "kind": "text",
+                "text": "−√2",
+                "color": "white",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    1.5,
+                    3.6
+                  ]
+                ],
+                "kind": "text",
+                "text": "+√2",
+                "color": "white",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    -0.5
+                  ]
+                ],
+                "kind": "text",
+                "text": "test x = 1",
+                "color": "orange",
+                "dx": -10,
+                "dy": 14,
+                "align": "right"
+              },
+              {
+                "points": [
+                  [
+                    -3,
+                    3.5
+                  ]
+                ],
+                "kind": "text",
+                "text": "test x = −3",
+                "color": "orange",
+                "dx": 10
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "2023 DS regular Q3B: XOR, boundary x₁x₂ = 0",
+            "height": 280,
+            "xlim": [
+              -3.4,
+              3.4
+            ],
+            "ylim": [
+              -3.4,
+              3.4
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "+1 points (2, 2), (−2, −2) and −1 points (2, −2), (−2, 2) sit on opposite diagonals: no straight line separates them. The kernel (4 + xᵀz)² contains the product x₁x₂; the SVM ends at the boundary x₁x₂ = 0 (the two axes): x₁x₂ > 0 → +1, x₁x₂ < 0 → −1.",
+            "series": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3.4,
+                    0
+                  ],
+                  [
+                    3.4,
+                    3.4
+                  ],
+                  [
+                    0,
+                    3.4
+                  ]
+                ],
+                "kind": "fill",
+                "color": "yellow",
+                "alpha": 0.12
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    -3.4,
+                    0
+                  ],
+                  [
+                    -3.4,
+                    -3.4
+                  ],
+                  [
+                    0,
+                    -3.4
+                  ]
+                ],
+                "kind": "fill",
+                "color": "yellow",
+                "alpha": 0.12
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3.4,
+                    0
+                  ],
+                  [
+                    3.4,
+                    -3.4
+                  ],
+                  [
+                    0,
+                    -3.4
+                  ]
+                ],
+                "kind": "fill",
+                "color": "pink",
+                "alpha": 0.12
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    -3.4,
+                    0
+                  ],
+                  [
+                    -3.4,
+                    3.4
+                  ],
+                  [
+                    0,
+                    3.4
+                  ]
+                ],
+                "kind": "fill",
+                "color": "pink",
+                "alpha": 0.12
+              },
+              {
+                "points": [
+                  [
+                    -3.4,
+                    0
+                  ],
+                  [
+                    3.4,
+                    0
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    -3.4
+                  ],
+                  [
+                    0,
+                    3.4
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    -2,
+                    -2
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    -2
+                  ],
+                  [
+                    -2,
+                    2
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    0.6,
+                    2.9
+                  ]
+                ],
+                "kind": "text",
+                "text": "x₁x₂ > 0: +1",
+                "color": "yellow",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    0.6,
+                    -2.9
+                  ]
+                ],
+                "kind": "text",
+                "text": "x₁x₂ < 0: −1",
+                "color": "pink",
+                "dx": 0
+              }
+            ]
+          }
+        },
+        {
           "type": "h",
           "text": "Fastest path (about 60 min)"
         },
@@ -138,7 +706,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Positive class: (7, 0), (9, 0). Negative class: (8, 0), (10, 0). Use the kernel trick: find a suitable φ(x) and the decision boundary."
+          "text": "Consider the data:\nPositive class: {(7, 0), (9, 0)}\nNegative class: {(8, 0), (10, 0)}\n\nUse the kernel trick in SVM: find a suitable feature transformation φ(x), and find the decision boundary. [5 marks]"
         }
       ],
       "steps": [
@@ -173,7 +741,41 @@
       "problem": [
         {
           "type": "p",
-          "text": "(2, 2) +, (−2, −2) +, (2, −2) −, (−2, 2) −. (i) Is it linearly separable? [1M] (ii) Derive a suitable kernel matrix. [1.5M] (iii) Derive the SVM decision boundary. [2.5M]"
+          "text": "Consider the following dataset:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "X₁",
+            "X₂",
+            "Y"
+          ],
+          "rows": [
+            [
+              "2",
+              "2",
+              "Positive class"
+            ],
+            [
+              "−2",
+              "−2",
+              "Positive class"
+            ],
+            [
+              "2",
+              "−2",
+              "Negative class"
+            ],
+            [
+              "−2",
+              "2",
+              "Negative class"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(i) Is the dataset linearly separable? [1 mark]\n(ii) Derive the appropriate kernel matrix for this problem. [1.5 marks]\n(iii) Derive the decision boundary using SVM. [2.5 marks]"
         }
       ],
       "steps": [
@@ -208,7 +810,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "x = −2 (+1), x = 0 (−1), x = 2 (+1); K(x, z) = (xz + 1)². (a) Kernel matrix. [1M] (b) With α₁ = α₃ = a, use Σαᵢyᵢ = 0 and yᵢf(xᵢ) = 1 to find a, α₂ and b. [2M] (c) Show f(x) = ½x² − 1 and give the thresholds. [1M] (d) Classify x = 1 and x = −3. [1M]"
+          "text": "One-dimensional data:\nx = −2 (+1),  x = 0 (−1),  x = 2 (+1)\nKernel K(x, z) = (xz + 1)².\n\n(a) Compute the kernel matrix. [1M]\n(b) Taking α₁ = α₃ = a, use Σ αᵢyᵢ = 0 and yᵢf(xᵢ) = 1 at all three points to find a, α₂ and b. [2M]\n(c) Show f(x) = ½x² − 1 and give the decision thresholds. [1M]\n(d) Classify x = 1 and x = −3. [1M]\n\n(Saurabh sir's `MFML_ZC416_Practice_Paper.pdf`, Q.7)"
         }
       ],
       "steps": [

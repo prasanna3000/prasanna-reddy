@@ -78,7 +78,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = [[3, 1, 0], [1, 3, 0], [0, 0, 4]]. (a) All eigenvalues and eigenvectors. [5M] (b) Diagonal D and invertible P with AP = PD. [2M] (c) Singular values of the given upper-triangular B, where BᵀB = A. [1M]"
+          "text": "Consider the matrix\nA = [[3, 1, 0], [1, 3, 0], [0, 0, 4]]\n\n(a) Find all eigenvalues and eigenvectors of A. [5M]\n(b) Using (a), find a diagonal matrix D and an invertible matrix P such that AP = PD. [2M]\n(c) Find the singular values of the matrix\nB = [[√3, 1/√3, 0], [0, √(8/3), 0], [0, 0, 2]]. [1M]"
         }
       ],
       "steps": [
@@ -100,7 +100,7 @@
         },
         {
           "label": "(c)",
-          "text": "BᵀB = A, so the singular values of B are √(eigenvalues of A) = **√2, 2, 2** [1M]."
+          "text": "B is given (upper-triangular). BᵀB: (1, 1) = 3, (1, 2) = √3·(1/√3) = 1, (2, 2) = 1/3 + 8/3 = 3, (3, 3) = 4 ⇒ BᵀB = A.\nSingular values of B = √(eigenvalues of BᵀB) = √(eigenvalues of A) = **√2, 2, 2** [1M]. Step by step: [Lecture 5](#/sem1/aiml-zc416/ch05/f-eigen/1)."
         }
       ],
       "answer": "λ = 2 (1, −1, 0); λ = 4 (1, 1, 0), (0, 0, 1); D = diag(2, 4, 4); singular values √2, 2, 2.",
@@ -116,7 +116,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "v₁ = (−3, 1, 0, −1), v₂ = (0, 2, 3, 4), v₃ = (0, 1, 0, 0), v₄ = (−6, 3, −3, −3). (a) Dependent or independent? [3M] (b) Prove U = span{v₁, …, v₄} is a subspace; basis and dimension. [3M] (c) Rank and determinant of B = [v₁ v₂ v₃ v₄]. [2M]"
+          "text": "Let\nv₁ = [[−3], [1], [0], [−1]],  v₂ = [[0], [2], [3], [4]],  v₃ = [[0], [1], [0], [0]],  v₄ = [[−6], [3], [−3], [−3]]\n\n(a) Determine whether the vectors v₁, v₂, v₃, v₄ are linearly dependent or linearly independent in ℝ⁴. Justify your answer. [3M]\n(b) Prove that U = span{v₁, v₂, v₃, v₄} is a subspace of ℝ⁴. Also find a basis and dimension of U. [3M]\n(c) What is the rank of the matrix\nB = [[−3, 0, 0, −6], [1, 2, 1, 3], [0, 3, 0, −3], [−1, 4, 0, −3]]?\nJustify your answer. Also find the determinant of B. [2M]"
         }
       ],
       "steps": [
@@ -158,7 +158,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = [[3, 1], [1, 3]], ⟨u, v⟩ = uᵀAv. Cost C(x, y) = 2‖(x, y)‖² in this norm; region R: x + y − 1 ≥ 0, x + y − 3 ≤ 0. (a) Properties A needs, proved. [2M] (b) Formulate the problem. [1M] (c) Lagrangian and dual. [2M] (d) Verify KKT at (x, y, λ₁, λ₂) = (½, ½, 8, 0). [3M]"
+          "text": "Let A = [[3, 1], [1, 3]]. An inner product on ℝ² is defined by ⟨u, v⟩ = uᵀAv, for u, v ∈ ℝ². The norm induced by this inner product is ‖x‖ = √⟨x, x⟩.\n\nA signal tower is located at the origin (0, 0). The cost of placing a receiver at a point (x, y) ∈ ℝ² is\nC(x, y) = 2‖(x, y)‖²\nThe receiver must be placed in the region\nR = {(x, y) ∈ ℝ² : x + y − 1 ≥ 0, x + y − 3 ≤ 0}\n\n(a) State and prove the necessary properties of the matrix A such that ⟨u, v⟩ = uᵀAv defines an inner product on ℝ². [2M]\n(b) Formulate the constrained optimization problem to determine the point in the region R at which the cost function C(x, y) is minimized. [1M]\n(c) Let λ₁ ≥ 0 and λ₂ ≥ 0 be the Lagrange multipliers corresponding to the constraints x + y − 1 ≥ 0 and x + y − 3 ≤ 0 respectively. Formulate the Lagrangian function and hence write the corresponding Lagrangian dual problem. [2M]\n(d) Verify that the Karush–Kuhn–Tucker (KKT) conditions are satisfied at (x, y, λ₁, λ₂) = (½, ½, 8, 0). [3M]"
         }
       ],
       "steps": [
@@ -204,7 +204,28 @@
       "problem": [
         {
           "type": "p",
-          "text": "Data (x, y): (5, 3), (6, 5); ŷ = w₀ + w₁x; J = ½Σ(ŷᵢ − yᵢ)². (a) J explicitly, its Hessian, and prove J convex. [3M] (b) ∇J. [1M] (c) From (0, 0), two GD iterations with ηₜ = η₀/(1 + kt), η₀ = 0.1, k = 0.4, t = 1, 2. [4M]"
+          "text": "A retail shop wants to predict their sales corresponding to the money they spent on advertisement using the following data. A linear regression model with bias is assumed:\nŷᵢ = w₀ + w₁xᵢ"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Money spent for advertisement in ten thousands (x)",
+            "Sales in lacs (y)"
+          ],
+          "rows": [
+            [
+              "5",
+              "3"
+            ],
+            [
+              "6",
+              "5"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The model parameters are learned by minimizing the Squared Error loss function\nJ(w₀, w₁) = ½ Σᵢ₌₁² (ŷᵢ − yᵢ)²\nusing gradient descent.\n\n(a) Formulate the Squared Error loss function J(w₀, w₁) explicitly for the given dataset. Compute the Hessian matrix of J with respect to w₀ and w₁, and use it to prove that J is a convex function of the parameters (w₀, w₁). [3M]\n(b) Compute the gradient of the Squared Error loss function: ∇J. [1M]\n(c) Taking the initial parameter values w₀ = 0, w₁ = 0, perform two iterations of gradient descent using the inverse decaying learning rate schedule with initial learning rate η₀ = 0.1, k = 0.4, where t = 1, 2, … denote the iteration index. Show the updated parameter values after each iteration. [4M]\n\n[8 marks in total]"
         }
       ],
       "steps": [
@@ -246,7 +267,46 @@
       "problem": [
         {
           "type": "p",
-          "text": "X1 (2, 2) +1, X2 (4, 4) +1, X3 (2, 0) −1, X4 (4, 0) −1. (a) Hard-margin primal. [2M] (b) Show x₂ = 1 separates. [2M] (c) Show x₂ − x₁ = −1 separates. [2M] (d) Margin of each; which is better? [2M]"
+          "text": "Consider the following training data set in ℝ²."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "x₁",
+            "x₂",
+            "Class y"
+          ],
+          "rows": [
+            [
+              "X₁",
+              "2",
+              "2",
+              "+1"
+            ],
+            [
+              "X₂",
+              "4",
+              "4",
+              "+1"
+            ],
+            [
+              "X₃",
+              "2",
+              "0",
+              "−1"
+            ],
+            [
+              "X₄",
+              "4",
+              "0",
+              "−1"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(a) Let w = (w₁, w₂)ᵀ ∈ ℝ² denote the weight vector and b ∈ ℝ the bias term. Formulate the hard-margin Support Vector Machine (SVM) primal optimization problem for the given dataset. [2M]\n(b) Show that the line x₂ = 1 is a separating hyperplane for the given data. [2M]\n(c) Show that the line x₂ − x₁ = −1 is a separating hyperplane for the given data. [2M]\n(d) Compute the margin of each hyperplane obtained in parts (b) and (c). Determine which hyperplane provides the larger margin and justify your answer. [2M]"
         }
       ],
       "steps": [

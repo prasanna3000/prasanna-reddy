@@ -83,7 +83,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(A) f(x, y) = 3x² + 2y², GD with momentum β, α = 0.5, start (2, 4), (x₃, y₃) = (−7.36, 1.12). Find β. [4M]  (B) A = [[4, 2, 6], [2, 17, 7], [6, 7, 35]]. (i) Lower-triangular L with A = LLᵀ. (ii) All eigenvalues of L. [3M]  (C) f(x, y) = x² + βy², β > 0, start (1, 1). (i) Closed form for the optimal first step α. (ii) If α = 0.5, find β. [3M]"
+          "text": "Answer the following questions with justifications.\n\n**(A)** Consider\nf(x, y) = 3x² + 2y²\nWe use gradient descent with a momentum term to find the minimum of f. Let the momentum (friction) parameter be β. Find β, given:\n(i) the initial point is [[x₀], [y₀]] = [[2], [4]];\n(ii) the iterate after 3 iterations is [[x₃], [y₃]] = [[−7.36], [1.12]];\n(iii) a fixed step size α = 0.5 is used for all iterations.\n(4 marks)\n\n**(B)** Consider the positive definite matrix\nA = [[4, 2, 6], [2, 17, 7], [6, 7, 35]]\n(i) Calculate a lower triangular matrix L such that A = LLᵀ.\n(ii) Calculate all the eigenvalues of L derived in (i).\n(3 marks)\n\n**(C)** Consider the quadratic function\nf(x, y) = x² + βy²\nwhere β > 0 is an unknown constant. We minimise f using gradient descent.\n(i) Derive a closed-form expression (involving β) for the optimal step size α for the first iteration of gradient descent, if the initial point is [[x₀], [y₀]] = [[1], [1]].\n(ii) If the optimal step size is α = 0.5, derive the value of β using the formula from (i).\n(3 marks)"
         }
       ],
       "steps": [
@@ -142,7 +142,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(A) Positive class {(7, 0), (9, 0)}, negative class {(8, 0), (10, 0)}. Using the kernel trick, find a suitable φ(x) and the decision boundary. [5M]  (B) X = [(4, −3), (0, 1)], φ(x) = [x₁, x₂, ‖x‖]ᵀ. Compute the kernel matrix K. [3M]  (C) Hinge loss of (y, y′) = (0.5, 1) and (1, −1); which sample is misclassified? [2M]"
+          "text": "Answer the following questions with justifications.\n\n**(A)** Consider the data:\nPositive class: {(7, 0), (9, 0)}\nNegative class: {(8, 0), (10, 0)}\n\nUse the kernel trick in SVM: find a suitable feature transformation φ(x), and find the decision boundary. [5 marks]\n\n**(B)** For the data set\nX = [(4, −3), (0, 1)]\nand the feature transformation\nφ(x) = [x₁, x₂, ‖x‖]ᵀ,\ncompute the Kernel matrix K. [3 marks]\n\n**(C)** For each of the following data samples, find the hinge loss. Also indicate which is the misclassified sample. [2 marks]\n| y | y′ |\n| 0.5 | 1 |\n| 1 | −1 |\n(y′ is the prediction.)"
         }
       ],
       "steps": [
@@ -184,7 +184,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(A) Ax = b, A is m × m with rows Rᵢᵀ, and every Rᵢ is orthogonal to x. (i) Find b. [1M] (ii) S = {x : Rᵢ ⊥ x for all i}: prove S is a subspace. [2M] (iii) If rank A = m, find S and its dimension. [1M]  (B) σ(z) = (1 + e^{−z})^{−1}. (i) Prove σ′ = σ(1 − σ). [1M] (ii) For f(x, y) = α ln(1/σ(x + βy)) + (1 − α) ln(1/(1 − σ(x + βy))), prove f = (1 − α)(x + βy) − ln σ(x + βy). [2M] (iii) Prove ∂f/∂x = σ(x + βy) − α and ∂f/∂y = β(σ(x + βy) − α). [2M] (iv) Degree-1 Taylor polynomial of f at (0, 0). [1M]"
+          "text": "Answer the following questions with justifications.\n\n**(A)** Consider a system of equations Ax = b, where A is m × m. Let Rᵢ ∈ ℝᵐ (i = 1, …, m) be such that Rᵢᵀ is the i-th row of A. Each Rᵢ is orthogonal to x with respect to the standard inner product.\n(i) Find b. (1 mark)\n(ii) Let S = {x ∈ ℝᵐ | Rᵢ is orthogonal to x for all i = 1, …, m}, with the standard inner product. Prove that S is a subspace of ℝᵐ. (2 marks)\n(iii) If rank(A) = m, find the dimension of S and S. (1 mark)\n\n**(B)** Let σ(z) = (1 + e^{−z})^{−1}.\n(i) Prove dσ/dz = σ(z)(1 − σ(z)). (1 mark)\n(ii) If\nf(x, y) = α ln(1/σ(x + βy)) + (1 − α) ln(1/(1 − σ(x + βy)))\nprove f(x, y) = (1 − α)(x + βy) − ln σ(x + βy). (2 marks)\n(iii) Prove that ∂f/∂x = −α + σ(x + βy) and ∂f/∂y = β(−α + σ(x + βy)). (2 marks)\n(iv) Compute the Taylor polynomial of degree 1 of f at (0, 0). (1 mark)"
         }
       ],
       "steps": [
@@ -241,7 +241,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "The figure shows four points: (1, 0), (2, 3), (4, 1), (5, 4). Use cov(X) = (1/N)(X − μ)ᵀ(X − μ). (A) Principal components. [5M] (B) Components of the four points along PC1. [2M] (C) Percentage of variance captured by PC1. [1M] (D) If the points are rotated 90° anticlockwise, what are their components along their new PC1? [2M]"
+          "text": "Answer the following questions with justifications.\n\nThe figure shows 4 points representing some data in ℝ². Read from the figure, they are\n(1, 0), (2, 3), (4, 1), (5, 4).\n\n(A) Find the principal components for the given points. Use cov(X) = (1/N)(X − μ)ᵀ(X − μ). [5 marks]\n(B) Find the components of the four points along their first principal component. [2 marks]\n(C) What is the percentage variance captured by the first principal component? [1 mark]\n(D) If the points are rotated anticlockwise by 90 degrees, what will the components (of the rotated points) along their first principal component be? [2 marks]"
         }
       ],
       "steps": [
@@ -259,7 +259,7 @@
         },
         {
           "label": "(A) STEP 2 · Covariance",
-          "text": "s_xx = (4 + 1 + 1 + 4)/4 = 2.5\ns_yy = (4 + 1 + 1 + 4)/4 = 2.5\ns_xy = (4 − 1 − 1 + 4)/4 = 1.5\n**C = [[2.5, 1.5], [1.5, 2.5]]**"
+          "text": "s_{xx} = (4 + 1 + 1 + 4)/4 = 2.5\ns_{yy} = (4 + 1 + 1 + 4)/4 = 2.5\ns_{xy} = (4 − 1 − 1 + 4)/4 = 1.5\n**C = [[2.5, 1.5], [1.5, 2.5]]**"
         },
         {
           "label": "(A) STEP 3 · Eigen",

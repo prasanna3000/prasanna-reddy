@@ -79,7 +79,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = [[−2, 0, 0, 0], [−1, 3, 0, 0], [0, 1, −1, 0], [−1, −1, 0, 5]]. (a) All eigenvalues; the eigenspace V of the largest; a basis and dimension of V. [1 + 2 + 2] (b) Are the columns of A independent? [2M]"
+          "text": "Consider the matrix\nA = [[−2, 0, 0, 0], [−1, 3, 0, 0], [0, 1, −1, 0], [−1, −1, 0, 5]]\n\n(a) Find all the eigenvalues of A. Find the eigenspace V corresponding to the largest eigenvalue of A. Also find a basis and dimension of V. [1 + 2 + 2 = 5M]\n(b) Are the columns of A linearly independent? Justify your answer. [2M]"
         }
       ],
       "steps": [
@@ -113,7 +113,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = [[3, 1, 0], [1, 1, 0], [0, 0, 2]]. (a) Prove A is symmetric positive definite. [2M] (b) Define an inner product with it. [1M] (c) Show (1, 2, −1) and (2, −1, 0) are not orthogonal under it. [2M] (d) Gram–Schmidt on v₁ = (1, 2, −1), v₂ = (2, −1, 0) under it. [3M]"
+          "text": "Consider\nA = [[3, 1, 0], [1, 1, 0], [0, 0, 2]]\n\n(a) Prove that A is a symmetric positive definite matrix. [2M]\n(b) Using this matrix, define an inner product on ℝ³. [1M]\n(c) Show that the vectors v₁ = [[1], [2], [−1]] and v₂ = [[2], [−1], [0]] are not orthogonal with respect to the inner product you defined on ℝ³. [2M]\n(d) Using the Gram–Schmidt orthonormalization process, construct an orthonormal set from v₁ and v₂ with respect to the inner product defined in part (b). [3M]"
         }
       ],
       "steps": [
@@ -155,7 +155,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "L(w₁, w₂) = w₁⁴ + w₂⁴ − (w₁ + w₂), start (0, 0), φ(α) = L((0, 0) + αd) with d = −∇L(0, 0). (a) Binary search on [0, 2]: the interval after two iterations. [4M] (b) Minimise φ with the second-derivative test; is the interval shrinking towards it? [3M]"
+          "text": "Consider the loss function\nL(w₁, w₂) = w₁⁴ + w₂⁴ − (w₁ + w₂)\nWe want to minimise it using gradient descent from the initial point (w₁⁰, w₂⁰) = (0, 0). Define the line search function\nφ(α) = L((w₁⁰, w₂⁰) + αd),  where d = −∇L(0, 0).\n\n(a) Apply the binary search method on the interval [0, 2] to determine the learning rate. At each iteration, compare the function values φ(m) and φ(m + 10⁻³), where m is the midpoint of the current interval. Compute the reduced interval after two iterations. [4M]\n(b) Using the second derivative test, determine the minimum of φ(α) and verify whether the reduced interval obtained in part (a) is shrinking toward the optimal value. [3M]\n\n(Wording of (a) as it appeared on the exam screen; the answer-key copy leaves out the φ(m + 10⁻³) rule.)"
         }
       ],
       "steps": [
@@ -168,12 +168,12 @@
           "text": "∇L = (4w₁³ − 1, 4w₂³ − 1) = (−1, −1) at (0, 0) ⇒ d = (1, 1); φ(α) = L(α, α) = 2α⁴ − 2α; φ′(α) = 8α³ − 2."
         },
         {
-          "label": "(a) Iteration 1",
-          "text": "Midpoint 1: φ′(1) = 6 > 0 (increasing) ⇒ minimum in **[0, 1]** [2M]."
+          "label": "(a) Iteration 1  [2M]",
+          "text": "Interval [0, 2], midpoint m = (0 + 2)/2 = 1.\nφ(m) = φ(1) = 2(1)⁴ − 2(1) = 2 − 2 = 0\nφ(m + 10⁻³) = φ(1.001) = 2(1.001)⁴ − 2(1.001) = 2.008012 − 2.002 = 0.006012\nφ(1.001) > φ(1): φ is **increasing** at m, so the minimum lies to the left.\n⇒ new interval **[0, 1]**"
         },
         {
-          "label": "(a) Iteration 2",
-          "text": "Midpoint 0.5: φ′(0.5) = −1 < 0 (decreasing) ⇒ minimum in **[0.5, 1]** [2M]."
+          "label": "(a) Iteration 2  [2M]",
+          "text": "Interval [0, 1], midpoint m = (0 + 1)/2 = 0.5.\nφ(m) = φ(0.5) = 2(0.5)⁴ − 2(0.5) = 0.125 − 1 = −0.875\nφ(m + 10⁻³) = φ(0.501) = 2(0.501)⁴ − 2(0.501) = 0.126003 − 1.002 = −0.875997\nφ(0.501) < φ(0.5): φ is **decreasing** at m, so the minimum lies to the right.\n⇒ reduced interval after two iterations **[0.5, 1]**\n*Optional check:* the answer key decides the same halves with the sign of φ′(m) = 8m³ − 2: φ′(1) = 6 > 0, φ′(0.5) = −1 < 0. Comparing φ(m) with φ(m + 10⁻³) is that slope test done numerically."
         },
         {
           "label": "(b)",
@@ -194,7 +194,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Consider the function J(w₀, w₁) = (w₀ − 3)² + (w₁ − 3)². We wish to minimise J(w₀, w₁) using the Gradient Descent algorithm with momentum. The initial parameter values are (w₀⁰, w₁⁰) = (2, 2), the learning rate is η = 0.05, the momentum parameter is β = 0.5, and the initial velocity vector is (v₀⁰, v₁⁰) = (0, 0). Compute the parameter value (w₀¹, w₁¹) after the first iteration and (w₀², w₁²) after the second iteration. [4M]"
+          "text": "Consider the function\nJ(w₀, w₁) = (w₀ − 3)² + (w₁ − 3)²\nWe wish to minimise J(w₀, w₁) using the Gradient Descent algorithm with momentum, with\n• initial parameter values (w₀⁰, w₁⁰) = (2, 2)\n• learning rate η = 0.05\n• momentum parameter β = 0.5\n• initial velocity vector (v₀⁰, v₁⁰) = (0, 0)\n\nCompute the parameter value (w₀¹, w₁¹) after the first iteration and (w₀², w₁²) after the second iteration. [4M]"
         }
       ],
       "steps": [
@@ -228,7 +228,7 @@
         },
         {
           "label": "STEP 5 · Iteration 1: position",
-          "text": "w¹ = w⁰ + v¹ = (2, 2) + (0.1, 0.1) = (2 + 0.1, 2 + 0.1) = **(2.1, 2.1)**  [1M]\nCheck: with v⁰ = 0 this is exactly one plain GD step, 2 − 0.05 × (−2) = 2.1 ✓"
+          "text": "w¹ = w⁰ + v¹ = (2, 2) + (0.1, 0.1) = (2 + 0.1, 2 + 0.1) = **(2.1, 2.1)**  [1M]\n*Optional check:* with v⁰ = 0 this is exactly one plain GD step, 2 − 0.05 × (−2) = 2.1 ✓"
         },
         {
           "label": "STEP 6 · Iteration 2: gradient at w¹",
@@ -247,7 +247,7 @@
           "text": "t = 0: w = (2, 2), ∇J = (−2, −2), new v = (0.1, 0.1), new w = (2.1, 2.1).\nt = 1: w = (2.1, 2.1), ∇J = (−1.8, −1.8), new v = (0.14, 0.14), new w = (2.24, 2.24)."
         },
         {
-          "label": "STEP 10 · Sense check",
+          "label": "STEP 10 · Sense check (optional)",
           "text": "Plain GD would give w² = 2.1 − 0.05 × (−1.8) = 2.19. Momentum reached 2.24: the extra 0.05 is β × v¹. Both coordinates are identical because J is symmetric in w₀ and w₁ and the start is symmetric, so you could compute one coordinate and copy it."
         },
         {
@@ -276,17 +276,17 @@
       "problem": [
         {
           "type": "p",
-          "text": "Rows are observations: X = [[0, 3], [1, 5], [2, 7]]. (1) Covariance S. [2M] (2) Eigenvalues and eigenvectors of S. [3M] (3) The 1-D principal subspace. [2M]"
+          "text": "Consider the dataset\nX = [[0, 3], [1, 5], [2, 7]]\nwhere each row represents an observation in ℝ² and the columns represent features.\n\n1. Compute the covariance matrix S of the dataset X. [2M]\n2. Determine the eigenvalues and eigenvectors of S. [3M]\n3. Using Principal Component Analysis (PCA), identify the one-dimensional principal subspace of ℝ² onto which the data should be projected. [2M]"
         }
       ],
       "steps": [
         {
           "label": "(1) Centre",
-          "text": "Means (1, 5) ⇒ X_c = [[−1, −2], [0, 0], [1, 2]]."
+          "text": "Means (1, 5) ⇒ X_{c} = [[−1, −2], [0, 0], [1, 2]]."
         },
         {
           "label": "(1) S",
-          "text": "S = (1/3)X_cᵀX_c [1M] = [[2/3, 4/3], [4/3, 8/3]] [1M]. (Using 1/(N − 1) is also accepted.)"
+          "text": "S = (1/3)X_{c}ᵀX_{c} [1M] = [[2/3, 4/3], [4/3, 8/3]] [1M]. (Using 1/(N − 1) is also accepted.)"
         },
         {
           "label": "(2) Eigenvalues",
@@ -314,7 +314,46 @@
       "problem": [
         {
           "type": "p",
-          "text": "X1 (3, 3) +1, X2 (5, 5) +1, X3 (3, 0) −1, X4 (5, 0) −1. (a) Soft-margin primal. [1M] (b) Show the hinge (unconstrained) form. [2M] (c) For w = (1, −1), b = 0: each yᵢ(wᵀxᵢ + b) [2M], each hinge loss [1M], total objective with C = 1 [1M]."
+          "text": "Consider the following training dataset in ℝ²:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "x₁",
+            "x₂",
+            "Class y"
+          ],
+          "rows": [
+            [
+              "X₁",
+              "3",
+              "3",
+              "+1"
+            ],
+            [
+              "X₂",
+              "5",
+              "5",
+              "+1"
+            ],
+            [
+              "X₃",
+              "3",
+              "0",
+              "−1"
+            ],
+            [
+              "X₄",
+              "5",
+              "0",
+              "−1"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(a) Let w = (w₁, w₂)ᵀ ∈ ℝ² be the weight vector, b ∈ ℝ the bias term, ξᵢ ≥ 0 (i = 1, 2, 3, 4) the slack variables, and C > 0 the regularization parameter. Write the primal optimization problem for the soft-margin Support Vector Machine for the given dataset. [1M]\n(b) Show that the soft-margin SVM problem can be written in the unconstrained form\nmin_{w,b} ½‖w‖² + C Σᵢ₌₁⁴ max(0, 1 − yᵢ(wᵀxᵢ + b)). [2M]\n(c) Suppose w = (1, −1) and b = 0.\n  1. Compute yᵢ(wᵀxᵢ + b) for each data point. [2M]\n  2. Compute the hinge loss for each point. [1M]\n  3. Determine the total objective value for C = 1. [1M]"
         }
       ],
       "steps": [

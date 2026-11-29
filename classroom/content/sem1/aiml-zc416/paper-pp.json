@@ -92,7 +92,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = [[4, 0, 2], [0, 3, 0], [2, 0, 1]]. (a) Eigenvalues and an eigenvector for each. [3M] (b) Orthogonal Q and diagonal Λ with A = QΛQᵀ. [1M] (c) rank(A) and a basis of Null(A). [1M] (d) Singular values and ‖A‖_F. [1M]"
+          "text": "A = [[4, 0, 2], [0, 3, 0], [2, 0, 1]]\n\n(a) Find all eigenvalues of A and an eigenvector for each. [3M]\n(b) Write an orthogonal Q and diagonal Λ with A = QΛQᵀ. [1M]\n(c) State rank(A) and a basis of Null(A). [1M]\n(d) Find the singular values of A and ‖A‖_{F}. [1M]"
         }
       ],
       "steps": [
@@ -110,14 +110,14 @@
         },
         {
           "label": "(d)",
-          "text": "Symmetric ⇒ σᵢ = |λᵢ| = 5, 3, 0; ‖A‖_F = √(25 + 9) = √34 ≈ 5.831."
+          "text": "Symmetric ⇒ σᵢ = |λᵢ| = 5, 3, 0; ‖A‖_{F} = √(25 + 9) = √34 ≈ 5.831."
         },
         {
           "label": "Where marks are lost",
           "text": "Missing λ = 0 after factoring λ² − 5λ; not normalising the columns of Q."
         }
       ],
-      "answer": "λ = 5, 3, 0; rank 2, Null = span{(1, 0, −2)}; σ = 5, 3, 0; ‖A‖_F = √34.",
+      "answer": "λ = 5, 3, 0; rank 2, Null = span{(1, 0, −2)}; σ = 5, 3, 0; ‖A‖_{F} = √34.",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Practice Paper: closest to the real exam"
     },
@@ -129,7 +129,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "x + 2y − z = 3, 2x + 5y + z = 8, x + 3y + λz = μ. (a) Echelon form. [2M] (b) Values of λ, μ for a unique solution, no solution, infinitely many. [2M] (c) In the infinite case: general solution and rank. [2M]"
+          "text": "Consider the system\nx + 2y − z = 3\n2x + 5y + z = 8\nx + 3y + λz = μ\n\n(a) Reduce the augmented matrix to echelon form. [2M]\n(b) Find the values of λ, μ for which the system has (i) a unique solution, (ii) no solution, (iii) infinitely many solutions. [2M]\n(c) In case (iii), write the general solution and the rank of the coefficient matrix. [2M]"
         }
       ],
       "steps": [
@@ -162,7 +162,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = [[2, 1, 0], [1, 2, 0], [0, 0, 3]], ⟨x, y⟩ = xᵀAy, v₁ = (1, 0, 0), v₂ = (0, 1, 1). (a) Show it is an inner product. [2M] (b) Are v₁, v₂ orthogonal under the dot product? Under ⟨·,·⟩? [1M] (c) Gram–Schmidt under ⟨·,·⟩. [3M]"
+          "text": "Let\nA = [[2, 1, 0], [1, 2, 0], [0, 0, 3]],  ⟨x, y⟩ = xᵀAy,  v₁ = [[1], [0], [0]],  v₂ = [[0], [1], [1]]\n\n(a) Show that ⟨·, ·⟩ is an inner product on ℝ³. [2M]\n(b) Are v₁, v₂ orthogonal (i) under the dot product, (ii) under ⟨·, ·⟩? [1M]\n(c) Construct an orthonormal pair from v₁, v₂ with Gram–Schmidt under ⟨·, ·⟩. [3M]"
         }
       ],
       "steps": [
@@ -196,7 +196,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Fit ŷ = w₀ + w₁x to (1, 1), (2, 3), J = ½Σ(ŷᵢ − yᵢ)². (a) J, ∇J, Hessian; show J is convex. [2M] (b) Two momentum iterations from (0, 0), η = 0.05, β = 0.5, v₀ = 0. [3M] (c) The exact minimiser. [1M]"
+          "text": "Fit ŷ = w₀ + w₁x to the points (1, 1) and (2, 3) with\nJ = ½ Σ(ŷᵢ − yᵢ)²\n\n(a) Write J, its gradient, and the Hessian; show J is convex. [2M]\n(b) From (0, 0) do two momentum iterations with η = 0.05, β = 0.5, v₀ = 0, using\nvₜ₊₁ = βvₜ − η∇J,  wₜ₊₁ = wₜ + vₜ₊₁. [3M]\n(c) Find the exact minimiser. [1M]"
         }
       ],
       "steps": [
@@ -229,8 +229,8 @@
           "text": "The question defines J = ½Σ(ŷᵢ − yᵢ)² = ½Σrᵢ²: half the sum of squared residuals (not a mean: there is no 1/n).\nJ = ½(r₁² + r₂²) = **½[(w₀ + w₁ − 1)² + (w₀ + 2w₁ − 3)²]**.\nThe ½ is there so that the 2 from differentiating a square cancels (STEP 2–3)."
         },
         {
-          "label": "STEP 1 · (a) J expanded (check)",
-          "text": "(w₀ + w₁ − 1)² = w₀² + w₁² + 1 + 2w₀w₁ − 2w₀ − 2w₁\n(w₀ + 2w₁ − 3)² = w₀² + 4w₁² + 9 + 4w₀w₁ − 6w₀ − 12w₁\nSum = 2w₀² + 5w₁² + 6w₀w₁ − 8w₀ − 14w₁ + 10\nJ = ½ × sum = **w₀² + 2.5w₁² + 3w₀w₁ − 4w₀ − 7w₁ + 5**.\nCheck: at the start (0, 0), J = 5 (= ½[1 + 9]). You don't need to expand in the exam; it only confirms the gradient in STEP 2–3."
+          "label": "STEP 1 · (a) J expanded (optional)",
+          "text": "(w₀ + w₁ − 1)² = w₀² + w₁² + 1 + 2w₀w₁ − 2w₀ − 2w₁\n(w₀ + 2w₁ − 3)² = w₀² + 4w₁² + 9 + 4w₀w₁ − 6w₀ − 12w₁\nSum = 2w₀² + 5w₁² + 6w₀w₁ − 8w₀ − 14w₁ + 10\nJ = ½ × sum = **w₀² + 2.5w₁² + 3w₀w₁ − 4w₀ − 7w₁ + 5**.\n*Optional check:* at the start (0, 0), J = 5 (= ½[1 + 9]). You don't need to expand in the exam; it only confirms the gradient in STEP 2–3."
         },
         {
           "label": "STEP 2 · (a) ∂J/∂w₀",
@@ -285,7 +285,7 @@
           "text": "Set ∇J = 0: 2w₀ + 3w₁ = 4 … (i), 3w₀ + 5w₁ = 7 … (ii).\n3 × (i): 6w₀ + 9w₁ = 12; 2 × (ii): 6w₀ + 10w₁ = 14. Subtract: w₁ = 2.\nPut into (i): 2w₀ + 6 = 4 ⇒ w₀ = −1."
         },
         {
-          "label": "STEP 14 · (c) Check",
+          "label": "STEP 14 · (c) Check (optional)",
           "text": "ŷ = −1 + 2x gives ŷ(1) = 1 and ŷ(2) = 3: both points exactly, so J = 0, the minimum."
         },
         {
@@ -314,13 +314,13 @@
       "problem": [
         {
           "type": "p",
-          "text": "Points (2, 0), (0, 2), (3, 3), (−1, −1); S = (1/N)X_cᵀX_c. (a) Mean and X_c. [1M] (b) S. [1M] (c) Eigenvalues and unit eigenvectors. [2M] (d) First PC, the scores zₙ, fraction of variance. [2M]"
+          "text": "Four observations of two features are\n(2, 0), (0, 2), (3, 3), (−1, −1).\nUse S = (1/N) X_{c}ᵀX_{c}.\n\n(a) Find the mean vector and the centred data matrix X_{c}. [1M]\n(b) Compute the covariance matrix S. [1M]\n(c) Find the eigenvalues and unit eigenvectors of S. [2M]\n(d) Give the first principal component, the 1-D scores zₙ of all points, and the fraction of variance it explains. [2M]"
         }
       ],
       "steps": [
         {
           "label": "(a)",
-          "text": "x̄ = (1, 1); X_c rows (1, −1), (−1, 1), (2, 2), (−2, −2)."
+          "text": "x̄ = (1, 1); X_{c} rows (1, −1), (−1, 1), (2, 2), (−2, −2)."
         },
         {
           "label": "(b)",
@@ -352,7 +352,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(2, 2)+, (4, 3)+, (0, 0)−, (−1, 0)−; solver gives w = (½, ½), b = −1. (a) Primal. (b) Check constraints, support vectors, α's. (c) Margin. (d) Classify (3, 0) and (1, 0.5)."
+          "text": "Training data:\n(2, 2)+,  (4, 3)+,  (0, 0)−,  (−1, 0)−\nA solver returns w = [[1/2], [1/2]], b = −1.\n\n(a) Write the primal problem with its four constraints. [1M]\n(b) Check all constraints, name the support vectors, and find the multipliers αᵢ from KKT. [2M]\n(c) Find the margin 1/‖w‖. [1M]\n(d) Classify (3, 0) and (1, 0.5). [1M]"
         }
       ],
       "steps": [
@@ -375,7 +375,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "x = −2 (+1), 0 (−1), 2 (+1); K(x, z) = (xz + 1)². (a) Kernel matrix. (b) a, α₂, b with α₁ = α₃ = a. (c) f(x) = ½x² − 1 and the thresholds. (d) Classify x = 1 and x = −3."
+          "text": "One-dimensional data:\nx = −2 (+1),  x = 0 (−1),  x = 2 (+1)\nKernel K(x, z) = (xz + 1)².\n\n(a) Compute the kernel matrix. [1M]\n(b) Taking α₁ = α₃ = a, use Σ αᵢyᵢ = 0 and yᵢf(xᵢ) = 1 at all three points to find a, α₂ and b. [2M]\n(c) Show f(x) = ½x² − 1 and give the decision thresholds. [1M]\n(d) Classify x = 1 and x = −3. [1M]"
         }
       ],
       "steps": [

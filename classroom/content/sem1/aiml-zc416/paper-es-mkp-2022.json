@@ -83,7 +83,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(a) f(x) = 3x⁴ − 20x³ + 36x² + 10. (i) Stationary points, classify them, global minimum. [3M] (ii) Is x = 0.5 or x = 3.5 the better start for plain GD to reach the global minimum? [1M]  (b) X = [[2, −1, −2, 1], [−4, 2, 4, −2]] (columns are points). Student 1 says the direction of maximum variance is (1, 0), Student 2 says (0, 1), Student 3 says both are wrong. Find it. [2M]  (c) M = {(x, y): x² + y² ≤ 5, x + 2y = 4, x ≥ 0, y ≥ 0}. (i) Formulate: point of M nearest the origin. [1M] (ii) Lagrangian. [1M] (iii) Multipliers so that (4/5, 8/5) satisfies KKT. [2M]"
+          "text": "Answer the following questions with justifications.\n\n**(a)** A data science intern arrived at a loss function\nf(x) = 3x⁴ − 20x³ + 36x² + 10\n(i) Help the intern find the stationary points, classify them, and hence find the global minima. [3 marks]\n(ii) Suggest to the intern whether x = 0.5 or x = 3.5 is a better initial condition to find the global minima using simple gradient descent, with reasons. [1 mark]\n\n**(b)** A Professor gave a 2-dimensional data matrix (columns are the points)\nX = [[2, −1, −2, 1], [−4, 2, 4, −2]]\nfor dimension reduction.\n\n• Student 1 suggested that the direction of maximum variance is [[1], [0]].\n• Student 2 suggested that the direction of maximum variance is [[0], [1]].\n• Student 3 claimed that both Student 1 and Student 2 are wrong.\n\nFind the correct v that gives the direction of maximum variance and hence decide which student is correct. [2 marks]\n\n**(c)** The set of interest for a data scientist was\nM = {(x, y) ∈ ℝ² | x² + y² ≤ 5, x + 2y = 4, x ≥ 0, y ≥ 0}\n\n(i) Formulate a constrained optimization problem to find a point in M nearest to the origin (0, 0). [1 mark]\n(ii) Write the Lagrangian function for the above problem. [1 mark]\n(iii) Verify and find the values of the Lagrange multipliers such that the point (4/5, 8/5) satisfies the KKT conditions for the above problem. Justify your steps. [2 marks]"
         }
       ],
       "steps": [
@@ -153,7 +153,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(i) Rank of the n × n matrix with entries a_jk = j + k − 1. Does it change for a_jk = j + k − α (α a positive integer)? [2M]  (ii) Prove or disprove: the dimension of a vector space does not depend on its field. [2M]  (iii) If v₁ + v₂ + v₃ = 0, prove {v₁, v₂} and {v₂, v₃} span the same subspace. [2M]  (iv) A and B get the same RREF X̃ of X. C: impossible. D: possible. E: possible, and X can be recovered from X̃ if no entry of X is 0. Who is right? [2M]  (v) Given distinct eigenvalues λ₁, …, λₙ, can you build an orthogonal matrix of order n? [2M]"
+          "text": "Answer the following questions with justifications.\n\n(i) Find the rank of an n × n matrix A whose jk-th entry is a_{jk} = j + k − 1. Would it change if a_{jk} = j + k − α, where α is a positive integer? Justify. [2 marks]\n(ii) Prove or disprove the statement that the dimension of a vector space is independent of the field over which it is defined. [2 marks]\n(iii) Prove that if v₁, v₂, v₃ are elements of a vector space V over a field F such that v₁ + v₂ + v₃ = 0, then {v₁, v₂} spans the same subspace as {v₂, v₃}. [2 marks]\n(iv) Two students A and B perform RREF on a given matrix X and obtain the same matrix X̃. Student C says A and B cannot have the same RREF, whereas D says it is possible. A senior student E says both A and B could be correct and it is actually possible to get X from X̃, provided none of the elements of X is zero. Who all are correct and why? [2 marks]\n(v) Given distinct eigenvalues λ₁, λ₂, …, λₙ, is it possible to generate an orthogonal matrix of order n? Justify your answer. [2 marks]"
         }
       ],
       "steps": [
@@ -201,7 +201,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(1)(i) Prove or disprove that d(x, y) = Σ|xᵢ − yᵢ| is a distance. [2M] (ii) Is C = {x | Ax = b} convex? [1M]  (2) x₁, …, x₂₀ ∈ ℝ¹⁰²⁴, S = Σxᵢxᵢᵀ (1024 × 1024). eig() only works below 32 rows. (a) Eigenvalues of S? [1.5M] (b) Eigenvectors? [1.5M]  (3) g(z) = ½‖Az − b‖² + ½‖z‖² + ‖b‖², A symmetric positive definite. (a) For z_{k+1} = z_k + αd_k, derive d_k (gradient descent). [2M] (b) Closed form for the optimal α = argmin g(z_k + αd_k). [2M]"
+          "text": "Answer the following questions with justifications.\n\n**(1)**\n(i) Let x ∈ ℝⁿ and y ∈ ℝⁿ. Consider\nd(x, y) = Σᵢ₌₁ⁿ |xᵢ − yᵢ|\nProve or disprove that d(x, y) is a valid distance function by verifying all the properties. [2 marks]\n(ii) Consider the set C = {x | Ax = b}, where A ∈ ℝⁿˣⁿ is a square matrix and b ∈ ℝⁿ; C is the set of all possible solutions of the linear system Ax = b. Prove or disprove that C is a convex set. [1 mark]\n\n**(2)** A data scientist has a dataset x₁, x₂, …, x_{N} where each xᵢ ∈ ℝ¹⁰²⁴ and N = 20.\nHe wants the eigenvalues of\nS = Σᵢ₌₁ᴺ xᵢxᵢᵀ  (S is 1024 × 1024)\nHe has an Octave function [P, D] = eig(A) that returns the eigenvectors and eigenvalues of a square symmetric matrix A, **but only if A has fewer than 32 rows**. (eig(A) returns P ∈ ℝⁿˣⁿ of eigenvectors and a diagonal D ∈ ℝⁿˣⁿ of eigenvalues.)\n\n(a) How will you use eig(A) to find the eigenvalues of S, overcoming the fact that S has 1000 rows? Give the mathematical reasoning. [1.5 marks]\n(b) How will you use eig(A) to find the eigenvectors of S, overcoming the fact that S has 1000 rows? Give the mathematical reasoning. [1.5 marks]\n\n**(3)** Consider the function\ng(z) = ½‖Az − b‖₂² + ½‖z‖₂² + ‖b‖₂²\nwhere A ∈ ℝⁿˣⁿ is symmetric and positive definite and b ∈ ℝⁿ. You want to minimise g(z) using gradient descent.\n(a) Assuming the gradient descent iterates as z_{k+1} = z_{k} + αd_{k}, derive the expression for d_{k}. [2 marks]\n(b) Derive a closed-form expression for the optimal step size for the (k + 1)th iteration, defined as\nα = argmin_{α} g(z_{k} + αd_{k}). [2 marks]"
         }
       ],
       "steps": [
@@ -230,16 +230,16 @@
           "text": "Run [P, D] = eig(XᵀX). For each column c of P: **d = Xc** is an eigenvector of S with the same λ (normalise d/‖d‖)."
         },
         {
-          "label": "(3)(a) STEP 6 · Gradient and d_k  [2M]",
-          "text": "g = ½zᵀAᵀAz − zᵀAᵀb + ½bᵀb + ½zᵀz + bᵀb\n∇g = AᵀAz − Aᵀb + z = (AᵀA + I)z − Aᵀb\n**d_k = −∇g(z_k) = Aᵀb − (AᵀA + I)z_k**\n⚠ The printed key writes ∇g with every sign flipped; the line above is the correct one."
+          "label": "(3)(a) STEP 6 · Gradient and d_{k}  [2M]",
+          "text": "g = ½zᵀAᵀAz − zᵀAᵀb + ½bᵀb + ½zᵀz + bᵀb\n∇g = AᵀAz − Aᵀb + z = (AᵀA + I)z − Aᵀb\n**d_{k} = −∇g(z_{k}) = Aᵀb − (AᵀA + I)z_{k}**\n⚠ The printed key writes ∇g with every sign flipped; the line above is the correct one."
         },
         {
           "label": "(3)(b) STEP 7 · Optimal step  [2M]",
-          "text": "φ(α) = g(z_k + αd_k). g is quadratic, so\nφ′(α) = ∇g(z_k + αd_k)ᵀd_k = (∇g(z_k) + α(AᵀA + I)d_k)ᵀd_k = −d_kᵀd_k + α d_kᵀ(AᵀA + I)d_k = 0\n**α = d_kᵀd_k / (d_kᵀ(AᵀA + I)d_k) = ‖d_k‖² / (‖Ad_k‖² + ‖d_k‖²)**"
+          "text": "φ(α) = g(z_{k} + αd_{k}). g is quadratic, so\nφ′(α) = ∇g(z_{k} + αd_{k})ᵀd_{k} = (∇g(z_{k}) + α(AᵀA + I)d_{k})ᵀd_{k} = −d_{k}ᵀd_{k} + α d_{k}ᵀ(AᵀA + I)d_{k} = 0\n**α = d_{k}ᵀd_{k} / (d_{k}ᵀ(AᵀA + I)d_{k}) = ‖d_{k}‖² / (‖Ad_{k}‖² + ‖d_{k}‖²)**"
         },
         {
           "label": "Answers at a glance",
-          "text": "(1) Yes, a distance; C convex. (2) eig(XᵀX): same nonzero λ, eigenvectors Xc. (3) d_k = Aᵀb − (AᵀA + I)z_k; α = ‖d_k‖²/(‖Ad_k‖² + ‖d_k‖²)."
+          "text": "(1) Yes, a distance; C convex. (2) eig(XᵀX): same nonzero λ, eigenvectors Xc. (3) d_{k} = Aᵀb − (AᵀA + I)z_{k}; α = ‖d_{k}‖²/(‖Ad_{k}‖² + ‖d_{k}‖²)."
         },
         {
           "label": "Where marks are lost",
@@ -250,7 +250,7 @@
           "text": "(1)(ii) in full: [Lecture 11, Convexity tab](#/sem1/aiml-zc416/ch11/f-convex/20)."
         }
       ],
-      "answer": "(1) Distance ✓, C convex. (2) Use XᵀX (20 × 20): same λ, eigenvectors Xc. (3) d_k = −∇g(z_k), α = ‖d_k‖²/(‖Ad_k‖² + ‖d_k‖²).",
+      "answer": "(1) Distance ✓, C convex. (2) Use XᵀX (20 × 20): same λ, eigenvectors Xc. (3) d_{k} = −∇g(z_{k}), α = ‖d_{k}‖²/(‖Ad_{k}‖² + ‖d_{k}‖²).",
       "priority": "optional",
       "priorityWhy": "Older paper (2022–2023): its question types are covered in the lectures"
     },
@@ -263,7 +263,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(1) f(x) = ax² + bx + c, a > 0, gradient descent with step λ. Can x_{n+k} be written as x_nP^k + Q? Find P and Q. For which λ does GD surely converge? [5M]  (2) K(x, z) = (xᵀz)² + 3(xᵀz + 2)². Find φ into ℝ^{n²+n+1} with K = φ(x)ᵀφ(z), or explain why not. [5M]"
+          "text": "Answer the following questions with justifications.\n\n**(1)** Let f(x) = ax² + bx + c, where a > 0. We intend to find a local minimum of this function using gradient descent with hyperparameter λ. Let xₙ be the value of x after the n-th step.\n• Is it possible to write x_{n+k} = xₙPᵏ + Q, where P and Q are constants? If so, find P and Q; otherwise explain why not.\n• Does there exist a set of values of λ for which the algorithm is guaranteed to converge? If so, find these values of λ.\nGive a mathematical justification for your answer. (5 Marks)\n\n**(2)** Let x and z be two n × 1 vectors, for which a kernel function is defined as\nK(x, z) = (xᵀz)² + 3(xᵀz + 2)²\n\nIf possible, find a mapping φ from the space of n × 1 vectors to the space of (n² + n + 1) × 1 vectors for which the given kernel function represents the inner product. Otherwise explain why such a mapping is not possible for the given kernel function. [5 Marks]"
         }
       ],
       "steps": [
@@ -277,11 +277,11 @@
         },
         {
           "label": "(1) STEP 1 · One step",
-          "text": "x_{n+1} = x_n − λ(2ax_n + b) = (1 − 2aλ)x_n − λb\nSo **P = 1 − 2aλ**"
+          "text": "x_{n+1} = x_{n} − λ(2ax_{n} + b) = (1 − 2aλ)x_{n} − λb\nSo **P = 1 − 2aλ**"
         },
         {
           "label": "(1) STEP 2 · k steps  [2M]",
-          "text": "x_{n+k} = P^k x_n − λb(1 + P + … + P^{k−1}) = P^k x_n − λb(1 − P^k)/(1 − P)\n1 − P = 2aλ ⇒ **Q = −(b/2a)(1 − P^k)**\n(Q depends on k but not on n; the key accepts this form.)\nNeat form: x_{n+k} + b/2a = P^k (x_n + b/2a): the distance to the minimum −b/2a is multiplied by P each step."
+          "text": "x_{n+k} = P^k x_{n} − λb(1 + P + … + P^{k−1}) = P^k x_{n} − λb(1 − P^k)/(1 − P)\n1 − P = 2aλ ⇒ **Q = −(b/2a)(1 − P^k)**\n(Q depends on k but not on n; the key accepts this form.)\nNeat form: x_{n+k} + b/2a = P^k (x_{n} + b/2a): the distance to the minimum −b/2a is multiplied by P each step."
         },
         {
           "label": "(1) STEP 3 · Convergence  [3M]",

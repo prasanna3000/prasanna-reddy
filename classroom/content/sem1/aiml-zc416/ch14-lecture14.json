@@ -210,6 +210,77 @@
         },
         {
           "type": "h",
+          "text": "Study route (about 7 hours)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Step",
+            "Model",
+            "What you do",
+            "Read",
+            "Must do",
+            "Time"
+          ],
+          "rows": [
+            [
+              "1",
+              "**M1** Hard margin (L14)",
+              "Write the primal, check a line separates the data, margin = 1/‖w‖",
+              "[M1 board](#/sem1/aiml-zc416/ch14/lesson/5)",
+              "[Feb 2026 Q5](#/sem1/aiml-zc416/ch14/f-hard/1) → [Practice Paper Q6](#/sem1/aiml-zc416/ch14/f-hard/2)",
+              "~1 h"
+            ],
+            [
+              "2",
+              "**M6 + M7** Kernels (L14)",
+              "Kernel matrix Kᵢⱼ = k(xᵢ, xⱼ); expand (a + b)² to find φ",
+              "[M6](#/sem1/aiml-zc416/ch14/lesson/6), [M7](#/sem1/aiml-zc416/ch14/lesson/7)",
+              "[Sep 2025 Q6](#/sem1/aiml-zc416/ch14/f-kernels/3) → [2022 makeup Q4(2)](#/sem1/aiml-zc416/ch14/f-kernels/4) → [2023 Q2B](#/sem1/aiml-zc416/ch14/f-kernels/5)",
+              "~1.5 h"
+            ],
+            [
+              "3",
+              "**M4** Soft margin (L15)",
+              "yᵢ(wᵀxᵢ + b) for each point, hinge loss, total objective",
+              "[M4 board](#/sem1/aiml-zc416/ch15/lesson/2)",
+              "[Mar 2026 Q6](#/sem1/aiml-zc416/ch15/f-soft/4) → [Sep 2025 Q5](#/sem1/aiml-zc416/ch15/f-soft/5) → [2023 Q2C](#/sem1/aiml-zc416/ch15/f-soft/6)",
+              "~1.5 h"
+            ],
+            [
+              "4",
+              "**M3** Dual (L15)",
+              "Lagrangian → dual in the α's → solve or reason",
+              "[M3 board](#/sem1/aiml-zc416/ch15/lesson/5)",
+              "[2022 regular Q1c](#/sem1/aiml-zc416/ch15/f-dual/2) → [Sep 2024 Q(A)](#/sem1/aiml-zc416/ch15/f-dual/3)",
+              "~1.5 h"
+            ],
+            [
+              "5",
+              "**M8** Kernel SVM (L16)",
+              "Map data no line separates, then solve with the dual",
+              "[M8 board](#/sem1/aiml-zc416/ch16/lesson/2)",
+              "[2023 Q2A](#/sem1/aiml-zc416/ch16/worked/1) → [Practice Paper Q7](#/sem1/aiml-zc416/ch16/worked/3)",
+              "~1 h"
+            ],
+            [
+              "Optional",
+              "**M5**, **M2** (L15)",
+              "Effect of C; support vectors from tiny data",
+              "[M5](#/sem1/aiml-zc416/ch15/lesson/3), [M2](#/sem1/aiml-zc416/ch15/lesson/4)",
+              "[Sep 2024 makeup Q(A)](#/sem1/aiml-zc416/ch15/f-soft/7), [2023 DS makeup Q2A](#/sem1/aiml-zc416/ch15/f-hard/1)",
+              "only if time"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "color": "blue",
+          "label": "Why this order",
+          "text": "• **M1 first:** every other model uses its constraint yᵢ(wᵀxᵢ + b) ≥ 1, and it is Feb 2026 Q5 (the newest paper).\n• **Kernels early:** they need only dot products, and 2022 makeup Q4(2) came back word for word as Sep 2024 Q(B).\n• **M4 is the biggest earner** (18 marks, Q5/Q6 in both 2025–26 papers) and is pure arithmetic once M1 is clear.\n• **Dual late:** it builds on Lagrange/KKT from Lecture 11.\n• **M8 last:** it combines kernels and the dual.\nOn each step: read the board → do the Must do problems on paper → reveal the steps to check → a video only if stuck."
+        },
+        {
+          "type": "h",
           "text": "Where Saurabh sir's 30 SVM problems are"
         },
         {
@@ -323,7 +394,7 @@
         {
           "type": "note",
           "label": "Suggested order",
-          "text": "Lecture 14: P1 → M1 → M6 → M7, then P2. Lecture 15: M4 → M5 → M2 → M3. Lecture 16: M8. The first five models are about 22 of the 28 SVM marks."
+          "text": "Follow the **Study route** on the [SVM across Lectures 14, 15, 16](#/sem1/aiml-zc416/ch14/lesson/1) board: M1 → M6 + M7 → M4 → M3 → M8, with M5 and M2 only if time."
         },
         {
           "type": "h",
@@ -364,6 +435,121 @@
             "The sign of wᵀx + b says which side of the line x is on: that is the SVM prediction.",
             "w is perpendicular to the line wᵀx + b = 0."
           ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Distance from a point to a line = |f(x)| / ‖w‖",
+            "height": 250,
+            "equal": true,
+            "xlim": [
+              0,
+              5.6
+            ],
+            "ylim": [
+              -0.6,
+              3.6
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "Line 3x₁ + 4x₂ − 10 = 0, so w = (3, 4), ‖w‖ = 5. For x = (4, 2): f = 12 + 8 − 10 = 10, distance = 10/5 = 2. The dashed drop runs along w (w is perpendicular to the line). Every SVM margin is this formula.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -48.0,
+                    38.5
+                  ],
+                  [
+                    53.6,
+                    -37.7
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    2.8,
+                    0.4
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 2.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    2.8,
+                    0.4
+                  ]
+                ],
+                "kind": "dots",
+                "color": "orange",
+                "radius": 4
+              },
+              {
+                "points": [
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "kind": "text",
+                "text": "x = (4, 2)",
+                "color": "white",
+                "dx": 10,
+                "dy": -12
+              },
+              {
+                "points": [
+                  [
+                    0.15,
+                    3.25
+                  ]
+                ],
+                "kind": "text",
+                "text": "f(x) = 3x₁ + 4x₂ − 10 = 0",
+                "color": "white",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    3.45,
+                    1.05
+                  ]
+                ],
+                "kind": "text",
+                "text": "distance 2",
+                "color": "orange",
+                "dx": 10
+              }
+            ]
+          }
         },
         {
           "type": "h",
@@ -450,6 +636,13 @@
           ]
         },
         {
+          "type": "widget",
+          "widget": "svm-margin",
+          "config": {
+            "data": "feb2026"
+          }
+        },
+        {
           "type": "h",
           "text": "Fastest path (about 60 min)"
         },
@@ -526,7 +719,7 @@
           "type": "steps",
           "items": [
             "Expand the kernel into a sum of products of x-terms and z-terms.",
-            "Each term ax_i x_j·z_i z_j becomes the feature √a·x_i x_j (and the same with z).",
+            "Each term ax_{i}x_{j}·z_{i} z_{j} becomes the feature √a·x_{i} x_{j} (and the same with z).",
             "Write φ(x) as one long vector and count its entries for the dimension.",
             "Check: φ(x)ᵀφ(z) must give back every term of k."
           ]
@@ -534,7 +727,7 @@
         {
           "type": "formula",
           "text": "(xᵀz)² + 3(xᵀz + 2)² = 4(xᵀz)² + 12·xᵀz + 12",
-          "caption": "The repeated question. φ = [2x_i x_j for all i, j (n² entries), √12·x_i (n entries), √12] has dimension n² + n + 1"
+          "caption": "The repeated question. φ = [2x_{i}x_{j} for all i, j (n² entries), √12·x_{i} (n entries), √12] has dimension n² + n + 1"
         },
         {
           "type": "formula",
@@ -551,6 +744,228 @@
           "items": [
             "Saurabh sir: **P51** (feature map behind a polynomial kernel), **Companion Q12** (feature counting), **Q13** (verify the kernel identity)."
           ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Why a feature map helps: lift the 1-D points to (x, x²)",
+            "height": 270,
+            "xlim": [
+              -2.2,
+              2.2
+            ],
+            "ylim": [
+              -0.6,
+              3.0
+            ],
+            "xlabel": "x",
+            "ylabel": "x²",
+            "caption": "Sep 2025 Q6 data: on the line the labels read +, −, −, + (no single cut separates them). φ(x) = [1, √2x, x²] lifts each point onto the parabola, where the flat line x² = 1.25 separates them. The kernel (1 + xz)² does this without ever computing φ.",
+            "series": [
+              {
+                "fx": "x*x",
+                "domain": [
+                  -2.2,
+                  2.2
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 1.3,
+                "dash": [
+                  2,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1.5,
+                    0
+                  ],
+                  [
+                    -1.5,
+                    2.25
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2,
+                "dash": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.5,
+                    0
+                  ],
+                  [
+                    -0.5,
+                    0.25
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2,
+                "dash": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    0
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2,
+                "dash": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.5,
+                    0
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2,
+                "dash": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1.5,
+                    0
+                  ],
+                  [
+                    1.5,
+                    0
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    -0.5,
+                    0
+                  ],
+                  [
+                    0.5,
+                    0
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    -1.5,
+                    2.25
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    -0.5,
+                    0.25
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    -62.2,
+                    1.25
+                  ],
+                  [
+                    62.2,
+                    1.25
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    -2.1,
+                    1.45
+                  ]
+                ],
+                "kind": "text",
+                "text": "x² = 1.25 separates",
+                "color": "blue",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    -2.1,
+                    -0.35
+                  ]
+                ],
+                "kind": "text",
+                "text": "before: + − − + on a line",
+                "color": "white",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    -0.15,
+                    2.6
+                  ]
+                ],
+                "kind": "text",
+                "text": "after: lifted",
+                "color": "white",
+                "dx": 0
+              }
+            ]
+          }
         },
         {
           "type": "h",
@@ -578,28 +993,107 @@
       "problem": [
         {
           "type": "p",
-          "text": "X1 (2, 2) +1, X2 (4, 4) +1, X3 (2, 0) −1, X4 (4, 0) −1. (a) Write the hard-margin primal. [2M] (b) Show x₂ = 1 separates the data. [2M] (c) Show x₂ − x₁ = −1 separates the data. [2M] (d) Find the margin of each and say which is better. [2M]"
+          "text": "Consider the following training data set in ℝ²."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "x₁",
+            "x₂",
+            "Class y"
+          ],
+          "rows": [
+            [
+              "X₁",
+              "2",
+              "2",
+              "+1"
+            ],
+            [
+              "X₂",
+              "4",
+              "4",
+              "+1"
+            ],
+            [
+              "X₃",
+              "2",
+              "0",
+              "−1"
+            ],
+            [
+              "X₄",
+              "4",
+              "0",
+              "−1"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(a) Let w = (w₁, w₂)ᵀ ∈ ℝ² denote the weight vector and b ∈ ℝ the bias term. Formulate the hard-margin Support Vector Machine (SVM) primal optimization problem for the given dataset. [2M]\n(b) Show that the line x₂ = 1 is a separating hyperplane for the given data. [2M]\n(c) Show that the line x₂ − x₁ = −1 is a separating hyperplane for the given data. [2M]\n(d) Compute the margin of each hyperplane obtained in parts (b) and (c). Determine which hyperplane provides the larger margin and justify your answer. [2M]"
         }
       ],
       "steps": [
         {
-          "label": "(a) Primal",
-          "text": "min ½(w₁² + w₂²) subject to one constraint per point, yᵢ(wᵀxᵢ + b) ≥ 1:\n- 2w₁ + 2w₂ + b ≥ 1\n- 4w₁ + 4w₂ + b ≥ 1\n- −(2w₁ + b) ≥ 1\n- −(4w₁ + b) ≥ 1\n[1M objective, 1M the four constraints]"
+          "label": "What is tested",
+          "text": "M1, the hard-margin SVM (`Lecture_14.pdf` p. 20–24):\n• (a) writing the primal with every constraint substituted;\n• (b), (c) checking a line separates the data (sign test);\n• (d) margin = 1/‖w‖ and which line is better."
         },
         {
-          "label": "(b) x₂ = 1",
-          "text": "Write it as x₂ − 1 = 0, so w = (0, 1), b = −1, f(x) = x₂ − 1.\nX1: 1 > 0, X2: 3 > 0 (both +1 ✓). X3: −1 < 0, X4: −1 < 0 (both −1 ✓). Every sign matches its label, so it separates."
+          "label": "Plan of attack",
+          "text": "(a) objective ½‖w‖² + one constraint yᵢ(wᵀxᵢ + b) ≥ 1 per point, numbers put in.\n(b), (c) rewrite each line as wᵀx + b = 0 → read off w and b → put every point into f(x) = wᵀx + b → sign must match the label.\n(d) ‖w‖ for each line → margin 1/‖w‖ → the bigger margin wins."
         },
         {
-          "label": "(c) x₂ − x₁ = −1",
-          "text": "x₂ − x₁ + 1 = 0, so w = (−1, 1), b = 1.\nX1: 1 > 0, X2: 1 > 0 ✓. X3: −1 < 0, X4: −3 < 0 ✓. It separates."
+          "label": "Notation",
+          "text": "Points xᵢ = [[x₁], [x₂]], labels yᵢ = ±1, weight vector w = [[w₁], [w₂]], bias b.\nDecision function f(x) = wᵀx + b = w₁x₁ + w₂x₂ + b. The line is f(x) = 0."
         },
         {
-          "label": "(d) Margins",
-          "text": "The key uses margin = 1/‖w‖ (each line is already scaled so the closest points give |f| = 1).\nx₂ = 1: ‖w‖ = 1 ⇒ margin **1**.\nx₂ − x₁ = −1: ‖w‖ = √2 ⇒ margin 1/√2 ≈ **0.7071**.\n1 > 0.7071, so **x₂ = 1 is the better separator**."
+          "label": "STEP 1 · (a) The objective  [1M]",
+          "text": "Hard-margin SVM: make ‖w‖ as small as possible (that makes the margin 1/‖w‖ as big as possible):\nmin_{w,b} ½‖w‖² = ½(w₁² + w₂²)"
+        },
+        {
+          "label": "STEP 2 · (a) One constraint per point  [1M]",
+          "text": "Rule: yᵢ(wᵀxᵢ + b) ≥ 1. Put each point in:\nX₁ = (2, 2), y = +1:  +1·(2w₁ + 2w₂ + b) ≥ 1 ⇒ **2w₁ + 2w₂ + b ≥ 1**\nX₂ = (4, 4), y = +1:  +1·(4w₁ + 4w₂ + b) ≥ 1 ⇒ **4w₁ + 4w₂ + b ≥ 1**\nX₃ = (2, 0), y = −1:  −1·(2w₁ + 0·w₂ + b) ≥ 1 ⇒ **−(2w₁ + b) ≥ 1**\nX₄ = (4, 0), y = −1:  −1·(4w₁ + 0·w₂ + b) ≥ 1 ⇒ **−(4w₁ + b) ≥ 1**\nThe one rule replaces two cases: f ≥ 1 for +1 points and f ≤ −1 for −1 points."
+        },
+        {
+          "label": "STEP 3 · (b) Read off w and b for x₂ = 1",
+          "text": "Move everything to one side: x₂ − 1 = 0\nCompare with w₁x₁ + w₂x₂ + b = 0: there is no x₁ term.\nw = [[0], [1]], b = −1, so f(x) = x₂ − 1"
+        },
+        {
+          "label": "STEP 4 · (b) Sign test for x₂ = 1  [2M]",
+          "text": "X₁ = (2, 2): f = 2 − 1 = 1 > 0, label +1 ✓\nX₂ = (4, 4): f = 4 − 1 = 3 > 0, label +1 ✓\nX₃ = (2, 0): f = 0 − 1 = −1 < 0, label −1 ✓\nX₄ = (4, 0): f = 0 − 1 = −1 < 0, label −1 ✓\nEvery sign matches its label ⇒ **x₂ = 1 is a separating hyperplane**."
+        },
+        {
+          "label": "STEP 5 · (c) Read off w and b for x₂ − x₁ = −1",
+          "text": "Move everything to one side: x₂ − x₁ + 1 = 0, i.e. −x₁ + x₂ + 1 = 0\nw = [[−1], [1]], b = 1, so f(x) = −x₁ + x₂ + 1"
+        },
+        {
+          "label": "STEP 6 · (c) Sign test for x₂ − x₁ = −1  [2M]",
+          "text": "X₁ = (2, 2): f = −2 + 2 + 1 = 1 > 0, label +1 ✓\nX₂ = (4, 4): f = −4 + 4 + 1 = 1 > 0, label +1 ✓\nX₃ = (2, 0): f = −2 + 0 + 1 = −1 < 0, label −1 ✓\nX₄ = (4, 0): f = −4 + 0 + 1 = −3 < 0, label −1 ✓\nEvery sign matches ⇒ **x₂ − x₁ = −1 is a separating hyperplane**."
+        },
+        {
+          "label": "STEP 7 · (d) Why 1/‖w‖ is allowed here",
+          "text": "margin = 1/‖w‖ only when the closest point gives |f(x)| = 1 (the line is in canonical form).\nLine (b): |f| values 1, 3, 1, 1 ⇒ smallest is 1 ✓\nLine (c): |f| values 1, 1, 1, 3 ⇒ smallest is 1 ✓\nBoth are already scaled, so 1/‖w‖ works for both."
+        },
+        {
+          "label": "STEP 8 · (d) Margins  [2M]",
+          "text": "Line (b), w = [[0], [1]]:\n‖w‖ = √(0² + 1²) = 1 ⇒ margin = 1/1 = **1**\nLine (c), w = [[−1], [1]]:\n‖w‖ = √((−1)² + 1²) = √2 ⇒ margin = 1/√2 ≈ **0.7071**\n1 > 0.7071 ⇒ **x₂ = 1 gives the larger margin, so it is the better separator.**\nJustification: the SVM picks the line that is farthest from the closest points; a bigger margin leaves more room for new points."
+        },
+        {
+          "label": "Optional check · distance formula",
+          "text": "*Optional check:* distance from a point to the line = |f(x)|/‖w‖; the margin is the smallest of these.\nLine (b): distances 1/1, 3/1, 1/1, 1/1 ⇒ smallest **1** ✓\nLine (c): distances 1/√2, 1/√2, 1/√2, 3/√2 ⇒ smallest **1/√2** ✓\nThis works even when the line is not scaled, so it is the safe method if |f| at the closest point is not 1."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) min ½(w₁² + w₂²) s.t. 2w₁ + 2w₂ + b ≥ 1, 4w₁ + 4w₂ + b ≥ 1, −(2w₁ + b) ≥ 1, −(4w₁ + b) ≥ 1\n(b) f = x₂ − 1: values 1, 3, −1, −1 ⇒ separates\n(c) f = −x₁ + x₂ + 1: values 1, 1, −1, −3 ⇒ separates\n(d) margins 1 and 1/√2 ≈ 0.7071 ⇒ x₂ = 1 is better"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing the constraint in general (yᵢ(wᵀxᵢ + b) ≥ 1) without substituting the four points: the 1M is for the four lines.\n• Forgetting the −1 label flips the sign: −(2w₁ + b) ≥ 1, not 2w₁ + b ≥ 1.\n• Checking only some points in (b)/(c): each class carries 1M.\n• Using 1/‖w‖ without checking the closest point gives |f| = 1 (or giving 2/‖w‖ without saying it is the full width)."
         }
       ],
-      "answer": "Both lines separate the data; margins 1 and 0.7071, so x₂ = 1 is better.",
+      "answer": "(b), (c) both lines separate the data; (d) margins 1 and 1/√2 ≈ 0.7071, so x₂ = 1 is better.",
       "priority": "must",
       "priorityWhy": "Newest paper (Feb 2026), 8 marks"
     },
@@ -613,7 +1107,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Training data: (2, 2)+, (4, 3)+, (0, 0)−, (−1, 0)−. A solver returns w = (½, ½), b = −1. (a) Primal with its four constraints. [1M] (b) Check every constraint, name the support vectors, find the αᵢ from KKT. [2M] (c) Margin 1/‖w‖. [1M] (d) Classify (3, 0) and (1, 0.5). [1M]"
+          "text": "Training data:\n(2, 2)+,  (4, 3)+,  (0, 0)−,  (−1, 0)−\nA solver returns w = [[1/2], [1/2]], b = −1.\n\n(a) Write the primal problem with its four constraints. [1M]\n(b) Check all constraints, name the support vectors, and find the multipliers αᵢ from KKT. [2M]\n(c) Find the margin 1/‖w‖. [1M]\n(d) Classify (3, 0) and (1, 0.5). [1M]\n\n(Saurabh sir's `MFML_ZC416_Practice_Paper.pdf`, Q.6)"
         }
       ],
       "steps": [
@@ -652,7 +1146,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "1-D data x = [−1.5, −0.5, 0.5, 1.5], y = [1, −1, −1, 1] (not linearly separable). Feature map φ(x) = [1, √2·x, x²]. (a) Show the kernel is k(x, z) = (1 + xz)². [3M] (b) Compute the 4×4 kernel matrix Kᵢⱼ = k(xᵢ, xⱼ). [3M]"
+          "text": "Suppose you are given 1-dimensional data that is not linearly separable:\nInputs x = [−1.5, −0.5, 0.5, 1.5]\nLabels y = [1, −1, −1, 1]\nConsider the feature map φ(x) = [1, √2 x, x²].\n\n(a) Show that the kernel function corresponding to the feature map φ is given by k(x, z) = (1 + xz)². [3M]\n(b) Compute the 4 × 4 kernel matrix Kᵢⱼ = k(xᵢ, xⱼ). [3M]"
         }
       ],
       "steps": [
@@ -691,7 +1185,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "K(x, z) = (xᵀz)² + 3(xᵀz + 2)² for x, z ∈ ℝⁿ. If possible, find φ: ℝⁿ → ℝ^(n² + n + 1) with K(x, z) = φ(x)ᵀφ(z)."
+          "text": "Let x and z be two n × 1 vectors, for which a kernel function is defined as\nK(x, z) = (xᵀz)² + 3(xᵀz + 2)²\n\nIf possible, find a mapping φ from the space of n × 1 vectors to the space of (n² + n + 1) × 1 vectors for which the given kernel function represents the inner product. Otherwise explain why such a mapping is not possible for the given kernel function. [5 Marks]"
         }
       ],
       "steps": [
@@ -730,7 +1224,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "X = [(4, −3), (0, 1)], φ(x) = [x₁, x₂, ‖x‖]ᵀ. Compute the kernel matrix K."
+          "text": "For the data set\nX = [(4, −3), (0, 1)]\nand the feature transformation\nφ(x) = [x₁, x₂, ‖x‖]ᵀ,\ncompute the Kernel matrix K. [3 marks]"
         }
       ],
       "steps": [
@@ -761,7 +1255,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "φ(x) = [1, x₁, …, xₘ, x₁³, …, xₘ³, x₁x₂x₃, x₂x₃x₄, …, xₘ₋₂xₘ₋₁xₘ]ᵀ. Find the dimension of the transformed data and the kernel K(x, y)."
+          "text": "A data analyst was interested in using Support Vector Machine (SVM) for binary classification. But the m-dimensional data he is interested in is not linearly separable. So one of his interns arrived at a feature map for transforming the data into a higher-dimensional space:\nφ(x) = [1, x₁, …, x_{m}, x₁³, …, x_{m}³, x₁x₂x₃, x₂x₃x₄, …, x_{m−2}x_{m−1}x_{m}]ᵀ\n\nFind the dimension of the transformed data and find the corresponding kernel K(x, y) that can be used in SVM. [1.5 marks]"
         }
       ],
       "steps": [

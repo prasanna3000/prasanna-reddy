@@ -517,6 +517,268 @@
           ]
         },
         {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Sep 2025 Q4: distance from the minimum, momentum vs plain GD",
+            "height": 260,
+            "xlim": [
+              0,
+              25
+            ],
+            "ylim": [
+              -0.25,
+              0.55
+            ],
+            "xlabel": "iteration t",
+            "ylabel": "x − 1",
+            "caption": "f = (x − 1)² + (y − 1)², start 1.5, α = 0.05. Plain GD (blue) shrinks the gap by 0.9 each step: 0.5, 0.45, 0.405, … Momentum (β = 0.8, yellow) starts the same (1.45), then speeds up (1.365 vs 1.405 after two steps), overshoots past the minimum around t = 6 and swings back. Faster early, oscillates later.",
+            "series": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    25,
+                    0
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.4
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0.5
+                  ],
+                  [
+                    1,
+                    0.45
+                  ],
+                  [
+                    2,
+                    0.405
+                  ],
+                  [
+                    3,
+                    0.3645
+                  ],
+                  [
+                    4,
+                    0.328
+                  ],
+                  [
+                    5,
+                    0.2952
+                  ],
+                  [
+                    6,
+                    0.2657
+                  ],
+                  [
+                    7,
+                    0.2391
+                  ],
+                  [
+                    8,
+                    0.2152
+                  ],
+                  [
+                    9,
+                    0.1937
+                  ],
+                  [
+                    10,
+                    0.1743
+                  ],
+                  [
+                    11,
+                    0.1569
+                  ],
+                  [
+                    12,
+                    0.1412
+                  ],
+                  [
+                    13,
+                    0.1271
+                  ],
+                  [
+                    14,
+                    0.1144
+                  ],
+                  [
+                    15,
+                    0.1029
+                  ],
+                  [
+                    16,
+                    0.0927
+                  ],
+                  [
+                    17,
+                    0.0834
+                  ],
+                  [
+                    18,
+                    0.075
+                  ],
+                  [
+                    19,
+                    0.0675
+                  ],
+                  [
+                    20,
+                    0.0608
+                  ],
+                  [
+                    21,
+                    0.0547
+                  ],
+                  [
+                    22,
+                    0.0492
+                  ],
+                  [
+                    23,
+                    0.0443
+                  ],
+                  [
+                    24,
+                    0.0399
+                  ],
+                  [
+                    25,
+                    0.0359
+                  ]
+                ],
+                "kind": "path",
+                "color": "blue",
+                "width": 2.2,
+                "radius": 3,
+                "label": "plain GD"
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0.5
+                  ],
+                  [
+                    1,
+                    0.45
+                  ],
+                  [
+                    2,
+                    0.365
+                  ],
+                  [
+                    3,
+                    0.2605
+                  ],
+                  [
+                    4,
+                    0.1508
+                  ],
+                  [
+                    5,
+                    0.048
+                  ],
+                  [
+                    6,
+                    -0.039
+                  ],
+                  [
+                    7,
+                    -0.1047
+                  ],
+                  [
+                    8,
+                    -0.1469
+                  ],
+                  [
+                    9,
+                    -0.1659
+                  ],
+                  [
+                    10,
+                    -0.1645
+                  ],
+                  [
+                    11,
+                    -0.1469
+                  ],
+                  [
+                    12,
+                    -0.1182
+                  ],
+                  [
+                    13,
+                    -0.0834
+                  ],
+                  [
+                    14,
+                    -0.0472
+                  ],
+                  [
+                    15,
+                    -0.0135
+                  ],
+                  [
+                    16,
+                    0.0148
+                  ],
+                  [
+                    17,
+                    0.0359
+                  ],
+                  [
+                    18,
+                    0.0492
+                  ],
+                  [
+                    19,
+                    0.055
+                  ],
+                  [
+                    20,
+                    0.0541
+                  ],
+                  [
+                    21,
+                    0.0479
+                  ],
+                  [
+                    22,
+                    0.0382
+                  ],
+                  [
+                    23,
+                    0.0267
+                  ],
+                  [
+                    24,
+                    0.0147
+                  ],
+                  [
+                    25,
+                    0.0037
+                  ]
+                ],
+                "kind": "path",
+                "color": "yellow",
+                "width": 2.2,
+                "radius": 3,
+                "label": "momentum β = 0.8"
+              }
+            ]
+          }
+        },
+        {
           "type": "h",
           "text": "Fastest path (about 45 min)"
         },
@@ -613,6 +875,241 @@
           "caption": "In board letters: vₜ = βᵗv₀ − η(βᵗ⁻¹∇L₀ + … + ∇Lₜ₋₁). The start value fades as γᵗ (= βᵗ)."
         },
         {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Unrolling aₜ₊₁ = γaₜ + (1 − γ)gₜ: who is left in a₅ (γ = 0.9 shown)",
+            "height": 250,
+            "xlim": [
+              -0.6,
+              5.6
+            ],
+            "ylim": [
+              0,
+              0.75
+            ],
+            "caption": "a₅ = (1 − γ)[g₄ + γg₃ + γ²g₂ + γ³g₁ + γ⁴g₀] + γ⁵a₀. Recent gradients get weight (1 − γ) = 0.1, older ones shrink by γ each step, and the starting value a₀ keeps γ⁵ = 0.59 here. Sep 2024 Q(C): the contribution of a₀ to a₅ is γ⁵a₀.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -0.275,
+                    0
+                  ],
+                  [
+                    0.275,
+                    0
+                  ],
+                  [
+                    0.275,
+                    0.1
+                  ],
+                  [
+                    -0.275,
+                    0.1
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.55
+              },
+              {
+                "points": [
+                  [
+                    0.725,
+                    0
+                  ],
+                  [
+                    1.275,
+                    0
+                  ],
+                  [
+                    1.275,
+                    0.09
+                  ],
+                  [
+                    0.725,
+                    0.09
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.55
+              },
+              {
+                "points": [
+                  [
+                    1.725,
+                    0
+                  ],
+                  [
+                    2.275,
+                    0
+                  ],
+                  [
+                    2.275,
+                    0.081
+                  ],
+                  [
+                    1.725,
+                    0.081
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.55
+              },
+              {
+                "points": [
+                  [
+                    2.725,
+                    0
+                  ],
+                  [
+                    3.275,
+                    0
+                  ],
+                  [
+                    3.275,
+                    0.0729
+                  ],
+                  [
+                    2.725,
+                    0.0729
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.55
+              },
+              {
+                "points": [
+                  [
+                    3.725,
+                    0
+                  ],
+                  [
+                    4.275,
+                    0
+                  ],
+                  [
+                    4.275,
+                    0.0656
+                  ],
+                  [
+                    3.725,
+                    0.0656
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.55
+              },
+              {
+                "points": [
+                  [
+                    4.725,
+                    0
+                  ],
+                  [
+                    5.275,
+                    0
+                  ],
+                  [
+                    5.275,
+                    0.5905
+                  ],
+                  [
+                    4.725,
+                    0.5905
+                  ]
+                ],
+                "kind": "fill",
+                "color": "yellow",
+                "alpha": 0.55
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0.15
+                  ]
+                ],
+                "kind": "text",
+                "text": "g₄",
+                "color": "white",
+                "dx": 0,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0.14
+                  ]
+                ],
+                "kind": "text",
+                "text": "g₃",
+                "color": "white",
+                "dx": 0,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    0.131
+                  ]
+                ],
+                "kind": "text",
+                "text": "g₂",
+                "color": "white",
+                "dx": 0,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    3,
+                    0.1229
+                  ]
+                ],
+                "kind": "text",
+                "text": "g₁",
+                "color": "white",
+                "dx": 0,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    4,
+                    0.1156
+                  ]
+                ],
+                "kind": "text",
+                "text": "g₀",
+                "color": "white",
+                "dx": 0,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    5,
+                    0.6405
+                  ]
+                ],
+                "kind": "text",
+                "text": "a₀: γ⁵",
+                "color": "yellow",
+                "dx": 0,
+                "align": "center"
+              }
+            ]
+          }
+        },
+        {
           "type": "h",
           "text": "Fastest path (about 20 min)"
         },
@@ -633,7 +1130,7 @@
         {
           "type": "steps",
           "items": [
-            "**Objective:** read off what to minimise. \"Squared distance to (0, 0)\" ⇒ x² + y²; a norm ‖·‖_A ⇒ xᵀAx.",
+            "**Objective:** read off what to minimise. \"Squared distance to (0, 0)\" ⇒ x² + y²; a norm ‖·‖_{A} ⇒ xᵀAx.",
             "**Standard form:** every inequality as g(x) ≤ 0. x + y − 1 ≥ 0 becomes 1 − x − y ≤ 0.",
             "**Lagrangian:** L = f + Σλᵢgᵢ with λᵢ ≥ 0 (p. 20–21).",
             "**Equalities** h(x) = 0 get a multiplier μ with no sign rule (p. 26)."
@@ -647,6 +1144,200 @@
           "type": "trap",
           "label": "Exam trap",
           "text": "Writing the ≥ constraint as it stands. The sign rule λ ≥ 0 only works for g ≤ 0."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Sep 2025 Q3b: cheapest point in the strip 1 ≤ x + y ≤ 3",
+            "height": 280,
+            "equal": true,
+            "xlim": [
+              -0.6,
+              3.3
+            ],
+            "ylim": [
+              -0.6,
+              3.3
+            ],
+            "xlabel": "x",
+            "ylabel": "y",
+            "caption": "Cost 3(x² + y²) grows in circles around the tower at (0, 0). The feasible region R is the shaded strip. The smallest circle that touches R touches the line x + y = 1 at (½, ½): there ∇f is parallel to the constraint's normal (1, 1), which is the Lagrange condition ∇f = λ∇g. The constraint x + y ≤ 3 is inactive (its λ = 0).",
+            "series": [
+              {
+                "points": [
+                  [
+                    -42.4264,
+                    43.4264
+                  ],
+                  [
+                    43.4264,
+                    -42.4264
+                  ],
+                  [
+                    45.4264,
+                    -42.4264
+                  ],
+                  [
+                    -42.4264,
+                    45.4264
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.14
+              },
+              {
+                "points": [
+                  [
+                    -42.4264,
+                    43.4264
+                  ],
+                  [
+                    43.4264,
+                    -42.4264
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 2
+              },
+              {
+                "points": [
+                  [
+                    -42.4264,
+                    45.4264
+                  ],
+                  [
+                    45.4264,
+                    -42.4264
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "px": "0.35*cos(t)",
+                "py": "0.35*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "sqrt(0.5)*cos(t)",
+                "py": "sqrt(0.5)*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "1.2*cos(t)",
+                "py": "1.2*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "1.8*cos(t)",
+                "py": "1.8*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "2.5*cos(t)",
+                "py": "2.5*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "sqrt(0.5)*cos(t)",
+                "py": "sqrt(0.5)*sin(t)",
+                "kind": "line",
+                "color": "orange",
+                "width": 2
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    0.5
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    0.5
+                  ]
+                ],
+                "kind": "text",
+                "text": "(½, ½): optimum",
+                "color": "yellow",
+                "dx": 10,
+                "dy": -10
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "kind": "dots",
+                "color": "white",
+                "radius": 4
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "kind": "text",
+                "text": "tower",
+                "color": "white",
+                "dx": -8,
+                "dy": 12,
+                "align": "right"
+              },
+              {
+                "points": [
+                  [
+                    1.6,
+                    1.95
+                  ]
+                ],
+                "kind": "text",
+                "text": "x + y = 3 (inactive)",
+                "color": "blue",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    1.0,
+                    0.1
+                  ]
+                ],
+                "kind": "text",
+                "text": "x + y = 1 (active)",
+                "color": "blue",
+                "dx": 0
+              }
+            ]
+          }
         },
         {
           "type": "h",
@@ -674,6 +1365,165 @@
             "Put them into the constraint to find μ.",
             "μ* = df*/dc: how much the optimum changes when the constraint is loosened."
           ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Sourabh P35: the best level curve just touches the constraint line",
+            "height": 280,
+            "equal": true,
+            "xlim": [
+              -0.5,
+              4.2
+            ],
+            "ylim": [
+              -0.8,
+              3.4
+            ],
+            "xlabel": "x",
+            "ylabel": "y",
+            "caption": "min x² + 2y² subject to x + y = 3. The ellipses x² + 2y² = c grow until one touches the line, at (2, 1) with c = f* = 6. At that point ∇f = (4, 4) is parallel to ∇h = (1, 1): ∇f = λ∇h with λ* = 4 (P35 calls it λ; this board writes μ), and λ* = df*/dc is the price of moving the line out.",
+            "series": [
+              {
+                "px": "sqrt(1)*cos(t)",
+                "py": "sqrt(1/2)*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "sqrt(3)*cos(t)",
+                "py": "sqrt(3/2)*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "sqrt(9)*cos(t)",
+                "py": "sqrt(9/2)*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "sqrt(6)*cos(t)",
+                "py": "sqrt(3)*sin(t)",
+                "kind": "line",
+                "color": "orange",
+                "width": 2
+              },
+              {
+                "points": [
+                  [
+                    -42.4264,
+                    45.4264
+                  ],
+                  [
+                    45.4264,
+                    -42.4264
+                  ]
+                ],
+                "kind": "line",
+                "color": "blue",
+                "width": 2
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2.6,
+                    1.6
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.2
+              },
+              {
+                "points": [
+                  [
+                    2.6,
+                    1.6
+                  ],
+                  [
+                    2.5445,
+                    1.3945
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.2
+              },
+              {
+                "points": [
+                  [
+                    2.6,
+                    1.6
+                  ],
+                  [
+                    2.3945,
+                    1.5445
+                  ]
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 2.2
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "kind": "text",
+                "text": "(2, 1), f* = 6",
+                "color": "yellow",
+                "dx": -10,
+                "dy": 14,
+                "align": "right"
+              },
+              {
+                "points": [
+                  [
+                    2.6,
+                    1.6
+                  ]
+                ],
+                "kind": "text",
+                "text": "∇f ∥ ∇h",
+                "color": "yellow",
+                "dx": 8
+              },
+              {
+                "points": [
+                  [
+                    0.2,
+                    3.15
+                  ]
+                ],
+                "kind": "text",
+                "text": "x + y = 3",
+                "color": "blue",
+                "dx": 0
+              }
+            ]
+          }
         },
         {
           "type": "h",
@@ -716,6 +1566,105 @@
             "Substitute back: that is D(λ).",
             "State the dual: max D(λ) s.t. λ ≥ 0. If asked, solve it and check D* = f*."
           ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Sourabh P36: the dual function sits below the primal optimum",
+            "height": 250,
+            "xlim": [
+              -0.2,
+              2.2
+            ],
+            "ylim": [
+              -1.2,
+              3.2
+            ],
+            "xlabel": "λ",
+            "ylabel": "D(λ)",
+            "caption": "min ½(x² + y²) s.t. x + 2y ≥ 5. Minimising L over (x, y) gives x = λ, y = 2λ and D(λ) = 5λ − 2.5λ². Every D(λ) is ≤ p* = 2.5 (weak duality). The top of D, at λ* = 1, reaches 2.5 exactly (strong duality), and (x, y) = (1, 2) is the primal optimum.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -0.2,
+                    2.5
+                  ],
+                  [
+                    2.2,
+                    2.5
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 1.6,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "fx": "5*x-2.5*x*x",
+                "domain": [
+                  -0.2,
+                  2.2
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    2.5
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    2.5
+                  ]
+                ],
+                "kind": "text",
+                "text": "λ* = 1, d* = p* = 2.5",
+                "color": "yellow",
+                "dx": 0,
+                "dy": -14,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    1.55,
+                    2.75
+                  ]
+                ],
+                "kind": "text",
+                "text": "p* = 2.5",
+                "color": "orange",
+                "dx": 0
+              },
+              {
+                "points": [
+                  [
+                    0.05,
+                    -0.6
+                  ]
+                ],
+                "kind": "text",
+                "text": "D(λ) = 5λ − 2.5λ²",
+                "color": "white",
+                "dx": 0
+              }
+            ]
+          }
         },
         {
           "type": "h",
@@ -986,7 +1935,7 @@
             ],
             [
               "Adam",
-              "Fᵢ ← ρ_fFᵢ + (1 − ρ_f)(∂f/∂wᵢ);  Aᵢ as RMSProp;  wᵢ ← wᵢ − ηₜFᵢ/√Aᵢ,  ηₜ = η√(1 − ρᵗ)/(1 − ρ_fᵗ)",
+              "Fᵢ ← ρ_{f}Fᵢ + (1 − ρ_{f})(∂f/∂wᵢ);  Aᵢ as RMSProp;  wᵢ ← wᵢ − ηₜFᵢ/√Aᵢ,  ηₜ = η√(1 − ρᵗ)/(1 − ρ_{f}ᵗ)",
               "p. 17–19"
             ]
           ]
@@ -994,7 +1943,145 @@
         {
           "type": "note",
           "label": "Defaults",
-          "text": "ρ_f = 0.9, ρ = 0.999. The slides write α for η. AdaGrad's A only grows, so its steps shrink forever; RMSProp forgets old gradients; Adam adds momentum and a bias correction."
+          "text": "ρ_{f} = 0.9, ρ = 0.999. The slides write α for η. AdaGrad's A only grows, so its steps shrink forever; RMSProp forgets old gradients; Adam adds momentum and a bias correction."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Optimizers Set Q4: step size on a constant slope g = 4 (α = 1)",
+            "height": 250,
+            "xlim": [
+              0.5,
+              10.5
+            ],
+            "ylim": [
+              0,
+              1.6
+            ],
+            "xlabel": "iteration t",
+            "ylabel": "step size",
+            "caption": "AdaGrad divides by the square root of the sum of all past g², so its step α/√t = 1, 0.71, 0.58, 0.5, … keeps shrinking and stalls on long plateaus (below 0.1α from t = 101). RMSProp forgets old gradients (ρ = 0.5): Aₜ = g²(1 − ρᵗ) and the step 1/√(1 − 0.5ᵗ) = 1.41, 1.15, 1.07, … settles at α = 1.",
+            "series": [
+              {
+                "points": [
+                  [
+                    0.5,
+                    1
+                  ],
+                  [
+                    10.5,
+                    1
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1.0
+                  ],
+                  [
+                    2,
+                    0.7071
+                  ],
+                  [
+                    3,
+                    0.5774
+                  ],
+                  [
+                    4,
+                    0.5
+                  ],
+                  [
+                    5,
+                    0.4472
+                  ],
+                  [
+                    6,
+                    0.4082
+                  ],
+                  [
+                    7,
+                    0.378
+                  ],
+                  [
+                    8,
+                    0.3536
+                  ],
+                  [
+                    9,
+                    0.3333
+                  ],
+                  [
+                    10,
+                    0.3162
+                  ]
+                ],
+                "kind": "path",
+                "color": "pink",
+                "width": 2.2,
+                "radius": 3.5,
+                "label": "AdaGrad α/√t"
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1.4142
+                  ],
+                  [
+                    2,
+                    1.1547
+                  ],
+                  [
+                    3,
+                    1.069
+                  ],
+                  [
+                    4,
+                    1.0328
+                  ],
+                  [
+                    5,
+                    1.016
+                  ],
+                  [
+                    6,
+                    1.0079
+                  ],
+                  [
+                    7,
+                    1.0039
+                  ],
+                  [
+                    8,
+                    1.002
+                  ],
+                  [
+                    9,
+                    1.001
+                  ],
+                  [
+                    10,
+                    1.0005
+                  ]
+                ],
+                "kind": "path",
+                "color": "green",
+                "width": 2.2,
+                "radius": 3.5,
+                "label": "RMSProp ρ = 0.5"
+              }
+            ]
+          }
         },
         {
           "type": "h",
@@ -1021,7 +2108,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Consider the function J(w₀, w₁) = (w₀ − 3)² + (w₁ − 3)². We wish to minimise J(w₀, w₁) using the Gradient Descent algorithm with momentum. The initial parameter values are (w₀⁰, w₁⁰) = (2, 2), the learning rate is η = 0.05, the momentum parameter is β = 0.5, and the initial velocity vector is (v₀⁰, v₁⁰) = (0, 0). Compute the parameter value (w₀¹, w₁¹) after the first iteration and (w₀², w₁²) after the second iteration. [4M]"
+          "text": "Consider the function\nJ(w₀, w₁) = (w₀ − 3)² + (w₁ − 3)²\nWe wish to minimise J(w₀, w₁) using the Gradient Descent algorithm with momentum, with\n• initial parameter values (w₀⁰, w₁⁰) = (2, 2)\n• learning rate η = 0.05\n• momentum parameter β = 0.5\n• initial velocity vector (v₀⁰, v₁⁰) = (0, 0)\n\nCompute the parameter value (w₀¹, w₁¹) after the first iteration and (w₀², w₁²) after the second iteration. [4M]"
         }
       ],
       "steps": [
@@ -1055,7 +2142,7 @@
         },
         {
           "label": "STEP 5 · Iteration 1: position",
-          "text": "w¹ = w⁰ + v¹ = (2, 2) + (0.1, 0.1) = (2 + 0.1, 2 + 0.1) = **(2.1, 2.1)**  [1M]\nCheck: with v⁰ = 0 this is exactly one plain GD step, 2 − 0.05 × (−2) = 2.1 ✓"
+          "text": "w¹ = w⁰ + v¹ = (2, 2) + (0.1, 0.1) = (2 + 0.1, 2 + 0.1) = **(2.1, 2.1)**  [1M]\n*Optional check:* with v⁰ = 0 this is exactly one plain GD step, 2 − 0.05 × (−2) = 2.1 ✓"
         },
         {
           "label": "STEP 6 · Iteration 2: gradient at w¹",
@@ -1074,7 +2161,7 @@
           "text": "t = 0: w = (2, 2), ∇J = (−2, −2), new v = (0.1, 0.1), new w = (2.1, 2.1).\nt = 1: w = (2.1, 2.1), ∇J = (−1.8, −1.8), new v = (0.14, 0.14), new w = (2.24, 2.24)."
         },
         {
-          "label": "STEP 10 · Sense check",
+          "label": "STEP 10 · Sense check (optional)",
           "text": "Plain GD would give w² = 2.1 − 0.05 × (−1.8) = 2.19. Momentum reached 2.24: the extra 0.05 is β × v¹. Both coordinates are identical because J is symmetric in w₀ and w₁ and the start is symmetric, so you could compute one coordinate and copy it."
         },
         {
@@ -1098,7 +2185,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "f(x, y) = (x − 1)² + (y − 1)², start (1.5, 1.5), α = 0.05, β = 0.8. Two momentum iterations and two plain GD iterations. Is momentum better?"
+          "text": "Consider the function of two variables\nf(x, y) = (x − 1)² + (y − 1)²\nYou apply gradient descent with momentum to find the point where f(x, y) attains its global minimum, with\n• initial values x₀ = 1.5, y₀ = 1.5\n• learning parameter α = 0.05\n• momentum parameter β = 0.8\n\n• Find (x₁, y₁), (x₂, y₂) using the first two iterations of gradient descent **with momentum**.\n• Also find (a₁, b₁), (a₂, b₂) using the first two iterations of **plain** gradient descent with the same initial values x₀ = 1.5, y₀ = 1.5 and learning parameter α = 0.05.\n• Conclude whether there is any advantage of using gradient descent with momentum instead of just gradient descent. [7M]"
         }
       ],
       "steps": [
@@ -1196,7 +2283,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Fit ŷ = w₀ + w₁x to (1, 1) and (2, 3) with J = ½Σ(ŷᵢ − yᵢ)². (a) Write J, its gradient, and the Hessian; show J is convex. [2M] (b) From (0, 0) do two momentum iterations with η = 0.05, β = 0.5, v₀ = 0 (vₜ₊₁ = βvₜ − η∇J, wₜ₊₁ = wₜ + vₜ₊₁). [3M] (c) Find the exact minimiser. [1M]"
+          "text": "Fit ŷ = w₀ + w₁x to the points (1, 1) and (2, 3) with\nJ = ½ Σ(ŷᵢ − yᵢ)²\n\n(a) Write J, its gradient, and the Hessian; show J is convex. [2M]\n(b) From (0, 0) do two momentum iterations with η = 0.05, β = 0.5, v₀ = 0, using\nvₜ₊₁ = βvₜ − η∇J,  wₜ₊₁ = wₜ + vₜ₊₁. [3M]\n(c) Find the exact minimiser. [1M]\n\n(Saurabh sir's `MFML_ZC416_Practice_Paper.pdf`, Q.4)"
         }
       ],
       "steps": [
@@ -1229,8 +2316,8 @@
           "text": "The question defines J = ½Σ(ŷᵢ − yᵢ)² = ½Σrᵢ²: half the sum of squared residuals (not a mean: there is no 1/n).\nJ = ½(r₁² + r₂²) = **½[(w₀ + w₁ − 1)² + (w₀ + 2w₁ − 3)²]**.\nThe ½ is there so that the 2 from differentiating a square cancels (STEP 2–3)."
         },
         {
-          "label": "STEP 1 · (a) J expanded (check)",
-          "text": "(w₀ + w₁ − 1)² = w₀² + w₁² + 1 + 2w₀w₁ − 2w₀ − 2w₁\n(w₀ + 2w₁ − 3)² = w₀² + 4w₁² + 9 + 4w₀w₁ − 6w₀ − 12w₁\nSum = 2w₀² + 5w₁² + 6w₀w₁ − 8w₀ − 14w₁ + 10\nJ = ½ × sum = **w₀² + 2.5w₁² + 3w₀w₁ − 4w₀ − 7w₁ + 5**.\nCheck: at the start (0, 0), J = 5 (= ½[1 + 9]). You don't need to expand in the exam; it only confirms the gradient in STEP 2–3."
+          "label": "STEP 1 · (a) J expanded (optional)",
+          "text": "(w₀ + w₁ − 1)² = w₀² + w₁² + 1 + 2w₀w₁ − 2w₀ − 2w₁\n(w₀ + 2w₁ − 3)² = w₀² + 4w₁² + 9 + 4w₀w₁ − 6w₀ − 12w₁\nSum = 2w₀² + 5w₁² + 6w₀w₁ − 8w₀ − 14w₁ + 10\nJ = ½ × sum = **w₀² + 2.5w₁² + 3w₀w₁ − 4w₀ − 7w₁ + 5**.\n*Optional check:* at the start (0, 0), J = 5 (= ½[1 + 9]). You don't need to expand in the exam; it only confirms the gradient in STEP 2–3."
         },
         {
           "label": "STEP 2 · (a) ∂J/∂w₀",
@@ -1285,7 +2372,7 @@
           "text": "Set ∇J = 0: 2w₀ + 3w₁ = 4 … (i), 3w₀ + 5w₁ = 7 … (ii).\n3 × (i): 6w₀ + 9w₁ = 12; 2 × (ii): 6w₀ + 10w₁ = 14. Subtract: w₁ = 2.\nPut into (i): 2w₀ + 6 = 4 ⇒ w₀ = −1."
         },
         {
-          "label": "STEP 14 · (c) Check",
+          "label": "STEP 14 · (c) Check (optional)",
           "text": "ŷ = −1 + 2x gives ŷ(1) = 1 and ŷ(2) = 3: both points exactly, so J = 0, the minimum."
         },
         {
@@ -1310,7 +2397,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Minimise J(w₁, w₂) = (w₁ − 1)² + 2(w₂ + 1)² from w₀ = (0, 0) with η = 0.1. (a) Run two iterations of momentum with β = 0.9 and v₀ = 0 (use vₜ₊₁ = βvₜ − η∇J, wₜ₊₁ = wₜ + vₜ₊₁). (b) Run two iterations of plain GD with the same η. (c) Compare J after two iterations of each method."
+          "text": "Minimise\nJ(w₁, w₂) = (w₁ − 1)² + 2(w₂ + 1)²\nfrom w₀ = (0, 0) with η = 0.1.\n\n(a) Run two iterations of momentum with β = 0.9 and v₀ = 0, using vₜ₊₁ = βvₜ − η∇J, wₜ₊₁ = wₜ + vₜ₊₁.\n(b) Run two iterations of plain GD with the same η.\n(c) Compare J after two iterations of each method.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 31)"
         }
       ],
       "steps": [
@@ -1400,7 +2487,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Consider f(x, y) = 3x² + 2y². Gradient descent with a momentum term is used to find the minimum of f, with momentum/friction parameter β. Find β, given: (i) the initial point is (x₀, y₀) = (2, 4); (ii) the iterate after 3 iterations is (x₃, y₃) = (−7.36, 1.12); (iii) a fixed step size α = 0.5 is used in every iteration. **[4M]**"
+          "text": "Consider\nf(x, y) = 3x² + 2y²\nGradient descent with a momentum term is used to find the minimum of f, with momentum (friction) parameter β.\n\nFind β, given:\n(i) the initial point is (x₀, y₀) = (2, 4);\n(ii) the iterate after 3 iterations is (x₃, y₃) = (−7.36, 1.12);\n(iii) a fixed step size α = 0.5 is used in every iteration.\n[4M]"
         }
       ],
       "steps": [
@@ -1642,7 +2729,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Update rule: aₜ₊₁ = γaₜ + (1 − γ)∇L, wₜ₊₁ = wₜ − aₜ₊₁. What is the contribution of a₀ to a₅?"
+          "text": "Consider a gradient update rule given by:\naₜ₊₁ = γaₜ + (1 − γ)∇_{w}(L)\nwₜ₊₁ = wₜ − aₜ₊₁\n\nWhat is the contribution of a₀ while computing the value of a₅? [2 Marks]"
         }
       ],
       "steps": [
@@ -1716,7 +2803,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Fit ŷ = wx (no bias) to the data (1, 2) and (2, 5) with the mean squared error L(w) = (1/n)Σ(wxᵢ − yᵢ)². (a) Write L(w) and dL/dw. (b) Two RMSProp updates from w₀ = 0, A₀ = 0, ρ = 0.9, η = 0.1, ε = 10⁻⁸. (c) The exact minimiser, and how far w₂ still is from it."
+          "text": "Fit ŷ = wx (no bias) to the data (1, 2) and (2, 5) with the mean squared error\nL(w) = (1/n) Σ(wxᵢ − yᵢ)²\n\n(a) Write L(w) and dL/dw for this data.\n(b) Do two RMSProp updates from w₀ = 0, A₀ = 0 with ρ = 0.9, η = 0.1, ε = 10⁻⁸.\n(c) Find the exact minimiser and say how far w₂ still is from it.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 32)"
         }
       ],
       "steps": [
@@ -1750,7 +2837,7 @@
         },
         {
           "label": "STEP 1.5 · (a) Average them: L(w)",
-          "text": "Mean squared error = (1/n) × sum of the squares, with n = 2:\nL(w) = (1/2)[(w − 2)² + (2w − 5)²]\nSo the ½ in front is **1/n with n = 2**, not a convenience factor.\nCheck at w = 0: L = ½[4 + 25] = **14.5**."
+          "text": "Mean squared error = (1/n) × sum of the squares, with n = 2:\nL(w) = (1/2)[(w − 2)² + (2w − 5)²]\nSo the ½ in front is **1/n with n = 2**, not a convenience factor.\n*Optional check:* at w = 0: L = ½[4 + 25] = **14.5**."
         },
         {
           "label": "STEP 1.6 · (a) Optional: expand",
@@ -1811,7 +2898,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Minimise f(w₁, w₂) = w₁² + 10w₂² from (1, 1). (a) Show that plain GD with η = 0.5 diverges in w₂. (b) Do two AdaGrad steps with η = 0.5, G₀ = 0, ignoring ε. (c) Give f after the two AdaGrad steps."
+          "text": "Minimise\nf(w₁, w₂) = w₁² + 10w₂²\nfrom (1, 1).\n\n(a) Show that plain GD with η = 0.5 diverges in w₂.\n(b) Do two AdaGrad steps with η = 0.5, G₀ = 0, ignoring ε.\n(c) Give f after the two AdaGrad steps.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 33)"
         }
       ],
       "steps": [
@@ -1910,7 +2997,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "f(w₁, w₂) = w₁² + 4w₂², start (1, 1), η = 0.1, β₁ = 0.9, β₂ = 0.999, m₀ = v₀ = 0. Two Adam updates with bias correction."
+          "text": "Minimise\nf(w₁, w₂) = w₁² + 4w₂²\nfrom (1, 1) with Adam: η = 0.1, β₁ = 0.9, β₂ = 0.999, ε ≈ 0, m₀ = v₀ = 0.\n\n(a) Find ∇f.\n(b) Perform two Adam updates, showing m, v, the bias-corrected m̂, v̂ and w.\n(c) Explain numerically why both coordinates moved by the same amount in step 1.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 34)"
         }
       ],
       "steps": [
@@ -1924,7 +3011,7 @@
         },
         {
           "label": "Notation",
-          "text": "Sourabh sir's symbols are kept: **m, v, β₁, β₂** (F, A, ρ_f, ρ on the slides and boards), **g** = gradient. m ← β₁m + (1 − β₁)g; v ← β₂v + (1 − β₂)g²; m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ); w ← w − ηm̂/√v̂ (`Lecture_11.pdf` p. 17–18)."
+          "text": "Sourabh sir's symbols are kept: **m, v, β₁, β₂** (F, A, ρ_{f}, ρ on the slides and boards), **g** = gradient. m ← β₁m + (1 − β₁)g; v ← β₂v + (1 − β₂)g²; m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ); w ← w − ηm̂/√v̂ (`Lecture_11.pdf` p. 17–18)."
         },
         {
           "label": "STEP 1 · Gradient",
@@ -1985,7 +3072,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "⟨u, v⟩ = uᵀAv with A = [[3, 1], [1, 3]]. Cost C(x, y) = 2‖(x, y)‖² in this norm; region R: x + y − 1 ≥ 0, x + y − 3 ≤ 0. (b) Formulate the problem. [1M] (c) Lagrangian with λ₁, λ₂ ≥ 0, and the dual problem. [2M]"
+          "text": "Let A = [[3, 1], [1, 3]]. An inner product on ℝ² is defined by ⟨u, v⟩ = uᵀAv, for u, v ∈ ℝ². The norm induced by this inner product is ‖x‖ = √⟨x, x⟩.\n\nA signal tower is located at the origin (0, 0). The cost of placing a receiver at a point (x, y) ∈ ℝ² is\nC(x, y) = 2‖(x, y)‖²\nThe receiver must be placed in the region\nR = {(x, y) ∈ ℝ² : x + y − 1 ≥ 0, x + y − 3 ≤ 0}\n\n(b) Formulate the constrained optimization problem to determine the point in the region R at which the cost function C(x, y) is minimized. [1M]\n(c) Let λ₁ ≥ 0 and λ₂ ≥ 0 be the Lagrange multipliers corresponding to the constraints x + y − 1 ≥ 0 and x + y − 3 ≤ 0 respectively. Formulate the Lagrangian function and hence write the corresponding Lagrangian dual problem. [2M]\n\n(Part (a), why A gives an inner product, is Lecture 3.)"
         }
       ],
       "steps": [
@@ -2050,7 +3137,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Receiver cost 3(x² + y²); region R: x + y − 1 ≥ 0, x + y − 3 ≤ 0. (i) Formulate. [1M] (ii) The Lagrangian dual. [2M]"
+          "text": "A signal tower is placed at (0, 0) and the cost to place a receiver at a point (x, y) is 3(x² + y²). The region where we want to place the receiver is\nR = {(x, y) : x + y − 1 ≥ 0 and x + y − 3 ≤ 0}\n\n(i) Formulate the constrained optimization problem to find the point at which the cost to place the receiver in the region R is minimum. [1M]\n(ii) Formulate a Lagrangian dual problem for the primal problem you formulated in (i). [2M]"
         }
       ],
       "steps": [
@@ -2087,7 +3174,7 @@
           "text": "D(λ₁, λ₂) = −(λ₁ − λ₂)²/6 + λ₁ − 3λ₂. **Dual: max D(λ₁, λ₂) s.t. λ₁, λ₂ ≥ 0.**"
         },
         {
-          "label": "STEP 6 · Check",
+          "label": "STEP 6 · Check (optional)",
           "text": "Try λ₂ = 0: D = −λ₁²/6 + λ₁ ⇒ D′ = −λ₁/3 + 1 = 0 ⇒ λ₁ = 3, D = −1.5 + 3 = 1.5. Primal: x = y = ½ gives 3(¼ + ¼) = 1.5 ✓ (strong duality)."
         },
         {
@@ -2112,7 +3199,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Cost = squared distance to (0, 0); region 7 − 2x + y ≤ 0, x + y + 5 ≥ 0. (i) Formulate. [1.5M] (ii) Lagrangian. [0.5M] (iii) KKT conditions. [4M] (iv) Solve with KKT. [4M]"
+          "text": "A signal tower is placed at (0, 0). The cost to place a receiver at a point (x, y) is equal to the square of the Euclidean distance from that point to the signal tower. The region of interest is\n{(x, y) | 7 − 2x + y ≤ 0, 0 ≤ x + y + 5}\n\n(i) Help the analyst formulate the optimization problem to find the point at which the cost to place the receiver is minimum in the region of interest. [1.5 Marks]\n(ii) Write down the Lagrangian for the constrained optimization problem obtained in (i). [0.5 Marks]\n(iii) What are the KKT conditions for the problem in (i)? [4 Marks]\n(iv) Using KKT conditions, find the solution for the optimization problem in (i). [4 Marks]"
         }
       ],
       "steps": [
@@ -2190,7 +3277,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "M = {(x, y) : x² + y² ≤ 5, x + 2y = 4, x ≥ 0, y ≥ 0}. (i) Formulate the nearest-point problem. [1M] (ii) Lagrangian. [1M] (iii) Find the multipliers so that (4/5, 8/5) satisfies KKT. [2M]"
+          "text": "The set of interest for a data scientist was\nM = {(x, y) ∈ ℝ² | x² + y² ≤ 5, x + 2y = 4, x ≥ 0, y ≥ 0}\n\n(i) Formulate a constrained optimization problem to find a point in M nearest to the origin (0, 0). [1 mark]\n(ii) Write the Lagrangian function for the above problem. [1 mark]\n(iii) Verify and find the values of the Lagrange multipliers such that the point (4/5, 8/5) satisfies the KKT conditions for the above problem. Justify your steps. [2 marks]"
         }
       ],
       "steps": [
@@ -2255,7 +3342,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Find a 2×2 matrix M with trace(M) = 0 that minimises ‖M − A‖² (Frobenius), where A = [[1, 0], [0, 2]]."
+          "text": "The Manager asked the data analyst to find a 2 × 2 matrix M with trace(M) = 0 such that (‖M − A‖₂)² is minimum, where\nA = [[1, 0], [0, 2]]\n\nHelp the data analyst in finding M. [3 marks]\n\n(The norm here is taken entry by entry, i.e. the Frobenius norm, as in the solution.)"
         }
       ],
       "steps": [
@@ -2316,7 +3403,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "min ax + by + cz subject to px + qy + rz = 0. When is there a solution, how many, and what is the objective value there?"
+          "text": "Consider solving the following constrained optimization problem:\nmin ax + by + cz  subject to  px + qy + rz = 0\n\nUse the theory of Lagrange multipliers to obtain a condition on (a, b, c) and (p, q, r) for when there is a solution to this problem and when there is no solution. How many solutions are there when there is a solution, and what is the value of the objective function at a solution point? [4 Marks]"
         }
       ],
       "steps": [
@@ -2369,7 +3456,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "min x² + 2y² s.t. x + y = c. (a) Lagrangian. (b) c = 3: x*, y*, λ*, f*. (c) f* as a function of c; show df*/dc = λ*. (d) Estimate f* at c = 3.1."
+          "text": "Minimise\nf(x, y) = x² + 2y²  subject to  x + y = c\n\n(a) Write the Lagrangian L(x, y, λ) = f − λ(x + y − c).\n(b) For c = 3 find x*, y*, λ* and f*.\n(c) Find f* as a function of c and show df*/dc = λ*.\n(d) Estimate f* for c = 3.1 using λ* and compare with the exact value.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 35)"
         }
       ],
       "steps": [
@@ -2432,7 +3519,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "min ½(x² + y²) s.t. x + 2y ≥ 5. (a) Lagrangian. (b) D(λ). (c) Maximise D, recover (x, y), check strong duality. (d) Is the constraint active?"
+          "text": "Minimise\nf(x, y) = ½(x² + y²)  subject to  x + 2y ≥ 5\n\n(a) Write the Lagrangian with λ ≥ 0.\n(b) Minimise L over (x, y) and find D(λ).\n(c) Maximise D(λ), recover (x*, y*) and check strong duality.\n(d) Is the constraint active? Interpret λ*.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 36)"
         }
       ],
       "steps": [
@@ -2495,7 +3582,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "min 3x₁ + 2x₂ s.t. x₁ + x₂ ≥ 4, x₁ + 3x₂ ≥ 6, x₁, x₂ ≥ 0. (a) Write as min cᵀx s.t. Ax ≤ b. (b) L and D(λ). (c) The dual. (d) Solve both and confirm strong duality."
+          "text": "Consider\nmin_{x₁,x₂} 3x₁ + 2x₂\nsubject to x₁ + x₂ ≥ 4, x₁ + 3x₂ ≥ 6, x₁, x₂ ≥ 0.\n\n(a) Write the problem as min cᵀx s.t. Ax ≤ b; give A (4 × 2), b, c.\n(b) Write the Lagrangian and derive the dual function D(λ).\n(c) Write the dual problem in its simplest form.\n(d) Solve primal and dual by checking corner points, and confirm strong duality.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 39)"
         }
       ],
       "steps": [
@@ -2560,7 +3647,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Assume x ∈ ℝⁿ. (i) f₁(x) = ‖x‖₁. Prove or disprove that f₁ is a convex function **by using the properties of norms** discussed in the course. (ii) Let g(x) be a convex function, A ∈ ℝⁿˣⁿ and b ∈ ℝⁿ. Prove or disprove that h(x) = g(Ax + b) is a convex function **using the definition** of convex functions. [4 marks] (2022 end-sem regular, Q2a)"
+          "text": "Assume x ∈ ℝⁿ.\n\n(i) f₁(x) = ‖x‖₁. Prove or disprove that f₁ is a convex function **by using the properties of norms** discussed in the course.\n(ii) Let g(x) be a convex function, A ∈ ℝⁿˣⁿ and b ∈ ℝⁿ. Prove or disprove that h(x) = g(Ax + b) is a convex function **using the definition** of convex functions. [4 marks]\n\n(2022 end-sem regular, Q2a)"
         }
       ],
       "steps": [
@@ -2648,7 +3735,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Consider the set C = {x | Ax = b}, where A ∈ ℝⁿˣⁿ is a square matrix and b ∈ ℝⁿ. C is the set of **all possible solutions** of the linear system Ax = b. Prove or disprove that C is a convex set. [1 mark] (2022 end-sem makeup, Q3(1)(ii))"
+          "text": "Consider the set C = {x | Ax = b}, where A ∈ ℝⁿˣⁿ is a square matrix and b ∈ ℝⁿ. C is the set of **all possible solutions** of the linear system Ax = b. Prove or disprove that C is a convex set. [1 mark]\n\n(2022 end-sem makeup, Q3(1)(ii))"
         }
       ],
       "steps": [
@@ -2719,7 +3806,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A student minimises f(x) = (x − 5)² with gradient descent with momentum, vₜ₊₁ = βvₜ − αf′(xₜ), xₜ₊₁ = xₜ + vₜ₊₁, v₀ = 0, starting from x₀ = 0, but forgets to note down α and β. The log shows x₀ = 0, x₁ = 1.0, x₂ = 2.6. (a) Recover α and β from the log. [2] (b) Continue the run: compute v₃, x₃ and v₄, x₄. [2] (c) With the same α but no momentum, compute x₁, …, x₄ for plain gradient descent. Compare the two runs after four steps and explain in two or three sentences what momentum bought and what it cost. [2]"
+          "text": "A student minimises\nf(x) = (x − 5)²\nwith gradient descent with momentum\nvₜ₊₁ = βvₜ − αf′(xₜ),  xₜ₊₁ = xₜ + vₜ₊₁,  v₀ = 0\nstarting from x₀ = 0, but forgets to note down α and β. The log shows\nx₀ = 0,  x₁ = 1.0,  x₂ = 2.6\n\n(a) Recover α and β from the log. [2]\n(b) Continue the run: compute v₃, x₃ and v₄, x₄. [2]\n(c) With the same α but no momentum, compute x₁, …, x₄ for plain gradient descent. Compare the two runs after four steps and explain in two or three sentences what momentum bought and what it cost. [2]\n\n(Saurabh sir's `MFML_GD_Optimizers_Practice_Set.pdf`, Q3)"
         }
       ],
       "steps": [
@@ -2796,7 +3883,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Four runs on f(x) = x², all starting at x₀ = 1. Iterates (x₀, x₁, x₂, x₃): A: 1, 0.8, 0.64, 0.512. B: 1, −0.5, 0.25, −0.125. C: 1, −1.2, 1.44, −1.728. D: 1, 0.8, 0.54, 0.302. (a) Runs A, B, C used plain GD with a constant learning rate: find each α and classify the behaviour (monotone convergence, oscillating convergence, divergence); state the general rule. [2.5] (b) Show that run D cannot be plain GD with a constant learning rate. Assuming momentum (vₜ₊₁ = βvₜ − αf′(xₜ), xₜ₊₁ = xₜ + vₜ₊₁, v₀ = 0), find α and β and verify with x₃. [1.5]  (Parts (c)–(d) of this question are a learning-rate schedule: Lecture 9.)"
+          "text": "Four runs on f(x) = x², all starting at x₀ = 1. Iterates (x₀, x₁, x₂, x₃):\n| Run | x₀ | x₁ | x₂ | x₃ |\n| A | 1 | 0.8 | 0.64 | 0.512 |\n| B | 1 | −0.5 | 0.25 | −0.125 |\n| C | 1 | −1.2 | 1.44 | −1.728 |\n| D | 1 | 0.8 | 0.54 | 0.302 |\n\n(a) Runs A, B, C used plain GD with a constant learning rate: find each α and classify the behaviour (monotone convergence, oscillating convergence, divergence); state the general rule. [2.5]\n(b) Show that run D cannot be plain GD with a constant learning rate. Assuming momentum (vₜ₊₁ = βvₜ − αf′(xₜ), xₜ₊₁ = xₜ + vₜ₊₁, v₀ = 0), find α and β and verify with x₃. [1.5]\n\n(Parts (c)–(d) of this question are a learning-rate schedule: Lecture 9.)\n(Saurabh sir's `MFML_GD_Optimizers_Practice_Set.pdf`, Q7)"
         }
       ],
       "steps": [
@@ -2873,7 +3960,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "J(w) = ½w₁² + 5w₂², start w⁽⁰⁾ = [1, 1], α = 0.1, β = 0.9. Momentum as written in the companion: w⁽ᵗ⁾ = w⁽ᵗ⁻¹⁾ − α∇J(w⁽ᵗ⁻¹⁾) + v⁽ᵗ⁾, with v⁽ᵗ⁾ = β(w⁽ᵗ⁻¹⁾ − w⁽ᵗ⁻²⁾) and v⁽¹⁾ = [0, 0]. Do two steps, find J after each, and compare with plain gradient descent."
+          "text": "J(w) = ½w₁² + 5w₂²\nStart w⁽⁰⁾ = [[1], [1]], α = 0.1, β = 0.9.\n\nMomentum as written in the companion:\nw⁽ᵗ⁾ = w⁽ᵗ⁻¹⁾ − α∇J(w⁽ᵗ⁻¹⁾) + v⁽ᵗ⁾,  with v⁽ᵗ⁾ = β(w⁽ᵗ⁻¹⁾ − w⁽ᵗ⁻²⁾) and v⁽¹⁾ = [[0], [0]].\n\n• Do two steps.\n• Find J after each.\n• Compare with plain gradient descent.\n\n(Saurabh sir's `Lecture_11_Companion_Part1.pdf` §3)"
         }
       ],
       "steps": [
@@ -2950,7 +4037,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "J(w) = ½w₁² + 5w₂², start w⁽⁰⁾ = [1, 1], A = [0, 0], α = 0.1. Do two AdaGrad steps (A ← A + ∇J⊙∇J, w ← w − α∇J/√A). Give w⁽²⁾ and J. (Saurabh sir's `Lecture_11_Companion_Part1.pdf` §4)"
+          "text": "J(w) = ½w₁² + 5w₂²\nStart w⁽⁰⁾ = [[1], [1]], A = [[0], [0]], α = 0.1.\n\nAdaGrad:\nA ← A + ∇J ⊙ ∇J\nw ← w − α∇J / √A\n\nDo two AdaGrad steps. Give w⁽²⁾ and J.\n\n(Saurabh sir's `Lecture_11_Companion_Part1.pdf` §4)"
         }
       ],
       "steps": [
@@ -3023,7 +4110,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "J(w) = ½w₁² + 5w₂², start w⁽⁰⁾ = [1, 1], A = [0, 0], α = 0.1, ρ = 0.9. Do two RMSProp steps (A ← ρA + (1 − ρ)∇J⊙∇J, w ← w − α∇J/√A). Give w⁽²⁾ and J, and explain why the first step is so large. (Saurabh sir's `Lecture_11_Companion_Part1.pdf` §5)"
+          "text": "J(w) = ½w₁² + 5w₂²\nStart w⁽⁰⁾ = [[1], [1]], A = [[0], [0]], α = 0.1, ρ = 0.9.\n\nRMSProp:\nA ← ρA + (1 − ρ)∇J ⊙ ∇J\nw ← w − α∇J / √A\n\nDo two RMSProp steps. Give w⁽²⁾ and J, and explain why the first step is so large.\n\n(Saurabh sir's `Lecture_11_Companion_Part1.pdf` §5)"
         }
       ],
       "steps": [
@@ -3092,7 +4179,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "J(w) = ½w₁² + 5w₂², start w⁽⁰⁾ = [1, 1], F = A = [0, 0], α = 0.1, ρ_f = 0.9, ρ = 0.999. Do two Adam steps with the slide form F ← ρ_f F + (1 − ρ_f)∇J, A ← ρA + (1 − ρ)∇J⊙∇J, w ← w − αₜF/√A, αₜ = α√(1 − ρᵗ)/(1 − ρ_fᵗ). (Saurabh sir's `Lecture_11_Companion_Part1.pdf` §6)"
+          "text": "J(w) = ½w₁² + 5w₂²\nStart w⁽⁰⁾ = [[1], [1]], F = A = [[0], [0]], α = 0.1, ρ_{f} = 0.9, ρ = 0.999.\n\nAdam, slide form:\nF ← ρ_{f}F + (1 − ρ_{f})∇J\nA ← ρA + (1 − ρ)∇J ⊙ ∇J\nw ← w − αₜF / √A,  with αₜ = α√(1 − ρᵗ) / (1 − ρ_{f}ᵗ)\n\nDo two Adam steps.\n\n(Saurabh sir's `Lecture_11_Companion_Part1.pdf` §6)"
         }
       ],
       "steps": [
@@ -3106,7 +4193,7 @@
         },
         {
           "label": "Notation",
-          "text": "Saurabh sir's Companion symbols are kept, and they match the slides: **α** = step size (η on the lecture boards), **A** = average/sum of squared slopes, **F** = smoothed slope (Adam), **ρ**, **ρ_f** = forgetting dials. Loss J(w) = ½w₁² + 5w₂², so **∇J = [w₁, 10w₂]**. Everything is done one weight at a time."
+          "text": "Saurabh sir's Companion symbols are kept, and they match the slides: **α** = step size (η on the lecture boards), **A** = average/sum of squared slopes, **F** = smoothed slope (Adam), **ρ**, **ρ_{f}** = forgetting dials. Loss J(w) = ½w₁² + 5w₂², so **∇J = [w₁, 10w₂]**. Everything is done one weight at a time."
         },
         {
           "label": "STEP 1 · Gradient (t = 1)",
@@ -3150,7 +4237,7 @@
         },
         {
           "label": "Where marks are lost",
-          "text": "• Starting t at 0 (then 1 − ρ_f⁰ = 0 and αₜ blows up).\n• Putting the square root on (1 − ρ_fᵗ) instead of (1 − ρᵗ): only A sits under a root.\n• Rounding A to 3 decimals (0.001809 becomes 0.002)."
+          "text": "• Starting t at 0 (then 1 − ρ_{f}⁰ = 0 and αₜ blows up).\n• Putting the square root on (1 − ρ_{f}ᵗ) instead of (1 − ρᵗ): only A sits under a root.\n• Rounding A to 3 decimals (0.001809 becomes 0.002)."
         }
       ],
       "answer": "w⁽²⁾ = [0.8004, 0.8004], J = 3.5236 (α₁ = 0.0316, α₂ = 0.0235).",
@@ -3165,7 +4252,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "On a long straight stretch the derivative stays constant at dL/dw = 4. Take α = 1, ignore ε. (a) Compute the first four AdaGrad step sizes (G₀ = 0); show the t-th step is α/√t. [2] (b) From which iteration is the AdaGrad step smaller than 0.1α? [1] (c) First four RMSProp step sizes with ρ = 0.5 (A₀ = 0); show Aₜ = g²(1 − ρᵗ) and find what the step tends to. [2] (d) In two sentences: which would you trust to cross a long plateau, and why? [1] (Saurabh sir's `MFML_GD_Optimizers_Practice_Set.pdf` Q4)"
+          "text": "On a long straight stretch the derivative stays constant at dL/dw = 4. Take α = 1, ignore ε.\n\n(a) Compute the first four AdaGrad step sizes (G₀ = 0); show the t-th step is α/√t. [2]\n(b) From which iteration is the AdaGrad step smaller than 0.1α? [1]\n(c) First four RMSProp step sizes with ρ = 0.5 (A₀ = 0); show Aₜ = g²(1 − ρᵗ) and find what the step tends to. [2]\n(d) In two sentences: which would you trust to cross a long plateau, and why? [1]\n\n(Saurabh sir's `MFML_GD_Optimizers_Practice_Set.pdf`, Q4)"
         }
       ],
       "steps": [
@@ -3199,7 +4286,7 @@
         },
         {
           "label": "STEP 5 · (c) Unroll",
-          "text": "Each step multiplies the old A by ρ and adds (1 − ρ)g²:\nAₜ = (1 − ρ)g²(1 + ρ + ρ² + … + ρᵗ⁻¹)\n= (1 − ρ)g² × (1 − ρᵗ)/(1 − ρ)\n= **g²(1 − ρᵗ)**\nCheck: 16(1 − 0.5ᵗ) = 8, 12, 14, 15 ✓"
+          "text": "Each step multiplies the old A by ρ and adds (1 − ρ)g²:\nAₜ = (1 − ρ)g²(1 + ρ + ρ² + … + ρᵗ⁻¹)\n= (1 − ρ)g² × (1 − ρᵗ)/(1 − ρ)\n= **g²(1 − ρᵗ)**\n*Optional check:* 16(1 − 0.5ᵗ) = 8, 12, 14, 15 ✓"
         },
         {
           "label": "STEP 6 · (c) Limit",
@@ -3232,7 +4319,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "ŷ = w₁x₁ + w₂x₂ (no bias), examples (x₁, x₂, y) = (10, 1, 21) and (10, −1, 19), loss L = ½Σ(ŷᵢ − yᵢ)². (a) Derive ∇L and evaluate at w₀ = (0, 0). [1.5] (b) Stable range of α for plain GD; with α = 0.005, how far does w₂ move in step 1, and about how many steps does w₂ need to get within 1%? What happens to w₁? [1.5] (c) Two RMSProp iterations, A₀ = 0, ρ = 0.9, α = 0.3. Report w₁ and w₂. [2.5] (d) What did RMSProp do for w₂ that plain GD could not? [0.5] (Saurabh sir's `MFML_GD_Optimizers_Practice_Set.pdf` Q5)"
+          "text": "Model ŷ = w₁x₁ + w₂x₂ (no bias). Examples (x₁, x₂, y):\n(10, 1, 21) and (10, −1, 19)\nLoss L = ½ Σ(ŷᵢ − yᵢ)².\n\n(a) Derive ∇L and evaluate it at w₀ = (0, 0). [1.5]\n(b) Stable range of α for plain GD; with α = 0.005, how far does w₂ move in step 1, and about how many steps does w₂ need to get within 1%? What happens to w₁? [1.5]\n(c) Two RMSProp iterations, A₀ = 0, ρ = 0.9, α = 0.3. Report w₁ and w₂. [2.5]\n(d) What did RMSProp do for w₂ that plain GD could not? [0.5]\n\n(Saurabh sir's `MFML_GD_Optimizers_Practice_Set.pdf`, Q5)"
         }
       ],
       "steps": [
@@ -3303,7 +4390,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Gradients for one weight in three steps: g₀ = 6, g₁ = −4, g₂ = 2. Adam with α = 0.1, β₁ = 0.9, β₂ = 0.999, ε = 10⁻⁸, m₀ = v₀ = 0, w₀ = 1. (a) For t = 1, 2, 3 compute mₜ, vₜ, m̂ₜ, v̂ₜ and wₜ. [4] (b) The three weights plain GD (α = 0.1) would give. [1] (c) The first Adam step was 0.1 but the second only 0.014 although |g₁| = 4: explain with m̂ₜ/√v̂ₜ why Adam slowed, and why that is good for noisy gradients. [1] (Saurabh sir's `MFML_GD_Optimizers_Practice_Set.pdf` Q6)"
+          "text": "Gradients for one weight in three steps:\ng₀ = 6,  g₁ = −4,  g₂ = 2\nAdam with α = 0.1, β₁ = 0.9, β₂ = 0.999, ε = 10⁻⁸, m₀ = v₀ = 0, w₀ = 1.\n\n(a) For t = 1, 2, 3 compute mₜ, vₜ, m̂ₜ, v̂ₜ and wₜ. [4]\n(b) Give the three weights plain GD (α = 0.1) would give. [1]\n(c) The first Adam step was 0.1 but the second only 0.014 although |g₁| = 4: explain with m̂ₜ/√v̂ₜ why Adam slowed, and why that is good for noisy gradients. [1]\n\n(Saurabh sir's `MFML_GD_Optimizers_Practice_Set.pdf`, Q6)"
         }
       ],
       "steps": [
@@ -3317,7 +4404,7 @@
         },
         {
           "label": "Notation",
-          "text": "Saurabh sir's symbols are kept: **m, β₁** = smoothed gradient (F, ρ_f on the slides); **v, β₂** = average of g² (A, ρ on the slides; **not** the momentum velocity); m̂, v̂ = bias-corrected values; α = step size. Step t uses gₜ₋₁. Same result as the slide's αₜ form."
+          "text": "Saurabh sir's symbols are kept: **m, β₁** = smoothed gradient (F, ρ_{f} on the slides); **v, β₂** = average of g² (A, ρ on the slides; **not** the momentum velocity); m̂, v̂ = bias-corrected values; α = step size. Step t uses gₜ₋₁. Same result as the slide's αₜ form."
         },
         {
           "label": "STEP 1 · Bias-correction denominators",
@@ -3371,7 +4458,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A farmer has 20 m of fencing and wants to enclose a rectangular plot of the largest possible area. (a) Frame this as a constrained optimisation problem: variables, objective, constraint. (b) Solve it with a Lagrange multiplier. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "A farmer has 20 m of fencing and wants to enclose a rectangular plot of the largest possible area.\n\n(a) Frame this as a constrained optimisation problem: variables, objective, constraint.\n(b) Solve it with a Lagrange multiplier.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 1)"
         }
       ],
       "steps": [
@@ -3438,7 +4525,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Find the point on the line x + y = 4 closest to the origin by minimising f(x, y) = x² + y² subject to x + y = 4. Then explain in one sentence what ∇f = λ∇h means geometrically at your answer. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Find the point on the line x + y = 4 closest to the origin by minimising f(x, y) = x² + y² subject to x + y = 4. Then explain in one sentence what ∇f = λ∇h means geometrically at your answer.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 2)"
         }
       ],
       "steps": [
@@ -3472,7 +4559,7 @@
         },
         {
           "label": "STEP 5 · Minimum value and a check",
-          "text": "f(2, 2) = 2² + 2² = 4 + 4 = **8**\nCheck with the point-to-line distance: |0 + 0 − 4|/√(1² + 1²) = 4/√2 = 2√2, and (2√2)² = 8 ✓"
+          "text": "f(2, 2) = 2² + 2² = 4 + 4 = **8**\n*Optional check:* with the point-to-line distance: |0 + 0 − 4|/√(1² + 1²) = 4/√2 = 2√2, and (2√2)² = 8 ✓"
         },
         {
           "label": "STEP 6 · Geometry",
@@ -3500,7 +4587,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A workshop produces Q(x, y) = xy units using x machine-hours (Rs. 2 per hour) and y labour-hours (Rs. 1 per hour). The budget is Rs. 8. (a) How should the budget be split to maximise output? (b) Interpret λ, then re-solve with a budget of Rs. 9 and check the interpretation numerically. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "A workshop produces Q(x, y) = xy units using x machine-hours (Rs. 2 per hour) and y labour-hours (Rs. 1 per hour). The budget is Rs. 8.\n\n(a) How should the budget be split to maximise output?\n(b) Interpret λ, then re-solve with a budget of Rs. 9 and check the interpretation numerically.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 3)"
         }
       ],
       "steps": [
@@ -3566,7 +4653,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Minimise f(x, y, z) = x² + y² + z² subject to h₁: x + y + z = 3 and h₂: x − y = 0. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Minimise f(x, y, z) = x² + y² + z² subject to h₁: x + y + z = 3 and h₂: x − y = 0.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 4)"
         }
       ],
       "steps": [
@@ -3632,7 +4719,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Let A = [[3, 1], [1, 3]]. Find the maximum and minimum of f(x, y) = [x y] A [x y]ᵀ = 3x² + 2xy + 3y² subject to x² + y² = 1. What linear-algebra objects are the solutions? (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Let A = [[3, 1], [1, 3]]. Find the maximum and minimum of\nf(x, y) = [x  y] A [[x], [y]] = 3x² + 2xy + 3y²\nsubject to x² + y² = 1.\nWhat linear-algebra objects are the solutions?\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 5)"
         }
       ],
       "steps": [
@@ -3669,7 +4756,7 @@
           "text": "λ = 4: (A − 4I)v = 0 ⇒ −x + y = 0 ⇒ y = x ⇒ v₁ = (1, 1)/√2\nλ = 2: x + y = 0 ⇒ v₂ = (1, −1)/√2"
         },
         {
-          "label": "STEP 6 · Check",
+          "label": "STEP 6 · Check (optional)",
           "text": "At (1, 1)/√2: x² = y² = xy = ½ ⇒ f = 3(½) + 2(½) + 3(½) = 1.5 + 1 + 1.5 = **4** ✓"
         },
         {
@@ -3694,7 +4781,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Solve (a) min (x − 3)² subject to x ≤ 1 and (b) min (x − 3)² subject to x ≤ 5. For each, write all four KKT conditions and say whether the constraint is active or inactive at the optimum. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Solve\n\n(a) min (x − 3)² subject to x ≤ 1 and\n(b) min (x − 3)² subject to x ≤ 5. For each, write all four KKT conditions and say whether the constraint is active or inactive at the optimum.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 6)"
         }
       ],
       "steps": [
@@ -3757,7 +4844,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Minimise f(x, y) = x² + y² subject to x + y ≥ 2. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Minimise f(x, y) = x² + y² subject to x + y ≥ 2.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 7)"
         }
       ],
       "steps": [
@@ -3819,7 +4906,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Minimise f(x, y) = (x − 2)² + y² subject to x + y ≤ 1 and y ≥ 0. Go through all four active/inactive patterns and solve completely. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Minimise f(x, y) = (x − 2)² + y² subject to x + y ≤ 1 and y ≥ 0. Go through all four active/inactive patterns and solve completely.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 8)"
         }
       ],
       "steps": [
@@ -3885,7 +4972,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Maximise f(x) = 4x − x² subject to x ≤ 1. Convert to a standard-form minimisation first, and report the multiplier. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Maximise f(x) = 4x − x² subject to x ≤ 1. Convert to a standard-form minimisation first, and report the multiplier.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 9)"
         }
       ],
       "steps": [
@@ -3943,7 +5030,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Maximise f(x, y) = x subject to x² + y² ≤ 1. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Maximise f(x, y) = x subject to x² + y² ≤ 1.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 10)"
         }
       ],
       "steps": [
@@ -4005,7 +5092,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Primal: min x² subject to x ≥ 2. (a) Write the Lagrangian and derive the dual function q(μ). (b) State and solve the dual. (c) Verify strong duality by solving the primal directly, and recover x* from the dual solution. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Primal: min x² subject to x ≥ 2.\n\n(a) Write the Lagrangian and derive the dual function q(μ).\n(b) State and solve the dual.\n(c) Verify strong duality by solving the primal directly, and recover x* from the dual solution.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 11)"
         }
       ],
       "steps": [
@@ -4072,7 +5159,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "min x² + y² subject to x + y ≥ 4. (a) Derive q(μ) and solve the dual. (b) Verify Slater's condition and confirm p* = d*. (c) Recover (x*, y*) from μ* and verify all four KKT conditions. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "min x² + y² subject to x + y ≥ 4.\n\n(a) Derive q(μ) and solve the dual.\n(b) Verify Slater's condition and confirm p* = d*.\n(c) Recover (x*, y*) from μ* and verify all four KKT conditions.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 12)"
         }
       ],
       "steps": [
@@ -4142,7 +5229,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "min x subject to x² ≤ 1. Derive q(μ), treating μ = 0 and μ > 0 separately, solve the dual, and verify strong duality. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "min x subject to x² ≤ 1. Derive q(μ), treating μ = 0 and μ > 0 separately, solve the dual, and verify strong duality.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 13)"
         }
       ],
       "steps": [
@@ -4208,7 +5295,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Convex problem: min (x − 3)² + (y − 2)² subject to x ≤ 2, y ≤ 3. Candidates ((x, y), (μ₁, μ₂)): A: (2, 2), (2, 0); B: (2, 3), (2, −2); C: (3, 2), (0, 0). Test each against all four KKT conditions, decide which is optimal, give the value, and show how complementary slackness predicts the active set. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Convex problem:\nmin (x − 3)² + (y − 2)²  subject to  x ≤ 2, y ≤ 3\n\nCandidates (x, y) with multipliers (μ₁, μ₂):\n| Candidate | (x, y) | (μ₁, μ₂) |\n| A | (2, 2) | (2, 0) |\n| B | (2, 3) | (2, −2) |\n| C | (3, 2) | (0, 0) |\n\n• Test each against all four KKT conditions.\n• Decide which is optimal and give the value.\n• Show how complementary slackness predicts the active set.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 14)"
         }
       ],
       "steps": [
@@ -4270,7 +5357,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Points x₁ = +1 (label y₁ = +1) and x₂ = −1 (label y₂ = −1). Hard-margin SVM: min ½w² subject to yᵢ(wxᵢ + b) ≥ 1. (a) Write both constraints and the Lagrangian with α₁, α₂ ≥ 0. (b) Derive and solve the dual. (c) Recover w*, b*, the support vectors, the decision boundary and the margin. (Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf` (practice_problems))"
+          "text": "Points x₁ = +1 (label y₁ = +1) and x₂ = −1 (label y₂ = −1). Hard-margin SVM: min ½w² subject to yᵢ(wxᵢ + b) ≥ 1.\n\n(a) Write both constraints and the Lagrangian with α₁, α₂ ≥ 0.\n(b) Derive and solve the dual.\n(c) Recover w*, b*, the support vectors, the decision boundary and the margin.\n\n(Saurabh sir's `Lagrange-KKT-Duality-Practice-Set.pdf`, Problem 15)"
         }
       ],
       "steps": [
@@ -4308,7 +5395,7 @@
         },
         {
           "label": "STEP 6 · (c) Recover w and b",
-          "text": "w* = α₁ + α₂ = ½ + ½ = **1**\nα₁ > 0 ⇒ its constraint is tight: w + b = 1 ⇒ **b* = 0**\nCheck: w − b = 1, also tight (α₂ > 0 ✓). Primal ½w² = ½ = d* ✓"
+          "text": "w* = α₁ + α₂ = ½ + ½ = **1**\nα₁ > 0 ⇒ its constraint is tight: w + b = 1 ⇒ **b* = 0**\n*Optional check:* w − b = 1, also tight (α₂ > 0 ✓). Primal ½w² = ½ = d* ✓"
         },
         {
           "label": "STEP 7 · (c) Read the picture",
@@ -4335,7 +5422,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A sensor must be placed in R = {(x, y) : x + y ≤ 2, x ≥ 0} as close as possible to the target (3, 2), i.e. minimise f = (x − 3)² + (y − 2)² over R. (a) Write the constraints as g₁ ≤ 0, g₂ ≤ 0 and the Lagrangian with λ₁, λ₂ ≥ 0. (b) Write the four KKT conditions. (c) Verify (x, y, λ₁, λ₂) = (1.5, 0.5, 3, 0) satisfies KKT, and give the minimum distance. (d) Show that (2, 0) cannot satisfy KKT. (Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+          "text": "A sensor must be placed in R = {(x, y) : x + y ≤ 2, x ≥ 0} as close as possible to the target (3, 2), i.e. minimise f = (x − 3)² + (y − 2)² over R.\n\n(a) Write the constraints as g₁ ≤ 0, g₂ ≤ 0 and the Lagrangian with λ₁, λ₂ ≥ 0.\n(b) Write the four KKT conditions.\n(c) Verify (x, y, λ₁, λ₂) = (1.5, 0.5, 3, 0) satisfies KKT, and give the minimum distance.\n(d) Show that (2, 0) cannot satisfy KKT.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 37)"
         }
       ],
       "steps": [
@@ -4400,7 +5487,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Minimise f = (x − 2)² + (y − 1)² subject to g₁ = x + y − 2 ≤ 0 and g₂ = x − y ≤ 0. (a) Show the unconstrained minimiser is infeasible. (b) Examine the cases 'only g₁ active', 'only g₂ active' and 'both active'. (c) State the optimum, its multipliers and f*. (Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+          "text": "Minimise f = (x − 2)² + (y − 1)² subject to g₁ = x + y − 2 ≤ 0 and g₂ = x − y ≤ 0.\n\n(a) Show the unconstrained minimiser is infeasible.\n(b) Examine the cases 'only g₁ active', 'only g₂ active' and 'both active'.\n(c) State the optimum, its multipliers and f*.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 38)"
         }
       ],
       "steps": [
@@ -4462,7 +5549,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A linear model ŷ = w₀ + w₁x is fitted to (1, 2), (2, 3), (3, 5) by minimising J(w₀, w₁) = ½Σᵢ(w₀ + w₁xᵢ − yᵢ)². (a) Write J explicitly. (b) Find ∇J as linear expressions in w₀, w₁. (c) Find the Hessian and show J is convex. (d) Find the minimiser by setting ∇J = 0. (Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+          "text": "A linear model ŷ = w₀ + w₁x is fitted to (1, 2), (2, 3), (3, 5) by minimising J(w₀, w₁) = ½Σᵢ(w₀ + w₁xᵢ − yᵢ)².\n\n(a) Write J explicitly.\n(b) Find ∇J as linear expressions in w₀, w₁.\n(c) Find the Hessian and show J is convex.\n(d) Find the minimiser by setting ∇J = 0.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 23)"
         }
       ],
       "steps": [
@@ -4528,7 +5615,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "f(x) = xᵀAx + bᵀx + 1 with A = [[2, 1], [3, 4]] (not symmetric) and b = (4, −4). (a) Find ∇f(x) and the Hessian. (b) Show f is strictly convex and find the minimiser x* and f(x*). (c) Find the directional derivative of f at (1, 0) in the direction of (3, 4). (Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+          "text": "f(x) = xᵀAx + bᵀx + 1\nwith A = [[2, 1], [3, 4]] (not symmetric) and b = [[4], [−4]].\n\n(a) Find ∇f(x) and the Hessian.\n(b) Show f is strictly convex and find the minimiser x* and f(x*).\n(c) Find the directional derivative of f at (1, 0) in the direction of (3, 4).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 24)"
         }
       ],
       "steps": [
@@ -4542,7 +5629,7 @@
         },
         {
           "label": "Notation",
-          "text": "Saurabh sir's symbols are kept: x = (x₁, x₂), A, b as given, x* = minimiser, D_u f = directional derivative along the unit vector u."
+          "text": "Saurabh sir's symbols are kept: x = (x₁, x₂), A, b as given, x* = minimiser, D_{u} f = directional derivative along the unit vector u."
         },
         {
           "label": "STEP 1 · (a) A + Aᵀ",
@@ -4566,11 +5653,11 @@
         },
         {
           "label": "STEP 6 · (c) Directional derivative",
-          "text": "∇f(1, 0) = (4 + 0 + 4, 4 + 0 − 4) = (8, 0)\n(3, 4) is a **direction** (an arrow), not a second point.\nThe directional derivative is the slope **per 1 unit walked**, so the arrow must have length 1.\nLength of (3, 4): ‖(3, 4)‖ = {{sqrt: 3² + 4²}} = {{sqrt: 25}} = 5\nUnit direction: u = (3, 4)/5 = (3/5, 4/5)   (length 1, same way)\nD_u f = ∇f · u = (8)(3/5) + (0)(4/5) = 24/5 = **4.8**\nWithout dividing by 5: (8)(3) + (0)(4) = 24, which is 5 times too big (that is the slope for walking 5 units)."
+          "text": "∇f(1, 0) = (4 + 0 + 4, 4 + 0 − 4) = (8, 0)\n(3, 4) is a **direction** (an arrow), not a second point.\nThe directional derivative is the slope **per 1 unit walked**, so the arrow must have length 1.\nLength of (3, 4): ‖(3, 4)‖ = {{sqrt: 3² + 4²}} = {{sqrt: 25}} = 5\nUnit direction: u = (3, 4)/5 = (3/5, 4/5)   (length 1, same way)\nD_{u} f = ∇f · u = (8)(3/5) + (0)(4/5) = 24/5 = **4.8**\nWithout dividing by 5: (8)(3) + (0)(4) = 24, which is 5 times too big (that is the slope for walking 5 units)."
         },
         {
           "label": "Recipe · Any directional-derivative question",
-          "text": "Picture: \"go north-east\" is a direction. Pointing with a short finger or a long stick gives the same direction, so we remove the size of the pointer and keep only the way it points.\n1. Find ∇f at the point.\n2. Length of the direction: ‖d‖ = {{sqrt: sum of squares}}\n3. Unit vector: u = d/‖d‖\n4. D_u f = ∇f · u\nShortcut: if the direction already has length 1, e.g. (0.6, 0.8) or (1/√2, 1/√2), skip step 3."
+          "text": "Picture: \"go north-east\" is a direction. Pointing with a short finger or a long stick gives the same direction, so we remove the size of the pointer and keep only the way it points.\n1. Find ∇f at the point.\n2. Length of the direction: ‖d‖ = {{sqrt: sum of squares}}\n3. Unit vector: u = d/‖d‖\n4. D_{u} f = ∇f · u\nShortcut: if the direction already has length 1, e.g. (0.6, 0.8) or (1/√2, 1/√2), skip step 3."
         },
         {
           "label": "Answers at a glance",
@@ -4581,7 +5668,7 @@
           "text": "• Writing 2Ax for a non-symmetric A (correct is (A + Aᵀ)x).\n• Forgetting to make the direction a unit vector (24 instead of 4.8).\n• Checking det only for strict convexity."
         }
       ],
-      "answer": "H = [[4, 4], [4, 8]] (D₁ = 4, D₂ = 16 ⇒ strictly convex); x* = (−3, 2), f = −9; D_u f = 4.8.",
+      "answer": "H = [[4, 4], [4, 8]] (D₁ = 4, D₂ = 16 ⇒ strictly convex); x* = (−3, 2), f = −9; D_{u} f = 4.8.",
       "marks": 5,
       "priority": "must",
       "priorityWhy": "Hessian + strict convexity + directional derivative"
@@ -4594,7 +5681,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A model is trained by minimising f(x, y) = 2x² + 2xy + 3y² − 4x − 2y. (a) Find the unique critical point. (b) Show in two ways, with the leading minors (Sylvester's criterion) and with the eigenvalues, that the Hessian is positive definite, and conclude the point is the global minimum. (c) State the minimum value. (Saurabh sir's `Practice_Problems_Lecture7.pdf`, Problem B2)"
+          "text": "A model is trained by minimising f(x, y) = 2x² + 2xy + 3y² − 4x − 2y.\n\n(a) Find the unique critical point.\n(b) Show in two ways, with the leading minors (Sylvester's criterion) and with the eigenvalues, that the Hessian is positive definite, and conclude the point is the global minimum.\n(c) State the minimum value.\n\n(Saurabh sir's `Practice_Problems_Lecture7.pdf`, Problem B2)"
         }
       ],
       "steps": [
@@ -4639,7 +5726,7 @@
           "text": "f(1, 0) = 2(1)² + 2(1)(0) + 3(0)² − 4(1) − 2(0)\n= 2 + 0 + 0 − 4 − 0\n= **−2**"
         },
         {
-          "label": "Extra · Saurabh sir's quicker check (complete the square)",
+          "label": "Optional · Saurabh sir's quicker check (complete the square)",
           "text": "Shift to the critical point: x = 1 + u, y = v.\nf = −2 + 2u² + 2uv + 3v²\n2u² + 2uv + 3v² = 2(u + v/2)² + (5/2)v² ≥ 0, and = 0 only at u = v = 0\n⇒ f ≥ −2 everywhere, with −2 reached only at (1, 0).\nThis proves the minimum and its value in one go. Optional: the two ways above are what the question asks for."
         },
         {
@@ -4663,7 +5750,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "min x₁² + x₂² subject to x₁ + x₂ ≥ 2. (a) Write it as a QP: min ½xᵀQx + cᵀx s.t. Ax ≤ b, giving Q, c, A, b. (b) Write the Lagrangian and collect the x terms. (c) Find x(λ) = −Q⁻¹(c + Aᵀλ). (d) Find D(λ) and solve the dual. (e) Check against the primal. (Practice built on `Lecture_11.pdf` slides 31–33.)"
+          "text": "min x₁² + x₂² subject to x₁ + x₂ ≥ 2.\n\n(a) Write it as a QP: min ½xᵀQx + cᵀx s.t. Ax ≤ b, giving Q, c, A, b.\n(b) Write the Lagrangian and collect the x terms.\n(c) Find x(λ) = −Q⁻¹(c + Aᵀλ).\n(d) Find D(λ) and solve the dual.\n(e) Check against the primal.\n\n(Practice built on `Lecture_11.pdf` slides 31–33.)"
         }
       ],
       "steps": [
@@ -4689,11 +5776,11 @@
         },
         {
           "label": "STEP 3 · (c) Minimise over x",
-          "text": "Slide formula: x = −Q⁻¹(c + Aᵀλ)\nQ⁻¹ = [[½, 0], [0, ½]]\nx = −[[½, 0], [0, ½]] (−λ, −λ) = **(λ/2, λ/2)**\nCheck by hand: ∂L/∂x₁ = 2x₁ − λ = 0 ⇒ x₁ = λ/2 ✓ (same for x₂)"
+          "text": "Slide formula: x = −Q⁻¹(c + Aᵀλ)\nQ⁻¹ = [[½, 0], [0, ½]]\nx = −[[½, 0], [0, ½]] (−λ, −λ) = **(λ/2, λ/2)**\n*Optional check:* by hand: ∂L/∂x₁ = 2x₁ − λ = 0 ⇒ x₁ = λ/2 ✓ (same for x₂)"
         },
         {
           "label": "STEP 4 · (d) D(λ)",
-          "text": "Slide formula: D = −½(c + Aᵀλ)ᵀQ⁻¹(c + Aᵀλ) − λb\n(c + Aᵀλ)ᵀQ⁻¹(c + Aᵀλ) = (−λ)(½)(−λ) + (−λ)(½)(−λ) = λ²/2 + λ²/2 = λ²\nD(λ) = −½λ² − λ(−2) = **−λ²/2 + 2λ**\nCheck by putting x = (λ/2, λ/2) into L: λ²/4 + λ²/4 − λ²/2 − λ²/2 + 2λ = −λ²/2 + 2λ ✓"
+          "text": "Slide formula: D = −½(c + Aᵀλ)ᵀQ⁻¹(c + Aᵀλ) − λb\n(c + Aᵀλ)ᵀQ⁻¹(c + Aᵀλ) = (−λ)(½)(−λ) + (−λ)(½)(−λ) = λ²/2 + λ²/2 = λ²\nD(λ) = −½λ² − λ(−2) = **−λ²/2 + 2λ**\n*Optional check:* by putting x = (λ/2, λ/2) into L: λ²/4 + λ²/4 − λ²/2 − λ²/2 + 2λ = −λ²/2 + 2λ ✓"
         },
         {
           "label": "STEP 5 · (d) Solve the dual",
@@ -4941,8 +6028,8 @@
             "**AdaGrad slows down over time:** Aᵢ only increases, so every step keeps shrinking. (p. 15)",
             "**RMSProp fixes this** with an exponential average: a gradient from t steps ago is weighted by **ρᵗ**, so old gradients fade and Aᵢ does not keep growing. (p. 16)",
             "**Adam = RMSProp + two changes:** (1) the gradient is replaced by the smoothed Fᵢ (this adds momentum); (2) the step size αₜ depends on the iteration t. (p. 18)",
-            "**Why αₜ:** Fᵢ and Aᵢ start at 0, which biases the early averages towards 0. αₜ corrects this. As t → ∞, ρᵗ → 0 and ρ_fᵗ → 0, so αₜ → α. (p. 18)",
-            "**Defaults:** ρ_f = 0.9 and ρ = 0.999. (p. 18) Count t from **1** in Adam (at t = 0 the denominator 1 − ρ_f⁰ = 0)."
+            "**Why αₜ:** Fᵢ and Aᵢ start at 0, which biases the early averages towards 0. αₜ corrects this. As t → ∞, ρᵗ → 0 and ρ_{f}ᵗ → 0, so αₜ → α. (p. 18)",
+            "**Defaults:** ρ_{f} = 0.9 and ρ = 0.999. (p. 18) Count t from **1** in Adam (at t = 0 the denominator 1 − ρ_{f}⁰ = 0)."
           ]
         },
         {
@@ -4978,13 +6065,13 @@
             ],
             [
               "smoothed gradient (Adam)",
-              "Fᵢ, ρ_f",
+              "Fᵢ, ρ_{f}",
               "m, β₁",
-              "F, ρ_f"
+              "F, ρ_{f}"
             ],
             [
               "bias correction",
-              "one factor αₜ = α√(1 − ρᵗ)/(1 − ρ_fᵗ)",
+              "one factor αₜ = α√(1 − ρᵗ)/(1 − ρ_{f}ᵗ)",
               "separately: m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ), step α·m̂/√v̂",
               ""
             ]
@@ -5828,7 +6915,7 @@
     },
     {
       "name": "Adam",
-      "formula": "F ← ρ_fF + (1 − ρ_f)∇f,  w ← w − ηₜF/√A,  ηₜ = η√(1 − ρᵗ)/(1 − ρ_fᵗ)",
+      "formula": "F ← ρ_{f}F + (1 − ρ_{f})∇f,  w ← w − ηₜF/√A,  ηₜ = η√(1 − ρᵗ)/(1 − ρ_{f}ᵗ)",
       "note": "p. 17–18 (Sourabh sir: m, v, β₁, β₂)"
     },
     {
@@ -5920,7 +7007,7 @@
             "smoothed gradient (Adam)"
           ],
           [
-            "ρ, ρ_f",
+            "ρ, ρ_{f}",
             "β₂, β₁ (P34)",
             "decay rates of A and F"
           ],

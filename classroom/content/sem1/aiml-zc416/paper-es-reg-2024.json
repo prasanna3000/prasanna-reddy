@@ -87,7 +87,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(A) A = [C₁, C₂, C₃, C₄] (columns in ℝ⁴), rank(A) = 2, C₂ = 3C₁, C₄ = 2C₁ + 3C₃, and [1, 0, 1, 0]ᵀ is a particular solution of Ax = b. (i) General solution of Ax = b. [2M] (ii) Find b if RREF(A) = A. [2M]  (B) M = {A ∈ ℝ²ˣ² | A = −Aᵀ}. (i) Prove M is a subspace of all 2×2 real matrices. [1.5M] (ii) Prove or disprove that [[1, 0], [0, 0]], [[0, −1], [1, 0]], [[0, 0], [0, 1]] is a basis for M. [2.5M] (iii) Prove or disprove that [[1, −1], [1, 0]], [[5, −5], [5, 5]], [[0, −3], [3, 1]] are linearly independent. [2M]"
+          "text": "Answer the following questions with justifications.\n\n**(A)** Suppose A = [C₁, C₂, C₃, C₄], where Cₘ ∈ ℝ⁴ (m = 1, 2, 3, 4) are the columns of A. It is known that\nrank(A) = 2,  C₂ = 3C₁,  C₄ = 2C₁ + 3C₃\nA particular solution of Ax = b is [1, 0, 1, 0]ᵀ.\n(i) Find the general solution of Ax = b. [2 Marks]\n(ii) Find b if RREF(A) = A. [2 Marks]\n\n**(B)** Consider M = {A ∈ ℝ²ˣ² | A = −Aᵀ}.\n(i) Prove that M is a subspace of the vector space V of all 2 × 2 real matrices. [1.5 Marks]\n(ii) Prove or disprove that\n[[1, 0], [0, 0]],  [[0, −1], [1, 0]],  [[0, 0], [0, 1]]\nis a basis for M. [2.5 Marks]\n(iii) Prove or disprove that\n[[1, −1], [1, 0]],  [[5, −5], [5, 5]],  [[0, −3], [3, 1]]\nis a linearly independent set. [2 Marks]"
         }
       ],
       "steps": [
@@ -130,13 +130,13 @@
       "problem": [
         {
           "type": "p",
-          "text": "(A) Problem (A) is the hard-margin SVM dual on n points. Problem (B) adds xₙ₊₁ = ½(xᵢ + xⱼ) for two points of the same class, with yₙ₊₁ = yᵢ. Show the optimum of (B) ≥ the optimum of (A). [3M] (B) K(x, z) = (xᵀz)² + 3(xᵀz + 2)²: find φ: ℝⁿ → ℝ^(n² + n + 1) with K = φ(x)ᵀφ(z), or explain why not. [5M] (C) aₜ₊₁ = γaₜ + (1 − γ)∇L, wₜ₊₁ = wₜ − aₜ₊₁: what is the contribution of a₀ to a₅? [2M]"
+          "text": "Answer the following questions with justifications.\n\n**(A)** Problem (A), on data (x₁, y₁), …, (xₙ, yₙ), with each yᵢ = ±1 and each xᵢ an n × 1 vector:\nmax Σᵢ₌₁ⁿ αᵢ − Σᵢ₌₁ⁿ Σⱼ₌₁ⁿ αᵢαⱼ xᵢ·xⱼ\nsubject to Σᵢ₌₁ⁿ αᵢyᵢ = 0, αᵢ ≥ 0 for all i.\nThe variables are the αᵢ.\n\nProblem (B) is the same with one more point:\nmax Σᵢ₌₁ⁿ⁺¹ αᵢ − Σᵢ₌₁ⁿ⁺¹ Σⱼ₌₁ⁿ⁺¹ αᵢαⱼ xᵢ·xⱼ\nsubject to Σᵢ₌₁ⁿ⁺¹ αᵢyᵢ = 0, αᵢ ≥ 0 for 1 ≤ i ≤ n + 1,\nwhere x_{n+1} = ½(xᵢ + xⱼ) for some i and j with yᵢ = yⱼ, and y_{n+1} = yᵢ.\n\nShow that the maximum value of the objective function for problem (B) is greater than or equal to the maximum value for problem (A). Justify your solution mathematically. [3 Marks]\n\n**(B)** Let x and z be two n × 1 vectors, for which a kernel function is defined as\nK(x, z) = (xᵀz)² + 3(xᵀz + 2)²\n\nIf possible, find a mapping φ from the space of n × 1 vectors to the space of (n² + n + 1) × 1 vectors for which the given kernel function represents the inner product. Otherwise explain why such a mapping is not possible for the given kernel function. [5 Marks]\n\n**(C)** Consider a gradient update rule given by:\naₜ₊₁ = γaₜ + (1 − γ)∇_{w}(L)\nwₜ₊₁ = wₜ − aₜ₊₁\n\nWhat is the contribution of a₀ while computing the value of a₅? [2 Marks]"
         }
       ],
       "steps": [
         {
           "label": "(A)",
-          "text": "(α₁*, …, αₙ*, 0) is feasible for (B) and gives exactly the value O_A, because every new term contains αₙ₊₁ = 0. A maximum is ≥ any feasible value ⇒ O_B ≥ O_A."
+          "text": "(α₁*, …, αₙ*, 0) is feasible for (B) and gives exactly the value O_{A}, because every new term contains αₙ₊₁ = 0. A maximum is ≥ any feasible value ⇒ O_{B} ≥ O_{A}."
         },
         {
           "label": "(B)",
@@ -151,7 +151,7 @@
           "text": "Step-by-step versions: [(A) Lecture 15](#/sem1/aiml-zc416/ch15/f-dual/3) · [(B) Lecture 14](#/sem1/aiml-zc416/ch14/f-kernels/4) · [(C) Lecture 11](#/sem1/aiml-zc416/ch11/f-momentum/6)."
         }
       ],
-      "answer": "O_B ≥ O_A; φ = [2xᵢxⱼ, √12xᵢ, √12]; a₀ contributes γ⁵a₀.",
+      "answer": "O_{B} ≥ O_{A}; φ = [2xᵢxⱼ, √12xᵢ, √12]; a₀ contributes γ⁵a₀.",
       "priority": "optional",
       "priorityWhy": "Older paper (Sep 2024): its question types are already covered in the lectures"
     },
@@ -165,7 +165,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(A) X has rows (4, 1), (2, 3), (5, 4), (1, 0). (i) Unit principal component directions; which one would you keep? [4M] (ii) Draw the principal direction and project the four points onto it. [3M] (iii) Rank-1 reconstruction. [1M]  (B) A = diag(2, 4, 4), power method from x = (0, 0.5, 1). Which eigenvalue and eigenvector does it converge to? [2M]"
+          "text": "Answer the following questions with justifications.\n\n**(A)** Consider the following design matrix, representing four sample points Xᵢ ∈ ℝ²:\nX = [[4, 1], [2, 3], [5, 4], [1, 0]]\n\n(i) Compute the unit-length principal component directions of X, and state which principal component you would choose if you were requested to choose just one. Show your computation. [4 Marks]\n(ii) Draw the principal component direction (as a line) and the projections of all four sample points onto the principal direction. [3 Marks]\n(iii) Reconstruct the data using rank-1 approximation. [1 Mark]\n\n**(B)** You are given\nA = [[2, 0, 0], [0, 4, 0], [0, 0, 4]]\nYou use an iterative technique (e.g. the power method) to get the eigenvector of the dominant eigenvalue, starting from x = [[0], [0.5], [1]].\n\nTo which eigenvalue and eigenvector will the algorithm likely converge? Give reasons for your answer. [2 Marks]\n\n(Power method, `Lecture_13.pdf` p. 13: xₖ₊₁ = Axₖ / ‖Axₖ‖)"
         }
       ],
       "steps": [
@@ -207,7 +207,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "x ∈ ℝ²; p = w₁ᵀx + b₁, q = 1/(1 + e^(−p)), r = w₂ᵀx + b₂, s = (eʳ − e^(−r))/(eʳ + e^(−r)), m = q + s, L = ½(m − m_l)². (A) Draw the computation graph for ∂L/∂x. [2M] (B) Show ∂q/∂p = q(1 − q). [2M] (C) Show ∂s/∂r = 1 − s². [2M] (D) Write ∂L/∂r, ∂L/∂w₁, ∂L/∂w₂, ∂L/∂x. [4M]"
+          "text": "Answer the following questions with justifications.\n\nThe block diagram shows a system with input x, output L, and these computations:\nx ∈ ℝ²\nf₁: p = w₁ᵀx + b₁\nf₂: q = 1 / (1 + e^{−p})\nf₃: r = w₂ᵀx + b₂\nf₄: s = (eʳ − e^{−r}) / (eʳ + e^{−r})\nm = q + s\nL = ½(m − m_{l})²\n\n(A) Draw the computation graph for this system which can be used to compute the gradient of L with respect to x using the chain rule of partial derivatives. [2 marks]\n(B) Show that ∂q/∂p = q(1 − q). [2 marks]\n(C) Show that ∂s/∂r = 1 − s². [2 marks]\n(D) Write the expression for each of these partial derivatives: ∂L/∂r, ∂L/∂w₁, ∂L/∂w₂, ∂L/∂x. [4 marks]"
         }
       ],
       "steps": [
@@ -225,10 +225,10 @@
         },
         {
           "label": "(D)",
-          "text": "∂L/∂r = (m − m_l)(1 − s²); ∂L/∂w₁ = (m − m_l)q(1 − q)x; ∂L/∂w₂ = (m − m_l)(1 − s²)x; ∂L/∂x = (m − m_l)[q(1 − q)w₁ + (1 − s²)w₂] (add the two paths)."
+          "text": "∂L/∂r = (m − m_{l})(1 − s²); ∂L/∂w₁ = (m − m_{l})q(1 − q)x; ∂L/∂w₂ = (m − m_{l})(1 − s²)x; ∂L/∂x = (m − m_{l})[q(1 − q)w₁ + (1 − s²)w₂] (add the two paths)."
         }
       ],
-      "answer": "∂q/∂p = q(1 − q), ∂s/∂r = 1 − s², ∂L/∂x = (m − m_l)[q(1 − q)w₁ + (1 − s²)w₂].",
+      "answer": "∂q/∂p = q(1 − q), ∂s/∂r = 1 − s², ∂L/∂x = (m − m_{l})[q(1 − q)w₁ + (1 − s²)w₂].",
       "priority": "optional",
       "priorityWhy": "Older paper (Sep 2024): its question types are already covered in the lectures"
     }

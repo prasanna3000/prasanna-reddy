@@ -272,6 +272,144 @@
           "label": "How to spot it",
           "text": "'Find the critical points and classify them': set the gradient to zero, then use the second derivative (or the Hessian in two variables, Lecture 8).",
           "color": "blue"
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "2022 makeup Q1a: f(x) = 3x⁴ − 20x³ + 36x² + 10",
+            "height": 270,
+            "xlim": [
+              -0.7,
+              3.9
+            ],
+            "ylim": [
+              0,
+              60
+            ],
+            "xlabel": "x",
+            "ylabel": "f(x)",
+            "caption": "f′(x) = 12x(x − 2)(x − 3) = 0 at x = 0, 2, 3. f″ = 36x² − 120x + 72: f″(0) = 72 > 0 (min, f = 10), f″(2) = −24 < 0 (max, f = 42), f″(3) = 36 > 0 (min, f = 37). Global minimum x = 0. Plain GD from x = 0.5 rolls into x = 0; from x = 3.5 it gets stuck in the local minimum x = 3.",
+            "series": [
+              {
+                "fx": "3*x**4-20*x**3+36*x**2+10",
+                "domain": [
+                  -0.7,
+                  3.9
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    3,
+                    37
+                  ]
+                ],
+                "kind": "dots",
+                "color": "green",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    42
+                  ]
+                ],
+                "kind": "dots",
+                "color": "pink",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    16.6875
+                  ],
+                  [
+                    3.5,
+                    43.6875
+                  ]
+                ],
+                "kind": "dots",
+                "color": "orange",
+                "radius": 5
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    10
+                  ]
+                ],
+                "kind": "text",
+                "text": "global min (0, 10)",
+                "color": "green",
+                "dx": 10,
+                "dy": 14
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    42
+                  ]
+                ],
+                "kind": "text",
+                "text": "max (2, 42)",
+                "color": "pink",
+                "dx": 0,
+                "dy": -14,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    3,
+                    37
+                  ]
+                ],
+                "kind": "text",
+                "text": "local min (3, 37)",
+                "color": "green",
+                "dx": 0,
+                "dy": 16,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    16.6875
+                  ]
+                ],
+                "kind": "text",
+                "text": "start 0.5",
+                "color": "orange",
+                "dx": 10,
+                "dy": -8
+              },
+              {
+                "points": [
+                  [
+                    3.5,
+                    43.6875
+                  ]
+                ],
+                "kind": "text",
+                "text": "start 3.5",
+                "color": "orange",
+                "dx": 10
+              }
+            ]
+          }
         }
       ]
     },
@@ -431,6 +569,201 @@
           "type": "trap",
           "label": "Slide 10's step size",
           "text": "The slide does not state η. The 0.05 and the table are my illustration, not the slide's numbers."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Practice (type a): GD on f = w₁² + w₂² from (4, 2), η = 0.1",
+            "height": 270,
+            "equal": true,
+            "xlim": [
+              -0.5,
+              4.6
+            ],
+            "ylim": [
+              -0.5,
+              2.6
+            ],
+            "xlabel": "w₁",
+            "ylabel": "w₂",
+            "caption": "∇f = (2w₁, 2w₂), so each step is w ← w − 0.1·2w = 0.8w: (4, 2) → (3.2, 1.6) → (2.56, 1.28) → … Each step goes straight downhill, perpendicular to the contour circles, and shrinks by the same factor 0.8.",
+            "series": [
+              {
+                "px": "0.5*cos(t)",
+                "py": "0.5*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "1*cos(t)",
+                "py": "1*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "1.5*cos(t)",
+                "py": "1.5*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "2*cos(t)",
+                "py": "2*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "2.5*cos(t)",
+                "py": "2.5*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "3*cos(t)",
+                "py": "3*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "3.5*cos(t)",
+                "py": "3.5*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "4*cos(t)",
+                "py": "4*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "px": "4.47*cos(t)",
+                "py": "4.47*sin(t)",
+                "kind": "line",
+                "color": "faint",
+                "width": 1.2
+              },
+              {
+                "points": [
+                  [
+                    4.0,
+                    2.0
+                  ],
+                  [
+                    3.2,
+                    1.6
+                  ],
+                  [
+                    2.56,
+                    1.28
+                  ],
+                  [
+                    2.048,
+                    1.024
+                  ],
+                  [
+                    1.6384,
+                    0.8192
+                  ],
+                  [
+                    1.3107,
+                    0.6554
+                  ],
+                  [
+                    1.0486,
+                    0.5243
+                  ],
+                  [
+                    0.8389,
+                    0.4194
+                  ],
+                  [
+                    0.6711,
+                    0.3355
+                  ]
+                ],
+                "kind": "path",
+                "color": "yellow",
+                "width": 2.2,
+                "radius": 4.5
+              },
+              {
+                "points": [
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "kind": "text",
+                "text": "w⁰ = (4, 2)",
+                "color": "yellow",
+                "dx": -8,
+                "dy": -12,
+                "align": "right"
+              },
+              {
+                "points": [
+                  [
+                    3.2,
+                    1.6
+                  ]
+                ],
+                "kind": "text",
+                "text": "w¹ = (3.2, 1.6)",
+                "color": "yellow",
+                "dx": -8,
+                "dy": -12,
+                "align": "right"
+              },
+              {
+                "points": [
+                  [
+                    2.56,
+                    1.28
+                  ]
+                ],
+                "kind": "text",
+                "text": "w² = (2.56, 1.28)",
+                "color": "yellow",
+                "dx": -8,
+                "dy": -12,
+                "align": "right"
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "kind": "dots",
+                "color": "green",
+                "radius": 5
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "kind": "text",
+                "text": "minimum",
+                "color": "green",
+                "dx": 8,
+                "dy": 12
+              }
+            ]
+          }
         }
       ]
     },
@@ -857,7 +1190,7 @@
         },
         {
           "type": "p",
-          "text": "Consider f(w1, w2) = w1² + w2². Using gradient descent with step size η = 0.1 and starting point (w1, w2) = (4, 2), compute the point after two iterations."
+          "text": "Consider\nf(w₁, w₂) = w₁² + w₂²\n\nUsing gradient descent with step size η = 0.1, starting from (w₁, w₂) = (4, 2), compute the point after two iterations."
         }
       ],
       "steps": [
@@ -878,7 +1211,7 @@
           "text": "At (3.2, 1.6) the gradient is [6.4, 3.2]. η × gradient = (0.64, 0.32). New point: (3.2 − 0.64, 1.6 − 0.32) = **(2.56, 1.28)**. f = 8.192."
         },
         {
-          "label": "Check",
+          "label": "Optional · Check",
           "text": "f decreases: 20, 12.8, 8.192. Each step multiplies both coordinates by 0.8, so after n steps you are at (4, 2) × 0.8ⁿ; for n = 2 that is (2.56, 1.28)."
         },
         {
@@ -900,7 +1233,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Minimise f(x, y) = x² + y² + xy − 3x by gradient descent from (0, 0). (a) Write the update equations for x and y. (b) Do one step with η = 0.1 and, separately, one step with η = 1. (c) Compute f at the start and after each step. (d) Find the true minimiser and the largest stable learning rate."
+          "text": "Minimise\nf(x, y) = x² + y² + xy − 3x\nby gradient descent from (0, 0).\n\n(a) Write the update equations for x and y.\n(b) Do one step with η = 0.1 and, separately, one step with η = 1.\n(c) Compute f at the start and after each step.\n(d) Find the true minimiser and the largest stable learning rate.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 26)"
         }
       ],
       "steps": [
@@ -953,7 +1286,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A retail shop wants to predict their sales corresponding to the money they spent on advertisement using the following data. A linear regression model with bias is assumed: ŷi = w0 + w1·xi. [8 marks]"
+          "text": "A retail shop wants to predict their sales corresponding to the money they spent on advertisement using the following data. A linear regression model with bias is assumed:\nŷᵢ = w₀ + w₁xᵢ"
         },
         {
           "type": "table",
@@ -974,19 +1307,7 @@
         },
         {
           "type": "p",
-          "text": "The model parameters are learned by minimizing the Squared Error loss function J(w0, w1) = ½ Σ (ŷi − yi)², sum over i = 1 to 2, using gradient descent."
-        },
-        {
-          "type": "p",
-          "text": "(a) Formulate the Squared Error loss function J(w0, w1) explicitly for the given dataset. Compute the Hessian matrix of J with respect to w0 and w1, and use it to prove that J is a convex function of the parameters (w0, w1). [3M]"
-        },
-        {
-          "type": "p",
-          "text": "(b) Compute the gradient of the Squared Error loss function: ∇J. [1M]"
-        },
-        {
-          "type": "p",
-          "text": "(c) Taking the initial parameter values w0 = 0, w1 = 0, perform two iterations of gradient descent using the inverse decaying learning rate schedule with initial learning rate η0 = 0.1, k = 0.4, where t = 1, 2, .. denote the iteration index. Show the updated parameter values after each iteration. [4M]"
+          "text": "The model parameters are learned by minimizing the Squared Error loss function\nJ(w₀, w₁) = ½ Σᵢ₌₁² (ŷᵢ − yᵢ)²\nusing gradient descent.\n\n(a) Formulate the Squared Error loss function J(w₀, w₁) explicitly for the given dataset. Compute the Hessian matrix of J with respect to w₀ and w₁, and use it to prove that J is a convex function of the parameters (w₀, w₁). [3M]\n(b) Compute the gradient of the Squared Error loss function: ∇J. [1M]\n(c) Taking the initial parameter values w₀ = 0, w₁ = 0, perform two iterations of gradient descent using the inverse decaying learning rate schedule with initial learning rate η₀ = 0.1, k = 0.4, where t = 1, 2, … denote the iteration index. Show the updated parameter values after each iteration. [4M]\n\n[8 marks in total]"
         }
       ],
       "steps": [
@@ -1056,12 +1377,12 @@
       "problem": [
         {
           "type": "p",
-          "text": "Consider the function of two variables f(x, y) = (x − 1)² + (y − 1)². Suppose you apply gradient descent algorithm with momentum with initial values x0 = 1.5, y0 = 1.5, the learning parameter α = 0.05 and the momentum parameter β = 0.8 to find the point at which f(x, y) attains its global minimum. Find (x1, y1), (x2, y2) using first two iterations of gradient descent algorithm with momentum. Also find (a1, b1), (a2, b2) using first two iterations of gradient descent algorithm using the same initial values x0 = 1.5, y0 = 1.5 and the learning parameter α = 0.05. Conclude whether there is any advantage of using the gradient descent algorithm with momentum instead of just using the gradient descent algorithm? [7 marks]"
+          "text": "Consider the function of two variables\nf(x, y) = (x − 1)² + (y − 1)²\n\nYou apply gradient descent with momentum to find the point where f(x, y) attains its global minimum, with\n• initial values x₀ = 1.5, y₀ = 1.5\n• learning parameter α = 0.05\n• momentum parameter β = 0.8\n\n• Find (x₁, y₁), (x₂, y₂) using the first two iterations of gradient descent **with momentum**.\n• Also find (a₁, b₁), (a₂, b₂) using the first two iterations of **plain** gradient descent with the same initial values x₀ = 1.5, y₀ = 1.5 and learning parameter α = 0.05.\n• Conclude whether there is any advantage of using gradient descent with momentum instead of just gradient descent. [7M]\n\n(End-sem, second semester 2024-25, held 6 Sep 2025, Q4)"
         },
         {
           "type": "note",
           "label": "Status",
-          "text": "This entry does only the plain-GD half, (a1, b1) and (a2, b2). The momentum half and the comparison come with Lecture 11.",
+          "text": "This entry does only the plain-GD half, (a₁, b₁) and (a₂, b₂). The momentum half and the comparison come with Lecture 11.",
           "color": "red"
         }
       ],
@@ -1083,7 +1404,7 @@
           "text": "At (1.45, 1.45): gradient [0.9, 0.9]. α × gradient = (0.045, 0.045). **(a2, b2) = (1.405, 1.405).**"
         },
         {
-          "label": "Check",
+          "label": "Optional · Check",
           "text": "The minimum is (1, 1). The gap shrinks by a factor 0.9 each step (0.5, 0.45, 0.405). Keep these two points for the comparison with momentum."
         }
       ],
@@ -1100,7 +1421,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "f(x) = 4(x − 2)² + 1, start x₀ = 3. (a) Classify gradient descent for η = 0.05, 0.2 and 0.3, and give x₁, x₂ for each. (b) Give the range of η for which GD converges, and where it is monotone or oscillating. (c) Which η reaches the minimum in one step?"
+          "text": "f(x) = 4(x − 2)² + 1, starting from x₀ = 3.\n\n(a) Classify gradient descent for η = 0.05, 0.2 and 0.3, and give x₁, x₂ for each.\n(b) Give the range of η for which GD converges, and where it is monotone or oscillating.\n(c) Which η reaches the minimum in one step?"
         }
       ],
       "steps": [
@@ -1122,7 +1443,7 @@
         },
         {
           "label": "STEP 2 · The multiplier",
-          "text": "e_new = (1 − ηf″) · e = **(1 − 8η) · e**\nStart error e₀ = x₀ − x* = 3 − 2 = 1"
+          "text": "e_{new} = (1 − ηf″) · e = **(1 − 8η) · e**\nStart error e₀ = x₀ − x* = 3 − 2 = 1"
         },
         {
           "label": "STEP 3 · (a) η = 0.05",
@@ -1142,10 +1463,10 @@
         },
         {
           "label": "STEP 7 · (c) One step",
-          "text": "r = 0 ⇒ 1 − 8η = 0 ⇒ **η = 1/8 = 0.125**\nCheck: x₁ = 3 − 0.125 × 8(3 − 2) = 3 − 1 = **2** = x* ✓"
+          "text": "r = 0 ⇒ 1 − 8η = 0 ⇒ **η = 1/8 = 0.125**\n*Optional check:* x₁ = 3 − 0.125 × 8(3 − 2) = 3 − 1 = **2** = x* ✓"
         },
         {
-          "label": "STEP 8 · Check one step by hand",
+          "label": "STEP 8 · Check one step by hand (optional)",
           "text": "η = 0.2: x₁ = x₀ − ηf′(x₀) = 3 − 0.2 × 8(3 − 2) = 3 − 1.6 = **1.4** ✓ (same as STEP 4)"
         },
         {

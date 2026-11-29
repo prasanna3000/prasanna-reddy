@@ -79,7 +79,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = [[1, 0, 0, 1], [2, −1, 0, 1], [0, −2, −2, −4], [0, 1, 1, 2]]. (a) Rank of A. [3M] (b) W = column space of A: basis and dimension. [2M] (c) Show U = {r(1, 1, −2, 1) : r ∈ ℝ} is a subspace of W. [2M]"
+          "text": "Consider the matrix\nA = [[1, 0, 0, 1], [2, −1, 0, 1], [0, −2, −2, −4], [0, 1, 1, 2]]\n\n(a) Find the rank of the matrix A. [3M]\n(b) Let W be the vector space spanned by the columns of A. Find a basis and dimension of W. [2M]\n(c) Show that the set U = {r·[[1], [1], [−2], [1]] : r is a real number} is a subspace of W. [2M]"
         }
       ],
       "steps": [
@@ -116,7 +116,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "A = [[−2, 0], [1, 1], [1, −1]]. (a) SVD A = UΣVᵀ. [4M] (b) Treat the rows of A as sample data: eigenvalues of the covariance matrix and the direction of maximum variance. [3M]"
+          "text": "Let\nA = [[−2, 0], [1, 1], [1, −1]]\n\n(a) Find the singular value decomposition of A = UΣVᵀ. [4M]\n(b) Suppose you consider the matrix A as a data matrix (data is sample data). What are the eigenvalues of the covariance matrix of A? Also determine the direction along which the variance is maximum. [3M]"
         }
       ],
       "steps": [
@@ -157,7 +157,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "(a) w = xy + yz + xz with x = u + v, y = u² − v, z = u − v². Find ∂w/∂u and ∂w/∂v. [3M] (b) Receiver cost 3(x² + y²); region R: x + y − 1 ≥ 0, x + y − 3 ≤ 0. (i) Formulate the problem. [1M] (ii) Its Lagrangian dual. [2M]"
+          "text": "**(a)** Let\nw(x, y, z) = xy + yz + xz\nwith x(u, v) = u + v,  y(u, v) = u² − v,  z(u, v) = u − v².\nUsing the chain rule, find ∂w/∂u and ∂w/∂v. [3M]\n\n**(b)** A signal tower is placed at (0, 0) and the cost to place a receiver at a point (x, y) is 3(x² + y²). The region where we want to place the receiver is\nR = {(x, y) : x + y − 1 ≥ 0 and x + y − 3 ≤ 0}\n\n(i) Formulate the constrained optimization problem to find the point at which the cost to place the receiver in the region R is minimum. [1M]\n(ii) Formulate a Lagrangian dual problem for the primal problem you formulated in (i). [2M]"
         }
       ],
       "steps": [
@@ -204,7 +204,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "f(x, y) = (x − 1)² + (y − 1)², start (1.5, 1.5), α = 0.05, β = 0.8. Two momentum iterations (x₁, y₁), (x₂, y₂); two plain GD iterations (a₁, b₁), (a₂, b₂). Is momentum better?"
+          "text": "Consider the function of two variables\nf(x, y) = (x − 1)² + (y − 1)²\nYou apply gradient descent with momentum to find the point where f(x, y) attains its global minimum, with\n• initial values x₀ = 1.5, y₀ = 1.5\n• learning parameter α = 0.05\n• momentum parameter β = 0.8\n\n• Find (x₁, y₁), (x₂, y₂) using the first two iterations of gradient descent **with momentum**.\n• Also find (a₁, b₁), (a₂, b₂) using the first two iterations of **plain** gradient descent with the same initial values x₀ = 1.5, y₀ = 1.5 and learning parameter α = 0.05.\n• Conclude whether there is any advantage of using gradient descent with momentum instead of just gradient descent. [7M]"
         }
       ],
       "steps": [
@@ -306,7 +306,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "x₁ (0, 0) −1, x₂ (2, 2) +1, x₃ (2, 0) −1, x₄ (0, 2) +1; C = 1. A: w = (1, 1), b = −1.5. B: w = (1, −1), b = 0. (a) ½‖w‖². (b) Hinge losses and sums. (c) Objectives; better model. (d) Margin errors and correct points of the better model."
+          "text": "Consider the following soft-margin SVM problem. You are given a 2-dimensional data set and labels:\nx₁ = (0, 0), y₁ = −1\nx₂ = (2, 2), y₂ = 1\nx₃ = (2, 0), y₃ = −1\nx₄ = (0, 2), y₄ = 1\n\nWe use the soft-margin SVM objective with C = 1:\nmin ½‖w‖² + C Σᵢ₌₁⁴ max(0, 1 − yᵢ(wᵀxᵢ + b))\n\nTwo classifiers are proposed:\nModel A: w = (1, 1) and b = −1.5\nModel B: w = (1, −1) and b = 0\n\n(a) For each model compute the margin term ½‖w‖². [1M]\n(b) For each data point, compute the hinge loss lᵢ = max(0, 1 − yᵢ(wᵀxᵢ + b)), then sum them. [3M]\n(c) Compute the total objective values for Model A and Model B, and state which model is better. [1M]\n(d) For the better model you determined in (c), which points have margin errors and which points are correctly classified? [2M]"
         }
       ],
       "steps": [
@@ -345,7 +345,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "x = [−1.5, −0.5, 0.5, 1.5], y = [1, −1, −1, 1]; φ(x) = [1, √2x, x²]. (a) Show k(x, z) = (1 + xz)². [3M] (b) The 4×4 kernel matrix. [3M]"
+          "text": "Suppose you are given 1-dimensional data that is not linearly separable:\nInputs x = [−1.5, −0.5, 0.5, 1.5]\nLabels y = [1, −1, −1, 1]\nConsider the feature map φ(x) = [1, √2 x, x²].\n\n(a) Show that the kernel function corresponding to the feature map φ is given by k(x, z) = (1 + xz)². [3M]\n(b) Compute the 4 × 4 kernel matrix Kᵢⱼ = k(xᵢ, xⱼ). [3M]"
         }
       ],
       "steps": [
