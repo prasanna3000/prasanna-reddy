@@ -132,6 +132,420 @@
       "answer": "det = 0; consistent for k = 1 or 2; never unique; k = 2: (0, 1, 0) + t(2, −3, 1).",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Solved Practice Set; same type as his Practice Paper Q2"
+    },
+    {
+      "title": "Systems · Sir's L1 set Problem 1: a 2 × 2 system, by REF and by RREF",
+      "tags": [
+        "Sourabh sir",
+        "L1 P1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Solve the system below. Do it first by reducing to REF and back substituting, then again by going all the way to RREF. State rank(A), rank([A | b]) and the number of unknowns, and use them to justify the number of solutions.\nx + 2y = 8\n3x − y = 3\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Augmented matrix → one elimination step → read ranks → back-substitute; then push on to RREF."
+        },
+        {
+          "label": "STEP 1 · REF",
+          "text": "[A | b] = [[1, 2, 8], [3, −1, 3]] → R₂ → R₂ − 3R₁: [[1, 2, 8], [0, −7, −21]]"
+        },
+        {
+          "label": "STEP 2 · Ranks",
+          "text": "Two pivots in A ⇒ rank(A) = 2; none in the b column ⇒ rank([A | b]) = 2; n = 2 ⇒ **unique** solution."
+        },
+        {
+          "label": "STEP 3 · Back-substitute",
+          "text": "−7y = −21 ⇒ **y = 3**; x = 8 − 2(3) = **2**. *Check:* 2 + 6 = 8 ✓, 6 − 3 = 3 ✓"
+        },
+        {
+          "label": "STEP 4 · RREF",
+          "text": "R₂ → −(1/7)R₂: [[1, 2, 8], [0, 1, 3]] → R₁ → R₁ − 2R₂: **[[1, 0, 2], [0, 1, 3]]** = [I | (2, 3)ᵀ]: the solution is read directly."
+        }
+      ],
+      "answer": "x = 2, y = 3; unique because rank(A) = rank([A|b]) = 2 = n.",
+      "priority": "optional",
+      "priorityWhy": "Easy warm-up from sir's Lecture 1 set"
+    },
+    {
+      "title": "Systems · Sir's L1 set Problem 2: Gauss–Jordan on three unknowns",
+      "tags": [
+        "Sourabh sir",
+        "L1 P2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Use Gauss–Jordan elimination to solve\nx + y + z = 6\n2x − y + z = 3\nx + 2y − z = 2\nConfirm your classification with the rank criterion.\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Clear column 1, swap to avoid fractions, clear column 2, then go up to RREF (right to left)."
+        },
+        {
+          "label": "STEP 1 · Column 1",
+          "text": "[[1, 1, 1, 6], [2, −1, 1, 3], [1, 2, −1, 2]] → R₂ − 2R₁, R₃ − R₁: [[1, 1, 1, 6], [0, −3, −1, −9], [0, 1, −2, −4]]"
+        },
+        {
+          "label": "STEP 2 · Swap and column 2",
+          "text": "R₂ ↔ R₃: [[1, 1, 1, 6], [0, 1, −2, −4], [0, −3, −1, −9]] → R₃ + 3R₂: **[[1, 1, 1, 6], [0, 1, −2, −4], [0, 0, −7, −21]]** (REF)\nrank(A) = rank([A|b]) = 3 = n ⇒ **unique**."
+        },
+        {
+          "label": "STEP 3 · Up to RREF",
+          "text": "R₃ → −R₃/7: [0 0 1 | 3]. R₂ + 2R₃: [0 1 0 | 2]; R₁ − R₃: [1 1 0 | 3]; R₁ − R₂: [1 0 0 | 1].\n**x = 1, y = 2, z = 3**. *Check:* 6 ✓, 3 ✓, 2 ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Clearing column 2 before column 3 on the way up: go right to left."
+        }
+      ],
+      "answer": "x = 1, y = 2, z = 3 (unique, rank 3 = n).",
+      "priority": "optional",
+      "priorityWhy": "Easy warm-up from sir's Lecture 1 set"
+    },
+    {
+      "title": "Systems · Sir's L1 set Problem 3: when the numbers refuse (no solution)",
+      "tags": [
+        "Sourabh sir",
+        "L1 P3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Show that the following system has no solution, and identify the exact row of the reduced matrix that proves it.\nx + y + z = 3\n2x + 3y + z = 5\n3x + 4y + 2z = 10\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · Eliminate",
+          "text": "[[1, 1, 1, 3], [2, 3, 1, 5], [3, 4, 2, 10]] → R₂ − 2R₁, R₃ − 3R₁: [[1, 1, 1, 3], [0, 1, −1, −1], [0, 1, −1, 1]] → R₃ − R₂: **[[1, 1, 1, 3], [0, 1, −1, −1], [0, 0, 0, 2]]**"
+        },
+        {
+          "label": "STEP 2 · The fatal row",
+          "text": "Row 3 = [0 0 0 | 2] means 0 = 2: impossible."
+        },
+        {
+          "label": "STEP 3 · In rank language",
+          "text": "rank(A) = 2 < 3 = rank([A | b]) ⇒ **inconsistent, no solution**.\n(Eq1 + Eq2 = Eq3 on the left, but 3 + 5 = 8 ≠ 10 on the right.)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Carrying on to RREF or writing a 'solution' after a [0 … 0 | c ≠ 0] row."
+        }
+      ],
+      "answer": "No solution: the row [0 0 0 | 2]; rank(A) = 2 < rank([A|b]) = 3.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
+    },
+    {
+      "title": "Systems · Sir's L1 set Problem 4: a whole line of answers",
+      "tags": [
+        "Sourabh sir",
+        "L1 P4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Solve\nx + y + z = 3\n2x + 3y + z = 5\n3x + 4y + 2z = 8\nGive the general solution in parametric form and in vector form, and state how many free variables there are and why.\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Same A as Problem 3, different b."
+        },
+        {
+          "label": "STEP 1 · REF",
+          "text": "→ [[1, 1, 1, 3], [0, 1, −1, −1], [0, 0, 0, 0]]: rank(A) = rank([A|b]) = 2 < 3 = n ⇒ **infinitely many**, n − r = **1 free variable**."
+        },
+        {
+          "label": "STEP 2 · RREF",
+          "text": "R₁ − R₂: **[[1, 0, 2, 4], [0, 1, −1, −1], [0, 0, 0, 0]]**. x, y basic; z = t free."
+        },
+        {
+          "label": "STEP 3 · General solution",
+          "text": "x = 4 − 2t, y = −1 + t, z = t\n**(x, y, z) = (4, −1, 0) + t(−2, 1, 1)**, t ∈ ℝ\n*Check:* every t-term cancels in all three equations ✓"
+        },
+        {
+          "label": "Note",
+          "text": "Changing b can switch between 'none' and 'infinitely many', but never change rank(A): with r = 2 < 3 a unique solution was never possible."
+        }
+      ],
+      "answer": "(4, −1, 0) + t(−2, 1, 1); one free variable since n − r = 1.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
+    },
+    {
+      "title": "Systems · Sir's L1 set Problem 5: a homogeneous system and its null space",
+      "tags": [
+        "Sourabh sir",
+        "L1 P5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Determine whether the system below has a solution other than x = y = z = 0. If it does, find every solution and give a basis for the null space of the coefficient matrix.\nx + 2y + 3z = 0\n2x + 5y + 7z = 0\n3x + 7y + 10z = 0\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · REF",
+          "text": "[[1, 2, 3], [2, 5, 7], [3, 7, 10]] → R₂ − 2R₁, R₃ − 3R₁: [[1, 2, 3], [0, 1, 1], [0, 1, 1]] → R₃ − R₂: [[1, 2, 3], [0, 1, 1], [0, 0, 0]]\nrank 2 < 3 ⇒ **non-trivial solutions exist** (1 free variable)."
+        },
+        {
+          "label": "STEP 2 · RREF and solve",
+          "text": "R₁ − 2R₂: [[1, 0, 1], [0, 1, 1], [0, 0, 0]]; z = t ⇒ x = −t, y = −t.\n**x = t(−1, −1, 1)**; null-space basis **{(−1, −1, 1)}**."
+        },
+        {
+          "label": "STEP 3 · Checks",
+          "text": "(−1, −1, 1): −1 − 2 + 3 = 0 ✓, −2 − 5 + 7 = 0 ✓, −3 − 7 + 10 = 0 ✓\nRank–nullity: 2 + 1 = 3 = n ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Writing the null space as the single vector: it is the whole set {t(−1, −1, 1)}; the vector is its basis."
+        }
+      ],
+      "answer": "Yes; all solutions t(−1, −1, 1); basis {(−1, −1, 1)}.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
+    },
+    {
+      "title": "Systems · Sir's L1 set Problem 6: rank of a 4 × 4 matrix and its null space",
+      "tags": [
+        "Sourabh sir",
+        "L1 P6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For the matrix A = [[1, 2, 3, 4], [2, 4, 6, 8], [1, 3, 5, 7], [2, 5, 8, 11]] find rank(A). Then decide whether Ax = 0 has a non-trivial solution, and if so, find a basis for the null space. Verify the rank–nullity theorem.\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Look first: R₂ = 2R₁ and R₁ + R₃ = R₄, so expect rank 2."
+        },
+        {
+          "label": "STEP 1 · REF",
+          "text": "R₂ − 2R₁, R₃ − R₁, R₄ − 2R₁: [[1, 2, 3, 4], [0, 0, 0, 0], [0, 1, 2, 3], [0, 1, 2, 3]] → R₂ ↔ R₃, R₄ − R₂: [[1, 2, 3, 4], [0, 1, 2, 3], [0, 0, 0, 0], [0, 0, 0, 0]]\n**rank(A) = 2**; n − r = 2 > 0 ⇒ non-trivial solutions."
+        },
+        {
+          "label": "STEP 2 · RREF",
+          "text": "R₁ − 2R₂: [[1, 0, −1, −2], [0, 1, 2, 3], 0, 0] ⇒ x₁ = s + 2t, x₂ = −2s − 3t with x₃ = s, x₄ = t free."
+        },
+        {
+          "label": "STEP 3 · Null-space basis",
+          "text": "x = s(1, −2, 1, 0) + t(2, −3, 0, 1) ⇒ basis **{(1, −2, 1, 0), (2, −3, 0, 1)}**, nullity 2.\n*Check with row 4:* 2 − 10 + 8 = 0 ✓; 4 − 15 + 11 = 0 ✓. Rank–nullity: 2 + 2 = 4 ✓"
+        }
+      ],
+      "answer": "rank 2; null space basis (1, −2, 1, 0), (2, −3, 0, 1); 2 + 2 = 4.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
+    },
+    {
+      "title": "Systems · Sir's L1 set Problem 7: more unknowns than equations",
+      "tags": [
+        "Sourabh sir",
+        "L1 P7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Solve the system\nx₁ + 2x₂ − x₃ + x₄ = 1\n2x₁ + 4x₂ + x₃ − x₄ = 5\nIdentify the pivot and free variables, and write the complete solution in vector form.\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · REF",
+          "text": "[[1, 2, −1, 1, 1], [2, 4, 1, −1, 5]] → R₂ − 2R₁: [[1, 2, −1, 1, 1], [0, 0, 3, −3, 3]] → R₂/3: [[1, 2, −1, 1, 1], [0, 0, 1, −1, 1]]\nColumn 2 is zero below row 1, so the second pivot is in **column 3**."
+        },
+        {
+          "label": "STEP 2 · RREF",
+          "text": "R₁ + R₂: **[[1, 2, 0, 0, 2], [0, 0, 1, −1, 1]]**\nPivots: x₁, x₃. **Free: x₂ = s, x₄ = t** (the columns without pivots, not 'the last two')."
+        },
+        {
+          "label": "STEP 3 · Vector form",
+          "text": "x₁ = 2 − 2s, x₃ = 1 + t\n**x = (2, 0, 1, 0) + s(−2, 1, 0, 0) + t(0, 0, 1, 1)**\n*Check:* eq1 (2 − 2s) + 2s − (1 + t) + t = 1 ✓; eq2 4 − 4s + 4s + 1 + t − t = 5 ✓"
+        }
+      ],
+      "answer": "x = (2, 0, 1, 0) + s(−2, 1, 0, 0) + t(0, 0, 1, 1); free x₂, x₄.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
+    },
+    {
+      "title": "Systems · Sir's L1 set Problem 8: a system with two dials a and b",
+      "tags": [
+        "Sourabh sir",
+        "L1 P8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider the system\nx + y + z = 6\nx + 2y + 3z = 14\nx + 2y + az = b\nwhere a and b are real constants. Find all values of a and b for which the system has (i) a unique solution, (ii) no solution, (iii) infinitely many solutions. In case (i) give the solution in terms of a and b. In case (iii) give the general solution.\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Eliminate with safe pivots; the last row decides everything. Don't divide by a − 3 until you know it isn't 0."
+        },
+        {
+          "label": "STEP 1 · Eliminate",
+          "text": "R₂ − R₁, R₃ − R₁: [[1, 1, 1, 6], [0, 1, 2, 8], [0, 1, a − 1, b − 6]] → R₃ − R₂: **[[1, 1, 1, 6], [0, 1, 2, 8], [0, 0, a − 3, b − 14]]**"
+        },
+        {
+          "label": "STEP 2 · (i) a ≠ 3",
+          "text": "Three pivots ⇒ **unique** for any b:\nz = (b − 14)/(a − 3), y = 8 − 2(b − 14)/(a − 3), x = −2 + (b − 14)/(a − 3).\n*Spot check a = 4, b = 15:* (−1, 6, 1) satisfies all three ✓"
+        },
+        {
+          "label": "STEP 3 · (ii) a = 3, b ≠ 14",
+          "text": "Row 3 = [0 0 0 | b − 14 ≠ 0] ⇒ rank(A) = 2 < 3 ⇒ **no solution**."
+        },
+        {
+          "label": "STEP 4 · (iii) a = 3, b = 14",
+          "text": "Row 3 vanishes; rank 2 < 3 ⇒ **infinitely many**. RREF [[1, 0, −1, −2], [0, 1, 2, 8], 0] ⇒ **(x, y, z) = (−2, 8, 0) + t(1, −2, 1)**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Dividing by a − 3 without first treating a = 3 separately. a (left of the bar) controls the rank; b (right of the bar) controls consistency."
+        }
+      ],
+      "answer": "Unique if a ≠ 3; none if a = 3, b ≠ 14; infinitely many if a = 3, b = 14: (−2, 8, 0) + t(1, −2, 1).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 1 set; the classic parametric exam problem, like his Practice Paper Q2"
+    },
+    {
+      "title": "Systems · Sir's L1 set Problem 9: four equations, five unknowns",
+      "tags": [
+        "Sourabh sir",
+        "L1 P9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Solve\nx₁ + 2x₂ − x₃ + 3x₄ + x₅ = 3\n2x₁ + 4x₂ − x₃ + 4x₄ + 3x₅ = 5\n3x₁ + 6x₂ − 2x₃ + 7x₄ + 4x₅ = 8\nx₁ + 2x₂ + x₃ + 5x₅ = 2\nGive rank(A), rank([A | b]), the number of free variables, the general solution in vector form, and a basis for the null space of A.\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · Column 1",
+          "text": "R₂ − 2R₁, R₃ − 3R₁, R₄ − R₁: rows [0, 0, 1, −2, 1 | −1], [0, 0, 1, −2, 1 | −1], [0, 0, 2, −3, 4 | −1]"
+        },
+        {
+          "label": "STEP 2 · Column 3",
+          "text": "R₃ − R₂ → zero row; R₄ − 2R₂ → [0, 0, 0, 1, 2 | 1]; swap the zero row down:\nREF [[1, 2, −1, 3, 1, 3], [0, 0, 1, −2, 1, −1], [0, 0, 0, 1, 2, 1], [0, 0, 0, 0, 0, 0]]\n**rank(A) = rank([A|b]) = 3**, n − r = **2 free variables** (pivots in columns 1, 3, 4)."
+        },
+        {
+          "label": "STEP 3 · RREF",
+          "text": "R₂ + 2R₃, R₁ − 3R₃, then R₁ + R₂: [[1, 2, 0, 0, 0, 1], [0, 0, 1, 0, 5, 1], [0, 0, 0, 1, 2, 1], 0]"
+        },
+        {
+          "label": "STEP 4 · General solution",
+          "text": "x₂ = s, x₅ = t: x₁ = 1 − 2s, x₃ = 1 − 5t, x₄ = 1 − 2t\n**x = (1, 0, 1, 1, 0) + s(−2, 1, 0, 0, 0) + t(0, 0, −5, −2, 1)**\nNull-space basis **{(−2, 1, 0, 0, 0), (0, 0, −5, −2, 1)}**; 3 + 2 = 5 ✓\n*Check s = t = 1:* (−1, 1, −4, −1, 1) gives 3, 5, 8, 2 ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Assuming 4 equations give 4 pivots (eq3 = eq1 + eq2), or that the free variables are the last ones (they are x₂ and x₅)."
+        }
+      ],
+      "answer": "rank 3 = rank([A|b]); 2 free; x = (1, 0, 1, 1, 0) + s(−2, 1, 0, 0, 0) + t(0, 0, −5, −2, 1).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
+    },
+    {
+      "title": "Systems · Sir's L1 set Problem 10: which right-hand sides are allowed?",
+      "tags": [
+        "Sourabh sir",
+        "L1 P10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let A = [[1, 2, 3], [2, 5, 8], [1, 3, 5]], b = (b₁, b₂, b₃)ᵀ. Find rank(A). Then find the exact condition on b₁, b₂, b₃ under which Ax = b is consistent. When the condition holds, give the general solution in terms of b₁, b₂, b₃. Finally, verify your condition on b = (1, 3, 2).\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · Eliminate with symbols",
+          "text": "R₂ − 2R₁, R₃ − R₁: [[1, 2, 3, b₁], [0, 1, 2, b₂ − 2b₁], [0, 1, 2, b₃ − b₁]] → R₃ − R₂: **[[1, 2, 3, b₁], [0, 1, 2, b₂ − 2b₁], [0, 0, 0, b₁ − b₂ + b₃]]**"
+        },
+        {
+          "label": "STEP 2 · Rank and condition",
+          "text": "**rank(A) = 2** for every b. Consistent ⇔ **b₁ − b₂ + b₃ = 0**; then infinitely many (never unique)."
+        },
+        {
+          "label": "STEP 3 · General solution",
+          "text": "R₁ − 2R₂: [1, 0, −1 | 5b₁ − 2b₂]. With z = t:\n**(x, y, z) = (5b₁ − 2b₂, b₂ − 2b₁, 0) + t(1, −2, 1)**"
+        },
+        {
+          "label": "STEP 4 · Verify b = (1, 3, 2)",
+          "text": "1 − 3 + 2 = 0 ✓ ⇒ x = −1 + t, y = 1 − 2t, z = t. t = 0: (−1, 1, 0) gives 1, 3, 2 ✓\n*Failing case:* b = (1, 3, 5): 1 − 3 + 5 = 3 ≠ 0 ⇒ [0 0 0 | 3] ⇒ no solution."
+        },
+        {
+          "label": "Intuition",
+          "text": "The columns of A span a plane with normal (1, −1, 1); Ax = b is solvable exactly when b lies on that plane."
+        }
+      ],
+      "answer": "rank 2; consistent iff b₁ − b₂ + b₃ = 0; then (5b₁ − 2b₂, b₂ − 2b₁, 0) + t(1, −2, 1).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
+    },
+    {
+      "title": "Systems · Sir's L1 set self-test: eight quick checks",
+      "tags": [
+        "Sourabh sir",
+        "L1 self-test"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Answer each in a sentence.\nQ1. A system has 6 unknowns, rank(A) = 4 and rank([A | b]) = 4. How many solutions, and how many free variables?\nQ2. Can a linear system have exactly three solutions?\nQ3. A is 5 × 3 with rank(A) = 3. What are the possible solution counts for Ax = b?\nQ4. A homogeneous system has 3 equations and 5 unknowns. Must it have a nonzero solution?\nQ5. The RREF of [A | b] contains the row [0 0 0 | 0]. Is the system inconsistent?\nQ6. Two students reduce the same matrix and get different REF matrices. Is one of them wrong?\nQ7. If rank(A) = rank([A | b]), what does that tell you about b?\nQ8. A is 4 × 4 with rank(A) = 4. What can you say about Ax = b and about Ax = 0?\n\n(Saurabh sir's `Practice_Problems_Lectur1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Q1",
+          "text": "Consistent (ranks match); free variables = n − r = 6 − 4 = **2** ⇒ **infinitely many**."
+        },
+        {
+          "label": "Q2",
+          "text": "**No.** If u and v both work, so does u + t(v − u) for every t: only 0, 1 or infinitely many."
+        },
+        {
+          "label": "Q3",
+          "text": "**Zero or one.** If consistent, r = 3 = n ⇒ unique; if rank([A|b]) = 4, none. Infinitely many is impossible."
+        },
+        {
+          "label": "Q4",
+          "text": "**Yes.** r ≤ 3 < 5 = n ⇒ at least 2 free variables."
+        },
+        {
+          "label": "Q5",
+          "text": "**No.** That row says 0 = 0. Only [0 … 0 | c ≠ 0] kills a system."
+        },
+        {
+          "label": "Q6",
+          "text": "**Not necessarily.** REF is not unique, but the pivot positions (rank) must agree; the RREFs must be identical."
+        },
+        {
+          "label": "Q7",
+          "text": "b is a combination of the columns of A: **b is in the column space** (no new pivot)."
+        },
+        {
+          "label": "Q8",
+          "text": "r = n = 4: Ax = b has **exactly one solution for every b**, Ax = 0 has **only x = 0**; A is invertible."
+        }
+      ],
+      "answer": "Q1 infinitely many, 2 free; Q2 no; Q3 zero or one; Q4 yes; Q5 no; Q6 not necessarily; Q7 b ∈ column space; Q8 unique for every b, only trivial null space.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 1 self-test; one-line theory marks"
     }
   ]
 }

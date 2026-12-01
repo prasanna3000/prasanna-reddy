@@ -1666,6 +1666,468 @@
       "answer": "∇J = (2w₀ + 3w₁ − 5, 3w₀ + 5w₁ − 8); (0.3333, 0.5333) then (0.47, 0.75); η₁₀ = 0.0167, a 75% drop.",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Solved Practice Set; same type as Feb 2026 Q4 (8 marks)"
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 1: stationary points of 2x³ − 9x² + 12x + 5 (4 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x) = 2x³ − 9x² + 12x + 5.\n(a) Find all stationary points of f. [2]\n(b) Classify each using the second-derivative test and evaluate f there. [1]\n(c) Does f possess a global minimum over ℝ? Justify. [1]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "f′ = 6x² − 18x + 12 = 6(x − 1)(x − 2) = 0 ⇒ **x = 1, 2**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "f″ = 12x − 18: f″(1) = −6 < 0 ⇒ **local max, f(1) = 10**; f″(2) = 6 > 0 ⇒ **local min, f(2) = 9**"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "f → −∞ as x → −∞ (odd degree) ⇒ **no global minimum**: x = 2 is only local."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Calling x = 2 'global' without checking ±∞."
+        }
+      ],
+      "answer": "x = 1 local max (f = 10); x = 2 local min (f = 9); no global minimum.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
+      "marks": 4
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 2: two GD steps on x² + 2y² from (4, 2) (4 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Apply gradient descent to f(x, y) = x² + 2y² with learning rate γ = 0.1, starting at (x₀, y₀) = (4, 2).\n(a) Write the update equations for x and y. [1]\n(b) Carry out two iterations, reporting the point and f after each. [2]\n(c) Verify that f decreased monotonically. [1]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "∇f = (2x, 4y) ⇒ **x ← 0.8x, y ← 0.6y**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "| k | point | gradient | f |\n| 0 | (4, 2) | (8, 8) | 24 |\n| 1 | (3.2, 1.2) | (6.4, 4.8) | 13.12 |\n| 2 | (2.56, 0.72) | – | 7.5904 |"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "24 ≥ 13.12 ≥ 7.5904 ✓ (y converges faster: factor 0.6 < 0.8)"
+        }
+      ],
+      "answer": "(3.2, 1.2), f = 13.12; (2.56, 0.72), f = 7.5904; decreasing.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
+      "marks": 4
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 3: learning-rate decay schedules (4 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Training starts with α₀ = 0.8 and decay constant k = 0.05.\n(a) Compute αₜ at t = 10 and t = 20 under exponential decay αₜ = α₀e^{−kt} and under inverse decay αₜ = α₀/(1 + kt). [2]\n(b) Under step decay that divides α by 3 every 5 epochs, find α during epoch t = 12. [1]\n(c) At what epoch does inverse decay first reach α₀/2? [1]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "| t | 0.8e^{−0.05t} | 0.8/(1 + 0.05t) |\n| 10 | 0.4852 | 0.5333 |\n| 20 | 0.2943 | 0.4000 |\nExponential decays faster."
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "Divisions at t = 5 and 10 ⇒ epoch 12: α = 0.8/3² = **0.0889**"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "1 + 0.05t = 2 ⇒ **t = 1/k = 20**"
+        }
+      ],
+      "answer": "(a) 0.4852, 0.2943 vs 0.5333, 0.4; (b) 0.0889; (c) t = 20.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
+      "marks": 4
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 4: exact minimiser, then GD on a shifted bowl (4 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x² + y² − 2x − 4y + 5.\n(a) Find the exact minimizer (x*, y*) and the minimum value. [1]\n(b) Run two GD iterations from (0, 0) with γ = 0.25, reporting f each time. [3]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "f = (x − 1)² + (y − 2)² ⇒ **(1, 2), f* = 0**"
+        },
+        {
+          "label": "STEP 2 · (b) Iteration 1",
+          "text": "∇f(0, 0) = (−2, −4) ⇒ (0.5, 1), f = 1.25 (from 5)"
+        },
+        {
+          "label": "STEP 3 · (b) Iteration 2",
+          "text": "∇f(0.5, 1) = (−1, −2) ⇒ **(0.75, 1.5), f = 0.3125**\nEach step goes halfway to (1, 2); f shrinks by 4 each time."
+        }
+      ],
+      "answer": "(1, 2), f* = 0; (0.5, 1) f = 1.25, (0.75, 1.5) f = 0.3125.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
+      "marks": 4
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 5: critical points of x³ − 3x + y² − 2y via the Hessian (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x³ − 3x + y² − 2y.\n(a) Find all critical points (where ∇f = 0). [2]\n(b) Classify each using the Hessian matrix. [3]\n(c) Evaluate f at each critical point and state which one gradient descent can converge to. [1]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "∇f = (3x² − 3, 2y − 2) = 0 ⇒ **(1, 1) and (−1, 1)**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "H = [[6x, 0], [0, 2]]: at (1, 1) diag(6, 2) ⇒ **local min**; at (−1, 1) diag(−6, 2) ⇒ **saddle**"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "f(1, 1) = −3, f(−1, 1) = 1. GD converges to **(1, 1)** (any x-perturbation escapes the saddle). No global min: f → −∞ as x → −∞."
+        }
+      ],
+      "answer": "(1, 1) local min f = −3; (−1, 1) saddle f = 1; GD goes to (1, 1).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
+      "marks": 6
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 6: ½xᵀAx − bᵀx, fixed step vs exact line search (8 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x) = ½xᵀAx − bᵀx with A = [[4, 1], [1, 3]], b = (1, 2)ᵀ.\n(a) Write ∇f and find the exact minimizer x* and f(x*). [3]\n(b) From x₀ = (0, 0)ᵀ take one step with fixed γ = 0.1 and evaluate f. [2]\n(c) Show that the exact line-search step length from x along −g where g = ∇f(x) is γ* = gᵀg/(gᵀAg), and use it from the same x₀. Compare with (b). [3]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "∇f = Ax − b = 0 ⇒ 4x + y = 1, x + 3y = 2 ⇒ **x* = (1/11, 7/11)**; f* = −½bᵀx* = **−15/22 ≈ −0.682**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "g₀ = −b = (−1, −2) ⇒ x₁ = (0.1, 0.2); x₁ᵀAx₁ = 0.2, bᵀx₁ = 0.5 ⇒ **f = −0.4**"
+        },
+        {
+          "label": "STEP 3 · (c) Derive γ*",
+          "text": "h(γ) = f(x − γg): h′(γ) = −gᵀ(Ax − b − γAg) = −gᵀg + γgᵀAg = 0 ⇒ **γ* = gᵀg/(gᵀAg)** (h″ = gᵀAg > 0)"
+        },
+        {
+          "label": "STEP 4 · (c) Apply",
+          "text": "gᵀg = 5, Ag₀ = (−6, −7), gᵀAg = 20 ⇒ γ* = 0.25 ⇒ x₁ = (0.25, 0.5), **f = −0.625**\n| | f after one step |\n| fixed γ = 0.1 | −0.400 |\n| exact γ* = 0.25 | −0.625 |\n| optimum | −0.682 |"
+        }
+      ],
+      "answer": "x* = (1/11, 7/11), f* = −15/22; fixed step f = −0.4; γ* = 0.25, f = −0.625.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
+      "marks": 8
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 7: derive the optimal step for 3x² + y² (8 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Gradient descent is applied to f(x, y) = 3x² + y² starting at (x₀, y₀) = (1, 3), choosing at each step the γ that minimizes h(γ) = f((x, y) − γ∇f(x, y)).\n(a) Show that h(γ) = 3(1 − 6γ)²x² + (1 − 2γ)²y² and derive γ* = (9x² + y²)/(54x² + 2y²). [5]\n(b) Evaluate γ* at (1, 3); compute the new point and the new value of f. [3]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) h(γ)",
+          "text": "∇f = (6x, 2y) ⇒ trial point ((1 − 6γ)x, (1 − 2γ)y) ⇒ **h = 3(1 − 6γ)²x² + (1 − 2γ)²y²**"
+        },
+        {
+          "label": "STEP 2 · (a) Minimise",
+          "text": "h′ = −36x²(1 − 6γ) − 4y²(1 − 2γ) = 0 ⇒ 36x² + 4y² = γ(216x² + 8y²) ⇒ **γ* = (9x² + y²)/(54x² + 2y²)**"
+        },
+        {
+          "label": "STEP 3 · (b)",
+          "text": "At (1, 3): γ* = 18/72 = **¼** ⇒ new point **(−½, 3/2)**, f: 12 → **3** (75% removed)"
+        }
+      ],
+      "answer": "γ* = (9x² + y²)/(54x² + 2y²); ¼ at (1, 3); (−½, 3/2), f 12 → 3.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
+      "marks": 8
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 8: gradient checking by finite differences (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Your code computes gradients of J(w₁, w₂) = w₁³ + w₁w₂², and you audit it at (2, 1) with Δ = 0.1.\n(a) Compute the analytic gradient at (2, 1). [2]\n(b) Estimate both partials with the forward difference [J(…, wᵢ + Δ, …) − J(…)]/Δ; report the absolute errors. [2]\n(c) Re-estimate ∂J/∂w₁ with the central difference and compare error orders. [2]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "∂J/∂w₁ = 3w₁² + w₂² = **13**; ∂J/∂w₂ = 2w₁w₂ = **4**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "J(2, 1) = 10. J(2.1, 1) = 11.361 ⇒ 13.61 (error 0.61); J(2, 1.1) = 10.42 ⇒ 4.20 (error 0.20)"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "J(1.9, 1) = 8.759 ⇒ (11.361 − 8.759)/0.2 = **13.01** (error 0.01)\nForward error O(Δ) ≈ 0.6; central O(Δ²) ≈ 0.01."
+        }
+      ],
+      "answer": "Analytic (13, 4); forward (13.61, 4.20), errors 0.61, 0.20; central 13.01, error 0.01.",
+      "priority": "optional",
+      "priorityWhy": "Sir's Lecture 9 set; gradient checking is a slide topic, rarely examined",
+      "marks": 6
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 9: exact line-search step on x² + 4y² (8 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Steepest descent with exact line search is applied to J(x, y) = x² + 4y² at w₀ = (2, 1).\n(a) Write the descent direction at w₀ and derive the optimal step γ* by minimizing h(γ) = J(w₀ − γ∇J(w₀)). [5]\n(b) Compute w₁ and the drop in J. [3]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) Direction",
+          "text": "∇J = (2x, 8y) ⇒ ∇J(w₀) = (4, 8), direction −(4, 8)"
+        },
+        {
+          "label": "STEP 2 · (a) h(γ)",
+          "text": "h = (2 − 4γ)² + 4(1 − 8γ)²; h′ = −8(2 − 4γ) − 64(1 − 8γ) = 544γ − 80 = 0 ⇒ **γ* = 5/34 ≈ 0.147**"
+        },
+        {
+          "label": "STEP 3 · (b)",
+          "text": "w₁ = (2 − 20/34, 1 − 40/34) = **(24/17, −3/17) ≈ (1.412, −0.176)**; J: 8 → **36/17 ≈ 2.118** (≈ 74% drop). The y-coordinate overshoots past 0: zig-zag."
+        }
+      ],
+      "answer": "γ* = 5/34; w₁ = (24/17, −3/17); J 8 → 36/17.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
+      "marks": 8
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 10: GD on the coupled quadratic x² + xy + y² (8 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider the coupled quadratic f(x, y) = x² + xy + y².\n(a) Find the minimizer analytically and confirm it is a minimum via the Hessian. [3]\n(b) From (x₀, y₀) = (2, 0) with γ = 0.2, perform two GD iterations, reporting the gradient, the new point and f each time. [4]\n(c) Explain (with one computed number) why the coordinates can no longer be treated independently. [1]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "∇f = (2x + y, x + 2y) = 0 ⇒ **(0, 0)**; H = [[2, 1], [1, 2]], eigenvalues 3, 1 > 0 ⇒ global min"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "| k | point | ∇f | f |\n| 0 | (2, 0) | (4, 2) | 4 |\n| 1 | (1.2, −0.4) | (2.0, 0.4) | 1.12 |\n| 2 | (0.8, −0.48) | – | 0.4864 |"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "At (2, 0), ∂f/∂y = x + 2y = **2 ≠ 0** although y is already 0: the cross term xy drags y (the off-diagonal 1 in H)."
+        }
+      ],
+      "answer": "(0, 0) min (eigenvalues 3, 1); (1.2, −0.4) f = 1.12, (0.8, −0.48) f = 0.4864; ∂f/∂y = 2 at (2, 0).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
+      "marks": 8
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 11: linear regression by GD and the step-size limit (10 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The line ŷ = ax + b is fitted to x = 0, 1, 2, 3 and y = 1, 3, 5, 7 by minimizing L(a, b) = Σ (yᵢ − (axᵢ + b))².\n(a) Find the exact minimizer (a*, b*) via the normal equations and interpret L*. [3]\n(b) From (a₀, b₀) = (0, 0) with γ = 0.05, perform two GD iterations; report the gradient, the parameters and L after each. [5]\n(c) The Hessian of L is H = 2[[Σxᵢ², Σxᵢ], [Σxᵢ, n]], with eigenvalues λ ≈ 33.6 and ≈ 2.4. Compute the largest usable learning rate γ_max = 2/λ_max and use it to explain the path seen in (b). [2]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Σx = 6, Σx² = 14, Σy = 16, Σxy = 34, n = 4 ⇒ a* = (4·34 − 6·16)/(4·14 − 36) = 40/20 = **2**, b* = (16 − 12)/4 = **1**; y = 2x + 1 fits exactly ⇒ **L* = 0**"
+        },
+        {
+          "label": "STEP 2 · (b) Iteration 1",
+          "text": "∂L/∂a = −2Σxᵢrᵢ, ∂L/∂b = −2Σrᵢ. At (0, 0): r = (1, 3, 5, 7), ∇L = (−68, −32), L₀ = 84 ⇒ **(3.4, 1.6)**, L = **38.96**"
+        },
+        {
+          "label": "STEP 3 · (b) Iteration 2",
+          "text": "r = (−0.6, −2, −3.4, −4.8) ⇒ ∇L = (46.4, 21.6) ⇒ **(1.08, 0.52)**, L ≈ **18.07**"
+        },
+        {
+          "label": "STEP 4 · (c)",
+          "text": "γ_max = 2/33.6 ≈ **0.0595**; γ = 0.05 is just below it. Factor 1 − γλ_max ≈ −0.68: magnitude < 1 (L falls) but negative ⇒ **a overshoots 2 then comes back**."
+        }
+      ],
+      "answer": "(2, 1), L* = 0; (3.4, 1.6) L = 38.96, (1.08, 0.52) L ≈ 18.07; γ_max ≈ 0.0595, oscillating but improving.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
+      "marks": 10
+    },
+    {
+      "title": "GD · Sir's L9 set Problem 12: binary-search line search trace and iteration count (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L9 P12"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A line search must minimize the unimodal h(α) = α² − 5α + 8 over [0, α_max] = [0, 4].\n(a) Trace three iterations of binary search: at each midpoint m decide from the sign of the slope (compare h(m) with h(m + ε), ε = 10⁻⁶) whether the minimum lies left or right, and give the new interval. [4]\n(b) What is the bracket width after k iterations, and how many iterations guarantee width ≤ 0.01? [2]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "h′ = 2α − 5\nm = 2: h′ = −1 < 0 ⇒ min to the right ⇒ [2, 4]\nm = 3: h′ = +1 > 0 ⇒ left ⇒ [2, 3]\nm = 2.5: h′ = 0, numerically increasing ⇒ **[2, 2.5]**\n(α* = 2.5 stays inside every bracket ✓)"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "Width = 4/2ᵏ ≤ 0.01 ⇒ 2ᵏ ≥ 400 ⇒ **k = 9** (width 4/512 ≈ 0.0078)"
+        }
+      ],
+      "answer": "[0, 4] → [2, 4] → [2, 3] → [2, 2.5]; width 4/2ᵏ; 9 iterations.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 9 set; binary-search line search came in Mar 2026 Q3",
+      "marks": 6
+    },
+    {
+      "title": "GD · Sourabh Optimizers Set Q1: GD on a two-parameter regression loss, and recover α (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Optimizers Q1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A straight line ŷ = wx + b is fitted to the two points (x, y) = (1, 3) and (2, 5) by minimizing the Mean Squared Error L(w, b) = ½[(w + b − 3)² + (2w + b − 5)²].\n(a) Derive ∂L/∂w and ∂L/∂b in their simplest form, and write the gradient-descent update equations. [1.5]\n(b) Starting from (w₀, b₀) = (0, 0) with α = 0.1, perform two iterations. Report (w₁, b₁), (w₂, b₂) and the loss after each. [2.5]\n(c) A classmate started from the same point (0, 0) with a different learning rate and after one iteration reached (w₁, b₁) = (0.26, 0.16). Determine the learning rate they used, and verify it with both coordinates. [1]\n(d) Using the Hessian of L, decide whether α = 0.3 would have been a safe learning rate. Justify. [1]\n\n(Saurabh sir's `MFML_GD_Optimizers_Practice_Set.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Don't expand the squares: chain rule on each term. Each iteration: gradient at the current point → update both → loss. Stability: α < 2/λ_max."
+        },
+        {
+          "label": "STEP 1 · (a) Partials",
+          "text": "∂L/∂w = (w + b − 3)·1 + (2w + b − 5)·2 = **5w + 3b − 13**\n∂L/∂b = (w + b − 3) + (2w + b − 5) = **3w + 2b − 8**\nw ← w − α(5w + 3b − 13), b ← b − α(3w + 2b − 8)"
+        },
+        {
+          "label": "STEP 2 · (b) Iteration 1",
+          "text": "∇L(0, 0) = (−13, −8), L₀ = ½(9 + 25) = 17 ⇒ **(1.3, 0.8)**; residuals −0.9, −1.6 ⇒ L = **1.685**"
+        },
+        {
+          "label": "STEP 3 · (b) Iteration 2",
+          "text": "∇L = (6.5 + 2.4 − 13, 3.9 + 1.6 − 8) = (−4.1, −2.5) ⇒ **(1.71, 1.05)**; residuals −0.24, −0.53 ⇒ L = **0.169**"
+        },
+        {
+          "label": "STEP 4 · (c) Recover α",
+          "text": "One step from 0 lands at (13α, 8α): 13α = 0.26 ⇒ **α = 0.02**; check 8(0.02) = 0.16 ✓"
+        },
+        {
+          "label": "STEP 5 · (d) Hessian",
+          "text": "H = [[5, 3], [3, 2]], trace 7, det 1 ⇒ λ = (7 ± √45)/2 ⇒ λ_max ≈ 6.854 ⇒ α_max = 2/6.854 ≈ **0.292**. α = 0.3 > 0.292 ⇒ **not safe** (factor 1 − 0.3·6.854 = −1.056: diverges)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Updating w first and using the new w for b's gradient; dropping the factor 2; quoting 1/λ_max instead of 2/λ_max."
+        }
+      ],
+      "answer": "∂L/∂w = 5w + 3b − 13, ∂L/∂b = 3w + 2b − 8; (1.3, 0.8) L = 1.685, (1.71, 1.05) L = 0.169; α = 0.02; α = 0.3 unsafe (limit ≈ 0.292).",
+      "priority": "must",
+      "priorityWhy": "Sir's GD & Optimizers practice set; sir expects one GD question",
+      "marks": 6
+    },
+    {
+      "title": "GD · Sourabh Optimizers Set Q2: exact line search in two directions (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Optimizers Q2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider f(x, y) = 2x² + xy + y² − 2x − y, which can be written as f(w) = ½wᵀAw − bᵀw with w = (x, y)ᵀ, A = [[4, 1], [1, 2]] and b = (2, 1)ᵀ. The current point is w₀ = (0, 0)ᵀ.\n(a) Along the coordinate direction d₁ = (1, 0)ᵀ: verify that d₁ is a descent direction at w₀, construct the line-search function h(α) = f(w₀ + αd₁) explicitly, and find the optimal step α₁* and the new point w₁. [2]\n(b) From w₁, now take the steepest-descent direction d₂ = −∇f(w₁). Construct h(α) again, find α₂* and the new point w₂. [2]\n(c) Show that for any quadratic f(w) = ½wᵀAw − bᵀw (with A symmetric) and any direction d, the exact line-search step is α* = −∇f(w)ᵀd/(dᵀAd), and check that this formula reproduces your answers in (a) and (b). [1.5]\n(d) Find the true minimizer w* by solving ∇f = 0, and compare f(w₂) with f(w*). [0.5]\n\n(Saurabh sir's `MFML_GD_Optimizers_Practice_Set.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "∇f = (4x + y − 2, x + 2y − 1); ∇f(0, 0) = (−2, −1), ∇fᵀd₁ = −2 < 0 ⇒ descent ✓\nh(α) = f(α, 0) = **2α² − 2α** ⇒ h′ = 4α − 2 = 0 ⇒ **α₁* = 0.5**, w₁ = **(0.5, 0)**, f = −0.5"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "∇f(0.5, 0) = (0, −0.5) ⇒ d₂ = (0, 0.5)\nh(α) = f(0.5, 0.5α) = **0.25α² − 0.25α − 0.5** ⇒ **α₂* = 0.5**, w₂ = **(0.5, 0.25)**, f = **−0.5625**\n*Check:* ∇f(w₂) = (0.25, 0) ⊥ d₂ ✓"
+        },
+        {
+          "label": "STEP 3 · (c) General formula",
+          "text": "h(α) = f(w) + α∇f(w)ᵀd + ½α²dᵀAd ⇒ h′ = 0 ⇒ **α* = −∇fᵀd/(dᵀAd)**\n(a): −(−2)/4 = 0.5 ✓; (b): −(−0.25)/0.5 = 0.5 ✓"
+        },
+        {
+          "label": "STEP 4 · (d)",
+          "text": "4x + y = 2, x + 2y = 1 ⇒ **w* = (3/7, 2/7)**, f* = −28/49 ≈ **−0.5714**: two line searches reached −0.5625, within 0.009."
+        }
+      ],
+      "answer": "α₁* = 0.5, w₁ = (0.5, 0); α₂* = 0.5, w₂ = (0.5, 0.25), f = −0.5625; α* = −∇fᵀd/dᵀAd; w* = (3/7, 2/7), f* ≈ −0.5714.",
+      "priority": "must",
+      "priorityWhy": "Sir's GD & Optimizers set; exact line search came in Mar 2026",
+      "marks": 6
     }
   ],
   "labs": [],

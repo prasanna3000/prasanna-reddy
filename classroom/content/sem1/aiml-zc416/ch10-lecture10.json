@@ -1,0 +1,270 @@
+{
+  "id": "ch10",
+  "title": "Optimisation in Practice",
+  "subtitle": "Lecture 10 · feature scaling, differential curvature, condition number, local minima and restarts",
+  "lesson": [
+    {
+      "title": "Saurabh sir's formulas and where this comes in papers",
+      "lead": "Read this, then do the worked problems.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "This page so far",
+          "color": "blue",
+          "text": "Saurabh sir's practice problems for this lecture, fully worked. The lecture board itself is still to come; use the slides for theory."
+        },
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Min-max: x′ = (x − min)/(max − min). Standardise: z = (x − μ)/σ (training μ, σ; population σ).",
+            "GD on a quadratic: each eigen-direction is multiplied by (1 − γλᵢ) per step; stable iff 0 < γ < 2/λ_max.",
+            "Condition number κ = λ_max/λ_min: large κ ⇒ zig-zag and slow GD; scaling features brings κ towards 1.",
+            "Least squares: ∇J = 2Σ(wᵀXᵢ − yᵢ)Xᵢ; Hessian H = 2ΣXᵢXᵢᵀ.",
+            "k restarts with per-run success p: P(at least one) = 1 − (1 − p)ᵏ."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The same topic in past papers"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[Lecture 9 page: gradient descent](#/sem1/aiml-zc416/ch09/lesson)"
+          ]
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Scaling · Sir's L10 set Problem 1: min-max vs standardisation, and an unseen point (5 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L10 P1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A feature column contains {30, 50, 70, 90, 110}.\n(a) Apply min-max normalization x′ = (x − min)/(max − min) to all five values. [1.5]\n(b) Standardize the column (mean-center, divide by the population standard deviation). [2]\n(c) A new observation x = 130 arrives at test time. Transform it under both schemes (using the training statistics) and comment on the results. [1.5]\n\n(Saurabh sir's `Lecture10_Optimization_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "min 30, range 80 ⇒ **0, 0.25, 0.5, 0.75, 1**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "μ = 70, deviations (−40, −20, 0, 20, 40), σ² = 4000/5 = 800, σ ≈ 28.28 ⇒ **z = (−1.414, −0.707, 0, 0.707, 1.414)**"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "Min-max: (130 − 30)/80 = **1.25**, outside [0, 1]. z-score: (130 − 70)/28.28 = **2.12**, unusual but fine. Always use the training statistics."
+        }
+      ],
+      "answer": "(a) 0, 0.25, 0.5, 0.75, 1; (b) μ = 70, σ ≈ 28.28, z = ±1.414, ±0.707, 0; (c) 1.25 (out of range) vs 2.12.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 10 set; scaling and step-size limits support the GD question",
+      "marks": 5
+    },
+    {
+      "title": "Scaling · Sir's L10 set Problem 2: update-step imbalance across parameters (4 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L10 P2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "At the current iterate, a loss has partial derivatives ∂J/∂w₁ = −640 and ∂J/∂w₂ = −1.6, and a single learning rate γ = 10⁻³ is used for both parameters.\n(a) Compute the update to each parameter in this step. [1]\n(b) Assuming gradient components of this magnitude persist, roughly how many iterations does w₂ need to move by 1 unit? [1]\n(c) If instead γ is chosen so that the w₁-update is a modest 0.01 per step, how many iterations does w₂ then need for a 1-unit move? [1]\n(d) Name the lecture technique that removes this dilemma and state (in one line) what it equalizes. [1]\n\n(Saurabh sir's `Lecture10_Optimization_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Δw₁ = −10⁻³(−640) = **0.64**; Δw₂ = **0.0016** (400 : 1)"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "1/0.0016 ≈ **625 iterations** (w₁ would move 400 units meanwhile)"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "γ·640 = 0.01 ⇒ γ = 1.5625 × 10⁻⁵ ⇒ Δw₂ = 2.5 × 10⁻⁵ ⇒ **≈ 40 000 iterations**"
+        },
+        {
+          "label": "STEP 4 · (d)",
+          "text": "**Feature normalisation / standardisation**: it equalises the loss's sensitivity (gradient scale, curvature) across parameters, so one γ suits all."
+        }
+      ],
+      "answer": "0.64 vs 0.0016; ≈ 625; ≈ 40 000; standardise features.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 10 set; scaling and step-size limits support the GD question",
+      "marks": 4
+    },
+    {
+      "title": "Scaling · Sir's L10 set Problem 3: gradients before and after standardisation (8 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L10 P3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "House price y (lakh) is modeled as ŷ = w₁x₁ + w₂x₂ from area x₁ (sq. ft) and bedroom count x₂:\n| x₁ | x₂ | y |\n| 1000 | 2 | 50 |\n| 1500 | 3 | 75 |\n| 2000 | 3 | 90 |\nwith J(w) = Σᵢ (w₁xᵢ₁ + w₂xᵢ₂ − yᵢ)².\n(a) Compute ∂J/∂w₁ and ∂J/∂w₂ at w = (0, 0) and their ratio. [3]\n(b) Standardize both columns (population σ) and recompute the two partials at w = (0, 0). [4]\n(c) Quantify the improvement and its consequence for gradient descent. [1]\n\n(Saurabh sir's `Lecture10_Optimization_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "At w = 0: ∂J/∂wⱼ = −2Σyᵢxᵢⱼ ⇒ **(−685 000, −1190)**, ratio ≈ **576**"
+        },
+        {
+          "label": "STEP 2 · (b) Standardise",
+          "text": "x₁: μ = 1500, σ ≈ 408.25 ⇒ z₁ = (−1.2247, 0, 1.2247)\nx₂: μ = 8/3, σ ≈ 0.4714 ⇒ z₂ = (−1.4142, 0.7071, 0.7071)"
+        },
+        {
+          "label": "STEP 3 · (b) New partials",
+          "text": "∂J/∂w₁ = −2(−61.24 + 110.22) = **−97.98**; ∂J/∂w₂ = −2(−70.71 + 53.03 + 63.64) = **−91.92**"
+        },
+        {
+          "label": "STEP 4 · (c)",
+          "text": "Ratio ≈ 576 → **≈ 1.07**: one learning rate now drives both weights at similar speed: no oscillation in w₁ while w₂ crawls."
+        }
+      ],
+      "answer": "(−685000, −1190), ratio ≈ 576; after scaling (−97.98, −91.92), ratio ≈ 1.07.",
+      "priority": "optional",
+      "priorityWhy": "Sir's Lecture 10 set; heavy arithmetic, a scaling concept question",
+      "marks": 8
+    },
+    {
+      "title": "Scaling · Sir's L10 set Problem 4: differential curvature on 9x² + y² (8 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L10 P4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider L(x, y) = 9x² + y².\n(a) Write the GD updates for x and y as multiplications by constant factors, and find the exact range of γ for convergence. [3]\n(b) With γ = 0.1, trace three iterations from (x₀, y₀) = (1, 3). Which coordinate oscillates and why? [3]\n(c) Compute the Hessian and its condition number. What curvature profile would make GD fastest, and which single γ then finishes in one step? [2]\n\n(Saurabh sir's `Lecture10_Optimization_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "∇L = (18x, 2y) ⇒ **x ← (1 − 18γ)x, y ← (1 − 2γ)y**. |1 − 18γ| < 1 ⇒ γ < 1/9; |1 − 2γ| < 1 ⇒ γ < 1 ⇒ **0 < γ < 1/9 ≈ 0.111**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "Factors −0.8 (x), 0.8 (y): (1, 3) → (−0.8, 2.4) → (0.64, 1.92) → **(−0.512, 1.536)**. **x oscillates**: its factor is negative because γ = 0.1 > 1/18."
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "H = diag(18, 2), **κ = 9**. Fastest: equal moderate curvature (κ = 1, a circular bowl); then γ = 1/λ finishes in one step. With κ = 9 no single γ does (it would need 1/18 and 1/2 at once)."
+        }
+      ],
+      "answer": "Factors (1 − 18γ), (1 − 2γ), γ < 1/9; (−0.8, 2.4), (0.64, 1.92), (−0.512, 1.536), x oscillates; κ = 9.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 10 set; scaling and step-size limits support the GD question",
+      "marks": 8
+    },
+    {
+      "title": "Scaling · Sir's L10 set Problem 5: least-squares gradient and one GD step (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L10 P5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For the least-squares loss J(w) = Σᵢ₌₁ⁿ (wᵀXᵢ − yᵢ)²:\n(a) Derive the gradient ∇J(w) = 2Σᵢ (wᵀXᵢ − yᵢ)Xᵢ. [2]\n(b) For X₁ = (2, 1)ᵀ, y₁ = 4 and X₂ = (1, 3)ᵀ, y₂ = 5, compute ∇J at w₀ = (0, 0)ᵀ, take one GD step with γ = 0.02, and verify the loss decreased. [4]\n\n(Saurabh sir's `Lecture10_Optimization_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "J = Σrᵢ², rᵢ = wᵀXᵢ − yᵢ, ∇rᵢ = Xᵢ ⇒ **∇J = 2Σrᵢ∇rᵢ = 2Σ(wᵀXᵢ − yᵢ)Xᵢ**"
+        },
+        {
+          "label": "STEP 2 · (b) Gradient",
+          "text": "r = (−4, −5), J₀ = 41 ⇒ ∇J = 2[(−4)(2, 1) + (−5)(1, 3)] = **(−26, −38)**"
+        },
+        {
+          "label": "STEP 3 · (b) Step",
+          "text": "w₁ = (0, 0) − 0.02(−26, −38) = **(0.52, 0.76)**; r = (−2.2, −2.2) ⇒ J = **9.68 < 41** ✓"
+        }
+      ],
+      "answer": "∇J = 2Σ(wᵀXᵢ − yᵢ)Xᵢ; ∇J(0) = (−26, −38); w₁ = (0.52, 0.76); J 41 → 9.68.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 10 set; scaling and step-size limits support the GD question",
+      "marks": 6
+    },
+    {
+      "title": "Restarts · Sir's L10 set Problem 6: basins of attraction and random restarts (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L10 P6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For F(x) = 3x⁴ − 4x³ − 12x² + 5, small-step gradient descent converges to the local minimum at x = −1 from any start x₀ < 0, and to the global minimum at x = 2 from any start x₀ > 0 (the watershed – a local maximum – sits at x = 0). The initial point x₀ is drawn uniformly from [−2, 3].\n(a) Compute the probability that a single run converges to the global minimum. [2]\n(b) With k independent restarts (keeping the best result), find the smallest k for which the global minimum is found with probability ≥ 0.99. [3]\n(c) If a separable 10-dimensional objective has such a landscape in every coordinate (per-coordinate success probability 0.6, independent), what is the chance that a single run lands in the global basin of all coordinates simultaneously? [1]\n\n(Saurabh sir's `Lecture10_Optimization_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Success needs x₀ > 0: p = 3/5 = **0.6**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "1 − 0.4ᵏ ≥ 0.99 ⇔ 0.4ᵏ ≤ 0.01: 0.4⁵ = 0.01024 (just fails), 0.4⁶ = 0.004096 ⇒ **k = 6**"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "0.6¹⁰ ≈ **0.006** (0.6%): basins multiply across coordinates."
+        }
+      ],
+      "answer": "p = 0.6; k = 6; 0.6¹⁰ ≈ 0.6%.",
+      "priority": "optional",
+      "priorityWhy": "Sir's Lecture 10 set; probability twist, not in recent papers",
+      "marks": 6
+    },
+    {
+      "title": "Scaling · Sir's L10 set Problem 7: Hessian before and after min-max scaling (8 marks)",
+      "tags": [
+        "Sourabh sir",
+        "L10 P7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A linear model ŷ = w₁x₁ + w₂x₂ is trained on features x₁ ∈ {100, 500, 900} (e.g. sq. ft), x₂ ∈ {0.9, 0.3, 0.6} (e.g. a rate), with J = Σᵢ (ŷᵢ − yᵢ)², whose Hessian is H = 2ΣᵢXᵢXᵢᵀ (rows Xᵢ = (xᵢ₁, xᵢ₂)ᵀ).\n(a) Compute H and (given eigenvalues λ ≈ 2.14 × 10⁶ and ≈ 1.38) the largest stable learning rate γ_max = 2/λ_max. [3]\n(b) Min-max normalize both columns and recompute H′; find its eigenvalues and the new γ′_max. [4]\n(c) By what factor did the admissible learning rate improve? [1]\n\n(Saurabh sir's `Lecture10_Optimization_Practice.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Σx₁² = 1 070 000, Σx₁x₂ = 780, Σx₂² = 1.26 ⇒ **H = [[2.14 × 10⁶, 1560], [1560, 2.52]]**; γ_max = 2/(2.14 × 10⁶) ≈ **9.3 × 10⁻⁷** (κ ≈ 1.6 × 10⁶)"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "x′₁ = (0, 0.5, 1), x′₂ = (1, 0, 0.5) ⇒ sums 1.25, 0.5, 1.25 ⇒ **H′ = [[2.5, 1], [1, 2.5]]**, eigenvalues 2.5 ± 1 = **3.5, 1.5** ⇒ γ′_max = 2/3.5 ≈ **0.571** (κ′ ≈ 2.33)"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "0.571/(9.3 × 10⁻⁷) ≈ **6 × 10⁵**: about six orders of magnitude."
+        }
+      ],
+      "answer": "H = [[2.14e6, 1560], [1560, 2.52]], γ_max ≈ 9.3e−7; H′ = [[2.5, 1], [1, 2.5]], eigenvalues 3.5, 1.5, γ′_max ≈ 0.571; ≈ 6 × 10⁵ times larger.",
+      "priority": "optional",
+      "priorityWhy": "Sir's Lecture 10 set; scaling concept, heavy arithmetic",
+      "marks": 8
+    }
+  ]
+}

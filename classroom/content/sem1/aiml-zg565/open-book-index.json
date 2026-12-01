@@ -1,0 +1,248 @@
+{
+  "id": "open-book-index",
+  "title": "Open-book index",
+  "subtitle": "EC-3 comprehensive · topic → exact page in the slides, the textbook and the past papers. Print it, stick it in front of your bound material.",
+  "lesson": [
+    {
+      "title": "How to use this index",
+      "lead": "Pritee ma'am's EC-3 advice, turned into a plan.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Make an index of the topics to save time**: that is this page. Print the Cheat sheet tab (same index, one line per topic) and keep it as page 1.",
+            "**Sticky notes** on the material you carry: one colour for each major chapter start, one for formula tables, one for complex worked examples. The page numbers below tell you where to stick them.",
+            "**Numericals will not be plug-and-play.** For each topic, the *Jump straight to* table points at the slide's own worked example (\"Problem Type\" pages): read the method there, then apply it.",
+            "**Mark the questions you can already solve without opening the book**: do those first in the exam and save the book for the rest.",
+            "**Focus on the lecture slides, tutorial problems and previous EC-3 papers.** Every past EC-3 question is linked below.",
+            "**Passing:** grades are relative to the class; in general aim for at least **50/100** overall. You already have 52.5/60 from EC-1 and EC-2."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Check before you print",
+          "color": "red",
+          "text": "The ML course handout says only text/reference books (publisher copy) may be taken into EC-3. Check the official **EC-3 guidelines** for your exam: if only the textbook is allowed, use the **T1 Mitchell / R1 Bishop** columns; if slides or notes are allowed, use the **slide deck** column."
+        },
+        {
+          "type": "note",
+          "label": "Which file the page numbers refer to",
+          "color": "blue",
+          "text": "• **Slide deck** = `Machine Learning_Watermarked_ppts_Nov2026.pdf` (750 pages): the page number your PDF viewer shows.\n• **T1** = Tom Mitchell, *Machine Learning*: the printed book page (the course PDF shows it as page + 12).\n• **R1** = Bishop, *Pattern Recognition and Machine Learning*: the printed book page (the course PDF shows it as page + 20).\n• **Saurabh sir's set** = `ML_Practice_Set_Complete_Modules_1-5.pdf` (60 problems, Contact Sessions 1–8)."
+        }
+      ]
+    },
+    {
+      "title": "Topic index",
+      "lead": "Where each topic lives, and every EC-3 question that tested it.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Topic",
+            "Slide deck pages",
+            "T1 Mitchell (book page)",
+            "R1 Bishop (book page)",
+            "Saurabh sir's set",
+            "Past EC-3 questions"
+          ],
+          "rows": [
+            [
+              "**Data, attributes, preprocessing**",
+              "59–125",
+              "·",
+              "·",
+              "Module 2: 2.1–2.10 (IQR 2.3, 3-sigma 2.4, scaling 2.5)",
+              "·"
+            ],
+            [
+              "**Linear regression, GD, regularisation**",
+              "126–227",
+              "§6.4 p 164 (least squares = ML)",
+              "§3.1 p 138 · ridge §3.1.4 p 144 · bias–variance §3.2 p 147",
+              "Module 3: 3.1–3.13 (normal equation 3.2, GD 3.4–3.8, ridge 3.12)",
+              "[Mar26 R Q1 Lasso vs ensemble](#/sem1/aiml-zg565/p-es-reg-2026/worked/1), [Mar26 M Q1 ridge λ](#/sem1/aiml-zg565/p-es-mkp-2026/worked/1), [2021 M Q3 regression through origin](#/sem1/aiml-zg565/p-es-mkp-2021/worked/3), [PP01 Q1 least squares + ridge](#/sem1/aiml-zg565/p-pp01/worked/1)"
+            ],
+            [
+              "**Logistic regression, classifier evaluation**",
+              "228–284",
+              "·",
+              "§4.3.2 p 205",
+              "Module 4: 4.1–4.13 (confusion 4.6–4.8, ROC/AUC 4.9–4.11)",
+              "[Mar26 R Q7 linear / logistic / tree](#/sem1/aiml-zg565/p-es-reg-2026/worked/7), [PP01 Q7 confusion matrices](#/sem1/aiml-zg565/p-pp01/worked/7), Sample QP Q8 confusion matrix"
+            ],
+            [
+              "**Decision trees**",
+              "285–370",
+              "Ch 3: ID3 p 55 · entropy & gain p 57 · overfitting p 66 · pruning p 69–71 · continuous p 72 · gain ratio p 73 · missing p 75",
+              "§14.4 p 663",
+              "Module 5: 5.1–5.14 · Book 5 (Twenty Questions)",
+              "[2021 M Q4 information gain](#/sem1/aiml-zg565/p-es-mkp-2021/worked/4), [Mar26 M Q8 overfitting](#/sem1/aiml-zg565/p-es-mkp-2026/worked/8), [Mar26 R Q7 linear / logistic / tree](#/sem1/aiml-zg565/p-es-reg-2026/worked/7)"
+            ],
+            [
+              "**Instance-based: distances, kNN, LWR**",
+              "371–425",
+              "Ch 8: kNN p 231 · distance-weighted p 233 · LWR p 236 · RBF p 238",
+              "§2.5.2 p 124",
+              "·",
+              "[Mar26 R Q2 Gower weighted kNN](#/sem1/aiml-zg565/p-es-reg-2026/worked/2), [Mar26 M Q3 kNN + LWR](#/sem1/aiml-zg565/p-es-mkp-2026/worked/3), [2021 M Q1 kNN k = 3, 5, 7](#/sem1/aiml-zg565/p-es-mkp-2021/worked/1), [PP01 Q2 kNN + LWR](#/sem1/aiml-zg565/p-pp01/worked/2)"
+            ],
+            [
+              "**SVM and kernels**",
+              "427–484",
+              "·",
+              "§7.1 p 326 · soft margin §7.1.1 p 331 · kernels §6.2 p 294",
+              "·",
+              "[Mar26 R Q5 SVM for loan default](#/sem1/aiml-zg565/p-es-reg-2026/worked/5), [Mar26 M Q7 SVM from two support vectors](#/sem1/aiml-zg565/p-es-mkp-2026/worked/7), [2021 R Q6 linear SVM by hand](#/sem1/aiml-zg565/p-es-reg-2021/worked/6), [2021 M Q6 SVM what-ifs](#/sem1/aiml-zg565/p-es-mkp-2021/worked/6), [2021 R Q2 kernel trick 1-D](#/sem1/aiml-zg565/p-es-reg-2021/worked/2), [2021 M Q2 kernel trick 1-D](#/sem1/aiml-zg565/p-es-mkp-2021/worked/2), [2021 R Q5 XOR](#/sem1/aiml-zg565/p-es-reg-2021/worked/5), [PP01 Q3 polynomial + RBF kernels](#/sem1/aiml-zg565/p-pp01/worked/3)"
+            ],
+            [
+              "**Bayesian: MLE, MAP, Bayes optimal, Naive Bayes**",
+              "485–576",
+              "Ch 6: Bayes p 156 · ML ↔ least squares p 164 · Bayes optimal p 174 · Gibbs p 176 · Naive Bayes p 177 · text p 180",
+              "§1.5 p 38 (decision theory)",
+              "·",
+              "[Mar26 R Q4 multinomial NB](#/sem1/aiml-zg565/p-es-reg-2026/worked/4), [Mar26 M Q2 Gaussian NB](#/sem1/aiml-zg565/p-es-mkp-2026/worked/2), [2021 R Q1 Bayes optimal](#/sem1/aiml-zg565/p-es-reg-2021/worked/1), [2021 R Q4 coin MLE](#/sem1/aiml-zg565/p-es-reg-2021/worked/4), [2021 M Q5 die MLE](#/sem1/aiml-zg565/p-es-mkp-2021/worked/5), [PP01 Q4 die MLE](#/sem1/aiml-zg565/p-pp01/worked/4), Sample QP Q1 Bayes optimal"
+            ],
+            [
+              "**Ensembles: bagging, RF, boosting**",
+              "578–650",
+              "·",
+              "committees §14.2 p 655 · boosting §14.3 p 657",
+              "·",
+              "[Mar26 R Q3 AdaBoost iteration 3](#/sem1/aiml-zg565/p-es-reg-2026/worked/3), [Mar26 M Q4 bagging / RF / AdaBoost](#/sem1/aiml-zg565/p-es-mkp-2026/worked/4), [Mar26 M Q6 gradient boosting](#/sem1/aiml-zg565/p-es-mkp-2026/worked/6), [2021 R Q7 AdaBoost stumps](#/sem1/aiml-zg565/p-es-reg-2021/worked/7), [2021 M Q7 AdaBoost stumps](#/sem1/aiml-zg565/p-es-mkp-2021/worked/7), [PP01 Q5 gradient boosting](#/sem1/aiml-zg565/p-pp01/worked/5), Sample QP Q4 boosting"
+            ],
+            [
+              "**Unsupervised: K-means, GMM, EM**",
+              "652–728",
+              "EM §6.12 p 191 (k Gaussians)",
+              "K-means §9.1 p 424 · GMM §9.2 p 430 · EM for GMM §9.2.2 p 435",
+              "·",
+              "[Mar26 R Q6 K-means + GMM](#/sem1/aiml-zg565/p-es-reg-2026/worked/6), [Mar26 M Q5 GMM one EM step](#/sem1/aiml-zg565/p-es-mkp-2026/worked/5), [2021 R Q3 EM one Gaussian](#/sem1/aiml-zg565/p-es-reg-2021/worked/3), [2021 R Q8 K-means initialisation](#/sem1/aiml-zg565/p-es-reg-2021/worked/8), [2021 M Q8 K-means outlier](#/sem1/aiml-zg565/p-es-mkp-2021/worked/8), [PP01 Q6 K-means centroids](#/sem1/aiml-zg565/p-pp01/worked/6), Sample QP Q3 EM"
+            ],
+            [
+              "**Model evaluation, fairness (FAccT)**",
+              "729–750",
+              "Ch 5 p 128 (evaluating hypotheses)",
+              "·",
+              "·",
+              "·"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Where the marks were",
+          "color": "green",
+          "text": "Across the four end-sems (2021 regular and makeup, Mar 2026 regular and makeup): **SVM and kernels 7 questions**, then **Naive Bayes / MLE / Bayes optimal 5**, **ensembles 5** and **K-means / GMM / EM 5**. Regression, kNN and trees add a few each. Saurabh sir's Practice Paper 01 follows the same spread."
+        }
+      ]
+    },
+    {
+      "title": "Jump straight to: worked examples and problem types",
+      "lead": "The slide pages that show the method for each kind of numerical. Stick a note on each.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Topic",
+            "Jump straight to (slide deck pages)"
+          ],
+          "rows": [
+            [
+              "**Data, attributes, preprocessing**",
+              "attribute types 65–69 · noise/outliers/missing 82–85 · scaling 103 · feature engineering 106–111 · Problem Type 3 p 115"
+            ],
+            [
+              "**Linear regression, GD, regularisation**",
+              "closed form 148 · GD numerical 180–187 · GD variants 189–194 · metrics 195–196 · bias–variance 203–213 · ridge 219 · elastic net 221 · exercise 223"
+            ],
+            [
+              "**Logistic regression, classifier evaluation**",
+              "sigmoid 236 · cross-entropy 244–246 · GD 247–248 · confusion matrix 257–258 · ROC 265–270 · AUC 271–272 · imbalance 275 · multi-class 278–281"
+            ],
+            [
+              "**Decision trees**",
+              "entropy 302–303 · info gain 304–314 · Problem Types 1–4 317–325 · Gini 327–332 · continuous (PT5) 333–337 · gain ratio (PT6) 339–343 · overfitting (PT7) 345–352 · pre-pruning (PT8) 353–356 · post-pruning (PT9) 357–359 · MDL (PT10) 360–365"
+            ],
+            [
+              "**Instance-based: distances, kNN, LWR**",
+              "Minkowski 384 · standardising 385 · ordinal 386 · Gower 388–391 · choosing K 394 · Problem Types 1–2 398–401 · LWR 402–408 · Problem Type 3 409 · train/validation/CV 416–424"
+            ],
+            [
+              "**SVM and kernels**",
+              "linear SVM maths 441–446 · numerical example 447–454 · soft margin & slack 455–463 · kernel trick 466–476 · kernel functions 477–478 · multi-class 481"
+            ],
+            [
+              "**Bayesian: MLE, MAP, Bayes optimal, Naive Bayes**",
+              "MLE 493–501 · MAP 502–504 · Bayes optimal 505–507 · Gibbs 508 · MLE worked Problems 0–2 510–519 · NB EnjoySport 528–532 · Laplace 533–539 · Gaussian NB 540–549 · multinomial text 550–558 · Bernoulli 559–564"
+            ],
+            [
+              "**Ensembles: bagging, RF, boosting**",
+              "bootstrapping 589–599 · bagging algorithm 600 · random forest 603 · boosting 604–610 · Problem Types 1–2 611–614 · gradient boosting 615–617 · AdaBoost 618–629 · XGBoost 630–643 · stacking 644"
+            ],
+            [
+              "**Unsupervised: K-means, GMM, EM**",
+              "K-means 655–662 · initial centroids 664 · limitations 665–668 · choosing k 670 / elbow 707 · GMM 672–688 · EM for GMM 689–701 · k-means numerical 705 · k-medoids 711–715 · silhouette 722"
+            ],
+            [
+              "**Model evaluation, fairness (FAccT)**",
+              "comparing models 732–734 · bias & fairness 736–742 · interpretability 743–748"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Data, attributes, preprocessing",
+      "formula": "Slides 59–125 · T1 · · R1 ·",
+      "note": "attribute types 65–69 · noise/outliers/missing 82–85 · scaling 103 · feature engineering 106–111 · Problem Type 3 p 115"
+    },
+    {
+      "name": "Linear regression, GD, regularisation",
+      "formula": "Slides 126–227 · T1 §6.4 p 164 (least squares = ML) · R1 §3.1 p 138 · ridge §3.1.4 p 144 · bias–variance §3.2 p 147",
+      "note": "closed form 148 · GD numerical 180–187 · GD variants 189–194 · metrics 195–196 · bias–variance 203–213 · ridge 219 · elastic net 221 · exercise 223"
+    },
+    {
+      "name": "Logistic regression, classifier evaluation",
+      "formula": "Slides 228–284 · T1 · · R1 §4.3.2 p 205",
+      "note": "sigmoid 236 · cross-entropy 244–246 · GD 247–248 · confusion matrix 257–258 · ROC 265–270 · AUC 271–272 · imbalance 275 · multi-class 278–281"
+    },
+    {
+      "name": "Decision trees",
+      "formula": "Slides 285–370 · T1 Ch 3: ID3 p 55 · entropy & gain p 57 · overfitting p 66 · pruning p 69–71 · continuous p 72 · gain ratio p 73 · missing p 75 · R1 §14.4 p 663",
+      "note": "entropy 302–303 · info gain 304–314 · Problem Types 1–4 317–325 · Gini 327–332 · continuous (PT5) 333–337 · gain ratio (PT6) 339–343 · overfitting (PT7) 345–352 · pre-pruning (PT8) 353–356 · post-pruning (PT9) 357–359 · MDL (PT10) 360–365"
+    },
+    {
+      "name": "Instance-based: distances, kNN, LWR",
+      "formula": "Slides 371–425 · T1 Ch 8: kNN p 231 · distance-weighted p 233 · LWR p 236 · RBF p 238 · R1 §2.5.2 p 124",
+      "note": "Minkowski 384 · standardising 385 · ordinal 386 · Gower 388–391 · choosing K 394 · Problem Types 1–2 398–401 · LWR 402–408 · Problem Type 3 409 · train/validation/CV 416–424"
+    },
+    {
+      "name": "SVM and kernels",
+      "formula": "Slides 427–484 · T1 · · R1 §7.1 p 326 · soft margin §7.1.1 p 331 · kernels §6.2 p 294",
+      "note": "linear SVM maths 441–446 · numerical example 447–454 · soft margin & slack 455–463 · kernel trick 466–476 · kernel functions 477–478 · multi-class 481"
+    },
+    {
+      "name": "Bayesian: MLE, MAP, Bayes optimal, Naive Bayes",
+      "formula": "Slides 485–576 · T1 Ch 6: Bayes p 156 · ML ↔ least squares p 164 · Bayes optimal p 174 · Gibbs p 176 · Naive Bayes p 177 · text p 180 · R1 §1.5 p 38 (decision theory)",
+      "note": "MLE 493–501 · MAP 502–504 · Bayes optimal 505–507 · Gibbs 508 · MLE worked Problems 0–2 510–519 · NB EnjoySport 528–532 · Laplace 533–539 · Gaussian NB 540–549 · multinomial text 550–558 · Bernoulli 559–564"
+    },
+    {
+      "name": "Ensembles: bagging, RF, boosting",
+      "formula": "Slides 578–650 · T1 · · R1 committees §14.2 p 655 · boosting §14.3 p 657",
+      "note": "bootstrapping 589–599 · bagging algorithm 600 · random forest 603 · boosting 604–610 · Problem Types 1–2 611–614 · gradient boosting 615–617 · AdaBoost 618–629 · XGBoost 630–643 · stacking 644"
+    },
+    {
+      "name": "Unsupervised: K-means, GMM, EM",
+      "formula": "Slides 652–728 · T1 EM §6.12 p 191 (k Gaussians) · R1 K-means §9.1 p 424 · GMM §9.2 p 430 · EM for GMM §9.2.2 p 435",
+      "note": "K-means 655–662 · initial centroids 664 · limitations 665–668 · choosing k 670 / elbow 707 · GMM 672–688 · EM for GMM 689–701 · k-means numerical 705 · k-medoids 711–715 · silhouette 722"
+    },
+    {
+      "name": "Model evaluation, fairness (FAccT)",
+      "formula": "Slides 729–750 · T1 Ch 5 p 128 (evaluating hypotheses) · R1 ·",
+      "note": "comparing models 732–734 · bias & fairness 736–742 · interpretability 743–748"
+    }
+  ]
+}

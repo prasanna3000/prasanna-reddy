@@ -1602,6 +1602,142 @@
       "answer": "φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2); K = 9 both ways; 56 features.",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 3 (feature map and dot products)"
+    },
+    {
+      "title": "Hard margin · Sourabh Companion Q6: 1-D hard margin via KKT, adding a point (5 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Companion Q6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A hard-margin linear SVM, min_{w,b} ½w² s.t. yᵢ(wxᵢ + b) ≥ 1, is trained on x₁ = 4, y₁ = +1; x₂ = 7, y₂ = +1; x₃ = 1, y₃ = −1; x₄ = −3, y₄ = −1, with KKT multipliers α₁, …, α₄ ≥ 0.\n(a) Write down the KKT conditions for this problem. Identify the active constraints and solve for (w*, b*) and (α₁*, …, α₄*). [2.5]\n(b) Compute the margin and verify strong duality (optimal dual value = optimal primal value). [1]\n(c) A fifth point x₅ = 3, y₅ = +1 is added. Does (w*, b*) remain optimal? If not, find the new solution and its multipliers. [1.5]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) KKT",
+          "text": "Stationarity w = Σαᵢyᵢxᵢ, Σαᵢyᵢ = 0; primal feasibility yᵢ(wxᵢ + b) ≥ 1; dual feasibility αᵢ ≥ 0; complementary slackness αᵢ[yᵢ(wxᵢ + b) − 1] = 0."
+        },
+        {
+          "label": "STEP 2 · (a) Active set",
+          "text": "Closest opposite pair: x = 4 (+) and x = 1 (−) ⇒ 4w + b = 1, w + b = −1 ⇒ **w = 2/3, b = −5/3** (boundary x = 2.5). Others: f(7) = 11/3, y₄f(−3) = 11/3 ≥ 1 ✓ ⇒ α₂ = α₄ = 0."
+        },
+        {
+          "label": "STEP 3 · (a) Multipliers",
+          "text": "α₁ = α₃; w = 4α₁ − α₃ = 3α₁ = 2/3 ⇒ **α = (2/9, 0, 2/9, 0)** (shortcut 2/(4 − 1)² = 2/9 ✓)"
+        },
+        {
+          "label": "STEP 4 · (b)",
+          "text": "Margin 2/|w| = **3** (from 1 to 4). Primal ½w² = 2/9; dual Σα − ½w² = 4/9 − 2/9 = **2/9** ⇒ strong duality ✓"
+        },
+        {
+          "label": "STEP 5 · (c)",
+          "text": "f(3) = 1/3 < 1 ⇒ violated ⇒ not optimal. New pair x = 3 (+), 1 (−): 3w + b = 1, w + b = −1 ⇒ **w = 1, b = −2**, boundary 2, margin 2; **α₃ = α₅ = ½**, others 0 (x = 4 is released: it now scores 2)."
+        }
+      ],
+      "answer": "w* = 2/3, b* = −5/3, α = (2/9, 0, 2/9, 0); margin 3, primal = dual = 2/9; adding 3 gives w = 1, b = −2, α₃ = α₅ = ½.",
+      "priority": "must",
+      "priorityWhy": "Sir's SVM Companion; guess-the-SVs type sir expects",
+      "marks": 5
+    },
+    {
+      "title": "Hard margin · Sourabh Companion Q7: 2-D KKT verification, margin, dropping a point (5 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Companion Q7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A hard-margin linear SVM, min ½‖w‖² s.t. yᵢ(wᵀxᵢ + b) ≥ 1, is trained on x₁ = (0, 3)ᵀ, y₁ = +1; x₂ = (−2, 2)ᵀ, y₂ = +1; x₃ = (2, 1)ᵀ, y₃ = −1; x₄ = (3, 0)ᵀ, y₄ = −1, with multipliers α₁, …, α₄ ≥ 0. The optimal hyperplane is claimed to be w* = (−½, ½)ᵀ, b* = −½.\n(a) Using the KKT conditions, find (α₁*, …, α₄*) and hence verify that (w*, b*) is optimal. [2.5]\n(b) Compute the margin, identify the support vectors and write the equations of the boundary and both margin planes. If x₂ is removed from the training set, does (w*, b*) change? Justify. [1.5]\n(c) Classify the new point (1, 1)ᵀ. Is it inside the street? [1]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) Score every point",
+          "text": "f = −½x₁ + ½x₂ − ½\n| point | y | f | yf | status |\n| (0, 3) | +1 | 1 | 1 | tight |\n| (−2, 2) | +1 | 3/2 | 3/2 | outside ⇒ α₂ = 0 |\n| (2, 1) | −1 | −1 | 1 | tight |\n| (3, 0) | −1 | −2 | 2 | outside ⇒ α₄ = 0 |"
+        },
+        {
+          "label": "STEP 2 · (a) Stationarity",
+          "text": "w = α₁(0, 3) − α₃(2, 1): −2α₃ = −½ ⇒ α₃ = ¼; 3α₁ − α₃ = ½ ⇒ α₁ = ¼ ⇒ **α = (¼, 0, ¼, 0)**; balance ¼ − ¼ = 0 ✓, all ≥ 0 ⇒ **optimal**"
+        },
+        {
+          "label": "STEP 3 · (b)",
+          "text": "‖w‖ = 1/√2 ⇒ margin **2√2**. SVs **(0, 3), (2, 1)**. Boundary x₂ = x₁ + 1; planes x₂ = x₁ + 3 and x₂ = x₁ − 1. Removing x₂ (α = 0): **no change**."
+        },
+        {
+          "label": "STEP 4 · (c)",
+          "text": "f(1, 1) = **−½ ⇒ −1**, |f| < 1 ⇒ **inside the street** (distance 0.71 < half-width 1.41)."
+        }
+      ],
+      "answer": "α = (¼, 0, ¼, 0), optimal; margin 2√2, SVs (0, 3), (2, 1); dropping x₂ changes nothing; (1, 1) → −1, inside the street.",
+      "priority": "must",
+      "priorityWhy": "Sir's SVM Companion; verify-the-solver type like his Practice Paper Q6",
+      "marks": 5
+    },
+    {
+      "title": "Kernels · Sourabh Companion Q12: feature counting for both kernel families (4 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Companion Q12"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Input dimension d = 3, polynomial degree p = 4.\n(a) How many features does (xᵀz + 1)⁴ implicitly use? [1.5]\n(b) How many does (xᵀz)⁴ use? [1]\n(c) For 500 training samples, how many kernel evaluations does the Gram matrix need, and how does that compare with building the explicit map? [1.5]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "All monomials of degree ≤ 4: C(d + p, p) = C(7, 4) = **35** (1 + 3 + 6 + 10 + 15 ✓)"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "Degree exactly 4: C(d + p − 1, p) = C(6, 4) = **15** (a different model: no lower-degree terms)"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "Symmetric 500 × 500: 500·501/2 = **125 250** evaluations, ≈ 6 flops each, vs storing 500 × 35 = 17 500 coordinates with 35-term inner products. At d = 100, p = 5 the explicit map needs C(105, 5) ≈ 96.6 million coordinates per point; the kernel cost doesn't change."
+        }
+      ],
+      "answer": "35; 15; 125 250 kernel evaluations vs 17 500 stored coordinates.",
+      "priority": "optional",
+      "priorityWhy": "Sir's SVM Companion; counting formula, like 2023 DS Q2B",
+      "marks": 4
+    },
+    {
+      "title": "Kernels · Sourabh Companion Q13: verify the kernel identity by hand (4 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Companion Q13"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "x = (2, 1)ᵀ, z = (1, 3)ᵀ, K(x, z) = (xᵀz + 1)².\n(a) Evaluate the kernel. [1]\n(b) Write the explicit six-dimensional φ, compute both images, and confirm φ(x)·φ(z) matches. [2]\n(c) Count the arithmetic each route costs. [1]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "xᵀz = 2 + 3 = 5 ⇒ K = 6² = **36**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "**φ(v) = (v₁², v₂², √2v₁v₂, √2v₁, √2v₂, 1)**\n| coordinate | φ(x) | φ(z) | product |\n| v₁² | 4 | 1 | 4 |\n| v₂² | 1 | 9 | 9 |\n| √2v₁v₂ | 2√2 | 3√2 | 12 |\n| √2v₁ | 2√2 | √2 | 4 |\n| √2v₂ | √2 | 3√2 | 6 |\n| 1 | 1 | 1 | 1 |\nTotal **36** ✓"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "Kernel: 5 operations. Explicit: two 6-vectors (with square roots) + 6 multiplications + 5 additions."
+        }
+      ],
+      "answer": "K = 36; φ = (v₁², v₂², √2v₁v₂, √2v₁, √2v₂, 1); dot product 36.",
+      "priority": "must",
+      "priorityWhy": "Sir's SVM Companion; sir's type 3 (project up and take dot products)",
+      "marks": 4
     }
   ],
   "families": [

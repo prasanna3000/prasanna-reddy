@@ -1559,6 +1559,99 @@
       "answer": "λ = 4 with (0, 0.5, 1).",
       "priority": "optional",
       "priorityWhy": "Older paper: the same recipe as the must-do problems"
+    },
+    {
+      "title": "Wide data · Companion Q5: PCA when D ≫ N (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "PCA Companion Q5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A gene-expression study records D = 12,000 genes on N = 40 tissue samples. The centred data matrix X has size 40 × 12,000 (rows are samples), and the covariance matrix is Σ = (1/N)XᵀX.\n(a) State the size of Σ and the memory required to hold it in 8-byte doubles. Explain why a direct eigendecomposition is impractical. [2 Marks]\n(b) Show that if Σw = λw, then u = Xw satisfies Ku = λu, where K = (1/N)XXᵀ. State the size of K. [2 Marks]\n(c) Given an eigenvector u of K, recover the corresponding eigenvector of Σ and state the normalisation required. What is the largest possible number of non-zero eigenvalues of Σ? [2 Marks]\n\n(Saurabh sir's `PCA_Companion_Lecture13_AIMLCZC416_1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Σ is **12,000 × 12,000** = 1.44 × 10⁸ entries × 8 bytes ≈ **1.15 GB**; eigendecomposition costs O(D³) ≈ 1.7 × 10¹² operations."
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "(1/N)XᵀXw = λw; left-multiply by X: (1/N)XXᵀ(Xw) = λ(Xw) ⇒ **Ku = λu** with u = Xw; **K is 40 × 40**, same eigenvalues."
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "Left-multiply Ku = λu by Xᵀ: Σ(Xᵀu) = λ(Xᵀu) ⇒ **w = Xᵀu/‖Xᵀu‖** (normalise!).\nrank(X) ≤ N − 1 = 39 after centring ⇒ **at most 39 non-zero eigenvalues**."
+        }
+      ],
+      "answer": "Σ is 12 000 × 12 000 (≈ 1.15 GB); Ku = λu with K 40 × 40; w = Xᵀu/‖Xᵀu‖; at most 39 non-zero eigenvalues.",
+      "priority": "must",
+      "priorityWhy": "Sir's PCA Companion; sir expects one PCA question",
+      "marks": 6
+    },
+    {
+      "title": "Reasoning · Companion Q6: eigenvalues as a variance budget, and decorrelation (5 marks)",
+      "tags": [
+        "Sourabh sir",
+        "PCA Companion Q6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The covariance matrix Σ of a five-variable dataset has eigenvalues λ₁ = 4.5, λ₂ = 2.1, λ₃ = 0.9, λ₄ = 0.4, λ₅ = 0.1.\n(a) State the total variance in the data and the value of tr(Σ). [1 Mark]\n(b) Find the proportion of variance explained by the first two components, and the smallest number of components needed to retain at least 90%. [2 Marks]\n(c) Let W hold all five orthonormal eigenvectors as columns and let Z = XW be the component scores. Show that Cov(Z) is diagonal, and state its diagonal entries. What does this tell you about the components? [2 Marks]\n\n(Saurabh sir's `PCA_Companion_Lecture13_AIMLCZC416_1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Total variance = tr Σ = Σλ = **8.0**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "| component | 1 | 2 | 3 | 4 | 5 |\n| share % | 56.25 | 26.25 | 11.25 | 5.00 | 1.25 |\n| cumulative % | 56.25 | 82.50 | 93.75 | 98.75 | 100 |\nFirst two: 6.6/8 = **82.5%**; ≥ 90% needs **M = 3** (93.75%)."
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "Cov(Z) = (1/N)(XW)ᵀ(XW) = WᵀΣW = WᵀWΛ = **Λ = diag(4.5, 2.1, 0.9, 0.4, 0.1)**: off-diagonals 0 ⇒ the components are **mutually uncorrelated**, and Var(Zₖ) = λₖ."
+        }
+      ],
+      "answer": "tr Σ = 8; 82.5%, M = 3; Cov(Z) = diag(4.5, 2.1, 0.9, 0.4, 0.1): uncorrelated components.",
+      "priority": "must",
+      "priorityWhy": "Sir's PCA Companion; sir expects one PCA question",
+      "marks": 5
+    },
+    {
+      "title": "Reduce · Companion Q7: from singular values to components (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "PCA Companion Q7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The centred data matrix X has N = 100 rows and D = 4 columns, and its singular values are σ₁ = 20, σ₂ = 10, σ₃ = 5, σ₄ = 1.\n(a) Obtain the eigenvalues of Σ = (1/N)XᵀX, and state where the principal directions appear in the decomposition X = UΣₛVᵀ. [2 Marks]\n(b) Find the proportion of variance explained by the first two components, and the smallest number of components retaining at least 95%. [2 Marks]\n(c) Write down the best rank-2 approximation of X, and compute the resulting error in both the spectral and the Frobenius norm. [2 Marks]\n\n(Saurabh sir's `PCA_Companion_Lecture13_AIMLCZC416_1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Σ = V(Σₛ²/N)Vᵀ ⇒ **λₖ = σₖ²/N = 4, 1, 0.25, 0.01**; the principal directions are the **columns of V** (right singular vectors; data in rows)."
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "Total 5.26. First two: 5/5.26 = **95.06%**; one alone 76.05% ⇒ **M = 2**."
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "Eckart–Young: **X̃₂ = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ**. Errors: spectral ‖X − X̃₂‖₂ = σ₃ = **5**; Frobenius √(σ₃² + σ₄²) = √26 ≈ **5.10**."
+        }
+      ],
+      "answer": "λ = 4, 1, 0.25, 0.01 (directions = columns of V); 95.06%, M = 2; X̃₂ = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ, errors 5 and √26.",
+      "priority": "must",
+      "priorityWhy": "Sir's PCA Companion; sir expects one PCA question",
+      "marks": 6
     }
   ],
   "families": [

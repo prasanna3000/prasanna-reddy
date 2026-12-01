@@ -226,6 +226,554 @@
       "answer": "Independent; det(B) = −18; rank 4, dim 4; coordinates (1, −1, 2, 0).",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Solved Practice Set; same type as Feb 2026 Q2 (8 marks)"
+    },
+    {
+      "title": "Subspace · Sir's L2 set §1 Q1: the x-axis is a subspace",
+      "tags": [
+        "Sourabh sir",
+        "L2 §1 Q1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Show that W = {(x, 0) : x ∈ ℝ} is a subspace of ℝ².\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Apply the three subspace tests: contains 0, closed under +, closed under scalar ·."
+        },
+        {
+          "label": "STEP 1 · Zero vector",
+          "text": "x = 0 gives (0, 0) ∈ W ✓"
+        },
+        {
+          "label": "STEP 2 · Addition",
+          "text": "u = (a, 0), v = (b, 0) ⇒ u + v = (a + b, 0): second coordinate still 0 ⇒ u + v ∈ W ✓"
+        },
+        {
+          "label": "STEP 3 · Scaling",
+          "text": "c·(a, 0) = (ca, 0) ∈ W ✓\nAll three pass ⇒ **W is a subspace**. (It is the x-axis: a line through the origin.)"
+        }
+      ],
+      "answer": "All three tests pass: W (the x-axis) is a subspace of ℝ².",
+      "priority": "optional",
+      "priorityWhy": "Easy warm-up from sir's Lecture 2 set"
+    },
+    {
+      "title": "Subspace · Sir's L2 set §1 Q2: the line x + y = 0",
+      "tags": [
+        "Sourabh sir",
+        "L2 §1 Q2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Determine whether W = {(x, y) ∈ ℝ² : x + y = 0} is a subspace of ℝ².\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "The rule is linear and homogeneous, so it should pass; check the three tests."
+        },
+        {
+          "label": "STEP 1 · Zero",
+          "text": "0 + 0 = 0 ⇒ (0, 0) ∈ W ✓"
+        },
+        {
+          "label": "STEP 2 · Addition",
+          "text": "a + b = 0 and c + d = 0 ⇒ (a + c) + (b + d) = 0 + 0 = 0 ✓"
+        },
+        {
+          "label": "STEP 3 · Scaling",
+          "text": "ka + kb = k(a + b) = 0 ✓\n**W is a subspace**: the line y = −x through the origin."
+        }
+      ],
+      "answer": "Yes: the line y = −x through the origin is a subspace.",
+      "priority": "optional",
+      "priorityWhy": "Easy warm-up from sir's Lecture 2 set"
+    },
+    {
+      "title": "Subspace · Sir's L2 set §1 Q3: the plane x + y + z = 0",
+      "tags": [
+        "Sourabh sir",
+        "L2 §1 Q3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Show that W = {(x, y, z) ∈ ℝ³ : x + y + z = 0} is a subspace of ℝ³.\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "A linear homogeneous equation in 3 variables: a plane through the origin. Check the three tests."
+        },
+        {
+          "label": "STEP 1 · Zero",
+          "text": "0 + 0 + 0 = 0 ⇒ (0, 0, 0) ∈ W ✓"
+        },
+        {
+          "label": "STEP 2 · Addition",
+          "text": "x₁ + y₁ + z₁ = 0 and x₂ + y₂ + z₂ = 0 ⇒ (x₁ + x₂) + (y₁ + y₂) + (z₁ + z₂) = 0 ✓"
+        },
+        {
+          "label": "STEP 3 · Scaling",
+          "text": "c(x + y + z) = c·0 = 0 ✓ ⇒ **W is a subspace** (a plane through the origin)."
+        }
+      ],
+      "answer": "Yes, a plane through the origin.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Subspace · Sir's L2 set §1 Q4: the half-plane x ≥ 0 is not a subspace",
+      "tags": [
+        "Sourabh sir",
+        "L2 §1 Q4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Show that W = {(x, y) ∈ ℝ² : x ≥ 0} is NOT a subspace of ℝ².\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "One failure is enough. Try a negative scalar."
+        },
+        {
+          "label": "STEP 1 · Counter-example",
+          "text": "u = (2, 3) ∈ W (2 ≥ 0), c = −1 ⇒ c·u = (−2, −3), and −2 is not ≥ 0 ⇒ c·u ∉ W."
+        },
+        {
+          "label": "STEP 2 · Conclusion",
+          "text": "W fails closure under scalar multiplication ⇒ **not a subspace**. (It is the right half-plane; negating flips a vector to the other side.)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Arguing in general without a concrete counter-example: one specific u and c is the proof."
+        }
+      ],
+      "answer": "Not a subspace: u = (2, 3), c = −1 gives (−2, −3) ∉ W.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Subspace · Sir's L2 set §1 Q5: symmetric 2 × 2 matrices",
+      "tags": [
+        "Sourabh sir",
+        "L2 §1 Q5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let V be the set of all 2×2 real matrices. Show that the set W of all 2×2 symmetric matrices (matrices A with Aᵀ = A) is a subspace of V.\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Use (A + B)ᵀ = Aᵀ + Bᵀ and (cA)ᵀ = cAᵀ."
+        },
+        {
+          "label": "STEP 1 · Zero",
+          "text": "The zero matrix equals its transpose ⇒ 0 ∈ W ✓"
+        },
+        {
+          "label": "STEP 2 · Addition",
+          "text": "Aᵀ = A, Bᵀ = B ⇒ (A + B)ᵀ = Aᵀ + Bᵀ = A + B ⇒ A + B ∈ W ✓"
+        },
+        {
+          "label": "STEP 3 · Scaling",
+          "text": "(cA)ᵀ = cAᵀ = cA ⇒ cA ∈ W ✓ ⇒ **W is a subspace of V**."
+        }
+      ],
+      "answer": "All three tests pass using the transpose rules: W is a subspace.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Subspace · Sir's L2 set §1 Q6: polynomials of degree ≤ n form a vector space",
+      "tags": [
+        "Sourabh sir",
+        "L2 §1 Q6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Show that the set Pₙ of all polynomials of degree ≤ n (with the zero polynomial included) is a vector space under usual polynomial addition and scalar multiplication.\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Pₙ sits inside the space of all polynomials, so the axioms are inherited; check closure and the special elements."
+        },
+        {
+          "label": "STEP 1 · Closure",
+          "text": "deg(p), deg(q) ≤ n ⇒ deg(p + q) ≤ n ✓;  deg(cp) ≤ n ✓"
+        },
+        {
+          "label": "STEP 2 · Zero and inverses",
+          "text": "The zero polynomial is in Pₙ and p + 0 = p ✓. For p = a₀ + … + aₙxⁿ, −p = −a₀ − … − aₙxⁿ ∈ Pₙ and p + (−p) = 0 ✓"
+        },
+        {
+          "label": "STEP 3 · Remaining axioms",
+          "text": "Commutativity, associativity, distributivity ((c + d)p = cp + dp, c(p + q) = cp + cq), (cd)p = c(dp), 1·p = p: all hold coefficient-wise from real numbers ✓ ⇒ **Pₙ is a vector space** (coefficients act as coordinates)."
+        }
+      ],
+      "answer": "Closure, zero, inverses and the remaining axioms all hold: Pₙ is a vector space.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Independence · Sir's L2 set §2 Q1: write (3, 7) from (1, 1) and (1, 2)",
+      "tags": [
+        "Sourabh sir",
+        "L2 §2 Q1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Express v = (3, 7) as a linear combination of u₁ = (1, 1) and u₂ = (1, 2).\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Set v = a·u₁ + b·u₂ and solve coordinate-wise."
+        },
+        {
+          "label": "STEP 1 · System",
+          "text": "a + b = 3, a + 2b = 7"
+        },
+        {
+          "label": "STEP 2 · Solve",
+          "text": "Subtract: **b = 4**, then a = 3 − 4 = **−1**.\nv = −1·u₁ + 4·u₂. *Check:* −(1, 1) + 4(1, 2) = (3, 7) ✓"
+        }
+      ],
+      "answer": "v = −u₁ + 4u₂.",
+      "priority": "optional",
+      "priorityWhy": "Easy warm-up from sir's Lecture 2 set"
+    },
+    {
+      "title": "Independence · Sir's L2 set §2 Q2: are (1, 2) and (2, 4) independent?",
+      "tags": [
+        "Sourabh sir",
+        "L2 §2 Q2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Are the vectors (1, 2) and (2, 4) linearly independent in ℝ²?\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Two vectors: check whether one is a multiple of the other."
+        },
+        {
+          "label": "STEP 1 · Multiple",
+          "text": "(2, 4) = 2·(1, 2) ⇒ 2(1, 2) − 1(2, 4) = (0, 0) with non-zero scalars ⇒ **linearly dependent** (same line)."
+        }
+      ],
+      "answer": "Dependent: (2, 4) = 2(1, 2).",
+      "priority": "optional",
+      "priorityWhy": "Easy warm-up from sir's Lecture 2 set"
+    },
+    {
+      "title": "Independence · Sir's L2 set §2 Q3: write (1, −2, 5) from three vectors",
+      "tags": [
+        "Sourabh sir",
+        "L2 §2 Q3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Express v = (1, −2, 5) as a linear combination of u₁ = (1, 1, 1), u₂ = (1, 2, 3), u₃ = (2, −1, 1).\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Augmented matrix [u₁ u₂ u₃ | v] → REF → back-substitute."
+        },
+        {
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[[1, 1, 2, 1], [1, 2, −1, −2], [1, 3, 1, 5]] (last column is v)"
+        },
+        {
+          "label": "STEP 2 · Eliminate",
+          "text": "R₂ → R₂ − R₁, R₃ → R₃ − R₁: [[1, 1, 2, 1], [0, 1, −3, −3], [0, 2, −1, 4]]\nR₃ → R₃ − 2R₂: **[[1, 1, 2, 1], [0, 1, −3, −3], [0, 0, 5, 10]]**"
+        },
+        {
+          "label": "STEP 3 · Back-substitute",
+          "text": "5c = 10 ⇒ **c = 2**; b − 3c = −3 ⇒ **b = 3**; a + b + 2c = 1 ⇒ **a = −6**\nv = −6u₁ + 3u₂ + 2u₃. *Check:* (−6, −6, −6) + (3, 6, 9) + (4, −2, 2) = (1, −2, 5) ✓"
+        }
+      ],
+      "answer": "v = −6u₁ + 3u₂ + 2u₃.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Independence · Sir's L2 set §2 Q4: (1, 0, 1), (0, 1, 1), (1, 1, 0)",
+      "tags": [
+        "Sourabh sir",
+        "L2 §2 Q4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Are the vectors (1, 0, 1), (0, 1, 1), (1, 1, 0) linearly independent in ℝ³?\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Rows → REF and count non-zero rows (or solve av₁ + bv₂ + cv₃ = 0)."
+        },
+        {
+          "label": "STEP 1 · REF",
+          "text": "[[1, 0, 1], [0, 1, 1], [1, 1, 0]] → R₃ − R₁: [[1, 0, 1], [0, 1, 1], [0, 1, −1]] → R₃ − R₂: **[[1, 0, 1], [0, 1, 1], [0, 0, −2]]**"
+        },
+        {
+          "label": "STEP 2 · Conclusion",
+          "text": "Three non-zero rows ⇒ rank 3 = number of vectors ⇒ **independent**. (det = −2 ≠ 0 confirms it.)"
+        }
+      ],
+      "answer": "Independent: rank 3 (det = −2).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Independence · Sir's L2 set §2 Q5: polynomials 1 + x, x + x², 1 + x²",
+      "tags": [
+        "Sourabh sir",
+        "L2 §2 Q5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Are the polynomials p₁(x) = 1 + x, p₂(x) = x + x², p₃(x) = 1 + x² linearly independent in P₂?\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Set a linear combination equal to the zero polynomial: every coefficient must vanish."
+        },
+        {
+          "label": "STEP 1 · Coefficients",
+          "text": "a(1 + x) + b(x + x²) + c(1 + x²) = (a + c) + (a + b)x + (b + c)x² = 0\n⇒ a + c = 0, a + b = 0, b + c = 0"
+        },
+        {
+          "label": "STEP 2 · Solve",
+          "text": "c = −a, b = −a ⇒ −a − a = 0 ⇒ a = 0 ⇒ b = c = 0. Only the trivial solution ⇒ **independent**."
+        }
+      ],
+      "answer": "Independent (only a = b = c = 0).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Independence · Sir's L2 set §2 Q6: (1, 2, 3), (4, 5, 6), (7, 8, 9)",
+      "tags": [
+        "Sourabh sir",
+        "L2 §2 Q6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Determine whether {(1, 2, 3), (4, 5, 6), (7, 8, 9)} is linearly independent in ℝ³.\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Rows → REF; a zero row means dependent. Then find the relation."
+        },
+        {
+          "label": "STEP 1 · REF",
+          "text": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]] → R₂ − 4R₁, R₃ − 7R₁: [[1, 2, 3], [0, −3, −6], [0, −6, −12]] → R₃ − 2R₂: **[[1, 2, 3], [0, −3, −6], [0, 0, 0]]**\nrank 2 < 3 ⇒ **dependent**."
+        },
+        {
+          "label": "STEP 2 · The relation",
+          "text": "Solve a(1, 2, 3) + b(4, 5, 6) + c(7, 8, 9) = 0: b + 2c = 0; c = t ⇒ b = −2t, a = t. t = 1: **v₁ − 2v₂ + v₃ = 0**.\n*Check:* (1, 2, 3) − (8, 10, 12) + (7, 8, 9) = (0, 0, 0) ✓ (det = 0 too)."
+        }
+      ],
+      "answer": "Dependent: v₁ − 2v₂ + v₃ = 0 (rank 2).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Basis · Sir's L2 set §3 Q1: dimension and basis of ℝ³",
+      "tags": [
+        "Sourabh sir",
+        "L2 §3 Q1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Find the dimension of ℝ³ and give a basis.\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · Standard basis",
+          "text": "e₁ = (1, 0, 0), e₂ = (0, 1, 0), e₃ = (0, 0, 1). Spanning: (x, y, z) = xe₁ + ye₂ + ze₃. Independent: ae₁ + be₂ + ce₃ = (a, b, c) = 0 ⇒ a = b = c = 0.\n**dim ℝ³ = 3**."
+        }
+      ],
+      "answer": "{e₁, e₂, e₃}; dim 3.",
+      "priority": "optional",
+      "priorityWhy": "Easy warm-up from sir's Lecture 2 set"
+    },
+    {
+      "title": "Basis · Sir's L2 set §3 Q2: {(1, 0), (0, 1)} is a basis of ℝ²",
+      "tags": [
+        "Sourabh sir",
+        "L2 §3 Q2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Show that B = {(1, 0), (0, 1)} is a basis of ℝ².\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · Span and independence",
+          "text": "(x, y) = x(1, 0) + y(0, 1) ⇒ spans. a(1, 0) + b(0, 1) = (a, b) = 0 ⇒ a = b = 0 ⇒ independent. ⇒ **basis**, dim ℝ² = 2."
+        }
+      ],
+      "answer": "Spans and independent: a basis; dim 2.",
+      "priority": "optional",
+      "priorityWhy": "Easy warm-up from sir's Lecture 2 set"
+    },
+    {
+      "title": "Basis · Sir's L2 set §3 Q3: {(1, 1, 0), (1, 0, 1), (0, 1, 1)} is a basis of ℝ³",
+      "tags": [
+        "Sourabh sir",
+        "L2 §3 Q3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Show that B = {(1,1,0), (1,0,1), (0,1,1)} is a basis of ℝ³.\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "3 vectors in a 3-dimensional space: independence alone is enough."
+        },
+        {
+          "label": "STEP 1 · REF",
+          "text": "[[1, 1, 0], [1, 0, 1], [0, 1, 1]] → R₂ − R₁: [[1, 1, 0], [0, −1, 1], [0, 1, 1]] → R₃ + R₂: **[[1, 1, 0], [0, −1, 1], [0, 0, 2]]**"
+        },
+        {
+          "label": "STEP 2 · Conclusion",
+          "text": "rank 3 ⇒ independent; 3 vectors in ℝ³ ⇒ **basis**. (det = −2 ≠ 0.)"
+        }
+      ],
+      "answer": "Rank 3, so B is a basis of ℝ³.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Basis · Sir's L2 set §3 Q4: basis of the plane x + y + z = 0",
+      "tags": [
+        "Sourabh sir",
+        "L2 §3 Q4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Find a basis and the dimension of W = {(x, y, z) ∈ ℝ³ : x + y + z = 0}.\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Solve the constraint for x; y and z are free."
+        },
+        {
+          "label": "STEP 1 · Parametrise",
+          "text": "x = −y − z ⇒ (x, y, z) = y(−1, 1, 0) + z(−1, 0, 1)"
+        },
+        {
+          "label": "STEP 2 · Basis",
+          "text": "v₁ = (−1, 1, 0), v₂ = (−1, 0, 1) span W; av₁ + bv₂ = (−a − b, a, b) = 0 ⇒ a = b = 0 ⇒ independent.\n**Basis {v₁, v₂}, dim W = 2** (a plane)."
+        }
+      ],
+      "answer": "Basis {(−1, 1, 0), (−1, 0, 1)}; dim 2.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Basis · Sir's L2 set §3 Q5: two constraints in ℝ⁴",
+      "tags": [
+        "Sourabh sir",
+        "L2 §3 Q5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Find a basis and the dimension of W = {(x, y, z, w) ∈ ℝ⁴ : x + y = 0 and z − w = 0}.\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Two independent constraints in ℝ⁴ leave 4 − 2 = 2 free directions."
+        },
+        {
+          "label": "STEP 1 · Parametrise",
+          "text": "x = −y, z = w ⇒ (x, y, z, w) = (−y, y, w, w) = y(−1, 1, 0, 0) + w(0, 0, 1, 1)"
+        },
+        {
+          "label": "STEP 2 · Basis",
+          "text": "v₁ = (−1, 1, 0, 0), v₂ = (0, 0, 1, 1); av₁ + bv₂ = (−a, a, b, b) = 0 ⇒ a = b = 0.\n**Basis {v₁, v₂}, dim W = 2**."
+        }
+      ],
+      "answer": "Basis {(−1, 1, 0, 0), (0, 0, 1, 1)}; dim 2.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+    },
+    {
+      "title": "Basis · Sir's L2 set §3 Q6: dimension of symmetric 2 × 2 matrices",
+      "tags": [
+        "Sourabh sir",
+        "L2 §3 Q6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Find the dimension and a basis of the vector space S of all 2×2 symmetric matrices.\n\n(Saurabh sir's `Practice_Problems_Lectur2.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Count the free entries: a, b, c in [[a, b], [b, c]]."
+        },
+        {
+          "label": "STEP 1 · Decompose",
+          "text": "A = a·E₁ + b·E₂ + c·E₃ with E₁ = [[1, 0], [0, 0]], E₂ = [[0, 1], [1, 0]], E₃ = [[0, 0], [0, 1]]: these span S."
+        },
+        {
+          "label": "STEP 2 · Independence",
+          "text": "αE₁ + βE₂ + γE₃ = [[α, β], [β, γ]] = 0 ⇒ α = β = γ = 0.\n**Basis {E₁, E₂, E₃}, dim S = 3** (all 2 × 2 matrices: dim 4; symmetry removes one)."
+        }
+      ],
+      "answer": "Basis {E₁, E₂, E₃}; dim 3.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
     }
   ]
 }

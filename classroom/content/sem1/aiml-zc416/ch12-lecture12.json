@@ -1814,6 +1814,45 @@
       "revisit": {
         "note": "Pending: mark lines (1)–(6) yourself before revealing, then part (c) Var = λ‖w‖²."
       }
+    },
+    {
+      "title": "Full PCA · Companion Q4: three variables, using the block structure (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "PCA Companion Q4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A three-variable random vector X = (X₁, X₂, X₃)ᵀ has covariance matrix Σ = [[4, 2, 0], [2, 4, 0], [0, 0, 3]].\n(a) Without expanding the full cubic det(Σ − λI) = 0, explain what the pattern of zeros in Σ tells you about X₃, and hence write down all three eigenvalues. Verify your list against tr(Σ) and det(Σ). [2 Marks]\n(b) Obtain the three normalised eigenvectors and confirm that they are mutually orthogonal. [2 Marks]\n(c) Write down Y₁ explicitly and state Var(Y₁). Then show that if only Y₁ and Y₂ are kept, X₃ is reconstructed exactly while X₁ and X₂ are not; identify the quantity that is lost and verify that its variance is λ₃. [2 Marks]\n\n(Saurabh sir's `PCA_Companion_Lecture13_AIMLCZC416_1.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Zeros = uncorrelated: X₃ splits off as its own 1 × 1 block. Then the 2 × 2 routine for the rest."
+        },
+        {
+          "label": "STEP 1 · (a) Eigenvalues",
+          "text": "Cov(X₃, X₁) = Cov(X₃, X₂) = 0 ⇒ Σ is block diagonal: [[4, 2], [2, 4]] and [3].\n(4 − λ)² − 4 = 0 ⇒ λ = 6, 2; plus 3 ⇒ **λ₁ = 6, λ₂ = 3, λ₃ = 2**\nCheck: 6 + 3 + 2 = 11 = tr Σ ✓; 6·3·2 = 36 = 3·(16 − 4) = det Σ ✓"
+        },
+        {
+          "label": "STEP 2 · (b) Eigenvectors",
+          "text": "λ = 6: **(1/√2)(1, 1, 0)**; λ = 3: **(0, 0, 1)**; λ = 2: **(1/√2)(1, −1, 0)**. All pairwise dot products are 0 and each has length 1 ✓"
+        },
+        {
+          "label": "STEP 3 · (c) Y₁ and reconstruction",
+          "text": "**Y₁ = (X₁ + X₂)/√2, Var(Y₁) = 6**.\nKeeping Y₁, Y₂: WWᵀ = [[½, ½, 0], [½, ½, 0], [0, 0, 1]] ⇒ x̃ = ((x₁ + x₂)/2, (x₁ + x₂)/2, x₃): **X₃ exact**, X₁ and X₂ replaced by their average."
+        },
+        {
+          "label": "STEP 4 · (c) What is lost",
+          "text": "x − x̃ = ((x₁ − x₂)/2)(1, −1, 0) ⇒ lost: **Y₃ = (X₁ − X₂)/√2**, Var = (4 + 4 − 2·2)/2 = **2 = λ₃** ✓"
+        }
+      ],
+      "answer": "λ = 6, 3, 2; eigenvectors (1, 1, 0)/√2, (0, 0, 1), (1, −1, 0)/√2; Y₁ = (X₁ + X₂)/√2, Var 6; the lost part is (X₁ − X₂)/√2 with variance 2.",
+      "priority": "must",
+      "priorityWhy": "Sir's PCA Companion; sir expects one PCA question",
+      "marks": 6
     }
   ],
   "families": [

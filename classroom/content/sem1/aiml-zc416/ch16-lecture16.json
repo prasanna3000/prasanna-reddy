@@ -1032,6 +1032,256 @@
       "answer": "K: 9 on the diagonal, 1 elsewhere; a = 1/8; f = x₁x₂; (2, −0.5) → −1, (−3, −1) → +1.",
       "priority": "optional",
       "priorityWhy": "Saurabh sir's Solved Practice Set; sir said the XOR solve is not expected (28 Nov)"
+    },
+    {
+      "title": "Kernels · Sourabh Companion Q1: XNOR data with the homogeneous quadratic kernel (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Companion Q1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The four training points below form an XNOR-type pattern (same signs ⇒ class +1):\nx₁ = (1, 2)ᵀ, y₁ = +1;  x₂ = (−1, −2)ᵀ, y₂ = +1;  x₃ = (1, −2)ᵀ, y₃ = −1;  x₄ = (−1, 2)ᵀ, y₄ = −1.\nUse the homogeneous quadratic kernel K(x, z) = (xᵀz)².\n(a) Compute the 4 × 4 kernel matrix K. [2]\n(b) Solve the hard-margin dual to find α₁, …, α₄ and identify the support vectors. [2.5]\n(c) Find the bias b, then classify x_new = (2, 1)ᵀ and x_new = (−1, 3)ᵀ using f(x) = Σᵢ αᵢyᵢK(xᵢ, x) + b. [1.5]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Dots first, square second. Symmetry: α₁ = α₂ = a, α₃ = α₄ = c; balance; one-variable dual; b from x₁; classify."
+        },
+        {
+          "label": "STEP 1 · (a) Dots, then square",
+          "text": "| xᵢ·xⱼ | x₁ | x₂ | x₃ | x₄ |\n| x₁ | 5 | −5 | −3 | 3 |\n| x₂ | −5 | 5 | 3 | −3 |\n| x₃ | −3 | 3 | 5 | −5 |\n| x₄ | 3 | −3 | −5 | 5 |\nSquare: **K = [[25, 25, 9, 9], [25, 25, 9, 9], [9, 9, 25, 25], [9, 9, 25, 25]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Symmetry and balance",
+          "text": "α₁ = α₂ = a, α₃ = α₄ = c; Σαᵢyᵢ = 2a − 2c = 0 ⇒ c = a"
+        },
+        {
+          "label": "STEP 3 · (b) One-variable dual",
+          "text": "Σαᵢ = 4a. S = (same-class blocks 4·25 + 4·25 = +200 − cross 8·9 = 72)a² = 128a² ⇒ D(a) = 4a − 64a² ⇒ **a = 1/32**: all four αᵢ = 1/32, **all are support vectors**."
+        },
+        {
+          "label": "STEP 4 · (c) Bias",
+          "text": "From x₁: (1/32)(25 + 25 − 9 − 9) + b = 1 ⇒ 1 + b = 1 ⇒ **b = 0**"
+        },
+        {
+          "label": "STEP 5 · (c) Classify",
+          "text": "(2, 1): dots 4, −4, 0, 0 → squares 16, 16, 0, 0 ⇒ f = 32/32 = **1 ⇒ +1** (on the margin plane)\n(−1, 3): dots 5, −5, −7, 7 → 25, 25, 49, 49 ⇒ f = −48/32 = **−1.5 ⇒ −1**"
+        },
+        {
+          "label": "Optional · boundary",
+          "text": "f(x) = x₁x₂/2: boundary x₁x₂ = 0 (the two axes)."
+        }
+      ],
+      "answer": "K as above; αᵢ = 1/32 for all (all SVs); b = 0; (2, 1) → +1 (f = 1), (−1, 3) → −1 (f = −1.5).",
+      "priority": "must",
+      "priorityWhy": "Solved by Saurabh sir in class (SVM Companion Part 1). Saurabh sir (28 Nov): full kernel-dual solves are less likely than the three main types; still know the method.",
+      "marks": 6
+    },
+    {
+      "title": "Kernels · Sourabh Companion Q2: inner/outer data with (xᵀz + 1)² (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Companion Q2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "An inner region belongs to class +1 and an outer region to class −1:\nx₁ = (0, 0)ᵀ, y₁ = +1;  x₂ = (2, 0)ᵀ, y₂ = −1;  x₃ = (0, −2)ᵀ, y₃ = −1.\nUse the non-homogeneous quadratic kernel K(x, z) = (xᵀz + 1)².\n(a) Compute the 3 × 3 kernel matrix. [2]\n(b) Solve the dual for α₁, α₂, α₃ and find the bias b. [2.5]\n(c) Classify x_test = (1, 1)ᵀ and x_test = (1, −1)ᵀ. [1.5]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Dots: x₁ with everything 0; x₂·x₂ = 4, x₂·x₃ = 0, x₃·x₃ = 4. Add 1, square: **K = [[1, 1, 1], [1, 25, 1], [1, 1, 25]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Symmetry and balance",
+          "text": "α₂ = α₃ = c (mirror rows, same label); α₁ − α₂ − α₃ = 0 ⇒ α₁ = 2c"
+        },
+        {
+          "label": "STEP 3 · (b) Dual",
+          "text": "Σαᵢ = 4c. S = 4c² + 25c² + 25c² − 4c² − 4c² + 2c² = 48c² ⇒ D = 4c − 24c² ⇒ **c = 1/12**: **α = (1/6, 1/12, 1/12)**, all support vectors"
+        },
+        {
+          "label": "STEP 4 · (b) Bias",
+          "text": "From x₁ (column of ones): 1/6 − 1/12 − 1/12 + b = 1 ⇒ **b = 1**"
+        },
+        {
+          "label": "STEP 5 · (c) Classify",
+          "text": "(1, 1): kernels 1, 9, 1 ⇒ f = (2 − 9 − 1 + 12)/12 = **1/3 ⇒ +1**\n(1, −1): kernels 1, 9, 9 ⇒ f = **−1/3 ⇒ −1** (both inside the street)"
+        },
+        {
+          "label": "Optional · boundary",
+          "text": "f = 7/6 − (1/12)[(2x₁ + 1)² + (2x₂ − 1)²] ⇒ circle (x₁ + ½)² + (x₂ − ½)² = 3.5"
+        }
+      ],
+      "answer": "K = [[1, 1, 1], [1, 25, 1], [1, 1, 25]]; α = (1/6, 1/12, 1/12), b = 1; (1, 1) → +1, (1, −1) → −1.",
+      "priority": "must",
+      "priorityWhy": "Solved by Saurabh sir in class (SVM Companion Part 1). Saurabh sir (28 Nov): full kernel-dual solves are less likely than the three main types; still know the method.",
+      "marks": 6
+    },
+    {
+      "title": "Kernels · Sourabh Companion Q3: diamond vs axis, a dual solve where b ≠ 0 (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Companion Q3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "x₁ = (1, 1)ᵀ, y₁ = +1; x₂ = (−1, −1)ᵀ, y₂ = +1; x₃ = (2, 0)ᵀ, y₃ = −1; x₄ = (−2, 0)ᵀ, y₄ = −1. Use K(x, z) = (xᵀz)².\n(a) Compute the 4 × 4 kernel matrix. [2]\n(b) Solve the dual for the αᵢ and state which points are support vectors. [2]\n(c) Find b and classify (0, 2)ᵀ and (3, 0)ᵀ. [2]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Dots: x₁·x₁ = 2, x₁·x₂ = −2, x₁·x₃ = 2, x₁·x₄ = −2, x₃·x₃ = 4, x₃·x₄ = −4 … Square: **K = [[4, 4, 4, 4], [4, 4, 4, 4], [4, 4, 16, 16], [4, 4, 16, 16]]**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "α₁ = α₂ = a, α₃ = α₄ = c, balance ⇒ c = a. S = (16 + 64 − 32)a² = 48a² ⇒ D = 4a − 24a² ⇒ **a = 1/12**: all four are support vectors"
+        },
+        {
+          "label": "STEP 3 · (c) Bias",
+          "text": "From x₁: (1/12)(4 + 4 − 4 − 4) + b = 1 ⇒ **b = 1** (confirm with x₃: −[(1/12)(4 + 4 − 16 − 16) + 1] = 1 ✓). Assuming b = 0 here loses the marks."
+        },
+        {
+          "label": "STEP 4 · (c) Classify",
+          "text": "(0, 2): kernels 4, 4, 0, 0 ⇒ f = 8/12 + 1 = **5/3 ⇒ +1**\n(3, 0): kernels 9, 9, 36, 36 ⇒ f = −54/12 + 1 = **−3.5 ⇒ −1**"
+        },
+        {
+          "label": "Optional · boundary",
+          "text": "f = [(x₁ + x₂)² − 4x₁²]/6 + 1: a hyperbola (x₂ − x₁)(x₂ + 3x₁) = −6."
+        }
+      ],
+      "answer": "K as above; all αᵢ = 1/12; b = 1; (0, 2) → +1 (5/3), (3, 0) → −1 (−3.5).",
+      "priority": "optional",
+      "priorityWhy": "Sir's SVM Companion; Saurabh sir (28 Nov): full kernel-dual solves are less likely than the three main types; still know the method.",
+      "marks": 6
+    },
+    {
+      "title": "Kernels · Sourabh Companion Q4: solver-given α's, a non-support vector, a circle (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Companion Q4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "x₁ = (0, 0)ᵀ, y₁ = +1; x₂ = (1, 1)ᵀ, y₂ = −1; x₃ = (1, −1)ᵀ, y₃ = −1; x₄ = (3, 0)ᵀ, y₄ = −1.\nA hard-margin SVM with the kernel K(x, z) = (xᵀz + 1)² is trained on this data and a solver reports the optimal multipliers α₁ = ½, α₂ = ¼, α₃ = ¼, α₄ = 0.\n(a) Compute the 4 × 4 kernel matrix. [2]\n(b) Verify that the reported α's satisfy Σᵢαᵢyᵢ = 0, identify the support vectors, and explain what α₄ = 0 says about x₄. [1]\n(c) Find b from a support vector and confirm it from a second one. [1.5]\n(d) Classify (1, 0)ᵀ and (−2, 1)ᵀ. [1.5]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Dots: 0 with x₁; x₂·x₂ = 2, x₂·x₃ = 0, x₂·x₄ = 3, x₃·x₃ = 2, x₃·x₄ = 3, x₄·x₄ = 9 ⇒ add 1, square:\n**K = [[1, 1, 1, 1], [1, 9, 1, 16], [1, 1, 9, 16], [1, 16, 16, 100]]**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "½ − ¼ − ¼ − 0 = 0 ✓. Support vectors: **x₁, x₂, x₃** (α > 0). α₄ = 0 ⇒ x₄ lies strictly outside the street and does not enter f."
+        },
+        {
+          "label": "STEP 3 · (c) Bias",
+          "text": "From x₁ (column of ones): ½ − ¼ − ¼ + b = 1 ⇒ **b = 1**. From x₂: Σ = ½ − 9/4 − ¼ = −2 ⇒ y₂(−2 + 1) = 1 ✓\nCheck x₄: f = ½ − 4 − 4 + 1 = −6.5 ⇒ y₄f = 6.5 > 1 ✓ (consistent with α₄ = 0)"
+        },
+        {
+          "label": "STEP 4 · (d) Classify",
+          "text": "(1, 0): kernels 1, 4, 4 ⇒ f = ½ − 1 − 1 + 1 = **−½ ⇒ −1**\n(−2, 1): kernels 1, 0, 4 ⇒ f = ½ − 0 − 1 + 1 = **½ ⇒ +1**"
+        },
+        {
+          "label": "Optional · boundary",
+          "text": "f = 3/2 − ½[(x₁ + 1)² + x₂²] ⇒ circle (x₁ + 1)² + x₂² = 3"
+        }
+      ],
+      "answer": "K as above; Σαy = 0; SVs x₁, x₂, x₃ (x₄ outside); b = 1; (1, 0) → −1, (−2, 1) → +1.",
+      "priority": "must",
+      "priorityWhy": "Sir's SVM Companion; given-α type like his Practice Paper Q7 and Solved Set P50",
+      "marks": 6
+    },
+    {
+      "title": "Kernels · Sourabh Companion Q5: 1-D data with (xz + 1)², two thresholds (6 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Companion Q5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "One-dimensional training data: x₁ = 1, y₁ = +1; x₂ = −1, y₂ = +1; x₃ = 3, y₃ = −1; x₄ = −3, y₄ = −1. No single threshold separates the classes. Use the kernel K(x, z) = (xz + 1)².\n(a) Compute the 4 × 4 kernel matrix. [1.5]\n(b) Solve the hard-margin dual for the αᵢ. [2]\n(c) Find b, write f(x) in closed form, give the decision boundary in the original one-dimensional space, and classify x = 2 and x = −2.5. [1.5]\n(d) Write the feature map φ(x) for this kernel and use it to verify K(1, 3). [1]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Products then (· + 1)²: **K = [[4, 0, 16, 4], [0, 4, 4, 16], [16, 4, 100, 64], [4, 16, 64, 100]]**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "Mirror symmetry: α₁ = α₂ = a, α₃ = α₄ = c; balance ⇒ c = a. S = (8 + 328 − 80)a² = 256a² ⇒ D = 4a − 128a² ⇒ **all αᵢ = 1/64** (all SVs)"
+        },
+        {
+          "label": "STEP 3 · (c) b and f",
+          "text": "From x₁: (1/64)(4 + 0 − 16 − 4) + b = 1 ⇒ **b = 5/4**\nf(x) = (1/64)[(x + 1)² + (1 − x)² − (3x + 1)² − (1 − 3x)²] + 5/4 = **(5 − x²)/4**"
+        },
+        {
+          "label": "STEP 4 · (c) Boundary and classify",
+          "text": "f = 0 ⇔ **x = ±√5 ≈ ±2.24**: class +1 if |x| < √5.\nf(2) = ¼ ⇒ **+1** (inside the street); f(−2.5) = −0.3125 ⇒ **−1**"
+        },
+        {
+          "label": "STEP 5 · (d) Feature map",
+          "text": "(xz + 1)² = x²z² + 2xz + 1 ⇒ **φ(x) = (x², √2x, 1)**. φ(1)·φ(3) = (1, √2, 1)·(9, 3√2, 1) = 9 + 6 + 1 = 16 = (3 + 1)² ✓"
+        }
+      ],
+      "answer": "K as above; all αᵢ = 1/64; b = 5/4; f = (5 − x²)/4, thresholds ±√5; 2 → +1, −2.5 → −1; φ = (x², √2x, 1).",
+      "priority": "must",
+      "priorityWhy": "Sir's SVM Companion; same type as his Practice Paper Q7",
+      "marks": 6
+    },
+    {
+      "title": "Kernels · Sourabh Companion Q17: choose the kernel, and justify it (5 marks)",
+      "tags": [
+        "Sourabh sir",
+        "Companion Q17"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For each dataset, say which kernel you would reach for, and why.\n1. 30,000 documents, 60,000 TF–IDF features, two classes.\n2. Two concentric rings in 2-D.\n3. Two clouds in 2-D that overlap slightly along a straight frontier.\n4. XOR: (−1, −1), (1, 1) → +1; (−1, 1), (1, −1) → −1.\n5. 200 samples, 8 features, and you suspect the answer depends on products of pairs of features.\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Is the true boundary curved? If so, can you name the shape? Straight + noise ⇒ a C problem, not a kernel problem."
+        },
+        {
+          "label": "1 · Text",
+          "text": "Features ≫ samples ⇒ almost certainly linearly separable ⇒ **linear** (and far faster)."
+        },
+        {
+          "label": "2 · Rings",
+          "text": "Circular boundary ⇒ **RBF** (a degree-2 polynomial also works: x₁² + x₂² is one of its features)."
+        },
+        {
+          "label": "3 · Slight overlap, straight frontier",
+          "text": "**Linear with a modest C**: an overlap (soft-margin) problem, not a kernel problem."
+        },
+        {
+          "label": "4 · XOR",
+          "text": "**Polynomial, p = 2** (or RBF): it supplies x₁x₂, which separates the four points."
+        },
+        {
+          "label": "5 · Pairwise products",
+          "text": "**Non-homogeneous polynomial, p = 2**, so the linear and constant terms survive (dimension C(10, 2) = 45)."
+        }
+      ],
+      "answer": "1 linear; 2 RBF (or poly 2); 3 linear with modest C; 4 poly 2; 5 non-homogeneous poly 2.",
+      "priority": "optional",
+      "priorityWhy": "Sir's SVM Companion; judgement question, more ML than MFML",
+      "marks": 5
     }
   ],
   "flashcards": [

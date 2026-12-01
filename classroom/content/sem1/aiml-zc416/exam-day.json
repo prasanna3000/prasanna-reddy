@@ -4,8 +4,130 @@
   "subtitle": "MFML comprehensive (EC-3) · 6 Dec 2026, morning · open book · 150 minutes · quick checks and rules collected while studying",
   "lesson": [
     {
+      "title": "Tonight (Tue 1 Dec): quick sweep of Saurabh sir's problems",
+      "lead": "Smaller chapters first: skim sir's slides, then 48 of his short problems (about 5.8 hours with the skims). The big chapters start fresh tomorrow morning.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "How to work each chapter",
+          "color": "blue",
+          "text": "• **1 · Skim the slides** listed for the chapter (Saurabh sir's `Lecture_N.pdf`, the slide-page numbers shown): read the definitions and the worked example, don't take notes.\n• **2 · Solve** the linked problems on paper, then press **Show all** and compare. Stuck for more than 3 minutes? Reveal just the next step.\n• Revealing every step ticks the problem off: the chapter's progress ring fills up.\n• Running late? Keep the skim, cut the last 1–2 problems of a block."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Order",
+            "Chapter",
+            "1 · Skim the slides first",
+            "2 · Then solve (click to open)",
+            "Count",
+            "Time"
+          ],
+          "rows": [
+            [
+              "1",
+              "**L6 Gradients**",
+              "`Lecture_6.pdf` p. 14–28: partials & gradient 14–17, rules 18, chain rule 19–22, Jacobian 23–28 (≈ 10 min)",
+              "[P1](#/sem1/aiml-zc416/ch06/worked/1), [P2](#/sem1/aiml-zc416/ch06/worked/2), [P3](#/sem1/aiml-zc416/ch06/worked/3), [P4](#/sem1/aiml-zc416/ch06/worked/4), [P5](#/sem1/aiml-zc416/ch06/worked/5), [P6 Jacobian](#/sem1/aiml-zc416/ch06/worked/6), [P8 xᵀAx](#/sem1/aiml-zc416/ch06/worked/8)",
+              "7",
+              "50 min"
+            ],
+            [
+              "2",
+              "**L7 Backprop**",
+              "`Lecture_7.pdf` p. 4–18: gradient identities 4, backprop 5–14, sigmoid layer 17–18 (≈ 8 min)",
+              "[C3 chain rule](#/sem1/aiml-zc416/ch07/worked/4), [C1 linear layer](#/sem1/aiml-zc416/ch07/worked/2), [C2 tanh neuron](#/sem1/aiml-zc416/ch07/worked/3), [P25 sigmoid neuron](#/sem1/aiml-zc416/ch07/worked/1)",
+              "4",
+              "33 min"
+            ],
+            [
+              "3",
+              "**L8 Taylor & extrema**",
+              "`Lecture_6.pdf` p. 7–10 (Taylor 1-D), `Lecture_8.pdf` p. 12–19 (Taylor in 2 variables, Hessian) (≈ 10 min)",
+              "[A1 ln x](#/sem1/aiml-zc416/ch08/worked/5), [A3 √4.2](#/sem1/aiml-zc416/ch08/worked/7), [A2 eˣ sin y](#/sem1/aiml-zc416/ch08/worked/6), [P22 x eʸ](#/sem1/aiml-zc416/ch08/worked/4), [B1](#/sem1/aiml-zc416/ch08/worked/8), [P19](#/sem1/aiml-zc416/ch08/worked/1), [P20](#/sem1/aiml-zc416/ch08/worked/2)",
+              "7",
+              "55 min"
+            ],
+            [
+              "4",
+              "**L2 Vector spaces**",
+              "`Lecture_2.pdf` p. 10–13 subspaces, 14–31 independence (Gaussian elimination 19–22), 33–42 basis & dimension (≈ 10 min)",
+              "[§1 Q3](#/sem1/aiml-zc416/ch02/worked/7), [§1 Q4](#/sem1/aiml-zc416/ch02/worked/8), [§1 Q5](#/sem1/aiml-zc416/ch02/worked/9), [§2 Q3](#/sem1/aiml-zc416/ch02/worked/13), [§2 Q4](#/sem1/aiml-zc416/ch02/worked/14), [§2 Q5](#/sem1/aiml-zc416/ch02/worked/15), [§2 Q6](#/sem1/aiml-zc416/ch02/worked/16), [§3 Q3](#/sem1/aiml-zc416/ch02/worked/19), [§3 Q4](#/sem1/aiml-zc416/ch02/worked/20), [§3 Q5](#/sem1/aiml-zc416/ch02/worked/21), [§3 Q6](#/sem1/aiml-zc416/ch02/worked/22)",
+              "11",
+              "50 min"
+            ],
+            [
+              "5",
+              "**L1 Linear systems**",
+              "`Lecture_1.pdf` p. 28–37 structure of the solution, 47–57 REF, RREF, general solution (≈ 12 min)",
+              "[Self-test (8 quick checks)](#/sem1/aiml-zc416/ch01/worked/13), [P3 no solution](#/sem1/aiml-zc416/ch01/worked/5), [P4 a line of answers](#/sem1/aiml-zc416/ch01/worked/6), [P5 homogeneous](#/sem1/aiml-zc416/ch01/worked/7), [P6 rank 4 × 4](#/sem1/aiml-zc416/ch01/worked/8), [P7 more unknowns](#/sem1/aiml-zc416/ch01/worked/9)",
+              "6",
+              "47 min"
+            ],
+            [
+              "6",
+              "**L4 Cholesky**",
+              "`Lecture_4.pdf` p. 32–33 Cholesky (≈ 3 min)",
+              "[P18](#/sem1/aiml-zc416/ch04/worked/1)",
+              "1",
+              "13 min"
+            ],
+            [
+              "7",
+              "**L5 Eigen (quick ones)**",
+              "`Lecture_4.pdf` p. 13–22 trace, characteristic polynomial, eigen; `Lecture_5.pdf` p. 4–11 diagonalisation (≈ 10 min)",
+              "[Sheet P1 am/gm](#/sem1/aiml-zc416/ch05/f-eigen/21), [Sheet P5](#/sem1/aiml-zc416/ch05/f-eigen/25), [Sheet P6 det/trace of powers](#/sem1/aiml-zc416/ch05/f-eigen/26), [Sheet P7 p(A)](#/sem1/aiml-zc416/ch05/f-eigen/27), [Sheet P8 PDP⁻¹](#/sem1/aiml-zc416/ch05/f-eigen/28)",
+              "5",
+              "40 min"
+            ],
+            [
+              "8",
+              "**L3 Inner products (quick ones)**",
+              "`Lecture_3.pdf` p. 4–18: norms, inner products, SPD matrices 7–8, lengths, angles & orthogonality (≈ 8 min)",
+              "[Sheet Q1](#/sem1/aiml-zc416/ch03/f-geom/22), [Sheet Q5 A(t)](#/sem1/aiml-zc416/ch03/f-ip/24), [Sheet Q8](#/sem1/aiml-zc416/ch03/f-geom/26)",
+              "3",
+              "28 min"
+            ],
+            [
+              "9",
+              "**L10 Optimisation in practice**",
+              "`Lecture_10.pdf` p. 10–24: feature processing 10, local optima 12, differential curvature 17–22, normalisation 23 (≈ 8 min)",
+              "[P1 scaling](#/sem1/aiml-zc416/ch10/worked/1), [P2 imbalance](#/sem1/aiml-zc416/ch10/worked/2), [P4 9x² + y²](#/sem1/aiml-zc416/ch10/worked/4), [P5 one GD step](#/sem1/aiml-zc416/ch10/worked/5)",
+              "4",
+              "33 min"
+            ],
+            [
+              "",
+              "**Total**",
+              "",
+              "",
+              "**48**",
+              "≈ 5.8 h"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Tomorrow (Wed 2 Dec), early morning: the big chapters with full focus"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**First, fresh: SVM, PCA, Lagrange/KKT, GD/momentum**: Day 2 blocks 1–5 of the [2-day plan](#/sem1/aiml-zc416/exam-day/lesson/1) (SVM boundary & margin with sir's picks, soft margin & kernels, PCA, Lagrangian/KKT/dual) and GD, momentum, Adam.",
+            "**Pre-mid tougher ones (after the big chapters):**",
+            "**L1:** [P8 two dials a, b](#/sem1/aiml-zc416/ch01/worked/10), [P9 4 × 5 system](#/sem1/aiml-zc416/ch01/worked/11), [P10 allowed right-hand sides](#/sem1/aiml-zc416/ch01/worked/12), Solved Set [P1](#/sem1/aiml-zc416/ch01/worked/1), [P2](#/sem1/aiml-zc416/ch01/worked/2)",
+            "**L2:** Solved Set [P3](#/sem1/aiml-zc416/ch02/worked/1), [P4](#/sem1/aiml-zc416/ch02/worked/2), [P5](#/sem1/aiml-zc416/ch02/worked/3), [P6](#/sem1/aiml-zc416/ch02/worked/4)",
+            "**L3:** [P7](#/sem1/aiml-zc416/ch03/f-ip/3), [P10 Gram–Schmidt](#/sem1/aiml-zc416/ch03/f-gs/16), [P9](#/sem1/aiml-zc416/ch03/f-gs/17)",
+            "**L5:** Sheet [P2](#/sem1/aiml-zc416/ch05/f-eigen/22), [P9 spectral 3 × 3](#/sem1/aiml-zc416/ch05/f-eigen/29), [P12 SVD 2 × 3](#/sem1/aiml-zc416/ch05/f-svd/30); Solved Set [P12](#/sem1/aiml-zc416/ch05/f-eigen/2), [P14](#/sem1/aiml-zc416/ch05/f-eigen/3), [P15 SVD](#/sem1/aiml-zc416/ch05/f-svd/9), [P16 SVD](#/sem1/aiml-zc416/ch05/f-svd/10), [P17 rank-one](#/sem1/aiml-zc416/ch05/f-lowrank/15)",
+            "**L8:** [P21 local vs global + GD](#/sem1/aiml-zc416/ch08/worked/3)",
+            "**Then the pre-mid tougher ones above**, and the timed Sep 2025 paper in the evening if time allows."
+          ]
+        }
+      ]
+    },
+    {
       "title": "Last 2 days: revision plan (Tue 1 – Wed 2 Dec)",
-      "lead": "Preparation cum revision for the end-sem on Sun 6 Dec. Built from Saurabh sir's split (about 75% post-mid, 25% pre-mid) and his 28 Nov hints. 👨‍🏫 = sir's pick.",
+      "lead": "Updated Tue evening: smaller chapters tonight, the big post-mid chapters first thing Wednesday. End-sem on Sun 6 Dec. 👨‍🏫 = sir's pick.",
       "blocks": [
         {
           "type": "note",
@@ -15,52 +137,7 @@
         },
         {
           "type": "h",
-          "text": "Day 1 · Tue 1 Dec · post-mid (SVM, PCA, constrained optimisation)"
-        },
-        {
-          "type": "table",
-          "head": [
-            "Block",
-            "Topic (sir's expected questions)",
-            "Do, in this order",
-            "Time"
-          ],
-          "rows": [
-            [
-              "1",
-              "**SVM: boundary and margin** (sir's type 1, 2 questions expected)",
-              "👨‍🏫 [28 Nov class problem](#/sem1/aiml-zc416/ch15/f-hard/10) → 👨‍🏫 [Companion Q15](#/sem1/aiml-zc416/ch15/f-hard/11) → 👨‍🏫 [Q8](#/sem1/aiml-zc416/ch15/f-hard/8) → 👨‍🏫 [Q9](#/sem1/aiml-zc416/ch15/f-hard/9) → [Feb 2026 Q5](#/sem1/aiml-zc416/ch14/f-hard/1) → [Practice Paper Q6](#/sem1/aiml-zc416/ch14/f-hard/2) → sir's [P44](#/sem1/aiml-zc416/ch14/f-hard/7), [P45](#/sem1/aiml-zc416/ch14/f-hard/8), [P46](#/sem1/aiml-zc416/ch14/f-hard/9)",
-              "1.5 h"
-            ],
-            [
-              "2",
-              "**SVM: soft margin, kernels, dual** (sir's types 2 and 3)",
-              "[Mar 2026 Q6](#/sem1/aiml-zc416/ch15/f-soft/4) → [2023 Q2C](#/sem1/aiml-zc416/ch15/f-soft/6) → [2023 Q2B kernel matrix](#/sem1/aiml-zc416/ch14/f-kernels/5) → [2022 makeup Q4(2) find φ](#/sem1/aiml-zc416/ch14/f-kernels/4) → [Practice Paper Q7](#/sem1/aiml-zc416/ch16/worked/3) → [2023 Q2A](#/sem1/aiml-zc416/ch16/worked/1) → [2022 Q1c dual](#/sem1/aiml-zc416/ch15/f-dual/2) → [Sep 2024 Q(A)](#/sem1/aiml-zc416/ch15/f-dual/3) → sir's [P48 soft margin](#/sem1/aiml-zc416/ch15/f-soft/13), [P51 φ](#/sem1/aiml-zc416/ch14/f-kernels/10), [P50](#/sem1/aiml-zc416/ch16/worked/5)",
-              "2 h"
-            ],
-            [
-              "3",
-              "**PCA** (1 question: 70–80% numerical, else the eigenvector proof)",
-              "[Practice Paper Q5](#/sem1/aiml-zc416/ch12/f-full/2) → [Mar 2026 Q5](#/sem1/aiml-zc416/ch12/f-full/1) → [P40 four points](#/sem1/aiml-zc416/ch12/f-full/4) → [Companion Q1](#/sem1/aiml-zc416/ch12/f-full/6) → [P41 derivation](#/sem1/aiml-zc416/ch12/f-derive/12) → [Companion Q2 faults](#/sem1/aiml-zc416/ch12/f-derive/13) → [Companion Q3 project a point](#/sem1/aiml-zc416/ch13/f-reduce/2) → [P42](#/sem1/aiml-zc416/ch13/f-reduce/1) → [P43 Gram matrix](#/sem1/aiml-zc416/ch13/f-wide/5)",
-              "2.5 h"
-            ],
-            [
-              "4",
-              "**Lagrangian, KKT, dual** (1 question: Lagrangian → primal → dual → solve)",
-              "👨‍🏫 [31 Oct: xy = 1](#/sem1/aiml-zc416/ch11/f-lagrange/51) → 👨‍🏫 [KKT Set P6](#/sem1/aiml-zc416/ch11/f-lagrange/35) → [Feb 2026 Q3b–c](#/sem1/aiml-zc416/ch11/f-lagrange/10) → [P35 equality, meaning of λ](#/sem1/aiml-zc416/ch11/f-lagrange/16) → [KKT Set P11 primal → dual](#/sem1/aiml-zc416/ch11/f-dual/40) → [P36 solve via the dual](#/sem1/aiml-zc416/ch11/f-dual/17) → [KKT Set P1 word problem](#/sem1/aiml-zc416/ch11/f-lagrange/30) → [P38 two constraints](#/sem1/aiml-zc416/ch11/f-lagrange/46) → [2024 makeup Q1A (10 M)](#/sem1/aiml-zc416/ch11/f-lagrange/12)",
-              "2.5 h"
-            ],
-            [
-              "Night",
-              "Read-through, no new problems",
-              "[Quick checks board](#/sem1/aiml-zc416/exam-day/lesson/1) rules 13–16 + the Formulas tab · your mistakes list",
-              "20 min"
-            ]
-          ]
-        },
-        {
-          "type": "h",
-          "text": "Day 2 · Wed 2 Dec · unconstrained optimisation, pre-mid, then a timed paper"
+          "text": "Day 1 · Tue 1 Dec (tonight) · the smaller chapters"
         },
         {
           "type": "table",
@@ -68,46 +145,96 @@
             "Block",
             "Topic",
             "Do, in this order",
+            "Marks at stake /40",
+            "Time"
+          ],
+          "rows": [
+            [
+              "Tonight",
+              "**Smaller chapters: skim sir's slides, then 48 of his short problems** (L6, L7, L8, L2, L1, L4, L5, L3, L10)",
+              "Follow the [Tonight board](#/sem1/aiml-zc416/exam-day/lesson/0) block by block: slide pages first, then the linked problems.",
+              "≈ 15 (pre-mid)",
+              "≈ 5.8 h"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Day 2 · Wed 2 Dec · start early, fresh: SVM, PCA, KKT, GD, then the tougher pre-mid"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Block",
+            "Topic",
+            "Do, in this order",
+            "Marks at stake /40",
             "Time"
           ],
           "rows": [
             [
               "1",
-              "**GD, momentum, Adam** (1 question: simple GD or momentum)",
-              "[Feb 2026 Q4](#/sem1/aiml-zc416/ch09/f-gd/3) → [P26 two learning rates](#/sem1/aiml-zc416/ch09/f-gd/2) → [Step-size behaviour](#/sem1/aiml-zc416/ch09/f-gd/5) → [Mar 2026 Q4 momentum](#/sem1/aiml-zc416/ch11/f-momentum/1) → [Practice Paper Q4](#/sem1/aiml-zc416/ch11/f-momentum/3) → [2023 Q1A find β](#/sem1/aiml-zc416/ch11/f-momentum/5) → [Sep 2024 Q(C)](#/sem1/aiml-zc416/ch11/f-momentum/6) → [P32 RMSProp](#/sem1/aiml-zc416/ch11/f-adaptive/7) → [P33 AdaGrad](#/sem1/aiml-zc416/ch11/f-adaptive/8) → [P34 Adam](#/sem1/aiml-zc416/ch11/f-adaptive/9) → [Mar 2026 Q3 line search](#/sem1/aiml-zc416/p-es-mkp-2026/worked/3) → [P23](#/sem1/aiml-zc416/ch11/f-convex/47), [P24](#/sem1/aiml-zc416/ch11/f-convex/48) convexity → sir's [P27](#/sem1/aiml-zc416/ch09/f-gd/6), [P28](#/sem1/aiml-zc416/ch09/f-gd/7), [P29](#/sem1/aiml-zc416/ch09/f-gd/8), [P30](#/sem1/aiml-zc416/ch09/f-gd/9)",
-              "2 h"
-            ],
-            [
-              "2",
-              "**Eigen, SVD** (pre-mid)",
-              "[Practice Paper Q1](#/sem1/aiml-zc416/p-pp/worked/1) → [Feb 2026 Q1](#/sem1/aiml-zc416/ch05/f-eigen/1) → [Mar 2026 Q1 triangular](#/sem1/aiml-zc416/p-es-mkp-2026/worked/1) → [P12 repeated eigenvalue](#/sem1/aiml-zc416/ch05/f-eigen/2) → [P14 spectral, powers](#/sem1/aiml-zc416/ch05/f-eigen/3) → [SVD, sir 5 Sep](#/sem1/aiml-zc416/ch05/f-svd/7) → [P15 2 × 2 SVD](#/sem1/aiml-zc416/ch05/f-svd/9) → [P16 2 × 3 SVD](#/sem1/aiml-zc416/ch05/f-svd/10) → [P17 rank-one](#/sem1/aiml-zc416/ch05/f-lowrank/15) → [P18 Cholesky](#/sem1/aiml-zc416/ch04/worked/1)",
+              "**SVM: boundary and margin** (sir's type 1, 2 questions expected)",
+              "👨‍🏫 [28 Nov class problem](#/sem1/aiml-zc416/ch15/f-hard/10) → 👨‍🏫 [Companion Q15](#/sem1/aiml-zc416/ch15/f-hard/11) → 👨‍🏫 [Q8](#/sem1/aiml-zc416/ch15/f-hard/8) → 👨‍🏫 [Q9](#/sem1/aiml-zc416/ch15/f-hard/9) → [Feb 2026 Q5](#/sem1/aiml-zc416/ch14/f-hard/1) → [Practice Paper Q6](#/sem1/aiml-zc416/ch14/f-hard/2) → sir's [P44](#/sem1/aiml-zc416/ch14/f-hard/7), [P45](#/sem1/aiml-zc416/ch14/f-hard/8), [P46](#/sem1/aiml-zc416/ch14/f-hard/9)",
+              "≈ 5–8",
               "1.5 h"
             ],
             [
+              "2",
+              "**SVM: soft margin, kernels, dual** (sir's types 2 and 3)",
+              "[Mar 2026 Q6](#/sem1/aiml-zc416/ch15/f-soft/4) → [2023 Q2C](#/sem1/aiml-zc416/ch15/f-soft/6) → [2023 Q2B kernel matrix](#/sem1/aiml-zc416/ch14/f-kernels/5) → [2022 makeup Q4(2) find φ](#/sem1/aiml-zc416/ch14/f-kernels/4) → [Practice Paper Q7](#/sem1/aiml-zc416/ch16/worked/3) → [2023 Q2A](#/sem1/aiml-zc416/ch16/worked/1) → [2022 Q1c dual](#/sem1/aiml-zc416/ch15/f-dual/2) → [Sep 2024 Q(A)](#/sem1/aiml-zc416/ch15/f-dual/3) → sir's [P48 soft margin](#/sem1/aiml-zc416/ch15/f-soft/13), [P51 φ](#/sem1/aiml-zc416/ch14/f-kernels/10), [P50](#/sem1/aiml-zc416/ch16/worked/5)",
+              "≈ 4–5",
+              "2 h"
+            ],
+            [
               "3",
-              "**Rank, echelon forms, subspaces, linear systems** (pre-mid)",
-              "[Practice Paper Q2 two parameters](#/sem1/aiml-zc416/p-pp/worked/2) → [Feb 2026 Q2](#/sem1/aiml-zc416/p-es-reg-2026/worked/2) → [Sep 2024 Q1 general solution](#/sem1/aiml-zc416/p-es-reg-2024/worked/1) → [Sep 2024 makeup Q4 four subspaces](#/sem1/aiml-zc416/p-es-mkp-2024/worked/4) → sir's [P1](#/sem1/aiml-zc416/ch01/worked/1), [P2](#/sem1/aiml-zc416/ch01/worked/2), [P3](#/sem1/aiml-zc416/ch02/worked/1), [P4](#/sem1/aiml-zc416/ch02/worked/2), [P5](#/sem1/aiml-zc416/ch02/worked/3), [P6](#/sem1/aiml-zc416/ch02/worked/4)",
-              "1.25 h"
+              "**PCA** (1 question: 70–80% numerical, else the eigenvector proof)",
+              "[Practice Paper Q5](#/sem1/aiml-zc416/ch12/f-full/2) → [Mar 2026 Q5](#/sem1/aiml-zc416/ch12/f-full/1) → [P40 four points](#/sem1/aiml-zc416/ch12/f-full/4) → [Companion Q1](#/sem1/aiml-zc416/ch12/f-full/6) → [P41 derivation](#/sem1/aiml-zc416/ch12/f-derive/12) → [Companion Q2 faults](#/sem1/aiml-zc416/ch12/f-derive/13) → [Companion Q3 project a point](#/sem1/aiml-zc416/ch13/f-reduce/2) → [P42](#/sem1/aiml-zc416/ch13/f-reduce/1) → [P43 Gram matrix](#/sem1/aiml-zc416/ch13/f-wide/5)",
+              "≈ 6",
+              "2 h"
             ],
             [
               "4",
-              "**Inner product, Gram–Schmidt, norms** (pre-mid)",
-              "[Practice Paper Q3](#/sem1/aiml-zc416/ch03/f-gs/15) → [Mar 2026 Q2](#/sem1/aiml-zc416/ch03/f-gs/14) → [Feb 2026 Q3(a)](#/sem1/aiml-zc416/ch03/f-ip/1) → [2022 Q3(a) for which ρ](#/sem1/aiml-zc416/ch03/f-ip/2) → [P10 weighted GS](#/sem1/aiml-zc416/ch03/f-gs/16) → [2022 makeup distance](#/sem1/aiml-zc416/ch03/f-norm/19) → [P11 projection](#/sem1/aiml-zc416/ch03/f-geom/21)",
-              "1 h"
+              "**Lagrangian, KKT, dual** (1 question: Lagrangian → primal → dual → solve)",
+              "👨‍🏫 [31 Oct: xy = 1](#/sem1/aiml-zc416/ch11/f-lagrange/51) → 👨‍🏫 [KKT Set P6](#/sem1/aiml-zc416/ch11/f-lagrange/35) → [Feb 2026 Q3b–c](#/sem1/aiml-zc416/ch11/f-lagrange/10) → [P35 equality, meaning of λ](#/sem1/aiml-zc416/ch11/f-lagrange/16) → [KKT Set P11 primal → dual](#/sem1/aiml-zc416/ch11/f-dual/40) → ★ [KKT Set P12 strong duality, Slater](#/sem1/aiml-zc416/ch11/f-dual/41) → [P36 solve via the dual](#/sem1/aiml-zc416/ch11/f-dual/17) → [KKT Set P1 word problem](#/sem1/aiml-zc416/ch11/f-lagrange/30) → [P38 two constraints](#/sem1/aiml-zc416/ch11/f-lagrange/46) → [2024 makeup Q1A (10 M)](#/sem1/aiml-zc416/ch11/f-lagrange/12)",
+              "≈ 4–6",
+              "2 h"
             ],
             [
               "5",
-              "**Gradient, Hessian, maxima–minima, Taylor** (pre-mid)",
-              "[Sep 2024 makeup Q2 cubic critical points](#/sem1/aiml-zc416/p-es-mkp-2024/worked/2) → the Hessian test in [Practice Paper Q4(c)](#/sem1/aiml-zc416/p-pp/worked/4) → sir's [P19](#/sem1/aiml-zc416/ch08/worked/1), [P20](#/sem1/aiml-zc416/ch08/worked/2), [P21](#/sem1/aiml-zc416/ch08/worked/3), [P22 Taylor](#/sem1/aiml-zc416/ch08/worked/4), [P25 chain rule](#/sem1/aiml-zc416/ch07/worked/1)",
-              "1 h"
+              "**GD, momentum, Adam** (1 question: simple GD or momentum)",
+              "[Feb 2026 Q4](#/sem1/aiml-zc416/ch09/f-gd/3) → [P26 two learning rates](#/sem1/aiml-zc416/ch09/f-gd/2) → [Step-size behaviour](#/sem1/aiml-zc416/ch09/f-gd/5) → [Mar 2026 Q4 momentum](#/sem1/aiml-zc416/ch11/f-momentum/1) → [Practice Paper Q4](#/sem1/aiml-zc416/ch11/f-momentum/3) → [2023 Q1A find β](#/sem1/aiml-zc416/ch11/f-momentum/5) → [Sep 2024 Q(C)](#/sem1/aiml-zc416/ch11/f-momentum/6) → [P32 RMSProp](#/sem1/aiml-zc416/ch11/f-adaptive/7) → [P33 AdaGrad](#/sem1/aiml-zc416/ch11/f-adaptive/8) → [P34 Adam](#/sem1/aiml-zc416/ch11/f-adaptive/9) → [Mar 2026 Q3 line search](#/sem1/aiml-zc416/p-es-mkp-2026/worked/3) → [P23](#/sem1/aiml-zc416/ch11/f-convex/47), [P24](#/sem1/aiml-zc416/ch11/f-convex/48) convexity → sir's [P27](#/sem1/aiml-zc416/ch09/f-gd/6), [P28](#/sem1/aiml-zc416/ch09/f-gd/7), [P29](#/sem1/aiml-zc416/ch09/f-gd/8), [P30](#/sem1/aiml-zc416/ch09/f-gd/9) → sir's [Lecture 10 set](#/sem1/aiml-zc416/ch10/worked) (scaling, step-size limits)",
+              "≈ 6",
+              "1.5 h"
             ],
             [
               "6",
-              "**Timed paper: Sep 2025, all 6 questions, 40 marks**",
+              "**Tougher pre-mid problems** (the ones left from tonight)",
+              "Sir's: **L1:** [P8 two dials a, b](#/sem1/aiml-zc416/ch01/worked/10), [P9 4 × 5 system](#/sem1/aiml-zc416/ch01/worked/11), [P10 allowed right-hand sides](#/sem1/aiml-zc416/ch01/worked/12), Solved Set [P1](#/sem1/aiml-zc416/ch01/worked/1), [P2](#/sem1/aiml-zc416/ch01/worked/2); **L2:** Solved Set [P3](#/sem1/aiml-zc416/ch02/worked/1), [P4](#/sem1/aiml-zc416/ch02/worked/2), [P5](#/sem1/aiml-zc416/ch02/worked/3), [P6](#/sem1/aiml-zc416/ch02/worked/4); **L3:** [P7](#/sem1/aiml-zc416/ch03/f-ip/3), [P10 Gram–Schmidt](#/sem1/aiml-zc416/ch03/f-gs/16), [P9](#/sem1/aiml-zc416/ch03/f-gs/17); **L5:** Sheet [P2](#/sem1/aiml-zc416/ch05/f-eigen/22), [P9 spectral 3 × 3](#/sem1/aiml-zc416/ch05/f-eigen/29), [P12 SVD 2 × 3](#/sem1/aiml-zc416/ch05/f-svd/30); Solved Set [P12](#/sem1/aiml-zc416/ch05/f-eigen/2), [P14](#/sem1/aiml-zc416/ch05/f-eigen/3), [P15 SVD](#/sem1/aiml-zc416/ch05/f-svd/9), [P16 SVD](#/sem1/aiml-zc416/ch05/f-svd/10), [P17 rank-one](#/sem1/aiml-zc416/ch05/f-lowrank/15); **L8:** [P21 local vs global + GD](#/sem1/aiml-zc416/ch08/worked/3). Past papers: [Practice Paper Q1](#/sem1/aiml-zc416/p-pp/worked/1) → [Feb 2026 Q1](#/sem1/aiml-zc416/ch05/f-eigen/1) → [Mar 2026 Q1 triangular](#/sem1/aiml-zc416/p-es-mkp-2026/worked/1) → [P12 repeated eigenvalue](#/sem1/aiml-zc416/ch05/f-eigen/2) → [P14 spectral, powers](#/sem1/aiml-zc416/ch05/f-eigen/3) → [SVD, sir 5 Sep](#/sem1/aiml-zc416/ch05/f-svd/7) → [P15 2 × 2 SVD](#/sem1/aiml-zc416/ch05/f-svd/9) → [P16 2 × 3 SVD](#/sem1/aiml-zc416/ch05/f-svd/10) → [P17 rank-one](#/sem1/aiml-zc416/ch05/f-lowrank/15) → [P18 Cholesky](#/sem1/aiml-zc416/ch04/worked/1) · [Practice Paper Q2 two parameters](#/sem1/aiml-zc416/p-pp/worked/2) → [Feb 2026 Q2](#/sem1/aiml-zc416/p-es-reg-2026/worked/2) → [Sep 2024 Q1 general solution](#/sem1/aiml-zc416/p-es-reg-2024/worked/1) → [Sep 2024 makeup Q4 four subspaces](#/sem1/aiml-zc416/p-es-mkp-2024/worked/4) → sir's [P1](#/sem1/aiml-zc416/ch01/worked/1), [P2](#/sem1/aiml-zc416/ch01/worked/2), [P3](#/sem1/aiml-zc416/ch02/worked/1), [P4](#/sem1/aiml-zc416/ch02/worked/2), [P5](#/sem1/aiml-zc416/ch02/worked/3), [P6](#/sem1/aiml-zc416/ch02/worked/4) · [Practice Paper Q3](#/sem1/aiml-zc416/ch03/f-gs/15) → [Mar 2026 Q2](#/sem1/aiml-zc416/ch03/f-gs/14) → [Feb 2026 Q3(a)](#/sem1/aiml-zc416/ch03/f-ip/1) → [2022 Q3(a) for which ρ](#/sem1/aiml-zc416/ch03/f-ip/2) → [P10 weighted GS](#/sem1/aiml-zc416/ch03/f-gs/16) → [2022 makeup distance](#/sem1/aiml-zc416/ch03/f-norm/19) → [P11 projection](#/sem1/aiml-zc416/ch03/f-geom/21) · [Sep 2024 makeup Q2 cubic critical points](#/sem1/aiml-zc416/p-es-mkp-2024/worked/2) → the Hessian test in [Practice Paper Q4(c)](#/sem1/aiml-zc416/p-pp/worked/4) → sir's [P19](#/sem1/aiml-zc416/ch08/worked/1), [P20](#/sem1/aiml-zc416/ch08/worked/2), [P21](#/sem1/aiml-zc416/ch08/worked/3), [P22 Taylor](#/sem1/aiml-zc416/ch08/worked/4), [P25 chain rule](#/sem1/aiml-zc416/ch07/worked/1) → sir's [Lecture 6 set](#/sem1/aiml-zc416/ch06/worked) (gradients, Jacobians)",
+              "(part of the ≈ 15)",
+              "2 h"
+            ],
+            [
+              "7",
+              "**Timed paper: Sep 2025** (only if time is left)",
               "Closed site, timer at **2 h 30 min**, open book like the real exam. Then mark it with [the solutions](#/sem1/aiml-zc416/p-es-reg-2025) and add every slip to the mistakes list. (Sep 2025 questions are kept out of the blocks above so this paper is fresh.)",
+              "practice",
               "3 h"
+            ],
+            [
+              "Night",
+              "Read-through, no new problems",
+              "[Quick checks board](#/sem1/aiml-zc416/exam-day/lesson/1) rules 13–16 + the Formulas tab · your mistakes list",
+              "–",
+              "20 min"
             ]
           ]
+        },
+        {
+          "type": "note",
+          "label": "Why this order",
+          "color": "blue",
+          "text": "• **Post-mid is ≈ 60% of the paper** (SVM ≈ 10, PCA ≈ 6, KKT ≈ 4–6, GD ≈ 6), so it gets the fresh morning hours.\n• Pre-mid ≈ 15/40 in the 2026 papers (sir guessed ≈ 10): tonight's sweep covers most of it; the tougher pre-mid problems close the gap tomorrow afternoon.\n• Target 30/40: about 13 from pre-mid + 17 from post-mid.\n• If Wednesday runs out, drop block 7 (the timed paper) first, never blocks 1–5."
         },
         {
           "type": "note",
@@ -458,6 +585,12 @@
           "label": "Update: 28 Nov class",
           "color": "red",
           "text": "• **7–8 problems, at least 8**: \"lengthy but easy\", a race against time.\n• **Easier than the last 3–4 years' papers.** Regular and make-up are the same difficulty.\n• Practise **his practice problems**, not trickier ones.\n• SVM: only the three types in rule 14 on the Quick checks board."
+        },
+        {
+          "type": "note",
+          "label": "Another professor's topic list (29 Nov class)",
+          "color": "red",
+          "text": "Written on the board (★ = starred by the professor):\n• **Part I:** systems of linear equations, eigendecomposition, SVD.\n• **Part II:** gradient descent / momentum; optimisation: unconstrained (two variables), **★ constrained (Lagrange multipliers)**, convex optimisation; dual: **★ strong duality, weak duality**; **+ KKT conditions**; PCA (covariance matrix, eigenvalues); SVM: hard linear, soft linear, non-linear.\n\nWhere to practise the starred ones: [31 Oct xy = 1](#/sem1/aiml-zc416/ch11/f-lagrange/51), [KKT Set P6](#/sem1/aiml-zc416/ch11/f-lagrange/35), [KKT Set P11 primal → dual](#/sem1/aiml-zc416/ch11/f-dual/40), [KKT Set P12 Slater + strong duality](#/sem1/aiml-zc416/ch11/f-dual/41), [P36 solve via the dual](#/sem1/aiml-zc416/ch11/f-dual/17). Unconstrained two-variable: [P19](#/sem1/aiml-zc416/ch08/worked/1), [P20](#/sem1/aiml-zc416/ch08/worked/2).\nThe list doesn't mention inner products, Gram–Schmidt, rank or Cholesky, but Saurabh sir's Solved Set covers them and they came in 2026 papers: keep them."
         }
       ]
     }

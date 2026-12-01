@@ -1,0 +1,293 @@
+{
+  "id": "ch06",
+  "title": "Partial Derivatives & Gradients",
+  "subtitle": "Lecture 6 · partial derivatives, gradient, Jacobian, gradient identities",
+  "lesson": [
+    {
+      "title": "Saurabh sir's formulas and where this comes in papers",
+      "lead": "Read this, then do the worked problems.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "This page so far",
+          "color": "blue",
+          "text": "Saurabh sir's practice problems for this lecture, fully worked. The lecture board itself is still to come; use the slides for theory."
+        },
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "∂f/∂x: treat every other variable as a constant.",
+            "∇f = [∂f/∂x₁, …, ∂f/∂xₙ] (a row vector).",
+            "Jacobian of f: ℝⁿ → ℝᵐ: m × n, entry (i, j) = ∂fᵢ/∂xⱼ; row i = ∇fᵢ.",
+            "∇(bᵀx) = bᵀ,  ∇(xᵀx) = 2xᵀ,  ∇(xᵀAx) = xᵀ(A + Aᵀ)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The same topic in past papers"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[Sep 2025 Q3: chain rule](#/sem1/aiml-zc416/p-es-reg-2025/worked/3)",
+            "[Lecture 7 page: chain rule through a sigmoid (P25)](#/sem1/aiml-zc416/ch07/worked/1)"
+          ]
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Gradient · Sir's L6 set Problem 1: partials and the gradient from scratch",
+      "tags": [
+        "Sourabh sir",
+        "L6 P1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x²y + 3xy² − y³.\n(a) Compute ∂f/∂x and ∂f/∂y, and write the gradient ∇f(x, y) as a row vector.\n(b) Evaluate ∇f at the point (2, −1).\n(c) Verify ∂f/∂x at (2, −1) directly from the limit definition lim_{h→0} [f(2 + h, −1) − f(2, −1)]/h.\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) ∂f/∂x (hold y)",
+          "text": "∂/∂x(x²y) = 2xy, ∂/∂x(3xy²) = 3y², ∂/∂x(−y³) = 0 ⇒ **∂f/∂x = 2xy + 3y²**"
+        },
+        {
+          "label": "STEP 2 · (a) ∂f/∂y (hold x)",
+          "text": "x² + 6xy − 3y² ⇒ **∇f = [2xy + 3y², x² + 6xy − 3y²]**"
+        },
+        {
+          "label": "STEP 3 · (b) At (2, −1)",
+          "text": "∂f/∂x = −4 + 3 = −1; ∂f/∂y = 4 − 12 − 3 = −11 ⇒ **∇f(2, −1) = [−1, −11]**"
+        },
+        {
+          "label": "STEP 4 · (c) Limit definition",
+          "text": "f(x, −1) = −x² + 3x + 1; f(2 + h, −1) = 3 − h − h², f(2, −1) = 3\n[f(2 + h, −1) − f(2, −1)]/h = (−h − h²)/h = −1 − h → **−1** ✓"
+        }
+      ],
+      "answer": "∇f = [2xy + 3y², x² + 6xy − 3y²]; ∇f(2, −1) = [−1, −11]; the limit gives −1.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 6 set; gradients are on sir's pre-mid list"
+    },
+    {
+      "title": "Gradient · Sir's L6 set Problem 2: x²y/(x + 2y) with the product rule",
+      "tags": [
+        "Sourabh sir",
+        "L6 P2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x²y/(x + 2y) (x + 2y ≠ 0). We will not use the quotient rule. Instead rewrite the fraction as a product, f(x, y) = x²y(x + 2y)⁻¹, and use the product rule with the chain/power rule d/dt t⁻¹ = −t⁻².\n(a) Compute ∂f/∂x.\n(b) Compute ∂f/∂y.\n(c) Write ∇f and evaluate it at (1, 1).\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) ∂f/∂x",
+          "text": "g = x²y, g_x = 2xy; w = (x + 2y)⁻¹, w_x = −(x + 2y)⁻²\n∂f/∂x = 2xy/(x + 2y) − x²y/(x + 2y)² = **xy(x + 4y)/(x + 2y)²**"
+        },
+        {
+          "label": "STEP 2 · (b) ∂f/∂y",
+          "text": "g_y = x², w_y = −2(x + 2y)⁻²\n∂f/∂y = x²/(x + 2y) − 2x²y/(x + 2y)² = **x³/(x + 2y)²**"
+        },
+        {
+          "label": "STEP 3 · (c) At (1, 1)",
+          "text": "x + 2y = 3: **∇f(1, 1) = [5/9, 1/9]**\n*Check by limit:* f(1, y) = y/(1 + 2y) ⇒ quotient 1/(3(3 + 2h)) → 1/9 ✓"
+        }
+      ],
+      "answer": "∂f/∂x = xy(x + 4y)/(x + 2y)², ∂f/∂y = x³/(x + 2y)²; ∇f(1, 1) = [5/9, 1/9].",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 6 set; gradients are on sir's pre-mid list"
+    },
+    {
+      "title": "Gradient · Sir's L6 set Problem 3: x²eʸ + y cos z",
+      "tags": [
+        "Sourabh sir",
+        "L6 P3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y, z) = x²eʸ + y cos z.\n(a) Compute ∂f/∂x, ∂f/∂y, ∂f/∂z.\n(b) Write ∇f and evaluate it at (1, 0, 0).\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) Partials",
+          "text": "∂f/∂x = 2xeʸ;  ∂f/∂y = x²eʸ + cos z;  ∂f/∂z = −y sin z"
+        },
+        {
+          "label": "STEP 2 · (b) At (1, 0, 0)",
+          "text": "e⁰ = 1, cos 0 = 1, sin 0 = 0 ⇒ **∇f(1, 0, 0) = [2, 2, 0]**"
+        },
+        {
+          "label": "Check",
+          "text": "Linearity: ∇(x²eʸ) = [2xeʸ, x²eʸ, 0], ∇(y cos z) = [0, cos z, −y sin z]; add ✓"
+        }
+      ],
+      "answer": "∇f = [2xeʸ, x²eʸ + cos z, −y sin z]; [2, 2, 0] at (1, 0, 0).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 6 set; gradients are on sir's pre-mid list"
+    },
+    {
+      "title": "Gradient · Sir's L6 set Problem 4: gradients involving the norm",
+      "tags": [
+        "Sourabh sir",
+        "L6 P4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) For f(x, y, z) = ln(x² + y² + z²), compute ∇f and evaluate at (1, 2, 2).\n(b) For g(x, y, z) = ‖x‖ = √(x² + y² + z²), compute ∇g and evaluate at (1, 2, 2).\n(c) What is special about the direction and length of ∇g at any nonzero point?\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "u = x² + y² + z², f = ln u ⇒ ∂f/∂x = 2x/u etc. ⇒ **∇f = (2/u)[x, y, z]**. At (1, 2, 2), u = 9 ⇒ **[2/9, 4/9, 4/9]**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "g = u^{1/2} ⇒ ∂g/∂x = x/√u ⇒ **∇g = xᵀ/‖x‖**. At (1, 2, 2), √u = 3 ⇒ **[1/3, 2/3, 2/3]**"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "∇g = x/‖x‖ is the **unit vector pointing radially outward**; its length is 1 everywhere (1/9 + 4/9 + 4/9 = 1)."
+        },
+        {
+          "label": "Check",
+          "text": "f = 2 ln r ⇒ ∇f = (2/r)∇r = 2xᵀ/r², the same as (a) ✓"
+        }
+      ],
+      "answer": "∇f = 2x/‖x‖², [2/9, 4/9, 4/9]; ∇g = x/‖x‖, [1/3, 2/3, 2/3]; ∇g is the outward unit radial vector.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 6 set; gradients are on sir's pre-mid list"
+    },
+    {
+      "title": "Gradient · Sir's L6 set Problem 5: (2x² − y)³ by the chain rule",
+      "tags": [
+        "Sourabh sir",
+        "L6 P5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = (2x² − y)³.\n(a) Compute ∂f/∂x and ∂f/∂y.\n(b) Write ∇f and evaluate it at (1, 1).\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "Chain (power) rule with inner = 2x² − y:\n∂f/∂x = 3(2x² − y)²·4x = **12x(2x² − y)²**;  ∂f/∂y = 3(2x² − y)²·(−1) = **−3(2x² − y)²**"
+        },
+        {
+          "label": "STEP 2 · (b) At (1, 1)",
+          "text": "inner = 1 ⇒ **∇f(1, 1) = [12, −3]**"
+        },
+        {
+          "label": "Note",
+          "text": "∇f = 3(2x² − y)²·∇(2x² − y): the multivariable chain rule in vector form."
+        }
+      ],
+      "answer": "∇f = [12x(2x² − y)², −3(2x² − y)²]; [12, −3] at (1, 1).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 6 set; gradients are on sir's pre-mid list"
+    },
+    {
+      "title": "Jacobian · Sir's L6 set Problem 6: Jacobian of a map ℝ² → ℝ³",
+      "tags": [
+        "Sourabh sir",
+        "L6 P6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider f: ℝ² → ℝ³, f(x, y) = (x² − y², xeʸ, ln(1 + x² + y²)).\n(a) Compute the Jacobian J_f(x, y) and state its dimensions.\n(b) Evaluate it at (1, 0).\n(c) Say in words what the rows and columns represent.\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) Six partials",
+          "text": "Row 1: [2x, −2y]\nRow 2: [eʸ, xeʸ]\nRow 3: [2x/(1 + x² + y²), 2y/(1 + x² + y²)]\n**J_f is 3 × 2** (one row per output, one column per input)."
+        },
+        {
+          "label": "STEP 2 · (b) At (1, 0)",
+          "text": "**J_f(1, 0) = [[2, 0], [1, 1], [1, 0]]**"
+        },
+        {
+          "label": "STEP 3 · (c) Meaning",
+          "text": "Row i = ∇fᵢ (how output i responds to each input). Column j = ∂f/∂xⱼ (how the whole output moves when input j alone changes)."
+        }
+      ],
+      "answer": "J = [[2x, −2y], [eʸ, xeʸ], [2x/(1 + x² + y²), 2y/(1 + x² + y²)]] (3 × 2); [[2, 0], [1, 1], [1, 0]] at (1, 0).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 6 set; gradients are on sir's pre-mid list"
+    },
+    {
+      "title": "Jacobian · Sir's L6 set Problem 7: Jacobian of the exponential map",
+      "tags": [
+        "Sourabh sir",
+        "L6 P7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider T: ℝ² → ℝ², T(x, y) = (u, v) = (eˣ cos y, eˣ sin y).\n(a) Compute the Jacobian J_T(x, y).\n(b) Evaluate det J_T.\n(c) Where is T not locally invertible? Is T globally one-to-one?\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "**J_T = [[eˣ cos y, −eˣ sin y], [eˣ sin y, eˣ cos y]]**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "det = e²ˣcos²y + e²ˣsin²y = **e²ˣ**"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "e²ˣ > 0 everywhere ⇒ **locally invertible everywhere**. But T(x, y) = T(x, y + 2π) ⇒ **not globally one-to-one**."
+        }
+      ],
+      "answer": "J_T = [[eˣ cos y, −eˣ sin y], [eˣ sin y, eˣ cos y]]; det = e²ˣ > 0; locally invertible everywhere, not globally one-to-one.",
+      "priority": "optional",
+      "priorityWhy": "Sir's Lecture 6 set; inverse-function theorem, not in recent papers"
+    },
+    {
+      "title": "Gradient · Sir's L6 set Problem 8: gradient of xᵀAx − bᵀx with a non-symmetric A",
+      "tags": [
+        "Sourabh sir",
+        "L6 P8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For x ∈ ℝⁿ: ∇(bᵀx) = bᵀ, ∇(xᵀx) = 2xᵀ, ∇(xᵀAx) = xᵀ(A + Aᵀ). Now let f(x) = xᵀAx − bᵀx, A = [[1, 2], [0, 3]] (not symmetric), b = (1, 1)ᵀ.\n(a) Write f explicitly in components (x₁, x₂).\n(b) Apply the identities to get ∇f. Why does A + Aᵀ (not 2A) appear?\n(c) Evaluate ∇f at (1, 1).\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) Expand",
+          "text": "Ax = (x₁ + 2x₂, 3x₂) ⇒ xᵀAx = x₁² + 2x₁x₂ + 3x₂² ⇒ **f = x₁² + 2x₁x₂ + 3x₂² − x₁ − x₂**"
+        },
+        {
+          "label": "STEP 2 · (b) Identities",
+          "text": "A + Aᵀ = [[2, 2], [2, 6]] ⇒ **∇f = [2x₁ + 2x₂ − 1, 2x₁ + 6x₂ − 1]**\nWhy A + Aᵀ: in Σᵢⱼ Aᵢⱼxᵢxⱼ, xₖ appears both as the i-factor and the j-factor; the two contributions add to xᵀ(A + Aᵀ). Only for symmetric A is that 2A."
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "**∇f(1, 1) = [3, 7]** (differentiating the expanded form gives the same)."
+        }
+      ],
+      "answer": "f = x₁² + 2x₁x₂ + 3x₂² − x₁ − x₂; ∇f = [2x₁ + 2x₂ − 1, 2x₁ + 6x₂ − 1]; [3, 7] at (1, 1).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 6 set; gradients are on sir's pre-mid list"
+    }
+  ]
+}

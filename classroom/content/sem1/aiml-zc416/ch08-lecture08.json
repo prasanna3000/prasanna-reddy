@@ -212,6 +212,160 @@
       "answer": "∇f = (1, 1), H = [[0, 1], [1, 1]]; T₂ = 1 + h₁ + h₂ + h₁h₂ + ½h₂²; 1.215, error ≈ 0.00069.",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Solved Practice Set; sir listed Taylor series for the pre-mid questions"
+    },
+    {
+      "title": "Taylor · Sir's L7 set A1: fourth-order Taylor polynomial of ln x about 1",
+      "tags": [
+        "Sourabh sir",
+        "L7 A1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x) = ln x. Compute f and its first four derivatives at x = 1, and write the fourth-order Taylor polynomial P₄(x) of f about the point a = 1.\n\n(Saurabh sir's `Practice_Problems_Lecture7.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · Derivatives",
+          "text": "f = ln x, f′ = x⁻¹, f″ = −x⁻², f‴ = 2x⁻³, f⁽⁴⁾ = −6x⁻⁴\nAt 1: f = 0, f′ = 1, f″ = −1, f‴ = 2, f⁽⁴⁾ = −6"
+        },
+        {
+          "label": "STEP 2 · Assemble",
+          "text": "P₄ = f(1) + f′(1)(x − 1) + f″(1)/2!·(x − 1)² + f‴(1)/3!·(x − 1)³ + f⁽⁴⁾(1)/4!·(x − 1)⁴\n**P₄(x) = (x − 1) − ½(x − 1)² + ⅓(x − 1)³ − ¼(x − 1)⁴**"
+        },
+        {
+          "label": "Quicker",
+          "text": "u = x − 1: ln(1 + u) = u − u²/2 + u³/3 − u⁴/4 + …: truncate at degree 4."
+        }
+      ],
+      "answer": "P₄(x) = (x − 1) − ½(x − 1)² + ⅓(x − 1)³ − ¼(x − 1)⁴.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 7 set; Taylor, maxima–minima and gradients are on sir's pre-mid list"
+    },
+    {
+      "title": "Taylor · Sir's L7 set A2: second-order Taylor of eˣ sin y about (0, 0)",
+      "tags": [
+        "Sourabh sir",
+        "L7 A2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = eˣ sin y.\n(a) Compute ∇f and the Hessian H at (0, 0).\n(b) Write the second-order Taylor polynomial Q(x, y) of f about (0, 0).\n(c) Use Q to approximate f(0.1, 0.2), compare with the exact value, and comment on the error.\n\n(Saurabh sir's `Practice_Problems_Lecture7.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "f_x = eˣ sin y, f_y = eˣ cos y, f_xx = eˣ sin y, f_xy = eˣ cos y, f_yy = −eˣ sin y\nAt (0, 0): **∇f = (0, 1)**, **H = [[0, 1], [1, 0]]**, f = 0"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "Q = f + ∇fᵀh + ½hᵀHh = 0 + y + ½(2xy) = **y + xy**"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "Q(0.1, 0.2) = 0.2 + 0.02 = **0.22**; exact e^{0.1} sin 0.2 = 1.10517 × 0.19867 = **0.21956** ⇒ error ≈ +4.4 × 10⁻⁴. The first neglected term is third order, so the error is ≈ 0 at the origin and grows like the cube of the distance."
+        },
+        {
+          "label": "Quicker",
+          "text": "(1 + x + …)(y − y³/6 + …) = y + xy + (degree ≥ 3)."
+        }
+      ],
+      "answer": "∇f = (0, 1), H = [[0, 1], [1, 0]]; Q = y + xy; Q = 0.22 vs exact 0.21956.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 7 set; Taylor, maxima–minima and gradients are on sir's pre-mid list"
+    },
+    {
+      "title": "Taylor · Sir's L7 set A3: estimate √4.2 by linear and quadratic Taylor",
+      "tags": [
+        "Sourabh sir",
+        "L7 A3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x) = √x, expanded about the point a = 4.\n(a) Find the first-order (linear) polynomial P₁(x) and the second-order (quadratic) polynomial P₂(x) of f about x = 4.\n(b) Use each to estimate √4.2.\n(c) Explain why the quadratic estimate is the better one.\n\n(Saurabh sir's `Practice_Problems_Lecture7.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "f(4) = 2, f′ = ½x^{−1/2} ⇒ f′(4) = ¼, f″ = −¼x^{−3/2} ⇒ f″(4) = −1/32\n**P₁ = 2 + ¼(x − 4)**, **P₂ = 2 + ¼(x − 4) − (1/64)(x − 4)²**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "x − 4 = 0.2: P₁ = **2.05**; P₂ = 2.05 − 0.000625 = **2.049375** (true √4.2 = 2.04939…)"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "P₁ is the tangent line: it ignores the downward curvature (f″ < 0) and rides above the curve. P₂ adds the −(1/64)(x − 4)² curvature term and hugs √x much longer."
+        }
+      ],
+      "answer": "P₁ = 2 + (x − 4)/4, P₂ = P₁ − (x − 4)²/64; 2.05 and 2.049375 (true 2.04939).",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 7 set; Taylor, maxima–minima and gradients are on sir's pre-mid list"
+    },
+    {
+      "title": "Extrema · Sir's L7 set B1: critical points of x³ − 3xy + 3y²",
+      "tags": [
+        "Sourabh sir",
+        "L7 B1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x³ − 3xy + 3y².\n(a) Find all critical points.\n(b) Form the Hessian and classify each point with the second-derivative test.\n(c) State the local-minimum value.\n\n(Saurabh sir's `Practice_Problems_Lecture7.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "∇f = (3x² − 3y, −3x + 6y) = 0 ⇒ x = 2y ⇒ 12y² − 3y = 3y(4y − 1) = 0 ⇒ **(0, 0) and (½, ¼)**"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "H = [[6x, −3], [−3, 6]], D = 36x − 9\n(0, 0): D = −9 < 0 ⇒ **saddle**\n(½, ¼): D = 9 > 0, f_xx = 3 > 0 ⇒ **local minimum**"
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "f(½, ¼) = 1/8 − 3/8 + 3/16 = **−1/16**"
+        }
+      ],
+      "answer": "(0, 0) saddle; (½, ¼) local min with f = −1/16.",
+      "priority": "must",
+      "priorityWhy": "Sir's Lecture 7 set; Taylor, maxima–minima and gradients are on sir's pre-mid list"
+    },
+    {
+      "title": "Extrema · Sir's L7 set B3: when the second-derivative test fails (x⁴ ± y⁴)",
+      "tags": [
+        "Sourabh sir",
+        "L7 B3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider g(x, y) = x⁴ + y⁴ and h(x, y) = x⁴ − y⁴.\n(a) Show that for both, the origin is a critical point and the Hessian there is the zero matrix, so the second-derivative test is inconclusive.\n(b) Determine the true nature of the origin for each by direct argument.\n(c) In one line, say why the Hessian could not distinguish them.\n\n(Saurabh sir's `Practice_Problems_Lecture7.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a)",
+          "text": "∇g = (4x³, 4y³) = 0 and H_g = diag(12x², 12y²) = 0 at the origin; likewise ∇h = (4x³, −4y³), H_h = diag(12x², −12y²) = 0 ⇒ D = 0: **inconclusive**."
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "g ≥ 0 with equality only at 0 ⇒ **minimum**. h(t, 0) = t⁴ > 0 but h(0, t) = −t⁴ < 0 ⇒ **saddle**."
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "The Hessian sees only second-order behaviour; here the leading behaviour is **fourth order**."
+        }
+      ],
+      "answer": "Both have zero Hessian at 0; g has a minimum, h a saddle; the difference is fourth-order.",
+      "priority": "optional",
+      "priorityWhy": "Sir's Lecture 7 set; theory edge case"
     }
   ]
 }
