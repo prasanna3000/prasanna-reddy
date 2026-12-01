@@ -711,20 +711,48 @@
       ],
       "steps": [
         {
-          "label": "Why a line fails",
-          "text": "On the x-axis the labels alternate +, −, +, − (7, 8, 9, 10). No single threshold separates them."
+          "label": "What is tested",
+          "text": "M8, the idea of the kernel trick: map data that no line separates into a space where a line does, then put the boundary there. Marks are for the map, the mapped values and the boundary."
         },
         {
-          "label": "Choose φ",
-          "text": "φ(x) = x mod 2 [1M]: φ(7) = φ(9) = 1 [1M]; φ(8) = φ(10) = 0 [1M]."
+          "label": "STEP 1 · Why a line fails",
+          "text": "All points have second coordinate 0, so only x₁ matters. On the x₁-axis:\n| x₁ | 7 | 8 | 9 | 10 |\n| class | + | − | + | − |\n\nThe labels alternate, so no single threshold (no line) separates them."
         },
         {
-          "label": "Boundary",
-          "text": "In feature space the classes sit at 1 and 0, so the boundary is **φ = 0.5** (midway) [2M]."
+          "label": "STEP 2 · Choose φ  [1M]",
+          "text": "The + points are odd, the − points are even. A map that reads off parity:\n**φ(x) = x₁ mod 2** (remainder on division by 2)."
         },
         {
-          "label": "Alternative",
-          "text": "φ(x) = cos(πx) also works: −1 for odd x, +1 for even x, boundary cos(πx) = 0. Any φ that separates the parities gets the marks if justified."
+          "label": "STEP 3 · Map every point  [2M]",
+          "text": "| Point | x₁ | φ = x₁ mod 2 | Class |\n| (7, 0) | 7 | 1 | + |\n| (9, 0) | 9 | 1 | + |\n| (8, 0) | 8 | 0 | − |\n| (10, 0) | 10 | 0 | − |\n\nIn feature space all + points sit at 1 and all − points at 0: now separable."
+        },
+        {
+          "label": "STEP 4 · Boundary: set up the SVM in φ-space",
+          "text": "After the map every point is just **one number** φ, so this is a 1-D SVM:\nf(φ) = wφ + b   (w and b are plain numbers now, not vectors)\n\n**Which points are support vectors?** The + points all sit at φ = 1, the − points all at φ = 0. The closest opposite-class pair is φ = 1 (+) and φ = 0 (−): with only two distinct positions, **every point is a support vector**."
+        },
+        {
+          "label": "STEP 5 · Boundary: two equations, two unknowns  [2M with Step 4]",
+          "text": "A support vector scores exactly 1: yᵢ(wφᵢ + b) = 1. Equivalently f = +1 on the + support vector and f = −1 on the − one.\n\n+ point, φ = 1, y = +1:  (+1)(w·1 + b) = 1 ⇒ **w + b = 1**   (1)\n− point, φ = 0, y = −1:  (−1)(w·0 + b) = 1 ⇒ −b = 1 ⇒ **b = −1**   (2)\n\nPut (2) into (1): w − 1 = 1 ⇒ **w = 2**.\n\nSo **f(φ) = 2φ − 1**."
+        },
+        {
+          "label": "STEP 6 · Boundary and margin",
+          "text": "Boundary f = 0: 2φ − 1 = 0 ⇒ **φ = 0.5**, exactly halfway between 0 and 1 ✓\nMargin lines: f = +1 at φ = 1, f = −1 at φ = 0.\nMargin = 2/|w| = 2/2 = **1** = the gap from 0 to 1 ✓ (half-margin 1/|w| = 0.5 on each side).\n\nBack in the original space: **x₁ mod 2 = 0.5**. Classify **+ if f > 0 (x₁ mod 2 = 1, odd)**, **− if f < 0 (x₁ mod 2 = 0, even)**."
+        },
+        {
+          "label": "STEP 7 · Check every point",
+          "text": "| Point | φ | f = 2φ − 1 | y·f | Result |\n| (7, 0), + | 1 | +1 | 1 | ✓ on the margin |\n| (9, 0), + | 1 | +1 | 1 | ✓ on the margin |\n| (8, 0), − | 0 | −1 | 1 | ✓ on the margin |\n| (10, 0), − | 0 | −1 | 1 | ✓ on the margin |\n\nAll scores are exactly 1, so all four are support vectors and the solution is feasible."
+        },
+        {
+          "label": "Optional check · same answer from the dual",
+          "text": "*Optional check:* two-point shortcut α = 2/|φ₊ − φ₋|² = 2/1 = 2 for one + and one − point; w = α(+1)(1) + α(−1)(0) = 2 ✓. (With all four points the α's can be split among the duplicates, but w, b and the boundary stay the same.)"
+        },
+        {
+          "label": "Optional · another valid map",
+          "text": "φ(x) = cos(πx₁) gives −1 for odd and +1 for even x₁; boundary cos(πx₁) = 0. Any map that separates the parities earns the marks if you show the mapped values and the boundary."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Naming a map without showing φ for every point.\n• Giving the boundary in x₁ (there is none) instead of in φ-space.\n• Choosing φ(x) = x² or similar: 49, 64, 81, 100 still alternate, so it does not separate."
         }
       ],
       "answer": "φ(x) = x mod 2; boundary at 0.5 in feature space (odd x → +, even x → −).",
@@ -780,20 +808,36 @@
       ],
       "steps": [
         {
-          "label": "(i)",
-          "text": "No: each class sits on one diagonal of the square (XOR pattern), so no straight line separates them."
+          "label": "What is tested",
+          "text": "M8, kernel SVM end to end: kernel matrix → dual → α's → boundary back in the original x-space. *Saurabh sir (28 Nov): the XOR-type full dual solve is not expected this time; learn the kernel matrix part (ii) well.*"
         },
         {
-          "label": "(ii) Kernel",
-          "text": "Use K(x, z) = (4 + xᵀz)². xᵀz = 8 for a point with itself, −8 for the opposite corner of the same class, 0 for the other class ⇒ K = 144 on the diagonal, 16 everywhere else."
+          "label": "STEP 1 · (i) Linearly separable?  [1M]",
+          "text": "+ at (2, 2) and (−2, −2); − at (2, −2) and (−2, 2). Each class sits on one diagonal of the square (the XOR pattern). Any line that puts both + corners on one side also puts a − corner there. **Not linearly separable.**"
         },
         {
-          "label": "(iii) Dual",
-          "text": "Maximise Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼKᵢⱼ. Setting the derivatives to 0 gives four equations such as 144α₁ + 16α₂ − 16α₃ − 16α₄ = 1. By symmetry all αᵢ are equal: **αᵢ = 1/128**."
+          "label": "STEP 2 · (ii) Dot products xᵢᵀxⱼ",
+          "text": "| xᵀz | (2, 2) | (−2, −2) | (2, −2) | (−2, 2) |\n| (2, 2) | 8 | −8 | 0 | 0 |\n| (−2, −2) | −8 | 8 | 0 | 0 |\n| (2, −2) | 0 | 0 | 8 | −8 |\n| (−2, 2) | 0 | 0 | −8 | 8 |"
         },
         {
-          "label": "(iii) Boundary",
-          "text": "The x₁x₂ feature carries all the weight (w = (0, 0, 22.6, 0, 0, 0) in the key's feature order), b = 0. So the boundary is **x₁x₂ = 0**: the two axes. Points with x₁x₂ > 0 are +, x₁x₂ < 0 are −."
+          "label": "STEP 3 · (ii) Kernel matrix with K = (4 + xᵀz)²  [1.5M]",
+          "text": "xᵀz = 8 ⇒ (12)² = 144;  xᵀz = −8 ⇒ (−4)² = 16;  xᵀz = 0 ⇒ 4² = 16.\n\n| K | x₁ | x₂ | x₃ | x₄ |\n| x₁ | 144 | 16 | 16 | 16 |\n| x₂ | 16 | 144 | 16 | 16 |\n| x₃ | 16 | 16 | 144 | 16 |\n| x₄ | 16 | 16 | 16 | 144 |"
+        },
+        {
+          "label": "STEP 4 · (iii) Dual and α's",
+          "text": "Maximise Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼKᵢⱼ. Setting ∂/∂αᵢ = 0 gives Σⱼ αⱼyᵢyⱼKᵢⱼ = 1 for each i. For i = 1 (y = +1):\n144α₁ + 16α₂ − 16α₃ − 16α₄ = 1.\n\nBy symmetry all four α's are equal, α: 144α + 16α − 16α − 16α = 128α = 1 ⇒ **αᵢ = 1/128**. Σαᵢyᵢ = (1 + 1 − 1 − 1)/128 = 0 ✓"
+        },
+        {
+          "label": "STEP 5 · (iii) Decision function",
+          "text": "f(x) = Σαᵢyᵢ(4 + xᵢᵀx)² + b. Expand (4 + u)² = 16 + 8u + u²:\n• the 16's cancel (Σαᵢyᵢ = 0); the 8xᵢᵀx terms cancel (Σαᵢyᵢxᵢ = 0);\n• the squares: (1/128)[(2x₁ + 2x₂)² + (2x₁ + 2x₂)² − (2x₁ − 2x₂)² − (2x₁ − 2x₂)²] = (1/128)·8·4x₁x₂ = **¼x₁x₂**.\n\nb from (2, 2): ¼(4) + b = 1 ⇒ **b = 0**. So f(x) = ¼x₁x₂."
+        },
+        {
+          "label": "STEP 6 · (iii) Boundary  [2.5M with Steps 4–5]",
+          "text": "f(x) = 0 ⇔ **x₁x₂ = 0**: the two axes. x₁x₂ > 0 (1st and 3rd quadrants) ⇒ +; x₁x₂ < 0 (2nd and 4th) ⇒ −.\n\n(The answer key writes w = (0, 0, 22.6, 0, 0, 0) in its feature order: all the weight on the x₁x₂ feature, which is the same boundary.)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• (ii) (4 − 8)² = 16, not −16.\n• (iii) stopping at the α's: the question wants the boundary in x-space.\n• Forgetting b, or not checking it on a support vector."
         }
       ],
       "answer": "Not linearly separable; K = 144 diagonal, 16 elsewhere; αᵢ = 1/128; boundary x₁x₂ = 0.",
@@ -815,25 +859,179 @@
       ],
       "steps": [
         {
-          "label": "(a)",
-          "text": "K = [[25, 1, 9], [1, 1, 1], [9, 1, 25]] (careful: K(−2, 2) = (−4 + 1)² = 9, not −9)."
+          "label": "What is tested",
+          "text": "M8 on the smallest possible data: kernel matrix, then the α's from the KKT equations (no dual maximisation needed), then f(x) back in x."
         },
         {
-          "label": "(b)",
-          "text": "Σαᵢyᵢ = 0 ⇒ α₂ = 2a. f(0) = a(1) − 2a(1) + a(1) + b = b = −1. f(2) = 9a − 2a + 25a − 1 = 32a − 1 = 1 ⇒ **a = 1/16, α₂ = 1/8, b = −1**."
+          "label": "STEP 1 · (a) Kernel matrix  [1M]",
+          "text": "K(x, z) = (xz + 1)², x = −2, 0, 2:\nK(−2, −2) = (4 + 1)² = 25;  K(−2, 0) = (0 + 1)² = 1;  K(−2, 2) = (−4 + 1)² = 9\nK(0, 0) = 1;  K(0, 2) = 1;  K(2, 2) = 25\n\n| K | −2 | 0 | 2 |\n| −2 | 25 | 1 | 9 |\n| 0 | 1 | 1 | 1 |\n| 2 | 9 | 1 | 25 |\n\nCareful: K(−2, 2) = (−3)² = **9**, not −9."
         },
         {
-          "label": "(c)",
-          "text": "f(x) = (1/16)[(1 − 2x)² + (1 + 2x)²] − (1/8) − 1 = ½x² − 1. f = 0 at **x = ±√2 ≈ ±1.4142**."
+          "label": "STEP 2 · (b) Balance Σαᵢyᵢ = 0",
+          "text": "α₁ = α₃ = a (given). a(+1) + α₂(−1) + a(+1) = 0 ⇒ **α₂ = 2a**."
         },
         {
-          "label": "(d)",
-          "text": "x = 1: −0.5 ⇒ **−1**. x = −3: 3.5 ⇒ **+1**."
+          "label": "STEP 3 · (b) f at the middle point gives b",
+          "text": "f(xⱼ) = Σᵢ αᵢyᵢK(xᵢ, xⱼ) + b. At x = 0 (column 2 of K):\nf(0) = a(+1)(1) + 2a(−1)(1) + a(+1)(1) + b = a − 2a + a + b = b.\nyf = 1 with y = −1 ⇒ f(0) = −1 ⇒ **b = −1**."
+        },
+        {
+          "label": "STEP 4 · (b) f at x = 2 gives a  [2M with Steps 2–3]",
+          "text": "f(2) = a(+1)(9) + 2a(−1)(1) + a(+1)(25) + b = 9a − 2a + 25a − 1 = 32a − 1.\nyf = 1 with y = +1 ⇒ 32a − 1 = 1 ⇒ **a = 1/16**, so α = (1/16, 1/8, 1/16), b = −1.\n\n(x = −2 gives the same equation by symmetry.)"
+        },
+        {
+          "label": "STEP 5 · (c) f(x) in closed form  [1M]",
+          "text": "f(x) = (1/16)(−2x + 1)² − (1/8)(1) + (1/16)(2x + 1)² − 1\n= (1/16)[(1 − 4x + 4x²) + (1 + 4x + 4x²)] − 1/8 − 1\n= (1/16)(2 + 8x²) − 1/8 − 1 = 1/8 + ½x² − 1/8 − 1 = **½x² − 1** ✓\n\nThreshold f = 0 ⇒ x² = 2 ⇒ **x = ±√2 ≈ ±1.4142**: + outside, − inside."
+        },
+        {
+          "label": "STEP 6 · (d) Classify  [1M]",
+          "text": "x = 1: ½(1) − 1 = −0.5 < 0 ⇒ **−1** (|x| < √2)\nx = −3: ½(9) − 1 = 3.5 > 0 ⇒ **+1** (|x| > √2)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• K(−2, 2) = 9, not −9 (squares are never negative).\n• Forgetting yᵢ in f: the middle point's term is −2a, not +2a.\n• Giving the threshold as x = √2 only: there are two, ±√2."
         }
       ],
       "answer": "a = 1/16, α₂ = 1/8, b = −1; f(x) = ½x² − 1, thresholds ±√2; x = 1 → −1, x = −3 → +1.",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Practice Paper"
+    },
+    {
+      "title": "Kernels · Sourabh P49: axis-pattern data with the homogeneous quadratic kernel",
+      "tags": [
+        "Sourabh sir",
+        "P49"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data: (1, 0)⁺, (−1, 0)⁺, (0, 1)⁻, (0, −1)⁻ with kernel K(x, z) = (xᵀz)².\n\n(a) Compute the 4 × 4 kernel matrix.\n(b) By symmetry take αᵢ = a for all i and b = 0. Find a from yᵢf(xᵢ) = 1 and check Σαᵢyᵢ = 0.\n(c) Show that the decision function simplifies to f(x) = x₁² − x₂².\n(d) Classify (2, 1) and (0.5, −1).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 49)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Kernel matrix, solving a symmetric kernel SVM, and reading the boundary in input space."
+        },
+        {
+          "label": "Plan",
+          "text": "Each row of K has two 1's (same axis) and two 0's, so f(xᵢ) is short. Then expand the kernel sum for a general x. Kernel SVM: f(x) = Σαᵢyᵢ K(xᵢ, x) + b."
+        },
+        {
+          "label": "STEP 1 · (a) Kernel matrix",
+          "text": "Same-axis pairs: xᵀz = ±1 ⇒ K = 1. Different axes: xᵀz = 0 ⇒ K = 0.\nK = **[[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Find a",
+          "text": "f(x₁) = a(1)(1) + a(1)(1) − a(0) − a(0) = 2a = 1 ⇒ **a = ½**\nΣαᵢyᵢ = a + a − a − a = 0 ✓"
+        },
+        {
+          "label": "STEP 3 · (c) Closed form",
+          "text": "For x = (x₁, x₂): K((±1, 0), x) = x₁², K((0, ±1), x) = x₂².\nf(x) = ½[x₁² + x₁² − x₂² − x₂²] = **x₁² − x₂²**\nBoundary f = 0 ⇔ |x₁| = |x₂|: the two diagonal lines."
+        },
+        {
+          "label": "STEP 4 · (d) Classify",
+          "text": "(2, 1): 4 − 1 = 3 > 0 ⇒ **+1**\n(0.5, −1): 0.25 − 1 = −0.75 < 0 ⇒ **−1**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Squaring before taking the dot product: the kernel is (dot product)², not the dot of squares.\n• Forgetting the yⱼ signs in f."
+        }
+      ],
+      "answer": "K has 1's on same-axis pairs, 0 elsewhere; a = ½; f(x) = x₁² − x₂²; (2, 1) → +1, (0.5, −1) → −1.",
+      "priority": "optional",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; a full kernel-SVM solve, which sir did not expect on 28 Nov"
+    },
+    {
+      "title": "Kernels · Sourabh P50: bias and boundary of a non-homogeneous kernel SVM",
+      "tags": [
+        "Sourabh sir",
+        "P50"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data: x₁ = (0, 0)⁻, x₂ = (1, 0)⁺, x₃ = (−1, 0)⁺, kernel K(x, z) = (xᵀz + 1)². The dual solution is α = (2, 1, 1).\n\n(a) Compute the kernel matrix and check Σαᵢyᵢ = 0.\n(b) Find b using a support vector, and confirm with another.\n(c) Classify (0.5, 0) and (0, 1).\n(d) Write f(x) in closed form and describe the decision boundary.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 50)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Using given multipliers to get b and predictions in a kernel SVM (same type as Practice Paper Q7)."
+        },
+        {
+          "label": "Plan",
+          "text": "f(x) = Σαᵢyᵢ K(xᵢ, x) + b. Every point here has α > 0, so each is a support vector and gives yᵢf(xᵢ) = 1."
+        },
+        {
+          "label": "STEP 1 · (a) Kernel matrix",
+          "text": "K(x₁, ·) = (0 + 1)² = 1 for every point. K(x₂, x₂) = (1 + 1)² = 4, K(x₂, x₃) = (−1 + 1)² = 0, K(x₃, x₃) = 4.\nK = **[[1, 1, 1], [1, 4, 0], [1, 0, 4]]**\nΣαᵢyᵢ = 2(−1) + 1(+1) + 1(+1) = **0** ✓"
+        },
+        {
+          "label": "STEP 2 · (b) Bias",
+          "text": "f(x₁) = 2(−1)(1) + 1(+1)(1) + 1(+1)(1) + b = b. y₁ = −1 ⇒ f = −1 ⇒ **b = −1**.\n*Check with x₂:* f(x₂) = −2(1) + 1(4) + 1(0) − 1 = 1 ✓"
+        },
+        {
+          "label": "STEP 3 · (c) Classify",
+          "text": "(0.5, 0): K values with x₁, x₂, x₃: 1, (0.5 + 1)² = 2.25, (−0.5 + 1)² = 0.25\nf = −2 + 2.25 + 0.25 − 1 = **−0.5 ⇒ −1**\n(0, 1): K values 1, 1, 1 ⇒ f = −2 + 1 + 1 − 1 = **−1 ⇒ −1**"
+        },
+        {
+          "label": "STEP 4 · (d) Closed form",
+          "text": "f(x) = −2(1) + (x₁ + 1)² + (1 − x₁)² − 1 = −2 + 2 + 2x₁² − 1 = **2x₁² − 1**\nBoundary 2x₁² = 1 ⇒ **x₁ = ±1/√2 ≈ ±0.7071**: two vertical lines; positive when |x₁| > 0.7071."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Computing b as 1 − f without the label (works only for y = +1).\n• Using xᵀz without the +1."
+        }
+      ],
+      "answer": "K = [[1, 1, 1], [1, 4, 0], [1, 0, 4]], Σαᵢyᵢ = 0; b = −1; (0.5, 0) → −1, (0, 1) → −1; f = 2x₁² − 1, boundary |x₁| = 0.7071.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; kernel matrix + given α, like his Practice Paper Q7"
+    },
+    {
+      "title": "Kernels · Sourabh P52: XOR solved by a quadratic kernel",
+      "tags": [
+        "Sourabh sir",
+        "P52"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "XOR data: (1, 1)⁺, (−1, −1)⁺, (1, −1)⁻, (−1, 1)⁻ with K(x, z) = (xᵀz + 1)².\n\n(a) Compute the kernel matrix.\n(b) With all αᵢ = a and b = 0 (by symmetry), find a.\n(c) Show that f(x) = x₁x₂.\n(d) Classify (2, −0.5) and (−3, −1).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 52)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "A non-linearly-separable problem becoming separable through a kernel."
+        },
+        {
+          "label": "Plan",
+          "text": "Diagonal entries are (2 + 1)² = 9; off-diagonal (0 + 1)² = 1 or (−2 + 1)² = 1. Expand the four kernel terms for a general point."
+        },
+        {
+          "label": "STEP 1 · (a) Kernel matrix",
+          "text": "K = **[[9, 1, 1, 1], [1, 9, 1, 1], [1, 1, 9, 1], [1, 1, 1, 9]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Find a",
+          "text": "f(x₁) = a(9 + 1 − 1 − 1) = 8a = 1 ⇒ **a = 1/8**"
+        },
+        {
+          "label": "STEP 3 · (c) Closed form",
+          "text": "f = (1/8)[(x₁ + x₂ + 1)² + (1 − x₁ − x₂)² − (x₁ − x₂ + 1)² − (1 − x₁ + x₂)²]\n= (1/8)[2(x₁ + x₂)² + 2 − 2(x₁ − x₂)² − 2]\n= (1/8)(2 · 4x₁x₂) = **x₁x₂**"
+        },
+        {
+          "label": "STEP 4 · (d) Classify",
+          "text": "(2, −0.5): −1 < 0 ⇒ **−1**\n(−3, −1): 3 > 0 ⇒ **+1**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing (−2 + 1)² as −1.\n• Losing a sign when expanding the last two squares."
+        }
+      ],
+      "answer": "K: 9 on the diagonal, 1 elsewhere; a = 1/8; f = x₁x₂; (2, −0.5) → −1, (−3, −1) → +1.",
+      "priority": "optional",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir said the XOR solve is not expected (28 Nov)"
     }
   ],
   "flashcards": [

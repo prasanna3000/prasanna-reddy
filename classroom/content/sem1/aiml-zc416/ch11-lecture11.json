@@ -3188,7 +3188,8 @@
       ],
       "answer": "Dual: max −(λ₁ − λ₂)²/6 + λ₁ − 3λ₂, λ ≥ 0; optimum 1.5 at λ = (3, 0).",
       "priority": "must",
-      "priorityWhy": "Recent paper (Sep 2025)"
+      "priorityWhy": "Recent paper (Sep 2025)",
+      "sirPick": "In the 31 Oct class sir said the \"previous-to-previous term\" paper asked **min–max duality**. That is most likely this question: formulate, then write the Lagrangian dual."
     },
     {
       "title": "Lagrangian · 2024 makeup Q1A: signal tower, full KKT solve (10 marks)",
@@ -4833,7 +4834,8 @@
       "answer": "(a) x = 1, μ = 4, f = 4 (active); (b) x = 3, μ = 0, f = 0 (inactive).",
       "marks": 4,
       "priority": "must",
-      "priorityWhy": "First KKT: active or inactive"
+      "priorityWhy": "First KKT: active or inactive",
+      "sirPick": "Saurabh sir solved part (a) in the 31 Oct class, all four KKT conditions and then the min–max (primal/dual) view. Learn this one cold."
     },
     {
       "title": "Lagrangian · Sourabh KKT Set P7: KKT with a ≥ constraint (convert first)",
@@ -5802,6 +5804,46 @@
       "answer": "x(λ) = (λ/2, λ/2), D(λ) = −λ²/2 + 2λ, λ* = 2, D* = f* = 2 at (1, 1).",
       "marks": 4,
       "priority": "optional"
+    },
+    {
+      "title": "Lagrangian · Saurabh sir's class of 31 Oct: min x² + y² with xy = 1 (equality constraint)",
+      "tags": [
+        "Sourabh sir",
+        "Class example"
+      ],
+      "marks": 4,
+      "sirPick": "Sir's 31 Oct class: \"there are more chances that they will give you **equality constraints**\" if constrained optimisation comes. This is the example he solved for it.",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise f(x, y) = x² + y² subject to xy = 1.\n\n(a) Write the Lagrange condition ∇f = λ∇h. \n(b) Solve for λ, x and y.\n(c) Give the minimum value and the minimisers."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "One equality constraint h(x, y) = xy − 1 = 0. At the optimum the gradients are parallel: **∇f = λ∇h**. Two equations plus the constraint give x, y, λ. λ has no sign restriction for an equality constraint."
+        },
+        {
+          "label": "STEP 1 · (a) Gradients",
+          "text": "∇f = [[2x], [2y]],   ∇h = [[y], [x]]\n\n∇f = λ∇h:\n**2x = λy**  (1)\n**2y = λx**  (2)"
+        },
+        {
+          "label": "STEP 2 · (b) Eliminate x",
+          "text": "From (1): x = λy/2. Put into (2): 2y = λ(λy/2) = λ²y/2 ⇒ y(λ² − 4) = 0.\n\ny = 0 is impossible (then xy = 0 ≠ 1), so **λ² = 4 ⇒ λ = ±2**."
+        },
+        {
+          "label": "STEP 3 · (b) Each λ",
+          "text": "**λ = 2:** x = y. Constraint: x² = 1 ⇒ (x, y) = (1, 1) or (−1, −1).\n**λ = −2:** x = −y. Constraint: −x² = 1, no real solution. Discard."
+        },
+        {
+          "label": "STEP 4 · (c) Minimum",
+          "text": "f(1, 1) = f(−1, −1) = 1 + 1 = **2**.\n\nMinimisers **(1, 1) and (−1, −1)**, minimum value **2**, λ* = 2.\n\n*Optional check:* x² + y² ≥ 2|xy| = 2 for every point on xy = 1, so 2 really is the smallest value."
+        }
+      ],
+      "answer": "λ = 2; minimisers (1, 1) and (−1, −1); minimum value 2 (λ = −2 gives no real point).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir solved it in the 31 Oct class and said equality-constraint questions are the more likely kind."
     }
   ],
   "families": [

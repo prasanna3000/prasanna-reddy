@@ -1482,6 +1482,190 @@
       "marks": 5,
       "priority": "must",
       "priorityWhy": "Step-size behaviour: the recipe for every 'which α' question"
+    },
+    {
+      "title": "GD · Sourabh P27: recover the learning rate from one step",
+      "tags": [
+        "Sourabh sir",
+        "P27"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Gradient descent on f(x, y) = x² + 2y² starts at (2, 1) and after one step is at (1.2, 0.2).\n\n(a) Find ∇f and its value at (2, 1).\n(b) Find the learning rate η that was used.\n(c) Do one more step with the same η and give f at all three points.\n(d) Using the Hessian, find the range of η for which GD converges on this f.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 27)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The GD update read backwards, and the step-size limit 2/λ_max."
+        },
+        {
+          "label": "Plan",
+          "text": "Write the update w_{t+1} = w_t − η∇f(w_t) coordinate by coordinate and solve for η. For (d): the Hessian of a quadratic is constant; its largest eigenvalue sets the limit 0 < η < 2/λ_max."
+        },
+        {
+          "label": "STEP 1 · (a) Gradient",
+          "text": "∇f = [[2x], [4y]] ⇒ ∇f(2, 1) = **[[4], [4]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Learning rate",
+          "text": "x: 2 − η·4 = 1.2 ⇒ 4η = 0.8 ⇒ **η = 0.2**\n*Check with y:* 1 − 0.2·4 = 0.2 ✓"
+        },
+        {
+          "label": "STEP 3 · (c) One more step",
+          "text": "At (1.2, 0.2): ∇f = (2.4, 0.8).\nw₂ = (1.2 − 0.2·2.4, 0.2 − 0.2·0.8) = **(0.72, 0.04)**\n\n| point | ∇f | f = x² + 2y² |\n| (2, 1) | (4, 4) | 4 + 2 = **6** |\n| (1.2, 0.2) | (2.4, 0.8) | 1.44 + 0.08 = **1.52** |\n| (0.72, 0.04) | (1.44, 0.16) | 0.5184 + 0.0032 = **0.5216** |"
+        },
+        {
+          "label": "STEP 4 · (d) Convergence range",
+          "text": "H = [[2, 0], [0, 4]] (constant), eigenvalues 2 and 4, λ_max = 4.\nConverges for **0 < η < 2/4 = 0.5**.\n\n(At η = 0.5 the y-update is y − 0.5·4y = −y: it flips sign forever and never shrinks.)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using λ_min for the stability limit (it must be the largest eigenvalue).\n• Taking the gradient at the new point instead of the old one in the update."
+        }
+      ],
+      "answer": "∇f(2, 1) = (4, 4); η = 0.2; next point (0.72, 0.04); f = 6, 1.52, 0.5216; converges for 0 < η < 0.5.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir expects one simple GD question"
+    },
+    {
+      "title": "GD · Sourabh P28: exact line search on a quadratic",
+      "tags": [
+        "Sourabh sir",
+        "P28"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise f(x, y) = x² + 3y² by steepest descent with exact line search, starting at w₀ = (3, 1).\n\n(a) Find the search direction d = −∇f(w₀).\n(b) Write h(α) = f(w₀ + αd) and find the optimal α*.\n(c) Find w₁ and f(w₁).\n(d) Verify that ∇f(w₁) ⊥ d.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 28)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Turning a 2-D problem into a 1-D problem along a ray and minimising it exactly."
+        },
+        {
+          "label": "Plan",
+          "text": "Write each coordinate of w₀ + αd as a function of α, substitute into f, differentiate once, set h′(α) = 0."
+        },
+        {
+          "label": "STEP 1 · (a) Direction",
+          "text": "∇f = (2x, 6y) ⇒ ∇f(3, 1) = (6, 6) ⇒ **d = (−6, −6)**"
+        },
+        {
+          "label": "STEP 2 · (b) Line function",
+          "text": "w₀ + αd = (3 − 6α, 1 − 6α)\nh(α) = (3 − 6α)² + 3(1 − 6α)²\nh′(α) = 2(3 − 6α)(−6) + 3·2(1 − 6α)(−6) = −12(3 − 6α) − 36(1 − 6α) = −36 + 72α − 36 + 216α = 288α − 72\nh′ = 0 ⇒ **α* = 72/288 = 0.25** (h″ = 288 > 0, so a minimum)"
+        },
+        {
+          "label": "STEP 3 · (c) New point",
+          "text": "w₁ = (3 − 6·0.25, 1 − 6·0.25) = **(1.5, −0.5)**\nf(w₁) = 2.25 + 3(0.25) = **3** (down from f(w₀) = 9 + 3 = 12)"
+        },
+        {
+          "label": "STEP 4 · (d) Orthogonality",
+          "text": "∇f(w₁) = (2·1.5, 6·(−0.5)) = (3, −3)\n(3, −3)·(−6, −6) = −18 + 18 = **0** ✓\nWith exact line search each new gradient is ⊥ to the previous direction (the zig-zag)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the chain-rule factor −6 inside h′.\n• Using ∇f instead of −∇f as the direction."
+        }
+      ],
+      "answer": "d = (−6, −6); α* = 0.25; w₁ = (1.5, −0.5), f = 3; ∇f(w₁)·d = 0.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; line search came in Mar 2026 (7 marks)"
+    },
+    {
+      "title": "GD · Sourabh P29: binary-search line search",
+      "tags": [
+        "Sourabh sir",
+        "P29"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x⁴ + 2y², current point (1, 1), direction d = −∇f(1, 1), and φ(α) = f((1, 1) + αd).\n\n(a) Find d and show that φ(α) = s⁴ + 2s² with s = 1 − 4α; find φ′(α).\n(b) Run three iterations of binary search for the minimiser of φ on [0, 0.6] using the sign of φ′ at the midpoint.\n(c) Find the exact minimiser α* and check that it lies in the final interval.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 29)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Bisection on the derivative of the line-search function."
+        },
+        {
+          "label": "Plan",
+          "text": "Binary search: m = (a + b)/2. If φ′(m) > 0 the function is increasing at m, so the minimum is to the left: keep [a, m]. If φ′(m) < 0 keep [m, b]. Tabulate."
+        },
+        {
+          "label": "STEP 1 · (a) Direction and φ",
+          "text": "∇f = (4x³, 4y) ⇒ ∇f(1, 1) = (4, 4) ⇒ **d = (−4, −4)**\nPoint on the ray: (1 − 4α, 1 − 4α) = (s, s) with s = 1 − 4α\nφ(α) = s⁴ + 2s² ✓\nφ′(α) = (4s³ + 4s)·(ds/dα) = (4s³ + 4s)(−4) = **−16s(s² + 1)**"
+        },
+        {
+          "label": "STEP 2 · (b) Three iterations",
+          "text": "| iter | interval | mid m | s = 1 − 4m | φ′(m) | keep |\n| 1 | [0, 0.6] | 0.3 | −0.2 | +3.328 | [0, 0.3] |\n| 2 | [0, 0.3] | 0.15 | 0.4 | −7.424 | [0.15, 0.3] |\n| 3 | [0.15, 0.3] | 0.225 | 0.1 | −1.616 | **[0.225, 0.3]** |\n\nExample: m = 0.3 ⇒ s = −0.2 ⇒ φ′ = −16(−0.2)(0.04 + 1) = 3.328 > 0 ⇒ minimum to the left."
+        },
+        {
+          "label": "STEP 3 · (c) Exact minimiser",
+          "text": "φ′ = 0 ⇔ s(s² + 1) = 0 ⇔ s = 0 (s² + 1 > 0 always) ⇔ **α* = 0.25**\n0.25 ∈ [0.225, 0.3] ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Dropping the inner factor −4 from the chain rule: the sign of φ′ flips and you keep the wrong half.\n• Keeping the wrong half of the interval."
+        }
+      ],
+      "answer": "d = (−4, −4); φ′ = −16s(s² + 1); intervals [0, 0.3] → [0.15, 0.3] → [0.225, 0.3]; α* = 0.25.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; Mar 2026 Q3 was exactly this (7 marks)"
+    },
+    {
+      "title": "GD · Sourabh P30: regression by GD with an inverse-decay schedule",
+      "tags": [
+        "Sourabh sir",
+        "P30"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Fit ŷ = w₀ + w₁x to the points (1, 2) and (2, 3) with J = ½ Σ(ŷᵢ − yᵢ)², starting from w₀ = w₁ = 0. The learning rate is η_t = 0.1/(1 + 0.5t) for iteration t = 1, 2, …\n\n(a) Write ∇J in terms of w₀, w₁.\n(b) Perform two iterations and report (w₀, w₁) after each.\n(c) Find η₁₀ and the percentage drop from η₁.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 30)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Gradient of a squared-error loss and a decaying learning rate inside the update (same type as Feb 2026 Q4)."
+        },
+        {
+          "label": "Plan",
+          "text": "Residuals rᵢ = ŷᵢ − yᵢ at the current weights; ∂J/∂w₀ = Σrᵢ, ∂J/∂w₁ = Σxᵢrᵢ; use the η_t of **that** iteration (the schedule starts at t = 1)."
+        },
+        {
+          "label": "STEP 1 · (a) Gradient",
+          "text": "r₁ = w₀ + w₁ − 2, r₂ = w₀ + 2w₁ − 3\n∂J/∂w₀ = r₁ + r₂ = **2w₀ + 3w₁ − 5**\n∂J/∂w₁ = 1·r₁ + 2·r₂ = **3w₀ + 5w₁ − 8**"
+        },
+        {
+          "label": "STEP 2 · (b) Iteration 1",
+          "text": "η₁ = 0.1/1.5 = 0.0667\n∇J(0, 0) = (−5, −8)\nw = (0, 0) − 0.0667(−5, −8) = **(0.3333, 0.5333)**"
+        },
+        {
+          "label": "STEP 3 · (b) Iteration 2",
+          "text": "η₂ = 0.1/2 = 0.05\n∇J = (2(0.3333) + 3(0.5333) − 5, 3(0.3333) + 5(0.5333) − 8) = (−2.7333, −4.3333)\nw = (0.3333 + 0.05·2.7333, 0.5333 + 0.05·4.3333) = **(0.47, 0.75)**\n\n| t | η_t | w before | ∇J | w after |\n| 1 | 0.0667 | (0, 0) | (−5, −8) | (0.3333, 0.5333) |\n| 2 | 0.05 | (0.3333, 0.5333) | (−2.7333, −4.3333) | (0.47, 0.75) |"
+        },
+        {
+          "label": "STEP 4 · (c) Decay",
+          "text": "η₁₀ = 0.1/(1 + 5) = **0.0167**\nDrop from η₁: (1 − 0.0167/0.0667) × 100 = **75%**"
+        },
+        {
+          "label": "Optional check · exact minimiser",
+          "text": "∇J = 0 ⇒ 2w₀ + 3w₁ = 5, 3w₀ + 5w₁ = 8 ⇒ (w₀, w₁) = (1, 1): the line y = 1 + x passes through both points. GD is moving towards it."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using η₀ = 0.1 in the first iteration (the schedule starts at t = 1).\n• Re-using the old gradient in iteration 2."
+        }
+      ],
+      "answer": "∇J = (2w₀ + 3w₁ − 5, 3w₀ + 5w₁ − 8); (0.3333, 0.5333) then (0.47, 0.75); η₁₀ = 0.0167, a 75% drop.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as Feb 2026 Q4 (8 marks)"
     }
   ],
   "labs": [],

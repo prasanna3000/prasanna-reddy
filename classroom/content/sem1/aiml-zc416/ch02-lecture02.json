@@ -1,0 +1,231 @@
+{
+  "id": "ch02",
+  "title": "Vector Spaces, Independence, Basis & Rank",
+  "subtitle": "Lecture 2 · null space, column space, basis, dimension, independence, coordinates",
+  "lesson": [
+    {
+      "title": "Saurabh sir's formulas and where this comes in papers",
+      "lead": "Read this, then do the worked problems.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "This page so far",
+          "color": "blue",
+          "text": "Saurabh sir's Solved Practice Set problems for this lecture, fully worked. The lecture board itself is still to come; use the slides for theory."
+        },
+        {
+          "type": "h",
+          "text": "Formulas you need (Saurabh sir's list)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "rank = number of pivots; nullity = number of free variables; rank + nullity = number of columns.",
+            "**Pivot columns of A (original columns!)** form a basis of the column space.",
+            "u ∈ span ⇔ [B | u] is consistent.",
+            "n = a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁): normal of the plane through 0 spanned by a, b.",
+            "Row replacement keeps det; a swap flips the sign; det of a triangular matrix = product of diagonal entries."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The same topic in past papers"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[Feb 2026 Q2: independence, subspace, basis, rank, determinant (8 marks)](#/sem1/aiml-zc416/p-es-reg-2026/worked/2)",
+            "[Sep 2025 Q1: rank, column space, subspace (7 marks)](#/sem1/aiml-zc416/p-es-reg-2025/worked/1)",
+            "[Sep 2024 makeup Q4: echelon form and the four subspaces](#/sem1/aiml-zc416/p-es-mkp-2024/worked/4)"
+          ]
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Spaces · Sourabh P3: null space of a rank-one matrix",
+      "tags": [
+        "Sourabh sir",
+        "P3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let p = [[2], [−1], [1], [3]] and q = [[1], [3], [−2], [1]] in ℝ⁴, and let A = pqᵀ.\n\n(a) Write the matrix A and state its rank.\n(b) Find the reduced row echelon form (RREF) of A.\n(c) Find a basis of Null(A) and its dimension.\n(d) Show that w = [[−11], [2], [−1], [3]] lies in Null(A) and find its coordinates with respect to the basis in (c).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 3)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Outer products, RREF, reading a null-space basis from free variables, and coordinates in a basis."
+        },
+        {
+          "label": "Plan",
+          "text": "Every row of pqᵀ is a multiple of qᵀ, so there is one pivot. Divide the first row by p₁ and clear the rest. Each free variable gives one basis vector; the coordinates of w are simply its free-variable entries."
+        },
+        {
+          "label": "STEP 1 · (a) A and its rank",
+          "text": "Row i of A = pᵢ · qᵀ:\nA = [[2, 6, −4, 2], [−1, −3, 2, −1], [1, 3, −2, 1], [3, 9, −6, 3]]\nEvery row is a multiple of qᵀ = [1, 3, −2, 1] ⇒ **rank(A) = 1**."
+        },
+        {
+          "label": "STEP 2 · (b) RREF",
+          "text": "R₁ → ½R₁, R₂ → R₂ + R₁, R₃ → R₃ − R₁, R₄ → R₄ − 3R₁:\nRREF = **[[1, 3, −2, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]**"
+        },
+        {
+          "label": "STEP 3 · (c) Null-space basis",
+          "text": "Pivot in column 1; free x₂, x₃, x₄. The one equation: x₁ + 3x₂ − 2x₃ + x₄ = 0 ⇒ x₁ = −3x₂ + 2x₃ − x₄.\nx = x₂[[−3], [1], [0], [0]] + x₃[[2], [0], [1], [0]] + x₄[[−1], [0], [0], [1]]\nBasis {b₁, b₂, b₃} as above; **dim Null(A) = 3** (check: 1 + 3 = 4 columns)."
+        },
+        {
+          "label": "STEP 4 · (d) w in Null(A)",
+          "text": "qᵀw = −11 + 3(2) − 2(−1) + 3 = 0, so Aw = p(qᵀw) = **0** ✓\nCoordinates = the free entries: c₁ = x₂ = 2, c₂ = x₃ = −1, c₃ = x₄ = 3 ⇒ **(2, −1, 3)**\n*Check:* 2b₁ − b₂ + 3b₃ = (−6 − 2 − 3, 2, −1, 3) = (−11, 2, −1, 3) ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing the null-space vectors with the wrong sign on the pivot variable.\n• Giving the coordinates of w in the standard basis instead of the null-space basis."
+        }
+      ],
+      "answer": "Rank 1; RREF [[1, 3, −2, 1], 0, 0, 0]; basis (−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1), dim 3; coordinates (2, −1, 3).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; rank and null space come in every recent paper"
+    },
+    {
+      "title": "Spaces · Sourabh P4: column space, rank, basis and membership",
+      "tags": [
+        "Sourabh sir",
+        "P4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let v₁ = [[1], [2], [0], [1]], v₂ = [[0], [1], [1], [−1]], v₃ = [[2], [3], [−1], [3]] and A = [v₁ v₂ v₃] ∈ ℝ^{4×3}.\n\n(a) Find the RREF of A and the rank of A.\n(b) Find a basis for W = span{v₁, v₂, v₃} and write v₃ in terms of it.\n(c) Does u = [[3], [8], [2], [1]] lie in W? If yes, give its coefficients in the basis of (b).\n(d) Does z = [[1], [0], [0], [0]] lie in W?\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 4)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "RREF of a tall matrix, pivot columns as a basis, and testing membership through consistency of an augmented system."
+        },
+        {
+          "label": "Plan",
+          "text": "Pivot columns of the RREF tell you which **original** columns form a basis; the non-pivot column of the RREF holds the weights that build v₃. For membership, augment the basis with the vector and check consistency."
+        },
+        {
+          "label": "STEP 1 · (a) RREF",
+          "text": "A = [[1, 0, 2], [2, 1, 3], [0, 1, −1], [1, −1, 3]]\nR₂ → R₂ − 2R₁, R₄ → R₄ − R₁: [[1, 0, 2], [0, 1, −1], [0, 1, −1], [0, −1, 1]]\nR₃ → R₃ − R₂, R₄ → R₄ + R₂: **[[1, 0, 2], [0, 1, −1], [0, 0, 0], [0, 0, 0]]**\nPivots in columns 1 and 2 ⇒ **rank(A) = 2**."
+        },
+        {
+          "label": "STEP 2 · (b) Basis",
+          "text": "Basis **{v₁, v₂}**, dim W = 2. Column 3 of the RREF is (2, −1, 0, 0) ⇒ **v₃ = 2v₁ − v₂**."
+        },
+        {
+          "label": "STEP 3 · (c) u",
+          "text": "[v₁ v₂ | u] = [[1, 0, 3], [2, 1, 8], [0, 1, 2], [1, −1, 1]] → (same operations) → [[1, 0, 3], [0, 1, 2], [0, 0, 0], [0, 0, 0]]\nConsistent ⇒ **u = 3v₁ + 2v₂ ∈ W**, coefficients (3, 2)."
+        },
+        {
+          "label": "STEP 4 · (d) z",
+          "text": "[v₁ v₂ | z] = [[1, 0, 1], [2, 1, 0], [0, 1, 0], [1, −1, 0]] → [[1, 0, 1], [0, 1, −2], [0, 0, 2], [0, 0, −3]]\nA row [0 0 | nonzero] appears ⇒ inconsistent ⇒ **z ∉ W**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Taking basis vectors from the RREF instead of the original columns.\n• Calling a system consistent without checking the last augmented column."
+        }
+      ],
+      "answer": "Rank 2; basis {v₁, v₂}, v₃ = 2v₁ − v₂; u = 3v₁ + 2v₂ ∈ W; z ∉ W.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; column space came in Sep 2025 Q1"
+    },
+    {
+      "title": "Spaces · Sourabh P5: basis of a span and the plane it fills",
+      "tags": [
+        "Sourabh sir",
+        "P5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let v₁ = [[1], [1], [0]], v₂ = [[0], [1], [1]], v₃ = [[1], [2], [1]], v₄ = [[2], [1], [−1]] and U = span{v₁, v₂, v₃, v₄} ⊆ ℝ³.\n\n(a) Find a basis and the dimension of U.\n(b) Express each non-basis vector as a combination of the basis.\n(c) Find the equation ax + by + cz = 0 of U.\n(d) Decide whether (3, 5, 2)ᵀ and (1, 0, 0)ᵀ lie in U; give coefficients where possible.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 5)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Pivot columns as a basis, dependencies read from the RREF, and the normal vector of a plane through the origin."
+        },
+        {
+          "label": "Plan",
+          "text": "RREF of [v₁ … v₄]; non-pivot columns of the RREF show the weights. For the plane, take the cross product of the two basis vectors."
+        },
+        {
+          "label": "STEP 1 · (a) RREF",
+          "text": "[v₁ v₂ v₃ v₄] = [[1, 0, 1, 2], [1, 1, 2, 1], [0, 1, 1, −1]]\nR₂ → R₂ − R₁: [[1, 0, 1, 2], [0, 1, 1, −1], [0, 1, 1, −1]]\nR₃ → R₃ − R₂: **[[1, 0, 1, 2], [0, 1, 1, −1], [0, 0, 0, 0]]**\nPivots in columns 1, 2 ⇒ basis **{v₁, v₂}**, **dim U = 2** (a plane)."
+        },
+        {
+          "label": "STEP 2 · (b) Dependencies",
+          "text": "Columns 3, 4 of the RREF: **v₃ = v₁ + v₂**, **v₄ = 2v₁ − v₂**."
+        },
+        {
+          "label": "STEP 3 · (c) Plane equation",
+          "text": "n = v₁ × v₂ = (1·1 − 0·1, 0·0 − 1·1, 1·1 − 1·0) = **(1, −1, 1)** ⇒ U: **x − y + z = 0**"
+        },
+        {
+          "label": "STEP 4 · (d) Membership",
+          "text": "(3, 5, 2): 3 − 5 + 2 = 0 ✓ ⇒ in U. av₁ + bv₂ = (a, a + b, b) = (3, 5, 2) ⇒ **a = 3, b = 2**.\n(1, 0, 0): 1 − 0 + 0 = 1 ≠ 0 ⇒ **not in U**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Claiming dim 4 because there are four vectors.\n• A sign slip in the middle component of the cross product."
+        }
+      ],
+      "answer": "Basis {v₁, v₂}, dim 2; v₃ = v₁ + v₂, v₄ = 2v₁ − v₂; x − y + z = 0; (3, 5, 2) = 3v₁ + 2v₂; (1, 0, 0) not in U.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; basis and span come in every recent paper"
+    },
+    {
+      "title": "Spaces · Sourabh P6: independence, determinant and coordinates in ℝ⁴",
+      "tags": [
+        "Sourabh sir",
+        "P6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider v₁ = [[1], [2], [0], [1]], v₂ = [[2], [5], [1], [0]], v₃ = [[0], [1], [3], [2]], v₄ = [[1], [0], [2], [4]] and B = [v₁ v₂ v₃ v₄].\n\n(a) Reduce B to echelon form and decide whether v₁, …, v₄ are linearly independent.\n(b) Find det(B) from the echelon form.\n(c) State the rank of B and the dimension of span{v₁, …, v₄}.\n(d) Find the coordinates of b = [[−1], [−1], [5], [5]] with respect to the basis {v₁, …, v₄}.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 6)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Echelon form, pivots ⇒ independence, determinant as the product of pivots, and solving for coordinates (same type as Feb 2026 Q2)."
+        },
+        {
+          "label": "Plan",
+          "text": "Use only row replacements (note any swap) so that det(B) = (±1) × product of pivots. Four pivots ⇒ independent ⇒ basis. Coordinates: solve Bc = b."
+        },
+        {
+          "label": "STEP 1 · (a) Echelon form",
+          "text": "B = [[1, 2, 0, 1], [2, 5, 1, 0], [0, 1, 3, 2], [1, 0, 2, 4]]\nR₂ → R₂ − 2R₁, R₄ → R₄ − R₁: [[1, 2, 0, 1], [0, 1, 1, −2], [0, 1, 3, 2], [0, −2, 2, 3]]\nR₃ → R₃ − R₂, R₄ → R₄ + 2R₂: [[1, 2, 0, 1], [0, 1, 1, −2], [0, 0, 2, 4], [0, 0, 4, −1]]\nR₄ → R₄ − 2R₃: **[[1, 2, 0, 1], [0, 1, 1, −2], [0, 0, 2, 4], [0, 0, 0, −9]]**\nAll four columns have a pivot ⇒ Bc = 0 only for c = 0 ⇒ **independent**."
+        },
+        {
+          "label": "STEP 2 · (b) Determinant",
+          "text": "No swaps, only replacements ⇒ det(B) = product of pivots = (1)(1)(2)(−9) = **−18**"
+        },
+        {
+          "label": "STEP 3 · (c) Rank",
+          "text": "rank(B) = **4**; the span is all of ℝ⁴, **dimension 4**."
+        },
+        {
+          "label": "STEP 4 · (d) Coordinates",
+          "text": "Row-reduce [B | b] all the way (same replacements, then clear upwards):\n[[1, 0, 0, 0, 1], [0, 1, 0, 0, −1], [0, 0, 1, 0, 2], [0, 0, 0, 1, 0]]\n**c = (1, −1, 2, 0)**, i.e. b = v₁ − v₂ + 2v₃ + 0v₄.\n*Check:* v₁ − v₂ + 2v₃ = (1 − 2 + 0, 2 − 5 + 2, 0 − 1 + 6, 1 − 0 + 4) = (−1, −1, 5, 5) ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the sign change from a row swap.\n• Scaling a row (which multiplies the determinant) and not undoing it."
+        }
+      ],
+      "answer": "Independent; det(B) = −18; rank 4, dim 4; coordinates (1, −1, 2, 0).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as Feb 2026 Q2 (8 marks)"
+    }
+  ]
+}

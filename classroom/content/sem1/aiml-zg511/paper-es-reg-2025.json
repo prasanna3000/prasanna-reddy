@@ -1,0 +1,460 @@
+{
+  "id": "p-es-reg-2025",
+  "title": "EC-3 Regular · Comprehensive · Sep 2025",
+  "subtitle": "AIMLCZG511 · Second Semester 2024-25 · open book · 40% · 2 hours · 07/09/2025 · 6 questions · 40 marks",
+  "lesson": [
+    {
+      "title": "Paper at a glance",
+      "lead": "The newest end-sem with an official answer key and marking scheme. Its split was exactly 40% pre-mid and 60% post-mid, the same as Sham sir's pattern for 5 Dec. Every number in the key was re-checked here.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Q",
+            "Topic",
+            "Chapter",
+            "Marks"
+          ],
+          "rows": [
+            [
+              "Q1",
+              "Short answers: linear vs deep network, re-initialisation, which loss curve overfits",
+              "Ch 5, Ch 10",
+              "5"
+            ],
+            [
+              "Q2",
+              "Bird-classifier pipeline (transfer learning); two computational graphs",
+              "Ch 6, Ch 5",
+              "5"
+            ],
+            [
+              "Q3",
+              "PyTorch CNN: every shape, parameters, flatten check, FC; ReLU; BatchNorm + dropout",
+              "Ch 6 (+ Ch 10)",
+              "10"
+            ],
+            [
+              "Q4",
+              "RNN encoder by hand with ReLU; vanilla RNN vs LSTM gates",
+              "Ch 7",
+              "10"
+            ],
+            [
+              "Q5",
+              "Self-attention scores and softmax with identity Q, K, V",
+              "Ch 8",
+              "5"
+            ],
+            [
+              "Q6",
+              "LSTM/GRU for demand forecasting; one-shot NAS",
+              "Ch 7, —",
+              "5"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "How to use this paper",
+          "text": "Sit it as a **timed mock (2 hours, 3 minutes per mark)** before you open the solutions. Q3 and Q4 are 20 of the 40 marks and are pure calculation: get those exactly right first. Theory parts ask for 1–2 sentences, so write two crisp sentences, not a page."
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Q1 · Short answers: capacity, initialisation, overfitting (5 marks)",
+      "tags": [
+        "Ch 5",
+        "Ch 10",
+        "Pre + post-mid"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Answer in 1–2 sentences each.\n\n(A) You train neural networks on 100×100 images to predict 5 classes. Network A is a single linear layer followed by a softmax output. Network B is a sequence of layers with dimensions 128, 512 and 32, followed by a softmax output. Both are trained with an identical procedure (batch size, learning rate, epochs) and **neither contains hidden activations**. What can you generally expect about the relative performance of A and B on the test data? [2M]\n\n(B) You train a network on a classification task and it converges to a final loss. Keeping everything else the same (learning rate, optimiser, epochs), is it possible to reach a lower loss by ONLY changing the network initialisation? [2M]\n\n(C) Four models are trained on a classification task; their training and validation loss curves over 10 epochs are plotted. Which model is overfitting? [1M]"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Model",
+            "Training loss",
+            "Validation loss"
+          ],
+          "rows": [
+            [
+              "DenseNet-121",
+              "0.63 → 0.575, falling",
+              "0.62 → 0.60, flat, stays close to training"
+            ],
+            [
+              "VGG19",
+              "0.65 → 0.47, falling steadily",
+              "0.62 → 0.61 until epoch 6, then **jumps to 0.68** and stays there"
+            ],
+            [
+              "InceptionV3",
+              "0.63 → 0.57, falling",
+              "about 0.60–0.62, flat, close to training"
+            ],
+            [
+              "EfficientNetV2",
+              "0.65 → 0.58, falling",
+              "0.60–0.63, one spike at epoch 8, back to 0.59"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Three one-liners: (A) that stacking **linear** layers adds no expressive power, (B) that the loss surface is non-convex so the starting point matters, (C) reading the overfitting signature off a loss plot."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "For each part: state the verdict in the first sentence, give the one reason in the second. Do not write more; the marks are for the verdict + the reason."
+        },
+        {
+          "label": "(A) Collapse the layers",
+          "text": "With no hidden activations, B computes W₄(W₃(W₂(W₁x + b₁) + b₂) + b₃) + b₄ = **W′x + b′**: a product of matrices is still one matrix.\nSo B is the **same family of functions** as A (one linear map into the softmax), just with many more parameters."
+        },
+        {
+          "label": "(A) Answer",
+          "text": "**Expect roughly the same test performance**: without non-linear activations B is also a linear classifier, so it cannot represent anything A cannot. If anything B may train slower or overfit slightly because it has far more parameters for the same function class."
+        },
+        {
+          "label": "(A) Note on the official key",
+          "text": "The official key says B will do better because it has \"more representational power\". That is only true when the hidden layers have activations; the question says they do not. Write the collapse argument above and, if you like, add one line: \"with ReLU between the layers, B would outperform A.\" That covers both readings."
+        },
+        {
+          "label": "(B) Answer",
+          "text": "**Yes.** The loss of a neural network is non-convex, so gradient descent ends in a local minimum (or flat region) that depends on where it starts; a different initialisation (e.g. a different seed, or He/Xavier scaling instead of a poor one) can converge to a lower minimum."
+        },
+        {
+          "label": "(C) Read the curves",
+          "text": "Overfitting = **training loss keeps falling while validation loss rises and the gap widens**.\nOnly VGG19 shows it: training 0.65 → 0.47, validation jumps from ≈ 0.61 to ≈ 0.68 after epoch 6. The other three have validation flat and close to training (EfficientNetV2's single spike at epoch 8 is noise, it comes straight back)."
+        },
+        {
+          "label": "(C) Answer",
+          "text": "**VGG19** is overfitting."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• (A): saying \"B is deeper so it is better\" without noticing \"no hidden activations\".\n• (B): answering \"no, the loss is fixed\". Gradient descent is not guaranteed to find the global minimum.\n• (C): picking EfficientNetV2 because of its one spike. A single spike is not a trend."
+        }
+      ],
+      "answer": "(A) About the same: with no activations B collapses to one linear map, the same as A. (B) Yes: the loss is non-convex, so the starting point decides which minimum you reach. (C) VGG19."
+    },
+    {
+      "title": "Q2 · Bird classifier pipeline; computational graphs (5 marks)",
+      "tags": [
+        "Ch 6",
+        "Ch 5",
+        "Pre-mid"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(A) A company asks you to build an application that predicts which kind of bird is shown in an image. Which kind of task is this? List and explain the individual steps you would follow to solve it with deep learning (end-to-end steps get full marks). [2M]\n\n(B) Draw the computational graph for each equation, clearly showing the inputs, the intermediate nodes (weighted sum, hidden functions) and the final output. [3M]\n\no = a(w · x + b)\n\no = f(x) = f( g₁(h₁(x), h₂(x)), g₂(h₂(x), h₃(x)) )"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "(A) Naming the task and writing a complete deep-learning pipeline; the marking scheme gives 0.5 each for task type, data, preprocessing, training + evaluation. (B) Turning a formula into a graph: one node per operation, arrows for the flow."
+        },
+        {
+          "label": "(A) Task",
+          "text": "**Supervised multi-class image classification** (input: an image; output: one of K bird species). [0.5]"
+        },
+        {
+          "label": "(A) Steps 1–2: data",
+          "text": "1. **Collect and label** a dataset of bird images per species; split into train / validation / test (e.g. 70/15/15). [0.5]\n2. **Preprocess and augment**: resize to the network's input size (e.g. 224×224×3), normalise pixels, augment with flips, crops, rotation, colour jitter. [0.5]"
+        },
+        {
+          "label": "(A) Steps 3–5: model and training",
+          "text": "3. **Transfer learning**: take a CNN pre-trained on ImageNet (e.g. ResNet-50), remove its 1000-class head and add a new FC layer with K softmax outputs. Freeze the backbone, train the head; then unfreeze the last blocks and fine-tune with a small learning rate.\n4. **Train** with categorical cross-entropy, backpropagation and an optimiser such as Adam; use early stopping on validation loss.\n5. **Evaluate** on the test set (accuracy, per-class precision/recall, confusion matrix), then deploy. [0.5]"
+        },
+        {
+          "label": "(B) Graph 1: o = a(w · x + b)",
+          "text": "Nodes and arrows, left to right:\n1. **Inputs** x₁, x₂, …, xₙ and **weights** w₁, w₂, …, wₙ (leaf nodes).\n2. One **× node** per pair: xᵢ, wᵢ → (wᵢxᵢ).\n3. One **Σ node**: all the wᵢxᵢ and the **bias node b** → z = Σ wᵢxᵢ + b.\n4. **Activation node a**: z → a(z).\n5. **Output** o = a(z).\n\n[0.5 for the weighted sum with the bias node, 0.5 for the activation node producing o]"
+        },
+        {
+          "label": "(B) Graph 2: nested functions",
+          "text": "Read the formula from the inside out. Arrows:\n- x → h₁, x → h₂, x → h₃ (x branches into three nodes)\n- h₁ → g₁, h₂ → g₁\n- h₂ → g₂, h₃ → g₂\n- g₁ → f, g₂ → f, then f → o\n\nDraw x on the left, h₁, h₂, h₃ in a column, g₁ and g₂ in the next column, f on the right. **h₂ is one node with two outgoing arrows** (to g₁ and to g₂).\n\n[0.5 each: x branching into h₁, h₂, h₃; h₁, h₂ → g₁; h₂, h₃ → g₂; g₁, g₂ → f → o]"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• (A): naming the model but no data split, no preprocessing, or no evaluation metric. Each is 0.5.\n• (B) graph 1: forgetting the bias node, or drawing the activation before the sum.\n• (B) graph 2: drawing h₂ twice instead of one node with two arrows, or connecting h₁ to g₂."
+        }
+      ],
+      "answer": "(A) Supervised multi-class image classification: collect + label + split → preprocess + augment → fine-tune a pre-trained CNN with a new K-way softmax head → train with cross-entropy and Adam → evaluate on the test set. (B) x·w products → Σ (+ b) → a → o; and x → h₁, h₂, h₃, with h₁, h₂ → g₁, h₂, h₃ → g₂, g₁, g₂ → f → o."
+    },
+    {
+      "title": "Q3 · PyTorch CNN: shapes, parameters, ReLU, BatchNorm (10 marks)",
+      "tags": [
+        "Ch 6",
+        "Ch 10",
+        "Pre-mid"
+      ],
+      "priority": "must",
+      "priorityWhy": "10 marks of pure calculation; the same template is pre-mid bank Q36–Q38 and Sourabh sir's P11",
+      "problem": [
+        {
+          "type": "p",
+          "text": "nn.Sequential(\n  nn.Conv2d(1, 5, kernel_size=3, stride=1, padding=1), nn.ReLU(),\n  nn.MaxPool2d(kernel_size=2, stride=2),\n  nn.Conv2d(5, 10, kernel_size=5, stride=1, padding=0), nn.ReLU(),\n  nn.MaxPool2d(kernel_size=2, stride=2),\n  nn.Conv2d(10, 20, kernel_size=2, stride=2, padding=0), nn.ReLU(),\n  nn.MaxPool2d(kernel_size=5, stride=2),\n  nn.Flatten(),\n  nn.Linear(2800, 6)\n)\n\nThe input is a grayscale image of size 192 × 256 × 1.\n\n(A) Compute the output size (H × W × D) after each conv and pooling layer. [3.5M]\n(B) Calculate the trainable weights and biases in each convolutional layer. [1.5M]\n(C) Verify that the flattened input to the FC layer matches the expected dimension. [1M]\n(D) Compute the trainable parameters in the FC (Linear) layer. [1M]\n(E) In 1–2 sentences, why is a CNN an adequate architecture for image classification? [1M]\n(F) Why is ReLU often preferred over sigmoid/tanh in modern CNNs? Two clear reasons. [1M]\n(G) If we add BatchNorm after Conv1 and Conv3 and Dropout (p = 0.5) before the FC layer, explain the role of each and how they affect training and generalisation. [1M]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The output-size formula used six times (with padding, stride 2 and an odd pooling kernel), the conv parameter formula, the FC parameter formula, and three one-line theory answers."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Write the formula once: out = ⌊(n + 2p − k)/s⌋ + 1, depth = number of filters (pooling keeps depth).\n2. Go layer by layer, height and width separately, in a table.\n3. Conv parameters = (k · k · C_in + 1) · C_out. FC = n_in · n_out + n_out.\n4. Theory: two sentences each."
+        },
+        {
+          "label": "Notation",
+          "text": "PyTorch's Conv2d(C_in, C_out, kernel_size = k, stride = s, padding = p). n is the input height or width, H × W × D is height × width × depth (channels)."
+        },
+        {
+          "label": "(A) Conv1: k 3, s 1, p 1, 5 filters",
+          "text": "H: (192 + 2·1 − 3)/1 + 1 = 191 + 1 = 192\nW: (256 + 2·1 − 3)/1 + 1 = 255 + 1 = 256\n→ **192 × 256 × 5** (\"same\" padding keeps the size)"
+        },
+        {
+          "label": "(A) MaxPool1: k 2, s 2",
+          "text": "H: (192 − 2)/2 + 1 = 95 + 1 = 96\nW: (256 − 2)/2 + 1 = 127 + 1 = 128\n→ **96 × 128 × 5**"
+        },
+        {
+          "label": "(A) Conv2: k 5, s 1, p 0, 10 filters",
+          "text": "H: (96 − 5)/1 + 1 = 92\nW: (128 − 5)/1 + 1 = 124\n→ **92 × 124 × 10**"
+        },
+        {
+          "label": "(A) MaxPool2: k 2, s 2",
+          "text": "H: (92 − 2)/2 + 1 = 46\nW: (124 − 2)/2 + 1 = 62\n→ **46 × 62 × 10**"
+        },
+        {
+          "label": "(A) Conv3: k 2, s 2, p 0, 20 filters",
+          "text": "H: (46 − 2)/2 + 1 = 22 + 1 = 23\nW: (62 − 2)/2 + 1 = 30 + 1 = 31\n→ **23 × 31 × 20**"
+        },
+        {
+          "label": "(A) MaxPool3: k 5, s 2",
+          "text": "H: ⌊(23 − 5)/2⌋ + 1 = 9 + 1 = 10\nW: ⌊(31 − 5)/2⌋ + 1 = 13 + 1 = 14\n→ **10 × 14 × 20**"
+        },
+        {
+          "label": "(A) Summary table",
+          "text": "| Layer | Output |\n| Conv1 | 192 × 256 × 5 |\n| MaxPool1 | 96 × 128 × 5 |\n| Conv2 | 92 × 124 × 10 |\n| MaxPool2 | 46 × 62 × 10 |\n| Conv3 | 23 × 31 × 20 |\n| MaxPool3 | 10 × 14 × 20 |"
+        },
+        {
+          "label": "(B) Conv parameters",
+          "text": "Conv1: weights 3 · 3 · 1 · 5 = 45, biases 5 → **50**\nConv2: weights 5 · 5 · 5 · 10 = 1,250, biases 10 → **1,260**\nConv3: weights 2 · 2 · 10 · 20 = 800, biases 20 → **820**\nAll conv layers together: 50 + 1,260 + 820 = 2,130. (ReLU and pooling: 0 parameters.)"
+        },
+        {
+          "label": "(C) Flatten check",
+          "text": "10 × 14 × 20 = 140 × 20 = **2,800** = the Linear layer's input size ✓"
+        },
+        {
+          "label": "(D) FC parameters",
+          "text": "Linear(2800 → 6): weights 2,800 × 6 = 16,800, biases 6 → **16,806**.\n(Whole network: 2,130 + 16,806 = 18,936; the FC layer holds 89% of it.)"
+        },
+        {
+          "label": "(E) Why a CNN",
+          "text": "Convolutions use **local receptive fields and weight sharing**, so a few thousand parameters detect the same pattern anywhere in the image (translation invariance), and stacked layers build a **hierarchy** from edges to textures to object parts, which is exactly the structure of images."
+        },
+        {
+          "label": "(F) Why ReLU",
+          "text": "1. **No saturation for z > 0**: its derivative is 1, so gradients do not vanish through many layers (sigmoid's derivative is at most 0.25).\n2. **Cheap and sparse**: max(0, z) needs no exponential, and negative inputs give exact zeros, which speeds training."
+        },
+        {
+          "label": "(G) BatchNorm and Dropout",
+          "text": "**BatchNorm** (after Conv1 and Conv3) normalises each channel's activations over the mini-batch, then scales and shifts with learned γ, β: training becomes more stable and faster and tolerates a higher learning rate.\n**Dropout (p = 0.5)** before the FC layer randomly zeroes half the 2,800 inputs on each training step, so the FC layer cannot rely on any single feature: it reduces overfitting. It is switched off at inference."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the floor in MaxPool3: (23 − 5)/2 = 9, not 9.5.\n• Using C_in = 1 for Conv2 or Conv3: the input depth is the previous layer's filter count (5, then 10).\n• Forgetting the biases (one per filter, one per FC output).\n• Giving pooling layers parameters. They have none."
+        },
+        {
+          "label": "More",
+          "text": "Method and similar problems: [Chapter 6 · CNN](#/sem1/aiml-zg511/ch06)."
+        }
+      ],
+      "answer": "192×256×5 → 96×128×5 → 92×124×10 → 46×62×10 → 23×31×20 → 10×14×20. Conv parameters 50, 1,260, 820. Flatten 2,800 ✓. FC 16,806."
+    },
+    {
+      "title": "Q4 · RNN encoder by hand; why LSTMs remember (10 marks)",
+      "tags": [
+        "Ch 7",
+        "Post-mid"
+      ],
+      "priority": "must",
+      "priorityWhy": "7 marks for one matrix-vector multiply per word; concluding bank Q12.1 and Sourabh sir's P21 are the same template",
+      "problem": [
+        {
+          "type": "p",
+          "text": "I) A simple RNN encoder has this configuration:\n• Word embeddings (2-dimensional): x_Deep = [[0], [1]], x_learning = [[1], [0]], x_works = [[−1], [−1]], x_⟨stop⟩ = [[1], [1]]\n• Input-to-hidden weights W_hx = [[0, −1], [2, 0], [1, 1]] (3 × 2)\n• Recurrent weights W_hh = I (identity), initial state h₀ = 0, all biases zero\n• Activation: ReLU, elementwise\n\nCompute the final hidden state h₄ for the input \"Deep learning works ⟨stop⟩\", showing:\n(A) the weighted sum at each time step [2M]; (B) the hidden state after ReLU at each step [3M]; (C) the final hidden state h₄ [2M].\n\nII) You are predicting the sentiment of a long (200+ words) movie review whose key sentiment is only near the end.\n(A) In 1–2 sentences, why would a vanilla RNN struggle, and how does it affect training? [1.5M]\n(B) In 1–2 sentences, which gating mechanism in an LSTM helps, and how does it preserve the critical information? [1.5M]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Unrolling an RNN by hand: the same W_hx and W_hh at every step, the previous state fed back in, and ReLU applied elementwise. Then two lines each on vanishing gradients and LSTM gates."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Write the update once: aₜ = W_hx xₜ + W_hh hₜ₋₁ (+ b = 0), hₜ = ReLU(aₜ).\n2. W_hh = I, so W_hh hₜ₋₁ is just hₜ₋₁.\n3. For each word: multiply W_hx by xₜ row by row, add hₜ₋₁, then zero the negatives."
+        },
+        {
+          "label": "Notation",
+          "text": "aₜ is the weighted sum (pre-activation) at step t, hₜ the hidden state. W_hx has 3 rows, so every aₜ and hₜ has 3 entries. Rows of W_hx: r₁ = (0, −1), r₂ = (2, 0), r₃ = (1, 1)."
+        },
+        {
+          "label": "(A) t = 1 · Deep",
+          "text": "x₁ = [[0], [1]]\nW_hx x₁: r₁·x₁ = 0·0 + (−1)·1 = −1; r₂·x₁ = 2·0 + 0·1 = 0; r₃·x₁ = 1·0 + 1·1 = 1\nW_hh h₀ = 0\na₁ = **[[−1], [0], [1]]**"
+        },
+        {
+          "label": "(B) h₁",
+          "text": "h₁ = ReLU([[−1], [0], [1]]) = **[[0], [0], [1]]**"
+        },
+        {
+          "label": "(A) t = 2 · learning",
+          "text": "x₂ = [[1], [0]]\nW_hx x₂: r₁·x₂ = 0; r₂·x₂ = 2; r₃·x₂ = 1 → [[0], [2], [1]]\n+ h₁ = [[0], [0], [1]]\na₂ = **[[0], [2], [2]]**"
+        },
+        {
+          "label": "(B) h₂",
+          "text": "h₂ = ReLU([[0], [2], [2]]) = **[[0], [2], [2]]**"
+        },
+        {
+          "label": "(A) t = 3 · works",
+          "text": "x₃ = [[−1], [−1]]\nW_hx x₃: r₁·x₃ = 0·(−1) + (−1)(−1) = 1; r₂·x₃ = 2·(−1) + 0 = −2; r₃·x₃ = −1 − 1 = −2 → [[1], [−2], [−2]]\n+ h₂ = [[0], [2], [2]]\na₃ = **[[1], [0], [0]]**"
+        },
+        {
+          "label": "(B) h₃",
+          "text": "h₃ = ReLU([[1], [0], [0]]) = **[[1], [0], [0]]**"
+        },
+        {
+          "label": "(A) t = 4 · ⟨stop⟩",
+          "text": "x₄ = [[1], [1]]\nW_hx x₄: r₁·x₄ = 0 − 1 = −1; r₂·x₄ = 2 + 0 = 2; r₃·x₄ = 1 + 1 = 2 → [[−1], [2], [2]]\n+ h₃ = [[1], [0], [0]]\na₄ = **[[0], [2], [2]]**"
+        },
+        {
+          "label": "(B) h₄",
+          "text": "h₄ = ReLU([[0], [2], [2]]) = **[[0], [2], [2]]**"
+        },
+        {
+          "label": "(C) Final hidden state",
+          "text": "| t | word | aₜ | hₜ |\n| 1 | Deep | (−1, 0, 1)ᵀ | (0, 0, 1)ᵀ |\n| 2 | learning | (0, 2, 2)ᵀ | (0, 2, 2)ᵀ |\n| 3 | works | (1, 0, 0)ᵀ | (1, 0, 0)ᵀ |\n| 4 | ⟨stop⟩ | (0, 2, 2)ᵀ | (0, 2, 2)ᵀ |\n\n**h₄ = [[0], [2], [2]]**: the encoder's summary of the whole sentence."
+        },
+        {
+          "label": "II (A) Vanilla RNN",
+          "text": "Backpropagation through time multiplies the gradient by W_hh and the activation derivative once per step, so over 200 steps it **vanishes (or explodes)**; the weights receive almost no learning signal linking the output to words far back, so long-range dependencies are not learned and training is slow or unstable. (Here the key words are near the end, so the bigger risk is that the early context is lost and the gradient through the long sequence is unstable.)"
+        },
+        {
+          "label": "II (B) LSTM gates",
+          "text": "The LSTM's **cell state** cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ is updated additively: the **forget gate** fₜ ≈ 1 keeps what matters with almost no shrinking, and the **input gate** iₜ writes the new sentiment information in, so the gradient flows along the cell state without vanishing and the late sentiment reaches the final prediction."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting to add hₜ₋₁ (W_hh = I does not mean \"ignore the past\").\n• Applying ReLU before adding hₜ₋₁: ReLU acts on the full sum aₜ.\n• Arithmetic in r₂·x₃ = 2·(−1) = −2, which is then cancelled by h₂'s 2 to give 0.\n• II(B): naming \"the gates\" without saying which one and how (forget gate keeps, input gate writes, additive cell state)."
+        },
+        {
+          "label": "More",
+          "text": "Method and similar problems: [Chapter 7 · RNN](#/sem1/aiml-zg511/ch07)."
+        }
+      ],
+      "answer": "a₁ = (−1, 0, 1), h₁ = (0, 0, 1); a₂ = h₂ = (0, 2, 2); a₃ = h₃ = (1, 0, 0); a₄ = (0, 2, 2), **h₄ = (0, 2, 2)ᵀ**. II: vanishing/exploding gradients over 200 steps; the LSTM's forget and input gates with the additive cell state keep the information."
+    },
+    {
+      "title": "Q5 · Self-attention with identity Q, K, V (5 marks)",
+      "tags": [
+        "Ch 8",
+        "Post-mid"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Three tokens have embeddings X₁ = [1, 0], X₂ = [0, 1], X₃ = [1, 1]. Assume the query, key and value matrices are the identity matrix.\n\n(A) Compute the raw attention scores between X₁ and all tokens (including itself). [2M]\n(B) Apply the softmax function to normalise these scores. [2M]\n(C) In one sentence, explain what self-attention achieves in this example. [1M]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Dot-product attention scores, a softmax with e, and the meaning of the weights. With identity Q, K, V every query, key and value is the embedding itself."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. q₁ = X₁, kⱼ = Xⱼ. 2. Score s₁ⱼ = q₁ · kⱼ. 3. Softmax: e^{s} / Σ e^{s}. 4. One sentence on similarity-based mixing."
+        },
+        {
+          "label": "(A) Raw scores",
+          "text": "s₁₁ = X₁ · X₁ = 1·1 + 0·0 = 1\ns₁₂ = X₁ · X₂ = 1·0 + 0·1 = 0\ns₁₃ = X₁ · X₃ = 1·1 + 0·1 = 1\n→ **[1, 0, 1]**"
+        },
+        {
+          "label": "(B) Softmax",
+          "text": "Numerators: e¹ = 2.7183, e⁰ = 1, e¹ = 2.7183\nSum: 2e + 1 = 6.4366\nα₁₁ = 2.7183 / 6.4366 = **0.4223**\nα₁₂ = 1 / 6.4366 = **0.1554**\nα₁₃ = 2.7183 / 6.4366 = **0.4223**\nCheck: 0.4223 + 0.1554 + 0.4223 = 1.0000 ✓"
+        },
+        {
+          "label": "Optional · the output vector",
+          "text": "Not asked, but it is the next line in a longer question: z₁ = Σ α₁ⱼ Vⱼ = 0.4223·[1, 0] + 0.1554·[0, 1] + 0.4223·[1, 1] = **[0.8446, 0.5777]**."
+        },
+        {
+          "label": "Optional · if the question had said \"scaled\"",
+          "text": "Scaled dot-product divides by √d_k = √2 first: scores [0.7071, 0, 0.7071] → weights ≈ [0.4011, 0.1978, 0.4011]. This question says \"raw\", so do not scale; state that you did not."
+        },
+        {
+          "label": "(C) One sentence",
+          "text": "Self-attention lets X₁ build a **content-weighted mix of all tokens**, giving the most weight to the tokens most similar to it (itself and X₃, 0.42 each) and little to the unrelated X₂ (0.16)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing e⁰ = 0 (it is 1).\n• Weights that do not sum to 1: always add them as a check.\n• Scaling by √d_k when the question asks for raw scores, without saying so."
+        },
+        {
+          "label": "More",
+          "text": "Method and similar problems: [Chapter 8 · Attention](#/sem1/aiml-zg511/ch08)."
+        }
+      ],
+      "answer": "Scores [1, 0, 1]; softmax [0.4223, 0.1554, 0.4223]; X₁ attends mostly to itself and X₃, the tokens similar to it."
+    },
+    {
+      "title": "Q6 · Demand forecasting model; one-shot NAS (5 marks)",
+      "tags": [
+        "Ch 7",
+        "Post-mid"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "I) A renewable-energy company wants to forecast the next 24 hours of electricity demand from hourly data (temperature, past demand, weather indicators). [3M]\n(A) Propose a deep-learning model (e.g. LSTM, CNN-LSTM, GRU) suitable for this task.\n(B) In 1–2 sentences, justify how the model handles multivariate inputs, temporal dependencies and noisy data.\n\nII) Your team is exploring Neural Architecture Search (NAS) but faces high computational cost. [2M]\n(A) In 1–2 sentences, how does one-shot NAS reduce this cost?\n(B) Mention one trade-off or challenge of this approach."
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Part I: choosing and justifying a sequence model for multivariate time series (1 mark for the model, 2 for the justification). Part II: one-shot NAS, which is **not in the course slides**: answer it in two lines from the idea of weight sharing, and spend your time elsewhere."
+        },
+        {
+          "label": "I (A) Model",
+          "text": "A **stacked LSTM (or GRU) encoder** over the last 7 days of hourly data (168 steps × 3+ features), optionally with a 1-D convolution in front (CNN-LSTM) to smooth local patterns, followed by a dense layer with **24 outputs**, one per hour ahead."
+        },
+        {
+          "label": "I (B) Justification",
+          "text": "• **Multivariate:** each time step's input is a vector [temperature, past demand, weather, …], so all features enter the gates together.\n• **Temporal dependencies:** the LSTM cell state, controlled by the forget and input gates, carries daily and weekly patterns across many steps without vanishing gradients.\n• **Noisy data:** the gates learn to down-weight spikes, the convolution front-end smooths noise, and dropout plus early stopping prevent fitting to it."
+        },
+        {
+          "label": "II (A) One-shot NAS",
+          "text": "Instead of training every candidate architecture from scratch, one-shot NAS trains **one large supernet once** that contains all candidates as sub-paths; each candidate is then evaluated by **reusing (sharing) the supernet's weights**, so search costs about one training run."
+        },
+        {
+          "label": "II (B) Trade-off",
+          "text": "The shared weights are a compromise across all sub-networks, so a candidate's score inside the supernet can be **biased**: the ranking may not match how each architecture performs when trained alone, and the supernet itself is memory-hungry."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• I: naming \"LSTM\" without covering all three things the question lists (multivariate, temporal, noisy).\n• I: a single output instead of 24 for a 24-hour forecast.\n• II: leaving it blank. Two sentences on \"train once, share weights\" and \"biased estimates\" take 2 minutes."
+        }
+      ],
+      "answer": "I: stacked LSTM/GRU (optionally CNN-LSTM) over a window of multivariate hourly vectors with a 24-unit output; gates handle long patterns, conv + dropout handle noise. II: one-shot NAS trains one supernet and shares its weights across candidates; trade-off: biased performance estimates."
+    }
+  ]
+}

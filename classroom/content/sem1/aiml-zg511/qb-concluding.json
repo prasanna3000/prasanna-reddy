@@ -1,0 +1,2250 @@
+{
+  "id": "qb-concluding",
+  "title": "Sham sir's question bank · Concluding session",
+  "subtitle": "Optimization & Regularization · RNN, LSTM, GRU & Attention · 64 questions with his solutions · Dr. Eht E Sham",
+  "lesson": [
+    {
+      "title": "How to use this bank",
+      "lead": "Prof. Eht E Sham's concluding-session bank, with his own solutions. He called the question bank the \"holy bible\" for EC-3: in the exam only the numbers change.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "§",
+            "Section",
+            "Questions",
+            "Chapter",
+            "End-sem topic"
+          ],
+          "rows": [
+            [
+              "1",
+              "SGD, mini-batch and batch GD",
+              "Q1.1–Q1.3",
+              "Ch 10",
+              "Optimization & Regularization"
+            ],
+            [
+              "2",
+              "Learning rate",
+              "Q2.1–Q2.3",
+              "Ch 10",
+              "Optimization & Regularization"
+            ],
+            [
+              "3",
+              "Momentum",
+              "Q3.1–Q3.3",
+              "Ch 10",
+              "Optimization & Regularization"
+            ],
+            [
+              "4",
+              "RMSProp",
+              "Q4.1–Q4.3",
+              "Ch 10",
+              "Optimization & Regularization"
+            ],
+            [
+              "5",
+              "Adam",
+              "Q5.1–Q5.3",
+              "Ch 10",
+              "Optimization & Regularization"
+            ],
+            [
+              "6",
+              "Weight initialization",
+              "Q6.1–Q6.3",
+              "Ch 10 (M11)",
+              "Optimization & Regularization"
+            ],
+            [
+              "7",
+              "L1 and L2 regularization",
+              "Q7.1–Q7.3",
+              "Ch 10 (M11)",
+              "Optimization & Regularization"
+            ],
+            [
+              "8",
+              "Weight decay",
+              "Q8.1–Q8.3",
+              "Ch 10 (M11)",
+              "Optimization & Regularization"
+            ],
+            [
+              "9",
+              "Batch normalization",
+              "Q9.1–Q9.3",
+              "Ch 10 (M11)",
+              "Optimization & Regularization"
+            ],
+            [
+              "10",
+              "Training loss and learning curves",
+              "Q10.1–Q10.3",
+              "Ch 10 (M11)",
+              "Optimization & Regularization"
+            ],
+            [
+              "11",
+              "Early stopping",
+              "Q11.1–Q11.3",
+              "Ch 10 (M11)",
+              "Optimization & Regularization"
+            ],
+            [
+              "12",
+              "RNN and BPTT",
+              "Q12.1–Q12.3",
+              "Ch 7",
+              "RNN, LSTM & GRU"
+            ],
+            [
+              "13",
+              "Vanishing and exploding gradients",
+              "Q13.1–Q13.6",
+              "Ch 7",
+              "RNN, LSTM & GRU"
+            ],
+            [
+              "14",
+              "LSTM",
+              "Q14.1–Q14.5",
+              "Ch 7",
+              "RNN, LSTM & GRU"
+            ],
+            [
+              "15",
+              "GRU",
+              "Q15.1–Q15.5",
+              "Ch 7",
+              "RNN, LSTM & GRU"
+            ],
+            [
+              "16",
+              "Attention mechanisms",
+              "Q16.1–Q16.7",
+              "Ch 8",
+              "Attention & Transformers"
+            ],
+            [
+              "17",
+              "Comparative analysis and theory",
+              "Q17.1–Q17.5",
+              "Ch 7–9",
+              "Mixed (open-book theory)"
+            ],
+            [
+              "",
+              "**Total**",
+              "**64**",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Every question is labelled with its type: **A** compute, **B** trace / table, **C** analyse, **D** theory (open book).",
+            "Learn the **method**, not the numbers: after a question, change one given value and redo it.",
+            "Conventions used throughout: η learning rate, g gradient, σ sigmoid, ⊙ element-wise product; ε ignored and biases zero unless stated. LSTM: cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ, hₜ = oₜ ⊙ tanh(cₜ). GRU: hₜ = (1 − zₜ) ⊙ hₜ₋₁ + zₜ ⊙ h̃ₜ, h̃ₜ = tanh(Wxₜ + U(rₜ ⊙ hₜ₋₁)).",
+            "This bank has **no Transformer section**. For Transformers use the *Transformer numerical case studies* PDF from the session folder and Sourabh sir's P30–P40."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Source",
+          "text": "Solutions are Sham sir's, from `DNN_Concluding_Combined_Question_Bank_Solutions.pdf` (26 Nov 2026), transcribed with his wording and numbers. Tables are rebuilt from his PDF; open the PDF if a value looks off."
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Q1.1 · One update of each variant",
+      "tags": [
+        "Sham sir Q1.1",
+        "Type A: Compute",
+        "§1 SGD / mini-batch / batch",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A model ŷ = wx (no bias) is trained on three points (x, y) = (1, 2), (2, 3), (3, 5) with squared error ℓᵢ = (wxᵢ − yᵢ)², starting from w₀ = 0 with η = 0.05.\n(a) Batch GD: take one step using the mean gradient (1/3) Σᵢ 2(wxᵢ − yᵢ)xᵢ.\n(b) SGD: run one epoch, visiting the points in the given order.\n(c) Mini-batch GD with B = 2: first batch = points 1 and 2, second batch = point 3.\n(d) The least-squares optimum is w* = Σxᵢyᵢ / Σxᵢ². Compute it and comment on which variant got closest after one epoch."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Batch GD",
+          "text": "Gradients at w = 0: −4, −12, −30; mean = −15.33.\nw₁ = 0 + 0.05(15.33) = **0.767**."
+        },
+        {
+          "label": "(b) SGD, one epoch",
+          "text": "| Point | g | w after |\n| (1, 2) | 2(0 − 2)(1) = −4 | 0.200 |\n| (2, 3) | 2(0.4 − 3)(2) = −10.4 | 0.720 |\n| (3, 5) | 2(2.16 − 5)(3) = −17.04 | **1.572** |"
+        },
+        {
+          "label": "(c) Mini-batch, B = 2",
+          "text": "Batch 1: g = (−4 − 12)/2 = −8, w = 0.4.\nBatch 2: g = 2(1.2 − 5)(3) = −22.8, w = **1.54**."
+        },
+        {
+          "label": "(d) Optimum and comparison",
+          "text": "w* = (2 + 6 + 15)/(1 + 4 + 9) = 23/14 = **1.643**.\nPer epoch, SGD made 3 updates, mini-batch 2 and batch GD only 1, so SGD is closest (1.572), then mini-batch (1.54), then batch (0.767). More updates per epoch means faster early progress, at the price of noisier steps."
+        }
+      ],
+      "answer": "Batch 0.767; SGD 1.572; mini-batch 1.54; w* = 1.643, SGD closest."
+    },
+    {
+      "title": "Q1.2 · Counting updates and gradient noise",
+      "tags": [
+        "Sham sir Q1.2",
+        "Type B: Trace / Table",
+        "§1 SGD / mini-batch / batch",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A dataset has N = 50,000 examples and is trained for 10 epochs.\n(a) Fill in the number of parameter updates for B = 1, B = 250 and B = 50,000.\n(b) The standard deviation of a mini-batch gradient scales as σ/√B. By what factor is the noise reduced when going from B = 1 to B = 250?\n(c) With the linear scaling rule, η = 0.1 works for B = 250. What η would you start with for B = 500?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Updates",
+          "text": "| B | Updates per epoch | Updates in 10 epochs |\n| 1 (SGD) | 50,000 | 500,000 |\n| 250 (mini-batch) | 200 | 2,000 |\n| 50,000 (batch) | 1 | 10 |"
+        },
+        {
+          "label": "(b) Noise",
+          "text": "√250 = **15.8** times less noise."
+        },
+        {
+          "label": "(c) Linear scaling",
+          "text": "Doubling B halves the gradient variance, so the step can double: **η = 0.2** (usually with a short warm-up)."
+        }
+      ]
+    },
+    {
+      "title": "Q1.3 · Which variant fits the situation?",
+      "tags": [
+        "Sham sir Q1.3",
+        "Type C: Analyse",
+        "§1 SGD / mini-batch / batch",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For each statement, name the variant (SGD with B = 1, mini-batch, or full batch) and justify it in one line.\n(a) The loss curve is perfectly smooth and decreases every iteration, but each iteration needs all 1.2 million images in memory.\n(b) The loss jumps around a lot; the noise sometimes helps the model escape a sharp minimum.\n(c) It uses GPU parallelism well and is the default in practice."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "**Full batch**: it uses the exact gradient, so it is smooth, but its memory and compute cost per step is O(N)."
+        },
+        {
+          "label": "(b)",
+          "text": "**SGD (B = 1)**: one-sample gradients have high variance, which also acts as a regulariser."
+        },
+        {
+          "label": "(c)",
+          "text": "**Mini-batch** (e.g. B = 32–512): the vectorised matrix operations fill the GPU, and the gradient noise is moderate."
+        }
+      ]
+    },
+    {
+      "title": "Q2.1 · Constant learning rate on a non-quadratic loss",
+      "tags": [
+        "Sham sir Q2.1",
+        "Type A: Compute",
+        "§2 Learning rate",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A single-weight logistic model sees one positive example with input 1, so its loss is L(w) = ln(1 + e^(−w)) with gradient ∇L = −σ(−w), starting from w₀ = 0.\n(a) Run three GD steps with η = 1, recording g, w and L after each step.\n(b) Repeat with η = 4.\n(c) Why do the steps shrink even though η is constant, and what does that suggest about the learning rate on such losses?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a), (b) Trace",
+          "text": "L(0) = ln 2 = 0.693.\n| t | η = 1: gₜ | wₜ | L(wₜ) | η = 4: gₜ | wₜ | L(wₜ) |\n| 1 | −0.500 | 0.500 | 0.474 | −0.500 | 2.000 | 0.127 |\n| 2 | −0.378 | 0.878 | 0.348 | −0.119 | 2.477 | 0.081 |\n| 3 | −0.294 | 1.171 | 0.270 | −0.078 | 2.787 | 0.060 |\n(gₜ is the gradient at wₜ₋₁.)"
+        },
+        {
+          "label": "(c) Why the steps shrink",
+          "text": "The logistic loss flattens as w grows, so |∇L| = σ(−w) → 0: each step η|g| gets smaller even with constant η. Unlike a quadratic, there is no single curvature, and the largest curvature is at w = 0 (L″(0) = 0.25, so any η < 8 is safe there). A larger η (4) makes far more progress here, which is why tuned or adaptive learning rates beat a timid fixed value on flat regions."
+        }
+      ]
+    },
+    {
+      "title": "Q2.2 · Learning-rate schedules",
+      "tags": [
+        "Sham sir Q2.2",
+        "Type B: Trace / Table",
+        "§2 Learning rate",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The base rate is η₀ = 0.1, and training runs for T = 100 epochs. Compute η at the stated epoch for:\n(a) Step decay, halving every 10 epochs, at epoch 25.\n(b) Exponential decay η₀e^(−0.05t) at t = 20.\n(c) Cosine annealing ηₜ = ½η₀(1 + cos(πt/T)) at t = 50 and t = 75.\n(d) Linear warm-up from 0 to η₀ over 5 epochs: the rate at epochs 1 and 3."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Step decay",
+          "text": "Two halvings (at epochs 10 and 20): 0.1 × 0.5² = **0.025**."
+        },
+        {
+          "label": "(b) Exponential",
+          "text": "0.1e^(−1) = **0.0368**."
+        },
+        {
+          "label": "(c) Cosine",
+          "text": "t = 50: ½(0.1)(1 + 0) = **0.05**; t = 75: ½(0.1)(1 − 0.7071) = **0.0146**."
+        },
+        {
+          "label": "(d) Warm-up",
+          "text": "η = η₀t/5: epoch 1 gives **0.02**, epoch 3 gives **0.06**. Warm-up avoids large, unstable steps while Adam's moments or the BatchNorm statistics are still unreliable."
+        }
+      ]
+    },
+    {
+      "title": "Q2.3 · Reading a learning-rate range test",
+      "tags": [
+        "Sham sir Q2.3",
+        "Type C: Analyse",
+        "§2 Learning rate",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The learning rate is increased over one short run, and the loss is recorded. (a) Where is the loss falling fastest, and where does training diverge? (b) Which η would you choose, and why not 10⁻¹, which has the lowest loss?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "η",
+            "10⁻⁵",
+            "10⁻⁴",
+            "10⁻³",
+            "10⁻²",
+            "10⁻¹",
+            "1"
+          ],
+          "rows": [
+            [
+              "Loss",
+              "2.30",
+              "2.29",
+              "2.10",
+              "1.40",
+              "1.05",
+              "3.90"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "The steepest drop is between 10⁻³ and 10⁻² (a fall of 0.70). The loss explodes at η = 1."
+        },
+        {
+          "label": "(b)",
+          "text": "Choose roughly **10⁻² to 3 × 10⁻²**, about a tenth of the rate at the minimum. At 10⁻¹ the run is already close to the edge of divergence: it lies within one decade of η = 1, and a full-length run with noisier batches would be unstable there. 10⁻⁵ and 10⁻⁴ are far too slow (the loss barely moves from ln 10 = 2.30)."
+        }
+      ]
+    },
+    {
+      "title": "Q3.1 · Terminal velocity under a constant gradient",
+      "tags": [
+        "Sham sir Q3.1",
+        "Type A: Compute",
+        "§3 Momentum",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A parameter sees a constant gradient g = 0.5. Momentum is vₜ = βvₜ₋₁ + gₜ and w ← w − ηvₜ, with η = 0.01, β = 0.9 and v₀ = 0.\n(a) Compute v₁, …, v₅ and the step sizes ηvₜ.\n(b) What is the limiting step size, and how does it compare with plain SGD? What happens with β = 0.99?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "| t | 1 | 2 | 3 | 4 | 5 |\n| vₜ | 0.500 | 0.950 | 1.355 | 1.720 | 2.048 |\n| ηvₜ | 0.0050 | 0.0095 | 0.0136 | 0.0172 | 0.0205 |"
+        },
+        {
+          "label": "(b)",
+          "text": "v∞ = g/(1 − β) = 5, so the step tends to **0.05**, i.e. 10× the SGD step of 0.005. With β = 0.99 the amplification is 1/(1 − 0.99) = **100×**. Momentum speeds up consistent directions; in practice η is reduced when β is raised."
+        }
+      ]
+    },
+    {
+      "title": "Q3.2 · Momentum as a weighted sum of past gradients",
+      "tags": [
+        "Sham sir Q3.2",
+        "Type B: Trace / Table",
+        "§3 Momentum",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A weight receives the noisy gradient sequence g₁, …, g₄ = 2, 1, −1, 3. Use vₜ = βvₜ₋₁ + gₜ with β = 0.9, v₀ = 0 and η = 0.1.\n(a) Fill in v₁, …, v₄.\n(b) Write v₄ as a weighted sum of g₁, …, g₄ and give each weight.\n(c) Compare the total displacement η Σₜ vₜ with SGD's η Σₜ gₜ.\n(d) Repeat (a) for the \"EMA\" form vₜ = βvₜ₋₁ + (1 − β)gₜ used by some libraries. How must η change to make the two forms equivalent?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "v = **2.0, 2.8, 1.52, 4.368**."
+        },
+        {
+          "label": "(b)",
+          "text": "v₄ = 0.729g₁ + 0.81g₂ + 0.9g₃ + 1·g₄ = 1.458 + 0.81 − 0.9 + 3 = 4.368. Older gradients are discounted by βᵏ."
+        },
+        {
+          "label": "(c)",
+          "text": "Momentum moves 0.1(2 + 2.8 + 1.52 + 4.368) = **1.069**, SGD moves 0.1(2 + 1 − 1 + 3) = **0.5**: the negative gradient at t = 3 barely slows the momentum."
+        },
+        {
+          "label": "(d)",
+          "text": "v = 0.2, 0.28, 0.152, 0.4368, exactly (1 − β) = 0.1 times the first form. Using **η/(1 − β) = 1.0** with the EMA form gives the same updates. This matters when copying a learning rate between frameworks."
+        }
+      ]
+    },
+    {
+      "title": "Q3.3 · Oscillation damping; tuning β",
+      "tags": [
+        "Sham sir Q3.3",
+        "Type C: Analyse",
+        "§3 Momentum",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) A weight sits in a narrow valley, so its gradient alternates +1, −1, +1, −1, …. With vₜ = 0.9vₜ₋₁ + gₜ, v₀ = 0, compute v₁, …, v₆ and the limiting magnitude of v. Compare it with the limit 1/(1 − β) = 10 for a constant gradient.\n(b) A model trains well with β = 0.9, η = 0.01. A colleague raises β to 0.99 for smoother updates. What η keeps the same effective step size in a consistent direction?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "v = 1, −0.1, 0.91, −0.181, 0.837, −0.247. The oscillation settles to ±1/(1 + β) = **±0.526**. So momentum shrinks the zig-zag direction by about half (0.526) while it amplifies a consistent direction 10×: the ratio is 10/0.526 = 19. This is why momentum moves along the valley floor rather than across it."
+        },
+        {
+          "label": "(b)",
+          "text": "The effective step is η/(1 − β): 0.01/0.1 = 0.1. Keeping it gives **η = 0.1(1 − 0.99) = 0.001**. Raising β without lowering η makes the steps 10× larger and often causes divergence."
+        }
+      ]
+    },
+    {
+      "title": "Q4.1 · The role of ε when gradients are tiny",
+      "tags": [
+        "Sham sir Q4.1",
+        "Type A: Compute",
+        "§4 RMSProp",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "RMSProp uses vₜ = ρvₜ₋₁ + (1 − ρ)gₜ² and Δw = −η gₜ/(√vₜ + ε), with ρ = 0.9, η = 0.01 and v₀ = 0. A rarely active weight has first gradient g₁ = 10⁻⁴. Compute v₁ and the step size for ε = 10⁻⁸, 10⁻⁶, 10⁻⁴. What does a large ε do?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "v₁",
+          "text": "v₁ = 0.1 × 10⁻⁸ = 10⁻⁹, so √v₁ = 3.16 × 10⁻⁵."
+        },
+        {
+          "label": "Step sizes",
+          "text": "| ε | √v₁ + ε | abs(Δw) |\n| 10⁻⁸ | 3.163 × 10⁻⁵ | 0.0316 |\n| 10⁻⁶ | 3.262 × 10⁻⁵ | 0.0307 |\n| 10⁻⁴ | 1.316 × 10⁻⁴ | 0.0076 |"
+        },
+        {
+          "label": "What a large ε does",
+          "text": "A small ε only prevents division by zero, and the tiny gradient still gets a full-size step. When ε is comparable to √v, it caps the amplification, so the optimiser behaves more like SGD with momentum for small-gradient weights. ε is therefore a real hyperparameter (e.g. 10⁻⁶ to 10⁻³ is sometimes used for stability), not just a numerical safeguard."
+        }
+      ]
+    },
+    {
+      "title": "Q4.2 · Tracing RMSProp on a changing gradient",
+      "tags": [
+        "Sham sir Q4.2",
+        "Type B: Trace / Table",
+        "§4 RMSProp",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "With the same settings (ρ = 0.9, η = 0.01, v₀ = 0), one parameter sees gradients 4, 4, 0.5. Fill in vₜ and Δwₜ."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Trace",
+          "text": "| t | gₜ | vₜ | abs(Δwₜ) = 0.01gₜ/√vₜ |\n| 1 | 4 | 0.1(16) = 1.600 | 0.0316 |\n| 2 | 4 | 0.9(1.6) + 1.6 = 3.040 | 0.0229 |\n| 3 | 0.5 | 0.9(3.04) + 0.025 = 2.761 | 0.0030 |"
+        },
+        {
+          "label": "Comment",
+          "text": "vₜ remembers the large past gradients, so when the gradient suddenly drops to 0.5 the step becomes small (0.003). The running average adapts with a memory of about 1/(1 − ρ) = 10 steps."
+        }
+      ]
+    },
+    {
+      "title": "Q4.3 · Recovery after a gradient spike",
+      "tags": [
+        "Sham sir Q4.3",
+        "Type C: Analyse",
+        "§4 RMSProp",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A weight has had a steady gradient g = 0.1 for a long time, so v = 0.01 and its RMSProp step is η = 0.01 (ρ = 0.9). At step t a corrupted mini-batch gives g = 5, after which g = 0.1 again.\n(a) Compute v and the step at the spike and at the next step.\n(b) How many steps until v is back below 0.02 (i.e. the step is within about 0.7× of normal)?\n(c) How do the answers change for ρ = 0.99? What does this suggest?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Spike: v = 0.9(0.01) + 0.1(25) = 2.509; step = 0.01 × 5/1.584 = **0.0316**, so the spike is moderated (SGD would step 0.05). Next step: v = 2.259; step = 0.01 × 0.1/1.503 = **0.00067**, i.e. 15× smaller than normal."
+        },
+        {
+          "label": "(b)",
+          "text": "v ≈ 2.5(0.9)ᵏ + 0.01 ≤ 0.02 gives 0.9ᵏ ≤ 0.004, so **k = 53 steps**."
+        },
+        {
+          "label": "(c)",
+          "text": "With ρ = 0.99: spike step = 0.01 × 5/√0.2599 = **0.098** (the spike is moderated much less, because v grows slowly) and recovery takes about **321 steps**. One outlier can therefore freeze a weight for hundreds of steps. Gradient clipping before the optimiser, or a shorter memory, limits the damage."
+        }
+      ]
+    },
+    {
+      "title": "Q5.1 · How long is bias correction needed?",
+      "tags": [
+        "Sham sir Q5.1",
+        "Type A: Compute",
+        "§5 Adam",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For Adam with β₁ = 0.9 and β₂ = 0.999, compute the correction denominators 1 − β₁ᵗ and 1 − β₂ᵗ at t = 1, 10, 50, 100, 1000. After how many steps can each correction be ignored (denominator > 0.99)? Which moment needs correction for longer, and why?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Table",
+          "text": "| t | 1 | 10 | 50 | 100 | 1000 |\n| 1 − 0.9ᵗ | 0.100 | 0.651 | 0.995 | 1.000 | 1.000 |\n| 1 − 0.999ᵗ | 0.001 | 0.010 | 0.049 | 0.095 | 0.632 |"
+        },
+        {
+          "label": "When to ignore",
+          "text": "1 − 0.9ᵗ > 0.99 needs t > ln 0.01/ln 0.9 ≈ **44 steps**. 1 − 0.999ᵗ > 0.99 needs t > ln 0.01/ln 0.999 ≈ **4603 steps**."
+        },
+        {
+          "label": "Why",
+          "text": "The second moment has a memory of about 1000 steps, so it stays biased towards its initial 0 for thousands of steps. Without correction, √v would be underestimated and the steps inflated throughout the early part of training."
+        }
+      ]
+    },
+    {
+      "title": "Q5.2 · Three steps of Adam",
+      "tags": [
+        "Sham sir Q5.2",
+        "Type B: Trace / Table",
+        "§5 Adam",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "One parameter starts at w₀ = 0 with gradients 0.2, −0.1, 0.3, η = 0.001, β₁ = 0.9, β₂ = 0.999. Fill in the table (mₜ, vₜ, m̂ₜ, v̂ₜ, wₜ)."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Table",
+          "text": "| t | gₜ | mₜ | vₜ | m̂ₜ | v̂ₜ | wₜ |\n| 1 | 0.2 | 0.0200 | 4.00 × 10⁻⁵ | 0.2000 | 0.0400 | −0.00100 |\n| 2 | −0.1 | 0.0080 | 5.00 × 10⁻⁵ | 0.0421 | 0.0250 | −0.00127 |\n| 3 | 0.3 | 0.0372 | 1.40 × 10⁻⁴ | 0.1373 | 0.0467 | −0.00190 |"
+        },
+        {
+          "label": "Steps",
+          "text": "Δw₁ = 0.001(0.2/0.2) = 0.00100; Δw₂ = 0.001(0.0421/0.1581) = 0.00027; Δw₃ = 0.001(0.1373/0.2161) = 0.00064. The sign flip at step 2 is damped by momentum: the step stays in the positive-gradient direction but is much smaller."
+        }
+      ]
+    },
+    {
+      "title": "Q5.3 · Adam on a sparse gradient",
+      "tags": [
+        "Sham sir Q5.3",
+        "Type C: Analyse",
+        "§5 Adam",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "An embedding row for a rare word receives a gradient only once: g₁ = 1, then gₜ = 0 for t ≥ 2. Use Adam with η = 0.001, β₁ = 0.9, β₂ = 0.999.\n(a) Fill in mₜ, m̂ₜ, v̂ₜ and the step size for t = 1, …, 4.\n(b) SGD with η = 0.001 moves this weight by 0.001 in total. Adam's steps sum to about 0.006 over 200 steps. Explain why."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "| t | mₜ | m̂ₜ | v̂ₜ | η m̂ₜ/√v̂ₜ |\n| 1 | 0.1000 | 1.000 | 1.000 | 0.00100 |\n| 2 | 0.0900 | 0.474 | 0.500 | 0.00067 |\n| 3 | 0.0810 | 0.299 | 0.333 | 0.00052 |\n| 4 | 0.0729 | 0.212 | 0.250 | 0.00042 |"
+        },
+        {
+          "label": "(b)",
+          "text": "The first moment keeps the old gradient alive (m decays only by 0.9 per step), and v̂ decays even more slowly, so Adam keeps moving the weight for many steps after the gradient has vanished. In total it moves about **6× further than SGD**. This is why sparse variants (e.g. lazy or sparse Adam) update only the rows that actually received a gradient."
+        }
+      ]
+    },
+    {
+      "title": "Q6.1 · Initialising a convolution layer",
+      "tags": [
+        "Sham sir Q6.1",
+        "Type A: Compute",
+        "§6 Weight initialization",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A 3 × 3 convolution maps 64 input channels to 128 output channels. For convolutions, fan-in = k²C_in and fan-out = k²C_out.\n(a) Compute the fan-in, the fan-out and the number of weights.\n(b) Compute the He normal std √(2/fan-in), the Xavier normal std √(2/(fan-in + fan-out)) and the LeCun std √(1/fan-in) (used with SELU).\n(c) Which would you use for a ReLU CNN, and why not the other two?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Fan-in = 9 × 64 = **576**, fan-out = 9 × 128 = **1152**, weights = 576 × 128 = **73,728**."
+        },
+        {
+          "label": "(b)",
+          "text": "He: √(2/576) = **0.0589**; Xavier: √(2/1728) = **0.0340**; LeCun: √(1/576) = **0.0417**."
+        },
+        {
+          "label": "(c)",
+          "text": "**He.** Xavier's std is 0.58× He's, so the variance is 0.33× per layer, and with ReLU's halving it shrinks quickly with depth. LeCun keeps the variance for linear or SELU units but not after ReLU's halving."
+        }
+      ]
+    },
+    {
+      "title": "Q6.2 · Variance through a deep linear stack",
+      "tags": [
+        "Sham sir Q6.2",
+        "Type B: Trace / Table",
+        "§6 Weight initialization",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "An 8-layer linear network has 64 units per layer, unit-variance inputs, and i.i.d. zero-mean weights with std σ, so each layer multiplies the variance by nσ². Fill in the table for σ = 0.25, 0.1, 0.125."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Table",
+          "text": "| σ | Gain 64σ² | Variance after 8 layers | Effect |\n| 0.25 | 4.00 | 4⁸ = 65,536 | explodes |\n| 0.10 | 0.64 | 0.64⁸ = 0.028 | vanishes |\n| 0.125 = 1/√64 | 1.00 | 1.00 | preserved |"
+        },
+        {
+          "label": "Comment",
+          "text": "Gradients flowing backwards are multiplied by the same factor per layer, so they explode or vanish in the same way."
+        }
+      ]
+    },
+    {
+      "title": "Q6.3 · Residual-network init; output bias",
+      "tags": [
+        "Sham sir Q6.3",
+        "Type C: Analyse",
+        "§6 Weight initialization",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) A residual network has 10 blocks, x_{l+1} = x_l + F(x_l), where each branch F is initialised so that Var(F(x)) = Var(x) and is independent of x. Starting from unit variance, compute the output variance after 10 blocks for: (i) this standard initialization; (ii) branches scaled by 1/√L (L = 10); (iii) the last BatchNorm γ of each branch initialised to 0.\n(b) A binary classifier has 5% positives. Find the output bias b that makes σ(b) = 0.05, and compare the initial BCE with b = 0 against this b."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "(i) Each block doubles the variance: 2¹⁰ = **1024**. (ii) Each block multiplies it by (1 + 1/10): 1.1¹⁰ = **2.59**. (iii) F ≡ 0 at the start, so every block is the identity and the variance stays **1**. Options (ii) and (iii) (Fixup-style and \"zero-γ\") let very deep residual networks train without warm-up tricks; the branches then grow as they learn."
+        },
+        {
+          "label": "(b)",
+          "text": "b = ln(0.05/0.95) = **−2.944**. With b = 0: loss = −ln 0.5 = 0.693; with the prior bias: −(0.05 ln 0.05 + 0.95 ln 0.95) = **0.199**. The network no longer spends its first epochs learning the class ratio."
+        }
+      ]
+    },
+    {
+      "title": "Q7.1 · Ridge shrinkage in closed form",
+      "tags": [
+        "Sham sir Q7.1",
+        "Type A: Compute",
+        "§7 L1 and L2",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For ŷ = wx with data x = [1, 2, 4], y = [2, 3, 7] and objective Σ(yᵢ − wxᵢ)² + λw², the minimiser is w = Σxᵢyᵢ/(Σxᵢ² + λ). Compute w for λ = 0, 7, 21."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Sums",
+          "text": "Σxy = 2 + 6 + 28 = 36 and Σx² = 21."
+        },
+        {
+          "label": "Table",
+          "text": "| λ | w |\n| 0 | 36/21 = 1.714 |\n| 7 | 36/28 = 1.286 |\n| 21 | 36/42 = 0.857 |"
+        },
+        {
+          "label": "Comment",
+          "text": "L2 shrinks the weight smoothly; at λ = Σx² it is exactly halved. It never reaches 0 for finite λ."
+        }
+      ]
+    },
+    {
+      "title": "Q7.2 · Lasso, ridge and elastic net in closed form",
+      "tags": [
+        "Sham sir Q7.2",
+        "Type B: Trace / Table",
+        "§7 L1 and L2",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For a single weight whose unregularised optimum is a, minimising ½(w − a)² + λ₁|w| + (λ₂/2)w² gives w = sign(a) max(|a| − λ₁, 0)/(1 + λ₂). Three weights have a = [2.0, 0.3, −0.8]. Fill in the table for ridge (λ₁ = 0, λ₂ = 1), lasso (λ₁ = 0.5, λ₂ = 0) and elastic net (λ₁ = 0.5, λ₂ = 1), and comment."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Table",
+          "text": "| | Ridge | Lasso | Elastic net |\n| a = 2.0 | 1.00 | 1.50 | 0.75 |\n| a = 0.3 | 0.15 | 0 | 0 |\n| a = −0.8 | −0.40 | −0.30 | −0.15 |"
+        },
+        {
+          "label": "Comment",
+          "text": "Ridge divides every weight by 2 (proportional shrinkage, no zeros). Lasso subtracts 0.5 from each magnitude, so the small weight is removed (sparsity) while large weights are shifted. Elastic net does both: it selects features like lasso and shrinks the survivors like ridge, which is more stable when features are correlated."
+        }
+      ]
+    },
+    {
+      "title": "Q7.3 · Choosing a model with the penalised loss",
+      "tags": [
+        "Sham sir Q7.3",
+        "Type C: Analyse",
+        "§7 L1 and L2",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Two trained models are compared with J = L_data + (λ/2)‖w‖², λ = 0.005. Which model does J prefer? Which would be preferred without regularization, and which is likely to generalise better?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Model",
+            "L_data",
+            "‖w‖²"
+          ],
+          "rows": [
+            [
+              "A",
+              "0.30",
+              "40"
+            ],
+            [
+              "B",
+              "0.35",
+              "10"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "J for each",
+          "text": "J_A = 0.30 + 0.0025(40) = 0.400 and J_B = 0.35 + 0.0025(10) = 0.375, so **J prefers B**."
+        },
+        {
+          "label": "Without the penalty",
+          "text": "A wins (0.30 < 0.35). B fits slightly worse but has much smaller weights, i.e. a smoother function, and is usually the better generaliser. Confirm this on validation data."
+        }
+      ]
+    },
+    {
+      "title": "Q8.1 · Half-life of an unused weight",
+      "tags": [
+        "Sham sir Q8.1",
+        "Type A: Compute",
+        "§8 Weight decay",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "With SGD, η = 0.05 and decay coefficient λ = 0.002, each step multiplies a weight with zero data gradient by (1 − ηλ). (a) What is the factor per step? (b) After how many steps is the weight halved? (c) What fraction remains after 10,000 steps?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "1 − 0.0001 = **0.9999**."
+        },
+        {
+          "label": "(b)",
+          "text": "n = ln 2/(−ln 0.9999) ≈ **6931 steps**."
+        },
+        {
+          "label": "(c)",
+          "text": "0.9999¹⁰⁰⁰⁰ ≈ e⁻¹ = **0.368**."
+        }
+      ]
+    },
+    {
+      "title": "Q8.2 · Adam + L2 versus AdamW (one step)",
+      "tags": [
+        "Sham sir Q8.2",
+        "Type B: Trace / Table",
+        "§8 Weight decay",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A weight w = 1.0 has zero data gradient, with η = 0.001 and λ = 0.01. (a) Adam + L2: the penalty gradient λw is fed into Adam; compute w₁, using the fact that Adam's first step is η sign(g). (b) AdamW: w ← w − ηλw, separately from Adam. Compute w₁. (c) Explain the difference."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "g = 0.01, so the Adam step is 0.001 and **w₁ = 0.999**."
+        },
+        {
+          "label": "(b)",
+          "text": "w₁ = 1 − 0.001(0.01)(1) = **0.99999**."
+        },
+        {
+          "label": "(c)",
+          "text": "Inside Adam, the L2 gradient is divided by √v̂. For weights with small data gradients, the penalty is therefore normalised to a full step of size η (100× larger here), while for weights with large gradients it is almost cancelled. The effective decay depends on the gradient history, not on λ. AdamW decouples the decay, so every weight shrinks by the same factor (1 − ηλ), which is why it regularises more predictably."
+        }
+      ]
+    },
+    {
+      "title": "Q8.3 · Connecting L2 and weight decay in SGD",
+      "tags": [
+        "Sham sir Q8.3",
+        "Type C: Analyse",
+        "§8 Weight decay",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) Show that SGD on L + (λ/2)‖w‖² is the same as multiplying w by (1 − ηλ) before the data step. (b) A practitioner observes a decay factor of 0.995 per step with η = 0.1. What is λ? (c) If η is halved but λ is kept, what is the new factor?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "w ← w − η(∇L + λw) = **(1 − ηλ)w − η∇L**."
+        },
+        {
+          "label": "(b)",
+          "text": "ηλ = 0.005, so **λ = 0.05**."
+        },
+        {
+          "label": "(c)",
+          "text": "1 − 0.05(0.05) = **0.9975**: with coupled L2, lowering η also weakens the decay, which you must account for when tuning schedules."
+        }
+      ]
+    },
+    {
+      "title": "Q9.1 · BatchNorm on a convolutional feature map",
+      "tags": [
+        "Sham sir Q9.1",
+        "Type A: Compute",
+        "§9 Batch normalization",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A batch of two images produces one channel of 2 × 2 feature maps: image 1 = [[1, 3], [5, 7]], image 2 = [[2, 2], [6, 6]].\n(a) In a CNN, BatchNorm computes one mean and variance per channel over all N × H × W values. Compute them and the normalised maps (γ = 1, β = 0).\n(b) InstanceNorm instead normalises each image separately. Compute the per-image statistics and normalised maps.\n(c) When is the difference important?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) BatchNorm",
+          "text": "Eight values: mean = 32/8 = **4**; variance = (9 + 1 + 1 + 9 + 4 + 4 + 4 + 4)/8 = **4.5**; std = 2.121.\nImage 1 → [[−1.414, −0.471], [0.471, 1.414]], image 2 → [[−0.943, −0.943], [0.943, 0.943]]."
+        },
+        {
+          "label": "(b) InstanceNorm",
+          "text": "Image 1: mean 4, variance 5, giving [[−1.342, −0.447], [0.447, 1.342]].\nImage 2: mean 4, variance 4, giving [[−1, −1], [1, 1]]."
+        },
+        {
+          "label": "(c)",
+          "text": "BatchNorm keeps differences in contrast between images (image 2's values stay smaller), and its statistics depend on the other images in the batch. InstanceNorm removes each image's own contrast, which suits style transfer but discards information useful for classification. BatchNorm needs reasonably large batches; per-sample norms do not."
+        }
+      ]
+    },
+    {
+      "title": "Q9.2 · Running statistics and inference",
+      "tags": [
+        "Sham sir Q9.2",
+        "Type B: Trace / Table",
+        "§9 Batch normalization",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The running estimates are updated as r ← 0.8r + 0.2(batch value), starting from mean 0 and variance 1. Two batches have (μ, σ²) = (10, 4) and (12, 6). (a) Fill in the running mean and variance. (b) Normalise the test input x = 11 with them. (c) A typical input normalises to about 0. Why is the answer far from 0?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "| After batch | Running mean | Running variance |\n| 1 | 0.2(10) = 2.00 | 0.8 + 0.8 = 1.60 |\n| 2 | 1.6 + 2.4 = 4.00 | 1.28 + 1.2 = 2.48 |"
+        },
+        {
+          "label": "(b)",
+          "text": "(11 − 4)/√2.48 = **4.45**."
+        },
+        {
+          "label": "(c)",
+          "text": "The batch means are about 11, but the running mean (4.0) is still biased towards its initial value of 0 after only two updates. Inference must wait until the running statistics have converged (many batches), or the model behaves very differently in eval() mode than during training."
+        }
+      ]
+    },
+    {
+      "title": "Q9.3 · Folding BatchNorm; parameter count",
+      "tags": [
+        "Sham sir Q9.3",
+        "Type C: Analyse",
+        "§9 Batch normalization",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) At inference a neuron computes z = wx + b followed by BN with μ = 5, σ² = 4, γ = 3 and β = −1, where w = 2 and b = 1. Find the single affine layer z′ = w′x + b′ equivalent to the two, and check it at x = 3. (b) How many trainable and non-trainable parameters does a BN layer on 128 channels have?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "y = γ(wx + b − μ)/σ + β, so w′ = γw/σ = 3(2)/2 = **3** and b′ = γ(b − μ)/σ + β = 3(−4)/2 − 1 = **−7**.\nCheck: original z = 7, y = 3(7 − 5)/2 − 1 = 2; folded 3(3) − 7 = 2 ✓. Deployment tools fold BN like this, so it costs nothing at inference."
+        },
+        {
+          "label": "(b)",
+          "text": "Trainable: γ, β give 2 × 128 = **256**. Non-trainable: running mean and variance give **256**."
+        }
+      ]
+    },
+    {
+      "title": "Q10.1 · Training loss with label smoothing",
+      "tags": [
+        "Sham sir Q10.1",
+        "Type A: Compute",
+        "§10 Loss and learning curves",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A 4-class model uses label smoothing with ϵ = 0.1: the target is (1 − ϵ) on the true class plus ϵ/K spread over all K = 4 classes. For a sample of true class 3, the model predicts p = [0.1, 0.1, 0.7, 0.1].\n(a) Write the smoothed target and compute the smoothed loss −Σₖ tₖ ln pₖ and the ordinary hard-label loss. (b) What is the smallest possible smoothed loss, and at which prediction? (c) What step-0 loss should an untrained 4-class model show? (d) Why is the training loss logged with label smoothing usually higher than the validation loss computed with hard labels?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "t = [0.025, 0.025, 0.925, 0.025]. Smoothed loss = −(3 × 0.025 ln 0.1 + 0.925 ln 0.7) = 0.173 + 0.330 = **0.503**. Hard-label loss = −ln 0.7 = **0.357**."
+        },
+        {
+          "label": "(b)",
+          "text": "The minimum is at p = t, equal to the entropy of t: **0.349**, not 0. The model is therefore discouraged from becoming 100% confident, which reduces over-confidence and over-fitting."
+        },
+        {
+          "label": "(c)",
+          "text": "ln 4 = **1.386** (uniform predictions)."
+        },
+        {
+          "label": "(d)",
+          "text": "The smoothed loss has a floor of 0.349 and also penalises confident correct answers, so it is larger for the same model. Compare runs with the same loss definition."
+        }
+      ]
+    },
+    {
+      "title": "Q10.2 · Diagnosing four runs",
+      "tags": [
+        "Sham sir Q10.2",
+        "Type B: Trace / Table",
+        "§10 Loss and learning curves",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For each run, compute the final gap (validation − training), name the problem and suggest a fix."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Run",
+            "Final train",
+            "Final val",
+            "Shape"
+          ],
+          "rows": [
+            [
+              "P",
+              "1.10",
+              "1.12",
+              "both flat after epoch 3"
+            ],
+            [
+              "Q",
+              "0.02",
+              "0.90",
+              "train still falling; val rising since epoch 8"
+            ],
+            [
+              "R",
+              "oscillates 0.6–1.4",
+              "similar",
+              "never settles"
+            ],
+            [
+              "S",
+              "2.303",
+              "2.303",
+              "constant from step 0 (10 classes)"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Diagnosis",
+          "text": "| Run | Gap | Diagnosis | Fix |\n| P | 0.02 | underfitting (high bias) | bigger model, train longer, less regularization |\n| Q | 0.88 | overfitting (high variance) | early stop near epoch 8, weight decay, dropout, augmentation |\n| R | – | η too high / gradient noise | lower η or decay schedule, larger batch, clipping |\n| S | 0 | not learning (uniform output) | check η is not 0 or tiny, gradient flow, labels, dead units |"
+        }
+      ]
+    },
+    {
+      "title": "Q10.3 · Smoothing the logged loss",
+      "tags": [
+        "Sham sir Q10.3",
+        "Type C: Analyse",
+        "§10 Loss and learning curves",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The mini-batch losses are 3.0, 2.4, 2.7, 2.0. A dashboard plots sₜ = 0.8sₜ₋₁ + 0.2Lₜ with s₀ = 0, and the bias-corrected sₜ/(1 − 0.8ᵗ). Fill both in and comment."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Table",
+          "text": "| t | Lₜ | sₜ | sₜ/(1 − 0.8ᵗ) |\n| 1 | 3.0 | 0.600 | 3.000 |\n| 2 | 2.4 | 0.960 | 2.667 |\n| 3 | 2.7 | 1.308 | 2.680 |\n| 4 | 2.0 | 1.446 | 2.450 |"
+        },
+        {
+          "label": "Comment",
+          "text": "The raw EMA wrongly suggests the loss is rising from 0.6. The corrected curve shows the true downward trend and hides the jump at step 3. This is the same correction Adam applies to m and v."
+        }
+      ]
+    },
+    {
+      "title": "Q11.1 · Compute saved",
+      "tags": [
+        "Sham sir Q11.1",
+        "Type A: Compute",
+        "§11 Early stopping",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A run is planned for 120 epochs at 4 minutes each. The best validation loss is at epoch 41. (a) With patience 6, when does training stop, how much time is saved, and how much is spent after the best epoch? (b) Repeat for patience 10."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "It stops at **epoch 47**; saved (120 − 47) × 4 = **292 min**; after the best epoch 6 × 4 = **24 min**."
+        },
+        {
+          "label": "(b)",
+          "text": "It stops at **epoch 51**; saved **276 min**; after the best epoch **40 min**. Larger patience costs a little more compute but tolerates noisy plateaus."
+        }
+      ]
+    },
+    {
+      "title": "Q11.2 · Early stopping on accuracy; checkpoints",
+      "tags": [
+        "Sham sir Q11.2",
+        "Type B: Trace / Table",
+        "§11 Early stopping",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The monitored metric is validation accuracy, which should be maximised. An epoch improves only if accuracy > best + min delta. (a) Patience 3, min delta 0: find the stopping epoch and the best epoch. (b) Patience 3, min delta 0.01. (c) In (a), the checkpoint is written only every 2 epochs (epochs 2, 4, 6, …). Which weights can actually be restored, and how much accuracy is lost?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Epoch",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "rows": [
+            [
+              "Val acc",
+              ".620",
+              ".710",
+              ".760",
+              ".790",
+              ".810",
+              ".800",
+              ".815",
+              ".810",
+              ".805",
+              ".800"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Improvements at epochs 5 (0.810) and 7 (0.815). Epochs 8, 9 and 10 fail, so it **stops at 10 with best epoch 7**."
+        },
+        {
+          "label": "(b)",
+          "text": "After epoch 5 (0.810) a new best must exceed 0.820. Epochs 6, 7 and 8 fail, so it **stops at 8 and restores 5**."
+        },
+        {
+          "label": "(c)",
+          "text": "Epoch 7 was never saved. Among saved epochs (2, 4, 6, 8, 10) the best is **epoch 8 (0.810)**, losing **0.005** accuracy. Use \"save on improvement\" (save-best-only) rather than a fixed save frequency when early stopping."
+        }
+      ]
+    },
+    {
+      "title": "Q11.3 · Early stopping acts like L2 regularization",
+      "tags": [
+        "Sham sir Q11.3",
+        "Type C: Analyse",
+        "§11 Early stopping",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For a quadratic loss, stopping GD after τ steps with rate η is approximately equivalent to L2 regularization with λ ≈ 1/(ητ). (a) Compute λ for η = 0.01, τ = 100. (b) If increased patience lets training run to τ = 400, what is the new effective λ? Is that more or less regularization? (c) Name one advantage of early stopping over tuning λ directly."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "λ ≈ 1/(0.01 × 100) = **1.0**."
+        },
+        {
+          "label": "(b)",
+          "text": "1/(0.01 × 400) = **0.25**: less regularization, because the weights have had more steps to move away from their small initial values."
+        },
+        {
+          "label": "(c)",
+          "text": "One training run explores the whole regularization path (each epoch is a different effective λ), and the validation curve picks the best one, with no separate runs for each λ."
+        }
+      ]
+    },
+    {
+      "title": "Q12.1 · Unrolling a scalar RNN",
+      "tags": [
+        "Sham sir Q12.1",
+        "Type A: Compute",
+        "§12 RNN and BPTT",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A scalar RNN uses hₜ = tanh(w hₜ₋₁ + u xₜ) and output yₜ = v hₜ, with w = 0.5, u = 1, v = 2 and h₀ = 0. The input sequence is x = (1, 0.5, −1).\n(a) Compute h₁, h₂, h₃ and y₃.\n(b) The target at the last step is 0.5, with loss L = ½(y₃ − 0.5)². Compute L.\n(c) How many distinct parameters were used to process the three steps, and how would this change for a sequence of length 1000?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "h₁ = tanh(1) = **0.7616**\nh₂ = tanh(0.3808 + 0.5) = tanh(0.8808) = **0.7068**\nh₃ = tanh(0.3534 − 1) = tanh(−0.6466) = **−0.5694**\ny₃ = 2(−0.5694) = **−1.139**"
+        },
+        {
+          "label": "(b)",
+          "text": "L = ½(−1.139 − 0.5)² = **1.343**."
+        },
+        {
+          "label": "(c)",
+          "text": "**Three (w, u, v)**, whatever the length: the same weights are shared across all time steps. This is what lets an RNN handle sequences of any length with a fixed model size."
+        }
+      ]
+    },
+    {
+      "title": "Q12.2 · Backpropagation through time by hand",
+      "tags": [
+        "Sham sir Q12.2",
+        "Type B: Trace / Table",
+        "§12 RNN and BPTT",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Continue Q12.1. Work backwards from ∂L/∂y₃ = y₃ − 0.5. For each step t = 3, 2, 1, fill in ∂L/∂hₜ, ∂L/∂aₜ (where aₜ = w hₜ₋₁ + u xₜ, so ∂hₜ/∂aₜ = 1 − hₜ²), and the contributions (∂L/∂aₜ)hₜ₋₁ to ∂L/∂w and (∂L/∂aₜ)xₜ to ∂L/∂u. Then give the total gradients and ∂h₃/∂h₁."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Output layer",
+          "text": "∂L/∂y₃ = −1.639; ∂L/∂v = −1.639 × h₃ = **0.933**; ∂L/∂h₃ = −1.639 × v = −3.278. Going back, ∂L/∂hₜ₋₁ = (∂L/∂aₜ) w."
+        },
+        {
+          "label": "Table",
+          "text": "| t | ∂L/∂hₜ | ∂L/∂aₜ | to ∂L/∂w | to ∂L/∂u |\n| 3 | −3.278 | −3.278(1 − 0.324) = −2.215 | −2.215(0.7068) = −1.566 | −2.215(−1) = 2.215 |\n| 2 | −1.108 | −1.108(1 − 0.4996) = −0.554 | −0.554(0.7616) = −0.422 | −0.554(0.5) = −0.277 |\n| 1 | −0.277 | −0.277(1 − 0.580) = −0.116 | −0.116(0) = 0 | −0.116(1) = −0.116 |"
+        },
+        {
+          "label": "Totals",
+          "text": "∂L/∂w = **−1.988**, ∂L/∂u = **1.822**, ∂L/∂v = **0.933**.\n∂h₃/∂h₁ = w(1 − h₃²) · w(1 − h₂²) = **0.085**: after only two steps back, the gradient signal is already less than a tenth as strong, which is the start of the vanishing-gradient problem."
+        }
+      ]
+    },
+    {
+      "title": "Q12.3 · Truncated BPTT: memory and how far back it learns",
+      "tags": [
+        "Sham sir Q12.3",
+        "Type C: Analyse",
+        "§12 RNN and BPTT",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A character-level RNN with hidden size 256 is trained on sequences of length T = 1000 with batch size 32, in float32.\n(a) Full BPTT must store every hidden state. Compute this memory in MiB. Repeat for truncated BPTT with window k = 50.\n(b) Assume the gradient shrinks by a factor of 0.8 per step back in time. After how many steps does it fall below 1% of its value? How much remains after 50 steps?\n(c) Using (b), does truncating at k = 50 lose any long-range learning that full BPTT would have achieved here? When would truncation really hurt?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Full: 32 × 1000 × 256 × 4 bytes = **31.25 MiB**; truncated: 32 × 50 × 256 × 4 = **1.56 MiB** (20× less; LSTMs also store gate activations, multiplying both figures)."
+        },
+        {
+          "label": "(b)",
+          "text": "0.8ⁿ < 0.01 gives n > ln 0.01/ln 0.8 = 20.6, i.e. **21 steps**; 0.8⁵⁰ = **1.4 × 10⁻⁵**."
+        },
+        {
+          "label": "(c)",
+          "text": "Almost nothing is lost: the vanishing gradient already limits learning to about 20 steps, well inside the 50-step window. Truncation hurts when the model could carry gradients further (e.g. an LSTM with forget gates near 1) and the task has dependencies longer than k. The hidden state is still carried forward across windows, but the gradient is not."
+        }
+      ]
+    },
+    {
+      "title": "Q13.1 · Eigenvalues of the recurrent matrix",
+      "tags": [
+        "Sham sir Q13.1",
+        "Type A: Compute",
+        "§13 Vanishing / exploding",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For a linear RNN hₜ = W hₜ₋₁ + U xₜ, the gradient sent back k steps is multiplied by (Wᵀ)ᵏ. Let W = [[0.6, 0.4], [0.4, 0.6]].\n(a) Find the eigenvalues and eigenvectors of W.\n(b) An upstream gradient g = (1, 0) is sent back 20 steps. Write g in the eigenvector basis and compute (Wᵀ)²⁰g.\n(c) Repeat (b) for W′ = 1.2W. Which eigen-direction explodes, by what factor, and what happens to the other one?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "λ₁ = **1.0** with e₁ = (1, 1)/√2; λ₂ = **0.2** with e₂ = (1, −1)/√2."
+        },
+        {
+          "label": "(b)",
+          "text": "g = 0.5(1, 1) + 0.5(1, −1). After 20 steps: 0.5(1, 1)·1²⁰ + 0.5(1, −1)·0.2²⁰ ≈ **(0.5, 0.5)**. The e₂ part has shrunk by 0.2²⁰ = 10⁻¹⁴: information along that direction is lost, while e₁ is preserved exactly."
+        },
+        {
+          "label": "(c)",
+          "text": "Eigenvalues become 1.2 and 0.24. The e₁ part grows by 1.2²⁰ = **38.3**, giving **(19.2, 19.2)**, and the e₂ part still vanishes (0.24²⁰ = 4 × 10⁻¹³). A single matrix can explode in one direction and vanish in another. The rule: spectral radius > 1 risks explosion, < 1 guarantees vanishing."
+        }
+      ]
+    },
+    {
+      "title": "Q13.2 · Saturation can tame a large weight",
+      "tags": [
+        "Sham sir Q13.2",
+        "Type B: Trace / Table",
+        "§13 Vanishing / exploding",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A scalar tanh RNN has recurrent weight w = 2, and the pre-activations at steps 1–6 were a = (0.1, 0.3, 1.5, 0.2, 2.5, 0.05). Going back from t = 6 to t = 1, each step multiplies the gradient by w(1 − tanh² aₜ).\n(a) Fill in tanh′(aₜ), the per-step factor and the running product ∂h₆/∂hₜ₋₁ for t = 6, …, 2.\n(b) What would ∂h₆/∂h₁ be if every aₜ were 0.1?\n(c) Explain why the same weight can cause exploding gradients on one sequence and vanishing gradients on another."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "| t | aₜ | tanh′(aₜ) | w tanh′(aₜ) | product |\n| 6 | 0.05 | 0.998 | 1.995 | 1.995 |\n| 5 | 2.5 | 0.027 | 0.053 | 0.106 |\n| 4 | 0.2 | 0.961 | 1.922 | 0.204 |\n| 3 | 1.5 | 0.181 | 0.361 | 0.074 |\n| 2 | 0.3 | 0.915 | 1.830 | 0.135 |"
+        },
+        {
+          "label": "(b)",
+          "text": "(2 × 0.990)⁵ = **30.4**: the gradient explodes."
+        },
+        {
+          "label": "(c)",
+          "text": "The factor depends on the activations, not just on w. Unsaturated units (a ≈ 0) pass |w| > 1 on and explode; one saturated step (a = 2.5) cuts the gradient by 20×. Gradient behaviour is therefore data-dependent: a network can be stable on most batches and blow up on an unusual one. This is why clipping is kept as a safety net."
+        }
+      ]
+    },
+    {
+      "title": "Q13.3 · Activation choice and weight scale",
+      "tags": [
+        "Sham sir Q13.3",
+        "Type C: Analyse",
+        "§13 Vanishing / exploding",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) The maximum derivative is 0.25 for the sigmoid and 1 for tanh. What is the minimum |w| for which a single sigmoid or tanh recurrent unit could avoid vanishing? Why is that not a practical solution?\n(b) A ReLU RNN initialised with the identity matrix (IRNN) passes a factor of exactly w through each active unit. Compute the factor over 100 steps for w = 0.95, 1.00, 1.05, and comment on how delicate this is."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "We need |w| · max ϕ′ ≥ 1: **sigmoid |w| ≥ 4, tanh |w| ≥ 1**. Large weights push pre-activations into saturation, where ϕ′ ≪ max ϕ′, so the bound is rarely achieved. When it is achieved (small activations), the gradient explodes instead. There is no comfortable middle ground for a plain recurrent unit."
+        },
+        {
+          "label": "(b)",
+          "text": "0.95¹⁰⁰ = **0.0059** (vanishes), 1¹⁰⁰ = **1** (perfect), 1.05¹⁰⁰ = **131.5** (explodes). A 5% change in the weight changes the gradient by a factor of over 20,000 between the two cases. IRNN works only with careful initialization and small learning rates, which is why gated cells, with their learned near-1 factor, are preferred."
+        }
+      ]
+    },
+    {
+      "title": "Q13.4 · Diagnosing from gradient-norm logs",
+      "tags": [
+        "Sham sir Q13.4",
+        "Type C: Analyse",
+        "§13 Vanishing / exploding",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Two training runs log gradient statistics. (a) Name the problem in each run. (b) For run Y, compute the per-step shrink factor and the number of steps after which the gradient falls below 1%. (c) Suggest two fixes for each run. (d) Which problem is easier to notice from the training loss curve, and why?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Run X, iteration",
+            "100",
+            "101",
+            "102",
+            "103",
+            "104",
+            "105"
+          ],
+          "rows": [
+            [
+              "global ‖∇‖",
+              "1.2",
+              "1.5",
+              "1.1",
+              "40",
+              "3 × 10³",
+              "NaN"
+            ],
+            [
+              "Run Y, time step t",
+              "100",
+              "80",
+              "60",
+              "40",
+              "20",
+              ""
+            ],
+            [
+              "‖∂L/∂hₜ‖",
+              "1",
+              "10⁻¹",
+              "10⁻²",
+              "10⁻³",
+              "10⁻⁴",
+              ""
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "X: **exploding gradients** (a sudden jump, then overflow to NaN). Y: **vanishing gradients** over time."
+        },
+        {
+          "label": "(b)",
+          "text": "A factor of 0.1 per 20 steps gives 0.1^(1/20) = **0.891 per step**; 0.891ⁿ < 0.01 gives **n = 40 steps**. Dependencies more than about 40 steps back are effectively not learned."
+        },
+        {
+          "label": "(c)",
+          "text": "X: gradient-norm clipping; lower learning rate or warm-up; layer normalisation; check for bad data in batch 103.\nY: switch to LSTM/GRU (forget bias about 1); orthogonal recurrent initialization; add attention or skip connections across time."
+        },
+        {
+          "label": "(d)",
+          "text": "Exploding: the loss spikes or becomes NaN. Vanishing is silent: the loss decreases normally, and the model simply never learns the long-range part of the task. It is detected only by probing gradient norms per time step or by testing long-dependency examples."
+        }
+      ]
+    },
+    {
+      "title": "Q13.5 · Choosing a clipping threshold from the norm history",
+      "tags": [
+        "Sham sir Q13.5",
+        "Type A: Compute",
+        "§13 Vanishing / exploding",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The global gradient norms over 10 iterations were 0.8, 1.1, 0.9, 1.3, 1.0, 25, 1.2, 0.95, 1.05, 60. A common rule sets the clipping threshold to twice the median norm. (a) Compute the threshold. (b) By what factor are the two spikes scaled, and what is the norm of each clipped step? (c) Why is a threshold based on the median better than one based on the mean? (d) What does a threshold that is triggered on most iterations indicate?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Sorted: 0.8, 0.9, 0.95, 1.0, 1.05, 1.1, 1.2, 1.3, 25, 60; median = (1.05 + 1.1)/2 = 1.075; threshold = **2.15**."
+        },
+        {
+          "label": "(b)",
+          "text": "2.15/25 = **0.086** and 2.15/60 = **0.036**. Both clipped steps have norm **2.15**, the same direction, and are only about 2× a normal step."
+        },
+        {
+          "label": "(c)",
+          "text": "The mean is 9.3, dragged up by the spikes it is meant to catch; a threshold of 2 × 9.3 would let the 25 through. The median ignores outliers."
+        },
+        {
+          "label": "(d)",
+          "text": "Clipping is then acting as a hidden learning-rate cut on almost every step, and the optimiser no longer sees how large the gradients really are. Lower η or raise the threshold so that clipping only catches rare spikes."
+        }
+      ]
+    },
+    {
+      "title": "Q13.6 · Do LSTMs and GRUs solve exploding gradients too?",
+      "tags": [
+        "Sham sir Q13.6",
+        "Type D: Theory",
+        "§13 Vanishing / exploding",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Explain, with reference to the gradient paths inside an LSTM, (a) why the cell state largely fixes vanishing gradients, (b) why exploding gradients can still occur in LSTM/GRU networks, and (c) why practitioners still combine LSTMs with gradient clipping. Also state how residual connections and layer normalisation in deep feed-forward and Transformer networks address the same two problems."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Along the cell state, ∂cₜ/∂cₜ₋₁ = fₜ (plus smaller indirect terms): an additive update with a learned, input-dependent factor. When fₜ ≈ 1 the gradient passes through many steps almost unchanged (the \"constant error carousel\"), unlike repeated multiplication by Wϕ′."
+        },
+        {
+          "label": "(b)",
+          "text": "The gates and the candidate still depend on hₜ₋₁ through recurrent matrices, so the other paths (h → gates → c → h) are multiplicative and can have gain > 1. Large inputs, large learning rates or long sequences can still produce spikes, and the cell state itself can grow without bound when f ≈ 1 and i ≈ 1."
+        },
+        {
+          "label": "(c)",
+          "text": "Clipping is cheap insurance against these rare spikes. Gating handles the systematic decay; clipping handles occasional blow-ups."
+        },
+        {
+          "label": "Residual and layer norm",
+          "text": "Residual connections give an identity path x + F(x), whose Jacobian is I + ∂F/∂x, so gradients do not vanish with depth. Layer normalisation keeps activations at unit scale, preventing both saturation (vanishing) and growth (exploding) across layers."
+        }
+      ]
+    },
+    {
+      "title": "Q14.1 · One LSTM step with learned gates",
+      "tags": [
+        "Sham sir Q14.1",
+        "Type A: Compute",
+        "§14 LSTM",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A scalar LSTM has xₜ = 1, hₜ₋₁ = 0.5 and cₜ₋₁ = 2. Each gate is act(w_x xₜ + w_h hₜ₋₁ + b). Compute every gate, cₜ and hₜ. Which of the two terms dominates cₜ?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Gate",
+            "w_x",
+            "w_h",
+            "b",
+            "activation"
+          ],
+          "rows": [
+            [
+              "Forget f",
+              "0.5",
+              "1",
+              "1",
+              "σ"
+            ],
+            [
+              "Input i",
+              "1",
+              "−1",
+              "0",
+              "σ"
+            ],
+            [
+              "Output o",
+              "0.5",
+              "0.5",
+              "0",
+              "σ"
+            ],
+            [
+              "Candidate c̃",
+              "1",
+              "1",
+              "−0.5",
+              "tanh"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Pre-activations",
+          "text": "f: 0.5 + 0.5 + 1 = 2; i: 1 − 0.5 = 0.5; o: 0.5 + 0.25 = 0.75; c̃: 1 + 0.5 − 0.5 = 1."
+        },
+        {
+          "label": "Gates",
+          "text": "f = σ(2) = **0.881**, i = σ(0.5) = **0.622**, o = σ(0.75) = **0.679**, c̃ = tanh(1) = **0.762**."
+        },
+        {
+          "label": "Cell and hidden state",
+          "text": "cₜ = 0.881(2) + 0.622(0.762) = 1.762 + 0.474 = **2.236**\nhₜ = 0.679 tanh(2.236) = 0.679(0.977) = **0.664**"
+        },
+        {
+          "label": "Which term dominates",
+          "text": "The retained memory (1.762) is about 3.7× the new information (0.474): the positive forget bias makes this cell conservative."
+        }
+      ]
+    },
+    {
+      "title": "Q14.2 · Store, hold, read, overwrite",
+      "tags": [
+        "Sham sir Q14.2",
+        "Type B: Trace / Table",
+        "§14 LSTM",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "An LSTM cell is meant to store a value, hold it while it is not needed, read it out, and then overwrite it. Starting from c₀ = 0: (a) Fill in fₜcₜ₋₁, iₜc̃ₜ, cₜ and hₜ. (b) What fraction of c₁ survives to c₃? (c) Describe the role of each gate in this sequence."
+        },
+        {
+          "type": "table",
+          "head": [
+            "t",
+            "fₜ",
+            "iₜ",
+            "c̃ₜ",
+            "oₜ"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.10",
+              "0.95",
+              "0.8",
+              "0.10"
+            ],
+            [
+              "2",
+              "0.98",
+              "0.05",
+              "−0.3",
+              "0.10"
+            ],
+            [
+              "3",
+              "0.98",
+              "0.05",
+              "0.6",
+              "0.95"
+            ],
+            [
+              "4",
+              "0.05",
+              "0.90",
+              "−0.5",
+              "0.90"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "| t | fₜcₜ₋₁ | iₜc̃ₜ | cₜ | hₜ = oₜ tanh cₜ |\n| 1 | 0 | 0.760 | 0.760 | 0.064 |\n| 2 | 0.745 | −0.015 | 0.730 | 0.062 |\n| 3 | 0.715 | 0.030 | 0.745 | 0.601 |\n| 4 | 0.037 | −0.450 | −0.413 | −0.352 |"
+        },
+        {
+          "label": "(b)",
+          "text": "f₂f₃ = 0.98² = **0.960**, so 96% of the stored value survives two steps."
+        },
+        {
+          "label": "(c)",
+          "text": "t = 1: input gate open, forget gate closed, so the value is **written**. t = 2, 3: forget about 1 and input about 0, so it is **held** and protected from noisy inputs. Output gate closed at t = 1, 2: the memory is kept hidden from the rest of the network (h ≈ 0.06) until t = 3, when o = 0.95 **reads** it out. t = 4: forget about 0 and input open, so the cell is **overwritten**."
+        }
+      ]
+    },
+    {
+      "title": "Q14.3 · Why the forget-gate bias is initialised to 1 or more",
+      "tags": [
+        "Sham sir Q14.3",
+        "Type C: Analyse",
+        "§14 LSTM",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "At initialization, the forget gate's pre-activation is roughly its bias b_f, so f ≈ σ(b_f). For b_f = 0, 1, 3, compute f and the fraction of a memory (or of the gradient along the cell state) that survives 20 and 100 steps. What does this suggest about the default b_f = 0?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Table",
+          "text": "| b_f | f | f²⁰ | f¹⁰⁰ |\n| 0 | 0.500 | 9.5 × 10⁻⁷ | 7.9 × 10⁻³¹ |\n| 1 | 0.731 | 1.9 × 10⁻³ | 2.5 × 10⁻¹⁴ |\n| 3 | 0.953 | 0.378 | 7.8 × 10⁻³ |"
+        },
+        {
+          "label": "Conclusion",
+          "text": "Since ∂cₜ/∂cₜ₋₁ = fₜ along the cell path, with b_f = 0 an untrained LSTM forgets as fast as a vanilla RNN and cannot discover long dependencies early in training. A positive bias (1 is a common default; larger for very long tasks) starts the cell in \"remember\" mode, and the network learns when to forget."
+        }
+      ]
+    },
+    {
+      "title": "Q14.4 · Parameters of stacked and bidirectional LSTMs",
+      "tags": [
+        "Sham sir Q14.4",
+        "Type A: Compute",
+        "§14 LSTM",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "An LSTM layer with input size d and hidden size h has 4[h(d + h) + h] parameters. Take d = 100 and h = 128. (a) Count the parameters of a 2-layer unidirectional LSTM. (b) Count a 2-layer bidirectional LSTM. Remember that layer 2's input is the concatenation of both directions. (c) What is the size of the output vector per time step in each case?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Layer 1: 4(128 · 228 + 128) = 117,248. Layer 2 (d = 128): 4(128 · 256 + 128) = 131,584. Total = **248,832**."
+        },
+        {
+          "label": "(b)",
+          "text": "Layer 1: 2 × 117,248 = 234,496. Layer 2 (d = 256): 2 × 4(128 · 384 + 128) = 394,240. Total = **628,736**, about 2.5× (a), not 2×, because the second layer's input doubles."
+        },
+        {
+          "label": "(c)",
+          "text": "**128** for the unidirectional model, 2 × 128 = **256** for the bidirectional one."
+        }
+      ]
+    },
+    {
+      "title": "Q14.5 · Counting with an LSTM, and why tanh(c) saturates",
+      "tags": [
+        "Sham sir Q14.5",
+        "Type C: Analyse",
+        "§14 LSTM",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "An LSTM must count how many times a symbol appears. With f = 1, i = 1, c̃ = 1 at each occurrence and o = 1, starting from c₀ = 0: (a) Compute cₜ and hₜ = tanh(cₜ) after 1 to 5 occurrences. (b) Can the next layer read the count from h? From c? (c) Why can a GRU not implement this counter exactly?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "c = 1, 2, 3, 4, 5; h = 0.762, 0.964, 0.995, 0.9993, 0.9999."
+        },
+        {
+          "label": "(b)",
+          "text": "The cell state c stores the count exactly, but h saturates: counts 3, 4 and 5 differ by less than 0.005 in h, so beyond about 3 they are practically indistinguishable to the next layer. A smaller increment (e.g. ic̃ = 0.1) keeps c in tanh's linear range, which is what trained counters learn to do."
+        },
+        {
+          "label": "(c)",
+          "text": "A GRU sets hₜ = (1 − z)hₜ₋₁ + z h̃ₜ with |h̃| ≤ 1, a convex combination, so |h| ≤ 1 always and it cannot accumulate without bound. It must encode a count approximately within [−1, 1]."
+        }
+      ]
+    },
+    {
+      "title": "Q15.1 · One GRU step, computing the gates",
+      "tags": [
+        "Sham sir Q15.1",
+        "Type A: Compute",
+        "§15 GRU",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A scalar GRU has xₜ = 2 and hₜ₋₁ = 0.4, with zₜ = σ(0.5xₜ − 1.0hₜ₋₁), rₜ = σ(0.2xₜ + 1.0hₜ₋₁) and h̃ₜ = tanh(0.3xₜ + 1.0(rₜhₜ₋₁)). Compute zₜ, rₜ, h̃ₜ and hₜ. How much of hₜ comes from the old state, and how much from the candidate?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Gates",
+          "text": "z = σ(1 − 0.4) = σ(0.6) = **0.646**; r = σ(0.4 + 0.4) = σ(0.8) = **0.690**."
+        },
+        {
+          "label": "Candidate",
+          "text": "h̃ = tanh(0.6 + 0.690 × 0.4) = tanh(0.876) = **0.704**."
+        },
+        {
+          "label": "New state",
+          "text": "hₜ = (1 − 0.646)(0.4) + 0.646(0.704) = 0.142 + 0.455 = **0.597**: about 24% from the old state and 76% from the candidate. The reset gate scaled the old state's influence on the candidate down to 69%."
+        }
+      ]
+    },
+    {
+      "title": "Q15.2 · The update gate as a smoothing filter",
+      "tags": [
+        "Sham sir Q15.2",
+        "Type B: Trace / Table",
+        "§15 GRU",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "With a fixed update gate z, a GRU acts like hₜ = (1 − z)hₜ₋₁ + z h̃ₜ. Starting from h₀ = 0, the candidates are h̃ = (1, 1, −1, 1), where step 3 is a noisy outlier. Fill in h₁, …, h₄ for z = 0.1 and z = 0.9, and say which setting suits a slowly varying signal and which suits fast tracking."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Table",
+          "text": "| z | h₁ | h₂ | h₃ | h₄ |\n| 0.1 | 0.100 | 0.190 | 0.071 | 0.164 |\n| 0.9 | 0.900 | 0.990 | −0.801 | 0.820 |"
+        },
+        {
+          "label": "Comment",
+          "text": "With **z = 0.1** the state changes slowly and hardly reacts to the outlier (an exponential moving average with a memory of about 1/z = 10 steps). This suits slow trends, but it adapts slowly to real changes. With **z = 0.9** the state follows the input almost immediately, including the outlier. A trained GRU sets z per unit and per step, mixing slow \"memory\" units with fast \"tracking\" units."
+        }
+      ]
+    },
+    {
+      "title": "Q15.3 · Gradient paths in a GRU, and coupled gates",
+      "tags": [
+        "Sham sir Q15.3",
+        "Type C: Analyse",
+        "§15 GRU",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) Along the direct path, ∂hₜ/∂hₜ₋₁ ≈ 1 − zₜ. Compute the gradient factor over 50 steps for z = 0.02, 0.1, 0.5. Compare with a vanilla RNN whose per-step factor is 0.9 × 0.8.\n(b) A GRU's \"keep\" and \"write\" weights are (1 − z) and z, which always sum to 1. An LSTM's f and i are independent. Give one thing an LSTM cell can do that a GRU cannot, and one advantage of the coupling.\n(c) For d = 64 and h = 256, compare GRU and LSTM parameter counts and the recurrent state each must carry per sequence."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "0.98⁵⁰ = **0.364**, 0.9⁵⁰ = **0.0052**, 0.5⁵⁰ = **8.9 × 10⁻¹⁶**; vanilla RNN: 0.72⁵⁰ = **7.4 × 10⁻⁸**. Units that learn a small z keep a near-identity path, so their gradients survive."
+        },
+        {
+          "label": "(b)",
+          "text": "An LSTM can set f ≈ 1 and i ≈ 1 to accumulate (count) inputs without forgetting, or f ≈ 0, i ≈ 0 to reset to zero. A GRU always interpolates. The coupling removes one gate (fewer parameters and less compute) and keeps the state bounded, which often trains equally well on moderate-length tasks."
+        },
+        {
+          "label": "(c)",
+          "text": "GRU: 3(256 · 320 + 256) = **246,528**; LSTM: 4(·) = **328,704**, a ratio of 0.75. The GRU carries only h (256 values), while the LSTM carries h and c (512 values), which matters on memory-limited streaming devices."
+        }
+      ]
+    },
+    {
+      "title": "Q15.4 · What the reset gate does to the candidate",
+      "tags": [
+        "Sham sir Q15.4",
+        "Type A: Compute",
+        "§15 GRU",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A scalar GRU has xₜ = 1, hₜ₋₁ = 0.8 and h̃ₜ = tanh(0.5xₜ + 1.5 rₜhₜ₋₁). Compute h̃ₜ for rₜ = 0, 0.5, 1. Explain what rₜ ≈ 0 means for, say, the first word of a new sentence in a paragraph-level model."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Values",
+          "text": "r = 0: tanh(0.5) = **0.462**; r = 0.5: tanh(1.1) = **0.800**; r = 1: tanh(1.7) = **0.935**."
+        },
+        {
+          "label": "Meaning of r ≈ 0",
+          "text": "The candidate is computed from the current input alone, as if the history were blank. The unit can start a fresh representation at a boundary (a new sentence or event) without being biased by the old context. The update gate then decides how much of this fresh candidate replaces the old state."
+        }
+      ]
+    },
+    {
+      "title": "Q15.5 · When would you pick a GRU over an LSTM?",
+      "tags": [
+        "Sham sir Q15.5",
+        "Type D: Theory",
+        "§15 GRU",
+        "Ch 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "In an open-book setting, write a short reasoned comparison of LSTM and GRU covering: the number of gates and states, what replaces the output gate in a GRU, empirical performance, and two concrete situations where you would choose each."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Structure",
+          "text": "LSTM: three gates (forget, input, output) and two states (c, h). GRU: two gates (update, reset) and one state. The GRU merges f and i into z and has no output gate: its whole state is always exposed, and the reset gate instead controls how much of the past enters the candidate."
+        },
+        {
+          "label": "Cost",
+          "text": "The GRU has about 25% fewer parameters and FLOPs and half the state memory."
+        },
+        {
+          "label": "Performance",
+          "text": "Large empirical comparisons find no consistent winner. GRUs often match LSTMs on moderate sequences and small data. LSTMs (with forget bias ≈ 1) tend to be better on very long dependencies or counting-type tasks, thanks to the separate cell state and independent f/i."
+        },
+        {
+          "label": "When to choose which",
+          "text": "**Choose GRU:** on-device or streaming models with tight memory (e.g. keyword spotting on a wearable); small datasets, where fewer parameters means less over-fitting.\n**Choose LSTM:** long sequences with long-range structure (e.g. long document language modelling, music); tasks that need precise accumulation or long holding of information."
+        }
+      ]
+    },
+    {
+      "title": "Q16.1 · Luong attention and the context vector",
+      "tags": [
+        "Sham sir Q16.1",
+        "Type A: Compute",
+        "§16 Attention",
+        "Ch 8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A decoder state s = (2, 1) attends over three encoder states h₁ = (1, 0), h₂ = (0, 1), h₃ = (1, 1). (a) Using dot-product scores sᵀhⱼ, compute the scores, the attention weights (softmax) and the context vector Σⱼ αⱼhⱼ. (b) Repeat with the \"general\" score sᵀWhⱼ, W = diag(1, 2). (c) Explain how a learned W changes what the decoder pays attention to."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Scores (2, 1, 3); e² , e¹, e³ = 7.389, 2.718, 20.086 (sum 30.19); α = **(0.245, 0.090, 0.665)**; context = 0.245(1, 0) + 0.090(0, 1) + 0.665(1, 1) = **(0.910, 0.755)**."
+        },
+        {
+          "label": "(b)",
+          "text": "Scores (2, 2, 4); α = **(0.107, 0.107, 0.787)**; context = **(0.894, 0.894)**."
+        },
+        {
+          "label": "(c)",
+          "text": "W re-weights the feature dimensions before matching. Here it doubled the importance of dimension 2, so h₂ rose from the least relevant state to tie with h₁. The decoder can learn which encoder features matter for alignment, and the decoder and encoder can even have different dimensions."
+        }
+      ]
+    },
+    {
+      "title": "Q16.2 · Additive (Bahdanau) attention",
+      "tags": [
+        "Sham sir Q16.2",
+        "Type A: Compute",
+        "§16 Attention",
+        "Ch 8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The additive score is eⱼ = vᵀ tanh(Ws + Uhⱼ), with W = U = I, v = (1, 1) and decoder state s = (1, 0). The encoder states are h₁ = (0, 1), h₂ = (1, −1), h₃ = (−1, 0). Compute the three scores, the weights and the context vector. Give one reason additive attention was used in early neural machine translation instead of the dot product."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Scores",
+          "text": "s + hⱼ: (1, 1), (2, −1), (0, 0); after tanh: (0.762, 0.762), (0.964, −0.762), (0, 0). Scores e = **(1.523, 0.202, 0)**."
+        },
+        {
+          "label": "Weights and context",
+          "text": "α = **(0.673, 0.180, 0.147)**; context = (0.180 − 0.147, 0.673 − 0.180) = **(0.033, 0.494)**."
+        },
+        {
+          "label": "Why additive",
+          "text": "Additive attention uses a small feed-forward network to compare s and h, so it works when they have different sizes, and it behaved better than an unscaled dot product for large dimensions. Scaled dot-product attention later won because it is a single matrix multiply, which is much faster on GPUs."
+        }
+      ]
+    },
+    {
+      "title": "Q16.3 · Attention pooling for sequence classification",
+      "tags": [
+        "Sham sir Q16.3",
+        "Type A: Compute",
+        "§16 Attention",
+        "Ch 8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "An LSTM produces four hidden states for a review: h₁ = (0.2, 0.1), h₂ = (1.0, 0.8), h₃ = (0.1, 0.9), h₄ = (0.3, 0.2). A learned query u = (2, 1) scores each state as uᵀhₜ. (a) Compute the scores, the attention weights and the pooled vector. (b) Compare it with mean pooling and with using only the last state h₄. (c) Why is attention pooling better for long reviews in which the key sentence appears early?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Scores **(0.5, 2.8, 1.1, 0.8)**; weights **(0.071, 0.705, 0.129, 0.095)**; pooled = **(0.761, 0.706)**."
+        },
+        {
+          "label": "(b)",
+          "text": "Mean pooling gives (0.40, 0.50), diluting the informative step 2 with three weak ones. The last state gives (0.30, 0.20) and largely misses step 2."
+        },
+        {
+          "label": "(c)",
+          "text": "The last state must carry information across many steps and suffers from forgetting (vanishing gradients). Attention gives the classifier a direct path to the most relevant step wherever it is. The gradient reaches h₂ through one weight instead of through every later step, and the weights show which sentence drove the decision."
+        }
+      ]
+    },
+    {
+      "title": "Q16.4 · Padding and causal masks in self-attention",
+      "tags": [
+        "Sham sir Q16.4",
+        "Type B: Trace / Table",
+        "§16 Attention",
+        "Ch 8",
+        "Ch 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A batch is padded so that a 3-token sentence occupies 4 positions; position 4 is [PAD]. The scaled scores for queries 1–3 and the values are:\nS = [[1, 0, 2, 1], [0, 1, 1, 2], [2, 1, 0, 3]] (rows = queries 1–3, columns = keys 1–4)\nV = [[1, 0], [0, 1], [1, 1], [9, 9]] (row 4 is the pad's value)\n(a) Encoder, no mask: compute the weights and the output for query 3. (b) Encoder with the padding mask (score of key 4 set to −∞): repeat for query 3, and give the output for query 1. (c) Decoder with causal and padding masks: compute the weights and the output for query 2. (d) Explain why forgetting the padding mask is a silent bug."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) No mask",
+          "text": "Softmax(2, 1, 0, 3) = **(0.237, 0.087, 0.032, 0.644)**; output = **(6.06, 5.91)**, dominated by the pad."
+        },
+        {
+          "label": "(b) Padding mask",
+          "text": "Query 3: softmax(2, 1, 0) = (0.665, 0.245, 0.090), output **(0.755, 0.335)**.\nQuery 1: softmax(1, 0, 2) = (0.245, 0.090, 0.665), output **(0.910, 0.755)**."
+        },
+        {
+          "label": "(c) Causal + padding",
+          "text": "Query 2 may see keys 1 and 2 only: softmax(0, 1) = (0.269, 0.731), output **(0.269, 0.731)**."
+        },
+        {
+          "label": "(d) Silent bug",
+          "text": "The code still runs and the shapes are correct, but every real token's representation is mixed with padding. That makes the output depend on how much padding the batch has, so the same sentence gives different results in different batches."
+        }
+      ]
+    },
+    {
+      "title": "Q16.5 · Self-attention vs recurrence: cost and path length",
+      "tags": [
+        "Sham sir Q16.5",
+        "Type C: Analyse",
+        "§16 Attention",
+        "Ch 8",
+        "Ch 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For a layer with model width d = 512, a self-attention layer costs about n²d multiply-adds and a recurrent layer about nd², for sequence length n. (a) Compute both for n = 256 and n = 4096, and find the crossover length. (b) Compare the number of sequential operations and the maximum path length between two tokens. (c) Use (a) and (b) to explain why Transformers train faster on GPUs for typical sentences but need special techniques for very long inputs."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "n = 256: attention 3.4 × 10⁷, RNN 6.7 × 10⁷, so attention is **2× cheaper**. n = 4096: attention 8.6 × 10⁹, RNN 1.07 × 10⁹, so attention is **8× more expensive**. Crossover at **n = d = 512**."
+        },
+        {
+          "label": "(b)",
+          "text": "Sequential operations: attention O(1), since all positions are processed in parallel; RNN O(n). Path length: attention O(1), since any token attends directly to any other; RNN O(n)."
+        },
+        {
+          "label": "(c)",
+          "text": "For n < d, attention is both cheaper and fully parallel, and its short paths make long-range dependencies easy to learn. For n ≫ d the n² term dominates in compute and memory, so long-document models use sparse, local, linear or chunked attention. Recurrent and state-space models remain attractive there because their cost grows linearly in n."
+        }
+      ]
+    },
+    {
+      "title": "Q16.6 · Reading attention heads with entropy",
+      "tags": [
+        "Sham sir Q16.6",
+        "Type C: Analyse",
+        "§16 Attention",
+        "Ch 8",
+        "Ch 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Three heads give these weights for one query over four keys: head A (0.85, 0.05, 0.05, 0.05), head B (0.25, 0.25, 0.25, 0.25), head C (0.5, 0.5, 0, 0). (a) Compute the entropy H = −Σⱼ αⱼ ln αⱼ of each, and the maximum possible value. (b) Interpret each head. (c) Give one reason why attention weights should not be read as a full explanation of a model's prediction."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "H_A = **0.588**, H_B = ln 4 = **1.386** (the maximum), H_C = ln 2 = **0.693**."
+        },
+        {
+          "label": "(b)",
+          "text": "A: a sharp, focused head (e.g. aligning with one word, such as a previous token or a syntactic head). B: uniform, so it averages the context like a bag of words; such heads can often be pruned. C: splits its attention evenly between two keys (e.g. a two-word phrase)."
+        },
+        {
+          "label": "(c)",
+          "text": "The output also depends on the values V, the output projection, residual connections and the other heads and layers, so a high weight on a token with a small or cancelled value may have little effect. Different weight patterns can give the same prediction. Gradient- or perturbation-based attributions are needed to confirm what the model relies on."
+        }
+      ]
+    },
+    {
+      "title": "Q16.7 · The bottleneck that attention removed",
+      "tags": [
+        "Sham sir Q16.7",
+        "Type D: Theory",
+        "§16 Attention",
+        "Ch 8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A basic encoder–decoder RNN compresses the source sentence into one fixed vector. (a) Explain why translation quality of such models drops sharply for long sentences. (b) Explain how attention changes the information flow. (c) For a 50-word source and a 60-word translation, how many alignment scores does attention compute per sentence, and what does it cost compared with the basic model?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "The whole source must pass through a single vector of fixed size (e.g. 512 numbers), whatever the sentence length. Early words must also survive many recurrent steps. Long sentences therefore lose detail, especially at the beginning, and quality falls as length grows."
+        },
+        {
+          "label": "(b)",
+          "text": "The decoder keeps access to all encoder states and, at every output step, builds a fresh context vector as a weighted average focused on the relevant source words (a soft alignment). Capacity grows with the source length, and gradients have a direct path from each output word to each source word."
+        },
+        {
+          "label": "(c)",
+          "text": "50 × 60 = **3000 scores**. This adds O(nm) compute and stores all n encoder states, which is modest for sentences and is the price of removing the bottleneck. The weights also give an interpretable alignment matrix."
+        }
+      ]
+    },
+    {
+      "title": "Q17.1 · Choose the architecture",
+      "tags": [
+        "Sham sir Q17.1",
+        "Type C: Analyse",
+        "§17 Comparative theory",
+        "Ch 7",
+        "Ch 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For each task, choose among a unidirectional GRU/LSTM, a bidirectional LSTM and a Transformer, and justify your choice in two or three lines.\n(a) Next-word suggestions in a phone keyboard, updated after every keystroke, running on the phone.\n(b) Transcribing recorded university lectures overnight on a server.\n(c) Summarising 20-page tender documents (about 10,000 tokens) into one page.\n(d) Detecting faults in a wind-turbine vibration stream on a low-power gateway, where the relevant patterns span a few seconds."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "**Unidirectional GRU/LSTM** (or a tiny causal Transformer): future keystrokes are not available, so a bidirectional model is impossible. A small recurrent state is cheap to update per keystroke on a phone."
+        },
+        {
+          "label": "(b)",
+          "text": "**Bidirectional LSTM or Transformer encoder**: the whole recording is available, so each frame can use both past and future context. Latency does not matter, and GPUs can parallelise the work."
+        },
+        {
+          "label": "(c)",
+          "text": "**Transformer encoder–decoder with long-context or efficient attention (or chunking)**: long-range dependencies across pages are needed, and an RNN would face the fixed-vector bottleneck and long sequential paths. The n² cost must be handled."
+        },
+        {
+          "label": "(d)",
+          "text": "**Unidirectional GRU**: streaming with constant memory per step, low compute, and a dependency span of a few seconds that gated recurrence handles well. Self-attention would need a growing context buffer."
+        }
+      ]
+    },
+    {
+      "title": "Q17.2 · Matching remedies to training problems",
+      "tags": [
+        "Sham sir Q17.2",
+        "Type D: Theory",
+        "§17 Comparative theory",
+        "Ch 7",
+        "Ch 10"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Copy and complete the table, stating for each remedy which problem it addresses (exploding gradients, vanishing gradients/short memory, or cost) and why it works: gradient clipping; LSTM/GRU gating; orthogonal or identity initialization of the recurrent matrix; truncated BPTT; attention or skip connections across time; layer normalisation inside the cell."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Table",
+          "text": "| Remedy | Addresses | Why |\n| Gradient clipping | Exploding | Rescales the gradient norm, so one huge step cannot destroy the weights. It does nothing for vanishing gradients, because small gradients are left unchanged. |\n| LSTM/GRU gating | Vanishing | Additive state update with a learned near-1 factor (f or 1 − z) creates a path whose gradient does not shrink. |\n| Orthogonal/identity init of W_hh | Both (early training) | Eigenvalues of magnitude 1, so repeated multiplication neither shrinks nor blows up the signal at the start. |\n| Truncated BPTT | Cost (memory/time) | Limits how many states are stored and backpropagated. It does *not* extend memory; it caps gradient length at k. |\n| Attention/skip over time | Vanishing (long range) | Shortens the path between distant steps to O(1). |\n| Layer norm in the cell | Stability | Keeps the pre-activations of the gates in a well-scaled range, avoiding saturation of σ/tanh. |"
+        }
+      ]
+    },
+    {
+      "title": "Q17.3 · Greedy decoding vs beam search",
+      "tags": [
+        "Sham sir Q17.3",
+        "Type B: Trace / Table",
+        "§17 Comparative theory",
+        "Ch 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A decoder's first-token probabilities are P(A) = 0.5, P(B) = 0.4, P(C) = 0.1. The second-token probabilities depend on the first (table). (a) Find the two-token output of greedy decoding and its probability. (b) Run beam search with beam width 2: list the kept first tokens, all expanded candidates with their probabilities, and the final output. (c) Give the negative log-probabilities of the two best sequences, and explain why beams are compared on log-probability, often length-normalised."
+        },
+        {
+          "type": "table",
+          "head": [
+            "First",
+            "P(A | ·)",
+            "P(B | ·)",
+            "P(C | ·)"
+          ],
+          "rows": [
+            [
+              "A",
+              "0.1",
+              "0.2",
+              "0.7"
+            ],
+            [
+              "B",
+              "0.9",
+              "0.05",
+              "0.05"
+            ],
+            [
+              "C",
+              "0.3",
+              "0.3",
+              "0.4"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Greedy",
+          "text": "Greedy picks A, then C: **AC**, probability 0.5 × 0.7 = **0.35**."
+        },
+        {
+          "label": "(b) Beam, width 2",
+          "text": "Keep {A, B}. Candidates: AA 0.05, AB 0.10, AC 0.35, BA 0.36, BB 0.02, BC 0.02. The best is **BA with 0.36**: it beats greedy, because greedy committed to A too early."
+        },
+        {
+          "label": "(c) Log-probabilities",
+          "text": "−ln 0.36 = **1.022** and −ln 0.35 = **1.050**. Products of many probabilities underflow, so their logs are summed. Since every extra token adds a positive cost, raw scores favour short outputs, so beams of different lengths are compared after dividing by the length (or a length penalty)."
+        }
+      ]
+    },
+    {
+      "title": "Q17.4 · Teacher forcing and exposure bias",
+      "tags": [
+        "Sham sir Q17.4",
+        "Type D: Theory",
+        "§17 Comparative theory",
+        "Ch 7",
+        "Ch 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) Explain teacher forcing in training a sequence decoder, and why it speeds up and stabilises training. (b) What is exposure bias, and how does it show up at inference? (c) Describe two mitigations, and say how a Transformer decoder's training relates to teacher forcing."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "At each training step the decoder receives the ground-truth previous token instead of its own prediction. Errors cannot compound during training, the gradient signal is clean, and for Transformers all positions can be trained in parallel."
+        },
+        {
+          "label": "(b)",
+          "text": "At inference the model must consume its own outputs, a distribution it never saw in training. One early mistake moves it into unfamiliar states and errors snowball (repetition, drifting off-topic), especially in long outputs."
+        },
+        {
+          "label": "(c)",
+          "text": "Scheduled sampling (gradually replace true previous tokens with model samples during training); sequence-level training or fine-tuning (e.g. minimum-risk or RL objectives on whole outputs); beam search at decode time to recover from locally poor choices. A Transformer decoder trained with a causal mask *is* teacher forcing: the shifted target sequence is the input, and the mask stops each position from seeing its own answer."
+        }
+      ]
+    },
+    {
+      "title": "Q17.5 · Have Transformers made RNNs obsolete?",
+      "tags": [
+        "Sham sir Q17.5",
+        "Type D: Theory",
+        "§17 Comparative theory",
+        "Ch 7",
+        "Ch 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Write a balanced, evidence-based answer (half a page). Cover where Transformers win, where recurrent models still have an advantage, and recent architectures that try to combine the two."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Where Transformers win",
+          "text": "Parallel training over the whole sequence; O(1) path length for long-range dependencies; they scale very well with data and parameters (pre-training: BERT, GPT); and they are best in class for language, speech and vision at scale."
+        },
+        {
+          "label": "Where RNNs keep an advantage",
+          "text": "Constant memory and compute per new step (no growing cache), which is ideal for streaming and edge devices (wearables, sensors, keyword spotting); cost linear in sequence length versus the O(n²) of full attention; often competitive on small datasets and simple temporal signals."
+        },
+        {
+          "label": "Bridging approaches",
+          "text": "Efficient or linear attention (cost linear in n); state-space and modern linear-recurrent models (e.g. S4/Mamba-style, RWKV) that train in parallel like a Transformer but run as a recurrence at inference; hybrids that mix attention layers with recurrent or convolutional layers."
+        },
+        {
+          "label": "Conclusion",
+          "text": "Transformers dominate large-scale sequence modelling, but recurrence is not obsolete. The best choice depends on sequence length, latency and memory budget, and data size."
+        }
+      ]
+    }
+  ]
+}

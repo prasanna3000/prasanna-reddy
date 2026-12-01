@@ -4,8 +4,139 @@
   "subtitle": "Contact session 6 · T1 Chapters 7–8 · convolution, padding, stride, pooling, parameters, classic architectures and transfer learning",
   "lesson": [
     {
+      "title": "Start here: study path (videos + boards)",
+      "lead": "Plain CNN first, then each idea that follows from it. One video, one board, one problem per step.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "How to use",
+          "text": "Go in order: **video → board → problem**, then the next step. Videos at 1.5×. Today: steps 1–6 (about 2 hours). Keep your printed M6 slides open at the slide numbers given.",
+          "color": "blue"
+        },
+        {
+          "type": "h",
+          "text": "1 · What a CNN is · M6 slides 18–31"
+        },
+        {
+          "type": "list",
+          "items": [
+            "▶ Watch: [C4W1L01 Computer Vision](https://www.youtube.com/results?search_query=deeplearning.ai+C4W1L01+Computer+Vision)",
+            "✎ Read: [Why not a plain MLP for images?](#/sem1/aiml-zg511/ch06/lesson/1), [The CNN pipeline](#/sem1/aiml-zg511/ch06/lesson/2)"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "2 · One filter sliding over an image · M6 slides 37–46"
+        },
+        {
+          "type": "list",
+          "items": [
+            "▶ Watch: [C4W1L02 Edge Detection Example](https://www.youtube.com/results?search_query=deeplearning.ai+C4W1L02+Edge+Detection+Example)",
+            "✎ Read: [The convolution operation](#/sem1/aiml-zg511/ch06/lesson/3)",
+            "✓ Solve: [Problem 1](#/sem1/aiml-zg511/ch06/worked/1)"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "3 · How big the output is · M6 slides 57–62"
+        },
+        {
+          "type": "list",
+          "items": [
+            "▶ Watch: [C4W1L04 Padding](https://www.youtube.com/results?search_query=deeplearning.ai+C4W1L04+Padding) + [C4W1L05 Strided Convolutions](https://www.youtube.com/results?search_query=deeplearning.ai+C4W1L05+Strided+Convolutions)",
+            "✎ Read: [Output size: padding and stride](#/sem1/aiml-zg511/ch06/lesson/4)",
+            "✓ Solve: [Problem 2](#/sem1/aiml-zg511/ch06/worked/2)"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "4 · Colour images, many filters: how many parameters · M6 slides 67–70, 94"
+        },
+        {
+          "type": "list",
+          "items": [
+            "▶ Watch: [C4W1L06 Convolutions Over Volume](https://www.youtube.com/results?search_query=deeplearning.ai+C4W1L06+Convolutions+Over+Volume) + [C4W1L07 One Layer of a Convolutional Net](https://www.youtube.com/results?search_query=deeplearning.ai+C4W1L07+One+Layer+of+a+Convolutional+Net)",
+            "✎ Read: [Channels and parameters](#/sem1/aiml-zg511/ch06/lesson/5)",
+            "✓ Solve: [Problem 4](#/sem1/aiml-zg511/ch06/worked/4)"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "5 · Pooling and 1×1 convolution · M6 slides 74–80, 96"
+        },
+        {
+          "type": "list",
+          "items": [
+            "▶ Watch: [C4W1L09 Pooling Layers](https://www.youtube.com/results?search_query=deeplearning.ai+C4W1L09+Pooling+Layers) + [C4W2L05 Network In Network](https://www.youtube.com/results?search_query=deeplearning.ai+C4W2L05+Network+In+Network)",
+            "✎ Read: [Pooling, ReLU and 1×1 convolutions](#/sem1/aiml-zg511/ch06/lesson/6)",
+            "✓ Solve: [Saurabh sir Q6.8 (Problem 44)](#/sem1/aiml-zg511/ch06/worked/44)"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "6 · The whole network, layer by layer · M6 slides 85–94"
+        },
+        {
+          "type": "list",
+          "items": [
+            "▶ Watch: [C4W1L10 CNN Example](https://www.youtube.com/results?search_query=deeplearning.ai+C4W1L10+CNN+Example) + [C4W1L11 Why Convolutions](https://www.youtube.com/results?search_query=deeplearning.ai+C4W1L11+Why+Convolutions)",
+            "✎ Read: [Fully connected head and softmax](#/sem1/aiml-zg511/ch06/lesson/7)",
+            "✓ Solve: [Problem 3](#/sem1/aiml-zg511/ch06/worked/3)"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "7 · How far one output can see (receptive field) · M6 slides 50–52"
+        },
+        {
+          "type": "list",
+          "items": [
+            "▶ No video: slides 50–52 explain it well",
+            "✓ Solve: [Saurabh sir P15 (Problem 32)](#/sem1/aiml-zg511/ch06/worked/32)"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "8 · Famous networks and ResNet · M6 slides 110–135"
+        },
+        {
+          "type": "list",
+          "items": [
+            "▶ Watch: [C4W2L02 Classic Networks](https://www.youtube.com/results?search_query=deeplearning.ai+C4W2L02+Classic+Networks) + [C4W2L03 ResNets](https://www.youtube.com/results?search_query=deeplearning.ai+C4W2L03+ResNets) + [C4W2L04 Why ResNets Work](https://www.youtube.com/results?search_query=deeplearning.ai+C4W2L04+Why+ResNets+Work)",
+            "✎ Read: [Classic architectures](#/sem1/aiml-zg511/ch06/lesson/8), [ResNet and residual learning](#/sem1/aiml-zg511/ch06/lesson/9)"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "9 · Reusing a trained network (transfer learning) · M6 slides 137–141"
+        },
+        {
+          "type": "list",
+          "items": [
+            "▶ Watch: [C4W2L09 Transfer Learning](https://www.youtube.com/results?search_query=deeplearning.ai+C4W2L09+Transfer+Learning)",
+            "✎ Read: [Design, transfer learning and tips](#/sem1/aiml-zg511/ch06/lesson/10)"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "10 · Exam check"
+        },
+        {
+          "type": "list",
+          "items": [
+            "✓ Solve: [Sep 2025 end-sem Q3, timed (10 marks)](#/sem1/aiml-zg511/p-es-reg-2025/worked/3)"
+          ]
+        },
+        {
+          "type": "note",
+          "label": "About the videos",
+          "text": "Andrew Ng's deeplearning.ai CNN course (Course 4), the closest match to these slides. Each link opens a YouTube search for that title. He writes **f** for the kernel size and **n_c** for channels; the slides use **k** and **C_in / C_out**. Same formulas."
+        }
+      ]
+    },
+    {
       "title": "Why not a plain MLP for images?",
-      "lead": "Images are huge, and objects can appear **anywhere**. CNNs exploit locality and reuse the same filter everywhere.",
+      "lead": "📄 M6 slides 9–23, 28–29 · Images are huge, and objects can appear **anywhere**. CNNs exploit locality and reuse the same filter everywhere.",
       "blocks": [
         {
           "type": "list",
@@ -43,13 +174,17 @@
         },
         {
           "type": "p",
+          "text": "*📄 M6 slides 28–29*"
+        },
+        {
+          "type": "p",
           "text": "Tasks: image classification, face detection, object recognition, image captioning, segmentation."
         }
       ]
     },
     {
       "title": "The CNN pipeline",
-      "lead": "**INPUT → [CONV → ReLU → POOL] × N → FLATTEN → FC → SOFTMAX**",
+      "lead": "📄 M6 slides 24, 32–35, 93, 99 · **INPUT → [CONV → ReLU → POOL] × N → FLATTEN → FC → SOFTMAX**",
       "blocks": [
         {
           "type": "p",
@@ -89,12 +224,12 @@
     },
     {
       "title": "The convolution operation",
-      "lead": "Slide the filter, multiply element-wise, add up (plus bias): one number per position.",
+      "lead": "📄 M6 slides 37–46, 53–55 · Slide the filter, multiply element-wise, add up (plus bias): one number per position.",
       "blocks": [
         {
           "type": "formula",
           "text": "(I ⋆ K)(i, j) = Σₘ Σₙ I(i + m, j + n) · K(m, n) + b",
-          "caption": "deep learning frameworks actually compute cross-correlation but call it convolution"
+          "caption": "deep learning frameworks actually compute cross-correlation but call it convolution · 📄 M6 slide 37"
         },
         {
           "type": "steps",
@@ -108,17 +243,16 @@
         },
         {
           "type": "p",
-          "text": "The 6 × 6 image below with the diagonal filter (1 on the diagonal, −1 elsewhere) gives a 4 × 4 feature map whose top-left value is **3**: the diagonal pattern is strongly present."
+          "text": "**Watch it slide (M6 slides 38–46):** the orange window is where the filter sits; the small numbers are the filter weights it multiplies by. Each position fills one cell of the feature map."
         },
         {
           "type": "widget",
-          "widget": "conv-calc",
+          "widget": "conv-anim",
           "config": {
             "input": "1 0 0 0 0 1\n0 1 0 0 1 0\n0 0 1 1 0 0\n1 0 0 0 1 0\n0 1 0 0 1 0\n0 0 1 0 1 0",
             "kernel": "1 -1 -1\n-1 1 -1\n-1 -1 1",
             "stride": 1,
-            "padding": 0,
-            "pool": 2
+            "padding": 0
           }
         },
         {
@@ -129,12 +263,12 @@
     },
     {
       "title": "Output size: padding and stride",
-      "lead": "Memorise **O = ⌊(n + 2p − k)/s⌋ + 1**.",
+      "lead": "📄 M6 slides 57–66 · Memorise **O = ⌊(n + 2p − k)/s⌋ + 1**.",
       "blocks": [
         {
           "type": "formula",
           "text": "O = ⌊(n + 2p − k) / s⌋ + 1",
-          "caption": "n = input size, k = kernel, p = padding, s = stride"
+          "caption": "n = input size, k = kernel, p = padding, s = stride · 📄 M6 slides 59, 61"
         },
         {
           "type": "table",
@@ -159,11 +293,15 @@
         },
         {
           "type": "p",
+          "text": "*📄 M6 slides 57–58*"
+        },
+        {
+          "type": "p",
           "text": "Examples: 6 × 6, k = 3, s = 1, p = 0 → 4 × 4. 6 × 6, k = 3, s = 2 → ⌊3/2⌋ + 1 = 2 × 2. 32 × 32, k = 5 → 28 × 28. 28 × 28, k = 3, p = 1 → 28 × 28 (same)."
         },
         {
           "type": "h",
-          "text": "Stride vs dilation"
+          "text": "Stride vs dilation · M6 slides 63–66"
         },
         {
           "type": "table",
@@ -198,23 +336,38 @@
         {
           "type": "p",
           "text": "A 3 × 3 kernel with r = 2 covers 5 × 5 with only 9 weights."
+        },
+        {
+          "type": "p",
+          "text": "**Watch dilation (📄 M6N slides 39–40, the slide's own example):** a 3 × 3 filter of 1s with dilation r = 2. The 9 orange taps sit 2 pixels apart, so the filter covers a 5 × 5 area (k_eff = 5) but still has only 9 weights; the faded cells in between are skipped. Top-left answer: 1 + 2 + 3 + 5 + 6 + 7 + 9 + 10 + 11 = **54**. Switch r back to 1 to compare."
+        },
+        {
+          "type": "widget",
+          "widget": "conv-anim",
+          "config": {
+            "input": "1 0 2 0 3 0 4\n0 0 0 0 0 0 0\n5 0 6 0 7 0 8\n0 0 0 0 0 0 0\n9 0 10 0 11 0 12\n0 0 0 0 0 0 0\n13 0 14 0 15 0 16",
+            "kernel": "1 1 1\n1 1 1\n1 1 1",
+            "stride": 1,
+            "padding": 0,
+            "dilation": 2
+          }
         }
       ]
     },
     {
       "title": "Channels and parameters",
-      "lead": "A filter is as **deep as its input**; the number of filters is the number of output channels.",
+      "lead": "📄 M6 slides 50–52, 67–73, 94 · A filter is as **deep as its input**; the number of filters is the number of output channels.",
       "blocks": [
         {
           "type": "formula",
           "text": "parameters = (K × K × Cᵢₙ + 1) × Cₒᵤₜ",
-          "caption": "independent of the image's height and width"
+          "caption": "independent of the image's height and width · 📄 M6 slide 94"
         },
         {
           "type": "list",
           "items": [
-            "Multi-channel: convolve each channel with its own kernel slice, then **sum across channels** plus one bias → one feature map.",
-            "64 filters of 3 × 3 on 32 × 32 × 3 → 30 × 30 × 64.",
+            "Multi-channel: convolve each channel with its own kernel slice, then **sum across channels** plus one bias → one feature map. (📄 M6 slides 67–71)",
+            "Input image 32 × 32 × 3 (height × width × RGB channels) with 64 filters of 3 × 3 → output **30 × 30 × 64** (a shape, not a multiplication): 30 = ⌊(32 − 3)/1⌋ + 1 (📄 M6 slide 59), and 64 = one feature map per filter (📄 M6 slide 70).",
             "5 × 5 filters, 3 input channels, 64 filters: (75 + 1) × 64 = **4,864**.",
             "3 × 3 filters, 128 channels, 256 filters: (1,152 + 1) × 256 = **295,168**.",
             "Pooling layers have **0** parameters (only hyperparameters k and s)."
@@ -222,23 +375,23 @@
         },
         {
           "type": "h",
-          "text": "Receptive field"
+          "text": "Receptive field · M6 slides 50–52"
         },
         {
           "type": "formula",
           "text": "RF_l = RF_{l−1} + (K_l − 1) × Πᵢ<l Sᵢ",
-          "caption": "stacked 3×3, stride 1: 3 → 5 → 7 → 9"
+          "caption": "stacked 3×3, stride 1: 3 → 5 → 7 → 9 · 📄 M6 slide 52"
         },
         {
           "type": "note",
           "label": "Why small kernels",
-          "text": "Two stacked 3 × 3 convs see 5 × 5 with 18 weights per channel pair instead of 25, and add an extra non-linearity. That's why VGG uses only 3 × 3."
+          "text": "Two stacked 3 × 3 convs see 5 × 5 with 18 weights per channel pair instead of 25, and add an extra non-linearity. That's why VGG uses only 3 × 3. (📄 M6 slides 52, 114)"
         }
       ]
     },
     {
       "title": "Pooling, ReLU and 1×1 convolutions",
-      "lead": "Pooling downsamples with **no parameters**; a 1×1 conv mixes channels cheaply.",
+      "lead": "📄 M6 slides 74–84, 96 · Pooling downsamples with **no parameters**; a 1×1 conv mixes channels cheaply.",
       "blocks": [
         {
           "type": "table",
@@ -267,27 +420,95 @@
         },
         {
           "type": "p",
+          "text": "*📄 M6 slides 74–76, 96*"
+        },
+        {
+          "type": "p",
           "text": "Pooling gives translation invariance, reduces computation and acts as mild regularisation. Max-pool 2 × 2, s = 2: 4 × 4 → 2 × 2."
         },
         {
           "type": "p",
-          "text": "ReLU is applied after each conv: cheap, non-saturating for positive inputs, gives sparse activations, scale-invariant. Downsides: dying ReLU, not zero-centred."
+          "text": "ReLU is applied after each conv: cheap, non-saturating for positive inputs, gives sparse activations, scale-invariant. Downsides: dying ReLU, not zero-centred. (📄 M6 slides 81–84)"
         },
         {
           "type": "h",
-          "text": "1×1 convolution (\"network in network\")"
+          "text": "1×1 convolution (\"network in network\") · M6 slides 77–80"
+        },
+        {
+          "type": "p",
+          "text": "**The idea in one line:** a 1 × 1 filter looks at **one pixel at a time**, but through **all its channels**, and mixes them into one number. It never looks at neighbours. (📄 M6 slide 77)"
+        },
+        {
+          "type": "formula",
+          "text": "Output(i, j) = Σ_c Input(i, j, c) · w_c + b",
+          "caption": "one weight per input channel, plus a bias · filter shape 1 × 1 × Cᵢₙ · 📄 M6 slide 78"
+        },
+        {
+          "type": "p",
+          "text": "**Tiny example.** Take a 3-channel input. One pixel holds (10, 20, 30) across its 3 channels. A 1 × 1 filter has 3 weights, (0.5, 0.2, 0.1), and bias 0."
         },
         {
           "type": "list",
           "items": [
-            "A weighted sum **across channels** at each pixel: no spatial context.",
-            "Reduces channels (256 → 64), adds non-linearity, cuts computation."
+            "**At that pixel:** 10 × 0.5 + 20 × 0.2 + 30 × 0.1 = 5 + 4 + 3 = **12**. Three channel values became one number.",
+            "**Do it at every pixel:** an H × W × 3 input becomes **H × W × 1**. Height and width never change (k = 1: ⌊(n − 1)/1⌋ + 1 = n).",
+            "**Use 64 such filters:** H × W × **64**. So a 1 × 1 conv only changes the **number of channels**."
           ]
         },
         {
-          "type": "formula",
-          "text": "5×5 conv 256 → 256: 5·5·256·256 = 1,638,400    vs    1×1 (256→64) + 5×5 (64→64) + 1×1 (64→256) = 16,384 + 102,400 + 16,384 = 135,168",
-          "caption": "about 12× fewer weights: the bottleneck design"
+          "type": "p",
+          "text": "**Why it's useful (📄 M6 slide 79):**"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Shrink channels:** 28 × 28 × 256 → 64 filters of 1 × 1 → **28 × 28 × 64**. Same picture size, a quarter of the channels.",
+            "**Add non-linearity:** a ReLU follows it, so you get an extra non-linear layer almost for free.",
+            "**Save computation:** shrink channels **before** an expensive 3 × 3 or 5 × 5 conv (used in Inception and ResNet)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**The bottleneck, step by step (📄 M6 slide 80):** we want 256 channels in and 256 out, with a 5 × 5 conv. Weights = K × K × Cᵢₙ × Cₒᵤₜ (ignoring biases)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Design",
+            "Layers",
+            "Weights"
+          ],
+          "rows": [
+            [
+              "Without 1 × 1",
+              "5 × 5 conv, 256 → 256",
+              "5 × 5 × 256 × 256 = **1,638,400**"
+            ],
+            [
+              "With 1 × 1 (bottleneck)",
+              "① 1 × 1, 256 → 64 (shrink)",
+              "1 × 1 × 256 × 64 = 16,384"
+            ],
+            [
+              "",
+              "② 5 × 5, 64 → 64 (the real work, on fewer channels)",
+              "5 × 5 × 64 × 64 = 102,400"
+            ],
+            [
+              "",
+              "③ 1 × 1, 64 → 256 (expand back)",
+              "1 × 1 × 64 × 256 = 16,384"
+            ],
+            [
+              "",
+              "Total",
+              "**135,168**"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "1,638,400 ÷ 135,168 ≈ **12× fewer weights**, same input and output shape."
         },
         {
           "type": "trap",
@@ -298,86 +519,239 @@
     },
     {
       "title": "Fully connected head and softmax",
-      "lead": "Flatten the final maps, then a dense layer y = f(Wx + b) maps features to class scores.",
+      "lead": "📄 M6 slides 85–91 · Conv layers → **Flatten** → **FC layer(s)** → **Softmax** → class probabilities.",
       "blocks": [
         {
-          "type": "p",
-          "text": "Example: x = (2, −1, 3), W = [[0.5, −0.2, 0.1], [−0.3, 0.4, 0.2]], b = (0.1, −0.2). z₁ = 1.0 + 0.2 + 0.3 + 0.1 = 1.6, z₂ = −0.6 − 0.4 + 0.6 − 0.2 = −0.6; ReLU → **(1.6, 0)**. Parameters 3 × 2 + 2 = 8."
-        },
-        {
-          "type": "p",
-          "text": "FC layers are parameter-heavy, lose spatial structure and need a fixed input size. Modern alternatives: global average pooling and 1×1 convs."
+          "type": "h",
+          "text": "1 · Flatten · M6 slide 85"
         },
         {
           "type": "formula",
-          "text": "softmax(z)ᵢ = e^{zᵢ}/Σe^{zⱼ}:  z = (2, 1, 0.1) → (0.659, 0.242, 0.099)"
-        }
-      ]
-    },
-    {
-      "title": "Classic architectures",
-      "lead": "Each landmark network added one idea that is still used today.",
-      "blocks": [
+          "text": "H × W × C → H · W · C",
+          "caption": "just reshapes the last feature maps into one vector · 0 parameters · e.g. 7 × 7 × 32 → 1,568"
+        },
+        {
+          "type": "h",
+          "text": "2 · Fully connected (dense) layer · M6 slides 85–86"
+        },
+        {
+          "type": "formula",
+          "text": "y = f(Wx + b)",
+          "caption": "x: n inputs · W: m × n weights · b: m biases · f: activation · y: m outputs · 📄 M6 slide 86"
+        },
+        {
+          "type": "formula",
+          "text": "parameters = n × m + m = m(n + 1)",
+          "caption": "every input connects to every output, plus one bias per output · 📄 M6 slide 86"
+        },
+        {
+          "type": "p",
+          "text": "**Example (📄 M6 slide 87):** a dense layer with 3 inputs and 2 output neurons, ReLU activation. Given:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Input:** x = (2, −1, 3)",
+            "**Weights** (2 neurons × 3 inputs): W = [[0.5,−0.2,0.1],[−0.3,0.4,0.2]]",
+            "**Bias:** b = (0.1, −0.2)"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Step 1 · Neuron 1** (row 1 of W): z₁ = 0.5(2) + (−0.2)(−1) + 0.1(3) + 0.1 = 1.0 + 0.2 + 0.3 + 0.1 = **1.6**",
+            "**Step 2 · Neuron 2** (row 2 of W): z₂ = (−0.3)(2) + 0.4(−1) + 0.2(3) + (−0.2) = −0.6 − 0.4 + 0.6 − 0.2 = **−0.6**",
+            "**Step 3 · ReLU:** y = (max(0, 1.6), max(0, −0.6)) = **(1.6, 0)**",
+            "**Parameters:** 3 × 2 weights + 2 biases = **8**"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Pros and cons of FC layers (📄 M6 slide 88):**"
+        },
         {
           "type": "table",
           "head": [
-            "Network",
-            "Year",
-            "Key ideas",
-            "Size"
+            "FC advantages",
+            "FC disadvantages"
           ],
           "rows": [
             [
-              "LeNet-5",
-              "1998",
-              "First successful CNN; conv-pool-conv-pool-FC; tanh/sigmoid; average pooling; MNIST",
-              "60K params"
+              "Can learn any function (universal approximation)",
+              "**Parameter heavy** → overfitting risk"
             ],
             [
-              "AlexNet",
-              "2012",
-              "ReLU, dropout, data augmentation, GPUs, LRN; 5 conv + 3 FC; won ImageNet (top-5 error 15.3%)",
-              "60M"
+              "Any input size → any output size",
+              "**Loses spatial structure**"
             ],
             [
-              "VGG-16",
-              "2014",
-              "Only 3×3 conv (s 1, p 1) and 2×2 max-pool; 13 conv + 3 FC; simple and deep",
-              "138M"
+              "Non-linear, complex mappings",
+              "Needs a **fixed input size**"
             ],
             [
-              "NiN",
-              "2013",
-              "MLPconv (1×1 convs), global average pooling replaces FC",
-              "Few params"
-            ],
-            [
-              "GoogLeNet / Inception",
-              "2014",
-              "Parallel 1×1, 3×3, 5×5, pool branches, concatenated; 1×1 bottlenecks; 22 layers; auxiliary classifiers",
-              "5M (12× fewer than AlexNet)"
-            ],
-            [
-              "ResNet",
-              "2015",
-              "Residual blocks y = F(x) + x; skip connections; 50–152 layers; won ImageNet 2015 (3.6%)",
-              "25M (ResNet-50)"
+              "Combines information from the whole image",
+              "Costly matrix multiplication"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Inception's 1×1 reduction cut one module from about 390M to 118M operations (3.3×). Factorisation (v3): 5×5 → two 3×3 (28% fewer operations); 3×3 → 3×1 + 1×3."
+          "text": "Modern alternatives: **global average pooling (GAP)** and **1 × 1 convs** (📄 M6 slide 88)."
+        },
+        {
+          "type": "h",
+          "text": "3 · Softmax · M6 slides 89–91"
+        },
+        {
+          "type": "formula",
+          "text": "softmax(zᵢ) = e^{zᵢ} / Σⱼ e^{zⱼ}",
+          "caption": "turns K scores (logits) into K probabilities that add to 1 · used in the last layer for multi-class · 📄 M6 slides 89–90"
+        },
+        {
+          "type": "p",
+          "text": "**Example (📄 M6 slide 91):** logits z = (2.0, 1.0, 0.1) for 3 classes."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Step 1 · Exponentials:** e^{2.0} = 7.389, e^{1.0} = 2.718, e^{0.1} = 1.105.",
+            "**Step 2 · Sum:** 7.389 + 2.718 + 1.105 = 11.212.",
+            "**Step 3 · Divide:** 7.389/11.212 = **0.659**, 2.718/11.212 = **0.242**, 1.105/11.212 = **0.099** (they add to 1)."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Softmax derivative · M6 slide 90",
+          "text": "∂σᵢ/∂zⱼ = σᵢ(1 − σᵢ) if i = j, and −σᵢσⱼ if i ≠ j."
+        }
+      ]
+    },
+    {
+      "title": "Classic architectures",
+      "lead": "📄 M6 slides 105, 110–135 · Each landmark network added one idea that is still used today. Asked as **theory** (compare, explain the idea); numbers only as a setting (e.g. a VGG layer's 3 × 3, s 1, p 1).",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "LeNet-5",
+            "AlexNet",
+            "NiN",
+            "VGG-16",
+            "GoogLeNet",
+            "ResNet"
+          ],
+          "rows": [
+            [
+              "**Year**",
+              "1998",
+              "2012",
+              "2013",
+              "2014",
+              "2014",
+              "2015"
+            ],
+            [
+              "**Depth**",
+              "5 layers: conv-pool-conv-pool-FC (slide 105)",
+              "**8**: 5 conv + 3 FC",
+              "MLPconv blocks",
+              "**16**: 13 conv + 3 FC",
+              "**22** (9 Inception modules)",
+              "**18 / 34 / 50 / 101 / 152**"
+            ],
+            [
+              "**Filter sizes**",
+              "5 × 5",
+              "**11 × 11** (stride 4), then 5 × 5, then 3 × 3",
+              "**1 × 1** (inside MLPconv)",
+              "**only 3 × 3** (s 1, p 1) + 2 × 2 max-pool",
+              "1 × 1, 3 × 3, 5 × 5 **in parallel**",
+              "7 × 7 first, then 3 × 3 (+ 1 × 1 in bottlenecks)"
+            ],
+            [
+              "**Parameters**",
+              "**60K**",
+              "**60M**",
+              "fewer than AlexNet",
+              "**138M**",
+              "**5M** (12× fewer than AlexNet)",
+              "**11.7M** (R-18) · **25.6M** (R-50) · 60M (R-152)"
+            ],
+            [
+              "**Input / task**",
+              "32 × 32 **grayscale**, handwritten digits (MNIST)",
+              "224 × 224 × 3 (227 in the diagram), ImageNet",
+              "ImageNet-style",
+              "224 × 224 × 3, ImageNet",
+              "224 × 224 × 3, ImageNet",
+              "224 × 224 × 3, ImageNet"
+            ],
+            [
+              "**Activation / pooling**",
+              "sigmoid / tanh, **average** pooling",
+              "**ReLU**, max-pool",
+              "ReLU, **global average pooling**",
+              "ReLU, max-pool",
+              "ReLU, max-pool, GAP at the end",
+              "ReLU, batch norm, GAP"
+            ],
+            [
+              "**Key idea**",
+              "First successful CNN",
+              "ReLU, **dropout**, data augmentation, **GPUs**, LRN",
+              "**1 × 1 convs** + **GAP replaces FC**",
+              "Small filters, very deep, uniform design",
+              "**Inception module**: several filter sizes side by side, concatenated; 1 × 1 bottlenecks",
+              "**Residual block y = F(x) + x** (skip connection)"
+            ],
+            [
+              "**Problem it fixed**",
+              "Hand-made features",
+              "Too shallow / slow to train big nets",
+              "Huge FC layers, overfitting",
+              "Big filters waste parameters: two 3 × 3 ≈ one 5 × 5, fewer params, more ReLUs",
+              "Which filter size? Use all; keep cost low with 1 × 1",
+              "Deep plain nets get **worse** (degradation, vanishing gradient)"
+            ],
+            [
+              "**Result**",
+              "–",
+              "Won ImageNet 2012 (top-5 15.3%)",
+              "Inspired Inception",
+              "Runner-up 2014; popular backbone",
+              "Won ImageNet 2014 (6.67%)",
+              "Won ImageNet 2015 (3.6%)"
+            ],
+            [
+              "**Slides**",
+              "105, 110–111",
+              "105, 112–113",
+              "116–120",
+              "105, 114–115",
+              "121–127",
+              "128–135"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Exam one-liners",
+          "text": "• **LeNet-5 vs AlexNet:** 5 vs 8 layers · 5 × 5 vs 11 × 11/5 × 5/3 × 3 · 60K vs 60M · digits vs ImageNet (your EC-2 Q1a).\n• **Why VGG uses 3 × 3:** same receptive field (two 3 × 3 = 5 × 5, three = 7 × 7) with fewer weights (18 vs 25, 27 vs 49 per channel pair) and more ReLUs (slide 114).\n• **ResNet's fix:** learn F(x) = H(x) − x; ∂L/∂x = ∂L/∂y (1 + ∂F/∂x), and the \"1\" keeps the gradient alive (slides 129, 134).\n• **Why fewer params in NiN/GoogLeNet:** GAP instead of big FC layers; 1 × 1 convs shrink channels first (slides 119, 124)."
+        },
+        {
+          "type": "p",
+          "text": "Inception's 1×1 reduction cut one module from about 390M to 118M operations (3.3×). Factorisation (v3): 5×5 → two 3×3 (28% fewer operations); 3×3 → 3×1 + 1×3. (📄 M6 slide 124)"
         }
       ]
     },
     {
       "title": "ResNet and residual learning",
-      "lead": "Learn the **residual** F(x) = H(x) − x, so the block outputs **y = F(x) + x**.",
+      "lead": "📄 M6 slides 128–135 · Learn the **residual** F(x) = H(x) − x, so the block outputs **y = F(x) + x**.",
       "blocks": [
         {
           "type": "p",
-          "text": "The surprise: a 56-layer plain network had **higher training error** than an 18-layer one. Not overfitting, but an optimisation problem (degradation)."
+          "text": "The surprise: a 56-layer plain network had **higher training error** than an 18-layer one. Not overfitting, but an optimisation problem (degradation). (📄 M6 slide 128)"
         },
         {
           "type": "list",
@@ -391,13 +765,13 @@
         {
           "type": "formula",
           "text": "Bottleneck block: 1×1 (256→64) + 3×3 (64→64) + 1×1 (64→256) = 16,384 + 36,864 + 16,384 ≈ 70K  vs  3×3 (256→256) ≈ 590K",
-          "caption": "≈ 8.4× fewer"
+          "caption": "≈ 8.4× fewer · 📄 M6 slide 131"
         }
       ]
     },
     {
       "title": "Design, transfer learning and tips",
-      "lead": "Start from a proven network and **transfer** it whenever you can.",
+      "lead": "📄 M6 slides 98–108, 137–146 · Start from a proven network and **transfer** it whenever you can.",
       "blocks": [
         {
           "type": "table",
@@ -430,6 +804,10 @@
           ]
         },
         {
+          "type": "p",
+          "text": "*📄 M6 slides 140–141*"
+        },
+        {
           "type": "list",
           "items": [
             "Always: spatial reduction + channel expansion. Deep networks: skip connections. Tight budget: bottlenecks (MobileNet, EfficientNet).",
@@ -449,214 +827,2169 @@
     {
       "title": "Convolve, ReLU, max-pool",
       "tags": [
+        "📘 Classroom · M6 slides 39–46 example",
+        "📄 M6 slides 38–46, 75, 84",
         "convolution",
         "by hand"
       ],
       "problem": [
         {
           "type": "p",
-          "text": "6 × 6 binary image (rows: 100001, 010010, 001100, 100010, 010010, 001010) with filter [[1, −1, −1], [−1, 1, −1], [−1, −1, 1]], stride 1, no padding. Then ReLU, then 2 × 2 max-pool with stride 2."
+          "text": "A 6 × 6 binary image (rows: 100001, 010010, 001100, 100010, 010010, 001010) is convolved with the filter K = [[1, −1, −1], [−1, 1, −1], [−1, −1, 1]], stride 1, no padding. Then ReLU, then 2 × 2 max-pooling with stride 2.\n(a) What is the size of the feature map? (b) Compute every entry of the feature map. (c) Apply ReLU. (d) Apply max-pooling and give the final output."
         }
       ],
       "steps": [
         {
-          "label": "Size",
-          "text": "(6 − 3)/1 + 1 = 4 → 4 × 4"
+          "label": "What is tested",
+          "text": "One full pass of the three CNN building blocks by hand: convolution (slide the filter, multiply, add), ReLU (negatives → 0) and 2 × 2 max-pooling with stride 2. Same example as M6 slides 38–46."
         },
         {
-          "label": "Top-left",
-          "text": "Diagonal 1·1 + 1·1 + 1·1 = 3, and every off-diagonal input is 0 → **3**"
+          "label": "Plan of attack",
+          "text": "1. Output size from slide 59. 2. For each of the 16 filter positions: copy the 3 × 3 window, multiply cell by cell with the filter, add. 3. ReLU every entry. 4. Max of each 2 × 2 block."
         },
         {
-          "label": "Feature map",
-          "text": "[[3, −1, −3, −1], [−3, 1, 0, −3], [−3, −3, 0, 1], [3, −2, −2, −1]]"
+          "label": "Notation",
+          "text": "I = input image, K = filter, O(r, c) = feature-map entry in row r, column c (counted from 1). Because the image is 0/1, a window's sum is just **the sum of the filter weights sitting on the 1s**: every 0 contributes nothing."
         },
         {
-          "label": "ReLU",
-          "text": "[[3, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [3, 0, 0, 0]]"
+          "label": "Step 1 · Output size",
+          "text": "n = 6, k = 3, p = 0, s = 1 (📄 M6 slide 59)\nO = ⌊(6 + 2·0 − 3)/1⌋ + 1 = 3 + 1 = **4** → the feature map is **4 × 4** (16 positions)."
         },
         {
-          "label": "Max-pool",
-          "text": "[[3, 0], [3, 1]]"
+          "label": "Step 2 · The filter",
+          "text": "K = [[1, −1, −1], [−1, 1, −1], [−1, −1, 1]]: **+1 on the diagonal, −1 everywhere else**. It rewards a diagonal line of 1s and penalises 1s off the diagonal."
+        },
+        {
+          "label": "Step 3 · Row 1 of the feature map",
+          "text": "Filter top edge on image row 1, sliding right by s = 1:\nO(1,1): window [[1, 0, 0], [0, 1, 0], [0, 0, 1]] → 1·1 + 1·1 + 1·1 = **3**\nO(1,2): window [[0, 0, 0], [1, 0, 0], [0, 1, 1]] → 1·(−1) + 1·(−1) + 1·1 = **−1**\nO(1,3): window [[0, 0, 0], [0, 0, 1], [1, 1, 0]] → 1·(−1) + 1·(−1) + 1·(−1) = **−3**\nO(1,4): window [[0, 0, 1], [0, 1, 0], [1, 0, 0]] → 1·(−1) + 1·1 + 1·(−1) = **−1**\nRow 1 = [3, −1, −3, −1]"
+        },
+        {
+          "label": "Step 4 · Row 2 of the feature map",
+          "text": "Filter top edge on image row 2, sliding right by s = 1:\nO(2,1): window [[0, 1, 0], [0, 0, 1], [1, 0, 0]] → 1·(−1) + 1·(−1) + 1·(−1) = **−3**\nO(2,2): window [[1, 0, 0], [0, 1, 1], [0, 0, 0]] → 1·1 + 1·1 + 1·(−1) = **1**\nO(2,3): window [[0, 0, 1], [1, 1, 0], [0, 0, 1]] → 1·(−1) + 1·(−1) + 1·1 + 1·1 = **0**\nO(2,4): window [[0, 1, 0], [1, 0, 0], [0, 1, 0]] → 1·(−1) + 1·(−1) + 1·(−1) = **−3**\nRow 2 = [−3, 1, 0, −3]"
+        },
+        {
+          "label": "Step 5 · Row 3 of the feature map",
+          "text": "Filter top edge on image row 3, sliding right by s = 1:\nO(3,1): window [[0, 0, 1], [1, 0, 0], [0, 1, 0]] → 1·(−1) + 1·(−1) + 1·(−1) = **−3**\nO(3,2): window [[0, 1, 1], [0, 0, 0], [1, 0, 0]] → 1·(−1) + 1·(−1) + 1·(−1) = **−3**\nO(3,3): window [[1, 1, 0], [0, 0, 1], [0, 0, 1]] → 1·1 + 1·(−1) + 1·(−1) + 1·1 = **0**\nO(3,4): window [[1, 0, 0], [0, 1, 0], [0, 1, 0]] → 1·1 + 1·1 + 1·(−1) = **1**\nRow 3 = [−3, −3, 0, 1]"
+        },
+        {
+          "label": "Step 6 · Row 4 of the feature map",
+          "text": "Filter top edge on image row 4, sliding right by s = 1:\nO(4,1): window [[1, 0, 0], [0, 1, 0], [0, 0, 1]] → 1·1 + 1·1 + 1·1 = **3**\nO(4,2): window [[0, 0, 0], [1, 0, 0], [0, 1, 0]] → 1·(−1) + 1·(−1) = **−2**\nO(4,3): window [[0, 0, 1], [0, 0, 1], [1, 0, 1]] → 1·(−1) + 1·(−1) + 1·(−1) + 1·1 = **−2**\nO(4,4): window [[0, 1, 0], [0, 1, 0], [0, 1, 0]] → 1·(−1) + 1·1 + 1·(−1) = **−1**\nRow 4 = [3, −2, −2, −1]"
+        },
+        {
+          "label": "Step 7 · Full feature map",
+          "text": "O = [[3, −1, −3, −1], [−3, 1, 0, −3], [−3, −3, 0, 1], [3, −2, −2, −1]]\nThe **3**s at (1, 1) and (4, 1) are where a full diagonal of 1s sits under the filter."
+        },
+        {
+          "label": "Step 8 · ReLU",
+          "text": "ReLU(x) = max(0, x) on every entry (📄 M6 slides 81–84): negatives become 0, positives stay.\nReLU(O) = [[3, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [3, 0, 0, 0]]"
+        },
+        {
+          "label": "Step 9 · 2 × 2 max-pool, stride 2",
+          "text": "Size: pooling uses the **same output-size formula as convolution** (📄 M6 slide 59), O = ⌊(n + 2p − k)/s⌋ + 1, with n = 4 (the ReLU map is 4 × 4), k = 2 (the pool window), s = 2 and p = 0 (pooling has no padding):\nO = ⌊(4 + 0 − 2)/2⌋ + 1 = 1 + 1 = **2** → 2 × 2 (📄 M6 slides 74–75). Take the largest value in each non-overlapping 2 × 2 block:\nBlock rows 1–2, cols 1–2: max(3, 0, 0, 1) = **3**\nBlock rows 1–2, cols 3–4: max(0, 0, 0, 0) = **0**\nBlock rows 3–4, cols 1–2: max(0, 0, 3, 0) = **3**\nBlock rows 3–4, cols 3–4: max(0, 1, 0, 0) = **1**\nPooled = [[3, 0], [3, 1]]"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "Size 4 × 4 · feature map [[3, −1, −3, −1], [−3, 1, 0, −3], [−3, −3, 0, 1], [3, −2, −2, −1]] · ReLU [[3, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [3, 0, 0, 0]] · pooled **[[3, 0], [3, 1]]**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Flipping the filter: deep-learning \"convolution\" is cross-correlation (📄 M6 slide 37), so use the filter as given.\n• Sliding the filter partly off the image: with p = 0 it must fit completely (only 4 positions per row).\n• Applying ReLU after pooling instead of before (order: conv → ReLU → pool).\n• Pooling with overlap: stride 2 means the 2 × 2 blocks do not overlap."
         }
       ],
-      "answer": "Pooled output [[3, 0], [3, 1]]. Values of 3 mark where the diagonal pattern appears."
+      "answer": "Feature map [[3, −1, −3, −1], [−3, 1, 0, −3], [−3, −3, 0, 1], [3, −2, −2, −1]]; after ReLU and 2 × 2 max-pool: **[[3, 0], [3, 1]]**. The 3s mark where the diagonal pattern appears.",
+      "priority": "must",
+      "priorityWhy": "Convolution by hand: asked in the May 2026 end-sem (Q5, two filters with padding)"
     },
     {
-      "title": "Stride 2",
+      "title": "Stride: output size with padding, then a strided convolution by hand",
       "tags": [
-        "output size"
+        "📘 Classroom · M6N numerical deck",
+        "📄 M6 slides 59–62",
+        "📄 M6N slides 33–36",
+        "output size",
+        "stride"
       ],
       "problem": [
         {
           "type": "p",
-          "text": "Same image and filter with stride 2. Size and values?"
+          "text": "Both parts are from the CNN numerical deck (M6N).\n(a) **M6N Problem 1 (slides 33–34):** a 32 × 32 grayscale image, 5 × 5 kernel, padding p = 2, stride s = 2. (i) What is the output feature-map size? (ii) How many positions does the kernel visit? (iii) With 64 such filters, what is the output volume?\n(b) **M6N Problem 2 (slides 35–36):** input I = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]], kernel K = [[1, 0], [0, −1]], stride 2, no padding. Compute the output."
         }
       ],
       "steps": [
         {
-          "label": "Size",
-          "text": "⌊(6 − 3)/2⌋ + 1 = ⌊1.5⌋ + 1 = 2 → 2 × 2"
+          "label": "What is tested",
+          "text": "The output-size formula with **padding and stride together** (the way exam questions combine them), the output volume with many filters, and one strided convolution by hand where the filter jumps 2 cells (📄 M6 slides 59–62)."
         },
         {
-          "label": "Positions",
-          "text": "Top-left corners at (0,0), (0,2), (2,0), (2,2)"
+          "label": "Plan of attack",
+          "text": "(a) Put n, k, p, s into O = ⌊(n + 2p − k)/s⌋ + 1; positions = O × O; volume depth = number of filters. (b) Size first, then the 4 windows, each a 2 × 2 multiply-and-add."
         },
         {
-          "label": "Values",
-          "text": "[[3, −3], [−3, 0]]"
+          "label": "(a)(i) Output size",
+          "text": "n = 32, k = 5, p = 2, s = 2 (📄 M6 slide 59)\nO = ⌊(32 + 2·2 − 5)/2⌋ + 1\n= ⌊(32 + 4 − 5)/2⌋ + 1\n= ⌊31/2⌋ + 1 = ⌊15.5⌋ + 1\n= 15 + 1 = **16** → **16 × 16**"
+        },
+        {
+          "label": "(a)(ii) Kernel positions",
+          "text": "One position per output cell: 16 × 16 = **256** positions."
+        },
+        {
+          "label": "(a)(iii) Output volume, 64 filters",
+          "text": "Each filter gives one 16 × 16 map, and the maps stack as channels (📄 M6 slide 70): **16 × 16 × 64**."
+        },
+        {
+          "label": "(b) Step 1 · Output size",
+          "text": "n = 4, k = 2, p = 0, s = 2: O = ⌊(4 + 0 − 2)/2⌋ + 1 = 1 + 1 = **2** → 2 × 2 (4 positions). Top-left corners at rows 1, 3 and columns 1, 3: the filter **skips** column 2 and row 2 as starting points."
+        },
+        {
+          "label": "(b) Step 2 · Row 1 of the output",
+          "text": "O(1,1): window [[1, 2], [5, 6]] (image rows 1–2, columns 1–2)\n= 1·1 + 2·0 + 5·0 + 6·(−1) = 1 − 6 = **−5**\nO(1,2): window [[3, 4], [7, 8]] (image rows 1–2, columns 3–4)\n= 3·1 + 4·0 + 7·0 + 8·(−1) = 3 − 8 = **−5**"
+        },
+        {
+          "label": "(b) Step 3 · Row 2 of the output",
+          "text": "O(2,1): window [[9, 10], [13, 14]] (image rows 3–4, columns 1–2)\n= 9·1 + 10·0 + 13·0 + 14·(−1) = 9 − 14 = **−5**\nO(2,2): window [[11, 12], [15, 16]] (image rows 3–4, columns 3–4)\n= 11·1 + 12·0 + 15·0 + 16·(−1) = 11 − 16 = **−5**"
+        },
+        {
+          "label": "(b) Step 4 · Output",
+          "text": "Output = **[[−5, −5], [−5, −5]]**. Every window gives top-left minus bottom-right, and in this image that difference is always 5 (one row down and one column right adds 4 + 1)."
+        },
+        {
+          "label": "Same idea on the lecture slide",
+          "text": "M6 slide 60 does stride 3 on the 6 × 6 image of Problem 1: ⌊(6 − 3)/3⌋ + 1 = 2 → [[3, −1], [3, −1]]. Set stride 3 in the animation on \"The convolution operation\" board to watch it."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) 16 × 16 · 256 positions · volume 16 × 16 × 64 · (b) [[−5, −5], [−5, −5]]"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• (a): forgetting the 2p, or writing 31/2 + 1 = 16.5 instead of taking the **floor** (15) first.\n• (a)(iii): giving 64 as the size instead of the **depth**.\n• (b): moving the filter by 1 instead of by s = 2."
         }
       ],
-      "answer": "2 × 2 map [[3, −3], [−3, 0]]. Take the floor when the division isn't exact."
+      "answer": "(a) 16 × 16, 256 positions, 16 × 16 × 64 with 64 filters. (b) [[−5, −5], [−5, −5]].",
+      "priority": "must",
+      "priorityWhy": "Strided convolution by hand (M6N slides 33–36); Sham sir Q41 asks the same size calculation"
     },
     {
       "title": "Shapes and parameters through a small CNN",
       "tags": [
+        "📘 Classroom practice",
+        "📄 M6 slides 59, 87, 94, 96",
         "shapes",
         "parameters"
       ],
       "problem": [
         {
           "type": "p",
-          "text": "32×32×3 → conv 3×3, 16 filters, p = 1 → max-pool 2 → conv 3×3, 32 filters, p = 0 → max-pool 2 → flatten → dense 10. Give each shape and the parameter count."
+          "text": "A small CNN takes a **32 × 32 × 3** image. All convs use stride 1; both max-pools are 2 × 2 with stride 2."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Conv1: 16 filters of 3 × 3, padding p = 1",
+            "Max-pool 2 × 2",
+            "Conv2: 32 filters of 3 × 3, padding p = 0",
+            "Max-pool 2 × 2",
+            "Flatten → Dense layer with 10 outputs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Find the **output shape** of every layer and the **number of parameters** in each, and the total."
         }
       ],
       "steps": [
         {
+          "label": "Formulas",
+          "text": "Size: O = ⌊(n + 2p − k)/s⌋ + 1 (📄 M6 slide 59).\nConv params: (K × K × Cᵢₙ + 1) × Cₒᵤₜ (📄 M6 slide 94).\nPool: 0 params, depth unchanged (📄 M6 slide 96).\nFlatten: H × W × C → one vector of H · W · C numbers, 0 params (📄 M6 slide 85).\nDense: y = f(Wx + b); params = n × m + m = m(n + 1), n inputs, m outputs (📄 M6 slide 86)."
+        },
+        {
           "label": "Conv1",
-          "text": "(32 + 2 − 3)/1 + 1 = 32 → 32×32×16; params (3·3·3 + 1)·16 = **448**"
+          "text": "Size: ⌊(32 + 2 − 3)/1⌋ + 1 = 32 → **32 × 32 × 16**.\nParams: (3 × 3 × 3 + 1) × 16 = 28 × 16 = **448**."
         },
         {
           "label": "Pool1",
-          "text": "16×16×16; 0 params"
+          "text": "Size: ⌊(32 − 2)/2⌋ + 1 = 16 → **16 × 16 × 16**.\nParams: **0**."
         },
         {
           "label": "Conv2",
-          "text": "16 − 3 + 1 = 14 → 14×14×32; params (3·3·16 + 1)·32 = **4,640**"
+          "text": "Size: ⌊(16 + 0 − 3)/1⌋ + 1 = 14 → **14 × 14 × 32**.\nParams: (3 × 3 × 16 + 1) × 32 = 145 × 32 = **4,640** (Cᵢₙ = 16, the depth coming out of Pool1)."
         },
         {
           "label": "Pool2",
-          "text": "7×7×32; 0 params"
+          "text": "Size: ⌊(14 − 2)/2⌋ + 1 = 7 → **7 × 7 × 32**.\nParams: **0**."
         },
         {
           "label": "Flatten",
-          "text": "7·7·32 = 1,568"
+          "text": "7 × 7 × 32 = **1,568** numbers in one vector. Params: **0**."
         },
         {
           "label": "Dense",
-          "text": "1,568·10 + 10 = **15,690**"
+          "text": "1,568 inputs → 10 outputs.\nParams: 1,568 × 10 + 10 = 15,680 + 10 = **15,690**."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "| Layer | Output shape | Params |\n|---|---|---|\n| Conv1 | 32 × 32 × 16 | 448 |\n| Pool1 | 16 × 16 × 16 | 0 |\n| Conv2 | 14 × 14 × 32 | 4,640 |\n| Pool2 | 7 × 7 × 32 | 0 |\n| Flatten | 1,568 | 0 |\n| Dense | 10 | 15,690 |\n| **Total** | | **20,778** |"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using Cᵢₙ = 3 for Conv2 (it's 16, from the previous layer); forgetting the padding in Conv1; giving pools or flatten parameters; forgetting the 10 dense biases."
         }
       ],
-      "answer": "Total 448 + 4,640 + 15,690 = 20,778 parameters. Most are in the dense layer."
+      "answer": "Shapes 32×32×16 → 16×16×16 → 14×14×32 → 7×7×32 → 1,568 → 10. Total 448 + 4,640 + 15,690 = **20,778** parameters; most sit in the dense layer.",
+      "priority": "must",
+      "priorityWhy": "Layer-by-layer shapes and parameters: Sep 2025 end-sem Q3 and Saurabh sir's Practice Paper Q3"
     },
     {
       "title": "Conv parameter counts",
       "tags": [
+        "📘 Classroom · M6 slide 95 example",
+        "📄 M6 slides 94, 96",
         "parameters"
       ],
       "problem": [
         {
           "type": "p",
-          "text": "(a) First layer: 224×224×3 input, 64 filters of 5×5. (b) Deeper layer: 56×56×128 input, 256 filters of 3×3. (c) A 2×2 max-pool on 56×56×128."
+          "text": "Find the number of **trainable parameters** (weights + biases) in each layer:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**(a)** First conv layer: input 224 × 224 × 3, **64 filters of 5 × 5**.",
+            "**(b)** Deeper conv layer: input 56 × 56 × 128, **256 filters of 3 × 3**.",
+            "**(c)** A **2 × 2 max-pool, stride 2** on 56 × 56 × 128. Also give its output shape."
+          ]
         }
       ],
       "steps": [
         {
+          "label": "Formula",
+          "text": "Conv: (K × K × Cᵢₙ + 1) × Cₒᵤₜ (📄 M6 slide 94). Cᵢₙ = input depth, Cₒᵤₜ = number of filters, +1 = bias per filter. Height and width are not used."
+        },
+        {
           "label": "(a)",
-          "text": "(5·5·3 + 1)·64 = 76·64 = **4,864**"
+          "text": "K = 5, Cᵢₙ = 3, Cₒᵤₜ = 64.\nPer filter: 5 × 5 × 3 + 1 = 75 + 1 = 76.\nTotal: 76 × 64 = **4,864**."
         },
         {
           "label": "(b)",
-          "text": "(3·3·128 + 1)·256 = 1,153·256 = **295,168**"
+          "text": "K = 3, Cᵢₙ = 128, Cₒᵤₜ = 256.\nPer filter: 3 × 3 × 128 + 1 = 1,152 + 1 = 1,153.\nTotal: 1,153 × 256 = **295,168**."
         },
         {
           "label": "(c)",
-          "text": "**0**; the output is 28×28×128"
-        }
-      ],
-      "answer": "4,864 · 295,168 · 0. The image's height and width never enter the count."
-    },
-    {
-      "title": "Receptive field and dilation",
-      "tags": [
-        "receptive field"
-      ],
-      "problem": [
-        {
-          "type": "p",
-          "text": "(a) Receptive field after four stacked 3×3 convs, stride 1. (b) Effective size of a 3×3 kernel with dilation r = 3."
-        }
-      ],
-      "steps": [
-        {
-          "label": "(a)",
-          "text": "3 → 3 + 2 = 5 → 7 → **9**"
+          "text": "Pooling only takes the max; it has nothing to learn → **0** parameters (📄 M6 slide 96).\nOutput: ⌊(56 − 2)/2⌋ + 1 = 28 per side, depth unchanged → **28 × 28 × 128**."
         },
         {
-          "label": "(b)",
-          "text": "k + (k − 1)(r − 1) = 3 + 2·2 = **7**, so 7 × 7 with 9 weights"
+          "label": "Where marks are lost",
+          "text": "Using 224 or 56 in the count; forgetting the +1 bias; using Cₒᵤₜ as the filter depth; giving pooling parameters."
         }
       ],
-      "answer": "9 × 9; 7 × 7."
-    },
-    {
-      "title": "Bottleneck savings",
-      "tags": [
-        "1×1 conv",
-        "ResNet"
-      ],
-      "problem": [
-        {
-          "type": "p",
-          "text": "Compare weights (ignore biases) for a 3×3 conv 256 → 256 with a bottleneck 1×1 (256→64), 3×3 (64→64), 1×1 (64→256)."
-        }
-      ],
-      "steps": [
-        {
-          "label": "Plain",
-          "text": "3·3·256·256 = 589,824"
-        },
-        {
-          "label": "Bottleneck",
-          "text": "256·64 + 9·64·64 + 64·256 = 16,384 + 36,864 + 16,384 = 69,632"
-        },
-        {
-          "label": "Ratio",
-          "text": "589,824/69,632 ≈ **8.5×**"
-        }
-      ],
-      "answer": "About 590K vs 70K: the ResNet-50 bottleneck block."
+      "answer": "(a) 4,864 · (b) 295,168 · (c) 0 parameters, output 28 × 28 × 128.",
+      "priority": "optional",
+      "priorityWhy": "Sham sir Q37 and Q38 already drill parameter counts"
     },
     {
       "title": "Dense layer by hand",
       "tags": [
+        "📘 Classroom · M6 slide 87 example",
+        "📄 M6 slides 86–87",
         "FC layer"
       ],
       "problem": [
         {
           "type": "p",
-          "text": "x = (2, −1, 3), W = [[0.5, −0.2, 0.1], [−0.3, 0.4, 0.2]], b = (0.1, −0.2), ReLU."
+          "text": "A fully connected layer has input **x = (2, −1, 3)**, weights W = [[0.5,−0.2,0.1],[−0.3,0.4,0.2]] (2 neurons × 3 inputs), bias **b = (0.1, −0.2)** and ReLU activation."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**(a)** Compute the output y = ReLU(Wx + b).",
+            "**(b)** How many parameters does this layer have?"
+          ]
         }
       ],
       "steps": [
         {
-          "label": "z₁",
-          "text": "1.0 + 0.2 + 0.3 + 0.1 = 1.6"
+          "label": "Formula",
+          "text": "zᵢ = (row i of W) · x + bᵢ, then y = ReLU(z) = max(0, z) (📄 M6 slide 87)."
         },
         {
-          "label": "z₂",
-          "text": "−0.6 − 0.4 + 0.6 − 0.2 = −0.6"
+          "label": "(a) Neuron 1",
+          "text": "z₁ = 0.5(2) + (−0.2)(−1) + 0.1(3) + 0.1\n= 1.0 + 0.2 + 0.3 + 0.1 = **1.6**."
         },
         {
-          "label": "ReLU",
-          "text": "(1.6, 0)"
+          "label": "(a) Neuron 2",
+          "text": "z₂ = (−0.3)(2) + 0.4(−1) + 0.2(3) + (−0.2)\n= −0.6 − 0.4 + 0.6 − 0.2 = **−0.6**."
         },
         {
-          "label": "Params",
-          "text": "3·2 + 2 = 8"
+          "label": "(a) ReLU",
+          "text": "y₁ = max(0, 1.6) = 1.6; y₂ = max(0, −0.6) = 0 → **y = (1.6, 0)**."
+        },
+        {
+          "label": "(b) Parameters",
+          "text": "Weights: 3 inputs × 2 outputs = 6. Biases: 2. Total **8**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Sign slips with (−0.2)(−1) = +0.2; forgetting the bias; giving ReLU's output as −0.6."
         }
       ],
-      "answer": "y = (1.6, 0); 8 parameters."
+      "answer": "(a) y = (1.6, 0) · (b) 8 parameters.",
+      "priority": "optional",
+      "priorityWhy": "Slide 87 example; dense parameters are already part of Problem 3"
+    },
+    {
+      "title": "Your EC-2 Q1: LeNet-5 vs AlexNet, a VGG-16 conv layer, why 3 × 3 and ResNet (6 marks, you scored 1/6)",
+      "tags": [
+        "📝 Your EC-2 mid-sem Q1",
+        "📄 M6 slides 59, 94, 110–115, 128–134",
+        "= Sham sir pre-mid Q37 + Q44 + Q45"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A healthcare company classifies chest X-ray images as normal or pneumonia and is evaluating LeNet-5, AlexNet and VGG-16. The input image is **224 × 224 × 3**. A convolution layer in VGG-16 uses **64 filters of size 3 × 3 × 3** with **stride 1** and **padding 1**."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**(a)** Compare LeNet-5 and AlexNet in terms of network depth, filter sizes, number of parameters and suitable application domains. [2 marks]",
+            "**(b)** Calculate (i) the output feature-map dimensions and (ii) the total trainable parameters in the convolution layer, including bias terms. [2 marks]",
+            "**(c)** Explain why VGG-16 uses multiple 3 × 3 convolution layers instead of a single larger convolution. Discuss one limitation of very deep networks and how ResNet addresses it. [2 marks]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Classic architectures (theory), conv output shape + parameter count (numerical), and the VGG / ResNet design ideas. Part (b) is Sham sir's pre-mid bank **Q37** with new numbers; (c) is bank **Q44 + Q45**."
+        },
+        {
+          "label": "(a) LeNet-5 vs AlexNet",
+          "text": "| | LeNet-5 (📄 M6 slides 110–111) | AlexNet (📄 M6 slides 112–113) |\n|---|---|---|\n| Depth | 5 layers with weights (📄 slide 105): CONV–POOL–CONV–POOL–FC–FC–OUTPUT | 8 layers: 5 CONV + 3 FC |\n| Filter sizes | 5 × 5 | 11 × 11 (first layer), then 5 × 5 and 3 × 3 |\n| Parameters | ~60K | ~60M |\n| Input / domain | 32 × 32 grayscale; handwritten digits (MNIST) | 224 × 224 × 3 colour; large-scale image classification (ImageNet) |\n| Also | sigmoid/tanh, average pooling | ReLU, dropout, data augmentation, GPU |\nFor chest X-rays (large, detailed images) AlexNet-style depth fits better than LeNet-5."
+        },
+        {
+          "label": "(b)(i) Output dimensions",
+          "text": "O = ⌊(n + 2p − k)/s⌋ + 1 (📄 M6 slide 59)\n= ⌊(224 + 2 × 1 − 3)/1⌋ + 1 = 223 + 1 = 224.\nHeight and width stay 224 (padding 1 with a 3 × 3 filter keeps the size). Depth = number of filters = 64.\nOutput: **224 × 224 × 64**."
+        },
+        {
+          "label": "(b)(ii) Parameters",
+          "text": "(K × K × Cᵢₙ + 1) × Cₒᵤₜ (📄 M6 slide 94)\n= (3 × 3 × 3 + 1) × 64 = 28 × 64 = **1,792** (1,728 weights + 64 biases)."
+        },
+        {
+          "label": "(c) Why stacked 3 × 3",
+          "text": "📄 M6 slide 114: two 3 × 3 convs see the same 5 × 5 area as one 5 × 5 conv (three see 7 × 7), but with **fewer parameters**: 2 × 9 = 18 vs 25 per channel pair (three 3 × 3: 27 vs 49 for a 7 × 7). Each extra layer adds a ReLU, so **more non-linearities** → richer features."
+        },
+        {
+          "label": "(c) Deep networks and ResNet",
+          "text": "Limitation (📄 M6 slide 128): very deep plain networks get **higher training error** than shallower ones (degradation), from vanishing gradients and optimisation difficulty, not overfitting.\nResNet's fix (📄 M6 slides 129, 134): a **skip connection** gives H(x) = F(x) + x, so the layers learn only the residual F(x). The gradient becomes ∂L/∂x = ∂L/∂y · (1 + ∂F/∂x); the \"1\" is a direct path, so it never vanishes."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) LeNet-5: 5 layers, 5 × 5, ~60K, digits · AlexNet: 8 layers, 11 × 11/5 × 5/3 × 3, ~60M, ImageNet. (b) **224 × 224 × 64**, **1,792** parameters. (c) same receptive field, fewer weights, more ReLUs; degradation fixed by F(x) + x skip connections."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Writing the output as \"224\" instead of 224 × 224 × 64; forgetting the 64 biases (1,728); a comparison in (a) that skips one of the four asked points (depth, filter sizes, parameters, domain); in (c), answering only the VGG half or only the ResNet half."
+        }
+      ],
+      "answer": "(b) 224 × 224 × 64 and 1,792 parameters; (a) and (c) as in the table and steps above.",
+      "revisit": {
+        "note": "Study path step 8 · Famous networks and ResNet (M6 slides 110–135): read [Classic architectures](#/sem1/aiml-zg511/ch06/lesson/8) and [ResNet](#/sem1/aiml-zg511/ch06/lesson/9) first."
+      }
+    },
+    {
+      "title": "Sham sir Q36 · Conv then max-pool: output dimensions",
+      "tags": [
+        "🟧 Sham sir · bank Q36",
+        "📄 M6 slides 59, 74–76",
+        "numerical"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A CNN receives a **28 × 28 × 1** image. It contains a **3 × 3 convolution with 8 filters, stride 1 and no padding**, followed by **2 × 2 max pooling with stride 2**. Calculate the output dimensions after both layers."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Formula",
+          "text": "O = ⌊(n + 2p − k)/s⌋ + 1 (📄 M6 slide 59). Pooling uses the same formula with p = 0; it keeps the depth."
+        },
+        {
+          "label": "Step 1 · Conv",
+          "text": "n = 28, k = 3, p = 0, s = 1, 8 filters.\nO = ⌊(28 + 0 − 3)/1⌋ + 1 = 25 + 1 = 26 → **26 × 26 × 8**."
+        },
+        {
+          "label": "Step 2 · Max-pool",
+          "text": "n = 26, k = 2, s = 2.\nO = ⌊(26 − 2)/2⌋ + 1 = 12 + 1 = 13 → **13 × 13 × 8** (depth stays 8)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Writing \"13\" instead of 13 × 13 × 8; changing the depth at the pooling layer."
+        }
+      ],
+      "answer": "After conv: 26 × 26 × 8 · after pooling: **13 × 13 × 8**."
+    },
+    {
+      "title": "Sham sir Q37 · RGB conv: output size and parameters",
+      "tags": [
+        "🟧 Sham sir · bank Q37",
+        "📄 M6 slides 59, 68–70, 94",
+        "numerical"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A CNN receives an **RGB image of size 64 × 64 × 3**. A convolution layer contains **16 filters of size 3 × 3, stride 1 and padding 1**. Calculate its output size and number of trainable parameters."
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The exact template of your EC-2 Q1(b) (Problem 6): only the numbers change."
+        },
+        {
+          "label": "Step 1 · Output size",
+          "text": "O = ⌊(64 + 2 × 1 − 3)/1⌋ + 1 = 63 + 1 = 64 (📄 M6 slide 59). Depth = 16 filters → **64 × 64 × 16**."
+        },
+        {
+          "label": "Step 2 · Parameters",
+          "text": "Each filter is 3 × 3 × **3** (as deep as the RGB input, 📄 M6 slide 68) = 27 weights + 1 bias = 28.\nTotal = 16 × 28 = **448** (📄 M6 slide 94)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting the filter depth 3 (gives 160); forgetting the bias (432); writing \"64\" instead of 64 × 64 × 16."
+        }
+      ],
+      "answer": "**64 × 64 × 16**, **448** parameters."
+    },
+    {
+      "title": "Sham sir Q38 · Parameters with 16 input channels",
+      "tags": [
+        "🟧 Sham sir · bank Q38",
+        "📄 M6 slides 94",
+        "numerical"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A CNN has a convolution layer with **32 filters of size 5 × 5**, receiving **16 input channels**. Calculate the number of trainable parameters including biases."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Formula",
+          "text": "Params = N_f × (K × K × Cᵢₙ + 1) (📄 M6 slide 94)."
+        },
+        {
+          "label": "Step 1 · Per filter",
+          "text": "Weights: 5 × 5 × 16 = 400. Plus 1 bias → 401."
+        },
+        {
+          "label": "Step 2 · All filters",
+          "text": "32 × 401 = **12,832**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using 5 × 5 × 32; dropping the 32 biases (12,800)."
+        }
+      ],
+      "answer": "**12,832** parameters."
+    },
+    {
+      "title": "Sham sir Q39 · Do pooling layers add parameters?",
+      "tags": [
+        "🟧 Sham sir · bank Q39",
+        "📄 M6 slides 96–97",
+        "theory"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A student claims that pooling layers increase the number of trainable parameters because they introduce additional operations. Evaluate the claim."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Answer",
+          "text": "The claim is **false**. Max and average pooling are fixed operations over a sliding window (take the max, or the mean). Nothing is learned, so a pooling layer has **0 weights and 0 biases** (📄 M6 slides 96–97)."
+        },
+        {
+          "label": "What pooling does have",
+          "text": "Only hyperparameters (window size k and stride s), chosen by the designer, not learned."
+        }
+      ],
+      "answer": "False: pooling has **0** trainable parameters."
+    },
+    {
+      "title": "Sham sir Q40 · Flatten raw pixels vs conv + pool",
+      "tags": [
+        "🟧 Sham sir · bank Q40",
+        "📄 M6 slides 19–23, 28–29, 88",
+        "theory"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A surveillance company considers two models: one that directly flattens a **128 × 128 × 3** image and another that first applies convolution and pooling. Explain why the second approach is generally more suitable for image analysis."
+        }
+      ],
+      "steps": [
+        {
+          "label": "1 · Parameter explosion",
+          "text": "128 × 128 × 3 = 49,152 inputs. Into just a 1,000-unit hidden layer: 49,152 × 1,000 ≈ **49.15 million** parameters in the first layer alone → severe overfitting (📄 M6 slide 88)."
+        },
+        {
+          "label": "2 · Lost spatial structure",
+          "text": "Flattening throws away which pixels are neighbours, so local patterns (edges, corners) are lost (📄 M6 slides 20–21)."
+        },
+        {
+          "label": "3 · Why conv + pool wins",
+          "text": "**Parameter sharing** (one small filter reused everywhere), **local receptive fields**, and **translation invariance** (📄 M6 slides 22, 28–29): far fewer parameters, and the 2D structure is kept."
+        }
+      ],
+      "answer": "Conv + pool: far fewer parameters (shared filters), keeps 2D structure, translation invariant."
+    },
+    {
+      "title": "Sham sir Q41 · Stride 2 output and resolution",
+      "tags": [
+        "🟧 Sham sir · bank Q41",
+        "📄 M6 slides 59–62",
+        "numerical"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A CNN receives a **32 × 32 × 3** image and applies a **3 × 3 convolution with stride 2 and padding 1**. Determine the output dimensions and explain how changing the stride affects spatial resolution."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Step 1 · Output size",
+          "text": "O = ⌊(32 + 2 × 1 − 3)/2⌋ + 1 = ⌊31/2⌋ + 1 = 15 + 1 = **16** (📄 M6 slide 59).\nOutput: **16 × 16 × N_f** (N_f = number of filters, not given)."
+        },
+        {
+          "label": "Step 2 · Effect of stride",
+          "text": "A larger stride **downsamples** faster: smaller maps, less memory and compute, but fine spatial detail can be lost (📄 M6 slides 60–62)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting the floor (31/2 = 15.5 → 15); leaving out the depth."
+        }
+      ],
+      "answer": "**16 × 16 × N_f**; bigger stride = smaller, cheaper maps but less detail."
+    },
+    {
+      "title": "Sham sir Q42 · Doubling the number of filters",
+      "tags": [
+        "🟧 Sham sir · bank Q42",
+        "📄 M6 slides 70, 73, 94",
+        "theory"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A model designer **doubles the number of filters** in a convolutional layer while keeping the kernel size unchanged. Explain which dimensions of the parameter count and feature representation are affected."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Parameters",
+          "text": "Params = (K × K × Cᵢₙ + 1) × **Cₒᵤₜ**: linear in the filter count, so they **exactly double** (📄 M6 slide 94)."
+        },
+        {
+          "label": "Feature representation",
+          "text": "Output depth Cₒᵤₜ **doubles**: twice as many feature maps, so more kinds of pattern can be detected (📄 M6 slides 70, 73)."
+        },
+        {
+          "label": "Unchanged",
+          "text": "The spatial size **H × W** stays the same (it depends only on n, k, p, s)."
+        }
+      ],
+      "answer": "Parameters ×2, output depth ×2, H × W unchanged."
+    },
+    {
+      "title": "Sham sir Q43 · Receptive field layer by layer (with pooling)",
+      "tags": [
+        "🟧 Sham sir · bank Q43",
+        "📄 M6 slides 50–52",
+        "numerical"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A CNN contains a sequence of 3 × 3 convolutions and 2 × 2 pooling layers. Determine the receptive field of a neuron in a later feature map with respect to the original image. Clearly show the calculation layer by layer."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Formula",
+          "text": "RF_l = RF_{l−1} + (K_l − 1) × J_{l−1}, where J = product of all earlier strides (📄 M6 slide 52). Start: RF = 1, J = 1."
+        },
+        {
+          "label": "Sham sir's table",
+          "text": "| Layer | K | S | J before | RF |\n|---|---|---|---|---|\n| Input | – | – | 1 | 1 × 1 |\n| Conv 1 | 3 | 1 | 1 | 1 + 2 × 1 = **3 × 3** |\n| Pool 1 | 2 | 2 | 1 | 3 + 1 × 1 = **4 × 4** |\n| Conv 2 | 3 | 1 | 2 | 4 + 2 × 2 = **8 × 8** |"
+        },
+        {
+          "label": "Why pooling matters",
+          "text": "After the stride-2 pool, J = 2, so each later 3 × 3 conv adds (3 − 1) × 2 = 4 instead of 2: the receptive field grows **faster** after pooling."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting to multiply by the cumulative stride after pooling (would give 6 instead of 8)."
+        }
+      ],
+      "answer": "Conv1 3 × 3 → Pool1 4 × 4 → Conv2 **8 × 8**."
+    },
+    {
+      "title": "Sham sir Q44 · One 7 × 7 vs three 3 × 3",
+      "tags": [
+        "🟧 Sham sir · bank Q44",
+        "📄 M6 slides 52, 114",
+        "numerical + theory"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A CNN designer replaces **one 7 × 7 convolution** with **three consecutive 3 × 3 convolutions**. Analyze the effect on receptive field, parameters and number of nonlinear transformations. (Take C input and C output channels.)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "1 · Receptive field",
+          "text": "1 + (3 − 1) + (3 − 1) + (3 − 1) = **7 × 7**: the same as one 7 × 7 (📄 M6 slide 52)."
+        },
+        {
+          "label": "2 · Parameters",
+          "text": "One 7 × 7: 7 × 7 × C × C = **49C²**.\nThree 3 × 3: 3 × (3 × 3 × C × C) = **27C²** → about **45% fewer** (📄 M6 slide 114)."
+        },
+        {
+          "label": "3 · Non-linearities",
+          "text": "Three ReLUs instead of one → more discriminative features."
+        }
+      ],
+      "answer": "Same 7 × 7 receptive field, 27C² vs 49C² parameters (≈45% fewer), 3 non-linearities vs 1.",
+      "revisit": {
+        "note": "Study path step 8 · Famous networks and ResNet (M6 slides 110–135): read [Classic architectures](#/sem1/aiml-zg511/ch06/lesson/8) and [ResNet](#/sem1/aiml-zg511/ch06/lesson/9) first."
+      }
+    },
+    {
+      "title": "Sham sir Q45 · Why deeper VGG beats LeNet-5",
+      "tags": [
+        "🟧 Sham sir · bank Q45",
+        "📄 M6 slides 110–115",
+        "theory"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A company chooses between **LeNet-5** and a **VGG-style** architecture for a complex image-classification problem. Explain why the deeper architecture may learn richer representations."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Answer",
+          "text": "VGG stacks many small **3 × 3** filters (13 conv + 3 FC in VGG-16) with channel depth growing to **512**. Each layer builds on the last, so it learns a deep **feature hierarchy** (edges → textures → parts → objects) (📄 M6 slides 31, 114)."
+        },
+        {
+          "label": "Contrast",
+          "text": "LeNet-5 is shallow (2 conv layers, ~60K parameters, 32 × 32 grayscale digits, 📄 M6 slide 110): too little capacity for complex images."
+        }
+      ],
+      "answer": "Depth + many small filters + more channels = a richer feature hierarchy.",
+      "revisit": {
+        "note": "Study path step 8 · Famous networks and ResNet (M6 slides 110–135): read [Classic architectures](#/sem1/aiml-zg511/ch06/lesson/8) and [ResNet](#/sem1/aiml-zg511/ch06/lesson/9) first."
+      }
+    },
+    {
+      "title": "Sham sir Q46 · Three max-pools on 224 × 224 × 3",
+      "tags": [
+        "🟧 Sham sir · bank Q46",
+        "📄 M6 slides 74–76, 114",
+        "numerical"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A VGG-style CNN receives a **224 × 224 × 3** image and applies **three 2 × 2 max-pooling operations with stride 2**. Determine the spatial dimensions before the fully connected layer."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Rule",
+          "text": "Each 2 × 2, stride-2 pool halves height and width: ⌊(n − 2)/2⌋ + 1 = n/2 (📄 M6 slide 59). VGG's 3 × 3, p = 1 convs keep the size (📄 M6 slide 114)."
+        },
+        {
+          "label": "Steps",
+          "text": "224 × 224 → Pool 1 → **112 × 112** → Pool 2 → **56 × 56** → Pool 3 → **28 × 28**."
+        },
+        {
+          "label": "Depth",
+          "text": "Pooling keeps depth; the depth before the FC layer is the number of filters of the last conv (not given), so write 28 × 28 × C."
+        }
+      ],
+      "answer": "**28 × 28** spatially (× the last conv's channel count)."
+    },
+    {
+      "title": "Sham sir Q47 · Hierarchical features vs a plain FC net",
+      "tags": [
+        "🟧 Sham sir · bank Q47",
+        "📄 M6 slides 24–31, 93",
+        "theory"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "An autonomous-vehicle vision system must detect increasingly complex features, from edges to textures to object parts. Explain how a CNN's hierarchical feature extraction enables this. Compare with connecting the pixels directly to a fully connected layer."
+        }
+      ],
+      "steps": [
+        {
+          "label": "CNN",
+          "text": "Layers build on each other: early layers find **edges**, middle layers combine them into **textures and shapes**, later layers into **object parts and objects** (vehicles, pedestrians) (📄 M6 slides 31, 93). Local receptive fields + weight sharing make this cheap."
+        },
+        {
+          "label": "Plain FC",
+          "text": "No spatial locality, a huge parameter count, and no translation invariance: a pattern learned in one place isn't recognised elsewhere (📄 M6 slides 19–22, 88)."
+        }
+      ],
+      "answer": "CNN: edges → textures → parts → objects with shared local filters; FC: too many parameters, no locality, no translation invariance."
+    },
+    {
+      "title": "Sham sir Q48 · Trade-off of a larger early stride",
+      "tags": [
+        "🟧 Sham sir · bank Q48",
+        "📄 M6 slides 59–62, 52",
+        "theory"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A CNN designer observes that increasing the stride of an early convolution reduces the size of later feature maps. Explain the trade-off between computational efficiency, spatial detail and receptive field."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Gains",
+          "text": "Stride ≥ 2 shrinks every later map: **less memory and FLOPs**, and the **receptive field grows faster** (every later layer is multiplied by the bigger cumulative stride, 📄 M6 slide 52)."
+        },
+        {
+          "label": "Cost",
+          "text": "Fine spatial detail is thrown away early → **small objects** are hard to detect (📄 M6 slides 60–62)."
+        }
+      ],
+      "answer": "Faster and bigger receptive field, but loses fine detail (bad for small objects)."
+    },
+    {
+      "title": "Sham sir Q49 · Small defects missed: cause and fix",
+      "tags": [
+        "🟧 Sham sir · bank Q49",
+        "📄 M6 slides 63–66, 74–76, 128–131",
+        "theory"
+      ],
+      "priority": "must",
+      "problem": [
+        {
+          "type": "p",
+          "text": "An image-classification model performs well on large objects but poorly on **small defects**. Analyze how pooling, stride and receptive-field growth could contribute to this, and suggest an architectural adjustment."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Cause",
+          "text": "Aggressive pooling and large strides **shrink the resolution too fast**, washing out small defects before the deep layers see them."
+        },
+        {
+          "label": "Fixes (Sham sir's answer)",
+          "text": "• Remove aggressive early pooling; reduce stride in the first conv layers.\n• Use **skip connections** / feature pyramids (FPN, U-Net style) to merge high-resolution early features with deep semantic ones (📄 M6 slides 101, 128–131).\n• Use **dilated (atrous) convolutions** to grow the receptive field without losing resolution (📄 M6 slides 63–66)."
+        }
+      ],
+      "answer": "Too much downsampling; fix with less early pooling/stride, skip connections/FPN, dilated convs."
+    },
+    {
+      "title": "Past paper · Sep 2025 end-sem · Q3 · PyTorch CNN: shapes, parameters, ReLU, BatchNorm (10 marks)",
+      "tags": [
+        "📄 Past paper · Sep 2025 Q3",
+        "Pre-mid"
+      ],
+      "priority": "must",
+      "priorityWhy": "Asked in the Sep 2025 end-sem paper",
+      "problem": [
+        {
+          "type": "p",
+          "text": "nn.Sequential(\n  nn.Conv2d(1, 5, kernel_size=3, stride=1, padding=1), nn.ReLU(),\n  nn.MaxPool2d(kernel_size=2, stride=2),\n  nn.Conv2d(5, 10, kernel_size=5, stride=1, padding=0), nn.ReLU(),\n  nn.MaxPool2d(kernel_size=2, stride=2),\n  nn.Conv2d(10, 20, kernel_size=2, stride=2, padding=0), nn.ReLU(),\n  nn.MaxPool2d(kernel_size=5, stride=2),\n  nn.Flatten(),\n  nn.Linear(2800, 6)\n)\n\nThe input is a grayscale image of size 192 × 256 × 1.\n\n(A) Compute the output size (H × W × D) after each conv and pooling layer. [3.5M]\n(B) Calculate the trainable weights and biases in each convolutional layer. [1.5M]\n(C) Verify that the flattened input to the FC layer matches the expected dimension. [1M]\n(D) Compute the trainable parameters in the FC (Linear) layer. [1M]\n(E) In 1–2 sentences, why is a CNN an adequate architecture for image classification? [1M]\n(F) Why is ReLU often preferred over sigmoid/tanh in modern CNNs? Two clear reasons. [1M]\n(G) If we add BatchNorm after Conv1 and Conv3 and Dropout (p = 0.5) before the FC layer, explain the role of each and how they affect training and generalisation. [1M]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The output-size formula used six times (with padding, stride 2 and an odd pooling kernel), the conv parameter formula, the FC parameter formula, and three one-line theory answers."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Write the formula once: out = ⌊(n + 2p − k)/s⌋ + 1, depth = number of filters (pooling keeps depth).\n2. Go layer by layer, height and width separately, in a table.\n3. Conv parameters = (k · k · C_in + 1) · C_out. FC = n_in · n_out + n_out.\n4. Theory: two sentences each."
+        },
+        {
+          "label": "Notation",
+          "text": "PyTorch's Conv2d(C_in, C_out, kernel_size = k, stride = s, padding = p). n is the input height or width, H × W × D is height × width × depth (channels)."
+        },
+        {
+          "label": "(A) Conv1: k 3, s 1, p 1, 5 filters",
+          "text": "H: (192 + 2·1 − 3)/1 + 1 = 191 + 1 = 192\nW: (256 + 2·1 − 3)/1 + 1 = 255 + 1 = 256\n→ **192 × 256 × 5** (\"same\" padding keeps the size)"
+        },
+        {
+          "label": "(A) MaxPool1: k 2, s 2",
+          "text": "H: (192 − 2)/2 + 1 = 95 + 1 = 96\nW: (256 − 2)/2 + 1 = 127 + 1 = 128\n→ **96 × 128 × 5**"
+        },
+        {
+          "label": "(A) Conv2: k 5, s 1, p 0, 10 filters",
+          "text": "H: (96 − 5)/1 + 1 = 92\nW: (128 − 5)/1 + 1 = 124\n→ **92 × 124 × 10**"
+        },
+        {
+          "label": "(A) MaxPool2: k 2, s 2",
+          "text": "H: (92 − 2)/2 + 1 = 46\nW: (124 − 2)/2 + 1 = 62\n→ **46 × 62 × 10**"
+        },
+        {
+          "label": "(A) Conv3: k 2, s 2, p 0, 20 filters",
+          "text": "H: (46 − 2)/2 + 1 = 22 + 1 = 23\nW: (62 − 2)/2 + 1 = 30 + 1 = 31\n→ **23 × 31 × 20**"
+        },
+        {
+          "label": "(A) MaxPool3: k 5, s 2",
+          "text": "H: ⌊(23 − 5)/2⌋ + 1 = 9 + 1 = 10\nW: ⌊(31 − 5)/2⌋ + 1 = 13 + 1 = 14\n→ **10 × 14 × 20**"
+        },
+        {
+          "label": "(A) Summary table",
+          "text": "| Layer | Output |\n| Conv1 | 192 × 256 × 5 |\n| MaxPool1 | 96 × 128 × 5 |\n| Conv2 | 92 × 124 × 10 |\n| MaxPool2 | 46 × 62 × 10 |\n| Conv3 | 23 × 31 × 20 |\n| MaxPool3 | 10 × 14 × 20 |"
+        },
+        {
+          "label": "(B) Conv parameters",
+          "text": "Conv1: weights 3 · 3 · 1 · 5 = 45, biases 5 → **50**\nConv2: weights 5 · 5 · 5 · 10 = 1,250, biases 10 → **1,260**\nConv3: weights 2 · 2 · 10 · 20 = 800, biases 20 → **820**\nAll conv layers together: 50 + 1,260 + 820 = 2,130. (ReLU and pooling: 0 parameters.)"
+        },
+        {
+          "label": "(C) Flatten check",
+          "text": "10 × 14 × 20 = 140 × 20 = **2,800** = the Linear layer's input size ✓"
+        },
+        {
+          "label": "(D) FC parameters",
+          "text": "Linear(2800 → 6): weights 2,800 × 6 = 16,800, biases 6 → **16,806**.\n(Whole network: 2,130 + 16,806 = 18,936; the FC layer holds 89% of it.)"
+        },
+        {
+          "label": "(E) Why a CNN",
+          "text": "Convolutions use **local receptive fields and weight sharing**, so a few thousand parameters detect the same pattern anywhere in the image (translation invariance), and stacked layers build a **hierarchy** from edges to textures to object parts, which is exactly the structure of images."
+        },
+        {
+          "label": "(F) Why ReLU",
+          "text": "1. **No saturation for z > 0**: its derivative is 1, so gradients do not vanish through many layers (sigmoid's derivative is at most 0.25).\n2. **Cheap and sparse**: max(0, z) needs no exponential, and negative inputs give exact zeros, which speeds training."
+        },
+        {
+          "label": "(G) BatchNorm and Dropout",
+          "text": "**BatchNorm** (after Conv1 and Conv3) normalises each channel's activations over the mini-batch, then scales and shifts with learned γ, β: training becomes more stable and faster and tolerates a higher learning rate.\n**Dropout (p = 0.5)** before the FC layer randomly zeroes half the 2,800 inputs on each training step, so the FC layer cannot rely on any single feature: it reduces overfitting. It is switched off at inference."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the floor in MaxPool3: (23 − 5)/2 = 9, not 9.5.\n• Using C_in = 1 for Conv2 or Conv3: the input depth is the previous layer's filter count (5, then 10).\n• Forgetting the biases (one per filter, one per FC output).\n• Giving pooling layers parameters. They have none."
+        },
+        {
+          "label": "More",
+          "text": "Method and similar problems: [Chapter 6 · CNN](#/sem1/aiml-zg511/ch06)."
+        }
+      ],
+      "answer": "192×256×5 → 96×128×5 → 92×124×10 → 46×62×10 → 23×31×20 → 10×14×20. Conv parameters 50, 1,260, 820. Flatten 2,800 ✓. FC 16,806.",
+      "revisit": {
+        "note": "Study path step 10 · Exam check: solve it timed (10 marks ≈ 18 min)."
+      }
+    },
+    {
+      "title": "Past paper · May 2026 end-sem · Q2 · CNN fails on a new camera (7 marks)",
+      "tags": [
+        "📄 Past paper · May 2026 Q2",
+        "debugging"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Training accuracy 96%, camera A 94%, camera B 58%. Camera B: lower light, motion blur, different angle."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "**Domain shift** (covariate shift), not overfitting: A's held-out accuracy (94%) is close to training (96%). Not underfitting either. Only B, whose image statistics differ, fails."
+        },
+        {
+          "label": "(b) Debug plan",
+          "text": "1) Compare input statistics (brightness histograms, blur, angle) between A and B. 2) Run B images through the **same preprocessing** and check normalisation and resize. 3) Evaluate on B subsets (dark only, blur only, angle only) to isolate which factor hurts. 4) Inspect feature maps / Grad-CAM on B errors. 5) Check the confusion matrix for which defect classes fail."
+        },
+        {
+          "label": "(c) Data fix",
+          "text": "Augment training data with brightness/contrast jitter, motion blur and rotation/perspective so the model sees B-like conditions; or collect a small labelled set from camera B. Histogram equalisation / normalisation of B inputs also helps."
+        },
+        {
+          "label": "(d) No full retrain",
+          "text": "**Fine-tune only the last layers** on a few labelled B images (transfer learning); or add test-time preprocessing (brightness normalisation, deblurring) and recalibrate the threshold for camera B; or re-estimate batch-norm statistics on B data."
+        }
+      ],
+      "answer": "Domain shift; debug the pipeline step by step; augment; fine-tune the head or recalibrate for camera B.",
+      "priority": "must",
+      "priorityWhy": "Asked in the May 2026 end-sem paper"
+    },
+    {
+      "title": "Past paper · May 2026 end-sem · Q5 · Two filters with padding 1 (6 marks)",
+      "tags": [
+        "📄 Past paper · May 2026 Q5",
+        "convolution"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Input [[1, 2, 1], [0, 1, 0], [2, 1, 2]]; F1 = [[1, 0, −1]] × 3 (vertical edge); F2 = [[0, 1, 0], [1, −4, 1], [0, 1, 0]] (Laplacian); stride 1, padding 1, then ReLU."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Size",
+          "text": "(3 + 2 − 3)/1 + 1 = 3 → 3 × 3 each"
+        },
+        {
+          "label": "F1 map",
+          "text": "[[−3, 0, 3], [−4, 0, 4], [−2, 0, 2]] → ReLU **[[0, 0, 3], [0, 0, 4], [0, 0, 2]]**"
+        },
+        {
+          "label": "F2 map",
+          "text": "[[−2, −5, −2], [4, −1, 4], [−7, 1, −7]] → ReLU **[[0, 0, 0], [4, 0, 4], [0, 1, 0]]**"
+        },
+        {
+          "label": "(ii)",
+          "text": "F2 (Laplacian) responds more strongly overall (|values| up to 7; total |response| 33 vs 18) and in all directions. F1 only detects vertical intensity changes, and its strong right-hand values come from the bright image meeting the zero padding."
+        },
+        {
+          "label": "(iii)",
+          "text": "Very similar outputs mean redundant filters (low diversity) and wasted capacity: prune or merge one, add a diversity/orthogonality regulariser, or re-initialise it."
+        },
+        {
+          "label": "(iv)",
+          "text": "Consistently higher F1 output on one side means strong **vertical edges** with a consistent left-to-right intensity change in that region (bright on the left, dark on the right for positive outputs), or a padding/border artifact."
+        },
+        {
+          "label": "(v)",
+          "text": "3×3 filters see a tiny fraction of a 256×256 image (small receptive field relative to objects). Add depth or pooling/strided conv, use dilated convs or multi-scale (pyramid/Inception) features, or rescale the inputs."
+        }
+      ],
+      "answer": "F1 → [[0,0,3],[0,0,4],[0,0,2]]; F2 → [[0,0,0],[4,0,4],[0,1,0]].",
+      "priority": "must",
+      "priorityWhy": "Asked in the May 2026 end-sem paper"
+    },
+    {
+      "title": "Past paper · 2023 makeup end-sem · Q1 · LeNet-5 + RNN digit captioner",
+      "tags": [
+        "📄 Past paper · 2023 makeup Q1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Digit image → spelled word (\"seven\"); non-digits → \"none\". One-hot I/O, 50 RNN hidden units, the RNN hidden state initialised from a linear map of LeNet's unrolled features. No attention."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Vocabulary",
+          "text": "Letters in zero…nine + none: z e r o n t w h f u i v s x g = 15, plus start and end tokens = **17** input and output nodes"
+        },
+        {
+          "label": "(b) Image → h₀",
+          "text": "LeNet-5 final feature map 5×5×16 = 400 → 400·50 + 50 = 20,050"
+        },
+        {
+          "label": "(b) RNN",
+          "text": "W_hx 17·50 + W_hh 50·50 + b 50 = 3,400; W_ho 50·17 + 17 = 867"
+        },
+        {
+          "label": "(b) Total",
+          "text": "20,050 + 3,400 + 867 = **24,317**"
+        },
+        {
+          "label": "(c) Time steps",
+          "text": "Longest words (three, seven, eight) have 5 letters + end token = **6** steps"
+        }
+      ],
+      "answer": "17 nodes; 24,317 trainable parameters; 6 time steps.",
+      "priority": "optional",
+      "priorityWhy": "Asked in the 2023 makeup end-sem paper"
+    },
+    {
+      "title": "Past paper · 2023 makeup end-sem · Q3 · NiN block parameters",
+      "tags": [
+        "📄 Past paper · 2023 makeup Q3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Grayscale 512×512 input. One NiN block: a 1×1 conv (32 filters), two separate 3×3 convs (64 filters each), two separate 5×5 convs (24 filters each), ReLU; then GAP and a sigmoid output."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Assumption",
+          "text": "Every conv reads the 1-channel input directly (parallel branches)."
+        },
+        {
+          "label": "1×1",
+          "text": "1·1·1·32 + 32 = 64"
+        },
+        {
+          "label": "3×3 × 2",
+          "text": "2 × (9·64 + 64) = 1,280"
+        },
+        {
+          "label": "5×5 × 2",
+          "text": "2 × (25·24 + 24) = 1,248"
+        },
+        {
+          "label": "Block",
+          "text": "64 + 1,280 + 1,248 = **2,592**"
+        },
+        {
+          "label": "Whole net",
+          "text": "GAP has 0 parameters. If the branches are concatenated (32 + 128 + 48 = 208 channels) and fed to one sigmoid unit: + 209 → **2,801**."
+        },
+        {
+          "label": "Check",
+          "text": "Make sure your final total follows from your own block count; show your assumption and arithmetic."
+        }
+      ],
+      "answer": "2,592 per block; ≈ 2,801 in total under the stated assumption.",
+      "priority": "optional",
+      "priorityWhy": "Asked in the 2023 makeup end-sem paper"
+    },
+    {
+      "title": "Past paper · 2023 makeup end-sem · Q4 · Complete the Keras CNN",
+      "tags": [
+        "📄 Past paper · 2023 makeup Q4",
+        "shapes"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Input 1024×1024×3 → Conv2D(64, 11×11) → MaxPool 2 → Conv2D(xxA, 7×7) [line 1 → 501×501×64] → Dropout(xxB) → MaxPool 2 → Conv2D(128, xxC) [line 2 → 246×246×128] → Dropout(0.3) → MaxPool(xxD) [halves] → Conv2D(256, 3×3, xxE) → MaxPool 2 → Dropout(0.2) → Flatten → xxF → Dense(xxG, xxH); 3 classes."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Trace",
+          "text": "1024 − 11 + 1 = 1014 → pool 507 → 507 − 7 + 1 = 501 ✓ → pool 250 → 250 − k + 1 = 246 → k = 5"
+        },
+        {
+          "label": "Answers",
+          "text": "A = **64**; B = **0.3** (any rate is valid syntax); C = **(5, 5)**; D = **(2, 2)**; E = **activation=\"relu\"**"
+        },
+        {
+          "label": "F",
+          "text": "**layers.GlobalAveragePooling2D()** (it replaces Flatten)"
+        },
+        {
+          "label": "G, H",
+          "text": "**3**, **\"softmax\"** (three mutually exclusive eras)"
+        }
+      ],
+      "answer": "64, 0.3, (5,5), (2,2), activation='relu', GlobalAveragePooling2D(), 3, 'softmax'.",
+      "priority": "optional",
+      "priorityWhy": "Asked in the 2023 makeup end-sem paper"
+    },
+    {
+      "title": "Saurabh sir · Practice Paper Q3 · Defect-inspection CNN and transfer learning (15 marks)",
+      "tags": [
+        "🟩 Saurabh sir · Practice Paper Q3",
+        "📄 M6 slides 59, 85–86, 94, 96, 137–141"
+      ],
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's EC-3 Practice Paper",
+      "problem": [
+        {
+          "type": "p",
+          "text": "**(a)** LoanLeaf Finance classifies **224 × 256 × 1** images into 4 classes with: Conv(32, 5×5, s=1, p=2) → MaxPool(2×2, s=2) → Conv(64, 5×5, s=1, p=2) → MaxPool(2×2, s=2) → Conv(128, 3×3, s=2, p=1) → MaxPool(2×2, s=2) → Flatten → FC(4)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. Output size (H × W × D) after every conv and pooling layer. [3 M]",
+            "ii. Trainable parameters of each conv layer. [2 M]",
+            "iii. Flattened size and FC parameters. [1.5 M]",
+            "iv. Fraction of all parameters in the FC layer. [1.5 M]"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**(b)** FitTrack fine-tunes a pretrained **ResNet-50** (25,557,032 parameters, head FC(2048 → 1000)) on a few thousand images, 7 classes. The head becomes FC(2048 → 512) → ReLU → Dropout(0.5) → FC(512 → 7)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. Parameters removed with the old head, added by the new head (with biases), and the net change. [2 M]",
+            "ii. Training only the new head: trainable vs frozen. [2 M]",
+            "iii. Also unfreezing the last backbone stage (14,104,819 parameters): how many train? [2 M]",
+            "iv. Parameters added by Dropout. [1 M]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Formulas",
+          "text": "O = ⌊(n + 2p − k)/s⌋ + 1 (📄 M6 slide 59) · conv = k·k·Cᵢₙ·Cₒᵤₜ + Cₒᵤₜ (slide 94) · pool 0 (slide 96) · dense = n·m + m (slide 86)."
+        },
+        {
+          "label": "(a) i–ii · Layer by layer",
+          "text": "| Layer | Input | Output | Params |\n|---|---|---|---|\n| Conv 32, 5×5, p2 | 224×256×1 | **224×256×32** | 5·5·1·32 + 32 = **832** |\n| MaxPool 2, s2 | 224×256×32 | **112×128×32** | 0 |\n| Conv 64, 5×5, p2 | 112×128×32 | **112×128×64** | 5·5·32·64 + 64 = **51,264** |\n| MaxPool 2, s2 | 112×128×64 | **56×64×64** | 0 |\n| Conv 128, 3×3, s2, p1 | 56×64×64 | **28×32×128** | 3·3·64·128 + 128 = **73,856** |\n| MaxPool 2, s2 | 28×32×128 | **14×16×128** | 0 |\nThe stride-2 conv: ⌊(56 + 2 − 3)/2⌋ + 1 = 27 + 1 = 28 and ⌊(64 + 2 − 3)/2⌋ + 1 = 31 + 1 = 32."
+        },
+        {
+          "label": "(a) iii · Flatten and FC",
+          "text": "Flatten: 14 × 16 × 128 = **28,672**. FC: 28,672 × 4 + 4 = **114,692**."
+        },
+        {
+          "label": "(a) iv · FC share",
+          "text": "Total = 832 + 51,264 + 73,856 + 114,692 = 240,644. FC share = 114,692 / 240,644 = **47.66%**."
+        },
+        {
+          "label": "(b) i · Head swap (📄 M6 slides 137–141)",
+          "text": "Removed: 2048 × 1000 + 1000 = **2,049,000**.\nAdded: (2048 × 512 + 512) + (512 × 7 + 7) = 1,049,088 + 3,591 = **1,052,679**.\nNet: **−996,321**."
+        },
+        {
+          "label": "(b) ii · Head only",
+          "text": "Trainable = **1,052,679**. Frozen backbone = 25,557,032 − 2,049,000 = **23,508,032**."
+        },
+        {
+          "label": "(b) iii · Plus the last stage",
+          "text": "1,052,679 + 14,104,819 = **15,157,498** trainable."
+        },
+        {
+          "label": "(b) iv · Dropout",
+          "text": "**0**: dropout has no weights."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Height and width differ here (224 × 256): compute both. Forgetting the floor at the stride-2 conv; forgetting biases in the new head; counting the removed head as frozen."
+        }
+      ],
+      "answer": "(a) …→ 14×16×128; convs 832, 51,264, 73,856; flatten 28,672, FC 114,692 (47.66%). (b) −2,049,000 / +1,052,679 / net −996,321; 1,052,679 trainable, 23,508,032 frozen; 15,157,498; 0.",
+      "revisit": {
+        "note": "Study path step 9 · Transfer learning (M6 slides 137–141): read [Design, transfer learning and tips](#/sem1/aiml-zg511/ch06/lesson/10) first. Part (a) is shapes practice."
+      }
+    },
+    {
+      "title": "Saurabh sir · P11 · CNN output sizes and parameter counts",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P11",
+        "📄 M6 slides 59, 85–86, 94, 96"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same type as Practice Paper Q3(a)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "MetroRide classifies **32 × 32 × 3** images into 7 classes with: Conv(8, 3×3, s=1, p=1) → MaxPool(2×2, s=2) → Conv(16, 5×5, s=1, p=2) → MaxPool(2×2, s=2) → Conv(32, 3×3, s=1, p=1) → MaxPool(2×2, s=2) → Flatten → FC(7)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Output size (H × W × D) after every conv and pooling layer.",
+            "(b) Parameters of each conv layer.",
+            "(c) Flattened size and FC parameters.",
+            "(d) Fraction of all parameters in the FC layer."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)–(b) Layer by layer",
+          "text": "| Layer | Input | Output | Params |\n|---|---|---|---|\n| Conv 8, 3×3, p1 | 32×32×3 | **32×32×8** | 3·3·3·8 + 8 = **224** |\n| MaxPool | 32×32×8 | **16×16×8** | 0 |\n| Conv 16, 5×5, p2 | 16×16×8 | **16×16×16** | 5·5·8·16 + 16 = **3,216** |\n| MaxPool | 16×16×16 | **8×8×16** | 0 |\n| Conv 32, 3×3, p1 | 8×8×16 | **8×8×32** | 3·3·16·32 + 32 = **4,640** |\n| MaxPool | 8×8×32 | **4×4×32** | 0 |"
+        },
+        {
+          "label": "(c)",
+          "text": "Flatten 4 × 4 × 32 = **512**; FC = 512 × 7 + 7 = **3,591** (📄 M6 slide 86)."
+        },
+        {
+          "label": "(d)",
+          "text": "Total = 11,671; FC share = 3,591 / 11,671 = **30.77%**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting Cᵢₙ in the conv count; giving pooling parameters; rounding up in the size formula."
+        }
+      ],
+      "answer": "32×32×8 → 16×16×8 → 16×16×16 → 8×8×16 → 8×8×32 → 4×4×32; 224, 3,216, 4,640; 512 and 3,591; 30.77%."
+    },
+    {
+      "title": "Saurabh sir · P12 · Convolution, ReLU and pooling by hand (stride 1)",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P12",
+        "📄 M6 slides 37–46, 59, 74–76, 81"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same type as Problem 1",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Kernel K = [[0,1,0],[1,−4,1],[0,1,0]], bias 0, on the 5 × 5 image X = [[2,1,3,1,3],[2,3,0,2,1],[0,1,3,1,3],[1,0,3,1,0],[1,2,0,3,2]] (cross-correlation), stride 1, padding 0."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Output size.",
+            "(b) Full feature map.",
+            "(c) ReLU.",
+            "(d) 2 × 2 max-pool with **stride 1** on the ReLU map."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "⌊(5 + 0 − 3)/1⌋ + 1 = **3 → 3 × 3** (📄 M6 slide 59)."
+        },
+        {
+          "label": "(b) Top-left",
+          "text": "Window [[2,1,3],[2,3,0],[0,1,3]] ⊙ K: centre 3 × (−4) = −12, plus the four neighbours 1 + 2 + 0 + 1 = 4 → **−8**."
+        },
+        {
+          "label": "(b) Feature map",
+          "text": "[[−8,11,−5],[2,−7,5],[7,−8,3]]"
+        },
+        {
+          "label": "(c) ReLU",
+          "text": "[[0,11,0],[2,0,5],[7,0,3]] (📄 M6 slide 81)"
+        },
+        {
+          "label": "(d) Max-pool 2 × 2, stride 1",
+          "text": "Output ⌊(3 − 2)/1⌋ + 1 = 2 → windows overlap: [[11,11],[7,5]]."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Flipping the kernel (libraries use cross-correlation); moving by 2 when the stride is 1."
+        }
+      ],
+      "answer": "3 × 3; [[−8,11,−5],[2,−7,5],[7,−8,3]]; ReLU [[0,11,0],[2,0,5],[7,0,3]]; pooled [[11,11],[7,5]]."
+    },
+    {
+      "title": "Saurabh sir · P13 · Convolution by hand with stride 2 and padding 1",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P13",
+        "📄 M6 slides 57–62, 74–76, 81"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same type as Problem 2",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Same kernel K = [[0,1,0],[1,−4,1],[0,1,0]], bias 0, on X = [[0,3,0,1,2],[0,3,1,3,1],[1,0,2,0,0],[2,0,1,0,2],[3,0,1,0,3]], **stride 2, padding 1**."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Output size.",
+            "(b) Full feature map.",
+            "(c) ReLU.",
+            "(d) 2 × 2 max-pool, stride 2 (drop incomplete windows)."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "⌊(5 + 2 − 3)/2⌋ + 1 = **3 → 3 × 3**."
+        },
+        {
+          "label": "(b) Pad, then step by 2",
+          "text": "Pad with a ring of zeros → 7 × 7. Windows start at rows/cols 0, 2, 4.\nTop-left window [[0,0,0],[0,0,3],[0,0,3]] ⊙ K = 3 + 0 + … = **3**."
+        },
+        {
+          "label": "(b) Feature map",
+          "text": "[[3,5,−6],[−2,−6,3],[−10,−3,−10]]"
+        },
+        {
+          "label": "(c) ReLU",
+          "text": "[[3,5,0],[0,0,3],[0,0,0]]"
+        },
+        {
+          "label": "(d) Max-pool",
+          "text": "⌊(3 − 2)/2⌋ + 1 = 1 → only the top-left 2 × 2 window: max(3,5,0,0) = **[5]**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting the zero padding; moving by 1 when the stride is 2."
+        }
+      ],
+      "answer": "3 × 3; [[3,5,−6],[−2,−6,3],[−10,−3,−10]]; ReLU [[3,5,0],[0,0,3],[0,0,0]]; pooled [5]."
+    },
+    {
+      "title": "Saurabh sir · P14 · Multi-channel convolution and 1×1 convolutions",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P14",
+        "📄 M6 slides 67–71, 77–80"
+      ],
+      "priority": "must",
+      "priorityWhy": "The only by-hand multi-channel convolution (slide 71 type)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A 2-channel 3 × 3 input: channel 1 = [[2,3,1],[1,2,2],[1,3,3]], channel 2 = [[3,0,2],[0,0,1],[3,1,3]]. One 2 × 2 filter with slices K₁ = [[1,−1],[−1,−1]], K₂ = [[2,1],[−1,0]], bias 0, stride 1, no padding."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) The 2 × 2 output map (sum over both channels).",
+            "(b) A 1 × 1 conv with 2 filters, W = [[−1,−1],[0.5,1]] (row = output channel), no bias: compute output channel 1.",
+            "(c) 256 → 64 channels with 3 × 3: compare weights of the direct conv with a bottleneck 1 × 1 (→16) then 3 × 3 (→64). Reduction factor?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Position (1,1) (📄 M6 slides 69–71)",
+          "text": "Ch 1: [[2,3],[1,2]] ⊙ K₁ = 2 − 3 − 1 − 2 = −4.\nCh 2: [[3,0],[0,0]] ⊙ K₂ = 6 + 0 + 0 + 0 = 6.\nSum + bias: −4 + 6 + 0 = **2**."
+        },
+        {
+          "label": "(a) Output",
+          "text": "[[2,0],[−8,−6]] (each value = channel-1 sum + channel-2 sum)."
+        },
+        {
+          "label": "(b) 1 × 1 conv (📄 M6 slide 78)",
+          "text": "Output channel 1 uses row 1 of W: Z₁ = −1·X₁ + (−1)·X₂ at every pixel →\n[[−5,−3,−3],[−1,−2,−3],[−4,−4,−6]]."
+        },
+        {
+          "label": "(c) Bottleneck (📄 M6 slide 80)",
+          "text": "Direct: 3 × 3 × 256 × 64 = **147,456**.\nBottleneck: 1 × 1 × 256 × 16 + 3 × 3 × 16 × 64 = 4,096 + 9,216 = **13,312**.\nFactor: 147,456 / 13,312 ≈ **11.08×**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Convolving each channel separately and not adding; thinking a 1 × 1 conv does nothing; counting only the 1 × 1 layer of the bottleneck."
+        }
+      ],
+      "answer": "(a) [[2,0],[−8,−6]] · (b) [[−5,−3,−3],[−1,−2,−3],[−4,−4,−6]] · (c) 147,456 vs 13,312 (≈11×)."
+    },
+    {
+      "title": "Saurabh sir · P15 · Receptive field and dilated convolutions",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P15",
+        "📄 M6 slides 50–52, 63–64, 114"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Sham sir Q43 and Q44 cover receptive field",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A stack: Conv(5×5, s=1) → Conv(3×3) → Conv(3×3) → Conv(3×3) → Conv(3×3), all stride 1."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Receptive field after each layer.",
+            "(b) Effective size of a 3 × 3 conv with dilation 3; how many plain stacked 3 × 3 (stride 1) give the same receptive field?",
+            "(c) Weights of one 7 × 7 vs three 3 × 3 (C = 64 in and out, no bias)."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) (📄 M6 slide 52)",
+          "text": "r = r_prev + (k − 1) × j, with j = 1 throughout: 1 + 4 = **5** → 7 → 9 → 11 → **13**."
+        },
+        {
+          "label": "(b) (📄 M6 slides 63–64)",
+          "text": "k_eff = 3 + (3 − 1)(3 − 1) = **7**. A plain 3 × 3 stack gives 1 + 2n = 7 → **n = 3**."
+        },
+        {
+          "label": "(c) (📄 M6 slide 114)",
+          "text": "7 × 7: 49 × 64² = **200,704**. Three 3 × 3: 27 × 64² = **110,592** (45% fewer, same 7 × 7 view, two extra non-linearities)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Not multiplying by the cumulative stride when there is pooling; thinking channels change the receptive field."
+        }
+      ],
+      "answer": "5, 7, 9, 11, 13; k_eff 7 = three 3 × 3; 200,704 vs 110,592."
+    },
+    {
+      "title": "Saurabh sir · P16 · Extra input channel, and taming a huge FC layer",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P16",
+        "📄 M6 slides 88, 94, 119, 77–80"
+      ],
+      "priority": "optional",
+      "priorityWhy": "GAP / 1×1 replacement of FC: a theory point on slides 88, 119",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A CNN starts with Conv(16, 3×3) on RGB input. Its last feature map is **14 × 14 × 256**, flattened into FC → 512. An infrared channel is added, so the input has 4 channels."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) First conv's parameters before and after, and the % increase.",
+            "(b) Do the second conv's or the FC layer's parameters change? (yes/no each)",
+            "(c) FC(50,176 → 512) parameters, then two replacements: (i) global average pooling then FC(256 → 512); (ii) 1 × 1 conv to 32 channels, flatten, FC(6,272 → 512)."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) (📄 M6 slide 94)",
+          "text": "Before: 3·3·3·16 + 16 = **448**. After: 3·3·4·16 + 16 = **592**. Increase = 144/448 = **32.14%**."
+        },
+        {
+          "label": "(b)",
+          "text": "**No and no**: later layers see the first layer's 16 output channels, which don't change."
+        },
+        {
+          "label": "(c) Plain FC",
+          "text": "14 × 14 × 256 = 50,176 inputs: 50,176 × 512 + 512 = **25,690,624**."
+        },
+        {
+          "label": "(c)(i) GAP (📄 M6 slides 88, 119)",
+          "text": "GAP: 14 × 14 × 256 → 256 numbers, 0 params. FC: 256 × 512 + 512 = **131,584** (≈195× smaller)."
+        },
+        {
+          "label": "(c)(ii) 1 × 1 conv",
+          "text": "1 × 1 conv: 256 × 32 + 32 = 8,224 → 14 × 14 × 32 = 6,272. FC: 6,272 × 512 + 512 = 3,211,776. Total **3,220,000** (≈8× smaller)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Changing every layer when only the first sees the raw channels; giving GAP parameters; forgetting the 1 × 1 conv's own parameters."
+        }
+      ],
+      "answer": "448 → 592 (+32.14%); no, no; 25,690,624 vs 131,584 (GAP) vs 3,220,000 (1×1)."
+    },
+    {
+      "title": "Saurabh sir · P17 · CNN shapes and parameters (grayscale)",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P17",
+        "📄 M6 slides 59, 85–86, 94, 96"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same type as Practice Paper Q3(a)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "NovaInsure classifies **32 × 32 × 1** images into 10 classes: Conv(32, 5×5, s=1, p=0) → MaxPool(2×2, s=2) → Conv(64, 3×3, s=1, p=0) → MaxPool(2×2, s=2) → Flatten → FC(10)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Output size after every layer.",
+            "(b) Conv parameters.",
+            "(c) Flatten size and FC parameters.",
+            "(d) FC share of all parameters."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)–(b)",
+          "text": "| Layer | Input | Output | Params |\n|---|---|---|---|\n| Conv 32, 5×5 | 32×32×1 | **28×28×32** | 5·5·1·32 + 32 = **832** |\n| MaxPool | 28×28×32 | **14×14×32** | 0 |\n| Conv 64, 3×3 | 14×14×32 | **12×12×64** | 3·3·32·64 + 64 = **18,496** |\n| MaxPool | 12×12×64 | **6×6×64** | 0 |"
+        },
+        {
+          "label": "(c)",
+          "text": "Flatten 6 × 6 × 64 = **2,304**; FC = 2,304 × 10 + 10 = **23,050**."
+        },
+        {
+          "label": "(d)",
+          "text": "Total 42,378; FC share = **54.39%**."
+        }
+      ],
+      "answer": "28×28×32 → 14×14×32 → 12×12×64 → 6×6×64; 832, 18,496; 2,304 and 23,050; 54.39%."
+    },
+    {
+      "title": "Saurabh sir · P18 · Complete the code: a naive 2-D convolution",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P18",
+        "📄 M6 slides 37, 59, 74"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Code question; Sham sir's EC-3 has no coding",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Fill the five blanks (only the expressions):"
+        },
+        {
+          "type": "formula",
+          "text": "def conv2d(X, K, b=0.0, stride=1, pad=0):\n    X = np.pad(X, ____)                      # Blank 1\n    k = K.shape[0]\n    H_out = ____                             # Blank 2\n    W_out = (X.shape[1] - k) // stride + 1\n    Y = np.zeros((H_out, W_out))\n    for i in range(H_out):\n        for j in range(W_out):\n            patch = X[i*stride:i*stride+k, ____]  # Blank 3\n            Y[i, j] = ____                   # Blank 4\n    return Y\n\ndef maxpool2(Y):\n    H, W = Y.shape\n    return Y[:H//2*2, :W//2*2].reshape(H//2, 2, W//2, 2).____   # Blank 5",
+          "caption": "fill only the blanks · 📄 M6 slides 37, 59, 74"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Blank 1",
+          "text": "`pad`"
+        },
+        {
+          "label": "Blank 2",
+          "text": "`(X.shape[0] - k) // stride + 1` (the size formula, 📄 M6 slide 59; X is already padded)"
+        },
+        {
+          "label": "Blank 3",
+          "text": "`j*stride:j*stride+k`"
+        },
+        {
+          "label": "Blank 4",
+          "text": "`np.sum(patch * K) + b` (element-wise multiply, add up, add bias)"
+        },
+        {
+          "label": "Blank 5",
+          "text": "`max(axis=(1, 3))`"
+        }
+      ],
+      "answer": "pad · (X.shape[0] − k)//stride + 1 · j*stride:j*stride+k · np.sum(patch*K) + b · max(axis=(1, 3))."
+    },
+    {
+      "title": "Saurabh sir · P19 · Transfer learning: swapping the classifier head",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P19",
+        "📄 M6 slides 137–141, 86"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same type as Practice Paper Q3(b)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "BlueRiver fine-tunes a pretrained **ResNet-18** (11,689,512 parameters, head FC(512 → 1000)) on a few thousand images, 7 classes. New head: FC(512 → 128) → ReLU → Dropout(0.5) → FC(128 → 7)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Parameters removed, added, and the net change.",
+            "(b) Training only the new head: trainable vs frozen.",
+            "(c) Also unfreezing the last stage (6,705,907 parameters): how many train?",
+            "(d) Parameters added by Dropout."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Removed: 512 × 1000 + 1000 = **513,000**. Added: (512 × 128 + 128) + (128 × 7 + 7) = 65,664 + 903 = **66,567**. Net **−446,433**."
+        },
+        {
+          "label": "(b)",
+          "text": "Trainable **66,567**; frozen = 11,689,512 − 513,000 = **11,176,512**."
+        },
+        {
+          "label": "(c)",
+          "text": "66,567 + 6,705,907 = **6,772,474**."
+        },
+        {
+          "label": "(d)",
+          "text": "**0**."
+        }
+      ],
+      "answer": "−513,000 / +66,567 / net −446,433; 66,567 vs 11,176,512; 6,772,474; 0.",
+      "revisit": {
+        "note": "Study path step 9 · Transfer learning (M6 slides 137–141): read [Design, transfer learning and tips](#/sem1/aiml-zg511/ch06/lesson/10) first."
+      }
+    },
+    {
+      "title": "Saurabh sir · P20 · Residual block: forward pass and bottleneck cost",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P20",
+        "📄 M6 slides 128–134"
+      ],
+      "priority": "must",
+      "priorityWhy": "The only residual-block forward pass by hand",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A residual block y = ReLU(F(x) + x) with F(x) = W₂ ReLU(W₁x), biases zero. x = (0.5, 0.5, 0.5), W₁ = [[0.5,−0.5,0.5],[0.2,0.5,−0.5],[0.5,0,0.2]], W₂ = [[0.3,−0.5,−0.5],[0.3,−0.5,1],[0,1,1]]."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) F(x) and the block output y.",
+            "(b) The output without the skip connection.",
+            "(c) If W₁ = W₂ = 0, what is the output, and why does this help very deep networks?",
+            "(d) 512-channel maps: weights (no biases) of a basic block (two 3 × 3, 512 → 512) vs a bottleneck (1 × 1 512→128, 3 × 3 128→128, 1 × 1 128→512)."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Step 1 · W₁x",
+          "text": "Row 1: 0.25 − 0.25 + 0.25 = 0.25 · Row 2: 0.1 + 0.25 − 0.25 = 0.1 · Row 3: 0.25 + 0 + 0.1 = 0.35 → h = ReLU = (0.25, 0.1, 0.35)."
+        },
+        {
+          "label": "(a) Step 2 · F(x) = W₂h",
+          "text": "Row 1: 0.075 − 0.05 − 0.175 = **−0.15** · Row 2: 0.075 − 0.05 + 0.35 = **0.375** · Row 3: 0 + 0.1 + 0.35 = **0.45**."
+        },
+        {
+          "label": "(a) Step 3 · Add x, then ReLU (📄 M6 slide 129)",
+          "text": "F(x) + x = (0.35, 0.875, 0.95) → y = **(0.35, 0.875, 0.95)**."
+        },
+        {
+          "label": "(b) No skip",
+          "text": "ReLU(F(x)) = **(0, 0.375, 0.45)**: the first unit dies."
+        },
+        {
+          "label": "(c) (📄 M6 slides 129, 134)",
+          "text": "y = ReLU(x): the block is (almost) the identity, so adding blocks can't make the network worse, and the gradient flows through the shortcut (the \"1\" in 1 + ∂F/∂x)."
+        },
+        {
+          "label": "(d) (📄 M6 slides 130–131)",
+          "text": "Basic: 2 × 9 × 512² = **4,718,592**. Bottleneck: 512·128 + 9·128² + 128·512 = 65,536 + 147,456 + 65,536 = **278,528** (≈17× fewer)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Applying ReLU before adding the shortcut; counting a 1 × 1 conv as 9 weights per channel pair."
+        }
+      ],
+      "answer": "F(x) = (−0.15, 0.375, 0.45), y = (0.35, 0.875, 0.95); without skip (0, 0.375, 0.45); ReLU(x); 4,718,592 vs 278,528.",
+      "revisit": {
+        "note": "Study path step 8 · Famous networks and ResNet (M6 slides 110–135): read [Classic architectures](#/sem1/aiml-zg511/ch06/lesson/8) and [ResNet](#/sem1/aiml-zg511/ch06/lesson/9) first."
+      }
+    },
+    {
+      "title": "Saurabh sir · Q6.1 · Satellite CNN: shapes and parameters (8 marks)",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q6.1",
+        "📄 M6 slides 32, 59, 85–86, 94–97"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same type as Practice Paper Q3(a)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A satellite CNN takes **96 × 96 × 4** multi-spectral tiles: Conv2D(8, 5×5, s=1, p=0) → MaxPool(2×2, s=2) → Conv2D(16, 3×3, s=2, p=1) → MaxPool(2×2, s=2) → Flatten → FC(64) → FC(4). Every conv and FC layer has a bias."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Shape H × W × C after every layer. [3]",
+            "(b) Shape before Flatten and the flattened length. [1]",
+            "(c) Parameters of each layer and the total. [3]",
+            "(d) Which layer holds the most parameters, and what %? Justify with m(n + 1). [1]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Shapes (📄 M6 slide 59)",
+          "text": "Conv1: ⌊(96 − 5)/1⌋ + 1 = **92 → 92 × 92 × 8**.\nPool1: ⌊(92 − 2)/2⌋ + 1 = **46 → 46 × 46 × 8**.\nConv2: ⌊(46 + 2 − 3)/2⌋ + 1 = ⌊22.5⌋ + 1 = **23 → 23 × 23 × 16**.\nPool2: ⌊(23 − 2)/2⌋ + 1 = ⌊10.5⌋ + 1 = **11 → 11 × 11 × 16**."
+        },
+        {
+          "label": "(b) Flatten (📄 M6 slide 85)",
+          "text": "11 × 11 × 16 → **1,936**."
+        },
+        {
+          "label": "(c) Parameters",
+          "text": "Conv1: (5·5·**4** + 1) × 8 = **808** · Conv2: (3·3·8 + 1) × 16 = **1,168** · pools 0 · FC(64): 64 × (1,936 + 1) = **123,968** · FC(4): 4 × 65 = **260**.\nTotal **126,204**."
+        },
+        {
+          "label": "(d)",
+          "text": "FC(64): 123,968 / 126,204 = **98.2%**. An FC layer's m(n + 1) grows with the whole flattened map, while a conv's count ignores H × W (parameter sharing, 📄 M6 slides 86, 88, 94)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Dropping the floor (23.5, 11.5 are not shapes); using Cᵢₙ = 3 for 4-band tiles; forgetting biases."
+        }
+      ],
+      "answer": "92×92×8 → 46×46×8 → 23×23×16 → 11×11×16; 1,936; total 126,204; FC(64) 98.2%."
+    },
+    {
+      "title": "Saurabh sir · Q6.2 · Diagonal detector: valid, same-padded and stride 2 (8 marks)",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q6.2",
+        "📄 M6 slides 37–47, 57–62"
+      ],
+      "priority": "must",
+      "priorityWhy": "Convolution by hand with padding and stride, on the slide-39 X pattern",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A 5 × 5 binary image I = [[1,0,0,0,1],[0,1,0,1,0],[0,0,1,0,0],[0,1,0,1,0],[1,0,0,0,1]] (an X) and one 3 × 3 filter K = [[1,−1,−1],[−1,1,−1],[−1,−1,1]], no bias, cross-correlation."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Stride 1, no padding: output size and every value; show windows (0,0) and (0,1) in full. [3]",
+            "(b) \"Same\" padding: p, output size, the top-left and centre values. [2]",
+            "(c) Stride 2, no padding: output size and all values. [2]",
+            "(d) Where is the map in (a) largest, and what does a large value mean (slide 47)? [1]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Shortcut",
+          "text": "Only the 1-cells of each window matter: add the kernel entries that sit under a 1."
+        },
+        {
+          "label": "(a) Size",
+          "text": "⌊(5 − 3)/1⌋ + 1 = **3 → 3 × 3**."
+        },
+        {
+          "label": "(a) Window (0,0)",
+          "text": "[[1,0,0],[0,1,0],[0,0,1]]: the three 1s sit on K's three +1s → 1 + 1 + 1 = **3**."
+        },
+        {
+          "label": "(a) Window (0,1)",
+          "text": "[[0,0,0],[1,0,1],[0,1,0]]: the 1s sit on −1, −1, −1 → **−3**."
+        },
+        {
+          "label": "(a) Full map",
+          "text": "[[3,−3,−1],[−3,1,−3],[−1,−3,3]]"
+        },
+        {
+          "label": "(b) Same padding (📄 M6 slides 57–58)",
+          "text": "p = (k − 1)/2 = **1**; size ⌊(5 + 2 − 3)/1⌋ + 1 = **5 × 5**.\nTop-left: window [[0,0,0],[0,1,0],[0,0,1]] → 1 + 1 = **2**. Centre: same window as (1,1) in (a) → **1**."
+        },
+        {
+          "label": "(c) Stride 2 (📄 M6 slides 59–62)",
+          "text": "⌊(5 − 3)/2⌋ + 1 = **2 × 2**; windows start at 0 and 2, so it's the four corners of (a): [[3,−1],[−1,3]]."
+        },
+        {
+          "label": "(d) (📄 M6 slide 47)",
+          "text": "Max **3** at (0,0) and (2,2): the windows holding a full main diagonal. High value = the filter's pattern is strongly present."
+        }
+      ],
+      "answer": "(a) [[3,−3,−1],[−3,1,−3],[−1,−3,3]] · (b) p = 1, 5 × 5, 2 and 1 · (c) [[3,−1],[−1,3]] · (d) 3 at (0,0), (2,2)."
+    },
+    {
+      "title": "Saurabh sir · Q6.3 · ReLU, max and average pooling, then shapes (8 marks)",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q6.3",
+        "📄 M6 slides 74–76, 81–84, 96"
+      ],
+      "priority": "must",
+      "priorityWhy": "The only average-pooling numerical",
+      "problem": [
+        {
+          "type": "p",
+          "text": "One filter produced the 4 × 4 map Z = [[2,−1,0,3],[−4,1,2,−2],[0,−3,4,2],[5,3,−2,0]] (before activation). It is followed by ReLU, then 2 × 2 pooling with stride 2."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) The map after ReLU. [1]",
+            "(b) Max pooling, showing each window. [2]",
+            "(c) Average pooling on the ReLU map. [2]",
+            "(d) The layer takes 32 × 32 × 3 through 10 filters of 3 × 3 (s = 1, p = 1), ReLU, then this pool: shapes after conv and after pool, and parameters of each. [2]",
+            "(e) The 5 and 3 in Z's bottom row swap places. Recompute the bottom-left max and average. Which property (slide 74) does this show? [1]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) ReLU (📄 M6 slide 81)",
+          "text": "A = [[2,0,0,3],[0,1,2,0],[0,0,4,2],[5,3,0,0]] (six negatives → 0)."
+        },
+        {
+          "label": "(b) Max-pool",
+          "text": "Windows: {2,0,0,1} → 2 · {0,3,2,0} → 3 · {0,0,5,3} → 5 · {4,2,0,0} → 4 → [[2,3],[5,4]]."
+        },
+        {
+          "label": "(c) Average-pool",
+          "text": "Sums 3, 5, 8, 6 ÷ 4 → [[0.75,1.25],[2,1.5]]."
+        },
+        {
+          "label": "(d) Shapes and parameters",
+          "text": "Conv: ⌊(32 + 2 − 3)/1⌋ + 1 = 32 → **32 × 32 × 10**; params (3·3·3 + 1) × 10 = **280**.\nPool: ⌊(32 − 2)/2⌋ + 1 = 16 → **16 × 16 × 10**; params **0** (📄 M6 slide 96)."
+        },
+        {
+          "label": "(e) (📄 M6 slide 74)",
+          "text": "Window {0,0,3,5}: max still **5**, average still **2**. **Translation invariance**: a small shift inside the window doesn't change the pooled output."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Pooling Z instead of the ReLU map; sliding the pool by 1 (k = 2, s = 2 means no overlap); giving the pool parameters."
+        }
+      ],
+      "answer": "(a) A as above · (b) [[2,3],[5,4]] · (c) [[0.75,1.25],[2,1.5]] · (d) 32 × 32 × 10 → 16 × 16 × 10; 280 and 0 · (e) 5 and 2; translation invariance."
+    },
+    {
+      "title": "Saurabh sir · Q6.4 · Multi-channel convolution by hand; parameters for 1 and 8 filters (8 marks)",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q6.4",
+        "📄 M6 slides 67–73, 94"
+      ],
+      "priority": "must",
+      "priorityWhy": "Multi-channel convolution by hand (slide 69–71 type) with a bias",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A 3 × 3 × 2 input, I₁ = [[1,2,0],[0,1,3],[2,0,1]], I₂ = [[0,1,1],[2,0,1],[1,3,2]], is convolved with one 2 × 2 × 2 filter K₁ = [[1,0],[−1,2]], K₂ = [[0,1],[1,−1]], bias **b = 0.5**, stride 1, no padding."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Output shape; output at (0,0) showing the channel-1 sum, channel-2 sum, total and bias. [2]",
+            "(b) The other three outputs. [3]",
+            "(c) Parameters of this one filter. [1]",
+            "(d) With 8 such filters: output shape and total parameters. [1]",
+            "(e) The same layer on a 64 × 64 × 2 input: output shape and parameter count; justify with parameter sharing (slide 94). [1]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Shape",
+          "text": "⌊(3 − 2)/1⌋ + 1 = 2 → **2 × 2 × 1**."
+        },
+        {
+          "label": "(a) Position (0,0) (📄 M6 slide 69)",
+          "text": "Ch 1: [[1,2],[0,1]] ⊙ K₁ = 1 + 0 + 0 + 2 = 3.\nCh 2: [[0,1],[2,0]] ⊙ K₂ = 0 + 1 + 2 + 0 = 3.\nO = 3 + 3 + 0.5 = **6.5**."
+        },
+        {
+          "label": "(b) The rest",
+          "text": "(0,1): ch1 7, ch2 0 → **7.5** · (1,0): ch1 −2, ch2 −2 → **−3.5** · (1,1): ch1 3, ch2 2 → **5.5**.\nO = [[6.5,7.5],[−3.5,5.5]]."
+        },
+        {
+          "label": "(c)",
+          "text": "2 × 2 × 2 + 1 = **9**."
+        },
+        {
+          "label": "(d)",
+          "text": "**2 × 2 × 8**; (2·2·2 + 1) × 8 = **72**."
+        },
+        {
+          "label": "(e) (📄 M6 slide 94)",
+          "text": "⌊(64 − 2)/1⌋ + 1 = 63 → **63 × 63 × 8**; still **72**: the same filters slide everywhere (parameter sharing), so the count ignores H × W."
+        }
+      ],
+      "answer": "6.5, 7.5, −3.5, 5.5; 9; 2 × 2 × 8 and 72; 63 × 63 × 8 and still 72."
+    },
+    {
+      "title": "Saurabh sir · Q6.5 · Read a Keras MNIST model: shapes, parameters, updates (8 marks)",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q6.5",
+        "📄 M6 slides 32, 85–91, 94–97"
+      ],
+      "priority": "must",
+      "priorityWhy": "Keras model-reading question (2023 end-sem Q4 type)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A model for 28 × 28 grayscale digits, 60,000 training images:"
+        },
+        {
+          "type": "formula",
+          "text": "model = Sequential()\nmodel.add(Conv2D(32, (3, 3), activation='relu', input_shape=(28, 28, 1)))\nmodel.add(MaxPooling2D(pool_size=(2, 2)))\nmodel.add(Conv2D(64, (3, 3), activation='relu'))\nmodel.add(MaxPooling2D(pool_size=(2, 2)))\nmodel.add(Flatten())\nmodel.add(Dense(128, activation='relu'))\nmodel.add(Dense(10, activation='softmax'))\nmodel.compile(loss='categorical_crossentropy', optimizer='sgd')\nmodel.fit(X_train, y_train, epochs=10, batch_size=64)",
+          "caption": "Keras: padding 'valid', conv stride 1, pool stride 2"
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Output shape of every layer, including the flattened length. [2]",
+            "(b) Binary / multi-class / regression? Which two lines show it? Why softmax + categorical cross-entropy, and when would you switch to sigmoid? [1]",
+            "(c) Parameters of each layer and the total. [3]",
+            "(d) Weight updates per epoch and in the whole run. [1]",
+            "(e) Output [0.02, 0.01, 0.62, 0.05, 0.03, 0.10, 0.04, 0.06, 0.03, 0.04]: predicted class, confidence, runner-up; is it a valid softmax output? [1]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Shapes",
+          "text": "Conv 32: 28 − 3 + 1 = **26 × 26 × 32** → pool **13 × 13 × 32** → Conv 64: **11 × 11 × 64** → pool ⌊(11 − 2)/2⌋ + 1 = **5 × 5 × 64** → flatten **1,600** → 128 → 10."
+        },
+        {
+          "label": "(b) (📄 M6 slides 89–90)",
+          "text": "**Multi-class** (10): `Dense(10, activation='softmax')` and `loss='categorical_crossentropy'`. Softmax gives one distribution over exclusive classes. Use sigmoid for 2 classes (one output) or multi-label."
+        },
+        {
+          "label": "(c) Parameters",
+          "text": "Conv 32: (9·1 + 1) × 32 = **320** · Conv 64: (9·32 + 1) × 64 = **18,496** · pools, flatten 0 · Dense 128: 128 × 1,601 = **204,928** · Dense 10: 10 × 129 = **1,290**. Total **225,034**."
+        },
+        {
+          "label": "(d)",
+          "text": "60,000 / 64 = 937.5 → **938** updates per epoch; × 10 = **9,380**."
+        },
+        {
+          "label": "(e)",
+          "text": "Class **2** (0.62); runner-up class **5** (0.10). All in [0, 1] and they sum to **1.00** → valid."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "11 → 5 after pooling (floor), not 5.5; using 937 updates."
+        }
+      ],
+      "answer": "26²×32 → 13²×32 → 11²×64 → 5²×64 → 1,600 → 128 → 10; multi-class; 225,034; 938 and 9,380; class 2 (0.62)."
+    },
+    {
+      "title": "Saurabh sir · Q6.7 · Padding, stride and dilation across a five-layer pipeline (8 marks)",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q6.7",
+        "📄 M6 slides 57–66, 94, 99"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Dilation is a theory point in Sham sir's bank; the size formula is drilled elsewhere",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A **224 × 224 × 3** photo goes through five layers (biases everywhere):"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Layer",
+            "Operation",
+            "k",
+            "s",
+            "p",
+            "r",
+            "Filters"
+          ],
+          "rows": [
+            [
+              "1",
+              "convolution",
+              "7",
+              "2",
+              "3",
+              "1",
+              "64"
+            ],
+            [
+              "2",
+              "max pool",
+              "3",
+              "2",
+              "1",
+              "–",
+              "–"
+            ],
+            [
+              "3",
+              "convolution",
+              "3",
+              "1",
+              "1",
+              "1",
+              "64"
+            ],
+            [
+              "4",
+              "convolution",
+              "3",
+              "2",
+              "1",
+              "1",
+              "128"
+            ],
+            [
+              "5",
+              "dilated convolution",
+              "3",
+              "1",
+              "2",
+              "2",
+              "128"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Size after each layer with ⌊(n + 2p − k_eff)/s⌋ + 1, k_eff = k + (k − 1)(r − 1); full H × W × C each time. [4]",
+            "(b) Parameters of layers 1 and 4. [2]",
+            "(c) Values in the input and in layer 5's output; their ratio. [1]",
+            "(d) Which layers halve the size, which keep it, and the condition on p, k_eff, s? [1]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "L1: ⌊(224 + 6 − 7)/2⌋ + 1 = **112 × 112 × 64** · L2: ⌊(112 + 2 − 3)/2⌋ + 1 = **56 × 56 × 64** · L3: **56 × 56 × 64** · L4: ⌊(56 + 2 − 3)/2⌋ + 1 = **28 × 28 × 128** · L5: k_eff = 3 + 2 × 1 = 5, ⌊(28 + 4 − 5)/1⌋ + 1 = **28 × 28 × 128** (📄 M6 slides 59, 63–64)."
+        },
+        {
+          "label": "(b)",
+          "text": "L1: (7·7·3 + 1) × 64 = **9,472** · L4: (3·3·64 + 1) × 128 = **73,856**."
+        },
+        {
+          "label": "(c) (📄 M6 slide 99)",
+          "text": "224 × 224 × 3 = **150,528**; 28 × 28 × 128 = **100,352**; ratio **1.5**."
+        },
+        {
+          "label": "(d)",
+          "text": "When 2p = k_eff − 1: s = 1 keeps the size (layers 3, 5), s = 2 halves it (layers 1, 2, 4)."
+        }
+      ],
+      "answer": "112²×64 → 56²×64 → 56²×64 → 28²×128 → 28²×128; 9,472 and 73,856; 150,528 : 100,352 = 1.5."
+    },
+    {
+      "title": "Saurabh sir · Q6.8 · 1 × 1 bottleneck vs a direct 5 × 5: parameters and multiply-adds (8 marks)",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q6.8",
+        "📄 M6 slides 77–80, 102, 124"
+      ],
+      "priority": "must",
+      "priorityWhy": "The slide-80 bottleneck with its arithmetic corrected",
+      "problem": [
+        {
+          "type": "p",
+          "text": "In an Inception-style module the map is **28 × 28 × 256**. Two ways to get a 28 × 28 × 256 output with 5 × 5 context (padding keeps the size; no biases): **Direct**: one 5 × 5 conv 256 → 256. **Bottleneck**: 1 × 1 256 → 64, then 5 × 5 64 → 64, then 1 × 1 64 → 256."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Parameters of each bottleneck layer and the total. [3]",
+            "(b) Parameters of the direct layer and the reduction factor. [2]",
+            "(c) Multiply-adds of both over the 28 × 28 map (one per weight per position). [2]",
+            "(d) The two uses of a 1 × 1 conv (slide 79) the bottleneck relies on; what the first 1 × 1 does to the channel count. [1]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "1 × 1 × 256 × 64 = 16,384 · 5 × 5 × 64 × 64 = 102,400 · 1 × 1 × 64 × 256 = 16,384 → **135,168**."
+        },
+        {
+          "label": "(b) (📄 M6 slide 80)",
+          "text": "5 × 5 × 256 × 256 = **1,638,400**; factor **12.12×** (the slide prints ≈11×; the exact sum gives 12.1×)."
+        },
+        {
+          "label": "(c) (📄 M6 slide 124)",
+          "text": "28 × 28 = 784 positions. Direct: 1,638,400 × 784 ≈ **1.28 × 10⁹**; bottleneck: 135,168 × 784 ≈ **1.06 × 10⁸**."
+        },
+        {
+          "label": "(d) (📄 M6 slide 79)",
+          "text": "**Dimensionality reduction** (256 → 64 channels, same 28 × 28) and **added non-linearity** (a ReLU after each 1 × 1)."
+        }
+      ],
+      "answer": "135,168 vs 1,638,400 (×12.12); 1.28 × 10⁹ vs 1.06 × 10⁸; channel reduction + non-linearity."
+    },
+    {
+      "title": "Saurabh sir · Q6.9 · Find the four flaws in a CNN spec, then fix the counts (8 marks)",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q6.9",
+        "📄 M6 slides 74, 81, 85–91, 99, 149"
+      ],
+      "priority": "must",
+      "priorityWhy": "Design-flaw question: shapes + theory in one",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A 10-class classifier for **64 × 64 × 3** images with one-hot labels:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Layer",
+            "Specification"
+          ],
+          "rows": [
+            [
+              "Conv 1",
+              "16 filters, 3 × 3, stride 1, no padding, **sigmoid**"
+            ],
+            [
+              "Conv 2",
+              "32 filters, 3 × 3, stride 1, no padding, **sigmoid**"
+            ],
+            [
+              "Pooling",
+              "**none**"
+            ],
+            [
+              "Flatten → Dense",
+              "10 units, **ReLU**"
+            ],
+            [
+              "Loss",
+              "**mean squared error**"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Output shape of each layer and the flattened size. [2]",
+            "(b) Parameters of Conv 1, Conv 2, Dense, and the total; % in the Dense layer. [2]",
+            "(c) The four flaws, each with the deck's fix and the fact behind it. [2]",
+            "(d) Fixed spec: ReLU after each conv, 2 × 2 max pool (s = 2) after each conv, padding 1 on Conv 2, softmax + categorical cross-entropy. New shapes, flatten, Dense parameters, total, and the factor the Dense parameters fell by. [2]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Conv 1: **62 × 62 × 16** · Conv 2: **60 × 60 × 32** · flatten **115,200**."
+        },
+        {
+          "label": "(b)",
+          "text": "Conv 1: 28 × 16 = **448** · Conv 2: 145 × 32 = **4,640** · Dense: 10 × 115,201 = **1,152,010** · total **1,157,098**; Dense **99.6%**."
+        },
+        {
+          "label": "(c) The four flaws",
+          "text": "① Sigmoid in hidden convs: σ′ ≤ 0.25 → vanishing gradients (📄 M6 slide 149) → use **ReLU** (slide 81).\n② No pooling: a 115,200-long flatten → 1.15M Dense weights, overfitting (slide 88) → **max pool** after each conv (slides 74, 99).\n③ ReLU on the output: not probabilities → **softmax** (slide 89).\n④ MSE with one-hot labels → **categorical cross-entropy** (slides 89–91)."
+        },
+        {
+          "label": "(d) Fixed",
+          "text": "Conv 1 62 → pool **31 × 31 × 16** → Conv 2 (p = 1) **31 × 31 × 32** → pool ⌊(31 − 2)/2⌋ + 1 = **15 × 15 × 32** → flatten **7,200** → Dense 10 × 7,201 = **72,010**. Total **77,098**. Dense fell **16×** (two pools, each ÷4 in area)."
+        }
+      ],
+      "answer": "62²×16, 60²×32, 115,200; total 1,157,098 (99.6% Dense); 4 flaws; fixed: 7,200 → 72,010, total 77,098, ×16."
+    },
+    {
+      "title": "Saurabh sir · Q6.10 · ResNet arithmetic, the gradient highway and transfer learning (8 marks)",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q6.10",
+        "📄 M6 slides 101–102, 129–134, 140–141"
+      ],
+      "priority": "must",
+      "priorityWhy": "Residual blocks + transfer learning in one question",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A team fine-tunes a ResNet for a 5-class plant-disease task (small dataset, natural photos like ImageNet). Batch-norm parameters are ignored."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) A basic block: two 3 × 3 convs, 64 → 64. Parameters without and with biases. [2]",
+            "(b) A bottleneck block 1 × 1 256 → 64, 3 × 3 64 → 64, 1 × 1 64 → 256 vs one direct 3 × 3 256 → 256: parameters and ratio. [2]",
+            "(c) Tiny block F(x) = Wx, W = [[0.5,0.1],[−0.2,0.3]], x = (2, 1): F(x), y = F(x) + x, and a plain block's output. [1]",
+            "(d) With ∂L/∂x = ∂L/∂y (1 + ∂F/∂x) and ∂F/∂x = 0.1 in every block: the gradient factor per block for a plain and a residual net, and after 5 blocks. [2]",
+            "(e) Which transfer strategy fits (slide 141)? If only the final FC 512 → 5 trains, how many parameters train? [1]"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) (📄 M6 slide 130)",
+          "text": "One 3 × 3, 64 → 64: 36,864; two: **73,728**; with biases + 128 = **73,856**. The skip adds nothing."
+        },
+        {
+          "label": "(b) (📄 M6 slide 131)",
+          "text": "16,384 + 36,864 + 16,384 = **69,632** vs 9 × 256 × 256 = **589,824** → **8.47×**."
+        },
+        {
+          "label": "(c) (📄 M6 slide 129)",
+          "text": "F(x) = (0.5·2 + 0.1·1, −0.2·2 + 0.3·1) = **(1.1, −0.1)**; y = **(3.1, 0.9)**; a plain block gives only (1.1, −0.1)."
+        },
+        {
+          "label": "(d) (📄 M6 slide 134)",
+          "text": "Plain: 0.1 per block → 0.1⁵ = **10⁻⁵**. Residual: 1 + 0.1 = 1.1 → 1.1⁵ = **1.611**. The \"1\" is the gradient highway."
+        },
+        {
+          "label": "(e) (📄 M6 slides 140–141)",
+          "text": "Small + similar → **feature extraction**: freeze the convs, train the classifier. FC 512 → 5: 5 × 513 = **2,565** parameters."
+        }
+      ],
+      "answer": "73,728 / 73,856; 69,632 vs 589,824 (×8.47); y = (3.1, 0.9); 10⁻⁵ vs 1.611; freeze convs, 2,565.",
+      "revisit": {
+        "note": "Study path step 8 · Famous networks and ResNet (M6 slides 110–135): read [Classic architectures](#/sem1/aiml-zg511/ch06/lesson/8) and [ResNet](#/sem1/aiml-zg511/ch06/lesson/9) first. Part (e) is step 9."
+      }
     }
   ],
   "labs": [
@@ -938,40 +3271,58 @@
   "formulas": [
     {
       "name": "Convolution",
-      "formula": "(I ⋆ K)(i, j) = Σₘ Σₙ I(i + m, j + n)K(m, n) + b"
+      "formula": "(I ⋆ K)(i, j) = Σₘ Σₙ I(i + m, j + n)K(m, n) + b",
+      "note": "M6 slide 37"
     },
     {
       "name": "Output size",
       "formula": "⌊(n + 2p − k)/s⌋ + 1",
-      "note": "same padding (s = 1): p = (k − 1)/2"
+      "note": "same padding (s = 1): p = (k − 1)/2 · M6 slides 59, 61 · answer as a full shape H × W × C (30 × 30 × 64), never one number"
+    },
+    {
+      "name": "Output shape (write it fully)",
+      "formula": "H × W × C = O × O × (number of filters)",
+      "note": "pooling keeps the input depth · e.g. 32 × 32 × 3, 64 filters 3 × 3 → 30 × 30 × 64 · M6 slides 59, 70"
     },
     {
       "name": "Conv parameters",
-      "formula": "(K·K·Cᵢₙ + 1)·Cₒᵤₜ;  pooling: 0"
+      "formula": "(K·K·Cᵢₙ + 1)·Cₒᵤₜ;  pooling: 0",
+      "note": "M6 slide 94"
+    },
+    {
+      "name": "Flatten",
+      "formula": "H × W × C → H · W · C",
+      "note": "just reshapes into one vector; 0 parameters · e.g. 7 × 7 × 32 → 1,568 · M6 slide 85"
     },
     {
       "name": "Dense parameters",
-      "formula": "n_in·n_out + n_out"
+      "formula": "y = f(Wx + b);  params = n·m + m = m(n + 1)",
+      "note": "n inputs, m outputs · formula M6 slide 86, worked example slide 87"
     },
     {
       "name": "Dilation",
-      "formula": "k_eff = k + (k − 1)(r − 1)"
+      "formula": "k_eff = k + (k − 1)(r − 1)",
+      "note": "M6 slide 63"
     },
     {
       "name": "Receptive field",
-      "formula": "RF_l = RF_{l−1} + (K_l − 1)·Π_{i<l} S_i"
+      "formula": "RF_l = RF_{l−1} + (K_l − 1)·Π_{i<l} S_i",
+      "note": "M6 slide 52"
     },
     {
       "name": "Residual block",
-      "formula": "y = F(x) + x;  ∂L/∂x = ∂L/∂y (1 + ∂F/∂x)"
+      "formula": "y = F(x) + x;  ∂L/∂x = ∂L/∂y (1 + ∂F/∂x)",
+      "note": "M6 slide 129"
     },
     {
       "name": "Bottleneck",
-      "formula": "1×1 reduce → 3×3 → 1×1 expand (≈ 8× fewer weights)"
+      "formula": "1×1 reduce → 3×3 → 1×1 expand (≈ 8× fewer weights)",
+      "note": "M6 slides 80, 131"
     },
     {
       "name": "Softmax",
-      "formula": "e^{zᵢ}/Σe^{zⱼ}"
+      "formula": "e^{zᵢ}/Σe^{zⱼ}",
+      "note": "M6 slides 89–91"
     }
   ]
 }

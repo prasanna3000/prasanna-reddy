@@ -210,12 +210,12 @@
         },
         {
           "type": "h",
-          "text": "Study route (about 7 hours)"
+          "text": "Study route (about 7 hours), sorted by priority"
         },
         {
           "type": "table",
           "head": [
-            "Step",
+            "Priority",
             "Model",
             "What you do",
             "Read",
@@ -224,52 +224,52 @@
           ],
           "rows": [
             [
-              "1",
-              "**M1** Hard margin (L14)",
-              "Write the primal, check a line separates the data, margin = 1/‖w‖",
-              "[M1 board](#/sem1/aiml-zc416/ch14/lesson/5)",
-              "[Feb 2026 Q5](#/sem1/aiml-zc416/ch14/f-hard/1) → [Practice Paper Q6](#/sem1/aiml-zc416/ch14/f-hard/2)",
-              "~1 h"
+              "**1** 👨‍🏫",
+              "**M1 + M2** Boundary and margin from data (sir's type 1)",
+              "Guess the support vectors, short dual for those two, w = Σαᵢyᵢxᵢ, b, margin = 2/‖w‖",
+              "[M1 board](#/sem1/aiml-zc416/ch14/lesson/5), [M2 board](#/sem1/aiml-zc416/ch15/lesson/4)",
+              "Sir's picks first: [28 Nov class problem](#/sem1/aiml-zc416/ch15/f-hard/10) → [Companion Q15](#/sem1/aiml-zc416/ch15/f-hard/11) (\"must come\") → [Q8](#/sem1/aiml-zc416/ch15/f-hard/8) → [Q9](#/sem1/aiml-zc416/ch15/f-hard/9). Then [Feb 2026 Q5](#/sem1/aiml-zc416/ch14/f-hard/1) → [Practice Paper Q6](#/sem1/aiml-zc416/ch14/f-hard/2)",
+              "~2 h"
             ],
             [
-              "2",
-              "**M6 + M7** Kernels (L14)",
-              "Kernel matrix Kᵢⱼ = k(xᵢ, xⱼ); expand (a + b)² to find φ",
-              "[M6](#/sem1/aiml-zc416/ch14/lesson/6), [M7](#/sem1/aiml-zc416/ch14/lesson/7)",
-              "[Sep 2025 Q6](#/sem1/aiml-zc416/ch14/f-kernels/3) → [2022 makeup Q4(2)](#/sem1/aiml-zc416/ch14/f-kernels/4) → [2023 Q2B](#/sem1/aiml-zc416/ch14/f-kernels/5)",
-              "~1.5 h"
-            ],
-            [
-              "3",
-              "**M4** Soft margin (L15)",
-              "yᵢ(wᵀxᵢ + b) for each point, hinge loss, total objective",
+              "**2** 👨‍🏫",
+              "**M4** Soft-margin cost (sir's type 2)",
+              "yᵢ(wᵀxᵢ + b) for each point, ξᵢ = hinge loss, ½‖w‖² + CΣξᵢ",
               "[M4 board](#/sem1/aiml-zc416/ch15/lesson/2)",
               "[Mar 2026 Q6](#/sem1/aiml-zc416/ch15/f-soft/4) → [Sep 2025 Q5](#/sem1/aiml-zc416/ch15/f-soft/5) → [2023 Q2C](#/sem1/aiml-zc416/ch15/f-soft/6)",
               "~1.5 h"
             ],
             [
-              "4",
-              "**M3** Dual (L15)",
-              "Lagrangian → dual in the α's → solve or reason",
-              "[M3 board](#/sem1/aiml-zc416/ch15/lesson/5)",
-              "[2022 regular Q1c](#/sem1/aiml-zc416/ch15/f-dual/2) → [Sep 2024 Q(A)](#/sem1/aiml-zc416/ch15/f-dual/3)",
+              "**3** 👨‍🏫",
+              "**M6 + M7** Kernels (sir's type 3)",
+              "Project the points one dimension up, take dot products; kernel matrix Kᵢⱼ = k(xᵢ, xⱼ); expand (a + b)² to find φ",
+              "[M6](#/sem1/aiml-zc416/ch14/lesson/6), [M7](#/sem1/aiml-zc416/ch14/lesson/7)",
+              "[Sep 2025 Q6](#/sem1/aiml-zc416/ch14/f-kernels/3) → [2022 makeup Q4(2)](#/sem1/aiml-zc416/ch14/f-kernels/4) → [2023 Q2B](#/sem1/aiml-zc416/ch14/f-kernels/5)",
               "~1.5 h"
             ],
             [
-              "5",
-              "**M8** Kernel SVM (L16)",
-              "Map data no line separates, then solve with the dual",
-              "[M8 board](#/sem1/aiml-zc416/ch16/lesson/2)",
-              "[2023 Q2A](#/sem1/aiml-zc416/ch16/worked/1) → [Practice Paper Q7](#/sem1/aiml-zc416/ch16/worked/3)",
+              "**4**",
+              "**M3** Dual",
+              "Lagrangian → dual in the α's → solve (keep it to two support vectors)",
+              "[M3 board](#/sem1/aiml-zc416/ch15/lesson/5)",
+              "[2022 regular Q1c](#/sem1/aiml-zc416/ch15/f-dual/2) → [Sep 2024 Q(A)](#/sem1/aiml-zc416/ch15/f-dual/3)",
               "~1 h"
             ],
             [
-              "Optional",
-              "**M5**, **M2** (L15)",
-              "Effect of C; support vectors from tiny data",
+              "**5**",
+              "**M5** Effect of C, and the rest of M2",
+              "Small C versus large C; support vectors from more points",
               "[M5](#/sem1/aiml-zc416/ch15/lesson/3), [M2](#/sem1/aiml-zc416/ch15/lesson/4)",
-              "[Sep 2024 makeup Q(A)](#/sem1/aiml-zc416/ch15/f-soft/7), [2023 DS makeup Q2A](#/sem1/aiml-zc416/ch15/f-hard/1)",
-              "only if time"
+              "[Sep 2024 makeup Q(A)](#/sem1/aiml-zc416/ch15/f-soft/7) → [2023 DS makeup Q2A](#/sem1/aiml-zc416/ch15/f-hard/1)",
+              "~0.5 h"
+            ],
+            [
+              "**6**",
+              "**M8** Kernel SVM",
+              "Map data no line separates, then solve with the dual",
+              "[M8 board](#/sem1/aiml-zc416/ch16/lesson/2)",
+              "[2023 Q2A](#/sem1/aiml-zc416/ch16/worked/1) → [Practice Paper Q7](#/sem1/aiml-zc416/ch16/worked/3)",
+              "~0.5 h"
             ]
           ]
         },
@@ -277,7 +277,7 @@
           "type": "note",
           "color": "blue",
           "label": "Why this order",
-          "text": "• **M1 first:** every other model uses its constraint yᵢ(wᵀxᵢ + b) ≥ 1, and it is Feb 2026 Q5 (the newest paper).\n• **Kernels early:** they need only dot products, and 2022 makeup Q4(2) came back word for word as Sep 2024 Q(B).\n• **M4 is the biggest earner** (18 marks, Q5/Q6 in both 2025–26 papers) and is pure arithmetic once M1 is clear.\n• **Dual late:** it builds on Lagrange/KKT from Lecture 11.\n• **M8 last:** it combines kernels and the dual.\nOn each step: read the board → do the Must do problems on paper → reveal the steps to check → a video only if stuck."
+          "text": "• **Sorted by what Saurabh sir said on 28 Nov:** only three SVM question types come (👨‍🏫 rows 1–3), and type 1 (boundary and margin) is \"extremely, extremely likely\".\n• **Row 1 starts with his picks**, then the newest paper (Feb 2026 Q5). Read the M1 board first: every other model uses its constraint yᵢ(wᵀxᵢ + b) ≥ 1.\n• **M4 is the biggest past-paper earner** (18 marks, Q5/Q6 in both 2025–26 papers) and is pure arithmetic.\n• **Kernels** need only dot products, and 2022 makeup Q4(2) came back word for word as Sep 2024 Q(B).\n• **Dual after that:** it builds on Lagrange/KKT from Lecture 11. Sir said long duals with more than two support vectors are not expected.\n• **M8 last:** sir said the polynomial-kernel dual and the L16 XOR solve are not expected, so it gets the least time. Still do it.\nOn each step: read the board → do the Must do problems on paper → reveal the steps to check → a video only if stuck."
         },
         {
           "type": "h",
@@ -674,7 +674,43 @@
         {
           "type": "note",
           "label": "The repeated question",
-          "text": "X = [(4, −3), (0, 1)], φ(x) = [x₁, x₂, ‖x‖]: φ(x₁) = (4, −3, 5), φ(x₂) = (0, 1, 1), so K = [[50, 2], [2, 2]]."
+          "text": "Data: x₁ = [[4], [−3]], x₂ = [[0], [1]].   Map: φ(x) = [[x₁], [x₂], [‖x‖]] (2-D → 3-D: add the length as a third coordinate).\nFind the kernel matrix K."
+        },
+        {
+          "type": "steps",
+          "_m6fmt": true,
+          "items": [
+            "**Map each point up to 3-D.**\n‖x₁‖ = √(4² + (−3)²) = √25 = 5  ⇒  φ(x₁) = [[4], [−3], [5]]\n‖x₂‖ = √(0² + 1²) = 1  ⇒  φ(x₂) = [[0], [1], [1]]",
+            "**Each entry is a dot product of two mapped points:** Kᵢⱼ = φ(xᵢ)ᵀφ(xⱼ).\nK₁₁ = (4)(4) + (−3)(−3) + (5)(5) = 16 + 9 + 25 = **50**\nK₁₂ = (4)(0) + (−3)(1) + (5)(1) = 0 − 3 + 5 = **2**\nK₂₁ = K₁₂ = **2** (K is symmetric)\nK₂₂ = (0)(0) + (1)(1) + (1)(1) = 0 + 1 + 1 = **2**",
+            "**Put them in the grid** (row i, column j):"
+          ]
+        },
+        {
+          "type": "table",
+          "_m6fmt": true,
+          "head": [
+            "K",
+            "x₁",
+            "x₂"
+          ],
+          "rows": [
+            [
+              "**x₁**",
+              "50",
+              "2"
+            ],
+            [
+              "**x₂**",
+              "2",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "_m6fmt": true,
+          "text": "K = [[50, 2], [2, 2]]",
+          "caption": "Check: the diagonal is ‖φ(xᵢ)‖² = ‖xᵢ‖² + ‖xᵢ‖² = 2‖xᵢ‖², so K₁₁ = 2 × 25 = 50 and K₂₂ = 2 × 1 = 2 ✓"
         },
         {
           "type": "trap",
@@ -1073,16 +1109,12 @@
           "text": "X₁ = (2, 2): f = −2 + 2 + 1 = 1 > 0, label +1 ✓\nX₂ = (4, 4): f = −4 + 4 + 1 = 1 > 0, label +1 ✓\nX₃ = (2, 0): f = −2 + 0 + 1 = −1 < 0, label −1 ✓\nX₄ = (4, 0): f = −4 + 0 + 1 = −3 < 0, label −1 ✓\nEvery sign matches ⇒ **x₂ − x₁ = −1 is a separating hyperplane**."
         },
         {
-          "label": "STEP 7 · (d) Why 1/‖w‖ is allowed here",
-          "text": "margin = 1/‖w‖ only when the closest point gives |f(x)| = 1 (the line is in canonical form).\nLine (b): |f| values 1, 3, 1, 1 ⇒ smallest is 1 ✓\nLine (c): |f| values 1, 1, 1, 3 ⇒ smallest is 1 ✓\nBoth are already scaled, so 1/‖w‖ works for both."
-        },
-        {
-          "label": "STEP 8 · (d) Margins  [2M]",
-          "text": "Line (b), w = [[0], [1]]:\n‖w‖ = √(0² + 1²) = 1 ⇒ margin = 1/1 = **1**\nLine (c), w = [[−1], [1]]:\n‖w‖ = √((−1)² + 1²) = √2 ⇒ margin = 1/√2 ≈ **0.7071**\n1 > 0.7071 ⇒ **x₂ = 1 gives the larger margin, so it is the better separator.**\nJustification: the SVM picks the line that is farthest from the closest points; a bigger margin leaves more room for new points."
+          "label": "STEP 7 · (d) Margins  [2M]",
+          "text": "Line (b), w = [[0], [1]]:\n‖w‖ = √(0² + 1²) = 1 ⇒ margin = 1/1 = **1**\nLine (c), w = [[−1], [1]]:\n‖w‖ = √((−1)² + 1²) = √2 ⇒ margin = 1/√2 ≈ **0.7071**\nFull street width 2/‖w‖ (sir's form): 2 and √2 ≈ 1.414. Same winner either way; write both if the question only says \"margin\".\n\n1 > 0.7071 ⇒ **x₂ = 1 gives the larger margin, so it is the better separator.**\nJustification: the SVM picks the line that is farthest from the closest points; a bigger margin leaves more room for new points."
         },
         {
           "label": "Optional check · distance formula",
-          "text": "*Optional check:* distance from a point to the line = |f(x)|/‖w‖; the margin is the smallest of these.\nLine (b): distances 1/1, 3/1, 1/1, 1/1 ⇒ smallest **1** ✓\nLine (c): distances 1/√2, 1/√2, 1/√2, 3/√2 ⇒ smallest **1/√2** ✓\nThis works even when the line is not scaled, so it is the safe method if |f| at the closest point is not 1."
+          "text": "*Optional check:* 1/‖w‖ is the margin only when the closest point gives |f(x)| = 1 (canonical form). Steps 4 and 6 already show this: the smallest |f| is 1 for both lines, so no extra working is needed.\n\n*Optional check:* distance from a point to the line = |f(x)|/‖w‖; the margin is the smallest of these.\nLine (b): distances 1/1, 3/1, 1/1, 1/1 ⇒ smallest **1** ✓\nLine (c): distances 1/√2, 1/√2, 1/√2, 3/√2 ⇒ smallest **1/√2** ✓\nThis works even when the line is not scaled, so it is the safe method if |f| at the closest point is not 1."
         },
         {
           "label": "Answers at a glance",
@@ -1107,32 +1139,68 @@
       "problem": [
         {
           "type": "p",
-          "text": "Training data:\n(2, 2)+,  (4, 3)+,  (0, 0)−,  (−1, 0)−\nA solver returns w = [[1/2], [1/2]], b = −1.\n\n(a) Write the primal problem with its four constraints. [1M]\n(b) Check all constraints, name the support vectors, and find the multipliers αᵢ from KKT. [2M]\n(c) Find the margin 1/‖w‖. [1M]\n(d) Classify (3, 0) and (1, 0.5). [1M]\n\n(Saurabh sir's `MFML_ZC416_Practice_Paper.pdf`, Q.6)"
+          "text": "Training data: (2, 2)⁺, (4, 3)⁺, (0, 0)⁻, (−1, 0)⁻. A solver returns w = (½, ½), b = −1."
+        },
+        {
+          "type": "p",
+          "text": "(a) Write the primal problem with its four constraints. **[1 M]**\n(b) Check all constraints, name the support vectors, and find the multipliers αᵢ from KKT. **[2 M]**\n(c) Find the margin 1/‖w‖. **[1 M]**\n(d) Classify (3, 0) and (1, 0.5). **[1 M]**\n\n(Saurabh sir's `MFML_ZC416_Practice_Paper.pdf`, Q.6)"
         }
       ],
       "steps": [
         {
-          "label": "(a) Primal",
-          "text": "min ½(w₁² + w₂²) s.t. 2w₁ + 2w₂ + b ≥ 1, 4w₁ + 3w₂ + b ≥ 1, −b ≥ 1, −(−w₁ + b) ≥ 1."
+          "label": "What is tested",
+          "text": "M1, the hard-margin SVM (`Lecture_14.pdf` p. 20–24), read **backwards**: you are given w and b and must prove they are optimal.\n• (a) the primal with every constraint substituted;\n• (b) the KKT checks: primal feasibility, support vectors (complementary slackness), α's from stationarity;\n• (c) the margin;\n• (d) the prediction rule sign(wᵀx + b)."
         },
         {
-          "label": "(b) Check",
-          "text": "yᵢ(wᵀxᵢ + b): (2, 2) → 1; (4, 3) → 2.5; (0, 0) → 1; (−1, 0) → 1.5. All ≥ 1, so feasible. The value is exactly 1 for **(2, 2) and (0, 0)**: those are the support vectors."
+          "label": "Plan of attack",
+          "text": "(a) ½‖w‖² + one constraint yᵢ(wᵀxᵢ + b) ≥ 1 per point, numbers put in.\n(b) Score every point with the given w, b → all ≥ 1? → the ones scoring exactly 1 are the support vectors → others get α = 0 → solve w = Σαᵢyᵢxᵢ and Σαᵢyᵢ = 0 for the rest.\n(c) ‖w‖ → 1/‖w‖ (and 2/‖w‖ for the full width).\n(d) Sign of f(x) = wᵀx + b."
         },
         {
-          "label": "(b) α from KKT",
-          "text": "Non-support vectors get α = 0: α₂ = α₄ = 0. With α₁ = α₃ = α (from Σαᵢyᵢ = 0): w = α(2, 2) − α(0, 0) = (2α, 2α) = (½, ½) ⇒ **α = ¼**."
+          "label": "Notation",
+          "text": "Points x₁ = (2, 2), x₂ = (4, 3) with y = +1; x₃ = (0, 0), x₄ = (−1, 0) with y = −1.\nDecision function f(x) = wᵀx + b = ½x₁ + ½x₂ − 1. Score of a point: yᵢ f(xᵢ)."
         },
         {
-          "label": "(c) Margin",
-          "text": "‖w‖ = √(¼ + ¼) = 1/√2 ⇒ margin = √2 ≈ **1.4142**."
+          "label": "STEP 1 · (a) The primal  [1M]",
+          "text": "min_{w,b} ½‖w‖² = ½(w₁² + w₂²)  subject to yᵢ(wᵀxᵢ + b) ≥ 1 for every point:\nx₁ = (2, 2), y = +1:  **2w₁ + 2w₂ + b ≥ 1**\nx₂ = (4, 3), y = +1:  **4w₁ + 3w₂ + b ≥ 1**\nx₃ = (0, 0), y = −1:  −1·(0 + 0 + b) ≥ 1 ⇒ **−b ≥ 1**\nx₄ = (−1, 0), y = −1:  −1·(−w₁ + b) ≥ 1 ⇒ **w₁ − b ≥ 1**"
         },
         {
-          "label": "(d) Classify",
-          "text": "(3, 0): 1.5 + 0 − 1 = 0.5 > 0 ⇒ **+1**. (1, 0.5): 0.5 + 0.25 − 1 = −0.25 < 0 ⇒ **−1**."
+          "label": "STEP 2 · (b) Primal feasibility: score every point",
+          "text": "Put w = (½, ½), b = −1 into yᵢ(wᵀxᵢ + b):\n| Point | y | f(x) = ½x₁ + ½x₂ − 1 | y·f(x) | ≥ 1? |\n| (2, 2) | +1 | 1 + 1 − 1 = 1 | **1** | ✓ tight |\n| (4, 3) | +1 | 2 + 1.5 − 1 = 2.5 | 2.5 | ✓ slack |\n| (0, 0) | −1 | 0 + 0 − 1 = −1 | **1** | ✓ tight |\n| (−1, 0) | −1 | −0.5 + 0 − 1 = −1.5 | 1.5 | ✓ slack |\n\nEvery score ≥ 1, so the solver's answer is **feasible**."
+        },
+        {
+          "label": "STEP 3 · (b) Name the support vectors",
+          "text": "Support vectors are the points with score **exactly 1** (they sit on the margin lines f = ±1):\n**(2, 2) and (0, 0).**\n\n**Complementary slackness:** αᵢ × [yᵢ(wᵀxᵢ + b) − 1] = 0 for every point. The bracket is (score − 1). If a product is 0, at least one factor is 0:\n| Point | Score | Bracket = score − 1 | αᵢ × bracket = 0 gives |\n| (2, 2) | 1 | **0** | α₁ × 0 = 0: true for any α₁, not fixed yet |\n| (4, 3) | 2.5 | **1.5** | α₂ × 1.5 = 0 ⇒ **α₂ = 0** |\n| (0, 0) | 1 | **0** | α₃ × 0 = 0: true for any α₃, not fixed yet |\n| (−1, 0) | 1.5 | **0.5** | α₄ × 0.5 = 0 ⇒ **α₄ = 0** |\n\n1.5 and 0.5 are not zero, so α₂ and α₄ must be. The tight points' brackets are already 0, so this condition says nothing about α₁, α₃: Step 4 finds them.\n\n*Intuition:* α is how hard a point pushes on the boundary. A point comfortably beyond the margin line isn't touching it, so it pushes with zero force."
+        },
+        {
+          "label": "STEP 4 · (b) α's from KKT  [2M with Steps 2–3]",
+          "text": "Two conditions from setting the Lagrangian's derivatives to zero:\n∂L/∂b = 0:  Σαᵢyᵢ = 0 ⇒ α₁(+1) + α₃(−1) = 0 ⇒ **α₁ = α₃ = α**\n∂L/∂w = 0:  w = Σαᵢyᵢxᵢ = α(+1)[[2], [2]] + α(−1)[[0], [0]] = [[2α], [2α]]\n\nMatch with the given w = [[½], [½]]: 2α = ½ ⇒ **α = ¼**.\n\nα = (α₁, α₂, α₃, α₄) = **(¼, 0, ¼, 0)**. All ≥ 0, so dual feasibility holds ✓"
+        },
+        {
+          "label": "STEP 5 · (b) Conclusion",
+          "text": "All four KKT conditions hold:\n• stationarity: w = Σαᵢyᵢxᵢ ✓ and Σαᵢyᵢ = ¼ − ¼ = 0 ✓\n• primal feasibility: all scores ≥ 1 ✓\n• dual feasibility: all α ≥ 0 ✓\n• complementary slackness: α > 0 only where the score is exactly 1 ✓\n\nSo the solver's (w, b) is the **optimal** hard-margin SVM (the problem is convex, so KKT is enough)."
+        },
+        {
+          "label": "STEP 6 · (c) Margin  [1M]",
+          "text": "‖w‖ = √(½² + ½²) = √(¼ + ¼) = √½ = 1/√2 ≈ 0.7071\n\nMargin (as the question defines it) = 1/‖w‖ = √2 ≈ **1.4142**: the distance from the boundary to each margin line.\nFull street width 2/‖w‖ = 2√2 ≈ 2.83 (sir's form).\n\n1/‖w‖ is valid because the closest points score exactly 1 (Step 2)."
+        },
+        {
+          "label": "STEP 7 · (d) Classify the new points  [1M]",
+          "text": "Rule: ŷ = sign(wᵀx + b).\n(3, 0): ½(3) + ½(0) − 1 = 1.5 − 1 = **0.5 > 0 ⇒ +1**\n(1, 0.5): ½(1) + ½(0.5) − 1 = 0.5 + 0.25 − 1 = **−0.25 < 0 ⇒ −1**\n\nBoth lie inside the street (|f| < 1), so they are classified with low confidence, but the sign is all the question asks."
+        },
+        {
+          "label": "Optional check · the picture",
+          "text": "*Optional check:* the boundary ½x₁ + ½x₂ − 1 = 0 is **x₁ + x₂ = 2**. It is the perpendicular bisector of the segment from (0, 0) to (2, 2): midpoint (1, 1) lies on it, and w = (½, ½) points along (2, 2) − (0, 0). ‖(2, 2) − (0, 0)‖ = 2√2 = the full width 2/‖w‖ ✓\nTwo-point shortcut: α = 2/‖x₁ − x₃‖² = 2/8 = ¼ ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) min ½(w₁² + w₂²) s.t. 2w₁ + 2w₂ + b ≥ 1, 4w₁ + 3w₂ + b ≥ 1, −b ≥ 1, w₁ − b ≥ 1\n(b) scores 1, 2.5, 1, 1.5 ⇒ feasible; support vectors (2, 2), (0, 0); α = (¼, 0, ¼, 0)\n(c) ‖w‖ = 1/√2 ⇒ margin 1/‖w‖ = √2 ≈ 1.414 (full width 2√2)\n(d) (3, 0) → +1, (1, 0.5) → −1"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing the constraint in general without putting in the four points.\n• The −1 points: −(−w₁ + b) ≥ 1 becomes w₁ − b ≥ 1; a dropped sign costs the mark.\n• Naming support vectors without showing the scores (the 1's are the proof).\n• Forgetting to say α = 0 for the non-support vectors, or skipping Σαᵢyᵢ = 0.\n• (c): giving 2/‖w‖ when the question says 1/‖w‖ (write both if unsure, labelled)."
         }
       ],
-      "answer": "Support vectors (2, 2) and (0, 0), α = (¼, 0, ¼, 0), margin √2; (3, 0) → +1, (1, 0.5) → −1.",
+      "answer": "Support vectors (2, 2) and (0, 0); α = (¼, 0, ¼, 0); margin 1/‖w‖ = √2 (full width 2√2); (3, 0) → +1, (1, 0.5) → −1.",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Practice Paper"
     },
@@ -1151,24 +1219,52 @@
       ],
       "steps": [
         {
-          "label": "(a) Expand",
-          "text": "φ(x)ᵀφ(z) = 1·1 + (√2x)(√2z) + x²z² = 1 + 2xz + (xz)² = **(1 + xz)²** ✓"
+          "label": "What is tested",
+          "text": "M6 + M7 (`Lecture_14.pdf` kernel pages):\n• (a) feature map → kernel: expand φ(x)ᵀφ(z) and recognise a square;\n• (b) the kernel matrix: 16 entries, but symmetry and the ± pattern of the data cut the work to 6."
         },
         {
-          "label": "(b) Products xᵢxⱼ",
-          "text": "x₁x₁ = x₄x₄ = 2.25; x₂x₂ = x₃x₃ = 0.25; x₁x₂ = x₃x₄ = 0.75; x₁x₃ = x₂x₄ = −0.75; x₁x₄ = −2.25; x₂x₃ = −0.25."
+          "label": "Plan of attack",
+          "text": "(a) Write φ(x) and φ(z) as columns, multiply entry by entry, add, factorise.\n(b) Use the kernel (not φ): Kᵢⱼ = (1 + xᵢxⱼ)². Make a table of the products xᵢxⱼ, add 1, square. Fill the upper triangle, copy it across."
         },
         {
-          "label": "(b) Square 1 + xᵢxⱼ",
-          "text": "3.25² = 10.5625; 1.25² = 1.5625; 1.75² = 3.0625; 0.25² = 0.0625; (−1.25)² = 1.5625; 0.75² = 0.5625."
+          "label": "STEP 1 · (a) Write both maps  [1M]",
+          "text": "φ(x) = [[1], [√2 x], [x²]],   φ(z) = [[1], [√2 z], [z²]]"
         },
         {
-          "label": "(b) Matrix",
-          "text": "| | x₁ | x₂ | x₃ | x₄ |\n| x₁ | 10.5625 | 3.0625 | 0.0625 | 1.5625 |\n| x₂ | 3.0625 | 1.5625 | 0.5625 | 0.0625 |\n| x₃ | 0.0625 | 0.5625 | 1.5625 | 3.0625 |\n| x₄ | 1.5625 | 0.0625 | 3.0625 | 10.5625 |"
+          "label": "STEP 2 · (a) Dot product, term by term  [1M]",
+          "text": "φ(x)ᵀφ(z) = (1)(1) + (√2 x)(√2 z) + (x²)(z²)\n= 1 + 2xz + x²z²\n= 1 + 2(xz) + (xz)²"
         },
         {
-          "label": "Why it helps",
-          "text": "In feature space the x² coordinate is 2.25 for the +1 points and 0.25 for the −1 points, so the plane x² = 1.25 (|x| = 1.118) separates them."
+          "label": "STEP 3 · (a) Recognise the square  [1M]",
+          "text": "With u = xz this is 1 + 2u + u² = (1 + u)².\n\nSo φ(x)ᵀφ(z) = **(1 + xz)² = k(x, z)** ✓\n\nThe √2 is exactly what makes the middle term 2xz: (√2)(√2) = 2."
+        },
+        {
+          "label": "STEP 4 · (b) The products xᵢxⱼ",
+          "text": "x₁ = −1.5, x₂ = −0.5, x₃ = 0.5, x₄ = 1.5. Only the upper triangle (K is symmetric):\n| xᵢxⱼ | x₁ = −1.5 | x₂ = −0.5 | x₃ = 0.5 | x₄ = 1.5 |\n| x₁ = −1.5 | 2.25 | 0.75 | −0.75 | −2.25 |\n| x₂ = −0.5 | | 0.25 | −0.25 | −0.75 |\n| x₃ = 0.5 | | | 0.25 | 0.75 |\n| x₄ = 1.5 | | | | 2.25 |\n\nOnly six distinct values: ±2.25, ±0.75, ±0.25."
+        },
+        {
+          "label": "STEP 5 · (b) Add 1, then square",
+          "text": "| xᵢxⱼ | 1 + xᵢxⱼ | (1 + xᵢxⱼ)² |\n| 2.25 | 3.25 | **10.5625** |\n| 0.75 | 1.75 | **3.0625** |\n| 0.25 | 1.25 | **1.5625** |\n| −0.25 | 0.75 | **0.5625** |\n| −0.75 | 0.25 | **0.0625** |\n| −2.25 | −1.25 | **1.5625** |\n\nCareful with the negatives: 1 + (−2.25) = −1.25, and (−1.25)² = +1.5625. Kernel values from a square are never negative."
+        },
+        {
+          "label": "STEP 6 · (b) The 4 × 4 matrix  [3M for (b)]",
+          "text": "| K | x₁ | x₂ | x₃ | x₄ |\n| x₁ | 10.5625 | 3.0625 | 0.0625 | 1.5625 |\n| x₂ | 3.0625 | 1.5625 | 0.5625 | 0.0625 |\n| x₃ | 0.0625 | 0.5625 | 1.5625 | 3.0625 |\n| x₄ | 1.5625 | 0.0625 | 3.0625 | 10.5625 |\n\nExample entry: K₁₂ = (1 + (−1.5)(−0.5))² = (1 + 0.75)² = 1.75² = 3.0625."
+        },
+        {
+          "label": "Optional check · symmetry and pattern",
+          "text": "*Optional check:* K is symmetric (Kᵢⱼ = Kⱼᵢ) and also symmetric about the anti-diagonal, because the data are symmetric (x₄ = −x₁, x₃ = −x₂). Fractions: 10.5625 = 169/16, 3.0625 = 49/16, 1.5625 = 25/16, 0.5625 = 9/16, 0.0625 = 1/16."
+        },
+        {
+          "label": "Optional · why the map helps",
+          "text": "In feature space the third coordinate x² is 2.25 for the +1 points (±1.5) and 0.25 for the −1 points (±0.5). The plane x² = 1.25 (that is |x| = 1.118) separates them: data that no single threshold on x could split become linearly separable."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) φ(x)ᵀφ(z) = 1 + 2xz + (xz)² = (1 + xz)².\n(b) K = [[10.5625, 3.0625, 0.0625, 1.5625], [3.0625, 1.5625, 0.5625, 0.0625], [0.0625, 0.5625, 1.5625, 3.0625], [1.5625, 0.0625, 3.0625, 10.5625]]"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• (a) stopping at 1 + 2xz + x²z² without writing it as (1 + xz)².\n• (b) sign slips: (1 − 2.25)² is 1.5625, not −1.5625 or 10.5625.\n• (b) writing only the upper triangle: give the full 4 × 4 matrix.\n• Computing φ for every point and taking 3-term dot products: correct but slow. Use the kernel directly."
         }
       ],
       "answer": "k = (1 + xz)²; K as in the table (symmetric, diagonal 10.5625, 1.5625, 1.5625, 10.5625).",
@@ -1190,24 +1286,44 @@
       ],
       "steps": [
         {
-          "label": "Expand",
-          "text": "(xᵀz)² + 3[(xᵀz)² + 4xᵀz + 4] = **4(xᵀz)² + 12xᵀz + 12**."
+          "label": "What is tested",
+          "text": "M7, feature map ↔ kernel, in the hard direction: given K, **build** φ. Two kernel facts do the work:\n• a sum of kernels is a kernel (stack the maps);\n• a positive multiple c·K is a kernel (multiply the map by √c)."
         },
         {
-          "label": "Quadratic part",
-          "text": "4(xᵀz)² = ΣᵢΣⱼ 4xᵢxⱼzᵢzⱼ = ΣᵢΣⱼ (2xᵢxⱼ)(2zᵢzⱼ) ⇒ φ₁(x) = [2xᵢxⱼ for all i, j]: **n²** entries."
+          "label": "Plan of attack",
+          "text": "Expand K into powers of xᵀz → write each power as a sum of products (something in x) × (same thing in z) → those somethings are the entries of φ → count them."
         },
         {
-          "label": "Linear part",
-          "text": "12xᵀz = Σ (√12 xᵢ)(√12 zᵢ) ⇒ φ₂(x) = [√12 x₁, …, √12 xₙ]: **n** entries."
+          "label": "STEP 1 · Expand  [1M]",
+          "text": "3(xᵀz + 2)² = 3[(xᵀz)² + 4xᵀz + 4] = 3(xᵀz)² + 12xᵀz + 12.\n\nK(x, z) = (xᵀz)² + 3(xᵀz)² + 12xᵀz + 12 = **4(xᵀz)² + 12xᵀz + 12**."
         },
         {
-          "label": "Constant",
-          "text": "12 = √12 · √12 ⇒ φ₃(x) = √12: **1** entry."
+          "label": "STEP 2 · Quadratic part: n² entries  [1.5M]",
+          "text": "(xᵀz)² = (Σᵢ xᵢzᵢ)(Σⱼ xⱼzⱼ) = ΣᵢΣⱼ (xᵢxⱼ)(zᵢzⱼ).\n\nSo 4(xᵀz)² = ΣᵢΣⱼ (2xᵢxⱼ)(2zᵢzⱼ) ⇒ **φ₁(x) = [2xᵢxⱼ for every pair i, j = 1 … n]**: n × n = **n²** entries (both orders: x₁x₂ and x₂x₁ are separate entries)."
         },
         {
-          "label": "Answer",
-          "text": "φ(x) = [φ₁(x), φ₂(x), φ₃(x)] has n² + n + 1 entries and φ(x)ᵀφ(z) = K(x, z). So the mapping exists."
+          "label": "STEP 3 · Linear part: n entries  [1M]",
+          "text": "12xᵀz = Σᵢ 12xᵢzᵢ = Σᵢ (√12 xᵢ)(√12 zᵢ) ⇒ **φ₂(x) = [√12 x₁, …, √12 xₙ]**: **n** entries."
+        },
+        {
+          "label": "STEP 4 · Constant: 1 entry  [0.5M]",
+          "text": "12 = (√12)(√12) ⇒ **φ₃(x) = √12**: **1** entry (the same for every x)."
+        },
+        {
+          "label": "STEP 5 · Stack and conclude  [1M]",
+          "text": "φ(x) = [[φ₁(x)], [φ₂(x)], [φ₃(x)]] has n² + n + 1 entries, and\nφ(x)ᵀφ(z) = φ₁(x)ᵀφ₁(z) + φ₂(x)ᵀφ₂(z) + φ₃(x)φ₃(z) = 4(xᵀz)² + 12xᵀz + 12 = K(x, z) ✓\n\n**Yes, the mapping is possible**, into exactly the (n² + n + 1)-dimensional space the question names."
+        },
+        {
+          "label": "Optional · written out for n = 2",
+          "text": "*Optional check:* φ(x) = [2x₁², 2x₁x₂, 2x₂x₁, 2x₂², √12 x₁, √12 x₂, √12]ᵀ: 4 + 2 + 1 = 7 = n² + n + 1 ✓\n\nNumbers: x = (1, 2), z = (3, 1) ⇒ xᵀz = 5 ⇒ K = 25 + 3(7)² = 172. φ(x)ᵀφ(z) = 4(25) + 12(5) + 12 = 100 + 60 + 12 = 172 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "K = 4(xᵀz)² + 12xᵀz + 12. φ(x) = [2xᵢxⱼ (all i, j); √12 xᵢ (all i); √12], dimension n² + n + 1, so the mapping exists."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Not expanding 3(xᵀz + 2)² fully (the 4xᵀz cross term is easy to drop).\n• Using only i ≤ j in the quadratic part: that gives n(n + 1)/2 entries, not n², and then the off-diagonal terms need √2.\n• Forgetting the √: the entries are √12 xᵢ, not 12xᵢ.\n• Not saying explicitly that the mapping **is** possible and that the dimension matches."
         }
       ],
       "answer": "φ(x) = [2xᵢxⱼ (all i, j), √12·xᵢ, √12], dimension n² + n + 1.",
@@ -1229,16 +1345,36 @@
       ],
       "steps": [
         {
-          "label": "Map the points",
-          "text": "φ(4, −3) = (4, −3, 5) [1M]; φ(0, 1) = (0, 1, 1) [1M]."
+          "label": "What is tested",
+          "text": "M6, the kernel matrix from an explicit map: map each point, then take dot products. Sir's type 3 (\"project one dimension up and take dot products\")."
         },
         {
-          "label": "Dot products",
-          "text": "K₁₁ = 16 + 9 + 25 = 50; K₁₂ = K₂₁ = 0 − 3 + 5 = 2; K₂₂ = 0 + 1 + 1 = 2."
+          "label": "Plan of attack",
+          "text": "φ adds the length ‖x‖ as a third coordinate: 2-D → 3-D. Map both points, then Kᵢⱼ = φ(xᵢ)ᵀφ(xⱼ) for all four (i, j)."
         },
         {
-          "label": "Matrix",
-          "text": "K = [[50, 2], [2, 2]] [1M]."
+          "label": "STEP 1 · Map x₁ = (4, −3)  [1M]",
+          "text": "‖x₁‖ = √(4² + (−3)²) = √(16 + 9) = √25 = 5\n\nφ(x₁) = [[4], [−3], [5]]"
+        },
+        {
+          "label": "STEP 2 · Map x₂ = (0, 1)  [1M]",
+          "text": "‖x₂‖ = √(0² + 1²) = 1\n\nφ(x₂) = [[0], [1], [1]]"
+        },
+        {
+          "label": "STEP 3 · The four dot products",
+          "text": "K₁₁ = φ(x₁)ᵀφ(x₁) = (4)(4) + (−3)(−3) + (5)(5) = 16 + 9 + 25 = **50**\nK₁₂ = φ(x₁)ᵀφ(x₂) = (4)(0) + (−3)(1) + (5)(1) = 0 − 3 + 5 = **2**\nK₂₁ = K₁₂ = **2** (symmetric)\nK₂₂ = φ(x₂)ᵀφ(x₂) = (0)(0) + (1)(1) + (1)(1) = **2**"
+        },
+        {
+          "label": "STEP 4 · The matrix  [1M]",
+          "text": "| K | x₁ | x₂ |\n| x₁ | 50 | 2 |\n| x₂ | 2 | 2 |\n\n**K = [[50, 2], [2, 2]]**"
+        },
+        {
+          "label": "Optional check · diagonal",
+          "text": "*Optional check:* Kᵢᵢ = ‖xᵢ‖² + ‖xᵢ‖² = 2‖xᵢ‖²: 2 × 25 = 50 ✓, 2 × 1 = 2 ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the third coordinate in the dot product (giving K₁₂ = −3 instead of 2).\n• Writing ‖x‖² = 25 as the third coordinate instead of ‖x‖ = 5.\n• Giving only K₁₂ instead of the full 2 × 2 matrix."
         }
       ],
       "answer": "K = [[50, 2], [2, 2]].",
@@ -1260,16 +1396,212 @@
       ],
       "steps": [
         {
-          "label": "Count",
-          "text": "1 + m + m + (m − 2) = **3m − 1** [0.5M]."
+          "label": "What is tested",
+          "text": "M7, map → kernel: count the coordinates of φ, then K(x, y) = φ(x)ᵀφ(y) term by term."
         },
         {
-          "label": "Kernel",
-          "text": "K(x, y) = φ(x)ᵀφ(y) = 1 + Σxᵢyᵢ + Σxᵢ³yᵢ³ + Σ xᵢxᵢ₊₁xᵢ₊₂·yᵢyᵢ₊₁yᵢ₊₂ (i = 1 … m − 2) [1M]."
+          "label": "STEP 1 · Count the blocks  [0.5M]",
+          "text": "| Block | Entries | Count |\n| constant | 1 | 1 |\n| linear | x₁, …, x_{m} | m |\n| cubes | x₁³, …, x_{m}³ | m |\n| consecutive triples | x₁x₂x₃, x₂x₃x₄, …, x_{m−2}x_{m−1}x_{m} | m − 2 |\n\nTriples start at i = 1, 2, …, m − 2, so there are m − 2 of them.\n\nDimension = 1 + m + m + (m − 2) = **3m − 1**."
+        },
+        {
+          "label": "STEP 2 · Kernel = dot product, block by block  [1M]",
+          "text": "Multiply matching entries of φ(x) and φ(y) and add:\nconstant: 1 · 1 = 1\nlinear: Σᵢ xᵢyᵢ = xᵀy\ncubes: Σᵢ xᵢ³yᵢ³\ntriples: Σᵢ₌₁^{m−2} (xᵢxᵢ₊₁xᵢ₊₂)(yᵢyᵢ₊₁yᵢ₊₂)\n\n**K(x, y) = 1 + xᵀy + Σᵢ₌₁^{m} xᵢ³yᵢ³ + Σᵢ₌₁^{m−2} xᵢxᵢ₊₁xᵢ₊₂ yᵢyᵢ₊₁yᵢ₊₂**"
+        },
+        {
+          "label": "Optional check · m = 3",
+          "text": "*Optional check:* φ(x) = [1, x₁, x₂, x₃, x₁³, x₂³, x₃³, x₁x₂x₃]: 8 entries = 3(3) − 1 ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Counting m triples instead of m − 2.\n• Writing K as (1 + xᵀy)³ or similar: this φ is not a full polynomial map, so K is just the sum of its blocks."
         }
       ],
       "answer": "Dimension 3m − 1; K = 1 + Σxᵢyᵢ + Σxᵢ³yᵢ³ + Σ(xᵢxᵢ₊₁xᵢ₊₂)(yᵢyᵢ₊₁yᵢ₊₂).",
       "priority": "optional"
+    },
+    {
+      "title": "Hard margin · Sourabh P44: which separating line has the bigger margin?",
+      "tags": [
+        "Sourabh sir",
+        "P44"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Training data: x₁ = (1, 3), y = +1; x₂ = (3, 3), y = +1; x₃ = (1, 1), y = −1; x₄ = (3, 1), y = −1.\n\n(a) Write the hard-margin SVM primal with all four constraints written out.\n(b) Show that L₁: x₂ − 2 = 0 and L₂: x₁ + 4x₂ − 9 = 0 both separate the data.\n(c) For each line find the distance to the nearest training point; which line is better?\n(d) Show that w = (0, 1), b = −2 satisfies all primal constraints and give ½‖w‖².\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 44)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Writing the primal for concrete data and comparing geometric margins of candidate hyperplanes (sir's type 1, same as Feb 2026 Q5)."
+        },
+        {
+          "label": "Plan",
+          "text": "Evaluate f(x) = wᵀx + b at every point: correct signs ⇒ separates. Geometric distance = |f(x)|/‖w‖; the margin of a line is the minimum over the points."
+        },
+        {
+          "label": "STEP 1 · (a) Primal  ",
+          "text": "min ½(w₁² + w₂²) subject to yᵢ(wᵀxᵢ + b) ≥ 1:\n(1, 3), +1: **w₁ + 3w₂ + b ≥ 1**\n(3, 3), +1: **3w₁ + 3w₂ + b ≥ 1**\n(1, 1), −1: **−(w₁ + w₂ + b) ≥ 1**\n(3, 1), −1: **−(3w₁ + w₂ + b) ≥ 1**"
+        },
+        {
+          "label": "STEP 2 · (b) Sign test",
+          "text": "L₁: f = x₂ − 2 (w = (0, 1), b = −2). L₂: f = x₁ + 4x₂ − 9 (w = (1, 4), b = −9).\n\n| point | y | f on L₁ | f on L₂ |\n| (1, 3) | +1 | 1 | 4 |\n| (3, 3) | +1 | 1 | 6 |\n| (1, 1) | −1 | −1 | −4 |\n| (3, 1) | −1 | −1 | −2 |\n\nEvery sign matches its label ⇒ **both lines separate the data**."
+        },
+        {
+          "label": "STEP 3 · (c) Distances",
+          "text": "L₁: ‖w‖ = 1, |f| = 1, 1, 1, 1 ⇒ nearest distance **1**.\nL₂: ‖w‖ = √(1 + 16) = √17, smallest |f| = 2 at (3, 1) ⇒ distance 2/√17 ≈ **0.4851**.\n\n**L₁ is better** (larger margin). Note L₂ is not in canonical form (its closest point scores 2, not 1), so use |f|/‖w‖, not 1/‖w‖."
+        },
+        {
+          "label": "STEP 4 · (d) Feasible point of the primal",
+          "text": "With w = (0, 1), b = −2: yᵢf(xᵢ) = 1, 1, 1, 1 ≥ 1 ✓ (all four points sit on the margin lines).\n½‖w‖² = ½(0 + 1) = **0.5**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Comparing raw |f| values without dividing by ‖w‖.\n• Forgetting the yᵢ factor on the negative constraints."
+        }
+      ],
+      "answer": "(a) the four constraints above; (b) both separate; (c) distances 1 and 2/√17 ≈ 0.4851, L₁ better; (d) all yᵢf = 1, ½‖w‖² = 0.5.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 1 (boundary and margin)"
+    },
+    {
+      "title": "Hard margin · Sourabh P45: one-dimensional hard margin via KKT",
+      "tags": [
+        "Sourabh sir",
+        "P45"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A hard-margin SVM min ½w² s.t. yᵢ(wxᵢ + b) ≥ 1 is trained on x = 4, 6 (class +1) and x = 1, −1 (class −1).\n\n(a) Identify the support vectors by inspection.\n(b) Solve the KKT conditions for w*, b* and the multipliers.\n(c) Give the decision threshold and the margin 1/|w*|.\n(d) A new training point x = 2.5 with y = +1 is added. Does (w*, b*) remain optimal? If not, find the new solution.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 45)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "KKT stationarity, complementary slackness, and how a margin violator changes the solution."
+        },
+        {
+          "label": "Plan",
+          "text": "The closest opposite-class pair are the support vectors; their active constraints give two linear equations in w, b. Then w = Σαᵢyᵢxᵢ and Σαᵢyᵢ = 0 give α."
+        },
+        {
+          "label": "STEP 1 · (a) Support vectors",
+          "text": "On the line: −1, 1 (−) … 4, 6 (+). The closest pair across the gap is **x = 4 (+1) and x = 1 (−1)**."
+        },
+        {
+          "label": "STEP 2 · (b) w and b from the active constraints",
+          "text": "x = 4, y = +1: 4w + b = 1\nx = 1, y = −1: w + b = −1\nSubtract: 3w = 2 ⇒ **w* = 2/3**, then **b* = −1 − 2/3 = −5/3**"
+        },
+        {
+          "label": "STEP 3 · (b) Multipliers",
+          "text": "Non-support vectors (6 and −1) get α = 0.\nΣαᵢyᵢ = 0 ⇒ α₄ − α₁ = 0 ⇒ both = α.\nw = Σαᵢyᵢxᵢ = α(+1)(4) + α(−1)(1) = 3α = 2/3 ⇒ **α = 2/9** for each support vector.\n\nCheck the others: y(wx + b) at x = 6: 4 − 5/3 = 7/3 > 1 ✓; at x = −1: −(−2/3 − 5/3) = 7/3 > 1 ✓"
+        },
+        {
+          "label": "STEP 4 · (c) Threshold and margin",
+          "text": "wx + b = 0 ⇒ x = (5/3)/(2/3) = **2.5** (midway between 1 and 4)\nMargin 1/|w| = 1/(2/3) = **1.5** (full street width 2/|w| = 3 = the gap from 1 to 4)"
+        },
+        {
+          "label": "STEP 5 · (d) Add x = 2.5, y = +1",
+          "text": "y(wx + b) = (2/3)(2.5) − 5/3 = 0 < 1 ⇒ the constraint is **violated**: the old solution is no longer feasible, so not optimal.\nNew closest pair: 2.5 (+1) and 1 (−1):\n2.5w + b = 1 and w + b = −1 ⇒ 1.5w = 2 ⇒ **w = 4/3, b = −7/3**.\nThreshold 7/4 = **1.75**, margin 1/(4/3) = **0.75**. (New α = 8/9 for each support vector.)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Giving the margin as 2/|w| when the question defines it as 1/|w|: state your convention.\n• Assuming the old solution survives because the new point is correctly classified (f = 0 is not ≥ 1)."
+        }
+      ],
+      "answer": "SVs 4 and 1; w* = 2/3, b* = −5/3, α = 2/9 each; threshold 2.5, margin 1.5; adding 2.5 breaks it: w = 4/3, b = −7/3, threshold 1.75, margin 0.75.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; guess-the-support-vectors type sir expects"
+    },
+    {
+      "title": "Hard margin · Sourabh P46: verify a claimed SVM solution",
+      "tags": [
+        "Sourabh sir",
+        "P46"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data: x₁ = (2, 1), y₁ = +1; x₂ = (4, 3), y₂ = +1; x₃ = (0, −1), y₃ = −1. A solver reports w* = (½, ½), b* = −½.\n\n(a) Compute yᵢ(w*ᵀxᵢ + b*) for each point and name the support vectors.\n(b) Find α₁, α₂, α₃ from the KKT conditions and confirm the claim is optimal.\n(c) Compute the margin 1/‖w*‖.\n(d) If x₂ is removed from the data, does the solution change?\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 46)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Checking optimality with KKT rather than re-solving (same type as Practice Paper Q6)."
+        },
+        {
+          "label": "Plan",
+          "text": "Active constraints (score exactly 1) are the support vectors; the others get α = 0 (complementary slackness). Solve w = Σαᵢyᵢxᵢ with Σαᵢyᵢ = 0; all α ≥ 0 ⇒ optimal (the problem is convex)."
+        },
+        {
+          "label": "STEP 1 · (a) Scores",
+          "text": "x₁: (+1)(1 + 0.5 − 0.5) = **1**\nx₂: (+1)(2 + 1.5 − 0.5) = **3**\nx₃: (−1)(0 − 0.5 − 0.5) = **1**\nAll ≥ 1 (feasible). Support vectors: **x₁ and x₃** (score exactly 1)."
+        },
+        {
+          "label": "STEP 2 · (b) α's",
+          "text": "x₂ scores 3 > 1 ⇒ **α₂ = 0**.\nΣαᵢyᵢ = 0 ⇒ α₁ − α₃ = 0 ⇒ α₁ = α₃ = α.\nw = α(+1)(2, 1) + α(−1)(0, −1) = α(2, 2) = (½, ½) ⇒ **α = ¼**.\nα = (¼, 0, ¼): all ≥ 0, every KKT condition holds ⇒ **the claim is optimal**."
+        },
+        {
+          "label": "STEP 3 · (c) Margin",
+          "text": "‖w*‖ = √(¼ + ¼) = 1/√2 ⇒ margin 1/‖w*‖ = **√2 ≈ 1.4142** (full width 2√2)."
+        },
+        {
+          "label": "STEP 4 · (d) Remove x₂",
+          "text": "**No change.** α₂ = 0, so x₂ does not enter w = Σαᵢyᵢxᵢ; removing a non-support vector leaves the solution unchanged."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Giving α₂ > 0 to a point with score 3.\n• Forgetting Σαᵢyᵢ = 0."
+        }
+      ],
+      "answer": "Scores 1, 3, 1; SVs x₁, x₃; α = (¼, 0, ¼), optimal; margin √2; removing x₂ changes nothing.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as his Practice Paper Q6"
+    },
+    {
+      "title": "Kernels · Sourabh P51: feature map behind a polynomial kernel",
+      "tags": [
+        "Sourabh sir",
+        "P51"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let K(x, z) = (xᵀz + 2)² on ℝ².\n\n(a) Find an explicit feature map φ: ℝ² → ℝ⁶ with K = φ(x)ᵀφ(z).\n(b) For x = (1, 2), z = (3, −1) compute K directly and through φ.\n(c) How many features does (xᵀz + 1)³ use on ℝ⁵?\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 51)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Expanding a polynomial kernel into its feature map: why the kernel is a shortcut (sir's type 3)."
+        },
+        {
+          "label": "Plan",
+          "text": "Expand (s + 2)² = s² + 4s + 4 with s = x₁z₁ + x₂z₂; split each term into (an x-part) × (the same z-part)."
+        },
+        {
+          "label": "STEP 1 · (a) Expand",
+          "text": "(xᵀz)² = (x₁z₁ + x₂z₂)² = x₁²z₁² + 2x₁x₂z₁z₂ + x₂²z₂²\n4xᵀz = 4x₁z₁ + 4x₂z₂ = (2x₁)(2z₁) + (2x₂)(2z₂)\n4 = 2 · 2\n\nSo **φ(x) = (x₁², x₂², √2·x₁x₂, 2x₁, 2x₂, 2)**: six features.\n(The √2 makes the cross term 2x₁x₂z₁z₂; the 2's make the linear terms 4xᵢzᵢ.)"
+        },
+        {
+          "label": "STEP 2 · (b) Both ways",
+          "text": "Direct: xᵀz = 3 − 2 = 1 ⇒ K = (1 + 2)² = **9**\nThrough φ: φ(x) = (1, 4, 2√2, 2, 4, 2), φ(z) = (9, 1, −3√2, 6, −2, 2)\nφ(x)ᵀφ(z) = 9 + 4 − 12 + 12 − 8 + 4 = **9** ✓"
+        },
+        {
+          "label": "STEP 3 · (c) Count for (xᵀz + 1)³ on ℝ⁵",
+          "text": "Every monomial of degree ≤ 3 in 5 variables appears: C(5 + 3, 3) = C(8, 3) = **56** features."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the √2 on the cross term.\n• Using 4xᵢ as the linear feature: it must square to 4, so the feature is 2xᵢ."
+        }
+      ],
+      "answer": "φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2); K = 9 both ways; 56 features.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 3 (feature map and dot products)"
     }
   ],
   "families": [

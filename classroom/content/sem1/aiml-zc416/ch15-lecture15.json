@@ -625,7 +625,7 @@
         {
           "type": "list",
           "items": [
-            "Saurabh sir: **P45** (1-D hard margin via KKT), **Companion Q6** (1-D, adding a point), **Q8** (two points from scratch), **Q9** (five points on a line), **Q10** (the trap), **KKT set P15** (capstone)."
+            "Saurabh sir: **P45** (1-D hard margin via KKT), **Companion Q6** (1-D, adding a point), **[Q8](#/sem1/aiml-zc416/ch15/f-hard/8)** (two points from scratch, sir's pick), **[Q9](#/sem1/aiml-zc416/ch15/f-hard/9)** (five points on a line, sir's pick), **Q10** (the trap), **KKT set P15** (capstone)."
           ]
         },
         {
@@ -807,6 +807,544 @@
           }
         },
         {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Companion Q8: two points, both support vectors",
+            "height": 290,
+            "equal": true,
+            "xlim": [
+              -1,
+              7
+            ],
+            "ylim": [
+              -1,
+              7
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "The boundary 6x₁ + 8x₂ = 39 is the perpendicular bisector of the segment from (1, 1) to (4, 5), and w ∥ x₁ − x₂. Each point sits on its own margin plane (= 14 and = 64), so the street width equals the distance between them: 2/‖w‖ = 2/0.4 = 5. α₁ = α₂ = 2/25.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -60,
+                    46.75
+                  ],
+                  [
+                    60,
+                    -43.25
+                  ],
+                  [
+                    60,
+                    -37.0
+                  ],
+                  [
+                    -60,
+                    53.0
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.14
+              },
+              {
+                "points": [
+                  [
+                    -60,
+                    49.875
+                  ],
+                  [
+                    60,
+                    -40.125
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ],
+                "points": [
+                  [
+                    -60,
+                    46.75
+                  ],
+                  [
+                    60,
+                    -43.25
+                  ]
+                ]
+              },
+              {
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ],
+                "points": [
+                  [
+                    -60,
+                    53.0
+                  ],
+                  [
+                    60,
+                    -37.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1,
+                "dash": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "kind": "text",
+                "text": "x₁, α = 0.08",
+                "color": "yellow",
+                "dx": 10,
+                "dy": 12
+              },
+              {
+                "points": [
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                "kind": "text",
+                "text": "x₂, α = 0.08",
+                "color": "pink",
+                "dx": 12,
+                "dy": 14
+              },
+              {
+                "points": [
+                  [
+                    4.6,
+                    1.4
+                  ]
+                ],
+                "kind": "text",
+                "text": "6x₁ + 8x₂ = 39",
+                "color": "white"
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Companion Q9: the street is the interval [−1, 1]",
+            "height": 200,
+            "xlim": [
+              -4,
+              5
+            ],
+            "ylim": [
+              -1,
+              1.2
+            ],
+            "xlabel": "x",
+            "caption": "Only x = 1 and x = −1 touch the street (score 1, α = ½). x = 2, 4 and −3 score 2, 4 and 3: strictly outside, α = 0, so deleting them changes nothing. Boundary x = 0, w = 1, b = 0, margin 2.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    1,
+                    1.2
+                  ],
+                  [
+                    -1,
+                    1.2
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.14
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    0,
+                    1.2
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ],
+                "points": [
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    1,
+                    1.2
+                  ]
+                ]
+              },
+              {
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ],
+                "points": [
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    -1,
+                    1.2
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -4,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ],
+                "kind": "line",
+                "color": "faint",
+                "width": 1
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 6.5
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    -3,
+                    0
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "kind": "text",
+                "text": "α = ½",
+                "color": "yellow",
+                "dx": 8,
+                "dy": -22
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    0
+                  ]
+                ],
+                "kind": "text",
+                "text": "α = ½",
+                "color": "pink",
+                "dx": -44,
+                "dy": -22
+              },
+              {
+                "points": [
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "kind": "text",
+                "text": "α = 0",
+                "color": "blue",
+                "dx": -14,
+                "dy": -22
+              },
+              {
+                "points": [
+                  [
+                    -3,
+                    0
+                  ]
+                ],
+                "kind": "text",
+                "text": "α = 0",
+                "color": "blue",
+                "dx": -14,
+                "dy": -22
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0.8
+                  ]
+                ],
+                "kind": "text",
+                "text": "x = 0",
+                "color": "white",
+                "dx": 6
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Companion Q15 (sir's pick): three parallel planes from w = (3, 4), b = −10",
+            "height": 290,
+            "equal": true,
+            "xlim": [
+              -1,
+              5
+            ],
+            "ylim": [
+              -1,
+              4
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "‖w‖ = 5. Boundary 3x₁ + 4x₂ = 10, margin planes = 11 and = 9, each 1/5 = 0.2 away, so the street is 2/‖w‖ = 0.4 wide. The point (1, 1) scores f = −3: negative side, 3/5 = 0.6 from the boundary, outside the street.",
+            "series": [
+              {
+                "points": [
+                  [
+                    -1,
+                    3.0
+                  ],
+                  [
+                    5,
+                    -1.5
+                  ],
+                  [
+                    5,
+                    -1.0
+                  ],
+                  [
+                    -1,
+                    3.5
+                  ]
+                ],
+                "kind": "fill",
+                "color": "blue",
+                "alpha": 0.14
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    3.25
+                  ],
+                  [
+                    5,
+                    -1.25
+                  ]
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ],
+                "points": [
+                  [
+                    -1,
+                    3.5
+                  ],
+                  [
+                    5,
+                    -1.0
+                  ]
+                ]
+              },
+              {
+                "kind": "line",
+                "color": "blue",
+                "width": 1.4,
+                "dash": [
+                  6,
+                  5
+                ],
+                "points": [
+                  [
+                    -1,
+                    3.0
+                  ],
+                  [
+                    5,
+                    -1.5
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1.3599999999999999,
+                    1.48
+                  ]
+                ],
+                "kind": "line",
+                "color": "orange",
+                "width": 1.4,
+                "dash": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "kind": "squares",
+                "color": "pink",
+                "size": 6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "kind": "text",
+                "text": "(1, 1): f = −3, distance 0.6",
+                "color": "pink",
+                "dx": -150,
+                "dy": 24
+              },
+              {
+                "points": [
+                  [
+                    4.1,
+                    1.5
+                  ]
+                ],
+                "kind": "text",
+                "text": "3x₁ + 4x₂ = 10",
+                "color": "white",
+                "dx": 0
+              }
+            ]
+          }
+        },
+        {
           "type": "h",
           "text": "Fastest path (about 40 min)"
         },
@@ -814,7 +1352,7 @@
           "type": "steps",
           "items": [
             "**Read:** SVM Companion §9 (the three regions, sparsity, the prediction rule).",
-            "**Do:** P45, Companion Q8, Q9, Q10 (the trap), then 2023 DS makeup Q2A.",
+            "**Do:** P45, Companion [Q8](#/sem1/aiml-zc416/ch15/f-hard/8) and [Q9](#/sem1/aiml-zc416/ch15/f-hard/9) (sir's picks, solved here), [Q15](#/sem1/aiml-zc416/ch15/f-hard/11) (sir: must come), Q10 (the trap), then 2023 DS makeup Q2A.",
             "**Video, only if stuck:** No video: the slides and the companion cover it. Needs P2 only for KKT proofs."
           ]
         }
@@ -1328,6 +1866,303 @@
       ],
       "answer": "Small C: wide, smooth margin; large C: narrow, tight fit; non-support vectors don't matter, support vectors do; choose low C for noisy data.",
       "priority": "optional"
+    },
+    {
+      "title": "Hard margin · Sourabh Companion Q8: two points, from scratch (5 marks)",
+      "tags": [
+        "Sourabh sir",
+        "M2",
+        "M3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Train a hard-margin SVM on two points:\nx₁ = [[1], [1]], y₁ = +1;   x₂ = [[4], [5]], y₂ = −1.\n\n(a) Find α₁ and α₂. [2 marks]\n(b) Find w and b. [1 mark]\n(c) Give the decision boundary, both margin planes and the margin. [1 mark]\n(d) Verify strong duality. [1 mark]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "This is the whole KKT machinery in its smallest form. With only two points, both must be support vectors, so both constraints are tight. Balance (Σαᵢyᵢ = 0) makes the two α's equal; the two margin equations yᵢf(xᵢ) = 1 then give two linear equations in α and b. Build w from the representer formula and read the geometry off."
+        },
+        {
+          "label": "Tools",
+          "text": "KKT for the hard margin:\n• Stationarity: w = Σ αᵢyᵢxᵢ and Σ αᵢyᵢ = 0\n• Complementary slackness: αᵢ[yᵢ(wᵀxᵢ + b) − 1] = 0\n• Dual objective: Σαᵢ − ½‖w‖²"
+        },
+        {
+          "label": "STEP 1 · (a) Both points are support vectors",
+          "text": "Suppose α₁ = 0. Balance α₁ − α₂ = 0 forces α₂ = 0, and then w = Σ αᵢyᵢxᵢ = 0: a classifier with no direction, which cannot give yᵢf(xᵢ) ≥ 1. So **α₁, α₂ > 0**, and by complementary slackness **both constraints are tight**: y₁f(x₁) = 1 and y₂f(x₂) = 1."
+        },
+        {
+          "label": "STEP 2 · (a) Balance ties the α's together",
+          "text": "Σ αᵢyᵢ = α₁(+1) + α₂(−1) = 0 ⇒ **α₁ = α₂ = α**."
+        },
+        {
+          "label": "STEP 3 · (a) The dot products you need",
+          "text": "x₁ᵀx₁ = 1 + 1 = 2\nx₁ᵀx₂ = 4 + 5 = 9\nx₂ᵀx₂ = 16 + 25 = 41"
+        },
+        {
+          "label": "STEP 4 · (a) Margin equations in α and b",
+          "text": "With w = αx₁ − αx₂, f(x) = α(x₁ᵀx) − α(x₂ᵀx) + b.\n\nPoint 1 (y = +1): α(2) − α(9) + b = 1 ⇒ **−7α + b = 1**  (A)\nPoint 2 (y = −1): −[α(9) − α(41) + b] = 1 ⇒ **32α − b = 1**  (B)"
+        },
+        {
+          "label": "STEP 5 · (a) Solve",
+          "text": "Add (A) and (B): the b's cancel, 25α = 2 ⇒ **α₁ = α₂ = 2/25 = 0.08**.\n\n*Optional check:* the two-point shortcut α = 2/‖x₁ − x₂‖² = 2/(9 + 16) = 2/25 ✓"
+        },
+        {
+          "label": "STEP 6 · (b) b and w",
+          "text": "From (A): b = 1 + 7(0.08) = **1.56** (= 39/25).\n\nw = α(x₁ − x₂) = 0.08 · [[−3], [−4]] = **[[−0.24], [−0.32]]**.\n\nw is parallel to x₁ − x₂, so the boundary is perpendicular to the segment joining the points, as the geometry says it must be."
+        },
+        {
+          "label": "STEP 7 · (c) Boundary and margin planes",
+          "text": "Boundary: −0.24x₁ − 0.32x₂ + 1.56 = 0. Multiply by −25 to clear decimals: **6x₁ + 8x₂ = 39**.\n\nMargin planes f = ±1 become 6x₁ + 8x₂ = 39 ∓ 25: **6x₁ + 8x₂ = 14** (the +1 side) and **6x₁ + 8x₂ = 64** (the −1 side).\n\n*Optional check:* (1, 1) gives 6 + 8 = 14 ✓ and (4, 5) gives 24 + 40 = 64 ✓, so each support vector sits on its own margin plane."
+        },
+        {
+          "label": "STEP 8 · (c) Margin",
+          "text": "‖w‖ = 0.08 · √(9 + 16) = 0.08 · 5 = 0.4, so the margin (street width) is 2/‖w‖ = 2/0.4 = **5**.\n\n*Optional check:* both points touch the street, so it spans them exactly: ‖x₁ − x₂‖ = √25 = 5 ✓"
+        },
+        {
+          "label": "STEP 9 · (d) Strong duality",
+          "text": "Primal: ½‖w‖² = ½(0.4)² = **0.08**.\nDual: Σαᵢ − ½‖w‖² = 0.16 − 0.08 = **0.08**.\n\nPrimal = dual, so the answer is certified optimal."
+        }
+      ],
+      "answer": "α₁ = α₂ = 2/25 = 0.08; w = (−0.24, −0.32)ᵀ, b = 1.56; boundary 6x₁ + 8x₂ = 39, margin planes 6x₁ + 8x₂ = 14 and 64; margin 5; primal = dual = 0.08.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir asked the class to solve this one. It is the KKT and dual procedure in the smallest possible case; every larger problem repeats it.",
+      "sirPick": "Saurabh sir asked the class to solve **Problems 8 and 9** of his SVM Companion (Chapter 12, Part 3). Do this one first."
+    },
+    {
+      "title": "Hard margin · Sourabh Companion Q9: five points on a line (5 marks)",
+      "tags": [
+        "Sourabh sir",
+        "M2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Train a hard-margin SVM in one dimension:\nx = 1, 2, 4 → y = +1\nx = −1, −3 → y = −1\n\n(a) Which points are support vectors? [1 mark]\n(b) Find w, b and the margin. [2 marks]\n(c) Find every αᵢ. [1 mark]\n(d) Which points could be deleted from the training set without changing the answer? [1 mark]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "In one dimension the street is an interval, so the classes collide at the closest opposite-class pair. Take those two as the candidate support vectors, solve their two margin equations, then **check every other point** satisfies its constraint. Guess the active set, then prove the guess."
+        },
+        {
+          "label": "STEP 1 · (a) Locate the collision",
+          "text": "Positives at 1, 2, 4; negatives at −1, −3. The classes come closest at **x = 1 and x = −1**, so those are the candidate support vectors. Step 4 proves it."
+        },
+        {
+          "label": "STEP 2 · (b) Margin conditions for the candidates",
+          "text": "f(x) = wx + b.\nx = 1, y = +1: (+1)(w + b) = 1 ⇒ **w + b = 1**\nx = −1, y = −1: (−1)(−w + b) = 1 ⇒ **w − b = 1**"
+        },
+        {
+          "label": "STEP 3 · (b) Solve",
+          "text": "Add: 2w = 2 ⇒ **w = 1**. Subtract: 2b = 0 ⇒ **b = 0**.\n\nSo f(x) = x and the boundary is **x = 0**. The margin planes f = ±1 are x = ±1, so the street runs from −1 to +1: **margin = 2/|w| = 2**."
+        },
+        {
+          "label": "STEP 4 · (a) Feasibility check: every point",
+          "text": "Score zᵢ = yᵢ f(xᵢ) must be ≥ 1 for all points:\n| x | y | f(x) = x | z = y·f(x) |\n| 1 | +1 | 1 | 1 (tight) |\n| 2 | +1 | 2 | 2 |\n| 4 | +1 | 4 | 4 |\n| −1 | −1 | −1 | 1 (tight) |\n| −3 | −1 | −3 | 3 |\n\nAll scores ≥ 1, so the solution is feasible; exactly two are tight. The guess was right: **support vectors x = 1 and x = −1**."
+        },
+        {
+          "label": "STEP 5 · (c) The multipliers",
+          "text": "Points with z > 1 (x = 2, 4, −3) are strictly outside the street, so complementary slackness forces **α = 0** for them.\n\nFor the two support vectors, balance Σαᵢyᵢ = 0 gives α₊ = α₋ = α, and the two-point shortcut gives α = 2/‖x₁ − x₂‖² = 2/(1 − (−1))² = 2/4 = **½**.\n\n*Optional check:* w = ½(+1)(1) + ½(−1)(−1) = ½ + ½ = 1 ✓ and Σαᵢyᵢ = ½ − ½ = 0 ✓"
+        },
+        {
+          "label": "STEP 6 · (d) What can be deleted",
+          "text": "**x = 2, x = 4 and x = −3**, one at a time or all three together. They have α = 0, so they contribute nothing to w = Σαᵢyᵢxᵢ and their constraints are slack.\n\nDelete x = 1 or x = −1 and the street widens at once: the solution is held up by those two alone."
+        }
+      ],
+      "answer": "Support vectors x = 1 and x = −1; w = 1, b = 0, boundary x = 0, margin 2; α = ½ at x = ±1 and 0 elsewhere; x = 2, 4, −3 can all be deleted.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir asked the class to solve this one. It trains the exam habit: guess the support vectors from the picture, then prove the guess with a feasibility table.",
+      "sirPick": "Saurabh sir asked the class to solve **Problems 8 and 9** of his SVM Companion (Chapter 12, Part 3). Do this one first."
+    },
+    {
+      "title": "Hard margin · Saurabh sir's class of 28 Nov: three points, guess the support vectors (5 marks)",
+      "tags": [
+        "Sourabh sir",
+        "M2",
+        "M3",
+        "Class example"
+      ],
+      "sirPick": "Solved by Saurabh sir in the 28 Nov class as the type he expects: \"extremely likely\" in the exam. Use his method: **guess the support vectors first**, do not solve algebraically.",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Train a hard-margin SVM on:\nx₁ = [[1], [1]], y₁ = −1;   x₂ = [[3], [3]], y₂ = +1;   x₃ = [[4], [4]], y₃ = +1.\n\n(a) Which points are support vectors? [1 mark]\n(b) Find the α's using the dual. [2 marks]\n(c) Find w, b and the separating hyperplane. [1 mark]\n(d) Find the margin. [1 mark]\n\n*(Third point as read from the class recording: (4, 4), +1. Any point farther along the line gives the same answer.)*"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "Sir's 3-step method: **(1)** look at the data and pick the candidate support vectors (closest opposite-class points); **(2)** write the dual for only those points and maximise it; **(3)** w = Σαᵢyᵢxᵢ, then b from one support vector, then the margin 2/‖w‖. You may write the dual form directly from the slides: no need to derive it."
+        },
+        {
+          "label": "STEP 1 · (a) Guess the support vectors",
+          "text": "x₁ = (1, 1) is the only negative point; the closest positive point to it is x₂ = (3, 3). x₃ = (4, 4) is farther out, so it is not a support vector: **α₃ = 0**.\n\nCandidates: **x₁ and x₂** (checked in Step 6)."
+        },
+        {
+          "label": "STEP 2 · (b) Balance condition",
+          "text": "∂L/∂b = 0 gives Σ αᵢyᵢ = 0: −α₁ + α₂ = 0 ⇒ **α₁ = α₂ = α**."
+        },
+        {
+          "label": "STEP 3 · (b) Dot products (Gram matrix)",
+          "text": "x₁ᵀx₁ = 1 + 1 = 2\nx₂ᵀx₂ = 9 + 9 = 18\nx₁ᵀx₂ = x₂ᵀx₁ = 3 + 3 = 6"
+        },
+        {
+          "label": "STEP 4 · (b) Write and maximise the dual",
+          "text": "D(α) = Σαᵢ − ½ ΣᵢΣⱼ αᵢαⱼyᵢyⱼ(xᵢᵀxⱼ)\n\nWith α₁ = α₂ = α, the four (i, j) terms are:\n(1, 1): α²(−1)(−1)(2) = 2α²\n(2, 2): α²(+1)(+1)(18) = 18α²\n(1, 2) and (2, 1): α²(−1)(+1)(6) each = −12α² together\n\nD(α) = 2α − ½(2 + 18 − 12)α² = **2α − 4α²**.\n\ndD/dα = 2 − 8α = 0 ⇒ **α₁ = α₂ = ¼**, α₃ = 0.\n\n*Optional check:* two-point shortcut α = 2/‖x₁ − x₂‖² = 2/8 = ¼ ✓"
+        },
+        {
+          "label": "STEP 5 · (c) w and b",
+          "text": "w = Σαᵢyᵢxᵢ = ¼(−1)[[1], [1]] + ¼(+1)[[3], [3]] = [[−¼ + ¾], [−¼ + ¾]] = **[[½], [½]]**.\n\nb from x₂ (y = +1): wᵀx₂ + b = 1 ⇒ 1.5 + 1.5 + b = 1 ⇒ **b = −2**.\n*Optional check* with x₁ (y = −1): 0.5 + 0.5 − 2 = −1 ✓ (same b from either support vector).\n\nHyperplane: **0.5x₁ + 0.5x₂ − 2 = 0**, i.e. x₁ + x₂ = 4."
+        },
+        {
+          "label": "STEP 6 · (a) Confirm the guess",
+          "text": "Scores yᵢ(wᵀxᵢ + b): x₁ → (−1)(−1) = 1, x₂ → 1, x₃ → (+1)(2 + 2 − 2) = 2.\n\nAll ≥ 1 (feasible); x₁, x₂ tight with α > 0, x₃ slack with α = 0. **Support vectors: x₁ and x₂.**"
+        },
+        {
+          "label": "STEP 7 · (d) Margin",
+          "text": "‖w‖ = √(¼ + ¼) = 1/√2, so margin = 2/‖w‖ = 2/(1/√2) = **2√2 ≈ 2.83**.\n\n*Optional check:* both support vectors touch the street, so it spans them: ‖x₁ − x₂‖ = √(4 + 4) = 2√2 ✓"
+        }
+      ],
+      "answer": "Support vectors x₁ = (1, 1), x₂ = (3, 3); α₁ = α₂ = ¼, α₃ = 0; w = (½, ½)ᵀ, b = −2; hyperplane 0.5x₁ + 0.5x₂ − 2 = 0 (x₁ + x₂ = 4); margin 2√2.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir solved it in the 28 Nov class and called this type \"extremely likely\" in the exam."
+    },
+    {
+      "title": "Hard margin · Sourabh Companion Q15: geometric margin from a given hyperplane (5 marks)",
+      "tags": [
+        "Sourabh sir",
+        "M2",
+        "Geometry"
+      ],
+      "marks": 5,
+      "sirPick": "Saurabh sir said this one **must come**: it is type 1 of his three SVM types (boundary and margin), and \"the question would be around margin\".",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A classifier has w = [[3], [4]] and b = −10, in canonical form.\n\n(a) Write the boundary and both margin planes. [1.5]\n(b) What is the margin? [1]\n(c) How far is (1, 1)ᵀ from the boundary, and on which side? [1.5]\n(d) If you rescaled to w = (6, 8), b = −20, what would change? [1]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Plan",
+          "text": "‖w‖ first, then the three parallel planes f = 0, f = +1, f = −1 (f(x) = wᵀx + b), then the distance formula |f|/‖w‖. For (d), make a table of what changes and what does not."
+        },
+        {
+          "label": "STEP 1 · ‖w‖",
+          "text": "‖w‖ = √(3² + 4²) = √(9 + 16) = √25 = **5** (the 3-4-5 triangle)."
+        },
+        {
+          "label": "STEP 2 · (a) The three planes",
+          "text": "f(x) = 3x₁ + 4x₂ − 10.\n\nBoundary f = 0: **3x₁ + 4x₂ = 10**\nPlus plane f = +1: 3x₁ + 4x₂ − 10 = 1 ⇒ **3x₁ + 4x₂ = 11**\nMinus plane f = −1: 3x₁ + 4x₂ − 10 = −1 ⇒ **3x₁ + 4x₂ = 9**"
+        },
+        {
+          "label": "STEP 3 · (b) Margin",
+          "text": "margin = 2/‖w‖ = 2/5 = **0.4**.\n\n*Optional check:* each margin plane is |±1|/‖w‖ = 1/5 = 0.2 from the boundary, and 0.2 + 0.2 = 0.4 ✓"
+        },
+        {
+          "label": "STEP 4 · (c) Distance of (1, 1)",
+          "text": "f(1, 1) = 3(1) + 4(1) − 10 = **−3**.\n\ndistance = |f|/‖w‖ = 3/5 = **0.6**.\n\nf < 0, so it is on the **negative side**. |f| = 3 > 1, so it lies outside the street: as a training point it would have α = 0 (not a support vector)."
+        },
+        {
+          "label": "STEP 5 · (d) Rescaling by 2",
+          "text": "| Quantity | Before | After ×2 | Changed? |\n| Boundary | 3x₁ + 4x₂ = 10 | 6x₁ + 8x₂ = 20 | No, same line |\n| f(1, 1) | −3 | −6 | Yes, doubles |\n| ‖w‖ | 5 | 10 | Yes, doubles |\n| Distance (abs f)/‖w‖ | 0.6 | 0.6 | No, ratio unchanged |\n| Where f = ±1 sits | 0.2 from the line | 0.1 from the line | Yes |\n\nThe line and every real distance stay the same. Only the scores and ‖w‖ double. The rescaled (w, b) is **no longer canonical** (the closest points would score ±2, not ±1), so 2/‖w‖ = 2/10 = 0.2 read from it is **wrong**: the true margin is still 0.4. Rescale back to the canonical form before quoting 2/‖w‖."
+        }
+      ],
+      "answer": "(a) Boundary 3x₁ + 4x₂ = 10; margin planes 3x₁ + 4x₂ = 11 and = 9. (b) Margin 2/‖w‖ = 0.4. (c) f(1, 1) = −3, distance 0.6, negative side, outside the street. (d) Scores and ‖w‖ double; the line and distances don't change; it is no longer canonical, so don't use 2/‖w‖ on it.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir said this problem must come in the exam."
+    },
+    {
+      "title": "Dual · Sourabh P47: solve the SVM dual for three points",
+      "tags": [
+        "Sourabh sir",
+        "P47"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data: x₁ = (0, 0), y₁ = −1; x₂ = (2, 0), y₂ = +1; x₃ = (0, 2), y₃ = +1.\n\n(a) Compute the Gram matrix Gᵢⱼ = xᵢᵀxⱼ.\n(b) Write the dual objective. Using symmetry α₂ = α₃ = a and the equality constraint, reduce it to one variable and maximise.\n(c) Recover w* and b*, and write the decision boundary.\n(d) Check strong duality: dual optimum = ½‖w*‖².\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 47)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Setting up and solving a small SVM dual, then returning to the primal."
+        },
+        {
+          "label": "Plan",
+          "text": "Only x₂, x₃ have non-zero dot products, so the quadratic term is short. Σαᵢyᵢ = 0 gives α₁ = 2a."
+        },
+        {
+          "label": "STEP 1 · (a) Gram matrix",
+          "text": "x₁ = 0, so its row and column are 0. x₂·x₂ = 4, x₃·x₃ = 4, x₂·x₃ = 0.\nG = **[[0, 0, 0], [0, 4, 0], [0, 0, 4]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Dual in one variable",
+          "text": "W(α) = Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼGᵢⱼ = α₁ + α₂ + α₃ − ½(4α₂² + 4α₃²)\nΣαᵢyᵢ = 0: −α₁ + α₂ + α₃ = 0 ⇒ α₁ = 2a (with α₂ = α₃ = a)\nW = 2a + a + a − ½(4a² + 4a²) = **4a − 4a²**\nW′ = 4 − 8a = 0 ⇒ **a = ½** ⇒ α = (1, ½, ½), W* = 2 − 1 = **1**"
+        },
+        {
+          "label": "STEP 3 · (c) w and b",
+          "text": "w = Σαᵢyᵢxᵢ = 1(−1)(0, 0) + ½(+1)(2, 0) + ½(+1)(0, 2) = **(1, 1)**\nFrom x₂ (y = +1): 2 + b = 1 ⇒ **b = −1**. *Check x₁:* (−1)(0 − 1) = 1 ✓\nBoundary: **x₁ + x₂ = 1**"
+        },
+        {
+          "label": "STEP 4 · (d) Strong duality",
+          "text": "½‖w‖² = ½(1 + 1) = **1** = W* ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Dropping the yᵢyⱼ signs in the quadratic term.\n• Computing b from a point with α = 0."
+        }
+      ],
+      "answer": "G = diag(0, 4, 4); α = (1, ½, ½), W* = 1; w = (1, 1), b = −1, boundary x₁ + x₂ = 1; ½‖w‖² = 1 = W*.",
+      "priority": "optional",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; 3 support vectors, more than sir expects (28 Nov), but a good dual drill"
+    },
+    {
+      "title": "Soft margin · Sourabh P48: slacks, hinge loss and the effect of C",
+      "tags": [
+        "Sourabh sir",
+        "P48"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data: (3, 1)⁺, (1, 0.5)⁺, (0, 1)⁻, (2, 1.5)⁻, (1, 2)⁻. Soft-margin objective ½‖w‖² + CΣξᵢ with ξᵢ = max(0, 1 − yᵢ(wᵀxᵢ + b)).\n\n(a) For w = (1, −1), b = 0 compute yᵢf(xᵢ) and every slack ξᵢ.\n(b) Classify each point as: outside the margin, inside the margin, or misclassified.\n(c) Compare the objective for (w, b) = ((1, −1), 0) and ((2, −2), 0) when C = 1 and when C = 10.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 48)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Reading slack values and how C trades margin width against violations (sir's type 2)."
+        },
+        {
+          "label": "Plan",
+          "text": "Table f, yf, ξ for both candidates; then the objective is one line each. ξ = 0: on/outside the margin; 0 < ξ ≤ 1: inside the margin but correct; ξ > 1: misclassified."
+        },
+        {
+          "label": "STEP 1 · (a) Slacks",
+          "text": "f = wᵀx + b. For w = (1, −1): f = x₁ − x₂. For w = (2, −2): f = 2(x₁ − x₂).\n\n| point | y | f (w = (1, −1)) | yf | ξ | ξ for (2, −2) |\n| (3, 1) | +1 | 2 | 2 | 0 | 0 |\n| (1, 0.5) | +1 | 0.5 | 0.5 | **0.5** | 0 |\n| (0, 1) | −1 | −1 | 1 | 0 | 0 |\n| (2, 1.5) | −1 | 0.5 | −0.5 | **1.5** | 2 |\n| (1, 2) | −1 | −1 | 1 | 0 | 0 |"
+        },
+        {
+          "label": "STEP 2 · (b) Classify the points",
+          "text": "(3, 1), (0, 1), (1, 2): ξ = 0 ⇒ **on or outside the margin**.\n(1, 0.5): ξ = 0.5 ⇒ **inside the margin, still correct**.\n(2, 1.5): ξ = 1.5 > 1 ⇒ **misclassified**."
+        },
+        {
+          "label": "STEP 3 · (c) Objectives",
+          "text": "(1, −1): ½‖w‖² = ½(1 + 1) = 1, Σξ = 0.5 + 1.5 = 2\n(2, −2): ½‖w‖² = ½(4 + 4) = 4, Σξ = 2\n\n| | ½‖w‖² + C·Σξ, C = 1 | C = 10 |\n| (1, −1) | 1 + 2 = **3** | 1 + 20 = **21** |\n| (2, −2) | 4 + 2 = 6 | 4 + 20 = 24 |\n\nThe first is better for both C: the same slack total, but a smaller ‖w‖ (wider margin)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using 1 − f instead of 1 − yf for the negative points.\n• Forgetting the ½ on ‖w‖²."
+        }
+      ],
+      "answer": "ξ = (0, 0.5, 0, 1.5, 0); (1, 0.5) inside the margin, (2, 1.5) misclassified, the rest outside; C = 1: 3 vs 6, C = 10: 21 vs 24, first is better.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 2 (soft-margin cost)"
     }
   ],
   "families": [

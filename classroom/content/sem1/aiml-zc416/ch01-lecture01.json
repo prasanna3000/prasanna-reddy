@@ -1,0 +1,137 @@
+{
+  "id": "ch01",
+  "title": "Solution of Linear Systems",
+  "subtitle": "Lecture 1 · Gaussian elimination, RREF, rank, consistency, general solution",
+  "lesson": [
+    {
+      "title": "Saurabh sir's formulas and where this comes in papers",
+      "lead": "Read this, then do the worked problems.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "This page so far",
+          "color": "blue",
+          "text": "Saurabh sir's Solved Practice Set problems for this lecture, fully worked. The lecture board itself is still to come; use the slides for theory."
+        },
+        {
+          "type": "h",
+          "text": "Formulas you need (Saurabh sir's list)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "rank = number of pivots; nullity = number of free variables; rank + nullity = number of columns.",
+            "Ax = b: **no solution** if rank(A) < rank([A|b]); **unique** if both equal n; **infinitely many** if both equal r < n.",
+            "General solution = particular solution + null-space solution.",
+            "Row operations Rᵢ ↔ Rⱼ, Rᵢ → cRᵢ (c ≠ 0), Rᵢ → Rᵢ + cRⱼ never change the solution set."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The same topic in past papers"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[Practice Paper Q2: a system with two parameters (6 marks)](#/sem1/aiml-zc416/p-pp/worked/2)",
+            "[Sep 2024 Q1: general solution (10 marks)](#/sem1/aiml-zc416/p-es-reg-2024/worked/1)"
+          ]
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Systems · Sourabh P1: general solution of a 3 × 4 system",
+      "tags": [
+        "Sourabh sir",
+        "P1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Solve\nx₁ + 2x₂ + 3x₄ = 4,   2x₁ + 4x₂ + x₃ + 8x₄ = 11,   x₁ + 2x₂ + x₃ + 5x₄ = 7.\n\n(a) Find the RREF of the augmented matrix and identify pivot and free variables.\n(b) State rank(A), rank([A|b]) and the nullity of A.\n(c) Write the general solution as x_p + s n₁ + t n₂.\n(d) Give the solution with x₂ = 1, x₄ = −1.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 1)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Plain RREF of an augmented matrix and the particular + null-space form of the answer."
+        },
+        {
+          "label": "Plan",
+          "text": "RREF; set the free variables to 0 for x_p; then switch on one free variable at a time (with b replaced by 0) for the null-space vectors."
+        },
+        {
+          "label": "STEP 1 · (a) Eliminate",
+          "text": "[A|b] = [[1, 2, 0, 3, 4], [2, 4, 1, 8, 11], [1, 2, 1, 5, 7]]\nR₂ → R₂ − 2R₁, R₃ → R₃ − R₁: [[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 1, 2, 3]]\nR₃ → R₃ − R₂: **[[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 0, 0, 0]]** (already RREF; last column is b)\n\nPivots in columns 1 and 3 ⇒ **pivot variables x₁, x₃; free x₂, x₄**."
+        },
+        {
+          "label": "STEP 2 · (b) Ranks",
+          "text": "rank(A) = rank([A|b]) = **2** ⇒ consistent. Nullity = 4 − 2 = **2**."
+        },
+        {
+          "label": "STEP 3 · (c) General solution",
+          "text": "Row 1: x₁ = 4 − 2x₂ − 3x₄. Row 2: x₃ = 3 − 2x₄. Put x₂ = s, x₄ = t:\nx = [[4], [0], [3], [0]] + s[[−2], [1], [0], [0]] + t[[−3], [0], [−2], [1]]"
+        },
+        {
+          "label": "STEP 4 · (d) x₂ = 1, x₄ = −1",
+          "text": "s = 1, t = −1: x = (4 − 2 + 3, 1, 3 + 2, −1) = **(5, 1, 5, −1)**\n*Check row 2:* 2(5) + 4(1) + 5 + 8(−1) = 11 ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Putting b's entries into the null-space vectors.\n• Mixing up which variable is free when columns 1 and 2 are proportional."
+        }
+      ],
+      "answer": "Pivots x₁, x₃; free x₂, x₄; ranks 2, 2, nullity 2; x = (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1); (5, 1, 5, −1).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir listed rank and echelon form for the pre-mid questions"
+    },
+    {
+      "title": "Systems · Sourabh P2: a system whose consistency depends on k",
+      "tags": [
+        "Sourabh sir",
+        "P2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider the system\nx + y + z = 1,   x + 2y + 4z = k,   x + 4y + 10z = k².\n\n(a) Show that the coefficient matrix is singular for every k.\n(b) Reduce the augmented matrix to echelon form and find all k for which the system is consistent.\n(c) For which k (if any) is the solution unique?\n(d) For the largest such k, write the general solution as particular + null-space part.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 2)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Rank conditions for a parametric system and the structure of the general solution (same type as Practice Paper Q2)."
+        },
+        {
+          "label": "Plan",
+          "text": "Eliminate once, keeping k in the last column. The last row becomes [0 0 0 | g(k)]: consistent only where g(k) = 0. Then back-substitute with z free."
+        },
+        {
+          "label": "STEP 1 · (a) Determinant",
+          "text": "det [[1, 1, 1], [1, 2, 4], [1, 4, 10]] = 1(20 − 16) − 1(10 − 4) + 1(4 − 2) = 4 − 6 + 2 = **0** for every k (k is only on the right-hand side)."
+        },
+        {
+          "label": "STEP 2 · (b) Echelon form",
+          "text": "R₂ → R₂ − R₁, R₃ → R₃ − R₁: [[1, 1, 1, 1], [0, 1, 3, k − 1], [0, 3, 9, k² − 1]]\nR₃ → R₃ − 3R₂: [[1, 1, 1, 1], [0, 1, 3, k − 1], **[0, 0, 0, k² − 3k + 2]**]\n\nConsistent ⇔ k² − 3k + 2 = (k − 1)(k − 2) = 0 ⇔ **k = 1 or k = 2**."
+        },
+        {
+          "label": "STEP 3 · (c) Unique?",
+          "text": "rank(A) = 2 < 3 for every k, so whenever the system is consistent there is a free variable: **never unique**."
+        },
+        {
+          "label": "STEP 4 · (d) k = 2",
+          "text": "Row 2: y + 3z = 1 ⇒ y = 1 − 3z. Row 1: x = 1 − y − z = 2z. With z = t:\nx = [[0], [1], [0]] + t[[2], [−3], [1]]\n*Check:* A(2, −3, 1)ᵀ = (0, 0, 0) ✓ and A(0, 1, 0)ᵀ = (1, 2, 4) = (1, k, k²) at k = 2 ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Concluding 'unique' just because the system is consistent.\n• Dropping the k² when doing R₃ − 3R₂."
+        }
+      ],
+      "answer": "det = 0; consistent for k = 1 or 2; never unique; k = 2: (0, 1, 0) + t(2, −3, 1).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as his Practice Paper Q2"
+    }
+  ]
+}

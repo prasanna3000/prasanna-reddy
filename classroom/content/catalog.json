@@ -74,8 +74,25 @@
           "title": "Deep Neural Networks",
           "room": "Room 511",
           "color": "#4318FF",
-          "description": "- **Textbook:** Zhang, Lipton, Li & Smola, *Dive into Deep Learning* (2023)\n- **Mid-sem syllabus:** up to CNN (chapters 1–6); EC-2, closed book (done)\n- **Exam:** EC-3 comprehensive, **5 Dec 2026**\n- **Format:** open book · all topics",
+          "teacher": "Prof. Eht E Sham",
+          "description": "- **Practise in this order:** Sham sir's question banks (with his solutions) → Sourabh sir's Solved Practice Set and Practice Paper\n- **Learn the method, not the numbers:** in Sham sir's bank only the numbers change\n- **No coding questions.** Write every step: step marking applies",
           "chapters": [
+            {
+              "id": "exam-day",
+              "group": "On the day of the exam",
+              "label": "Pattern + rules + formulas",
+              "title": "On the day of the exam",
+              "blurb": "Sham sir's EC-3 pattern, the printout and hall rules, which bank to practise for each topic, and a printable formula sheet.",
+              "file": "content/sem1/aiml-zg511/exam-day.json"
+            },
+            {
+              "id": "qb-concluding",
+              "group": "Sham sir's question bank",
+              "label": "Concluding bank · 64 Qs",
+              "title": "Concluding session bank",
+              "blurb": "Optimization & Regularization, RNN/LSTM/GRU and Attention: 64 questions with Sham sir's own solutions. 24 of the 40 end-sem marks come from these topics.",
+              "file": "content/sem1/aiml-zg511/qb-concluding.json"
+            },
             {
               "id": "ch06",
               "number": 6,
@@ -84,9 +101,25 @@
               "file": "content/sem1/aiml-zg511/ch06-cnn.json",
               "phase": "pre",
               "weight": {
-                "marks": 29,
-                "outOf": 70,
-                "papers": "2 of 2"
+                "marks": 40,
+                "outOf": 110,
+                "papers": "3 of 3"
+              },
+              "needs": [
+                "ch05"
+              ]
+            },
+            {
+              "id": "ch07",
+              "number": 7,
+              "title": "Recurrent Neural Networks",
+              "blurb": "Sequences, BPTT, vanishing gradients, GRU and LSTM.",
+              "file": "content/sem1/aiml-zg511/ch07-rnn.json",
+              "phase": "post",
+              "weight": {
+                "marks": 22,
+                "outOf": 110,
+                "papers": "2 of 3"
               },
               "needs": [
                 "ch05"
@@ -100,28 +133,12 @@
               "file": "content/sem1/aiml-zg511/ch08-attention.json",
               "phase": "post",
               "weight": {
-                "marks": 11,
-                "outOf": 70,
-                "papers": "1 of 2"
+                "marks": 16,
+                "outOf": 110,
+                "papers": "2 of 3"
               },
               "needs": [
                 "ch07"
-              ]
-            },
-            {
-              "id": "ch07",
-              "number": 7,
-              "title": "Recurrent Neural Networks",
-              "blurb": "Sequences, BPTT, vanishing gradients, GRU and LSTM.",
-              "file": "content/sem1/aiml-zg511/ch07-rnn.json",
-              "phase": "post",
-              "weight": {
-                "marks": 9,
-                "outOf": 70,
-                "papers": "1 of 2"
-              },
-              "needs": [
-                "ch05"
               ]
             },
             {
@@ -132,12 +149,30 @@
               "file": "content/sem1/aiml-zg511/ch10-optimizers.json",
               "phase": "post",
               "weight": {
-                "marks": 9,
-                "outOf": 70,
-                "papers": "1 of 2"
+                "marks": 13,
+                "outOf": 110,
+                "papers": "2 of 3",
+                "note": "includes regularisation (slides M11)"
               },
               "needs": [
                 "ch03"
+              ]
+            },
+            {
+              "id": "ch05",
+              "number": 5,
+              "title": "Deep Feedforward Networks",
+              "blurb": "Hidden layers, activations, forward pass and backpropagation by hand.",
+              "file": "content/sem1/aiml-zg511/ch05-feedforward.json",
+              "phase": "pre",
+              "weight": {
+                "marks": 9,
+                "outOf": 110,
+                "papers": "2 of 3"
+              },
+              "needs": [
+                "ch02",
+                "ch04"
               ]
             },
             {
@@ -149,28 +184,11 @@
               "phase": "post",
               "weight": {
                 "marks": 8,
-                "outOf": 70,
-                "papers": "2 of 2"
+                "outOf": 110,
+                "papers": "2 of 3"
               },
               "needs": [
                 "ch08"
-              ]
-            },
-            {
-              "id": "ch05",
-              "number": 5,
-              "title": "Deep Feedforward Networks",
-              "blurb": "Hidden layers, activations, forward pass and backpropagation by hand.",
-              "file": "content/sem1/aiml-zg511/ch05-feedforward.json",
-              "phase": "pre",
-              "weight": {
-                "marks": 4,
-                "outOf": 70,
-                "papers": "1 of 2"
-              },
-              "needs": [
-                "ch02",
-                "ch04"
               ]
             },
             {
@@ -182,8 +200,8 @@
               "phase": "pre",
               "weight": {
                 "marks": 0,
-                "outOf": 70,
-                "papers": "0 of 2"
+                "outOf": 110,
+                "papers": "0 of 3"
               }
             },
             {
@@ -195,8 +213,8 @@
               "phase": "pre",
               "weight": {
                 "marks": 0,
-                "outOf": 70,
-                "papers": "0 of 2"
+                "outOf": 110,
+                "papers": "0 of 3"
               }
             },
             {
@@ -208,8 +226,8 @@
               "phase": "pre",
               "weight": {
                 "marks": 0,
-                "outOf": 70,
-                "papers": "0 of 2"
+                "outOf": 110,
+                "papers": "0 of 3"
               },
               "needs": [
                 "ch02"
@@ -224,20 +242,19 @@
               "phase": "pre",
               "weight": {
                 "marks": 0,
-                "outOf": 70,
-                "papers": "0 of 2"
+                "outOf": 110,
+                "papers": "0 of 3"
               },
               "needs": [
                 "ch03"
               ]
             },
             {
-              "id": "p-ec2r-2026",
+              "id": "p-es-reg-2025",
               "group": "Exam hall",
-              "label": "Mid-sem · EC-2R",
-              "title": "Mid-Semester, Mar 2026",
-              "blurb": "Closed book, 30 marks. Metrics, perceptron network, backprop, GD + normal equations, overfitting.",
-              "file": "content/sem1/aiml-zg511/paper-ec2r-2026.json"
+              "label": "Comprehensive · EC-3 Sep 2025",
+              "title": "Comprehensive, Sep 2025",
+              "file": "content/sem1/aiml-zg511/paper-es-reg-2025.json"
             },
             {
               "id": "p-ec3r-2026",
@@ -248,22 +265,6 @@
               "file": "content/sem1/aiml-zg511/paper-ec3r-2026.json"
             },
             {
-              "id": "p-ms-reg-2023",
-              "group": "Exam hall",
-              "label": "Mid-sem · 2023 regular",
-              "title": "Mid-Semester 2023-24 (Regular)",
-              "blurb": "NOR perceptron, Boolean MLP, 6-input XOR, BCE derivative, ReLU graph, learning-rate bounds.",
-              "file": "content/sem1/aiml-zg511/paper-ms-reg-2023.json"
-            },
-            {
-              "id": "p-ms-mkp-2023",
-              "group": "Exam hall",
-              "label": "Mid-sem · 2023 makeup",
-              "title": "Mid-Semester 2023-24 (Makeup)",
-              "blurb": "Perceptron epoch, CCE derivative, rectangle MLP, GD, sigmoid graph, cubic surface.",
-              "file": "content/sem1/aiml-zg511/paper-ms-mkp-2023.json"
-            },
-            {
               "id": "p-es-mkp-2023",
               "group": "Exam hall",
               "label": "End-sem · 2023 makeup",
@@ -272,21 +273,1328 @@
               "file": "content/sem1/aiml-zg511/paper-es-mkp-2023.json"
             }
           ],
-          "groupIntros": {
-            "Exam hall": "Past papers, solved step by step. Your next exam: **EC-3 comprehensive, 5 Dec 2026** (open book)."
-          },
           "weightage": {
             "title": "Where the marks are: DNN end-sem",
-            "intro": "Counted question by question from the two end-sem papers in the Exam hall: May 2026 regular (40 marks, open book) and the 2023 makeup (30 marks, closed book), 70 marks in all. A question tagged with two chapters is split evenly between them.",
+            "open": true,
+            "intro": "Sham sir's pattern from his concluding session, next to the last three end-sem papers (110 marks).",
             "tables": [
               {
-                "title": "Marks per chapter",
+                "title": "Where to spend your time",
+                "head": [
+                  "Topic",
+                  "Sham sir /40",
+                  "Sourabh sir's Practice Paper /40",
+                  "Past papers: average /40",
+                  "Range per paper",
+                  "Sham sir's bank",
+                  "Sourabh sir",
+                  "My order"
+                ],
+                "leftCols": 1,
+                "rows": [
+                  [
+                    "==🎯 **Optimization & Regularization**==",
+                    "==8==",
+                    "==10 (Q7 + Q8)==",
+                    "==4.3==",
+                    "==0–9==",
+                    "==Concluding §1–11 (33 Qs) + pre-mid Q22–Q28==",
+                    "==P41–P50 · PP Q7–Q8==",
+                    "==#1=="
+                  ],
+                  [
+                    "==🎯 **RNN, LSTM & GRU**==",
+                    "==8==",
+                    "==5 (Q4)==",
+                    "==8.3==",
+                    "==0–13==",
+                    "==Concluding §12–15 (19 Qs)==",
+                    "==P21–P29 · PP Q4==",
+                    "==#2=="
+                  ],
+                  [
+                    "==🎯 **Attention & Transformers**==",
+                    "==8==",
+                    "==10 (Q5 + Q6)==",
+                    "==8.6==",
+                    "==5–14==",
+                    "==Concluding §16 (7 Qs), §17 + Transformer case studies==",
+                    "==P30–P40 · PP Q5–Q6==",
+                    "==#3=="
+                  ],
+                  [
+                    "**CNN**",
+                    "8",
+                    "5 (Q3)",
+                    "15.1",
+                    "11–21",
+                    "Pre-mid Q36–Q49 (14 Qs)",
+                    "P11–P20 · PP Q3",
+                    "#4"
+                  ],
+                  [
+                    "**Neural networks: forward & backprop**",
+                    "8",
+                    "10 (Q1 + Q2)",
+                    "3.0",
+                    "0–5",
+                    "Pre-mid Q1–Q21, Q29–Q35",
+                    "P1–P10 · PP Q1–Q2",
+                    "#5"
+                  ],
+                  [
+                    "Outside the slides (one-shot NAS)",
+                    "0",
+                    "0",
+                    "0.7",
+                    "0–2",
+                    "·",
+                    "·",
+                    "skip"
+                  ],
+                  [
+                    "**Total**",
+                    "**40**",
+                    "**40**",
+                    "**40**",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ]
+                ],
+                "note": "Past-paper average = each paper scaled to 40, then averaged (the 2023 makeup was out of 30). The three 🎯 post-mid topics are **24 of 40** in Sham sir's pattern, and their questions all come from his **concluding bank**, which is new, so they go first. CNN has always been the biggest topic in past papers, but Sham sir's pattern caps it at one question. Sourabh sir's Practice Paper has 8 questions × 15 = 120 marks, divided by 3 here. PP = that paper; P-numbers are his Solved Practice Set.",
+                "chart": {
+                  "type": "bars",
+                  "unit": "marks",
+                  "max": 16,
+                  "series": [
+                    {
+                      "name": "Sham sir's pattern",
+                      "color": "#E8833A"
+                    },
+                    {
+                      "name": "Sourabh sir's Practice Paper",
+                      "color": "#1baf7a"
+                    },
+                    {
+                      "name": "Past papers (average)",
+                      "color": "#4318FF"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "🎯 **Optimization & Regularization**",
+                      "note": "Study #1",
+                      "values": [
+                        8,
+                        10,
+                        4.3
+                      ]
+                    },
+                    {
+                      "label": "🎯 **RNN, LSTM & GRU**",
+                      "note": "Study #2",
+                      "values": [
+                        8,
+                        5,
+                        8.3
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Attention & Transformers**",
+                      "note": "Study #3",
+                      "values": [
+                        8,
+                        10,
+                        8.6
+                      ]
+                    },
+                    {
+                      "label": "**CNN**",
+                      "note": "Study #4",
+                      "values": [
+                        8,
+                        5,
+                        15.1
+                      ]
+                    },
+                    {
+                      "label": "**Neural networks: forward & backprop**",
+                      "note": "Study #5",
+                      "values": [
+                        8,
+                        10,
+                        3.0
+                      ]
+                    },
+                    {
+                      "label": "Outside the slides (NAS)",
+                      "note": "Skip",
+                      "values": [
+                        0,
+                        0,
+                        0.7
+                      ]
+                    }
+                  ],
+                  "caption": "Orange: Sham sir's 8 marks per topic. Green: Sourabh sir's EC-3 Practice Paper (120 marks scaled to 40). Blue: what the last three papers gave. 🎯 = Sham sir's concluding bank."
+                }
+              },
+              {
+                "title": "Pre-mid vs post-mid",
+                "head": [
+                  "Paper",
+                  "Pre-mid marks",
+                  "Post-mid marks",
+                  "Split (pre / post)"
+                ],
+                "leftCols": 1,
+                "rows": [
+                  [
+                    "Sep 2025 regular",
+                    "16",
+                    "24",
+                    "40% / 60%"
+                  ],
+                  [
+                    "May 2026 regular",
+                    "17",
+                    "23",
+                    "42.5% / 57.5%"
+                  ],
+                  [
+                    "2023 makeup",
+                    "16",
+                    "14",
+                    "53% / 47%"
+                  ],
+                  [
+                    "**Total /110**",
+                    "**49**",
+                    "**61**",
+                    "**45% / 55%**"
+                  ],
+                  [
+                    "Sham sir's pattern",
+                    "16",
+                    "24",
+                    "40% / 60%"
+                  ]
+                ],
+                "note": "The newest paper (Sep 2025) already matched Sham sir's 40 / 60 split exactly.",
+                "chart": {
+                  "type": "split",
+                  "series": [
+                    {
+                      "name": "Pre-mid",
+                      "color": "#1baf7a"
+                    },
+                    {
+                      "name": "Post-mid",
+                      "color": "#4318FF"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "Sep 2025",
+                      "values": [
+                        16,
+                        24
+                      ]
+                    },
+                    {
+                      "label": "May 2026",
+                      "values": [
+                        17,
+                        23
+                      ]
+                    },
+                    {
+                      "label": "2023 makeup",
+                      "values": [
+                        16,
+                        14
+                      ]
+                    },
+                    {
+                      "label": "**Sham sir's pattern**",
+                      "values": [
+                        16,
+                        24
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "title": "Only one source asks these",
+                "chart": {
+                  "type": "lists",
+                  "groups": [
+                    {
+                      "name": "Only Sham sir",
+                      "color": "#E8833A",
+                      "items": [
+                        "Truncated BPTT · *RNN, LSTM & GRU*",
+                        "Eigenvalues of the recurrent matrix · *RNN, LSTM & GRU*",
+                        "Beam search · *RNN, LSTM & GRU*",
+                        "Luong general score, attention pooling · *attention & transformers*",
+                        "Encoder–decoder cross-attention with numbers · *attention & transformers*",
+                        "Attention-head entropy · *attention & transformers*",
+                        "Learning-rate range test · *optimization & regularization*",
+                        "Label smoothing · *optimization & regularization*"
+                      ]
+                    },
+                    {
+                      "name": "Only past papers",
+                      "color": "#4318FF",
+                      "items": [
+                        "Linear layers without activations collapse into one · *forward & backprop*",
+                        "Draw a computational graph · *forward & backprop*",
+                        "Model fails on a new camera (domain shift) · *CNN*",
+                        "CNN + RNN captioning system · *CNN*",
+                        "Attention sensitivity to one score · *attention & transformers*",
+                        "One-shot NAS · *optimization & regularization*"
+                      ]
+                    },
+                    {
+                      "name": "Only Sourabh sir",
+                      "color": "#1baf7a",
+                      "items": [
+                        "Perceptron and logic gates · *forward & backprop*",
+                        "Linear / softmax regression: one GD step · *forward & backprop*",
+                        "Design a DFNN and count its parameters · *forward & backprop*",
+                        "Positional encoding · *attention & transformers*",
+                        "Encoder layer parameter count · *attention & transformers*",
+                        "Vision transformer patches · *attention & transformers*",
+                        "Add & LayerNorm in a block · *attention & transformers*",
+                        "AdaGrad · *optimization & regularization*",
+                        "Match optimiser loss curves · *optimization & regularization*",
+                        "LayerNorm · *optimization & regularization*"
+                      ]
+                    }
+                  ],
+                  "caption": "Easy to miss because only one source has them. Sham sir's are in his concluding bank (or the Transformer case studies); Sourabh sir's are in his Solved Practice Set and Practice Paper."
+                },
+                "head": [
+                  "Source",
+                  "Subtopics only it covers"
+                ],
+                "leftCols": 1,
+                "rows": [
+                  [
+                    "Sham sir",
+                    "Truncated BPTT; Eigenvalues of the recurrent matrix; Beam search; Luong general score, attention pooling; Encoder–decoder cross-attention with numbers; Attention-head entropy; Learning-rate range test; Label smoothing"
+                  ],
+                  [
+                    "Past papers",
+                    "Linear layers without activations collapse into one; Draw a computational graph; Model fails on a new camera (domain shift); CNN + RNN captioning system; Attention sensitivity to one score; One-shot NAS"
+                  ],
+                  [
+                    "Sourabh sir",
+                    "Perceptron and logic gates; Linear / softmax regression: one GD step; Design a DFNN and count its parameters; Positional encoding; Encoder layer parameter count; Vision transformer patches; Add & LayerNorm in a block; AdaGrad; Match optimiser loss curves; LayerNorm"
+                  ]
+                ]
+              },
+              {
+                "title": "Who covers what: every subtopic",
+                "more": true,
+                "chart": {
+                  "type": "coverage",
+                  "series": [
+                    {
+                      "name": "Sham sir",
+                      "color": "#E8833A"
+                    },
+                    {
+                      "name": "past papers",
+                      "color": "#4318FF"
+                    },
+                    {
+                      "name": "Sourabh sir",
+                      "color": "#1baf7a"
+                    }
+                  ],
+                  "groups": [
+                    {
+                      "name": "Neural networks: forward & backprop",
+                      "rows": [
+                        {
+                          "label": "Perceptron and logic gates",
+                          "has": [
+                            0,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Linear / softmax regression: one GD step",
+                          "has": [
+                            0,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Activation functions and derivatives",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Forward pass through a DFNN with numbers",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Backprop and one weight update (2-2-1)",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Design a DFNN and count its parameters",
+                          "has": [
+                            0,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Linear layers without activations collapse into one",
+                          "has": [
+                            0,
+                            1,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Draw a computational graph",
+                          "has": [
+                            0,
+                            1,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Weight initialisation (He, Xavier)",
+                          "has": [
+                            1,
+                            1,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Vanishing / exploding through depth",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "CNN",
+                      "rows": [
+                        {
+                          "label": "Output sizes and parameter counts",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Convolution, ReLU and pooling by hand",
+                          "has": [
+                            0,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "1×1 convolutions (NiN)",
+                          "has": [
+                            0,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Receptive field, dilation",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Transfer learning: swap the head",
+                          "has": [
+                            0,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Residual blocks, bottleneck",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Named architectures (LeNet, VGG, NiN)",
+                          "has": [
+                            1,
+                            1,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Model fails on a new camera (domain shift)",
+                          "has": [
+                            0,
+                            1,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "CNN + RNN captioning system",
+                          "has": [
+                            0,
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "RNN, LSTM & GRU",
+                      "rows": [
+                        {
+                          "label": "Unroll a vanilla RNN",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "BPTT by hand",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Truncated BPTT",
+                          "has": [
+                            1,
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Eigenvalues of the recurrent matrix",
+                          "has": [
+                            1,
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Gradient clipping",
+                          "has": [
+                            1,
+                            1,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "One LSTM step with numbers",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "How LSTM gates keep memory",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "One GRU step with numbers",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "RNN / LSTM / GRU parameter counts",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "GRU vs LSTM",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Teacher forcing, exposure bias",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Beam search",
+                          "has": [
+                            1,
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Pick a sequence model for a task",
+                          "has": [
+                            1,
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Attention & Transformers",
+                      "rows": [
+                        {
+                          "label": "Scaled dot-product / self-attention with numbers",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Additive (Bahdanau) attention",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Luong general score, attention pooling",
+                          "has": [
+                            1,
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Causal and padding masks",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Multi-head shapes and cost",
+                          "has": [
+                            0,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Encoder–decoder cross-attention with numbers",
+                          "has": [
+                            1,
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Positional encoding",
+                          "has": [
+                            0,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Encoder layer parameter count",
+                          "has": [
+                            0,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Vision transformer patches",
+                          "has": [
+                            0,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Add & LayerNorm in a block",
+                          "has": [
+                            0,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Quadratic cost of attention",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Attention-head entropy",
+                          "has": [
+                            1,
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Attention sensitivity to one score",
+                          "has": [
+                            0,
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Optimization & Regularization",
+                      "rows": [
+                        {
+                          "label": "Batch vs mini-batch vs SGD",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Learning-rate schedules",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Learning-rate range test",
+                          "has": [
+                            1,
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "Momentum",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "RMSProp",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "AdaGrad",
+                          "has": [
+                            0,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Adam with bias correction",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Match optimiser loss curves",
+                          "has": [
+                            0,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "L1, L2, elastic net",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Weight decay, AdamW",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "BatchNorm",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "LayerNorm",
+                          "has": [
+                            0,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Dropout",
+                          "has": [
+                            0,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Learning curves: over- / underfitting",
+                          "has": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Early stopping",
+                          "has": [
+                            1,
+                            0,
+                            1
+                          ]
+                        },
+                        {
+                          "label": "Label smoothing",
+                          "has": [
+                            1,
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "label": "One-shot NAS",
+                          "has": [
+                            0,
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "head": [
+                  "Topic",
+                  "Subtopic",
+                  "Sham sir",
+                  "Past papers",
+                  "Sourabh sir"
+                ],
+                "leftCols": 2,
+                "rows": [
+                  [
+                    "Neural networks: forward & backprop",
+                    "Perceptron and logic gates",
+                    "·",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Neural networks: forward & backprop",
+                    "Linear / softmax regression: one GD step",
+                    "·",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Neural networks: forward & backprop",
+                    "Activation functions and derivatives",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "Neural networks: forward & backprop",
+                    "Forward pass through a DFNN with numbers",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Neural networks: forward & backprop",
+                    "Backprop and one weight update (2-2-1)",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Neural networks: forward & backprop",
+                    "Design a DFNN and count its parameters",
+                    "·",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Neural networks: forward & backprop",
+                    "Linear layers without activations collapse into one",
+                    "·",
+                    "✓",
+                    "·"
+                  ],
+                  [
+                    "Neural networks: forward & backprop",
+                    "Draw a computational graph",
+                    "·",
+                    "✓",
+                    "·"
+                  ],
+                  [
+                    "Neural networks: forward & backprop",
+                    "Weight initialisation (He, Xavier)",
+                    "✓",
+                    "✓",
+                    "·"
+                  ],
+                  [
+                    "Neural networks: forward & backprop",
+                    "Vanishing / exploding through depth",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "CNN",
+                    "Output sizes and parameter counts",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "CNN",
+                    "Convolution, ReLU and pooling by hand",
+                    "·",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "CNN",
+                    "1×1 convolutions (NiN)",
+                    "·",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "CNN",
+                    "Receptive field, dilation",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "CNN",
+                    "Transfer learning: swap the head",
+                    "·",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "CNN",
+                    "Residual blocks, bottleneck",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "CNN",
+                    "Named architectures (LeNet, VGG, NiN)",
+                    "✓",
+                    "✓",
+                    "·"
+                  ],
+                  [
+                    "CNN",
+                    "Model fails on a new camera (domain shift)",
+                    "·",
+                    "✓",
+                    "·"
+                  ],
+                  [
+                    "CNN",
+                    "CNN + RNN captioning system",
+                    "·",
+                    "✓",
+                    "·"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "Unroll a vanilla RNN",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "BPTT by hand",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "Truncated BPTT",
+                    "✓",
+                    "·",
+                    "·"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "Eigenvalues of the recurrent matrix",
+                    "✓",
+                    "·",
+                    "·"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "Gradient clipping",
+                    "✓",
+                    "✓",
+                    "·"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "One LSTM step with numbers",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "How LSTM gates keep memory",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "One GRU step with numbers",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "RNN / LSTM / GRU parameter counts",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "GRU vs LSTM",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "Teacher forcing, exposure bias",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "Beam search",
+                    "✓",
+                    "·",
+                    "·"
+                  ],
+                  [
+                    "RNN, LSTM & GRU",
+                    "Pick a sequence model for a task",
+                    "✓",
+                    "✓",
+                    "·"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Scaled dot-product / self-attention with numbers",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Additive (Bahdanau) attention",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Luong general score, attention pooling",
+                    "✓",
+                    "·",
+                    "·"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Causal and padding masks",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Multi-head shapes and cost",
+                    "·",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Encoder–decoder cross-attention with numbers",
+                    "✓",
+                    "·",
+                    "·"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Positional encoding",
+                    "·",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Encoder layer parameter count",
+                    "·",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Vision transformer patches",
+                    "·",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Add & LayerNorm in a block",
+                    "·",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Quadratic cost of attention",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Attention-head entropy",
+                    "✓",
+                    "·",
+                    "·"
+                  ],
+                  [
+                    "Attention & Transformers",
+                    "Attention sensitivity to one score",
+                    "·",
+                    "✓",
+                    "·"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Batch vs mini-batch vs SGD",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Learning-rate schedules",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Learning-rate range test",
+                    "✓",
+                    "·",
+                    "·"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Momentum",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "RMSProp",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "AdaGrad",
+                    "·",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Adam with bias correction",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Match optimiser loss curves",
+                    "·",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "L1, L2, elastic net",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Weight decay, AdamW",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "BatchNorm",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "LayerNorm",
+                    "·",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Dropout",
+                    "·",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Learning curves: over- / underfitting",
+                    "✓",
+                    "✓",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Early stopping",
+                    "✓",
+                    "·",
+                    "✓"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "Label smoothing",
+                    "✓",
+                    "·",
+                    "·"
+                  ],
+                  [
+                    "Optimization & Regularization",
+                    "One-shot NAS",
+                    "·",
+                    "✓",
+                    "·"
+                  ]
+                ],
+                "note": "Sham sir = his concluding bank, the Transformer case studies and his pre-mid bank (for CNN and forward/backprop). Past papers = the three end-sems (Sep 2025, May 2026, 2023 makeup). Sourabh sir = his Solved Practice Set (50) and Practice Paper."
+              },
+              {
+                "title": "Marks per chapter: last three end-sem papers",
                 "head": [
                   "Rank",
                   "Chapter",
+                  "Sep 2025",
                   "May 2026",
                   "2023 makeup",
-                  "Total /70",
+                  "Total /110",
                   "Share",
                   "Papers"
                 ],
@@ -295,81 +1603,453 @@
                   [
                     "1",
                     "6 · CNN (incl. deep CNNs, transfer learning)",
+                    "11 (Q2A, Q3A–F)",
                     "13 (Q2, Q5)",
                     "16 (Q1 half, Q3, Q4)",
-                    "**29**",
-                    "41%",
-                    "2 of 2"
+                    "**40**",
+                    "36%",
+                    "3 of 3"
                   ],
                   [
                     "2",
-                    "8 · Attention",
-                    "11 (Q3, Q4 half)",
-                    "·",
-                    "**11**",
-                    "16%",
-                    "1 of 2"
-                  ],
-                  [
-                    "3",
-                    "7 · RNN",
+                    "7 · RNN, LSTM, GRU",
+                    "13 (Q4, Q6-I)",
                     "·",
                     "9 (Q1 half, Q5)",
-                    "**9**",
-                    "13%",
-                    "1 of 2"
+                    "**22**",
+                    "20%",
+                    "2 of 3"
                   ],
                   [
                     "3",
-                    "10 · Optimizers",
+                    "8 · Attention",
+                    "5 (Q5)",
+                    "11 (Q3, Q4 half)",
+                    "·",
+                    "**16**",
+                    "15%",
+                    "2 of 3"
+                  ],
+                  [
+                    "4",
+                    "10 · Optimizers + regularisation",
+                    "4 (Q1B, Q1C, Q3G)",
                     "9 (Q1 half, Q6)",
                     "·",
-                    "**9**",
-                    "13%",
-                    "1 of 2"
+                    "**13**",
+                    "12%",
+                    "2 of 3"
                   ],
                   [
                     "5",
-                    "9 · Transformer",
-                    "3 (Q4 half)",
-                    "5 (Q2)",
-                    "**8**",
-                    "11%",
-                    "2 of 2"
+                    "5 · Deep feedforward networks",
+                    "5 (Q1A, Q2B)",
+                    "4 (Q1 half)",
+                    "·",
+                    "**9**",
+                    "8%",
+                    "2 of 3"
                   ],
                   [
                     "6",
-                    "5 · Deep feedforward networks",
-                    "4 (Q1 half)",
+                    "9 · Transformer",
                     "·",
-                    "**4**",
-                    "6%",
-                    "1 of 2"
+                    "3 (Q4 half)",
+                    "5 (Q2)",
+                    "**8**",
+                    "7%",
+                    "2 of 3"
+                  ],
+                  [
+                    "7",
+                    "Not in the slides: one-shot NAS",
+                    "2 (Q6-II)",
+                    "·",
+                    "·",
+                    "**2**",
+                    "2%",
+                    "1 of 3"
                   ],
                   [
                     "·",
                     "1–4 · Intro, perceptron, linear networks",
                     "·",
                     "·",
+                    "·",
                     "**0**",
                     "0%",
-                    "0 of 2"
+                    "0 of 3"
                   ],
                   [
                     "Total",
                     "",
                     "40",
+                    "40",
                     "30",
-                    "**70**",
+                    "**110**",
                     "100%",
                     ""
                   ]
                 ],
-                "note": "Only two end-sem papers so far, so treat this as a guide. Chapters 1–4 were tested in the mid-sem instead."
+                "note": "A question tagged with two chapters is split evenly between them. Judgement calls in Sep 2025: Q1B (initialisation), Q1C (overfitting plot) and Q3G (BatchNorm, dropout) go to optimizers + regularisation; Q2A (bird classifier) goes to CNN because the answer is transfer learning; Q3F (ReLU vs sigmoid) stays with the CNN question it sits in.",
+                "chart": {
+                  "type": "bars",
+                  "unit": "of 110 marks",
+                  "max": 40,
+                  "series": [
+                    {
+                      "name": "Marks in the last three papers (/110)",
+                      "color": "#4318FF"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "6 · CNN",
+                      "note": "3 of 3 papers · 36%",
+                      "values": [
+                        40
+                      ]
+                    },
+                    {
+                      "label": "7 · RNN, LSTM, GRU",
+                      "note": "2 of 3 · 20%",
+                      "values": [
+                        22
+                      ]
+                    },
+                    {
+                      "label": "8 · Attention",
+                      "note": "2 of 3 · 15%",
+                      "values": [
+                        16
+                      ]
+                    },
+                    {
+                      "label": "10 · Optimizers + regularisation",
+                      "note": "2 of 3 · 12%",
+                      "values": [
+                        13
+                      ]
+                    },
+                    {
+                      "label": "5 · Deep feedforward",
+                      "note": "2 of 3 · 8%",
+                      "values": [
+                        9
+                      ]
+                    },
+                    {
+                      "label": "9 · Transformer",
+                      "note": "2 of 3 · 7%",
+                      "values": [
+                        8
+                      ]
+                    },
+                    {
+                      "label": "Not in the slides (NAS)",
+                      "note": "1 of 3 · 2%",
+                      "values": [
+                        2
+                      ]
+                    },
+                    {
+                      "label": "1–4 · Intro, perceptron, linear",
+                      "note": "0 of 3",
+                      "values": [
+                        0
+                      ]
+                    }
+                  ],
+                  "caption": ""
+                },
+                "more": true
+              },
+              {
+                "title": "Every question in the last three end-sems",
+                "head": [
+                  "Paper",
+                  "Q",
+                  "Topic",
+                  "Chapter",
+                  "Pre/post",
+                  "Marks"
+                ],
+                "leftCols": 3,
+                "rows": [
+                  [
+                    "Sep 2025",
+                    "Q1",
+                    "Linear vs deep network, re-initialisation, which loss curve overfits",
+                    "5, 10",
+                    "Pre + post",
+                    "5"
+                  ],
+                  [
+                    "Sep 2025",
+                    "Q2",
+                    "Bird-classifier pipeline (transfer learning), computational graph",
+                    "6, 5",
+                    "Pre",
+                    "5"
+                  ],
+                  [
+                    "Sep 2025",
+                    "Q3",
+                    "PyTorch CNN: shapes, parameters, flatten, FC; ReLU; BatchNorm + dropout",
+                    "6 (+10)",
+                    "Pre (1 post)",
+                    "10"
+                  ],
+                  [
+                    "Sep 2025",
+                    "Q4",
+                    "RNN encoder by hand (ReLU), vanilla RNN vs LSTM gates",
+                    "7",
+                    "Post",
+                    "10"
+                  ],
+                  [
+                    "Sep 2025",
+                    "Q5",
+                    "Self-attention scores + softmax, identity Q, K, V",
+                    "8",
+                    "Post",
+                    "5"
+                  ],
+                  [
+                    "Sep 2025",
+                    "Q6",
+                    "LSTM/GRU for demand forecasting; one-shot NAS",
+                    "7, —",
+                    "Post",
+                    "5"
+                  ],
+                  [
+                    "May 2026",
+                    "Q1",
+                    "Exploding gradients through a chain, fixes",
+                    "5, 10",
+                    "Pre + post",
+                    "8"
+                  ],
+                  [
+                    "May 2026",
+                    "Q2",
+                    "CNN fails on a new camera (domain shift)",
+                    "6",
+                    "Pre",
+                    "7"
+                  ],
+                  [
+                    "May 2026",
+                    "Q3",
+                    "Attention weights and sensitivity",
+                    "8",
+                    "Post",
+                    "8"
+                  ],
+                  [
+                    "May 2026",
+                    "Q4",
+                    "Scaled dot-product, heads",
+                    "8, 9",
+                    "Post",
+                    "6"
+                  ],
+                  [
+                    "May 2026",
+                    "Q5",
+                    "Two filters with padding 1, ReLU",
+                    "6",
+                    "Pre",
+                    "6"
+                  ],
+                  [
+                    "May 2026",
+                    "Q6",
+                    "Momentum overshoot",
+                    "10",
+                    "Post",
+                    "5"
+                  ],
+                  [
+                    "2023 makeup",
+                    "Q1",
+                    "LeNet-5 + RNN digit captioner",
+                    "6, 7",
+                    "Pre + post",
+                    "6"
+                  ],
+                  [
+                    "2023 makeup",
+                    "Q2",
+                    "Multi-head projection shapes",
+                    "9",
+                    "Post",
+                    "5"
+                  ],
+                  [
+                    "2023 makeup",
+                    "Q3",
+                    "NiN block parameters",
+                    "6",
+                    "Pre",
+                    "5"
+                  ],
+                  [
+                    "2023 makeup",
+                    "Q4",
+                    "Complete the Keras CNN",
+                    "6",
+                    "Pre",
+                    "8"
+                  ],
+                  [
+                    "2023 makeup",
+                    "Q5",
+                    "GRU parameters for weather forecasting",
+                    "7",
+                    "Post",
+                    "6"
+                  ]
+                ],
+                "note": "All three papers are solved step by step in the Exam hall. The Sep 2025 paper came with an official answer key and marking scheme; its numbers were re-checked.",
+                "more": true
+              },
+              {
+                "title": "The last two DNN days (from the study timetable)",
+                "head": [
+                  "Day",
+                  "Hours",
+                  "Topics",
+                  "Sham sir's bank",
+                  "Sourabh sir"
+                ],
+                "leftCols": 3,
+                "rows": [
+                  [
+                    "Thu 3 Dec (leave)",
+                    "8",
+                    "Optimization & Regularization (4 h) · RNN, LSTM, GRU (3 h) · formula pages (1 h)",
+                    "Concluding §1–11, then §12–15, with the Solutions PDF",
+                    "P41–P50, P21–P29"
+                  ],
+                  [
+                    "Fri 4 Dec (leave)",
+                    "8",
+                    "Attention & Transformers (3 h) · CNN + forward/backprop redo (2 h) · Sep 2025 paper timed (2 h) · formulas + printout check (1 h)",
+                    "Concluding §16–17, Transformer case studies; pre-mid Q36–Q49, Q15–Q35",
+                    "P30–P40"
+                  ],
+                  [
+                    "Sat 5 Dec",
+                    "",
+                    "**DNN exam, morning**",
+                    "",
+                    ""
+                  ]
+                ],
+                "note": "Solve from a blank page first, then open the solution. Write every step: Sham sir gives step marks.",
+                "more": true
               }
+            ],
+            "tiles": [
+              {
+                "big": "5 × 8",
+                "label": "questions × marks, one per topic",
+                "color": "#4318FF"
+              },
+              {
+                "big": "60%",
+                "label": "post-mid: 24 of the 40 marks",
+                "color": "#E8833A"
+              },
+              {
+                "big": "64",
+                "label": "questions in Sham sir's bank: only the numbers change",
+                "color": "#1baf7a"
+              },
+              {
+                "big": "Sat 5 Dec",
+                "label": "open book · clean watermarked slides only",
+                "color": "#7551FF"
+              }
+            ],
+            "moreLabel": "More detail: who covers what, marks per chapter, every past question, the 3–4 Dec plan"
+          },
+          "exam": "📝 EC-3 comprehensive · **Sat 5 Dec 2026, morning** · open book · 5 questions × 8 marks · 40% of the course",
+          "target": {
+            "score": 40,
+            "outOf": 40,
+            "text": "Five questions, one per topic, 8 marks each, so every topic has to be ready. Practise each bank question with new numbers and write every step: Sham sir gives step marks.",
+            "points": [
+              "**Optimization & Regularization**: 8 · concluding bank §1–11",
+              "**RNN, LSTM & GRU**: 8 · concluding bank §12–15",
+              "**Attention & Transformers**: 8 · concluding §16 + Transformer case studies",
+              "**CNN**: 8 · pre-mid bank Q36–Q49",
+              "**Forward & backprop**: 8 · pre-mid bank Q15–Q35"
             ]
           },
-          "short": "DNN"
+          "groupIntros": {
+            "Exam hall": "End-sem papers only, solved step by step. Your exam: **EC-3 comprehensive, Sat 5 Dec 2026** (open book, 5 × 8 marks).",
+            "On the day of the exam": "Sham sir's exam pattern and hall rules, plus a printable formula sheet. Read it the evening before.",
+            "Sham sir's question bank": "Sham sir's \"holy bible\" for EC-3, with his solutions. Only the numbers change, so learn the method and redo each question with new numbers."
+          },
+          "short": "DNN",
+          "topics": [
+            {
+              "name": "Optimization & Regularization",
+              "chapters": [
+                "ch10"
+              ],
+              "papers": "2 of 3",
+              "note": "One 8-mark question. **Concluding bank §1–11** · Sourabh P41–P50."
+            },
+            {
+              "name": "RNN, LSTM & GRU",
+              "chapters": [
+                "ch07"
+              ],
+              "papers": "2 of 3",
+              "note": "One 8-mark question. **Concluding bank §12–15** · Sourabh P21–P29."
+            },
+            {
+              "name": "Attention & Transformers",
+              "chapters": [
+                "ch08",
+                "ch09"
+              ],
+              "papers": "3 of 3",
+              "note": "One 8-mark question. **Concluding bank §16** + Transformer case studies · Sourabh P30–P40."
+            },
+            {
+              "name": "CNN",
+              "chapters": [
+                "ch06"
+              ],
+              "papers": "3 of 3",
+              "note": "One 8-mark question (past papers gave it 11–16). **Pre-mid bank Q36–Q49** · Sourabh P11–P20."
+            },
+            {
+              "name": "Neural networks: forward & backprop",
+              "chapters": [
+                "ch01",
+                "ch02",
+                "ch03",
+                "ch04",
+                "ch05"
+              ],
+              "papers": "2 of 3",
+              "note": "One 8-mark question. **Pre-mid bank Q1–Q21, Q29–Q35** · Sourabh P1–P10."
+            }
+          ],
+          "mocks": [
+            {
+              "title": "Timed mock: Saurabh sir's Practice Paper",
+              "blurb": "8 questions · 120 marks · 2 h 30 min (about 1.2 min per mark). Questions only, with sir's three graphs, a countdown, a 'where you should be' highlight, a chime at 10 minutes left and a bell at the end. Check your answers in sir's Section B.",
+              "href": "mocks/dnn-practice-paper-timed.html"
+            }
+          ]
         },
         {
           "id": "aiml-zc418",
@@ -1414,17 +3094,17 @@
               "number": 2,
               "label": "Lecture 2",
               "title": "Vector Spaces, Independence, Basis & Rank",
-              "blurb": "Linear (in)dependence, span, basis, dimension, rank, subspaces. Before: Gaussian elimination (Lecture 1).",
+              "blurb": "Linear (in)dependence, span, basis, dimension, rank, subspaces. Before: Gaussian elimination (Lecture 1). Saurabh sir's Solved Set: 4 problems.",
               "weight": {
                 "marks": 17,
                 "outOf": 120,
                 "papers": "3 of 3"
               },
-              "comingSoon": true,
               "phase": "pre",
               "needs": [
                 "ch01"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc416/ch02-lecture02.json"
             },
             {
               "id": "ch14",
@@ -1503,18 +3183,18 @@
               "number": 4,
               "label": "Lecture 4",
               "title": "Determinant, Eigenvalues & Cholesky",
-              "blurb": "Determinant and trace, characteristic polynomial, eigenvalues and eigenvectors, spectral theorem, Cholesky. Before: solving Ax = 0 (Lectures 1–2).",
+              "blurb": "Determinant and trace, characteristic polynomial, eigenvalues and eigenvectors, spectral theorem, Cholesky. Before: solving Ax = 0 (Lectures 1–2). Saurabh sir's Solved Set: 1 problem.",
               "weight": {
                 "marks": 10,
                 "outOf": 120,
                 "papers": "2 of 3",
                 "note": "Practice Paper Q1: 6 marks"
               },
-              "comingSoon": true,
               "phase": "pre",
               "needs": [
                 "ch02"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc416/ch04-lecture04.json"
             },
             {
               "id": "ch05",
@@ -1572,18 +3252,18 @@
               "number": 8,
               "label": "Lecture 8",
               "title": "Hessian, Taylor Series & Extrema",
-              "blurb": "Hessian matrix, Taylor's series in two variables, mean-value theorem, maxima and minima. Before: gradients (Lecture 6).",
+              "blurb": "Hessian matrix, Taylor's series in two variables, mean-value theorem, maxima and minima. Before: gradients (Lecture 6). Saurabh sir's Solved Set: 4 problems.",
               "weight": {
                 "marks": 3,
                 "outOf": 120,
                 "papers": "1 of 3"
               },
-              "comingSoon": true,
               "phase": "pre",
               "needs": [
                 "ch06",
                 "ch04"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc416/ch08-lecture08.json"
             },
             {
               "id": "ch12",
@@ -1609,15 +3289,15 @@
               "number": 1,
               "label": "Lecture 1",
               "title": "Solution of Linear Systems",
-              "blurb": "Systems of equations, augmented matrix, Gaussian elimination, unique / infinite / no solution.",
+              "blurb": "Systems of equations, augmented matrix, Gaussian elimination, unique / infinite / no solution. Saurabh sir's Solved Set: 2 problems.",
               "weight": {
                 "marks": 0,
                 "outOf": 120,
                 "papers": "0 of 3",
                 "note": "Practice Paper Q2: 6 marks"
               },
-              "comingSoon": true,
-              "phase": "pre"
+              "phase": "pre",
+              "file": "content/sem1/aiml-zc416/ch01-lecture01.json"
             },
             {
               "id": "ch16",
@@ -1643,17 +3323,17 @@
               "number": 7,
               "label": "Lecture 7",
               "title": "Backpropagation & Automatic Differentiation",
-              "blurb": "Chain rule through a computation graph, backpropagation. Before: gradients (Lecture 6).",
+              "blurb": "Chain rule through a computation graph, backpropagation. Before: gradients (Lecture 6). Saurabh sir's Solved Set: 1 problem.",
               "weight": {
                 "marks": 0,
                 "outOf": 120,
                 "papers": "0 of 3"
               },
-              "comingSoon": true,
               "phase": "pre",
               "needs": [
                 "ch06"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc416/ch07-lecture07.json"
             },
             {
               "id": "ch10",
@@ -1755,8 +3435,394 @@
           ],
           "weightage": {
             "title": "Where the marks are: MFML end-sem",
-            "intro": "Counted question by question from the three newest end-sem papers, which share the current format (6 questions, 40 marks, 150 minutes): Sep 2025 regular, Feb 2026 regular and Mar 2026 makeup, 120 marks in all. Pre-mid = lectures 1–8 (linear algebra, decompositions, vector calculus); post-mid = lectures 9–15 (gradient descent, optimisation, PCA, KKT, SVM).",
+            "intro": "Sourabh sir's Practice Paper next to the last three end-sem papers (Sep 2025, Feb 2026, Mar 2026: 120 marks).",
             "tables": [
+              {
+                "title": "Where to spend your time",
+                "head": [
+                  "Topic",
+                  "Practice Paper /40",
+                  "Past papers: average /40",
+                  "Past papers: range per paper",
+                  "Expect on 6 Dec /40",
+                  "My order"
+                ],
+                "leftCols": 1,
+                "rows": [
+                  [
+                    "==🎯 **SVM: Lecture 14 (Q6) + Lecture 16 (Q7)**==",
+                    "==10 (Q6 + Q7)==",
+                    "==9.3==",
+                    "==7–13==",
+                    "==8–10==",
+                    "==#1=="
+                  ],
+                  [
+                    "==🎯 **Momentum: Lecture 11 (Q4)**==",
+                    "==6 (Q4)==",
+                    "==7.3==",
+                    "==4–11==",
+                    "==6–8==",
+                    "==#2=="
+                  ],
+                  [
+                    "==🎯 **Eigen, SVD: Lectures 4–5 (Q1)**==",
+                    "==6 (Q1)==",
+                    "==5.7==",
+                    "==4–8==",
+                    "==6==",
+                    "==#3=="
+                  ],
+                  [
+                    "==🎯 **Linear systems: Lecture 1 (Q2)**==",
+                    "==6 (Q2)==",
+                    "==5.7==",
+                    "==2–8==",
+                    "==6==",
+                    "==#4=="
+                  ],
+                  [
+                    "Inner products: Lecture 3 (Q3)",
+                    "6 (Q3)",
+                    "3.3",
+                    "0–8",
+                    "2–6",
+                    "#5"
+                  ],
+                  [
+                    "PCA: Lecture 13 (Q5)",
+                    "6 (Q5)",
+                    "3.3",
+                    "0–7",
+                    "3–6",
+                    "#5"
+                  ],
+                  [
+                    "Lagrange, KKT: Lectures 11, 14",
+                    "0",
+                    "3",
+                    "0–6",
+                    "0–6",
+                    "#7"
+                  ],
+                  [
+                    "Vector calculus: Lectures 6–8",
+                    "0",
+                    "2.3",
+                    "0–4",
+                    "0–4",
+                    "#8"
+                  ],
+                  [
+                    "**Total**",
+                    "**40**",
+                    "**40**",
+                    "",
+                    "**40**",
+                    ""
+                  ]
+                ],
+                "note": "Past-paper average = marks in the last three end-sems (Sep 2025, Feb 2026, Mar 2026) ÷ 3. The top four 🎯 give **28 of the Practice Paper's 40** and about **28 of 40** in a real paper. Inner products and PCA add another 6–12, which takes you to 34–40. KKT and vector calculus are not in the Practice Paper, but past papers gave them up to 6 and 4 marks: keep them for the last 6.",
+                "chart": {
+                  "type": "bars",
+                  "unit": "marks of 40",
+                  "max": 10,
+                  "series": [
+                    {
+                      "name": "Sourabh sir's Practice Paper",
+                      "color": "#E8833A"
+                    },
+                    {
+                      "name": "Past papers (average)",
+                      "color": "#4318FF"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "🎯 **SVM** (L14, L16)",
+                      "note": "Study #1",
+                      "values": [
+                        10,
+                        9.3
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Momentum** (L11)",
+                      "note": "Study #2",
+                      "values": [
+                        6,
+                        7.3
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Eigen, SVD** (L4–5)",
+                      "note": "Study #3",
+                      "values": [
+                        6,
+                        5.7
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Linear systems** (L1)",
+                      "note": "Study #4",
+                      "values": [
+                        6,
+                        5.7
+                      ]
+                    },
+                    {
+                      "label": "**Inner products** (L3)",
+                      "note": "Study #5",
+                      "values": [
+                        6,
+                        3.3
+                      ]
+                    },
+                    {
+                      "label": "**PCA** (L13)",
+                      "note": "Study #5",
+                      "values": [
+                        6,
+                        3.3
+                      ]
+                    },
+                    {
+                      "label": "Lagrange, KKT (L11, L14)",
+                      "note": "Study #7",
+                      "values": [
+                        0,
+                        3
+                      ]
+                    },
+                    {
+                      "label": "Vector calculus (L6–8)",
+                      "note": "Study #8",
+                      "values": [
+                        0,
+                        2.3
+                      ]
+                    }
+                  ],
+                  "caption": "Orange is Sourabh sir's Practice Paper, blue is what the last three papers gave (out of 40). The four 🎯 topics are about 28 of 40."
+                }
+              },
+              {
+                "title": "Saurabh sir's final set: every topic he covered",
+                "chart": {
+                  "type": "bars",
+                  "unit": "problems of 52",
+                  "max": 9,
+                  "series": [
+                    {
+                      "name": "Solved Practice Set (problems)",
+                      "color": "#7551FF"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "**Linear systems and vector spaces** (L1–2)",
+                      "note": "P1–P6 · 12% of the set",
+                      "values": [
+                        6
+                      ]
+                    },
+                    {
+                      "label": "**Inner products and orthogonality** (L3)",
+                      "note": "P7–P11 · 10% of the set",
+                      "values": [
+                        5
+                      ]
+                    },
+                    {
+                      "label": "**Eigenvalues, SVD and Cholesky** (L4–5)",
+                      "note": "P12–P18 · 13% of the set",
+                      "values": [
+                        7
+                      ]
+                    },
+                    {
+                      "label": "**Gradients, Hessians, Taylor series, backprop** (L6–8)",
+                      "note": "P19–P25 · 13% of the set",
+                      "values": [
+                        7
+                      ]
+                    },
+                    {
+                      "label": "**Gradient descent, line search, optimisers** (L9–11)",
+                      "note": "P26–P34 · 17% of the set",
+                      "values": [
+                        9
+                      ]
+                    },
+                    {
+                      "label": "**Constrained optimisation: Lagrange, KKT, duality** (L11)",
+                      "note": "P35–P39 · 10% of the set",
+                      "values": [
+                        5
+                      ]
+                    },
+                    {
+                      "label": "**PCA** (L12–13)",
+                      "note": "P40–P43 · 8% of the set",
+                      "values": [
+                        4
+                      ]
+                    },
+                    {
+                      "label": "**SVM** (L14–15)",
+                      "note": "P44–P48 · 10% of the set",
+                      "values": [
+                        5
+                      ]
+                    },
+                    {
+                      "label": "**Kernel methods** (L14, L16)",
+                      "note": "P49–P52 · 8% of the set",
+                      "values": [
+                        4
+                      ]
+                    }
+                  ],
+                  "caption": "Sir's Solved Practice Set for the end-sem: 52 problems over his own 9 topics, every lecture covered. Study every bar."
+                },
+                "head": [
+                  "Topic (sir's order)",
+                  "Lectures",
+                  "Problems",
+                  "Count /52"
+                ],
+                "rows": [
+                  [
+                    "**Linear systems and vector spaces**",
+                    "L1–2",
+                    "P1–P6",
+                    "6"
+                  ],
+                  [
+                    "**Inner products and orthogonality**",
+                    "L3",
+                    "P7–P11",
+                    "5"
+                  ],
+                  [
+                    "**Eigenvalues, SVD and Cholesky**",
+                    "L4–5",
+                    "P12–P18",
+                    "7"
+                  ],
+                  [
+                    "**Gradients, Hessians, Taylor series, backprop**",
+                    "L6–8",
+                    "P19–P25",
+                    "7"
+                  ],
+                  [
+                    "**Gradient descent, line search, optimisers**",
+                    "L9–11",
+                    "P26–P34",
+                    "9"
+                  ],
+                  [
+                    "**Constrained optimisation: Lagrange, KKT, duality**",
+                    "L11",
+                    "P35–P39",
+                    "5"
+                  ],
+                  [
+                    "**PCA**",
+                    "L12–13",
+                    "P40–P43",
+                    "4"
+                  ],
+                  [
+                    "**SVM**",
+                    "L14–15",
+                    "P44–P48",
+                    "5"
+                  ],
+                  [
+                    "**Kernel methods**",
+                    "L14, L16",
+                    "P49–P52",
+                    "4"
+                  ],
+                  [
+                    "**Total**",
+                    "",
+                    "P1–P52",
+                    "**52**"
+                  ]
+                ],
+                "note": "From *Prof Saurabh materials → Practice materials → Endsem Practice materials → MFML_ZC416_Solved_Practice_Set.pdf*. Topic names and counts are from its own contents table."
+              },
+              {
+                "title": "Pre-mid vs post-mid",
+                "head": [
+                  "Paper",
+                  "Pre-mid marks",
+                  "Post-mid marks",
+                  "Split (pre / post)"
+                ],
+                "leftCols": 1,
+                "rows": [
+                  [
+                    "Feb 2026 regular",
+                    "18",
+                    "22",
+                    "45% / 55%"
+                  ],
+                  [
+                    "Mar 2026 makeup",
+                    "15",
+                    "25",
+                    "37.5% / 62.5%"
+                  ],
+                  [
+                    "**Total /80**",
+                    "**33**",
+                    "**47**",
+                    "**41% / 59%**"
+                  ]
+                ],
+                "note": "Sourabh sir's estimate was 25–30% pre-mid. The real papers give 35–45%: about two full questions on eigenvalues, rank/basis and positive-definite inner products. Do not skip lectures 1–8.",
+                "chart": {
+                  "type": "split",
+                  "series": [
+                    {
+                      "name": "Pre-mid (L1–8)",
+                      "color": "#1baf7a"
+                    },
+                    {
+                      "name": "Post-mid (L9–16)",
+                      "color": "#4318FF"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "Feb 2026",
+                      "values": [
+                        18,
+                        22
+                      ]
+                    },
+                    {
+                      "label": "Mar 2026",
+                      "values": [
+                        15,
+                        25
+                      ]
+                    },
+                    {
+                      "label": "**Both papers**",
+                      "values": [
+                        33,
+                        47
+                      ]
+                    }
+                  ],
+                  "caption": "Sourabh sir guessed 25–30% pre-mid; the real papers gave 38–45%."
+                }
+              },
               {
                 "title": "Lecture weightage: last three end-sem papers",
                 "head": [
@@ -1897,125 +3963,112 @@
                     "100%"
                   ]
                 ],
-                "note": "Ties are broken by the card details: papers asked (3 of 3 beats 2 of 3), then Practice Paper marks. Judgement calls: Feb 2026 Q3 split into Lecture 3 (inner product, 2), Lecture 11 (formulate + Lagrangian + dual, 3) and Lecture 14 (verify KKT, 3); Feb 2026 Q4 split into Lecture 6 (gradient, 1), Lecture 8 (Hessian, 3) and Lecture 9 (decay steps, 4); Sep 2025 Q6 (kernels) goes to Lecture 14, where the slides teach kernel functions. Lecture 16 had 10 marks in the 2023 papers."
-              },
-              {
-                "title": "Sourabh sir's Practice Paper pattern, mapped to 40 marks",
-                "head": [
-                  "Topic",
-                  "Practice Paper /40",
-                  "Past papers: average /40",
-                  "Past papers: range per paper",
-                  "Expect on 6 Dec /40",
-                  "My order"
-                ],
-                "leftCols": 1,
-                "rows": [
-                  [
-                    "==🎯 **SVM: Lecture 14 (Q6) + Lecture 16 (Q7)**==",
-                    "==10 (Q6 + Q7)==",
-                    "==9.3==",
-                    "==7–13==",
-                    "==8–10==",
-                    "==#1=="
+                "note": "Ties are broken by the card details: papers asked (3 of 3 beats 2 of 3), then Practice Paper marks. Judgement calls: Feb 2026 Q3 split into Lecture 3 (inner product, 2), Lecture 11 (formulate + Lagrangian + dual, 3) and Lecture 14 (verify KKT, 3); Feb 2026 Q4 split into Lecture 6 (gradient, 1), Lecture 8 (Hessian, 3) and Lecture 9 (decay steps, 4); Sep 2025 Q6 (kernels) goes to Lecture 14, where the slides teach kernel functions. Lecture 16 had 10 marks in the 2023 papers.",
+                "more": true,
+                "chart": {
+                  "type": "bars",
+                  "unit": "of 120 marks",
+                  "max": 17,
+                  "series": [
+                    {
+                      "name": "Marks in the last three papers (/120)",
+                      "color": "#4318FF"
+                    }
                   ],
-                  [
-                    "==🎯 **Momentum: Lecture 11 (Q4)**==",
-                    "==6 (Q4)==",
-                    "==7.3==",
-                    "==4–11==",
-                    "==6–8==",
-                    "==#2=="
-                  ],
-                  [
-                    "==🎯 **Eigen, SVD: Lectures 4–5 (Q1)**==",
-                    "==6 (Q1)==",
-                    "==5.7==",
-                    "==4–8==",
-                    "==6==",
-                    "==#3=="
-                  ],
-                  [
-                    "==🎯 **Linear systems: Lecture 1 (Q2)**==",
-                    "==6 (Q2)==",
-                    "==5.7==",
-                    "==2–8==",
-                    "==6==",
-                    "==#4=="
-                  ],
-                  [
-                    "Inner products: Lecture 3 (Q3)",
-                    "6 (Q3)",
-                    "3.3",
-                    "0–8",
-                    "2–6",
-                    "#5"
-                  ],
-                  [
-                    "PCA: Lecture 13 (Q5)",
-                    "6 (Q5)",
-                    "3.3",
-                    "0–7",
-                    "3–6",
-                    "#5"
-                  ],
-                  [
-                    "Lagrange, KKT: Lectures 11, 14",
-                    "0",
-                    "3",
-                    "0–6",
-                    "0–6",
-                    "#7"
-                  ],
-                  [
-                    "Vector calculus: Lectures 6–8",
-                    "0",
-                    "2.3",
-                    "0–4",
-                    "0–4",
-                    "#8"
-                  ],
-                  [
-                    "**Total**",
-                    "**40**",
-                    "**40**",
-                    "",
-                    "**40**",
-                    ""
+                  "rows": [
+                    {
+                      "label": "11 · Momentum + Lagrangian",
+                      "note": "3 of 3 papers · 14%",
+                      "values": [
+                        17
+                      ]
+                    },
+                    {
+                      "label": "2 · Independence, basis, rank",
+                      "note": "3 of 3 papers · 14%",
+                      "values": [
+                        17
+                      ]
+                    },
+                    {
+                      "label": "14 · KKT, SVM primal, kernels",
+                      "note": "2 of 3 papers · 14%",
+                      "values": [
+                        17
+                      ]
+                    },
+                    {
+                      "label": "15 · Soft margin, dual",
+                      "note": "2 of 3 papers · 12%",
+                      "values": [
+                        14
+                      ]
+                    },
+                    {
+                      "label": "9 · Gradient descent, line search",
+                      "note": "2 of 3 papers · 9%",
+                      "values": [
+                        11
+                      ]
+                    },
+                    {
+                      "label": "3 · Inner products, Gram–Schmidt",
+                      "note": "2 of 3 papers · 8%",
+                      "values": [
+                        10
+                      ]
+                    },
+                    {
+                      "label": "4 · Determinant, eigenvalues",
+                      "note": "2 of 3 papers · 8%",
+                      "values": [
+                        10
+                      ]
+                    },
+                    {
+                      "label": "5 · Eigendecomposition, SVD",
+                      "note": "2 of 3 papers · 6%",
+                      "values": [
+                        7
+                      ]
+                    },
+                    {
+                      "label": "13 · PCA in practice",
+                      "note": "1 of 3 papers · 6%",
+                      "values": [
+                        7
+                      ]
+                    },
+                    {
+                      "label": "6 · Partial derivatives",
+                      "note": "2 of 3 papers · 3%",
+                      "values": [
+                        4
+                      ]
+                    },
+                    {
+                      "label": "8 · Hessian, Taylor",
+                      "note": "1 of 3 papers · 2%",
+                      "values": [
+                        3
+                      ]
+                    },
+                    {
+                      "label": "12 · PCA: maximum variance",
+                      "note": "1 of 3 papers · 2%",
+                      "values": [
+                        3
+                      ]
+                    },
+                    {
+                      "label": "1, 7, 10, 16",
+                      "note": "0 of 3 papers · 0%",
+                      "values": [
+                        0
+                      ]
+                    }
                   ]
-                ],
-                "note": "Past-paper average = marks in the last three end-sems (Sep 2025, Feb 2026, Mar 2026) ÷ 3. The top four 🎯 give **28 of the Practice Paper's 40** and about **28 of 40** in a real paper. Inner products and PCA add another 6–12, which takes you to 34–40. KKT and vector calculus are not in the Practice Paper, but past papers gave them up to 6 and 4 marks: keep them for the last 6."
-              },
-              {
-                "title": "Pre-mid vs post-mid in the 2026 end-sems",
-                "head": [
-                  "Paper",
-                  "Pre-mid marks",
-                  "Post-mid marks",
-                  "Split (pre / post)"
-                ],
-                "leftCols": 1,
-                "rows": [
-                  [
-                    "Feb 2026 regular",
-                    "18",
-                    "22",
-                    "45% / 55%"
-                  ],
-                  [
-                    "Mar 2026 makeup",
-                    "15",
-                    "25",
-                    "37.5% / 62.5%"
-                  ],
-                  [
-                    "**Total /80**",
-                    "**33**",
-                    "**47**",
-                    "**41% / 59%**"
-                  ]
-                ],
-                "note": "Sourabh sir's estimate was 25–30% pre-mid. The real papers give 35–45%: about two full questions on eigenvalues, rank/basis and positive-definite inner products. Do not skip lectures 1–8."
+                }
               },
               {
                 "title": "Every question in the 2026 end-sems",
@@ -2112,7 +4165,8 @@
                     "Post",
                     "7"
                   ]
-                ]
+                ],
+                "more": true
               },
               {
                 "title": "Gradient descent marks in the end-sem papers",
@@ -2149,10 +4203,34 @@
                     "GD with momentum versus plain GD"
                   ]
                 ],
-                "note": "Gradient descent appears in every recent paper."
+                "note": "Gradient descent appears in every recent paper.",
+                "more": true
               }
             ],
-            "open": true
+            "open": true,
+            "tiles": [
+              {
+                "big": "6 Q · 40",
+                "label": "questions · marks · 150 minutes, open book",
+                "color": "#4318FF"
+              },
+              {
+                "big": "28 of 40",
+                "label": "from the four 🎯 topics: SVM, momentum, eigen/SVD, linear systems",
+                "color": "#E8833A"
+              },
+              {
+                "big": "41%",
+                "label": "pre-mid in the 2026 papers: do not skip lectures 1–8",
+                "color": "#1baf7a"
+              },
+              {
+                "big": "Sun 6 Dec",
+                "label": "morning, the day after DNN",
+                "color": "#7551FF"
+              }
+            ],
+            "moreLabel": "More detail: marks per lecture, every 2026 question, gradient descent"
           },
           "exam": "📝 EC-3 comprehensive · **6 Dec 2026, morning** · open book · 150 minutes · 40 marks · 40% of the course",
           "target": {
@@ -2225,6 +4303,13 @@
               ],
               "papers": "3 of 3",
               "note": "Includes the 3-mark KKT check of Feb 2026 Q3(d) (Lecture 14), so pure SVM is 28. Practice Paper Q6 + Q7: 10 marks."
+            }
+          ],
+          "mocks": [
+            {
+              "title": "Timed mock: Saurabh sir's Practice Paper",
+              "blurb": "7 questions · 40 marks · 2 h 30 min. Questions only, with a countdown, a 'where you should be' highlight, a chime at 10 minutes left and a bell at the end. Check your answers afterwards in Try it on your own → Practice Paper.",
+              "href": "mocks/mfml-practice-paper-timed.html"
             }
           ]
         }

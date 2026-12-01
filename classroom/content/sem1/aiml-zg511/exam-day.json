@@ -1,0 +1,169 @@
+{
+  "id": "exam-day",
+  "title": "On the day of the exam",
+  "subtitle": "DNN comprehensive (EC-3) · Sat 5 Dec 2026, morning · open book (watermarked slides only) · 5 questions × 8 marks",
+  "lesson": [
+    {
+      "title": "What Sham sir said about the end-sem",
+      "lead": "From Prof. Eht E Sham's concluding session. This is the paper setter's own description of the paper.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "1 · The pattern"
+        },
+        {
+          "type": "table",
+          "head": [
+            "#",
+            "Topic",
+            "Marks",
+            "Practise from (Sham sir's banks)"
+          ],
+          "rows": [
+            [
+              "1",
+              "Neural networks / DNN: forward and backward propagation from the slides",
+              "8",
+              "Pre-mid bank Q1–Q21, Q29–Q35"
+            ],
+            [
+              "2",
+              "CNN",
+              "8",
+              "Pre-mid bank Q36–Q49"
+            ],
+            [
+              "3",
+              "RNN (LSTM and GRU)",
+              "8",
+              "Concluding bank §12–15"
+            ],
+            [
+              "4",
+              "Attention mechanism and Transformers",
+              "8",
+              "Concluding bank §16–17 + Transformer numerical case studies"
+            ],
+            [
+              "5",
+              "Optimization and Regularization",
+              "8",
+              "Concluding bank §1–11 + pre-mid bank Q22–Q28"
+            ],
+            [
+              "",
+              "**Total**",
+              "**40**",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "About **60% post-mid, 40% pre-mid**: topics 3–5 are 24 marks, topics 1–2 are 16.",
+            "A mix of numerical and theory questions. **No coding questions.**",
+            "For attention and transformers he pointed to the *Attention Is All You Need* paper and Jay Alammar's *The Illustrated Transformer*.",
+            "First go through the slides and guides to learn where each formula is, then solve the question bank, the \"holy bible\" for the exam. **Only the numbers change** in the standard formulas.",
+            "**Attempt every question**: step marking applies."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "2 · Printouts and hall rules"
+        },
+        {
+          "type": "note",
+          "label": "Do not get caught out",
+          "color": "red",
+          "text": "• Print only the **latest S1-2026-27 watermarked slides** from Taxila/Teams. Seniors' slides with old watermarks will be rejected by the observers.\n• **No highlighting and no writing** on the printouts.\n• Sticky notes are officially not allowed. If you use blank ones, remove them the moment an invigilator objects.\n• No extra notes, chits or devices. UFM appeals are almost always rejected and mean 1–2 semesters of debarment."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Saving pages is allowed: 4 slides per page, dropping filler and index slides, or only the formula-heavy pages (about 150 pages).",
+            "If a watermark prints faint, keep Taxila/Teams open on your phone to show where the file came from.",
+            "The 4-up prints `DNN_4in1.pdf` and `DNN_post-mid_4-up.pdf` both carry the S1-2026-27 watermark and include the M10 Optimizers and M11 Regularisation slides."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "3 · Writing the answer"
+        },
+        {
+          "type": "note",
+          "label": "Shapes: always H × W × C",
+          "color": "red",
+          "text": "Write the **full shape**, never one number. After ⌊(n + 2p − k)/s⌋ + 1 = 30, write **30 × 30** (height × width), and add the depth when there are channels: **30 × 30 × 64** (depth = number of filters; for pooling, depth stays the same).\nExample: 32 × 32 × 3 image, 64 filters of 3 × 3 → ⌊(32 − 3)/1⌋ + 1 = 30 → output **30 × 30 × 64**, not \"30\". (📄 M6 slides 59, 70)"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Conv output size",
+      "formula": "out = ⌊(n + 2p − k) / s⌋ + 1   (pooling: same formula, p = 0 unless given)",
+      "note": "Pre-mid bank Q36, Q37, Q41 · write the answer as H × W × C (e.g. 30 × 30 × 64), never just 30"
+    },
+    {
+      "name": "Conv parameters",
+      "formula": "(k · k · C_in + 1) · C_out   (pooling layers: 0)",
+      "note": "Pre-mid bank Q37, Q38, Q39"
+    },
+    {
+      "name": "FC parameters",
+      "formula": "n_in · n_out + n_out",
+      "note": "Pre-mid bank Q40"
+    },
+    {
+      "name": "Gradient through L layers",
+      "formula": "g_first ≈ g_out · m^L   (m < 1 vanishes, m > 1 explodes)",
+      "note": "Pre-mid bank Q29, Q30"
+    },
+    {
+      "name": "Sigmoid derivative",
+      "formula": "σ′(z) = σ(z)(1 − σ(z)),  largest value 0.25 at z = 0",
+      "note": "Pre-mid bank Q8, Q10"
+    },
+    {
+      "name": "RNN step",
+      "formula": "h_t = tanh(W h_{t−1} + U x_t),  y_t = V h_t",
+      "note": "Concluding bank Q12.1"
+    },
+    {
+      "name": "LSTM step",
+      "formula": "c_t = f_t ⊙ c_{t−1} + i_t ⊙ c̃_t,   h_t = o_t ⊙ tanh(c_t)",
+      "note": "Concluding bank conventions, Q14.1"
+    },
+    {
+      "name": "GRU step",
+      "formula": "h_t = (1 − z_t) ⊙ h_{t−1} + z_t ⊙ h̃_t,   h̃_t = tanh(W x_t + U (r_t ⊙ h_{t−1}))",
+      "note": "Concluding bank conventions, Q15.1"
+    },
+    {
+      "name": "Scaled dot-product attention",
+      "formula": "Attention(Q, K, V) = softmax(Q Kᵀ / √d_k) V",
+      "note": "Concluding bank §16, Transformer case studies"
+    },
+    {
+      "name": "Momentum (Sham sir's form)",
+      "formula": "v_t = β v_{t−1} + g_t,   w ← w − η v_t,   v₀ = 0",
+      "note": "Concluding bank Q3.1"
+    },
+    {
+      "name": "RMSProp",
+      "formula": "v_t = ρ v_{t−1} + (1 − ρ) g_t²,   Δw = −η g_t / (√v_t + ε)",
+      "note": "Concluding bank Q4.1"
+    },
+    {
+      "name": "Adam",
+      "formula": "m_t = β₁m_{t−1} + (1 − β₁)g_t,  v_t = β₂v_{t−1} + (1 − β₂)g_t²,  m̂ = m_t/(1 − β₁ᵗ),  v̂ = v_t/(1 − β₂ᵗ),  Δw = −η m̂ / (√v̂ + ε)",
+      "note": "Concluding bank Q5.2"
+    },
+    {
+      "name": "Weight decay with SGD",
+      "formula": "w ← (1 − ηλ) w − η ∇L",
+      "note": "Concluding bank Q8.1, Q8.3"
+    }
+  ]
+}

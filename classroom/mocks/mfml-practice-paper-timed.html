@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFML Practice Paper · timed mock</title>
+<style>
+  :root { --ink: #1d2340; --muted: #5d6585; --line: #dfe3ef; --accent: #5b3df5; --warn: #d9480f; --ok: #0f8a5f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #f6f7fb; }
+  .bar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(20,30,70,.06); }
+  .bar-in { max-width: 900px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .clock { font: 700 44px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 1px; min-width: 5.2em; }
+  .clock.warn { color: var(--warn); }
+  .clock.done { color: #c92a2a; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .btns { display: flex; gap: 8px; }
+  button { font: 600 15px system-ui, sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  .now { font-size: 14px; color: var(--muted); }
+  .now b { color: var(--ink); }
+  .progress { height: 5px; background: var(--line); }
+  .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .5s linear; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
+  header h1 { font-size: 24px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); font-size: 15px; }
+  .rules { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 16px 0 8px; font-size: 15px; }
+  .rules ul { margin: 4px 0 0; padding-left: 20px; }
+  .q { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin: 18px 0; }
+  .q.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91,61,245,.12); }
+  .qh { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .qh h2 { font-size: 19px; margin: 0; }
+  .meta { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .meta b { color: var(--accent); }
+  .parts { list-style: none; padding: 0; margin: 10px 0 0; }
+  .parts li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .parts li span:last-child { white-space: nowrap; font-weight: 700; color: var(--muted); }
+  .m { display: inline-flex; align-items: center; vertical-align: middle; margin: 2px 4px; }
+  .mt { display: inline-table; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); border-radius: 5px; padding: 0 2px; }
+  .mt .r { display: table-row; }
+  .mt .c { display: table-cell; padding: 1px 9px; text-align: center; font-family: "Cambria Math", "STIX Two Math", serif; }
+  .math { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; }
+  .eqs { margin: 8px 0 4px 18px; }
+  .end { text-align: center; color: var(--muted); margin-top: 30px; }
+  .banner { display: none; position: fixed; inset: 0; background: rgba(20,25,50,.6); z-index: 20; align-items: center; justify-content: center; }
+  .banner.show { display: flex; }
+  .banner div { background: #fff; border-radius: 18px; padding: 30px 40px; text-align: center; max-width: 420px; }
+  .banner h3 { font-size: 30px; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="clock" id="clock">2:30:00</div>
+    <div class="btns">
+      <button class="primary" id="start">▶ Start</button>
+      <button id="pause" disabled>⏸ Pause</button>
+      <button id="reset">↺ Reset</button>
+      <button id="test" title="Play the bell once so you know the volume">🔔 Test bell</button>
+    </div>
+    <div class="now" id="now">Press <b>Start</b> when you are ready.</div>
+  </div>
+  <div class="progress"><div id="prog"></div></div>
+</div>
+
+<main>
+  <header>
+    <h1>Mathematical Foundations for Machine Learning (AIML ZC416): Practice Paper</h1>
+    <p>Saurabh sir · EC-3 practice · Open book · Duration 2½ hours · Total 40 marks · 7 questions (answer all)</p>
+  </header>
+  <div class="rules">
+    Show all intermediate steps; keep exact values where possible, otherwise round to 4 decimal places. State any assumptions at the start of your answer.
+    <ul>
+      <li>Budget ≈ 3.5 min per mark. The highlighted question is where you should be by now; if you are behind, move on and come back.</li>
+      <li>Soft chime with 10 minutes left. The bell rings when time is up.</li>
+    </ul>
+  </div>
+
+  <section class="q" data-q="1">
+    <div class="qh"><h2>Q.1 · Eigen-structure of a symmetric matrix</h2><span class="meta">6 marks · finish by <b>0:21</b></span></div>
+    <p>Consider A = <span class="m"><span class="mt"><span class="r"><span class="c">4</span><span class="c">0</span><span class="c">2</span></span><span class="r"><span class="c">0</span><span class="c">3</span><span class="c">0</span></span><span class="r"><span class="c">2</span><span class="c">0</span><span class="c">1</span></span></span></span>.</p>
+    <ul class="parts">
+      <li><span>(a) Find all eigenvalues of A and an eigenvector for each.</span><span>[3 M]</span></li>
+      <li><span>(b) Write an orthogonal Q and diagonal Λ with A = QΛQ<sup>T</sup>.</span><span>[1 M]</span></li>
+      <li><span>(c) State rank(A) and a basis of Null(A).</span><span>[1 M]</span></li>
+      <li><span>(d) Find the singular values of A and ‖A‖<sub>F</sub>.</span><span>[1 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="2">
+    <div class="qh"><h2>Q.2 · A system with two parameters</h2><span class="meta">6 marks · finish by <b>0:42</b></span></div>
+    <p>Consider</p>
+    <p class="eqs math">x + 2y − z = 3,&nbsp;&nbsp;&nbsp; 2x + 5y + z = 8,&nbsp;&nbsp;&nbsp; x + 3y + λz = μ.</p>
+    <ul class="parts">
+      <li><span>(a) Reduce the augmented matrix to echelon form.</span><span>[2 M]</span></li>
+      <li><span>(b) Find the values of λ, μ for which the system has (i) a unique solution, (ii) no solution, (iii) infinitely many solutions.</span><span>[2 M]</span></li>
+      <li><span>(c) In case (iii) write the general solution and the rank of the coefficient matrix.</span><span>[2 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="3">
+    <div class="qh"><h2>Q.3 · Inner product and Gram–Schmidt</h2><span class="meta">6 marks · finish by <b>1:03</b></span></div>
+    <p>Let A = <span class="m"><span class="mt"><span class="r"><span class="c">2</span><span class="c">1</span><span class="c">0</span></span><span class="r"><span class="c">1</span><span class="c">2</span><span class="c">0</span></span><span class="r"><span class="c">0</span><span class="c">0</span><span class="c">3</span></span></span></span>,&nbsp; ⟨x, y⟩ = x<sup>T</sup>Ay,&nbsp;
+      v<sub>1</sub> = <span class="m"><span class="mt"><span class="r"><span class="c">1</span></span><span class="r"><span class="c">0</span></span><span class="r"><span class="c">0</span></span></span></span>,&nbsp;
+      v<sub>2</sub> = <span class="m"><span class="mt"><span class="r"><span class="c">0</span></span><span class="r"><span class="c">1</span></span><span class="r"><span class="c">1</span></span></span></span>.</p>
+    <ul class="parts">
+      <li><span>(a) Show that ⟨·, ·⟩ is an inner product on ℝ<sup>3</sup>.</span><span>[2 M]</span></li>
+      <li><span>(b) Are v<sub>1</sub>, v<sub>2</sub> orthogonal (i) under the dot product, (ii) under ⟨·, ·⟩?</span><span>[1 M]</span></li>
+      <li><span>(c) Construct an orthonormal pair from v<sub>1</sub>, v<sub>2</sub> with Gram–Schmidt under ⟨·, ·⟩.</span><span>[3 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="4">
+    <div class="qh"><h2>Q.4 · Convex loss and momentum updates</h2><span class="meta">6 marks · finish by <b>1:24</b></span></div>
+    <p>Fit ŷ = w<sub>0</sub> + w<sub>1</sub>x to (1, 1) and (2, 3) with J = ½ Σ (ŷ<sub>i</sub> − y<sub>i</sub>)<sup>2</sup>.</p>
+    <ul class="parts">
+      <li><span>(a) Write J, its gradient, and the Hessian; show J is convex.</span><span>[2 M]</span></li>
+      <li><span>(b) From (0, 0) do two momentum iterations with η = 0.05, β = 0.5, v<sub>0</sub> = 0 (v<sub>t+1</sub> = βv<sub>t</sub> − η∇J, w<sub>t+1</sub> = w<sub>t</sub> + v<sub>t+1</sub>).</span><span>[3 M]</span></li>
+      <li><span>(c) Find the exact minimiser.</span><span>[1 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="5">
+    <div class="qh"><h2>Q.5 · PCA: scores and explained variance</h2><span class="meta">6 marks · finish by <b>1:45</b></span></div>
+    <p>Four observations of two features are (2, 0), (0, 2), (3, 3), (−1, −1). Use S = <sup>1</sup>⁄<sub>N</sub> X<sub>c</sub><sup>T</sup>X<sub>c</sub>.</p>
+    <ul class="parts">
+      <li><span>(a) Find the mean vector and the centred data matrix X<sub>c</sub>.</span><span>[1 M]</span></li>
+      <li><span>(b) Compute the covariance matrix S.</span><span>[1 M]</span></li>
+      <li><span>(c) Find the eigenvalues and unit eigenvectors of S.</span><span>[2 M]</span></li>
+      <li><span>(d) Give the first principal component, the 1-D scores z<sub>n</sub> of all points, and the fraction of variance it explains.</span><span>[2 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="6">
+    <div class="qh"><h2>Q.6 · Hard-margin SVM: verify and use</h2><span class="meta">5 marks · finish by <b>2:03</b></span></div>
+    <p>Training data: (2, 2)<sup>+</sup>, (4, 3)<sup>+</sup>, (0, 0)<sup>−</sup>, (−1, 0)<sup>−</sup>. A solver returns w = (½, ½), b = −1.</p>
+    <ul class="parts">
+      <li><span>(a) Write the primal problem with its four constraints.</span><span>[1 M]</span></li>
+      <li><span>(b) Check all constraints, name the support vectors, and find the multipliers α<sub>i</sub> from KKT.</span><span>[2 M]</span></li>
+      <li><span>(c) Find the margin 1/‖w‖.</span><span>[1 M]</span></li>
+      <li><span>(d) Classify (3, 0) and (1, 0.5).</span><span>[1 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="7">
+    <div class="qh"><h2>Q.7 · Kernel SVM on a line</h2><span class="meta">5 marks · finish by <b>2:20</b></span></div>
+    <p>One-dimensional data x = −2 (+1), x = 0 (−1), x = 2 (+1); kernel K(x, z) = (xz + 1)<sup>2</sup>.</p>
+    <ul class="parts">
+      <li><span>(a) Compute the kernel matrix.</span><span>[1 M]</span></li>
+      <li><span>(b) Taking α<sub>1</sub> = α<sub>3</sub> = a, use Σ α<sub>i</sub>y<sub>i</sub> = 0 and y<sub>i</sub>f(x<sub>i</sub>) = 1 at all three points to find a, α<sub>2</sub> and b.</span><span>[2 M]</span></li>
+      <li><span>(c) Show f(x) = ½x<sup>2</sup> − 1 and give the decision thresholds.</span><span>[1 M]</span></li>
+      <li><span>(d) Classify x = 1 and x = −3.</span><span>[1 M]</span></li>
+    </ul>
+  </section>
+
+  <p class="end">2:20 – 2:30 · check your answers. End of paper.</p>
+</main>
+
+<div class="banner" id="banner"><div><h3>⏰ Time is up</h3><p>Pens down. Send your answers to Claude for marking.</p><button class="primary" id="silence">Stop the bell</button></div></div>
+
+<script>
+const TOTAL = 150 * 60;                       // 2 h 30 min
+const ENDS = [21, 42, 63, 84, 105, 123, 140]; // minute each question should be finished by
+const $ = (id) => document.getElementById(id);
+let left = TOTAL, endAt = null, tick = null, warned = false, ringing = null, ctx = null, wake = null;
+
+const fmt = (s) => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
+
+function audio() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+function strike(t0, freq, gain = 0.6, dur = 2.6) {
+  const c = audio();
+  [[1, 1], [2.0, 0.5], [2.76, 0.35], [5.4, 0.18]].forEach(([mul, g]) => {  // bell-like partials
+    const o = c.createOscillator(), v = c.createGain();
+    o.type = 'sine'; o.frequency.value = freq * mul;
+    v.gain.setValueAtTime(0.0001, t0);
+    v.gain.exponentialRampToValueAtTime(gain * g, t0 + 0.01);
+    v.gain.exponentialRampToValueAtTime(0.0001, t0 + dur / mul ** 0.3);
+    o.connect(v).connect(c.destination); o.start(t0); o.stop(t0 + dur);
+  });
+}
+function bell(times = 3) { const c = audio(); for (let i = 0; i < times; i++) { strike(c.currentTime + i * 1.1, 880); strike(c.currentTime + i * 1.1 + 0.02, 660, 0.35); } }
+function chime() { const c = audio(); strike(c.currentTime, 1046, 0.35, 1.6); strike(c.currentTime + 0.35, 1318, 0.3, 1.6); }
+
+function render() {
+  const el = $('clock'); el.textContent = fmt(left);
+  el.classList.toggle('warn', left <= 600 && left > 0);
+  document.title = `${fmt(left)} · MFML mock`;
+  const used = (TOTAL - left) / 60;
+  $('prog').style.width = `${(TOTAL - left) / TOTAL * 100}%`;
+  let q = ENDS.findIndex((e) => used < e) + 1;
+  document.querySelectorAll('.q').forEach((s) => s.classList.toggle('active', endAt !== null || left < TOTAL ? +s.dataset.q === q : false));
+  if (left > 0 && left < TOTAL) $('now').innerHTML = q ? `You should be on <b>Q.${q}</b> · finish it by <b>${fmt(ENDS[q - 1] * 60).slice(0, -3)}</b> elapsed` : `<b>Checking time</b>: re-read your answers`;
+}
+function loop() {
+  left = (endAt - Date.now()) / 1000;
+  if (!warned && left <= 600) { warned = true; chime(); }
+  if (left <= 0) { left = 0; finish(); }
+  render();
+}
+async function keepAwake() { try { wake = await navigator.wakeLock?.request('screen'); } catch (e) {} }
+function start() {
+  audio();                                   // unlocks sound (needs this click)
+  endAt = Date.now() + left * 1000; tick = setInterval(loop, 250);
+  $('start').disabled = true; $('pause').disabled = false; keepAwake(); loop();
+}
+function pause() {
+  clearInterval(tick); tick = null; left = (endAt - Date.now()) / 1000; endAt = null;
+  $('start').disabled = false; $('start').textContent = '▶ Resume'; $('pause').disabled = true;
+  $('now').innerHTML = '<b>Paused</b>'; wake?.release?.();
+}
+function finish() {
+  clearInterval(tick); tick = null; endAt = null;
+  $('clock').classList.add('done'); $('start').disabled = true; $('pause').disabled = true;
+  $('now').innerHTML = '<b>Time is up</b>'; $('banner').classList.add('show');
+  bell(3); ringing = setInterval(() => bell(3), 5000);   // keeps ringing until you stop it
+}
+function silence() { clearInterval(ringing); ringing = null; $('banner').classList.remove('show'); }
+function reset() {
+  if (tick && !confirm('Reset the timer?')) return;
+  clearInterval(tick); tick = null; silence(); left = TOTAL; endAt = null; warned = false;
+  $('clock').classList.remove('done'); $('start').disabled = false; $('start').textContent = '▶ Start'; $('pause').disabled = true;
+  $('now').innerHTML = 'Press <b>Start</b> when you are ready.'; render(); wake?.release?.();
+}
+$('start').onclick = start; $('pause').onclick = pause; $('reset').onclick = reset; $('silence').onclick = silence;
+$('test').onclick = () => bell(1);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tick) keepAwake(); });
+window.addEventListener('beforeunload', (e) => { if (tick) { e.preventDefault(); e.returnValue = ''; } });
+render();
+</script>
+</body>
+</html>

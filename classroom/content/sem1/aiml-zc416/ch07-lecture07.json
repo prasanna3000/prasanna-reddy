@@ -1,0 +1,90 @@
+{
+  "id": "ch07",
+  "title": "Backpropagation & Automatic Differentiation",
+  "subtitle": "Lecture 7 · chain rule, computation graph, backpropagation",
+  "lesson": [
+    {
+      "title": "Saurabh sir's formulas and where this comes in papers",
+      "lead": "Read this, then do the worked problems.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "This page so far",
+          "color": "blue",
+          "text": "Saurabh sir's Solved Practice Set problems for this lecture, fully worked. The lecture board itself is still to come; use the slides for theory."
+        },
+        {
+          "type": "h",
+          "text": "Formulas you need (Saurabh sir's list)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "σ′(z) = σ(z)(1 − σ(z)).",
+            "∂L/∂wᵢ = (∂L/∂ŷ) · σ′(z) · xᵢ.",
+            "Forward pass: store z and ŷ. Backward pass: multiply local derivatives from the loss back to each weight."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The same topic in past papers"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[Sep 2025 Q3: chain rule (part of 6 marks)](#/sem1/aiml-zc416/p-es-reg-2025/worked/3)",
+            "[Sep 2024 Q4: computation graph and backpropagation (10 marks)](#/sem1/aiml-zc416/p-es-reg-2024/worked/4)"
+          ]
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Backprop · Sourabh P25: chain rule through a sigmoid neuron",
+      "tags": [
+        "Sourabh sir",
+        "P25"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A single neuron computes z = w₁x₁ + w₂x₂ + b, ŷ = σ(z) and the loss L = ½(ŷ − t)². Take x = (1, 2), t = 1, w₁ = 0.5, w₂ = −0.25, b = 0.\n\n(a) Forward pass: compute z, ŷ and L.\n(b) Backward pass: compute ∂L/∂ŷ, ∂L/∂z, ∂L/∂w₁, ∂L/∂w₂, ∂L/∂b.\n(c) Do one gradient-descent update with η = 0.4.\n(d) Compute the new prediction ŷ and say whether the loss went down.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 25)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Reverse-mode chain rule: local derivatives multiplied backwards along the graph."
+        },
+        {
+          "label": "Plan",
+          "text": "Store z and ŷ in the forward pass; in the backward pass compute δ = ∂L/∂ŷ · σ′(z) once, then reuse it for every weight: ∂L/∂wᵢ = δ·xᵢ, ∂L/∂b = δ."
+        },
+        {
+          "label": "STEP 1 · (a) Forward",
+          "text": "z = 0.5(1) − 0.25(2) + 0 = **0**\nŷ = σ(0) = **0.5**\nL = ½(0.5 − 1)² = **0.125**"
+        },
+        {
+          "label": "STEP 2 · (b) Backward",
+          "text": "∂L/∂ŷ = ŷ − t = **−0.5**\nσ′(0) = 0.5(1 − 0.5) = 0.25 ⇒ ∂L/∂z = −0.5 × 0.25 = **−0.125**\n∂L/∂w₁ = −0.125 × x₁ = −0.125(1) = **−0.125**\n∂L/∂w₂ = −0.125 × x₂ = −0.125(2) = **−0.25**\n∂L/∂b = **−0.125**"
+        },
+        {
+          "label": "STEP 3 · (c) Update",
+          "text": "w ← w − η∇:\nw₁ = 0.5 − 0.4(−0.125) = **0.55**\nw₂ = −0.25 − 0.4(−0.25) = **−0.15**\nb = 0 − 0.4(−0.125) = **0.05**"
+        },
+        {
+          "label": "STEP 4 · (d) New prediction",
+          "text": "z = 0.55 + 2(−0.15) + 0.05 = 0.3 ⇒ ŷ = σ(0.3) = **0.5744**\nL = ½(0.5744 − 1)² = 0.0905 < 0.125 ⇒ **yes, the loss went down** ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the factor σ′(z).\n• Using t − ŷ (wrong sign) for ∂L/∂ŷ."
+        }
+      ],
+      "answer": "z = 0, ŷ = 0.5, L = 0.125; gradients −0.5, −0.125, −0.125, −0.25, −0.125; w = (0.55, −0.15), b = 0.05; new ŷ = 0.5744, L = 0.0905 (down).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; chain rule came in Sep 2025 Q3"
+    }
+  ]
+}

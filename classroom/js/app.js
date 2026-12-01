@@ -274,6 +274,15 @@
   }
 
   /* optional course.target = { score, outOf, text, points: [..] }: the big "aim for" card on the course page */
+  /* Optional course.mocks: [{ title, blurb, href }]: standalone timed-mock pages (opened in a new tab). */
+  function mocksHTML(list) {
+    if (!Array.isArray(list) || !list.length) return '';
+    return `<div class="mock-row">${list.map((m) => `<a class="mock-card" href="${esc(m.href)}" target="_blank" rel="noopener">
+      <span class="mock-icon" aria-hidden="true">⏱️</span>
+      <span class="mock-text"><b>${esc(m.title)}</b><span>${md(m.blurb || '')}</span></span>
+      <span class="mock-go">Open ↗</span></a>`).join('')}</div>`;
+  }
+
   function targetHTML(t) {
     if (!t) return '';
     return `<section class="target-card" aria-label="Target score">
@@ -355,20 +364,56 @@
     })));
   }
 
-  /* optional course.weightage = { title, intro, tables: [{ title, head, rows, note }], footnote } */
+  /* Optional table.chart draws the table as a chart; the table itself then folds into "Show the numbers".
+       { type: 'bars', series: [{ name, color }], max, rows: [{ label, values: [..], note }] }  grouped horizontal bars
+       { type: 'split', series: [{ name, color }, { name, color }], rows: [{ label, values: [a, b] }] }  100% split bars */
+  function chartHTML(c) {
+    const fmt = (v) => (Math.round(v * 10) / 10).toString();
+    /* { type: 'lists', groups: [{ name, color, items: [..] }] }: side-by-side cards of short lists */
+    if (c.type === 'lists') {
+      return `<div class="wc-lists">${c.groups.map((g) => `<div class="wc-list" style="--t:${esc(g.color)}"><h4>${md(g.name)} <span>${g.items.length}</span></h4><ul>${g.items.map((x) => `<li>${md(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+    }
+    /* { type: 'coverage', series: [{ name, color }], groups: [{ name, rows: [{ label, has: [0|1, ..] }] }] }: who covers what */
+    if (c.type === 'coverage') {
+      const n = c.series.length;
+      const only = (h) => (h.filter(Boolean).length === 1 ? c.series[h.findIndex(Boolean)] : null);
+      return `<div class="wc-cov" style="--n:${n}"><div class="wc-cov-head"><span></span>${c.series.map((s) => `<span><i style="background:${esc(s.color)}"></i>${md(s.name)}</span>`).join('')}</div>
+        ${c.groups.map((g) => `<div class="wc-cov-group">${md(g.name)}</div>${g.rows.map((r) => { const o = only(r.has); return `<div class="wc-cov-row${o ? ' is-only' : ''}"><span class="wc-cov-label">${md(r.label)}${o ? ` <em style="--t:${esc(o.color)}">only ${md(o.name)}</em>` : ''}</span>${r.has.map((h, k) => `<span class="wc-dot${h ? ' on' : ''}" style="--t:${esc(c.series[k].color)}" title="${esc(`${r.label} · ${c.series[k].name}: ${h ? 'yes' : 'no'}`)}"></span>`).join('')}</div>`; }).join('')}`).join('')}</div>`;
+    }
+    const legend = c.series.length > 1 ? `<div class="wc-legend">${c.series.map((s) => `<span><i style="background:${esc(s.color)}"></i>${md(s.name)}</span>`).join('')}</div>` : '';
+    if (c.type === 'split') {
+      return `<div class="wc wc-split">${legend}${c.rows.map((r) => {
+        const tot = r.values.reduce((a, b) => a + b, 0) || 1;
+        return `<div class="wc-row"><div class="wc-label">${md(r.label)}</div><div class="wc-track">${r.values.map((v, k) => {
+          const pct = Math.round(v / tot * 1000) / 10;
+          return `<span class="wc-seg" style="width:${pct}%;background:${esc(c.series[k].color)}" title="${esc(`${r.label.replace(/\*/g, '')} · ${c.series[k].name}: ${fmt(v)} marks (${pct}%)`)}">${pct >= 12 ? `${fmt(v)} · ${Math.round(pct)}%` : ''}</span>`;
+        }).join('')}</div></div>`;
+      }).join('')}</div>`;
+    }
+    const max = c.max || Math.max(...c.rows.flatMap((r) => r.values));
+    return `<div class="wc wc-bars">${legend}${c.rows.map((r) => `<div class="wc-row"><div class="wc-label">${md(r.label)}${r.note ? `<small>${md(r.note)}</small>` : ''}</div><div class="wc-set">${r.values.map((v, k) => `
+      <div class="wc-bar" title="${esc(`${r.label.replace(/\*/g, '')} · ${c.series[k].name}: ${fmt(v)}${c.unit ? ' ' + c.unit : ''}`)}"><span class="wc-fill" style="width:${max ? Math.max(v > 0 ? 1.5 : 0, v / max * 100) : 0}%;background:${esc(c.series[k].color)}"></span><span class="wc-val">${fmt(v)}</span></div>`).join('')}</div></div>`).join('')}</div>`;
+  }
+
+  /* optional course.weightage = { title, intro, tables: [{ title, head, rows, note, chart }], footnote } */
   function weightageHTML(w, courseId) {
     if (!w || !Array.isArray(w.tables)) return '';
-    const table = (t) => `<div class="wt-block">
+    const grid = (t) => `<div class="md-table-wrap"><table class="md-table wt-table"><thead><tr>${t.head.map((h, k) => `<th${k < (t.leftCols || 1) ? ' class="wt-left"' : ''}>${md(h)}</th>`).join('')}</tr></thead>
+      <tbody>${t.rows.map((r) => `<tr>${r.map((c, k) => `<td${k < (t.leftCols || 1) ? ' class="wt-left"' : ''}>${md(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const table = (t) => `<div class="wt-block${t.chart ? ' wt-panel' : ''}">
       ${t.title ? `<h3 class="wt-sub">${md(t.title)}</h3>` : ''}
-      <div class="md-table-wrap"><table class="md-table wt-table"><thead><tr>${t.head.map((h, k) => `<th${k < (t.leftCols || 1) ? ' class="wt-left"' : ''}>${md(h)}</th>`).join('')}</tr></thead>
-      <tbody>${t.rows.map((r) => `<tr>${r.map((c, k) => `<td${k < (t.leftCols || 1) ? ' class="wt-left"' : ''}>${md(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      ${t.note ? `<p class="wt-note">${md(t.note)}</p>` : ''}</div>`;
+      ${t.chart ? `${chartHTML(t.chart)}${t.chart.caption ? `<p class="wt-note">${md(t.chart.caption)}</p>` : ''}<details class="wt-more"><summary>Show the numbers</summary>${grid(t)}${t.note ? `<p class="wt-note">${md(t.note)}</p>` : ''}</details>`
+        : t.collapsed ? `<details class="wt-more"><summary>${md(t.collapsed === true ? 'Show the table' : t.collapsed)}</summary>${grid(t)}${t.note ? `<p class="wt-note">${md(t.note)}</p>` : ''}</details>`
+        : `${grid(t)}${t.note ? `<p class="wt-note">${md(t.note)}</p>` : ''}`}</div>`;
     /* collapsible and minimised by default; opening it is remembered per course */
     /* minimised unless the course sets weightage.open, or you opened/closed it before */
     const opened = (store.get('classroom.wtOpen', {}) || {})[courseId] ?? !!w.open;
     return `<details class="weightage" data-course="${esc(courseId)}"${opened ? ' open' : ''}>
       <summary><h2 class="wt-title">${esc(w.title || 'Where the marks are')}</h2><span class="wt-toggle btn small-btn" aria-hidden="true"></span></summary>
-      ${w.intro ? `<p class="wt-intro">${md(w.intro)}</p>` : ''}${w.tables.map(table).join('')}
+      ${w.intro ? `<p class="wt-intro">${md(w.intro)}</p>` : ''}
+      ${Array.isArray(w.tiles) ? `<div class="wt-tiles">${w.tiles.map((x) => `<div class="wt-tile"${x.color ? ` style="--t:${esc(x.color)}"` : ''}><b>${md(x.big)}</b><span>${md(x.label)}</span></div>`).join('')}</div>` : ''}
+      ${w.tables.filter((t) => !t.more).map(table).join('')}
+      ${w.tables.some((t) => t.more) ? `<details class="wt-moregroup"><summary>${md(w.moreLabel || 'More detail')}</summary>${w.tables.filter((t) => t.more).map(table).join('')}</details>` : ''}
       ${w.footnote ? `<p class="wt-note">${md(w.footnote)}</p>` : ''}</details>`;
   }
 
@@ -428,6 +473,7 @@
         </div>
       </section>
       ${targetHTML(course.target)}
+      ${mocksHTML(course.mocks)}
       ${weightageHTML(course.weightage, course.id)}
       ${course.description ? `<div class="info-card">${md(course.description)}</div>` : ''}
       ${groups.map((g) => `
@@ -749,10 +795,11 @@
         <span class="pb-note">A question with parts from both halves shows under both.</span></div>` : ''}
       <div class="notebooks${mustOnly ? ' must-only' : ''}">
       ${idx.map((i) => [ch.worked[i], i]).map(([w, i]) => `
-        <article class="notebook${w.revisit ? ' nb-revisit' : ''}${w.priority === 'optional' ? ' nb-optional' : ''}" data-i="${i}" data-phase="${phases[i]}"${visible(i) ? '' : ' hidden'}>
-          <header><span class="nb-num">Problem ${i + 1}</span>${prioHTML(w)}${phases[i] ? `<span class="tag tag-phase ph-${phases[i]}" title="${PHASE_TAG[phases[i]][1]}">${PHASE_TAG[phases[i]][0]}</span>` : ''}${timeHTML(w, ctx.course)}${w.revisit ? '<span class="tag tag-revisit">↻ Revisit</span>' : ''}${done.includes(i) ? '<span class="tick">✓ done</span>' : ''}
+        <article class="notebook${w.revisit ? ' nb-revisit' : ''}${w.sirPick ? ' nb-sirpick' : ''}${w.priority === 'optional' ? ' nb-optional' : ''}" data-i="${i}" data-phase="${phases[i]}"${visible(i) ? '' : ' hidden'}>
+          <header><span class="nb-num">Problem ${i + 1}</span>${prioHTML(w)}${phases[i] ? `<span class="tag tag-phase ph-${phases[i]}" title="${PHASE_TAG[phases[i]][1]}">${PHASE_TAG[phases[i]][0]}</span>` : ''}${timeHTML(w, ctx.course)}${w.revisit ? '<span class="tag tag-revisit">↻ Revisit</span>' : ''}${w.sirPick ? '<span class="tag tag-sirpick" title="Saurabh sir asked the class to solve this">👨‍🏫 Sir\'s pick</span>' : ''}${done.includes(i) ? '<span class="tick">✓ done</span>' : ''}
             ${(w.tags || []).filter((t) => !isPhaseTag(t)).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</header>
           <h3>${md(w.title)}</h3>
+          ${w.sirPick ? `<p class="sirpick-note"><b>Sir's pick:</b> ${md(typeof w.sirPick === 'string' ? w.sirPick : 'Saurabh sir asked the class to solve this one.')}</p>` : ''}
           ${w.revisit?.note ? `<p class="revisit-note"><b>Revisit:</b> ${md(w.revisit.note)}</p>` : ''}
           <div class="nb-problem">${renderBlocks(w.problem, widgets)}</div>
           ${w.methods ? `<div class="nb-mtabs" role="tablist">${w.methods.map((m, k) => `<button class="nb-mtab${k === 0 ? ' on' : ''}" role="tab" aria-selected="${k === 0}" data-act="method" data-k="${k}" type="button">${md(m.name)}</button>`).join('')}</div>` : ''}

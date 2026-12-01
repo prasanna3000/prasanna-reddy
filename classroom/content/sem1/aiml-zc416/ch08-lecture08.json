@@ -1,0 +1,217 @@
+{
+  "id": "ch08",
+  "title": "Hessian, Taylor Series & Extrema",
+  "subtitle": "Lecture 8 · stationary points, Hessian test, local vs global minimum, Taylor approximation",
+  "lesson": [
+    {
+      "title": "Saurabh sir's formulas and where this comes in papers",
+      "lead": "Read this, then do the worked problems.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "This page so far",
+          "color": "blue",
+          "text": "Saurabh sir's Solved Practice Set problems for this lecture, fully worked. The lecture board itself is still to come; use the slides for theory."
+        },
+        {
+          "type": "h",
+          "text": "Formulas you need (Saurabh sir's list)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "∇f = (∂f/∂x, ∂f/∂y); stationary point: ∇f = 0.",
+            "Hessian test at a stationary point: D = f_xx f_yy − f_xy². D > 0, f_xx > 0 ⇒ min; D > 0, f_xx < 0 ⇒ max; D < 0 ⇒ saddle; D = 0 ⇒ inconclusive.",
+            "1-D: F′(c) = 0, F″(c) > 0 ⇒ local min; F″(c) < 0 ⇒ local max.",
+            "T₂(x₀ + h) = f(x₀) + ∇f(x₀)ᵀh + ½hᵀH(x₀)h."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The same topic in past papers"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[Sep 2024 makeup Q2: cubic critical points, zone of attraction (10 marks)](#/sem1/aiml-zc416/p-es-mkp-2024/worked/2)",
+            "[Practice Paper Q4(c): Hessian test on a loss](#/sem1/aiml-zc416/p-pp/worked/4)"
+          ]
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Extrema · Sourabh P19: four stationary points",
+      "tags": [
+        "Sourabh sir",
+        "P19"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x³ − 12x + y³ − 3y.\n\n(a) Find the gradient and all stationary points of f.\n(b) Find the Hessian matrix H(x, y).\n(c) Classify every stationary point and give the value of f there.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 19)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Solving ∇f = 0 and the second-derivative (Hessian determinant) test."
+        },
+        {
+          "label": "Plan",
+          "text": "Set both partials to zero and solve them together; then fill a table with f_xx, f_yy, f_xy, D and the verdict at each point."
+        },
+        {
+          "label": "STEP 1 · (a) Stationary points",
+          "text": "∇f = (3x² − 12, 3y² − 3) = 0 ⇒ x² = 4, y² = 1 ⇒ x = ±2, y = ±1: **four points (±2, ±1)**"
+        },
+        {
+          "label": "STEP 2 · (b) Hessian",
+          "text": "H = [[6x, 0], [0, 6y]]"
+        },
+        {
+          "label": "STEP 3 · (c) Classify",
+          "text": "| point | f_xx | f_yy | f_xy | D | type | f |\n| (−2, −1) | −12 | −6 | 0 | 72 | **local max** | 18 |\n| (−2, 1) | −12 | 6 | 0 | −72 | **saddle** | 14 |\n| (2, −1) | 12 | −6 | 0 | −72 | **saddle** | −14 |\n| (2, 1) | 12 | 6 | 0 | 72 | **local min** | −18 |"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Missing the sign combinations (±) of the stationary points.\n• Classifying with f_xx alone when D < 0."
+        }
+      ],
+      "answer": "Points (±2, ±1); H = [[6x, 0], [0, 6y]]; (−2, −1) max 18, (−2, 1) saddle 14, (2, −1) saddle −14, (2, 1) min −18.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir listed maxima–minima for the pre-mid questions"
+    },
+    {
+      "title": "Extrema · Sourabh P20: stationary points of a cubic surface",
+      "tags": [
+        "Sourabh sir",
+        "P20"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x³ + y³ − 3xy.\n\n(a) Find the gradient and all stationary points of f.\n(b) Find the Hessian matrix H(x, y).\n(c) Classify every stationary point and give the value of f there.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 20)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Solving a coupled ∇f = 0 and the Hessian test."
+        },
+        {
+          "label": "Plan",
+          "text": "Solve one equation for y, substitute into the other, then classify with D = f_xx f_yy − f_xy²."
+        },
+        {
+          "label": "STEP 1 · (a) Stationary points",
+          "text": "f_x = 3x² − 3y = 0 ⇒ y = x²\nf_y = 3y² − 3x = 0 ⇒ x = y² = x⁴ ⇒ x(x³ − 1) = 0 ⇒ x = 0 or x = 1\nPoints **(0, 0) and (1, 1)**"
+        },
+        {
+          "label": "STEP 2 · (b) Hessian",
+          "text": "H = [[6x, −3], [−3, 6y]]"
+        },
+        {
+          "label": "STEP 3 · (c) Classify",
+          "text": "| point | f_xx | f_yy | f_xy | D | type | f |\n| (0, 0) | 0 | 0 | −3 | −9 | **saddle** | 0 |\n| (1, 1) | 6 | 6 | −3 | 27 | **local min** | −1 |"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Losing the root x = 0 when dividing by x.\n• Classifying with f_xx alone when D < 0."
+        }
+      ],
+      "answer": "Points (0, 0), (1, 1); H = [[6x, −3], [−3, 6y]]; (0, 0) saddle, f = 0; (1, 1) local min, f = −1.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; maxima–minima"
+    },
+    {
+      "title": "Extrema · Sourabh P21: local versus global minimum and where gradient descent lands",
+      "tags": [
+        "Sourabh sir",
+        "P21"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let F(x) = 3x⁴ − 4x³ − 12x² + 5.\n\n(a) Find all critical points of F.\n(b) Classify them with F″ and give the value of F at each.\n(c) Which is the global minimum?\n(d) Gradient descent starts at x₀ = −2 with η = 0.01. Compute x₁ and state which minimum it heads to.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 21)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Factorising F′, the 1-D second-derivative test, and why gradient descent can stop at a local minimum."
+        },
+        {
+          "label": "Plan",
+          "text": "Factor 12x out of F′; evaluate F″ at each root; the sign of F′ near x₀ tells you the downhill direction."
+        },
+        {
+          "label": "STEP 1 · (a) Critical points",
+          "text": "F′(x) = 12x³ − 12x² − 24x = 12x(x² − x − 2) = 12x(x − 2)(x + 1) = 0 ⇒ **x = −1, 0, 2**"
+        },
+        {
+          "label": "STEP 2 · (b) Classify",
+          "text": "F″(x) = 36x² − 24x − 24\n| x | F″ | type | F(x) |\n| −1 | 36 | **local min** | 0 |\n| 0 | −24 | **local max** | 5 |\n| 2 | 72 | **local min** | −27 |"
+        },
+        {
+          "label": "STEP 3 · (c) Global minimum",
+          "text": "**x = 2, F = −27** (F → ∞ as |x| → ∞, so the lower of the two minima is global)."
+        },
+        {
+          "label": "STEP 4 · (d) One GD step",
+          "text": "F′(−2) = 12(−2)(−4)(−1) = −96\nx₁ = −2 − 0.01(−96) = **−1.04**\nIt moves right into the valley around x = −1 and is stopped by the hump at x = 0: it converges to the **local minimum x = −1 (F = 0)**, not the global one."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Dropping the root x = 0 after factoring.\n• Adding ηF′ instead of subtracting it."
+        }
+      ],
+      "answer": "x = −1 (min, 0), 0 (max, 5), 2 (min, −27); global min at x = 2; x₁ = −1.04, GD ends at the local min x = −1.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as Sep 2024 makeup Q2"
+    },
+    {
+      "title": "Taylor · Sourabh P22: second-order Taylor approximation in two variables",
+      "tags": [
+        "Sourabh sir",
+        "P22"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x e^y and x₀ = (1, 0).\n\n(a) Find ∇f(x₀) and the Hessian H(x₀).\n(b) Write the second-order Taylor polynomial T₂(x₀ + h) in matrix form and expanded in h₁, h₂.\n(c) Use it to approximate f(1.1, 0.1), and give the absolute error.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 22)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The matrix form f(x₀) + ∇fᵀh + ½hᵀHh and evaluating it."
+        },
+        {
+          "label": "Plan",
+          "text": "Get f, ∇f, H at the point (all numbers), then plug in h = (0.1, 0.1)."
+        },
+        {
+          "label": "STEP 1 · (a) Gradient and Hessian",
+          "text": "f_x = e^y, f_y = xe^y ⇒ **∇f(1, 0) = (1, 1)**\nf_xx = 0, f_xy = e^y, f_yy = xe^y ⇒ **H(1, 0) = [[0, 1], [1, 1]]**\nf(1, 0) = 1"
+        },
+        {
+          "label": "STEP 2 · (b) T₂",
+          "text": "T₂ = 1 + [1 1][[h₁], [h₂]] + ½[h₁ h₂][[0, 1], [1, 1]][[h₁], [h₂]]\n= **1 + h₁ + h₂ + h₁h₂ + ½h₂²**\n(The cross term appears twice in hᵀHh: ½(2h₁h₂) = h₁h₂.)"
+        },
+        {
+          "label": "STEP 3 · (c) Approximate f(1.1, 0.1)",
+          "text": "h = (0.1, 0.1): T₂ = 1 + 0.1 + 0.1 + 0.01 + 0.005 = **1.215**\nExact: 1.1e^{0.1} = 1.21569 ⇒ error ≈ **0.00069**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the ½ in front of the quadratic term.\n• Counting the cross term once instead of twice (2f_xy h₁h₂)."
+        }
+      ],
+      "answer": "∇f = (1, 1), H = [[0, 1], [1, 1]]; T₂ = 1 + h₁ + h₂ + h₁h₂ + ½h₂²; 1.215, error ≈ 0.00069.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir listed Taylor series for the pre-mid questions"
+    }
+  ]
+}

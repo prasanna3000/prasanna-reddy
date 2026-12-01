@@ -1,0 +1,95 @@
+{
+  "id": "ch04",
+  "title": "Determinant, Eigenvalues & Cholesky",
+  "subtitle": "Lecture 4 · determinant, eigenvalues, Cholesky factorisation",
+  "lesson": [
+    {
+      "title": "Saurabh sir's formulas and where this comes in papers",
+      "lead": "Read this, then do the worked problems.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "This page so far",
+          "color": "blue",
+          "text": "Saurabh sir's Solved Practice Set problems for this lecture, fully worked. The lecture board itself is still to come; use the slides for theory."
+        },
+        {
+          "type": "h",
+          "text": "Formulas you need (Saurabh sir's list)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "l_jj = √(a_jj − Σ_{k<j} l_jk²),   l_ij = (a_ij − Σ_{k<j} l_ik l_jk)/l_jj (i > j).",
+            "det A = (Π l_jj)².",
+            "Solve Ax = b with A = LLᵀ: forward Ly = b, then back Lᵀx = y."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The same topic in past papers"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[Mar 2026 Q1: triangular matrix, eigenvalues, eigenspace (7 marks)](#/sem1/aiml-zc416/p-es-mkp-2026/worked/1)",
+            "[Practice Paper Q1: eigen-structure of a symmetric matrix (6 marks)](#/sem1/aiml-zc416/p-pp/worked/1)",
+            "Eigenvalues and SVD are on the [Lecture 5 page](#/sem1/aiml-zc416/ch05/lesson)."
+          ]
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Cholesky · Sourabh P18: Cholesky factorisation and solving with it",
+      "tags": [
+        "Sourabh sir",
+        "P18"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let A = [[4, 2, 2], [2, 5, 3], [2, 3, 6]] and b = [[4], [0], [5]].\n\n(a) Find the lower-triangular L with positive diagonal such that A = LLᵀ.\n(b) Solve Ax = b by forward substitution Ly = b and back substitution Lᵀx = y.\n(c) Find det(A) from L.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 18)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Entry-by-entry Cholesky recurrence and using a triangular factorisation to solve a system."
+        },
+        {
+          "label": "Plan",
+          "text": "Fill L column by column: diagonal l_jj = √(a_jj − Σ l_jk²), below it l_ij = (a_ij − Σ l_ik l_jk)/l_jj."
+        },
+        {
+          "label": "STEP 1 · (a) Column 1",
+          "text": "l₁₁ = √4 = 2, l₂₁ = 2/2 = 1, l₃₁ = 2/2 = 1"
+        },
+        {
+          "label": "STEP 2 · (a) Columns 2 and 3",
+          "text": "l₂₂ = √(5 − 1²) = 2, l₃₂ = (3 − 1·1)/2 = 1\nl₃₃ = √(6 − 1² − 1²) = 2\n\nL = **[[2, 0, 0], [1, 2, 0], [1, 1, 2]]**   (*check:* LLᵀ = A ✓)"
+        },
+        {
+          "label": "STEP 3 · (b) Forward: Ly = b",
+          "text": "y₁ = 4/2 = 2\ny₂ = (0 − 1·2)/2 = −1\ny₃ = (5 − 1·2 − 1·(−1))/2 = 2\n**y = (2, −1, 2)**"
+        },
+        {
+          "label": "STEP 4 · (b) Back: Lᵀx = y",
+          "text": "Lᵀ = [[2, 1, 1], [0, 2, 1], [0, 0, 2]]\nx₃ = 2/2 = 1\nx₂ = (−1 − 1·1)/2 = −1\nx₁ = (2 − 1·(−1) − 1·1)/2 = 1\n**x = (1, −1, 1)**   *check:* A(1, −1, 1)ᵀ = (4, 0, 5) ✓"
+        },
+        {
+          "label": "STEP 5 · (c) Determinant",
+          "text": "det(A) = det(L)² = (2·2·2)² = **64**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting to subtract the earlier squares in l₃₃.\n• Using L instead of Lᵀ in the back-substitution."
+        }
+      ],
+      "answer": "L = [[2, 0, 0], [1, 2, 0], [1, 1, 2]]; y = (2, −1, 2), x = (1, −1, 1); det A = 64.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; Cholesky is in the Lecture 4 title and the handout"
+    }
+  ]
+}
