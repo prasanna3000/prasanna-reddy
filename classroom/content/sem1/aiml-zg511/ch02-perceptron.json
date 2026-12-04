@@ -73,7 +73,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "z = Σᵢ wᵢxᵢ + b          ŷ = f(z)"
+          "text": "z = Σᵢ wᵢxᵢ + b          ŷ = f(z)",
+          "caption": "📄 M2 slides 11–12"
         },
         {
           "type": "list",
@@ -149,7 +150,7 @@
         {
           "type": "formula",
           "text": "h = w₀ + w₁x₁ + … + wₙxₙ = wᵀx̃        ŷ = 1 if h ≥ 0, else 0",
-          "caption": "x̃ = [1, x₁, …, xₙ]: the leading 1 multiplies the bias w₀"
+          "caption": "📄 M2 slide 34 writes h = w₀x₀ + w₁x₁ with x₀ = 1 and ŷ = 1 if h ≥ 0, 0 if h < 0 (the gate slides 27–39 use this). ⚠️ Slide 23 writes the output as +1 / −1 instead: ŷ = 1 if Σwᵢxᵢ + b ≥ 0, −1 otherwise."
         },
         {
           "type": "p",
@@ -230,7 +231,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "wᵢ ← wᵢ + η (t − ŷ) xᵢ          b ← b + η (t − ŷ)"
+          "text": "ŷ = sign(Σᵢ wᵢxᵢ + b);   if ŷ ≠ t:   wᵢ_new = wᵢ_old + η(t − ŷ)xᵢ,   b_new = b_old + η(t − ŷ)",
+          "caption": "📄 M2 slide 33 · update only when the prediction is wrong; η = 0.1 on the slide"
         },
         {
           "type": "steps",
@@ -770,27 +772,33 @@
   "formulas": [
     {
       "name": "Artificial neuron",
-      "formula": "z = Σᵢ wᵢxᵢ + b,   ŷ = f(z)"
+      "formula": "z = Σᵢ wᵢxᵢ + b,   ŷ = f(z)",
+      "note": "📄 M2 slide 12 (eqs. 1–2)"
     },
     {
       "name": "Perceptron (0/1)",
-      "formula": "ŷ = 1 if w₀ + Σwᵢxᵢ ≥ 0, else 0"
+      "formula": "h = w₀x₀ + w₁x₁ + … (x₀ = 1);  ŷ = 1 if h ≥ 0, 0 if h < 0",
+      "note": "📄 M2 slide 34 · ⚠️ slide 23 writes the output as +1 / −1"
     },
     {
       "name": "Learning rule",
-      "formula": "wᵢ ← wᵢ + η(t − ŷ)xᵢ,   b ← b + η(t − ŷ)"
+      "formula": "if ŷ ≠ t:  wᵢ ← wᵢ + η(t − ŷ)xᵢ,  b ← b + η(t − ŷ)",
+      "note": "📄 M2 slide 33"
     },
     {
       "name": "Decision boundary",
-      "formula": "w₀ + w₁x₁ + w₂x₂ = 0  (a line)"
+      "formula": "w₀ + w₁x₁ + w₂x₂ = 0  (a line)",
+      "note": "the separating line drawn on 📄 M2 slides 28, 31"
     },
     {
       "name": "AND / OR weights",
-      "formula": "AND: (−1, 0.75, 0.75)  ·  OR: (−1, 2, 2)"
+      "formula": "AND: (−1, 0.75, 0.75)  ·  OR: (−1, 2, 2)",
+      "note": "📄 M2 slide 27 (AND), slide 30 (OR)"
     },
     {
       "name": "Brain numbers",
-      "formula": "10¹⁰ neurons · 10⁴–10⁵ connections · 1 ms switching · 1 s recognition"
+      "formula": "10¹⁰ neurons · 10⁴–10⁵ connections · 1 ms switching · 1 s recognition",
+      "note": "📄 M2 slide 6"
     }
   ]
 }

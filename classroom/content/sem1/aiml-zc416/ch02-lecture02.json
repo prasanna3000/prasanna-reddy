@@ -57,37 +57,32 @@
       ],
       "steps": [
         {
-          "label": "What is tested",
-          "text": "Outer products, RREF, reading a null-space basis from free variables, and coordinates in a basis."
+          "label": "STEP 1 · (a) Answer: A and its rank",
+          "text": "A = pqᵀ = [[2, 6, −4, 2], [−1, −3, 2, −1], [1, 3, −2, 1], [3, 9, −6, 3]]\nEvery row is a multiple of qᵀ ⇒ **rank(A) = 1**"
         },
         {
-          "label": "Plan",
-          "text": "Every row of pqᵀ is a multiple of qᵀ, so there is one pivot. Divide the first row by p₁ and clear the rest. Each free variable gives one basis vector; the coordinates of w are simply its free-variable entries."
+          "label": "STEP 2 · (b) Answer: RREF",
+          "text": "R₁ → R₁/2, R₂ + R₁, R₃ − R₁, R₄ − 3R₁: **[[1, 3, −2, 1], 0, 0, 0]**"
         },
         {
-          "label": "STEP 1 · (a) A and its rank",
-          "text": "Row i of A = pᵢ · qᵀ:\nA = [[2, 6, −4, 2], [−1, −3, 2, −1], [1, 3, −2, 1], [3, 9, −6, 3]]\nEvery row is a multiple of qᵀ = [1, 3, −2, 1] ⇒ **rank(A) = 1**."
+          "label": "STEP 3 · Solve Ax = 0",
+          "text": "Pivot x₁; free x₂ = r, x₃ = s, x₄ = t ⇒ x₁ = −3r + 2s − t"
         },
         {
-          "label": "STEP 2 · (b) RREF",
-          "text": "R₁ → ½R₁, R₂ → R₂ + R₁, R₃ → R₃ − R₁, R₄ → R₄ − 3R₁:\nRREF = **[[1, 3, −2, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]**"
+          "label": "STEP 4 · (c) Answer: null-space basis",
+          "text": "**{(−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1)}, dim Null(A) = 3** (1 + 3 = 4 ✓)"
         },
         {
-          "label": "STEP 3 · (c) Null-space basis",
-          "text": "Pivot in column 1; free x₂, x₃, x₄. The one equation: x₁ + 3x₂ − 2x₃ + x₄ = 0 ⇒ x₁ = −3x₂ + 2x₃ − x₄.\nx = x₂[[−3], [1], [0], [0]] + x₃[[2], [0], [1], [0]] + x₄[[−1], [0], [0], [1]]\nBasis {b₁, b₂, b₃} as above; **dim Null(A) = 3** (check: 1 + 3 = 4 columns)."
-        },
-        {
-          "label": "STEP 4 · (d) w in Null(A)",
-          "text": "qᵀw = −11 + 3(2) − 2(−1) + 3 = 0, so Aw = p(qᵀw) = **0** ✓\nCoordinates = the free entries: c₁ = x₂ = 2, c₂ = x₃ = −1, c₃ = x₄ = 3 ⇒ **(2, −1, 3)**\n*Check:* 2b₁ − b₂ + 3b₃ = (−6 − 2 − 3, 2, −1, 3) = (−11, 2, −1, 3) ✓"
-        },
-        {
-          "label": "Where marks are lost",
-          "text": "• Writing the null-space vectors with the wrong sign on the pivot variable.\n• Giving the coordinates of w in the standard basis instead of the null-space basis."
+          "label": "STEP 5 · (d) Answer: w and its coordinates",
+          "text": "qᵀw = −11 + 6 + 2 + 3 = 0 ⇒ Aw = p(qᵀw) = 0 ✓\nCoordinates = free entries (x₂, x₃, x₄) of w: **(2, −1, 3)**"
         }
       ],
-      "answer": "Rank 1; RREF [[1, 3, −2, 1], 0, 0, 0]; basis (−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1), dim 3; coordinates (2, −1, 3).",
+      "answer": "rank 1; RREF [1, 3, −2, 1]; basis (−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1), dim 3; w has coordinates (2, −1, 3).",
       "priority": "must",
-      "priorityWhy": "Saurabh sir's Solved Practice Set; rank and null space come in every recent paper"
+      "priorityWhy": "Saurabh sir's Solved Practice Set; rank and null space come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Spaces · Sourabh P4: column space, rank, basis and membership",
@@ -103,37 +98,32 @@
       ],
       "steps": [
         {
-          "label": "What is tested",
-          "text": "RREF of a tall matrix, pivot columns as a basis, and testing membership through consistency of an augmented system."
+          "label": "STEP 1 · Matrix",
+          "text": "A = [v₁ v₂ v₃] = [[1, 0, 2], [2, 1, 3], [0, 1, −1], [1, −1, 3]]"
         },
         {
-          "label": "Plan",
-          "text": "Pivot columns of the RREF tell you which **original** columns form a basis; the non-pivot column of the RREF holds the weights that build v₃. For membership, augment the basis with the vector and check consistency."
+          "label": "STEP 2 · (a) Answer: RREF and rank",
+          "text": "R₂ − 2R₁, R₄ − R₁, then R₃ − R₂, R₄ + R₂: **[[1, 0, 2], [0, 1, −1], 0, 0]** ⇒ **rank(A) = 2**"
         },
         {
-          "label": "STEP 1 · (a) RREF",
-          "text": "A = [[1, 0, 2], [2, 1, 3], [0, 1, −1], [1, −1, 3]]\nR₂ → R₂ − 2R₁, R₄ → R₄ − R₁: [[1, 0, 2], [0, 1, −1], [0, 1, −1], [0, −1, 1]]\nR₃ → R₃ − R₂, R₄ → R₄ + R₂: **[[1, 0, 2], [0, 1, −1], [0, 0, 0], [0, 0, 0]]**\nPivots in columns 1 and 2 ⇒ **rank(A) = 2**."
+          "label": "STEP 3 · (b) Answer: basis and v₃",
+          "text": "Pivot columns 1, 2 ⇒ **basis {v₁, v₂}**; column 3 of RREF (2, −1) ⇒ **v₃ = 2v₁ − v₂**"
         },
         {
-          "label": "STEP 2 · (b) Basis",
-          "text": "Basis **{v₁, v₂}**, dim W = 2. Column 3 of the RREF is (2, −1, 0, 0) ⇒ **v₃ = 2v₁ − v₂**."
+          "label": "STEP 4 · (c) Answer: u",
+          "text": "[v₁ v₂ | u] → [[1, 0, 3], [0, 1, 2], 0, 0]: consistent ⇒ **u = 3v₁ + 2v₂ ∈ W**, coefficients (3, 2)"
         },
         {
-          "label": "STEP 3 · (c) u",
-          "text": "[v₁ v₂ | u] = [[1, 0, 3], [2, 1, 8], [0, 1, 2], [1, −1, 1]] → (same operations) → [[1, 0, 3], [0, 1, 2], [0, 0, 0], [0, 0, 0]]\nConsistent ⇒ **u = 3v₁ + 2v₂ ∈ W**, coefficients (3, 2)."
-        },
-        {
-          "label": "STEP 4 · (d) z",
-          "text": "[v₁ v₂ | z] = [[1, 0, 1], [2, 1, 0], [0, 1, 0], [1, −1, 0]] → [[1, 0, 1], [0, 1, −2], [0, 0, 2], [0, 0, −3]]\nA row [0 0 | nonzero] appears ⇒ inconsistent ⇒ **z ∉ W**."
-        },
-        {
-          "label": "Where marks are lost",
-          "text": "• Taking basis vectors from the RREF instead of the original columns.\n• Calling a system consistent without checking the last augmented column."
+          "label": "STEP 5 · (d) Answer: z",
+          "text": "[v₁ v₂ | z] → rows [0 0 | 2], [0 0 | −3] ⇒ inconsistent ⇒ **z ∉ W**"
         }
       ],
-      "answer": "Rank 2; basis {v₁, v₂}, v₃ = 2v₁ − v₂; u = 3v₁ + 2v₂ ∈ W; z ∉ W.",
+      "answer": "rank 2; basis {v₁, v₂}, v₃ = 2v₁ − v₂; u = 3v₁ + 2v₂; z ∉ W.",
       "priority": "must",
-      "priorityWhy": "Saurabh sir's Solved Practice Set; column space came in Sep 2025 Q1"
+      "priorityWhy": "Saurabh sir's Solved Practice Set; column space came in Sep 2025 Q1",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Spaces · Sourabh P5: basis of a span and the plane it fills",
@@ -149,37 +139,36 @@
       ],
       "steps": [
         {
-          "label": "What is tested",
-          "text": "Pivot columns as a basis, dependencies read from the RREF, and the normal vector of a plane through the origin."
+          "label": "STEP 1 · Matrix",
+          "text": "[v₁ v₂ v₃ v₄] = [[1, 0, 1, 2], [1, 1, 2, 1], [0, 1, 1, −1]]"
         },
         {
-          "label": "Plan",
-          "text": "RREF of [v₁ … v₄]; non-pivot columns of the RREF show the weights. For the plane, take the cross product of the two basis vectors."
+          "label": "STEP 2 · RREF",
+          "text": "R₂ − R₁, then R₃ − R₂: [[1, 0, 1, 2], [0, 1, 1, −1], [0, 0, 0, 0]]"
         },
         {
-          "label": "STEP 1 · (a) RREF",
-          "text": "[v₁ v₂ v₃ v₄] = [[1, 0, 1, 2], [1, 1, 2, 1], [0, 1, 1, −1]]\nR₂ → R₂ − R₁: [[1, 0, 1, 2], [0, 1, 1, −1], [0, 1, 1, −1]]\nR₃ → R₃ − R₂: **[[1, 0, 1, 2], [0, 1, 1, −1], [0, 0, 0, 0]]**\nPivots in columns 1, 2 ⇒ basis **{v₁, v₂}**, **dim U = 2** (a plane)."
+          "label": "STEP 3 · (a) Answer: basis and dimension",
+          "text": "Pivot columns 1, 2 ⇒ **basis {v₁, v₂}, dim U = 2**"
         },
         {
-          "label": "STEP 2 · (b) Dependencies",
-          "text": "Columns 3, 4 of the RREF: **v₃ = v₁ + v₂**, **v₄ = 2v₁ − v₂**."
+          "label": "STEP 4 · (b) Answer: the others",
+          "text": "Columns 3, 4 of RREF ⇒ **v₃ = v₁ + v₂, v₄ = 2v₁ − v₂**"
         },
         {
-          "label": "STEP 3 · (c) Plane equation",
-          "text": "n = v₁ × v₂ = (1·1 − 0·1, 0·0 − 1·1, 1·1 − 1·0) = **(1, −1, 1)** ⇒ U: **x − y + z = 0**"
+          "label": "STEP 5 · (c) Answer: plane equation",
+          "text": "n = v₁ × v₂ = (1, −1, 1) ⇒ **x − y + z = 0**"
         },
         {
-          "label": "STEP 4 · (d) Membership",
-          "text": "(3, 5, 2): 3 − 5 + 2 = 0 ✓ ⇒ in U. av₁ + bv₂ = (a, a + b, b) = (3, 5, 2) ⇒ **a = 3, b = 2**.\n(1, 0, 0): 1 − 0 + 0 = 1 ≠ 0 ⇒ **not in U**."
-        },
-        {
-          "label": "Where marks are lost",
-          "text": "• Claiming dim 4 because there are four vectors.\n• A sign slip in the middle component of the cross product."
+          "label": "STEP 6 · (d) Answer: membership",
+          "text": "(3, 5, 2): 3 − 5 + 2 = 0 ⇒ in U, **= 3v₁ + 2v₂**\n(1, 0, 0): 1 ≠ 0 ⇒ **not in U**"
         }
       ],
-      "answer": "Basis {v₁, v₂}, dim 2; v₃ = v₁ + v₂, v₄ = 2v₁ − v₂; x − y + z = 0; (3, 5, 2) = 3v₁ + 2v₂; (1, 0, 0) not in U.",
+      "answer": "Basis {v₁, v₂}, dim 2; v₃ = v₁ + v₂, v₄ = 2v₁ − v₂; x − y + z = 0; (3, 5, 2) = 3v₁ + 2v₂; (1, 0, 0) ∉ U.",
       "priority": "must",
-      "priorityWhy": "Saurabh sir's Solved Practice Set; basis and span come in every recent paper"
+      "priorityWhy": "Saurabh sir's Solved Practice Set; basis and span come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Spaces · Sourabh P6: independence, determinant and coordinates in ℝ⁴",
@@ -195,37 +184,36 @@
       ],
       "steps": [
         {
-          "label": "What is tested",
-          "text": "Echelon form, pivots ⇒ independence, determinant as the product of pivots, and solving for coordinates (same type as Feb 2026 Q2)."
+          "label": "STEP 1 · Matrix",
+          "text": "B = [v₁ v₂ v₃ v₄] = [[1, 2, 0, 1], [2, 5, 1, 0], [0, 1, 3, 2], [1, 0, 2, 4]]"
         },
         {
-          "label": "Plan",
-          "text": "Use only row replacements (note any swap) so that det(B) = (±1) × product of pivots. Four pivots ⇒ independent ⇒ basis. Coordinates: solve Bc = b."
+          "label": "STEP 2 · REF",
+          "text": "R₂ − 2R₁, R₄ − R₁; R₃ − R₂, R₄ + 2R₂; R₄ − 2R₃:\n**[[1, 2, 0, 1], [0, 1, 1, −2], [0, 0, 2, 4], [0, 0, 0, −9]]**"
         },
         {
-          "label": "STEP 1 · (a) Echelon form",
-          "text": "B = [[1, 2, 0, 1], [2, 5, 1, 0], [0, 1, 3, 2], [1, 0, 2, 4]]\nR₂ → R₂ − 2R₁, R₄ → R₄ − R₁: [[1, 2, 0, 1], [0, 1, 1, −2], [0, 1, 3, 2], [0, −2, 2, 3]]\nR₃ → R₃ − R₂, R₄ → R₄ + 2R₂: [[1, 2, 0, 1], [0, 1, 1, −2], [0, 0, 2, 4], [0, 0, 4, −1]]\nR₄ → R₄ − 2R₃: **[[1, 2, 0, 1], [0, 1, 1, −2], [0, 0, 2, 4], [0, 0, 0, −9]]**\nAll four columns have a pivot ⇒ Bc = 0 only for c = 0 ⇒ **independent**."
+          "label": "STEP 3 · (a) Answer: independent?",
+          "text": "4 pivots ⇒ **linearly independent**"
         },
         {
-          "label": "STEP 2 · (b) Determinant",
-          "text": "No swaps, only replacements ⇒ det(B) = product of pivots = (1)(1)(2)(−9) = **−18**"
+          "label": "STEP 4 · (b) Answer: det",
+          "text": "No swaps ⇒ det B = 1·1·2·(−9) = **−18**"
         },
         {
-          "label": "STEP 3 · (c) Rank",
-          "text": "rank(B) = **4**; the span is all of ℝ⁴, **dimension 4**."
+          "label": "STEP 5 · (c) Answer: rank and dim",
+          "text": "**rank 4, dim span = 4** (all of ℝ⁴)"
         },
         {
-          "label": "STEP 4 · (d) Coordinates",
-          "text": "Row-reduce [B | b] all the way (same replacements, then clear upwards):\n[[1, 0, 0, 0, 1], [0, 1, 0, 0, −1], [0, 0, 1, 0, 2], [0, 0, 0, 1, 0]]\n**c = (1, −1, 2, 0)**, i.e. b = v₁ − v₂ + 2v₃ + 0v₄.\n*Check:* v₁ − v₂ + 2v₃ = (1 − 2 + 0, 2 − 5 + 2, 0 − 1 + 6, 1 − 0 + 4) = (−1, −1, 5, 5) ✓"
-        },
-        {
-          "label": "Where marks are lost",
-          "text": "• Forgetting the sign change from a row swap.\n• Scaling a row (which multiplies the determinant) and not undoing it."
+          "label": "STEP 6 · (d) Answer: coordinates of b",
+          "text": "Solve Bc = b by reducing [B | b] to RREF ⇒ **c = (1, −1, 2, 0)**, i.e. b = v₁ − v₂ + 2v₃"
         }
       ],
-      "answer": "Independent; det(B) = −18; rank 4, dim 4; coordinates (1, −1, 2, 0).",
+      "answer": "Independent; det −18; rank 4, dim 4; coordinates (1, −1, 2, 0).",
       "priority": "must",
-      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as Feb 2026 Q2 (8 marks)"
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as Feb 2026 Q2 (8 marks)",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Subspace · Sir's L2 set §1 Q1: the x-axis is a subspace",
@@ -241,23 +229,23 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Apply the three subspace tests: contains 0, closed under +, closed under scalar ·."
-        },
-        {
           "label": "STEP 1 · Zero vector",
-          "text": "x = 0 gives (0, 0) ∈ W ✓"
+          "text": "x = 0 ⇒ (0, 0) ∈ W ✓"
         },
         {
-          "label": "STEP 2 · Addition",
-          "text": "u = (a, 0), v = (b, 0) ⇒ u + v = (a + b, 0): second coordinate still 0 ⇒ u + v ∈ W ✓"
+          "label": "STEP 2 · Closed under +",
+          "text": "(a, 0) + (b, 0) = (a + b, 0) ∈ W ✓"
         },
         {
-          "label": "STEP 3 · Scaling",
-          "text": "c·(a, 0) = (ca, 0) ∈ W ✓\nAll three pass ⇒ **W is a subspace**. (It is the x-axis: a line through the origin.)"
+          "label": "STEP 3 · Closed under ·",
+          "text": "c(a, 0) = (ca, 0) ∈ W ✓"
+        },
+        {
+          "label": "STEP 4 · Answer",
+          "text": "All three tests pass ⇒ **W is a subspace of ℝ²** (the x-axis)."
         }
       ],
-      "answer": "All three tests pass: W (the x-axis) is a subspace of ℝ².",
+      "answer": "Subspace (the x-axis).",
       "priority": "optional",
       "priorityWhy": "Easy warm-up from sir's Lecture 2 set"
     },
@@ -275,23 +263,23 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "The rule is linear and homogeneous, so it should pass; check the three tests."
-        },
-        {
-          "label": "STEP 1 · Zero",
+          "label": "STEP 1 · Zero vector",
           "text": "0 + 0 = 0 ⇒ (0, 0) ∈ W ✓"
         },
         {
-          "label": "STEP 2 · Addition",
-          "text": "a + b = 0 and c + d = 0 ⇒ (a + c) + (b + d) = 0 + 0 = 0 ✓"
+          "label": "STEP 2 · Closed under +",
+          "text": "a + b = 0, c + d = 0 ⇒ (a + c) + (b + d) = 0 ✓"
         },
         {
-          "label": "STEP 3 · Scaling",
-          "text": "ka + kb = k(a + b) = 0 ✓\n**W is a subspace**: the line y = −x through the origin."
+          "label": "STEP 3 · Closed under ·",
+          "text": "ka + kb = k(a + b) = 0 ✓"
+        },
+        {
+          "label": "STEP 4 · Answer",
+          "text": "**Yes, W is a subspace** (the line y = −x)."
         }
       ],
-      "answer": "Yes: the line y = −x through the origin is a subspace.",
+      "answer": "Subspace (the line y = −x).",
       "priority": "optional",
       "priorityWhy": "Easy warm-up from sir's Lecture 2 set"
     },
@@ -309,25 +297,28 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "A linear homogeneous equation in 3 variables: a plane through the origin. Check the three tests."
-        },
-        {
-          "label": "STEP 1 · Zero",
+          "label": "STEP 1 · Zero vector",
           "text": "0 + 0 + 0 = 0 ⇒ (0, 0, 0) ∈ W ✓"
         },
         {
-          "label": "STEP 2 · Addition",
-          "text": "x₁ + y₁ + z₁ = 0 and x₂ + y₂ + z₂ = 0 ⇒ (x₁ + x₂) + (y₁ + y₂) + (z₁ + z₂) = 0 ✓"
+          "label": "STEP 2 · Closed under +",
+          "text": "u = (x₁, y₁, z₁), v = (x₂, y₂, z₂) ∈ W:\n(x₁ + x₂) + (y₁ + y₂) + (z₁ + z₂) = (x₁ + y₁ + z₁) + (x₂ + y₂ + z₂) = 0 + 0 = 0 ⇒ u + v ∈ W ✓"
         },
         {
-          "label": "STEP 3 · Scaling",
-          "text": "c(x + y + z) = c·0 = 0 ✓ ⇒ **W is a subspace** (a plane through the origin)."
+          "label": "STEP 3 · Closed under ·",
+          "text": "cx + cy + cz = c(x + y + z) = c·0 = 0 ⇒ cu ∈ W ✓"
+        },
+        {
+          "label": "STEP 4 · Answer",
+          "text": "All three tests pass ⇒ **W is a subspace of ℝ³** (a plane through the origin)."
         }
       ],
-      "answer": "Yes, a plane through the origin.",
+      "answer": "Subspace (a plane through the origin).",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Subspace · Sir's L2 set §1 Q4: the half-plane x ≥ 0 is not a subspace",
@@ -343,25 +334,24 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "One failure is enough. Try a negative scalar."
+          "label": "STEP 1 · Pick a vector in W",
+          "text": "u = (2, 3): 2 ≥ 0 ⇒ u ∈ W"
         },
         {
-          "label": "STEP 1 · Counter-example",
-          "text": "u = (2, 3) ∈ W (2 ≥ 0), c = −1 ⇒ c·u = (−2, −3), and −2 is not ≥ 0 ⇒ c·u ∉ W."
+          "label": "STEP 2 · Scale by c = −1",
+          "text": "(−1)u = (−2, −3): −2 is not ≥ 0 ⇒ cu ∉ W"
         },
         {
-          "label": "STEP 2 · Conclusion",
-          "text": "W fails closure under scalar multiplication ⇒ **not a subspace**. (It is the right half-plane; negating flips a vector to the other side.)"
-        },
-        {
-          "label": "Where marks are lost",
-          "text": "Arguing in general without a concrete counter-example: one specific u and c is the proof."
+          "label": "STEP 3 · Answer",
+          "text": "Not closed under scalar multiplication ⇒ **W is not a subspace**."
         }
       ],
       "answer": "Not a subspace: u = (2, 3), c = −1 gives (−2, −3) ∉ W.",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Subspace · Sir's L2 set §1 Q5: symmetric 2 × 2 matrices",
@@ -377,25 +367,28 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Use (A + B)ᵀ = Aᵀ + Bᵀ and (cA)ᵀ = cAᵀ."
+          "label": "STEP 1 · Zero vector",
+          "text": "0ᵀ = 0 ⇒ 0 ∈ W ✓"
         },
         {
-          "label": "STEP 1 · Zero",
-          "text": "The zero matrix equals its transpose ⇒ 0 ∈ W ✓"
+          "label": "STEP 2 · Closed under +",
+          "text": "Aᵀ = A, Bᵀ = B ⇒ (A + B)ᵀ = Aᵀ + Bᵀ = A + B ✓"
         },
         {
-          "label": "STEP 2 · Addition",
-          "text": "Aᵀ = A, Bᵀ = B ⇒ (A + B)ᵀ = Aᵀ + Bᵀ = A + B ⇒ A + B ∈ W ✓"
+          "label": "STEP 3 · Closed under ·",
+          "text": "(cA)ᵀ = cAᵀ = cA ✓"
         },
         {
-          "label": "STEP 3 · Scaling",
-          "text": "(cA)ᵀ = cAᵀ = cA ⇒ cA ∈ W ✓ ⇒ **W is a subspace of V**."
+          "label": "STEP 4 · Answer",
+          "text": "**W (symmetric 2 × 2 matrices) is a subspace of V**."
         }
       ],
-      "answer": "All three tests pass using the transpose rules: W is a subspace.",
+      "answer": "Subspace.",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Subspace · Sir's L2 set §1 Q6: polynomials of degree ≤ n form a vector space",
@@ -411,25 +404,32 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Pₙ sits inside the space of all polynomials, so the axioms are inherited; check closure and the special elements."
+          "label": "STEP 1 · Closed under +",
+          "text": "deg p ≤ n, deg q ≤ n ⇒ deg(p + q) ≤ n ✓"
         },
         {
-          "label": "STEP 1 · Closure",
-          "text": "deg(p), deg(q) ≤ n ⇒ deg(p + q) ≤ n ✓;  deg(cp) ≤ n ✓"
+          "label": "STEP 2 · Closed under ·",
+          "text": "deg(cp) ≤ n ✓"
         },
         {
-          "label": "STEP 2 · Zero and inverses",
-          "text": "The zero polynomial is in Pₙ and p + 0 = p ✓. For p = a₀ + … + aₙxⁿ, −p = −a₀ − … − aₙxⁿ ∈ Pₙ and p + (−p) = 0 ✓"
+          "label": "STEP 3 · Zero and inverse",
+          "text": "0(x) ∈ Pₙ, p + 0 = p ✓;  −p ∈ Pₙ, p + (−p) = 0 ✓"
         },
         {
-          "label": "STEP 3 · Remaining axioms",
-          "text": "Commutativity, associativity, distributivity ((c + d)p = cp + dp, c(p + q) = cp + cq), (cd)p = c(dp), 1·p = p: all hold coefficient-wise from real numbers ✓ ⇒ **Pₙ is a vector space** (coefficients act as coordinates)."
+          "label": "STEP 4 · Other axioms",
+          "text": "Commutative, associative, distributive, 1·p = p: hold coefficient-wise (real numbers) ✓"
+        },
+        {
+          "label": "STEP 5 · Answer",
+          "text": "**Pₙ is a vector space**."
         }
       ],
-      "answer": "Closure, zero, inverses and the remaining axioms all hold: Pₙ is a vector space.",
+      "answer": "Pₙ is a vector space.",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Independence · Sir's L2 set §2 Q1: write (3, 7) from (1, 1) and (1, 2)",
@@ -445,16 +445,16 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Set v = a·u₁ + b·u₂ and solve coordinate-wise."
-        },
-        {
-          "label": "STEP 1 · System",
-          "text": "a + b = 3, a + 2b = 7"
+          "label": "STEP 1 · Set up",
+          "text": "v = a·u₁ + b·u₂ ⇒ a + b = 3, a + 2b = 7"
         },
         {
           "label": "STEP 2 · Solve",
-          "text": "Subtract: **b = 4**, then a = 3 − 4 = **−1**.\nv = −1·u₁ + 4·u₂. *Check:* −(1, 1) + 4(1, 2) = (3, 7) ✓"
+          "text": "Subtract: b = 4; a = 3 − 4 = −1"
+        },
+        {
+          "label": "STEP 3 · Answer",
+          "text": "**v = −u₁ + 4u₂**   (check: −(1, 1) + 4(1, 2) = (3, 7) ✓)"
         }
       ],
       "answer": "v = −u₁ + 4u₂.",
@@ -475,12 +475,12 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Two vectors: check whether one is a multiple of the other."
+          "label": "STEP 1 · Compare",
+          "text": "(2, 4) = 2·(1, 2)"
         },
         {
-          "label": "STEP 1 · Multiple",
-          "text": "(2, 4) = 2·(1, 2) ⇒ 2(1, 2) − 1(2, 4) = (0, 0) with non-zero scalars ⇒ **linearly dependent** (same line)."
+          "label": "STEP 2 · Answer",
+          "text": "2(1, 2) − (2, 4) = 0 with non-zero scalars ⇒ **linearly dependent**."
         }
       ],
       "answer": "Dependent: (2, 4) = 2(1, 2).",
@@ -501,25 +501,28 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Augmented matrix [u₁ u₂ u₃ | v] → REF → back-substitute."
-        },
-        {
           "label": "STEP 1 · Augmented matrix",
-          "text": "[[1, 1, 2, 1], [1, 2, −1, −2], [1, 3, 1, 5]] (last column is v)"
+          "text": "[u₁ u₂ u₃ | v] = [[1, 1, 2, 1], [1, 2, −1, −2], [1, 3, 1, 5]]"
         },
         {
-          "label": "STEP 2 · Eliminate",
-          "text": "R₂ → R₂ − R₁, R₃ → R₃ − R₁: [[1, 1, 2, 1], [0, 1, −3, −3], [0, 2, −1, 4]]\nR₃ → R₃ − 2R₂: **[[1, 1, 2, 1], [0, 1, −3, −3], [0, 0, 5, 10]]**"
+          "label": "STEP 2 · REF",
+          "text": "R₂ − R₁, R₃ − R₁: [[1, 1, 2, 1], [0, 1, −3, −3], [0, 2, −1, 4]]\nR₃ − 2R₂: [[1, 1, 2, 1], [0, 1, −3, −3], [0, 0, 5, 10]]"
         },
         {
           "label": "STEP 3 · Back-substitute",
-          "text": "5c = 10 ⇒ **c = 2**; b − 3c = −3 ⇒ **b = 3**; a + b + 2c = 1 ⇒ **a = −6**\nv = −6u₁ + 3u₂ + 2u₃. *Check:* (−6, −6, −6) + (3, 6, 9) + (4, −2, 2) = (1, −2, 5) ✓"
+          "text": "5c = 10 ⇒ c = 2;  b − 3(2) = −3 ⇒ b = 3;  a + 3 + 4 = 1 ⇒ a = −6"
+        },
+        {
+          "label": "STEP 4 · Answer",
+          "text": "**v = −6u₁ + 3u₂ + 2u₃**"
         }
       ],
       "answer": "v = −6u₁ + 3u₂ + 2u₃.",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Independence · Sir's L2 set §2 Q4: (1, 0, 1), (0, 1, 1), (1, 1, 0)",
@@ -535,21 +538,24 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Rows → REF and count non-zero rows (or solve av₁ + bv₂ + cv₃ = 0)."
+          "label": "STEP 1 · Matrix (vectors as rows)",
+          "text": "[[1, 0, 1], [0, 1, 1], [1, 1, 0]]"
         },
         {
-          "label": "STEP 1 · REF",
-          "text": "[[1, 0, 1], [0, 1, 1], [1, 1, 0]] → R₃ − R₁: [[1, 0, 1], [0, 1, 1], [0, 1, −1]] → R₃ − R₂: **[[1, 0, 1], [0, 1, 1], [0, 0, −2]]**"
+          "label": "STEP 2 · REF",
+          "text": "R₃ − R₁: [[1, 0, 1], [0, 1, 1], [0, 1, −1]] → R₃ − R₂: [[1, 0, 1], [0, 1, 1], [0, 0, −2]]"
         },
         {
-          "label": "STEP 2 · Conclusion",
-          "text": "Three non-zero rows ⇒ rank 3 = number of vectors ⇒ **independent**. (det = −2 ≠ 0 confirms it.)"
+          "label": "STEP 3 · Answer",
+          "text": "3 non-zero rows ⇒ rank 3 = number of vectors ⇒ **linearly independent** (det = −2 ≠ 0)"
         }
       ],
-      "answer": "Independent: rank 3 (det = −2).",
+      "answer": "Independent (rank 3).",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Independence · Sir's L2 set §2 Q5: polynomials 1 + x, x + x², 1 + x²",
@@ -565,21 +571,36 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Set a linear combination equal to the zero polynomial: every coefficient must vanish."
+          "label": "STEP 1 · Set the combination to the zero polynomial",
+          "text": "a(1 + x) + b(x + x²) + c(1 + x²) = 0"
         },
         {
-          "label": "STEP 1 · Coefficients",
-          "text": "a(1 + x) + b(x + x²) + c(1 + x²) = (a + c) + (a + b)x + (b + c)x² = 0\n⇒ a + c = 0, a + b = 0, b + c = 0"
+          "label": "STEP 2 · Expand",
+          "text": "a + ax + bx + bx² + c + cx² = 0"
         },
         {
-          "label": "STEP 2 · Solve",
-          "text": "c = −a, b = −a ⇒ −a − a = 0 ⇒ a = 0 ⇒ b = c = 0. Only the trivial solution ⇒ **independent**."
+          "label": "STEP 3 · Group by powers of x",
+          "text": "(a + c)·1 + (a + b)·x + (b + c)·x² = 0"
+        },
+        {
+          "label": "STEP 4 · Every coefficient must be 0",
+          "text": "(the zero polynomial has all coefficients 0)\na + c = 0,  a + b = 0,  b + c = 0"
+        },
+        {
+          "label": "STEP 5 · Solve",
+          "text": "c = −a, b = −a ⇒ (−a) + (−a) = 0 ⇒ a = 0 ⇒ b = c = 0"
+        },
+        {
+          "label": "STEP 6 · Answer",
+          "text": "Only the trivial solution ⇒ **linearly independent**"
         }
       ],
-      "answer": "Independent (only a = b = c = 0).",
+      "answer": "Independent.",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Independence · Sir's L2 set §2 Q6: (1, 2, 3), (4, 5, 6), (7, 8, 9)",
@@ -595,21 +616,28 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Rows → REF; a zero row means dependent. Then find the relation."
+          "label": "STEP 1 · Matrix (vectors as rows)",
+          "text": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]"
         },
         {
-          "label": "STEP 1 · REF",
-          "text": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]] → R₂ − 4R₁, R₃ − 7R₁: [[1, 2, 3], [0, −3, −6], [0, −6, −12]] → R₃ − 2R₂: **[[1, 2, 3], [0, −3, −6], [0, 0, 0]]**\nrank 2 < 3 ⇒ **dependent**."
+          "label": "STEP 2 · REF",
+          "text": "R₂ − 4R₁, R₃ − 7R₁: [[1, 2, 3], [0, −3, −6], [0, −6, −12]] → R₃ − 2R₂: [[1, 2, 3], [0, −3, −6], [0, 0, 0]]"
         },
         {
-          "label": "STEP 2 · The relation",
-          "text": "Solve a(1, 2, 3) + b(4, 5, 6) + c(7, 8, 9) = 0: b + 2c = 0; c = t ⇒ b = −2t, a = t. t = 1: **v₁ − 2v₂ + v₃ = 0**.\n*Check:* (1, 2, 3) − (8, 10, 12) + (7, 8, 9) = (0, 0, 0) ✓ (det = 0 too)."
+          "label": "STEP 3 · Answer",
+          "text": "rank 2 < 3 ⇒ **linearly dependent**"
+        },
+        {
+          "label": "STEP 4 · The relation",
+          "text": "**v₁ − 2v₂ + v₃ = 0**   (check: (1, 2, 3) − (8, 10, 12) + (7, 8, 9) = 0 ✓)"
         }
       ],
-      "answer": "Dependent: v₁ − 2v₂ + v₃ = 0 (rank 2).",
+      "answer": "Dependent: v₁ − 2v₂ + v₃ = 0.",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Basis · Sir's L2 set §3 Q1: dimension and basis of ℝ³",
@@ -625,11 +653,23 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · Standard basis",
-          "text": "e₁ = (1, 0, 0), e₂ = (0, 1, 0), e₃ = (0, 0, 1). Spanning: (x, y, z) = xe₁ + ye₂ + ze₃. Independent: ae₁ + be₂ + ce₃ = (a, b, c) = 0 ⇒ a = b = c = 0.\n**dim ℝ³ = 3**."
+          "label": "STEP 1 · Candidate",
+          "text": "e₁ = (1, 0, 0), e₂ = (0, 1, 0), e₃ = (0, 0, 1)"
+        },
+        {
+          "label": "STEP 2 · Spans",
+          "text": "(x, y, z) = xe₁ + ye₂ + ze₃ ✓"
+        },
+        {
+          "label": "STEP 3 · Independent",
+          "text": "ae₁ + be₂ + ce₃ = (a, b, c) = 0 ⇒ a = b = c = 0 ✓"
+        },
+        {
+          "label": "STEP 4 · Answer",
+          "text": "**Basis {e₁, e₂, e₃}, dim ℝ³ = 3**"
         }
       ],
-      "answer": "{e₁, e₂, e₃}; dim 3.",
+      "answer": "Basis {e₁, e₂, e₃}; dim 3.",
       "priority": "optional",
       "priorityWhy": "Easy warm-up from sir's Lecture 2 set"
     },
@@ -647,11 +687,19 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · Span and independence",
-          "text": "(x, y) = x(1, 0) + y(0, 1) ⇒ spans. a(1, 0) + b(0, 1) = (a, b) = 0 ⇒ a = b = 0 ⇒ independent. ⇒ **basis**, dim ℝ² = 2."
+          "label": "STEP 1 · Spans",
+          "text": "(x, y) = x(1, 0) + y(0, 1) ✓"
+        },
+        {
+          "label": "STEP 2 · Independent",
+          "text": "a(1, 0) + b(0, 1) = (a, b) = 0 ⇒ a = b = 0 ✓"
+        },
+        {
+          "label": "STEP 3 · Answer",
+          "text": "**B is a basis of ℝ², dim = 2**"
         }
       ],
-      "answer": "Spans and independent: a basis; dim 2.",
+      "answer": "Basis; dim 2.",
       "priority": "optional",
       "priorityWhy": "Easy warm-up from sir's Lecture 2 set"
     },
@@ -669,21 +717,24 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "3 vectors in a 3-dimensional space: independence alone is enough."
+          "label": "STEP 1 · Shortcut",
+          "text": "3 vectors in ℝ³ (dim 3) ⇒ enough to show independence"
         },
         {
-          "label": "STEP 1 · REF",
-          "text": "[[1, 1, 0], [1, 0, 1], [0, 1, 1]] → R₂ − R₁: [[1, 1, 0], [0, −1, 1], [0, 1, 1]] → R₃ + R₂: **[[1, 1, 0], [0, −1, 1], [0, 0, 2]]**"
+          "label": "STEP 2 · REF (vectors as rows)",
+          "text": "[[1, 1, 0], [1, 0, 1], [0, 1, 1]] → R₂ − R₁: [[1, 1, 0], [0, −1, 1], [0, 1, 1]] → R₃ + R₂: [[1, 1, 0], [0, −1, 1], [0, 0, 2]]"
         },
         {
-          "label": "STEP 2 · Conclusion",
-          "text": "rank 3 ⇒ independent; 3 vectors in ℝ³ ⇒ **basis**. (det = −2 ≠ 0.)"
+          "label": "STEP 3 · Answer",
+          "text": "rank 3 ⇒ independent ⇒ **B is a basis of ℝ³** (det = −2 ≠ 0)"
         }
       ],
-      "answer": "Rank 3, so B is a basis of ℝ³.",
+      "answer": "Basis of ℝ³ (rank 3).",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Basis · Sir's L2 set §3 Q4: basis of the plane x + y + z = 0",
@@ -699,21 +750,28 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Solve the constraint for x; y and z are free."
+          "label": "STEP 1 · Solve the constraint",
+          "text": "x = −y − z (y, z free)"
         },
         {
-          "label": "STEP 1 · Parametrise",
-          "text": "x = −y − z ⇒ (x, y, z) = y(−1, 1, 0) + z(−1, 0, 1)"
+          "label": "STEP 2 · Write a general element",
+          "text": "(x, y, z) = (−y − z, y, z) = y(−1, 1, 0) + z(−1, 0, 1)"
         },
         {
-          "label": "STEP 2 · Basis",
-          "text": "v₁ = (−1, 1, 0), v₂ = (−1, 0, 1) span W; av₁ + bv₂ = (−a − b, a, b) = 0 ⇒ a = b = 0 ⇒ independent.\n**Basis {v₁, v₂}, dim W = 2** (a plane)."
+          "label": "STEP 3 · Independent",
+          "text": "a(−1, 1, 0) + b(−1, 0, 1) = (−a − b, a, b) = 0 ⇒ a = b = 0 ✓"
+        },
+        {
+          "label": "STEP 4 · Answer",
+          "text": "**Basis {(−1, 1, 0), (−1, 0, 1)}, dim W = 2**"
         }
       ],
       "answer": "Basis {(−1, 1, 0), (−1, 0, 1)}; dim 2.",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Basis · Sir's L2 set §3 Q5: two constraints in ℝ⁴",
@@ -729,21 +787,28 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Two independent constraints in ℝ⁴ leave 4 − 2 = 2 free directions."
+          "label": "STEP 1 · Solve the constraints",
+          "text": "x = −y, z = w (y, w free)"
         },
         {
-          "label": "STEP 1 · Parametrise",
-          "text": "x = −y, z = w ⇒ (x, y, z, w) = (−y, y, w, w) = y(−1, 1, 0, 0) + w(0, 0, 1, 1)"
+          "label": "STEP 2 · Write a general element",
+          "text": "(x, y, z, w) = (−y, y, w, w) = y(−1, 1, 0, 0) + w(0, 0, 1, 1)"
         },
         {
-          "label": "STEP 2 · Basis",
-          "text": "v₁ = (−1, 1, 0, 0), v₂ = (0, 0, 1, 1); av₁ + bv₂ = (−a, a, b, b) = 0 ⇒ a = b = 0.\n**Basis {v₁, v₂}, dim W = 2**."
+          "label": "STEP 3 · Independent",
+          "text": "(−a, a, b, b) = 0 ⇒ a = b = 0 ✓"
+        },
+        {
+          "label": "STEP 4 · Answer",
+          "text": "**Basis {(−1, 1, 0, 0), (0, 0, 1, 1)}, dim W = 2** (4 − 2 constraints)"
         }
       ],
       "answer": "Basis {(−1, 1, 0, 0), (0, 0, 1, 1)}; dim 2.",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
     },
     {
       "title": "Basis · Sir's L2 set §3 Q6: dimension of symmetric 2 × 2 matrices",
@@ -759,21 +824,63 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Count the free entries: a, b, c in [[a, b], [b, c]]."
+          "label": "STEP 1 · General element",
+          "text": "A = [[a, b], [b, c]] = a[[1, 0], [0, 0]] + b[[0, 1], [1, 0]] + c[[0, 0], [0, 1]] = aE₁ + bE₂ + cE₃"
         },
         {
-          "label": "STEP 1 · Decompose",
-          "text": "A = a·E₁ + b·E₂ + c·E₃ with E₁ = [[1, 0], [0, 0]], E₂ = [[0, 1], [1, 0]], E₃ = [[0, 0], [0, 1]]: these span S."
+          "label": "STEP 2 · Independent",
+          "text": "αE₁ + βE₂ + γE₃ = [[α, β], [β, γ]] = 0 ⇒ α = β = γ = 0 ✓"
         },
         {
-          "label": "STEP 2 · Independence",
-          "text": "αE₁ + βE₂ + γE₃ = [[α, β], [β, γ]] = 0 ⇒ α = β = γ = 0.\n**Basis {E₁, E₂, E₃}, dim S = 3** (all 2 × 2 matrices: dim 4; symmetry removes one)."
+          "label": "STEP 3 · Answer",
+          "text": "**Basis {E₁, E₂, E₃}, dim S = 3**"
         }
       ],
       "answer": "Basis {E₁, E₂, E₃}; dim 3.",
       "priority": "must",
-      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper"
+      "priorityWhy": "Sir's Lecture 2 set; subspace, independence and basis questions come in every recent paper",
+      "revisit": {
+        "note": "Chapter 2 felt tricky on Tue 1 Dec (took 20 min longer). Redo once more: cover the steps, write them yourself, then compare."
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Subspace test",
+      "formula": "0 ∈ W;  u, v ∈ W ⇒ u + v ∈ W;  c ∈ ℝ ⇒ cu ∈ W",
+      "note": "One counter-example disproves · L2 §1"
+    },
+    {
+      "name": "Independence",
+      "formula": "c₁v₁ + … + cₖvₖ = 0 ⇒ all cᵢ = 0;  n vectors in ℝⁿ: det ≠ 0 ⇔ independent",
+      "note": "Rank = number of vectors · L2 §2"
+    },
+    {
+      "name": "Span vs basis",
+      "formula": "span{v₁, …, vₖ} = all c₁v₁ + … + cₖvₖ (a subspace; extras allowed);  basis = independent + spans;  dim = number of basis vectors",
+      "note": "Basis of a span: row-reduce, keep the pivot columns of the original matrix · Sir's P5: span of 4 vectors = plane x − y + z = 0, basis {v₁, v₂}",
+      "svg": "<div class=\"cs-fig-pair\"><svg viewBox=\"0 0 280 292\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Span: span{v₁, v₂, v₃} = the whole shaded plane\"><defs><marker id=\"sbSB\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1f6feb\"/></marker><marker id=\"sbSG\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#0f8a5f\"/></marker><marker id=\"sbSO\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#e8833a\"/></marker></defs><text x=\"140\" y=\"26\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2340\">SPAN</text><text x=\"140\" y=\"48\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#1d2340\">span{v₁, v₂, v₃} = the whole shaded plane</text><text x=\"140\" y=\"66\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#1d2340\">(every c₁v₁ + c₂v₂ + c₃v₃)</text><text x=\"140\" y=\"278\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#1d2340\">3 vectors, but only a 2-D plane</text><polygon points=\"25,210 175,240 260,123 110,93\" fill=\"#4318FF\" fill-opacity=\".08\" stroke=\"#4318FF\" stroke-opacity=\".35\" stroke-width=\"1.5\"/><line x1=\"115\" y1=\"180\" x2=\"185\" y2=\"195\" stroke=\"#1f6feb\" stroke-width=\"3\" marker-end=\"url(#sbSB)\"/><line x1=\"115\" y1=\"180\" x2=\"135\" y2=\"115\" stroke=\"#0f8a5f\" stroke-width=\"3\" marker-end=\"url(#sbSG)\"/><line x1=\"115\" y1=\"180\" x2=\"205\" y2=\"130\" stroke=\"#e8833a\" stroke-width=\"3\" marker-end=\"url(#sbSO)\"/><circle cx=\"115\" cy=\"180\" r=\"3.5\" fill=\"#1d2340\"/><text x=\"99\" y=\"196\" font-size=\"14\" fill=\"#1d2340\">0</text><text x=\"191\" y=\"210\" font-size=\"17\" font-weight=\"700\" fill=\"#1f6feb\">v₁</text><text x=\"109\" y=\"111\" font-size=\"17\" font-weight=\"700\" fill=\"#0f8a5f\">v₂</text><text x=\"217\" y=\"120\" font-size=\"17\" font-weight=\"700\" fill=\"#e8833a\">v₃</text></svg><svg viewBox=\"0 0 280 292\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Basis: {v₁, v₂}: independent + spans the plane\"><defs><marker id=\"sbBB\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1f6feb\"/></marker><marker id=\"sbBG\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#0f8a5f\"/></marker><marker id=\"sbBO\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#e8833a\"/></marker></defs><text x=\"140\" y=\"26\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2340\">BASIS</text><text x=\"140\" y=\"48\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#1d2340\">{v₁, v₂}: independent + spans the plane</text><text x=\"140\" y=\"66\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#1d2340\">⇒ basis, dim = 2</text><text x=\"140\" y=\"278\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#d33\">v₃ = v₁ + v₂ is redundant</text><polygon points=\"25,210 175,240 260,123 110,93\" fill=\"#4318FF\" fill-opacity=\".08\" stroke=\"#4318FF\" stroke-opacity=\".35\" stroke-width=\"1.5\"/><line x1=\"115\" y1=\"180\" x2=\"185\" y2=\"195\" stroke=\"#1f6feb\" stroke-width=\"3\" marker-end=\"url(#sbBB)\"/><line x1=\"115\" y1=\"180\" x2=\"135\" y2=\"115\" stroke=\"#0f8a5f\" stroke-width=\"3\" marker-end=\"url(#sbBG)\"/><line x1=\"115\" y1=\"180\" x2=\"205\" y2=\"130\" stroke=\"#e8833a\" stroke-width=\"3\" marker-end=\"url(#sbBO)\" stroke-dasharray=\"6 5\" stroke-opacity=\".5\"/><path d=\"M193,118 l22,22 M215,118 l-22,22\" stroke=\"#d33\" stroke-width=\"2.5\"/><circle cx=\"115\" cy=\"180\" r=\"3.5\" fill=\"#1d2340\"/><text x=\"99\" y=\"196\" font-size=\"14\" fill=\"#1d2340\">0</text><text x=\"191\" y=\"210\" font-size=\"17\" font-weight=\"700\" fill=\"#1f6feb\">v₁</text><text x=\"109\" y=\"111\" font-size=\"17\" font-weight=\"700\" fill=\"#0f8a5f\">v₂</text><text x=\"217\" y=\"120\" font-size=\"17\" font-weight=\"700\" fill=\"#e8833a\">v₃</text></svg></div>",
+      "caption": "Span is the set you can reach; a basis is the shortest list that reaches all of it. Removing a basis vector shrinks the span; adding any vector makes the list dependent."
+    },
+    {
+      "name": "Basis and dimension",
+      "formula": "basis = independent + spanning;  dim = number of basis vectors = number of pivots",
+      "note": "n independent vectors in ℝⁿ are automatically a basis"
+    },
+    {
+      "name": "Column space",
+      "formula": "basis = pivot columns of the original A (not of the RREF)",
+      "note": "Sir's P4"
+    },
+    {
+      "name": "Membership",
+      "formula": "u ∈ span{v₁, …} ⇔ [v₁ … | u] is consistent",
+      "note": "Sir's P4, P5"
+    },
+    {
+      "name": "Plane through 0",
+      "formula": "n = a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁);  plane: n·x = 0",
+      "note": "Sir's P5"
     }
   ]
 }

@@ -4,20 +4,258 @@
   "subtitle": "Lecture 9 slides · loss, zero gradient, the GD rule, step size, decay, line search, SGD",
   "lesson": [
     {
-      "title": "PENDING in this chapter: read these in revision",
-      "lead": "Lecture 9 slides not yet walked through step by step. Do them in this order.",
+      "title": "Optimisation journey and study order: Lecture 9",
+      "lead": "The whole optimisation part of MFML (GD → momentum → Lagrangian) as one journey, then Lecture 9 slide by slide.",
       "blocks": [
         {
-          "type": "note",
-          "label": "PENDING: still to write into this chapter and revise",
-          "text": "A. Taught in chat, not yet written up here:\n1. Choosing the step size (slides 11-12) and Sourabh sir's Problem 27 (recover the learning rate from one step: gradient (4, 4), η = 0.2, next point (0.72, 0.04), f = 6, 1.52, 0.5216, stable 0 < η < 0.5).\n2. Gradient correctness (slide 13): the finite-difference check; companion section 7 has the example J = w1² + 3·w1·w2 at (1, 2).\n3. Learning-rate decay and the bold driver (slides 14-17).\n4. Line search theory (slides 18-26): ηₜ = the η that minimises J(wₜ + η·dₜ), i.e. minimise φ(η) along the direction, perpendicular property, unimodal, binary, golden-section, Armijo, when it is used.\n5. Worked line-search problems: 2023 makeup Q1(C) (η = (1 + β²) / (2(1 + β³)), β = 1), Sourabh sir's P28 (d = (-6, -6), η* = 0.25, w1 = (1.5, -0.5), f = 3), Mar 2026 Q3 binary search ([0, 2] → [0, 1] → [0.5, 1], α* ≈ 0.63).\nB. Not yet worked:\n6. 2022 makeup Q4(3), matrix form: g(z) = ½‖Az − b‖² + ½‖z‖² + ‖b‖²; d = Ab − (A² + I)z; η* = dᵀd / dᵀ(A² + I)d.\n7. 2022 makeup Q4(1): f(x) = ax² + bx + c; is xn+k = xn·Pᵏ + Q possible, and for which learning rates λ does GD converge.\n8. Sourabh sir's P29 is solved in chat (d = (-4, -4), φ′ = -16·s·(s² + 1), intervals [0, 0.3], [0.15, 0.3], [0.225, 0.3], η* = 0.25); write it up here.\n9. Golden-section search (slides 24-25): theory only; the companion has a two-round worked example on φ(η).\n10. The 1-D family: 2022 makeup Q3 (stationary points, which start reaches the global minimum), 2024 makeup (zone of attraction), and 2022 Q4(1) above.\n11. Sourabh sir's P30 (regression with inverse decay, same pattern as Feb 2026 Q4(c)), P23 (least-squares gradient, Hessian, convexity) and P24 (gradient of xᵀAx + bᵀx).\n12. His Lecture 9 companion worked examples: binary search (four rounds) and golden-section (two rounds) on φ(η), six bold-driver iterations, the decay table (η₀ = 0.5, k = 0.5), the exact step on x² + 3y² from (2, 2).\n13. Stochastic and mini-batch GD (slides 27-30): theory only, no past-paper numerical.\n14. Momentum (Lecture 11): Mar 2026 Q4, 2024 Q4 comparison, 2023 makeup find β. Seen in three papers, so do it next.\n15. Lectures 10 to 15, and L1/L2 regularisation under Optimisation II.",
-          "color": "red"
+          "type": "h",
+          "text": "The journey (start here)"
+        },
+        {
+          "type": "tree",
+          "root": {
+            "label": "Optimisation in MFML: how to walk downhill",
+            "note": "Lectures 8 → 9 → 10 → 11 → 14 · click a stage to open its board",
+            "kind": "root",
+            "children": [
+              {
+                "label": "[**0 · Before you start** (Lecture 8)](#/sem1/aiml-zc416/ch08/lesson/0)",
+                "note": "gradient, Hessian, stationary points, local vs global: P19, P20, P21",
+                "kind": "group"
+              },
+              {
+                "label": "**1 · Gradient descent** (Lecture 9)",
+                "note": "w ← w − η∇f · the step size decides everything",
+                "kind": "group",
+                "children": [
+                  {
+                    "label": "[The loss and ∇f = 0](#/sem1/aiml-zc416/ch09/lesson/4)",
+                    "note": "s. 1–7",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[The GD rule](#/sem1/aiml-zc416/ch09/lesson/5)",
+                    "note": "s. 8–12 · one step = one subtraction",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[Step size](#/sem1/aiml-zc416/ch09/lesson/9)",
+                    "note": "s. 11 · factor 1 − ηf″: monotone, oscillating, divergent; stable iff η < 2/λ_{max}",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[Decay, line search](#/sem1/aiml-zc416/ch09/lesson/0)",
+                    "note": "s. 14–26 · exact step α = gᵀg/gᵀHg; binary search halves the interval",
+                    "kind": "leaf"
+                  }
+                ]
+              },
+              {
+                "label": "[**2 · Optimisation in practice** (Lecture 10)](#/sem1/aiml-zc416/ch10/lesson/1)",
+                "note": "scaling, local minima and restarts, the canyon (condition number κ)",
+                "kind": "group"
+              },
+              {
+                "label": "**3 · Faster walkers** (Lecture 11, s. 2–18)",
+                "note": "fix the zig-zag of step 2",
+                "kind": "group",
+                "children": [
+                  {
+                    "label": "[Momentum](#/sem1/aiml-zc416/ch11/lesson/4)",
+                    "note": "v ← βv − η∇f, w ← w + v · reverse it to find β",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[AdaGrad, RMSProp, Adam](#/sem1/aiml-zc416/ch11/lesson/10)",
+                    "note": "a private step size per weight",
+                    "kind": "leaf"
+                  }
+                ]
+              },
+              {
+                "label": "**4 · Walking with fences** (Lecture 11, s. 19–33)",
+                "note": "constrained problems",
+                "kind": "group",
+                "children": [
+                  {
+                    "label": "[Lagrangian](#/sem1/aiml-zc416/ch11/lesson/6)",
+                    "note": "L = f + Σλᵢgᵢ + Σμⱼhⱼ",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[Equality constraints, meaning of λ](#/sem1/aiml-zc416/ch11/lesson/7)",
+                    "note": "∇f = λ∇h · λ = shadow price",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[KKT](#/sem1/aiml-zc416/ch14/lesson/5)",
+                    "note": "stationarity, feasibility, λ ≥ 0, λg = 0",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[Dual, LP, QP](#/sem1/aiml-zc416/ch11/lesson/8)",
+                    "note": "D(λ) = minₓ L; max D ≤ min f",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[Convexity](#/sem1/aiml-zc416/ch11/lesson/9)",
+                    "note": "convex ⇒ local min = global min, and strong duality",
+                    "kind": "leaf"
+                  }
+                ]
+              },
+              {
+                "label": "[**5 · Where it all lands: SVM** (Lectures 14–16)](#/sem1/aiml-zc416/ch14/lesson/1)",
+                "note": "the SVM is a QP solved through its dual with KKT",
+                "kind": "group"
+              }
+            ]
+          },
+          "caption": "Go top to bottom. Each stage uses the one above it: line search needs the GD rule, momentum fixes GD's zig-zag, KKT extends the Lagrangian to inequality fences."
+        },
+        {
+          "type": "h",
+          "text": "Study order"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Slides:** open the slide numbers given (**s.** = the number printed on the slide).",
+            "**Read:** the board for that topic on this site.",
+            "**Solve:** ★ problems first, on paper, before revealing the steps. Then the rest: every problem from Saurabh sir's material and the past papers on this topic is in one of these rows.",
+            "**Video:** only if a slide is still unclear. Picked by title as the closest to the slides; I haven't watched them."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Order",
+            "Topic",
+            "Slides",
+            "Read",
+            "Solve (★ first)",
+            "Time",
+            "Video (only if stuck)"
+          ],
+          "leftCols": 2,
+          "rows": [
+            [
+              "1",
+              "[Why optimise? The loss](#/sem1/aiml-zc416/ch09/lesson/3)",
+              "s. 1–4",
+              "[Topic 1 · The loss](#/sem1/aiml-zc416/ch09/lesson/3)",
+              "(read; the loss appears in every problem below)",
+              "10 min",
+              "—"
+            ],
+            [
+              "2",
+              "[Zero gradient and the second-derivative test](#/sem1/aiml-zc416/ch09/lesson/4)",
+              "s. 5–7",
+              "[Topic 2 · Zero gradient](#/sem1/aiml-zc416/ch09/lesson/4)",
+              "[★ L9 set P1](#/sem1/aiml-zc416/ch09/f-gd/10) · [★ 2022 makeup Q1(a): quartic, better start](#/sem1/aiml-zc416/ch09/f-gd/24) · [★ L9 set P5 (Hessian)](#/sem1/aiml-zc416/ch09/f-gd/14)",
+              "35 min",
+              "[Khan · Gradient](https://www.youtube.com/watch?v=U7HQ_G_N6vo)"
+            ],
+            [
+              "3",
+              "[The gradient descent rule, one step at a time](#/sem1/aiml-zc416/ch09/lesson/5)",
+              "s. 8–10, 12",
+              "[Topic 3 · GD rule](#/sem1/aiml-zc416/ch09/lesson/5), [GD problem types](#/sem1/aiml-zc416/ch09/lesson/6)",
+              "[★ Sir P26](#/sem1/aiml-zc416/ch09/f-gd/2) · [★ L9 set P2](#/sem1/aiml-zc416/ch09/f-gd/11) · [★ L9 set P4](#/sem1/aiml-zc416/ch09/f-gd/13) · [★ Sep 2025 Q4 (plain half)](#/sem1/aiml-zc416/ch09/f-gd/4) · [L9 set P10 (coupled)](#/sem1/aiml-zc416/ch09/f-gd/19) · [Practice type (a)](#/sem1/aiml-zc416/ch09/f-gd/1) · [Companion §4: the slides' bowl](#/sem1/aiml-zc416/ch09/f-gd/29)",
+              "60 min",
+              "[StatQuest · Gradient descent, step by step](https://www.youtube.com/watch?v=sDv4f4s2SB8)"
+            ],
+            [
+              "4",
+              "[Choosing the step size; undo-and-halve; exact step](#/sem1/aiml-zc416/ch09/lesson/10)",
+              "s. 11–12",
+              "[Topic 4 · Step size](#/sem1/aiml-zc416/ch09/lesson/10), [how to decide η](#/sem1/aiml-zc416/ch09/lesson/7), [the stable step](#/sem1/aiml-zc416/ch09/lesson/8), [step-size behaviour](#/sem1/aiml-zc416/ch09/lesson/9)",
+              "★ [Companion: three fates](#/sem1/aiml-zc416/ch09/f-gd/30) · ★ [slide 12: exact step from (2, 2)](#/sem1/aiml-zc416/ch09/f-gd/32) · [★ Three learning rates](#/sem1/aiml-zc416/ch09/f-gd/5) · [★ 2022 makeup Q4(1): parabola in closed form](#/sem1/aiml-zc416/ch09/f-gd/26) · [★ Sir P27](#/sem1/aiml-zc416/ch09/f-gd/6) · [★ Optimizers Q1](#/sem1/aiml-zc416/ch09/f-gd/22) · [L9 set P11 (regression, step limit)](#/sem1/aiml-zc416/ch09/f-gd/20) · [undo-and-halve](#/sem1/aiml-zc416/ch09/f-gd/31)",
+              "80 min",
+              "—"
+            ],
+            [
+              "5",
+              "[Gradient correctness: checking a gradient](#/sem1/aiml-zc416/ch09/lesson/11)",
+              "s. 13",
+              "[Topic 5 · Gradient check](#/sem1/aiml-zc416/ch09/lesson/11)",
+              "[Companion: J = w₁² + 3w₁w₂](#/sem1/aiml-zc416/ch09/f-gd/33) · [L9 set P8 (finite differences)](#/sem1/aiml-zc416/ch09/f-gd/17)",
+              "15 min",
+              "—"
+            ],
+            [
+              "6",
+              "[Learning-rate decay](#/sem1/aiml-zc416/ch09/lesson/12) and [the bold driver](#/sem1/aiml-zc416/ch09/lesson/13)",
+              "s. 14–17",
+              "[Topic 6 · Decay](#/sem1/aiml-zc416/ch09/lesson/12), [Topic 7 · Bold driver](#/sem1/aiml-zc416/ch09/lesson/13)",
+              "★ [Companion: decay table](#/sem1/aiml-zc416/ch09/f-gd/34) · [★ L9 set P3 (schedules)](#/sem1/aiml-zc416/ch09/f-gd/12) · [★ Sir P30](#/sem1/aiml-zc416/ch09/f-gd/9) · [★ Feb 2026 Q4 (8 M)](#/sem1/aiml-zc416/ch09/f-gd/3) · ★ [Companion: bold driver, six iterations](#/sem1/aiml-zc416/ch09/f-gd/35)",
+              "65 min",
+              "—"
+            ],
+            [
+              "7",
+              "[Line search: the 90° rule and the exact step](#/sem1/aiml-zc416/ch09/lesson/14)",
+              "s. 18–22",
+              "[Topic 8 · Line search](#/sem1/aiml-zc416/ch09/lesson/14), [how to decide η](#/sem1/aiml-zc416/ch09/lesson/7)",
+              "★ [Companion: 90° rule and bracket](#/sem1/aiml-zc416/ch09/f-gd/36) · [★ Sir P28](#/sem1/aiml-zc416/ch09/f-gd/7) · [★ 2023 Q1(C): β unknown](#/sem1/aiml-zc416/ch09/f-gd/28) · [★ 2022 makeup Q3(3)](#/sem1/aiml-zc416/ch09/f-gd/25) · [★ Optimizers Q2](#/sem1/aiml-zc416/ch09/f-gd/23) · [L9 set P6](#/sem1/aiml-zc416/ch09/f-gd/15) · [L9 set P7](#/sem1/aiml-zc416/ch09/f-gd/16) · [L9 set P9](#/sem1/aiml-zc416/ch09/f-gd/18)",
+              "70 min",
+              "—"
+            ],
+            [
+              "8",
+              "[Line search: binary](#/sem1/aiml-zc416/ch09/lesson/15) and [golden-section search](#/sem1/aiml-zc416/ch09/lesson/16); [when to use it](#/sem1/aiml-zc416/ch09/lesson/17)",
+              "s. 23–26",
+              "[Topic 9 · Binary](#/sem1/aiml-zc416/ch09/lesson/15), [Topic 10 · Golden](#/sem1/aiml-zc416/ch09/lesson/16), [Topic 11 · When](#/sem1/aiml-zc416/ch09/lesson/17)",
+              "★ [Companion: binary, four rounds](#/sem1/aiml-zc416/ch09/f-gd/37) · [★ Sir P29](#/sem1/aiml-zc416/ch09/f-gd/8) · [★ Mar 2026 Q3 (7 M)](#/sem1/aiml-zc416/ch09/f-gd/27) · [L9 set P12 (trace)](#/sem1/aiml-zc416/ch09/f-gd/21) · [Companion: golden, two rounds](#/sem1/aiml-zc416/ch09/f-gd/38)",
+              "60 min",
+              "—"
+            ],
+            [
+              "9",
+              "[Stochastic and mini-batch gradient descent](#/sem1/aiml-zc416/ch09/lesson/18)",
+              "s. 27–30",
+              "[Topic 12 · SGD](#/sem1/aiml-zc416/ch09/lesson/18)",
+              "[Companion: per-point gradients (never asked in a paper)](#/sem1/aiml-zc416/ch09/f-gd/39)",
+              "15 min",
+              "—"
+            ],
+            [
+              "",
+              "**Total**",
+              "",
+              "",
+              "**39 problems**",
+              "**≈ 6.4 h**",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "See it move"
+        },
+        {
+          "type": "widget",
+          "widget": "optimizer-race",
+          "config": {
+            "a": 1,
+            "b": 2,
+            "w": "4, 2",
+            "eta": 0.1,
+            "steps": 4,
+            "opt": "gd"
+          }
         },
         {
           "type": "note",
-          "label": "Already taught step by step",
-          "text": "Why optimise and the loss (slides 1-4), the zero-gradient method and the second-derivative test (5-7), the gradient descent rule and its example (8-10), plain GD numericals, the Hessian and convexity check, a learning-rate schedule, and the stable step size.",
-          "color": "blue"
+          "label": "How to read it",
+          "color": "blue",
+          "text": "Sir's L9 set Problem 2: f = x² + 2y² from (4, 2) with η = 0.1. The white path is plain GD (the table shows each step: (3.2, 1.2), then (2.56, 0.72)). Change η to 0.45 and 0.55 to see the y-direction start to oscillate and then blow up (2/λ_{max} = 2/4 = 0.5)."
+        },
+        {
+          "type": "p",
+          "text": "Next: [Lecture 10 study order](#/sem1/aiml-zc416/ch10/lesson/1), then [Lecture 11](#/sem1/aiml-zc416/ch11/lesson/1)."
         }
       ]
     },
@@ -88,13 +326,13 @@
             ],
             [
               "Momentum",
-              "`Lecture_11.pdf` p. 8–13; `Lecture_11_Companion_Part1.pdf`",
+              "`Lecture_11.pdf` s. 7–12; `Lecture_11_Companion_Part1.pdf`",
               "P31, then Sep 2025 Q4 and Mar 2026 Q4",
               "[Gradient Descent With Momentum](https://www.youtube.com/watch?v=Q_sHSpRBbtw)"
             ],
             [
               "AdaGrad, RMSProp, Adam",
-              "`Lecture_11.pdf` p. 14–19",
+              "`Lecture_11.pdf` s. 13–18",
               "P32–P34 (one step each)",
               "Skip: never asked in an MFML end-sem. Keep the formulas in your notes"
             ]
@@ -1174,6 +1412,906 @@
           "text": "**On a bowl, every GD step multiplies the distance to the bottom by r = 1 − η·f″.** Read the sign of r for flipping and its size for shrinking."
         }
       ]
+    },
+    {
+      "title": "Topic 4: Choosing the step size, undo-and-halve, and the exact step (slides 11-12)",
+      "lead": "Too small crawls, too big diverges. Two fixes on the slides: adapt the step, or compute the best one.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Slide 11: the dilemma"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Step size",
+            "What happens",
+            "On f = x² from 4"
+          ],
+          "rows": [
+            [
+              "Too small",
+              "Converges, but slowly",
+              "η = 0.05: 4 → 3.6 → 3.24 …"
+            ],
+            [
+              "About right",
+              "Converges fast",
+              "η = 0.45: 4 → 0.4 → 0.04"
+            ],
+            [
+              "Too large",
+              "Overshoots, fails to converge, or diverges",
+              "η = 1.05: 4 → −4.4 → 4.84"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Slide 11: the adaptive fix (undo-and-halve)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Take a step with the current η.",
+            "If f went **up**: undo the step and halve η.",
+            "If f went **down**: keep the step; the next η may be larger.",
+            "Only accepted steps count, so the recorded f never rises: **monotonic convergence**."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Slide 12: the exact step"
+        },
+        {
+          "type": "p",
+          "text": "Fix the direction −∇f(xᵢ). Then the loss along that line is a function of one variable, h(η) = f(xᵢ − η∇f(xᵢ)ᵀ). Minimise it: h′(η) = 0."
+        },
+        {
+          "type": "formula",
+          "text": "f = x² + 3y²:   h(η) = (1 − 2η)²x² + 3(1 − 6η)²y²   ⇒   η = (x² + 9y²) / (2x² + 54y²)"
+        },
+        {
+          "type": "widget",
+          "widget": "lr-bowl",
+          "config": {
+            "c": 2,
+            "wstar": 0,
+            "w0": 4,
+            "eta": 0.45,
+            "steps": 8
+          }
+        },
+        {
+          "type": "note",
+          "label": "Try it",
+          "text": "This is f = x² (c = 2). Press Crawl, One jump and Explode: the three fates of slide 11. The safe range is 0 < η < 1 = 2/c.",
+          "color": "blue"
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "text": "★ [Companion: one bowl, three fates](#/sem1/aiml-zc416/ch09/f-gd/30) · ★ [slide 12: exact step from (2, 2)](#/sem1/aiml-zc416/ch09/f-gd/32) · [undo-and-halve](#/sem1/aiml-zc416/ch09/f-gd/31) · then [how to decide η](#/sem1/aiml-zc416/ch09/lesson/7), [the stable step](#/sem1/aiml-zc416/ch09/lesson/8), [step-size behaviour](#/sem1/aiml-zc416/ch09/lesson/9).",
+          "color": "green"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "The safe range is 0 < η < 2/f″ (for a quadratic, 2/λ_{max} of the Hessian). For f = x², f″ = 2, so η < 1, not 2."
+        }
+      ]
+    },
+    {
+      "title": "Topic 5: Gradient correctness, the finite-difference check (slide 13)",
+      "lead": "Before trusting a gradient formula, nudge one parameter and measure.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "∂J/∂wᵢ ≈ [ J(w₁, …, wᵢ + Δ, …, w_{d}) − J(w₁, …, wᵢ, …, w_{d}) ] / Δ"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Compute the analytic partial derivative.",
+            "Compute J at the point, and again with one wᵢ nudged by Δ.",
+            "Divide the change by Δ and compare.",
+            "Check only a few sampled wᵢ (slide 13): each check costs a full J evaluation."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Version",
+            "Error size",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Forward [J(w + Δ) − J(w)] / Δ",
+              "≈ ½·J″·Δ",
+              "leans on the curve ahead of the point"
+            ],
+            [
+              "Central [J(w + Δ) − J(w − Δ)] / 2Δ",
+              "≈ Δ² term",
+              "the curvature terms cancel"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "text": "[Companion: J = w₁² + 3w₁w₂ at (1, 2)](#/sem1/aiml-zc416/ch09/f-gd/33) · [L9 set P8: forward vs central](#/sem1/aiml-zc416/ch09/f-gd/17)",
+          "color": "green"
+        },
+        {
+          "type": "trap",
+          "label": "Watch out",
+          "text": "Too large a Δ: curvature pollutes the estimate. Too small: rounding eats the numerator. About 10⁻⁵ in code; exam questions give Δ."
+        }
+      ]
+    },
+    {
+      "title": "Topic 6: Learning-rate decay (slides 14-16)",
+      "lead": "A constant large η oscillates near the optimum; a constant small η takes forever. Decay: big first, small later.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Slide 15: the update becomes wₙ₊₁ = wₙ − ηₜ∇J, where t counts **cycles over all the training points** (epochs), so η stays constant within one cycle."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Schedule (slide 16)",
+            "Formula"
+          ],
+          "rows": [
+            [
+              "Exponential decay",
+              "ηₜ = η₀ e^{−kt}"
+            ],
+            [
+              "Inverse decay",
+              "ηₜ = η₀ / (1 + kt)"
+            ],
+            [
+              "Step decay",
+              "cut η by a constant factor every few steps"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In both formulas k controls how fast η shrinks."
+        },
+        {
+          "type": "table",
+          "head": [
+            "t",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "rows": [
+            [
+              "exponential (η₀ = 0.5, k = 0.5)",
+              "0.5",
+              "0.3033",
+              "0.1839",
+              "0.1116",
+              "0.0677"
+            ],
+            [
+              "inverse (η₀ = 0.5, k = 0.5)",
+              "0.5",
+              "0.3333",
+              "0.2500",
+              "0.2000",
+              "0.1667"
+            ]
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Decay schedules, η₀ = 0.5, k = 0.5",
+            "height": 250,
+            "xlim": [
+              0,
+              8
+            ],
+            "ylim": [
+              0,
+              0.55
+            ],
+            "xlabel": "t (epoch)",
+            "ylabel": "ηₜ",
+            "caption": "Both start at η₀ = 0.5. Exponential (pink) dives faster: by t = 4 it has lost 86%, inverse (green) only 67%.",
+            "series": [
+              {
+                "fx": "0.5*exp(-0.5*x)",
+                "domain": [
+                  0,
+                  8
+                ],
+                "kind": "line",
+                "color": "pink",
+                "width": 2.2
+              },
+              {
+                "fx": "0.5/(1+0.5*x)",
+                "domain": [
+                  0,
+                  8
+                ],
+                "kind": "line",
+                "color": "green",
+                "width": 2.2
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0.3033
+                  ],
+                  [
+                    2,
+                    0.1839
+                  ],
+                  [
+                    3,
+                    0.1116
+                  ],
+                  [
+                    4,
+                    0.0677
+                  ]
+                ],
+                "kind": "dots",
+                "color": "pink",
+                "radius": 4
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0.3333
+                  ],
+                  [
+                    2,
+                    0.25
+                  ],
+                  [
+                    3,
+                    0.2
+                  ],
+                  [
+                    4,
+                    0.1667
+                  ]
+                ],
+                "kind": "dots",
+                "color": "green",
+                "radius": 4
+              },
+              {
+                "points": [
+                  [
+                    5.2,
+                    0.05
+                  ]
+                ],
+                "kind": "text",
+                "text": "exponential",
+                "color": "pink",
+                "dy": -8
+              },
+              {
+                "points": [
+                  [
+                    5.2,
+                    0.14
+                  ]
+                ],
+                "kind": "text",
+                "text": "inverse",
+                "color": "green",
+                "dy": -8
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "text": "★ [Companion: the decay table](#/sem1/aiml-zc416/ch09/f-gd/34) · ★ [L9 set P3: schedules](#/sem1/aiml-zc416/ch09/f-gd/12) · ★ [Sir P30: inverse decay in regression](#/sem1/aiml-zc416/ch09/f-gd/9) · ★ [Feb 2026 Q4 (8 M)](#/sem1/aiml-zc416/ch09/f-gd/3)",
+          "color": "green"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "At t = 0 both give η₀. Check whether the question counts the first step as t = 0 or t = 1 before filling the table."
+        }
+      ]
+    },
+    {
+      "title": "Topic 7: The bold driver (slide 17)",
+      "lead": "A step size that listens to the loss instead of a timer.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Take a step.",
+            "Loss **improved**: keep it, η ← 1.05·η (about +5%).",
+            "Loss **worsened**: undo the step, η ← 0.5·η, and take a fresh step with the new η.",
+            "Repeat to convergence."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Slide 17's warning: if the objective is estimated from samples (mini-batches), one reading is noisy. Then judge the loss after **m steps**, not after every step."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Iteration",
+            "x tried",
+            "f before → after",
+            "Verdict",
+            "new η"
+          ],
+          "rows": [
+            [
+              "1",
+              "−3.2",
+              "16 → 10.24",
+              "keep",
+              "0.945"
+            ],
+            [
+              "2",
+              "2.848",
+              "10.24 → 8.111",
+              "keep",
+              "0.9923"
+            ],
+            [
+              "3",
+              "−2.804",
+              "8.111 → 7.862",
+              "keep",
+              "1.0419"
+            ],
+            [
+              "4",
+              "3.039",
+              "7.862 → 9.233",
+              "**undo**",
+              "0.5209"
+            ],
+            [
+              "5",
+              "0.117",
+              "7.862 → 0.0138",
+              "keep",
+              "0.5470"
+            ],
+            [
+              "6",
+              "−0.011",
+              "0.0138 → 0.0001",
+              "keep",
+              "0.5743"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "text": "★ [Companion: six bold-driver iterations on x², x₀ = 4, η₀ = 0.9](#/sem1/aiml-zc416/ch09/f-gd/35)",
+          "color": "green"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "Undo first, then halve: the next try starts from the old point, not the rejected one."
+        }
+      ]
+    },
+    {
+      "title": "Topic 8: Line search and the 90° rule (slides 18-22)",
+      "lead": "Use the best step in the chosen direction, not a fixed one.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "wₜ₊₁ = wₜ + αₜgₜ,   gₜ = −∇J(wₜ) (steepest descent),   αₜ = argmin_{α} J(wₜ + αgₜ)"
+        },
+        {
+          "type": "h",
+          "text": "Slides 19-20: the perpendicular property"
+        },
+        {
+          "type": "p",
+          "text": "After an exact line search, the new gradient is perpendicular to the search direction: gₜᵀ∇J(wₜ₊₁) = 0. Reason: h(α) = J(wₜ + αgₜ) has h′(α) = gₜᵀ∇J(wₜ + αgₜ), and at the best α, h′ = 0. If it were not 0, moving ±δ further along gₜ would lower J (Taylor, slide 20)."
+        },
+        {
+          "type": "h",
+          "text": "Slides 21-22: how to minimise over α"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Assume h(α) is **unimodal** (one dip), true for quadratic or convex approximations.",
+            "Find a range [0, α_{max}]: evaluate at geometrically growing α until the value rises.",
+            "Narrow it: binary search or golden-section (exact, need unimodality), or the Armijo rule (inexact, does not need unimodality, so it applies more broadly)."
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "h(γ) = f((2, 2) − γ∇f) for f = x² + 3y²",
+            "height": 260,
+            "xlim": [
+              0,
+              0.5
+            ],
+            "ylim": [
+              0,
+              50
+            ],
+            "xlabel": "γ",
+            "ylabel": "h(γ)",
+            "caption": "One dip, at γ* = 5/28 ≈ 0.179 with h = 1.714. The sweep 0.001, 0.01, 0.1, 0.5 gives 15.84, 14.44, 4.48, 48: it rises at 0.5, so the bracket is [0, 0.5].",
+            "series": [
+              {
+                "fx": "4*(1-2*x)**2+12*(1-6*x)**2",
+                "domain": [
+                  0,
+                  0.5
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "points": [
+                  [
+                    0.001,
+                    15.84
+                  ],
+                  [
+                    0.01,
+                    14.44
+                  ],
+                  [
+                    0.1,
+                    4.48
+                  ],
+                  [
+                    0.5,
+                    48
+                  ]
+                ],
+                "kind": "dots",
+                "color": "orange",
+                "radius": 5
+              },
+              {
+                "points": [
+                  [
+                    0.1786,
+                    1.714
+                  ]
+                ],
+                "kind": "dots",
+                "color": "green",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    0.1786,
+                    1.714
+                  ]
+                ],
+                "kind": "text",
+                "text": "γ* = 5/28",
+                "color": "green",
+                "dy": -14,
+                "align": "center"
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    48
+                  ]
+                ],
+                "kind": "text",
+                "text": "rises: stop",
+                "color": "orange",
+                "dx": -8,
+                "align": "right"
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "text": "★ [Companion: 90° rule and bracketing](#/sem1/aiml-zc416/ch09/f-gd/36) · ★ [Sir P28](#/sem1/aiml-zc416/ch09/f-gd/7) · ★ [2023 Q1(C): β unknown](#/sem1/aiml-zc416/ch09/f-gd/28) · ★ [2022 makeup Q3(3)](#/sem1/aiml-zc416/ch09/f-gd/25) · ★ [Optimizers Q2](#/sem1/aiml-zc416/ch09/f-gd/23) · [L9 set P6](#/sem1/aiml-zc416/ch09/f-gd/15) · [L9 set P7](#/sem1/aiml-zc416/ch09/f-gd/16) · [L9 set P9](#/sem1/aiml-zc416/ch09/f-gd/18)",
+          "color": "green"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "The plus sign: wₜ₊₁ = wₜ + αgₜ, because gₜ already points downhill. Mixing it with w − η∇J double-negates."
+        }
+      ]
+    },
+    {
+      "title": "Topic 9: Binary search for the step (slide 23)",
+      "lead": "Read the tilt at the midpoint; throw away half the bracket.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Start with [a, b] = [0, α_{max}].",
+            "Evaluate at m = (a + b)/2 and at m + ε (ε ≈ 10⁻⁶).",
+            "Increasing at m (h(m + ε) > h(m)): keep **[a, m + ε]**.",
+            "Otherwise keep **[m, b]**.",
+            "Repeat. Each round costs 2 evaluations and halves the width."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Round",
+            "m",
+            "h(m)",
+            "tilt",
+            "new bracket"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.25",
+              "4.0000",
+              "up",
+              "[0, 0.25]"
+            ],
+            [
+              "2",
+              "0.125",
+              "3.0000",
+              "down",
+              "[0.125, 0.25]"
+            ],
+            [
+              "3",
+              "0.1875",
+              "1.7500",
+              "up",
+              "[0.125, 0.1875]"
+            ],
+            [
+              "4",
+              "0.15625",
+              "1.9375",
+              "down",
+              "[0.15625, 0.1875]"
+            ]
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Binary search on h(γ), four rounds",
+            "height": 240,
+            "xlim": [
+              0,
+              0.5
+            ],
+            "ylim": [
+              0,
+              50
+            ],
+            "xlabel": "γ",
+            "ylabel": "h(γ)",
+            "caption": "Midpoints 0.25 (up), 0.125 (down), 0.1875 (up), 0.15625 (down). The bracket shrinks 0.5 → 0.03125 and always holds γ* ≈ 0.179.",
+            "series": [
+              {
+                "fx": "4*(1-2*x)**2+12*(1-6*x)**2",
+                "domain": [
+                  0,
+                  0.5
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.2
+              },
+              {
+                "points": [
+                  [
+                    0.25,
+                    4
+                  ],
+                  [
+                    0.125,
+                    3
+                  ],
+                  [
+                    0.1875,
+                    1.75
+                  ],
+                  [
+                    0.15625,
+                    1.9375
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 5
+              },
+              {
+                "points": [
+                  [
+                    0.25,
+                    4
+                  ]
+                ],
+                "kind": "text",
+                "text": "1",
+                "color": "yellow",
+                "dx": 8,
+                "dy": -6
+              },
+              {
+                "points": [
+                  [
+                    0.125,
+                    3
+                  ]
+                ],
+                "kind": "text",
+                "text": "2",
+                "color": "yellow",
+                "dx": -8,
+                "dy": -8
+              },
+              {
+                "points": [
+                  [
+                    0.1875,
+                    1.75
+                  ]
+                ],
+                "kind": "text",
+                "text": "3",
+                "color": "yellow",
+                "dx": 8,
+                "dy": -10
+              },
+              {
+                "points": [
+                  [
+                    0.15625,
+                    1.9375
+                  ]
+                ],
+                "kind": "text",
+                "text": "4",
+                "color": "yellow",
+                "dx": -8,
+                "dy": -12
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "text": "★ [Companion: four rounds on [0, 0.5]](#/sem1/aiml-zc416/ch09/f-gd/37) · ★ [Sir P29](#/sem1/aiml-zc416/ch09/f-gd/8) · ★ [Mar 2026 Q3 (7 M)](#/sem1/aiml-zc416/ch09/f-gd/27) · [L9 set P12: trace and iteration count](#/sem1/aiml-zc416/ch09/f-gd/21)",
+          "color": "green"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "Exam versions often give φ′(α) instead of the ε-probe: then the sign of φ′(m) is the tilt. Same keep/drop rule."
+        }
+      ]
+    },
+    {
+      "title": "Topic 10: Golden-section search (slides 24-25)",
+      "lead": "Compare values at four points; drop the piece that cannot hold the minimum.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Smallest value at",
+            "Drop"
+          ],
+          "rows": [
+            [
+              "a",
+              "(m₁, b]"
+            ],
+            [
+              "m₁",
+              "(m₂, b]"
+            ],
+            [
+              "m₂",
+              "[a, m₁)"
+            ],
+            [
+              "b",
+              "[a, m₂)"
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Start with [a, b] = [0, α_{max}] and two mid-samples a < m₁ < m₂ < b.",
+            "Evaluate all four; drop the piece the table names.",
+            "Survivor holds one evaluated point p: add q in the larger of [a, p] and [p, b] (slide 25).",
+            "Survivor holds none: pick p at random, then q in the larger piece.",
+            "Repeat to the accuracy you need."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Why \"golden\": place the interior points 0.618 = (√5 − 1)/2 of the width from each end. Then one old point is reused every round, so a round costs **one** new evaluation (binary search: two)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Round",
+            "Points (h)",
+            "Smallest",
+            "Survivor"
+          ],
+          "rows": [
+            [
+              "1",
+              "0 (16), 1/6 (1.778), 1/3 (12.444), 0.5 (48)",
+              "m₁ = 1/6",
+              "[0, 1/3]"
+            ],
+            [
+              "2",
+              "0 (16), 1/6 (1.778), 0.25 (4), 1/3 (12.444)",
+              "m₁ = 1/6",
+              "[0, 0.25]"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "text": "[Companion: two rounds on [0, 0.5]](#/sem1/aiml-zc416/ch09/f-gd/38)",
+          "color": "green"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "Binary search and golden-section are exact methods and need unimodality. Armijo is inexact and does not."
+        }
+      ]
+    },
+    {
+      "title": "Topic 11: When do we use line search? (slide 26)",
+      "lead": "Total work = (work per step) × (number of steps).",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Line search converges to a local optimum, but each step is expensive: **rarely used in vanilla GD**.",
+            "Newton's method **requires** exact line search.",
+            "Vanilla GD uses fast **inexact** rules such as Armijo: accept a step once f drops by a set fraction of what the slope promised, otherwise shrink and retry.",
+            "Exact line search needs **fewer steps**, which may more than pay for the cost of each."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Policy (sir's illustration)",
+            "Evaluations per step",
+            "Steps",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Fixed step",
+              "1",
+              "400",
+              "400"
+            ],
+            [
+              "Armijo (inexact)",
+              "≈ 2",
+              "150",
+              "300"
+            ],
+            [
+              "Exact line search",
+              "≈ 12",
+              "40",
+              "480"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Note",
+          "text": "The numbers are sir's stylised illustration (`Lecture_9_Companion.pdf`, §13), not a benchmark. Change the ratios and a different row wins.",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Topic 12: Stochastic and mini-batch gradient descent (slides 27-30)",
+      "lead": "Use a random sample of the data to estimate the gradient.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "Batch:  θᵢ₊₁ = θᵢ − ηᵢ Σ_{n=1}^{N} ∇Lₙ(θᵢ)ᵀ          Sample:  J(S) = Σ_{i∈S} (wᵀXᵢ − yᵢ)²"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Name",
+            "Gradient from",
+            "Cost per step",
+            "Noise"
+          ],
+          "rows": [
+            [
+              "Batch GD (slide 27)",
+              "all N points",
+              "high",
+              "none"
+            ],
+            [
+              "Mini-batch SGD (slide 29)",
+              "a random subset S",
+              "medium",
+              "lower for larger S"
+            ],
+            [
+              "Stochastic GD (slide 29)",
+              "one random index",
+              "lowest",
+              "highest"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Why it works (slide 30): the sample gradient is an **unbiased** estimate of the true gradient.",
+            "With a suitably **decreasing** learning rate and mild assumptions, SGD converges almost surely to a local minimum.",
+            "Larger mini-batches give **lower variance** gradient estimates."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "text": "[Companion: per-point gradients and unbiasedness](#/sem1/aiml-zc416/ch09/f-gd/39)",
+          "color": "green"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "With a constant rate SGD jitters around the minimum forever; convergence needs the decay of Topic 6."
+        }
+      ]
     }
   ],
   "worked": [
@@ -1195,28 +2333,52 @@
       ],
       "steps": [
         {
-          "label": "Formula (slide 9)",
-          "text": "wₜ₊₁ = wₜ − η∇f(wₜ). Apply it to each coordinate."
+          "label": "What is tested",
+          "text": "The plain gradient-descent step, done twice."
         },
         {
-          "label": "Gradient",
-          "text": "∂f/∂w1 = 2·w1 and ∂f/∂w2 = 2·w2, so (∇f)(x) = [2·w1, 2·w2]."
+          "label": "Plan",
+          "text": "Gradient → plug in the point → η × gradient → subtract → f. Repeat."
         },
         {
-          "label": "Iteration 1",
-          "text": "At (4, 2) the gradient is [8, 4]. η × gradient = (0.8, 0.4). New point: (4 − 0.8, 2 − 0.4) = **(3.2, 1.6)**. f = 3.2² + 1.6² = 12.8 (it was 20)."
+          "label": "STEP 1 · Formula (slide 9)",
+          "text": "wₜ₊₁ = wₜ − η∇f(wₜ),   η = 0.1"
         },
         {
-          "label": "Iteration 2",
-          "text": "At (3.2, 1.6) the gradient is [6.4, 3.2]. η × gradient = (0.64, 0.32). New point: (3.2 − 0.64, 1.6 − 0.32) = **(2.56, 1.28)**. f = 8.192."
+          "label": "STEP 2 · Gradient",
+          "text": "∂f/∂w₁ = 2w₁,   ∂f/∂w₂ = 2w₂\n∇f = (2w₁, 2w₂)"
         },
         {
-          "label": "Optional · Check",
-          "text": "f decreases: 20, 12.8, 8.192. Each step multiplies both coordinates by 0.8, so after n steps you are at (4, 2) × 0.8ⁿ; for n = 2 that is (2.56, 1.28)."
+          "label": "STEP 3 · Iteration 1: gradient at (4, 2)",
+          "text": "∇f(4, 2) = (2·4, 2·2) = (8, 4)"
+        },
+        {
+          "label": "STEP 4 · Iteration 1: step",
+          "text": "η∇f = 0.1 × (8, 4) = (0.8, 0.4)\nw₁ = (4 − 0.8, 2 − 0.4) = **(3.2, 1.6)**\nf = 3.2² + 1.6² = 10.24 + 2.56 = **12.8** (was 16 + 4 = 20)"
+        },
+        {
+          "label": "STEP 5 · Iteration 2: gradient at (3.2, 1.6)",
+          "text": "∇f = (2·3.2, 2·1.6) = (6.4, 3.2)"
+        },
+        {
+          "label": "STEP 6 · Iteration 2: step",
+          "text": "η∇f = 0.1 × (6.4, 3.2) = (0.64, 0.32)\nw₂ = (3.2 − 0.64, 1.6 − 0.32) = **(2.56, 1.28)**\nf = 2.56² + 1.28² = 6.5536 + 1.6384 = **8.192**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* each step is w ← w − 0.1·2w = 0.8w, so w₂ = 0.8²·(4, 2) = (2.56, 1.28). f falls 20 → 12.8 → 8.192."
         },
         {
           "label": "Step-size lesson",
-          "text": "With η = 0.5 the first step is (4 − 4, 2 − 2) = (0, 0): the minimum in one step. That best η is what line search finds."
+          "text": "With η = 0.5 the first step is (4 − 4, 2 − 2) = (0, 0): the minimum in one step. Line search finds that best η."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(3.2, 1.6), f = 12.8; (2.56, 1.28), f = 8.192."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Adding η∇f instead of subtracting.\n• Using the old point's gradient in iteration 2."
         }
       ],
       "answer": "After two iterations the point is (2.56, 1.28), with f = 8.192.",
@@ -1369,7 +2531,7 @@
       "priorityWhy": "Recent paper (Feb 2026), 8 marks"
     },
     {
-      "title": "GD · 2024 end-sem Q4: the plain-GD part (momentum part to come)",
+      "title": "GD · Sep 2025 Q4 (plain-GD half): two steps on (x − 1)² + (y − 1)²",
       "tags": [
         "Past paper",
         "Plain GD"
@@ -1381,31 +2543,55 @@
         },
         {
           "type": "note",
-          "label": "Status",
-          "text": "This entry does only the plain-GD half, (a₁, b₁) and (a₂, b₂). The momentum half and the comparison come with Lecture 11.",
-          "color": "red"
+          "label": "The full question",
+          "text": "This entry does the plain-GD half, (a₁, b₁) and (a₂, b₂). The momentum half and the comparison are solved in Lecture 11: [Momentum · Sep 2025 Q4](#/sem1/aiml-zc416/ch11/f-momentum/2).",
+          "color": "blue"
         }
       ],
       "steps": [
         {
-          "label": "Formula (slide 9)",
-          "text": "Notation: this paper's symbol is kept, **α = 0.05 is the step size** (η on the lecture boards). Plain GD: xₜ₊₁ = xₜ − α∇f(xₜ), applied to each coordinate."
+          "label": "What is tested",
+          "text": "Two plain GD steps (the plain half of the question; the momentum half is in Lecture 11)."
         },
         {
-          "label": "Gradient",
-          "text": "∂f/∂x = 2(x − 1) and ∂f/∂y = 2(y − 1)."
+          "label": "Notation",
+          "text": "This paper's symbol is kept: **α = 0.05 is the step size** (η on the lecture boards)."
         },
         {
-          "label": "Iteration 1",
-          "text": "At (1.5, 1.5): gradient [1, 1]. α × gradient = (0.05, 0.05). **(a1, b1) = (1.45, 1.45).**"
+          "label": "STEP 1 · Formula",
+          "text": "(x, y) ← (x, y) − α∇f(x, y)"
         },
         {
-          "label": "Iteration 2",
-          "text": "At (1.45, 1.45): gradient [0.9, 0.9]. α × gradient = (0.045, 0.045). **(a2, b2) = (1.405, 1.405).**"
+          "label": "STEP 2 · Gradient",
+          "text": "∂f/∂x = 2(x − 1),   ∂f/∂y = 2(y − 1)"
         },
         {
-          "label": "Optional · Check",
-          "text": "The minimum is (1, 1). The gap shrinks by a factor 0.9 each step (0.5, 0.45, 0.405). Keep these two points for the comparison with momentum."
+          "label": "STEP 3 · Iteration 1: gradient at (1.5, 1.5)",
+          "text": "∇f = (2·0.5, 2·0.5) = (1, 1)"
+        },
+        {
+          "label": "STEP 4 · Iteration 1: step",
+          "text": "α∇f = 0.05 × (1, 1) = (0.05, 0.05)\n(a₁, b₁) = (1.5 − 0.05, 1.5 − 0.05) = **(1.45, 1.45)**"
+        },
+        {
+          "label": "STEP 5 · Iteration 2: gradient at (1.45, 1.45)",
+          "text": "∇f = (2·0.45, 2·0.45) = (0.9, 0.9)"
+        },
+        {
+          "label": "STEP 6 · Iteration 2: step",
+          "text": "α∇f = 0.05 × (0.9, 0.9) = (0.045, 0.045)\n(a₂, b₂) = (1.45 − 0.045, 1.45 − 0.045) = **(1.405, 1.405)**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* the gap to the minimum (1, 1) shrinks by 0.9 each step: 0.5 → 0.45 → 0.405."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "Plain GD: (1.45, 1.45), then (1.405, 1.405). Compare with momentum in [Lecture 11](#/sem1/aiml-zc416/ch11/f-momentum/2)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the −1 inside the gradient: 2(x − 1), not 2x."
         }
       ],
       "answer": "Plain GD: (a1, b1) = (1.45, 1.45) and (a2, b2) = (1.405, 1.405).",
@@ -1498,11 +2684,11 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "The GD update read backwards, and the step-size limit 2/λ_max."
+          "text": "The GD update read backwards, and the step-size limit 2/λ_{max}."
         },
         {
           "label": "Plan",
-          "text": "Write the update w_{t+1} = w_t − η∇f(w_t) coordinate by coordinate and solve for η. For (d): the Hessian of a quadratic is constant; its largest eigenvalue sets the limit 0 < η < 2/λ_max."
+          "text": "Write the update w_{t+1} = w_{t} − η∇f(w_{t}) coordinate by coordinate and solve for η. For (d): the Hessian of a quadratic is constant; its largest eigenvalue sets the limit 0 < η < 2/λ_{max}."
         },
         {
           "label": "STEP 1 · (a) Gradient",
@@ -1518,11 +2704,11 @@
         },
         {
           "label": "STEP 4 · (d) Convergence range",
-          "text": "H = [[2, 0], [0, 4]] (constant), eigenvalues 2 and 4, λ_max = 4.\nConverges for **0 < η < 2/4 = 0.5**.\n\n(At η = 0.5 the y-update is y − 0.5·4y = −y: it flips sign forever and never shrinks.)"
+          "text": "H = [[2, 0], [0, 4]] (constant), eigenvalues 2 and 4, λ_{max} = 4.\nConverges for **0 < η < 2/4 = 0.5**.\n\n(At η = 0.5 the y-update is y − 0.5·4y = −y: it flips sign forever and never shrinks.)"
         },
         {
           "label": "Where marks are lost",
-          "text": "• Using λ_min for the stability limit (it must be the largest eigenvalue).\n• Taking the gradient at the new point instead of the old one in the update."
+          "text": "• Using λ_{min} for the stability limit (it must be the largest eigenvalue).\n• Taking the gradient at the new point instead of the old one in the update."
         }
       ],
       "answer": "∇f(2, 1) = (4, 4); η = 0.2; next point (0.72, 0.04); f = 6, 1.52, 0.5216; converges for 0 < η < 0.5.",
@@ -1626,7 +2812,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Fit ŷ = w₀ + w₁x to the points (1, 2) and (2, 3) with J = ½ Σ(ŷᵢ − yᵢ)², starting from w₀ = w₁ = 0. The learning rate is η_t = 0.1/(1 + 0.5t) for iteration t = 1, 2, …\n\n(a) Write ∇J in terms of w₀, w₁.\n(b) Perform two iterations and report (w₀, w₁) after each.\n(c) Find η₁₀ and the percentage drop from η₁.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 30)"
+          "text": "Fit ŷ = w₀ + w₁x to the points (1, 2) and (2, 3) with J = ½ Σ(ŷᵢ − yᵢ)², starting from w₀ = w₁ = 0. The learning rate is η_{t} = 0.1/(1 + 0.5t) for iteration t = 1, 2, …\n\n(a) Write ∇J in terms of w₀, w₁.\n(b) Perform two iterations and report (w₀, w₁) after each.\n(c) Find η₁₀ and the percentage drop from η₁.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 30)"
         }
       ],
       "steps": [
@@ -1636,7 +2822,7 @@
         },
         {
           "label": "Plan",
-          "text": "Residuals rᵢ = ŷᵢ − yᵢ at the current weights; ∂J/∂w₀ = Σrᵢ, ∂J/∂w₁ = Σxᵢrᵢ; use the η_t of **that** iteration (the schedule starts at t = 1)."
+          "text": "Residuals rᵢ = ŷᵢ − yᵢ at the current weights; ∂J/∂w₀ = Σrᵢ, ∂J/∂w₁ = Σxᵢrᵢ; use the η_{t} of **that** iteration (the schedule starts at t = 1)."
         },
         {
           "label": "STEP 1 · (a) Gradient",
@@ -1648,7 +2834,7 @@
         },
         {
           "label": "STEP 3 · (b) Iteration 2",
-          "text": "η₂ = 0.1/2 = 0.05\n∇J = (2(0.3333) + 3(0.5333) − 5, 3(0.3333) + 5(0.5333) − 8) = (−2.7333, −4.3333)\nw = (0.3333 + 0.05·2.7333, 0.5333 + 0.05·4.3333) = **(0.47, 0.75)**\n\n| t | η_t | w before | ∇J | w after |\n| 1 | 0.0667 | (0, 0) | (−5, −8) | (0.3333, 0.5333) |\n| 2 | 0.05 | (0.3333, 0.5333) | (−2.7333, −4.3333) | (0.47, 0.75) |"
+          "text": "η₂ = 0.1/2 = 0.05\n∇J = (2(0.3333) + 3(0.5333) − 5, 3(0.3333) + 5(0.5333) − 8) = (−2.7333, −4.3333)\nw = (0.3333 + 0.05·2.7333, 0.5333 + 0.05·4.3333) = **(0.47, 0.75)**\n\n| t | η_{t} | w before | ∇J | w after |\n| 1 | 0.0667 | (0, 0) | (−5, −8) | (0.3333, 0.5333) |\n| 2 | 0.05 | (0.3333, 0.5333) | (−2.7333, −4.3333) | (0.47, 0.75) |"
         },
         {
           "label": "STEP 4 · (c) Decay",
@@ -1681,20 +2867,56 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "f′ = 6x² − 18x + 12 = 6(x − 1)(x − 2) = 0 ⇒ **x = 1, 2**"
+          "label": "What is tested",
+          "text": "Stationary points (f′ = 0), the 1-D second-derivative test, and local vs global minimum."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "f″ = 12x − 18: f″(1) = −6 < 0 ⇒ **local max, f(1) = 10**; f″(2) = 6 > 0 ⇒ **local min, f(2) = 9**"
+          "label": "Plan",
+          "text": "f′ → set to 0 and factor → f″ at each point → f values → look at x → ±∞ for global."
         },
         {
-          "label": "STEP 3 · (c)",
-          "text": "f → −∞ as x → −∞ (odd degree) ⇒ **no global minimum**: x = 2 is only local."
+          "label": "STEP 1 · (a) First derivative",
+          "text": "f(x) = 2x³ − 9x² + 12x + 5\nf′(x) = 6x² − 18x + 12"
+        },
+        {
+          "label": "STEP 2 · (a) Set f′ = 0",
+          "text": "6x² − 18x + 12 = 0\nDivide by 6: x² − 3x + 2 = 0"
+        },
+        {
+          "label": "STEP 3 · (a) Factor",
+          "text": "x² − 3x + 2 = (x − 1)(x − 2) = 0\n**x = 1 or x = 2**"
+        },
+        {
+          "label": "STEP 4 · (b) Second derivative",
+          "text": "f″(x) = 12x − 18"
+        },
+        {
+          "label": "STEP 5 · (b) At x = 1",
+          "text": "f″(1) = 12 − 18 = −6 < 0 ⇒ **local maximum**\nf(1) = 2 − 9 + 12 + 5 = **10**"
+        },
+        {
+          "label": "STEP 6 · (b) At x = 2",
+          "text": "f″(2) = 24 − 18 = 6 > 0 ⇒ **local minimum**\nf(2) = 16 − 36 + 24 + 5 = **9**"
+        },
+        {
+          "label": "STEP 7 · (c) Behaviour at the ends",
+          "text": "Leading term 2x³ (odd degree):\nx → +∞ ⇒ f → +∞\nx → −∞ ⇒ f → −∞ (e.g. f(−10) = −2000 − 900 − 120 + 5 = −3015)"
+        },
+        {
+          "label": "STEP 8 · (c) Conclusion",
+          "text": "f goes below 9 (all the way to −∞), so the local minimum at x = 2 is not the lowest value.\n**No global minimum over ℝ.**"
+        },
+        {
+          "label": "Quick rule · global minimum from the leading term",
+          "text": "1. Find every local minimum and its f value.\n2. Check the ends: f as x → +∞ and x → −∞.\n3. Compare: any end → −∞ ⇒ no global minimum; otherwise the smallest local minimum is global.\n\n| Leading term | Ends | Global minimum? |\n| Odd power (x³, x⁵) | one end → −∞ | **never** |\n| Even power, positive coefficient (3x⁴) | both → +∞ | **yes**: the lowest local minimum |\n| Even power, negative coefficient (−x⁴) | both → −∞ | **never** |\n\nHere: 2x³ is odd ⇒ no global minimum. Compare [Sir P21](#/sem1/aiml-zc416/ch08/worked/3): 3x⁴ ⇒ global minimum = the lower of F(−1) = 0 and F(2) = −27."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) x = 1, x = 2. (b) x = 1 local max, f = 10; x = 2 local min, f = 9. (c) No global minimum: f → −∞ as x → −∞."
         },
         {
           "label": "Where marks are lost",
-          "text": "Calling x = 2 'global' without checking ±∞."
+          "text": "• Calling x = 2 the global minimum without checking x → ±∞.\n• Arithmetic in f(1), f(2): write each term before adding."
         }
       ],
       "answer": "x = 1 local max (f = 10); x = 2 local min (f = 9); no global minimum.",
@@ -1716,16 +2938,48 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "∇f = (2x, 4y) ⇒ **x ← 0.8x, y ← 0.6y**"
+          "label": "What is tested",
+          "text": "The GD update written per coordinate, two iterations, and checking f decreases."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "| k | point | gradient | f |\n| 0 | (4, 2) | (8, 8) | 24 |\n| 1 | (3.2, 1.2) | (6.4, 4.8) | 13.12 |\n| 2 | (2.56, 0.72) | – | 7.5904 |"
+          "label": "Plan",
+          "text": "Gradient → update equations → plug in twice → f each time."
         },
         {
-          "label": "STEP 3 · (c)",
-          "text": "24 ≥ 13.12 ≥ 7.5904 ✓ (y converges faster: factor 0.6 < 0.8)"
+          "label": "Notation",
+          "text": "Sir's set uses γ for the step size (η on the lecture boards)."
+        },
+        {
+          "label": "STEP 1 · (a) Gradient",
+          "text": "∂f/∂x = 2x,   ∂f/∂y = 4y"
+        },
+        {
+          "label": "STEP 2 · (a) Update equations",
+          "text": "x ← x − 0.1·2x = **0.8x**\ny ← y − 0.1·4y = **0.6y**"
+        },
+        {
+          "label": "STEP 3 · (b) Start",
+          "text": "(x₀, y₀) = (4, 2),   f₀ = 16 + 2·4 = 24"
+        },
+        {
+          "label": "STEP 4 · (b) Iteration 1",
+          "text": "x₁ = 0.8 × 4 = 3.2\ny₁ = 0.6 × 2 = 1.2\nf₁ = 3.2² + 2·1.2² = 10.24 + 2.88 = **13.12**"
+        },
+        {
+          "label": "STEP 5 · (b) Iteration 2",
+          "text": "x₂ = 0.8 × 3.2 = 2.56\ny₂ = 0.6 × 1.2 = 0.72\nf₂ = 2.56² + 2·0.72² = 6.5536 + 1.0368 = **7.5904**"
+        },
+        {
+          "label": "STEP 6 · (c) Monotone?",
+          "text": "24 > 13.12 > 7.5904 ✓ decreasing.\ny shrinks faster (factor 0.6) than x (factor 0.8) because its curvature is larger."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "x ← 0.8x, y ← 0.6y; (3.2, 1.2), f = 13.12; (2.56, 0.72), f = 7.5904; decreasing."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing ∂f/∂y = 2y: the 2 in 2y² makes it 4y."
         }
       ],
       "answer": "(3.2, 1.2), f = 13.12; (2.56, 0.72), f = 7.5904; decreasing.",
@@ -1747,16 +3001,40 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "| t | 0.8e^{−0.05t} | 0.8/(1 + 0.05t) |\n| 10 | 0.4852 | 0.5333 |\n| 20 | 0.2943 | 0.4000 |\nExponential decays faster."
+          "label": "What is tested",
+          "text": "The three decay schedules on slide 16, as numbers."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "Divisions at t = 5 and 10 ⇒ epoch 12: α = 0.8/3² = **0.0889**"
+          "label": "Notation",
+          "text": "α = learning rate, t = epoch, k = 0.05, α₀ = 0.8."
         },
         {
-          "label": "STEP 3 · (c)",
-          "text": "1 + 0.05t = 2 ⇒ **t = 1/k = 20**"
+          "label": "STEP 1 · Formulas",
+          "text": "Exponential: αₜ = α₀e^{−kt}\nInverse: αₜ = α₀ / (1 + kt)"
+        },
+        {
+          "label": "STEP 2 · (a) t = 10",
+          "text": "Exponential: 0.8·e^{−0.5} = 0.8 × 0.6065 = **0.4852**\nInverse: 0.8 / (1 + 0.5) = 0.8 / 1.5 = **0.5333**"
+        },
+        {
+          "label": "STEP 3 · (a) t = 20",
+          "text": "Exponential: 0.8·e^{−1} = 0.8 × 0.3679 = **0.2943**\nInverse: 0.8 / (1 + 1) = **0.4000**\nExponential decays faster."
+        },
+        {
+          "label": "STEP 4 · (b) Step decay",
+          "text": "Divide by 3 at t = 5 and at t = 10; epoch 12 comes after both:\nα = 0.8 / 3² = 0.8 / 9 = **0.0889**"
+        },
+        {
+          "label": "STEP 5 · (c) Inverse reaches α₀/2",
+          "text": "α₀ / (1 + kt) = α₀/2 ⇒ 1 + kt = 2 ⇒ t = 1/k = 1/0.05 = **20**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) exp 0.4852, 0.2943; inverse 0.5333, 0.4000. (b) 0.0889. (c) t = 20."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Calculator: e^{−0.5}, not e^{−5}.\n• Counting the divisions in (b): t = 5 and t = 10 are both before epoch 12."
         }
       ],
       "answer": "(a) 0.4852, 0.2943 vs 0.5333, 0.4; (b) 0.0889; (c) t = 20.",
@@ -1778,16 +3056,48 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "f = (x − 1)² + (y − 2)² ⇒ **(1, 2), f* = 0**"
+          "label": "What is tested",
+          "text": "Exact minimiser by completing the square, then two GD steps."
         },
         {
-          "label": "STEP 2 · (b) Iteration 1",
-          "text": "∇f(0, 0) = (−2, −4) ⇒ (0.5, 1), f = 1.25 (from 5)"
+          "label": "Notation",
+          "text": "γ = step size (η on the lecture boards)."
         },
         {
-          "label": "STEP 3 · (b) Iteration 2",
-          "text": "∇f(0.5, 1) = (−1, −2) ⇒ **(0.75, 1.5), f = 0.3125**\nEach step goes halfway to (1, 2); f shrinks by 4 each time."
+          "label": "STEP 1 · (a) Complete the square",
+          "text": "x² − 2x = (x − 1)² − 1\ny² − 4y = (y − 2)² − 4\nf = (x − 1)² + (y − 2)² − 1 − 4 + 5 = (x − 1)² + (y − 2)²"
+        },
+        {
+          "label": "STEP 2 · (a) Minimiser",
+          "text": "Both squares are 0 at **(1, 2)**, so **f* = 0**"
+        },
+        {
+          "label": "Optional · (a) Another way: set the gradient to 0",
+          "text": "∂f/∂x = 2x − 2 = 0  →  x = 1\n∂f/∂y = 2y − 4 = 0  →  y = 2\nf_{xx} = 2 > 0,  f_{yy} = 2,  f_{xy} = 0\nD = f_{xx}f_{yy} − f_{xy}² = 2·2 − 0² = 4 > 0  →  **minimum**\nf(1, 2) = 1 + 4 − 2 − 8 + 5 = **0**\n*Do not skip the D check: gradient = 0 only finds a stationary point. Completing the square needs no check, because squares cannot go below 0.*"
+        },
+        {
+          "label": "STEP 3 · (b) Gradient",
+          "text": "∂f/∂x = 2x − 2,   ∂f/∂y = 2y − 4"
+        },
+        {
+          "label": "STEP 4 · (b) Iteration 1",
+          "text": "∇f(0, 0) = (−2, −4)\nγ∇f = 0.25 × (−2, −4) = (−0.5, −1)\n(x₁, y₁) = (0 + 0.5, 0 + 1) = **(0.5, 1)**\nf = 0.25 + 1 = **1.25** (was 5)"
+        },
+        {
+          "label": "STEP 5 · (b) Iteration 2",
+          "text": "∇f(0.5, 1) = (−1, −2)\nγ∇f = (−0.25, −0.5)\n(x₂, y₂) = (0.75, 1.5)\nf = 0.0625 + 0.25 = **0.3125**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* each step goes halfway to (1, 2), so f is divided by 4: 5 → 1.25 → 0.3125."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(1, 2), f* = 0; (0.5, 1), f = 1.25; (0.75, 1.5), f = 0.3125."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Minus a negative: 0 − 0.25(−2) = +0.5."
         }
       ],
       "answer": "(1, 2), f* = 0; (0.5, 1) f = 1.25, (0.75, 1.5) f = 0.3125.",
@@ -1809,16 +3119,48 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "∇f = (3x² − 3, 2y − 2) = 0 ⇒ **(1, 1) and (−1, 1)**"
+          "label": "What is tested",
+          "text": "Critical points of a two-variable function, the Hessian test, and where GD can end up."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "H = [[6x, 0], [0, 2]]: at (1, 1) diag(6, 2) ⇒ **local min**; at (−1, 1) diag(−6, 2) ⇒ **saddle**"
+          "label": "Plan",
+          "text": "Partials = 0 → points → H at each → f values → which one GD reaches."
         },
         {
-          "label": "STEP 3 · (c)",
-          "text": "f(1, 1) = −3, f(−1, 1) = 1. GD converges to **(1, 1)** (any x-perturbation escapes the saddle). No global min: f → −∞ as x → −∞."
+          "label": "STEP 1 · (a) Partials",
+          "text": "∂f/∂x = 3x² − 3,   ∂f/∂y = 2y − 2"
+        },
+        {
+          "label": "STEP 2 · (a) Solve",
+          "text": "3x² − 3 = 0 ⇒ x² = 1 ⇒ x = 1 or −1\n2y − 2 = 0 ⇒ y = 1\nPoints **(1, 1) and (−1, 1)**"
+        },
+        {
+          "label": "STEP 3 · (b) Hessian",
+          "text": "f_{xx} = 6x,  f_{xy} = 0,  f_{yy} = 2\nH = [[6x, 0], [0, 2]]"
+        },
+        {
+          "label": "STEP 4 · (b) At (1, 1)",
+          "text": "H = [[6, 0], [0, 2]]: D₁ = 6 > 0, D₂ = 12 > 0 ⇒ positive definite ⇒ **local minimum**"
+        },
+        {
+          "label": "STEP 5 · (b) At (−1, 1)",
+          "text": "H = [[−6, 0], [0, 2]]: D₂ = −12 < 0 ⇒ indefinite ⇒ **saddle**"
+        },
+        {
+          "label": "STEP 6 · (c) Values",
+          "text": "f(1, 1) = 1 − 3 + 1 − 2 = **−3**\nf(−1, 1) = −1 + 3 + 1 − 2 = **1**"
+        },
+        {
+          "label": "STEP 7 · (c) GD",
+          "text": "GD settles at the **local minimum (1, 1)**: at the saddle any small push in x moves it away.\nNo global minimum: x³ → −∞ as x → −∞."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(1, 1) local min, f = −3; (−1, 1) saddle, f = 1; GD converges to (1, 1)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Missing x = −1.\n• Calling (1, 1) the global minimum."
         }
       ],
       "answer": "(1, 1) local min f = −3; (−1, 1) saddle f = 1; GD goes to (1, 1).",
@@ -1840,26 +3182,61 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "∇f = Ax − b = 0 ⇒ 4x + y = 1, x + 3y = 2 ⇒ **x* = (1/11, 7/11)**; f* = −½bᵀx* = **−15/22 ≈ −0.682**"
+          "label": "What is tested",
+          "text": "Gradient of a quadratic form, the exact minimiser, a fixed step vs the exact line-search step."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "g₀ = −b = (−1, −2) ⇒ x₁ = (0.1, 0.2); x₁ᵀAx₁ = 0.2, bᵀx₁ = 0.5 ⇒ **f = −0.4**"
+          "label": "Notation",
+          "text": "γ = step size; g = ∇f."
         },
         {
-          "label": "STEP 3 · (c) Derive γ*",
-          "text": "h(γ) = f(x − γg): h′(γ) = −gᵀ(Ax − b − γAg) = −gᵀg + γgᵀAg = 0 ⇒ **γ* = gᵀg/(gᵀAg)** (h″ = gᵀAg > 0)"
+          "label": "STEP 1 · (a) Gradient",
+          "text": "∇f = Ax − b"
         },
         {
-          "label": "STEP 4 · (c) Apply",
-          "text": "gᵀg = 5, Ag₀ = (−6, −7), gᵀAg = 20 ⇒ γ* = 0.25 ⇒ x₁ = (0.25, 0.5), **f = −0.625**\n| | f after one step |\n| fixed γ = 0.1 | −0.400 |\n| exact γ* = 0.25 | −0.625 |\n| optimum | −0.682 |"
+          "label": "STEP 2 · (a) Solve Ax = b",
+          "text": "4x + y = 1\nx + 3y = 2\nFrom the first, y = 1 − 4x; put in the second: x + 3 − 12x = 2 ⇒ x = 1/11, y = 7/11\n**x* = (1/11, 7/11)**"
+        },
+        {
+          "label": "STEP 3 · (a) f*",
+          "text": "At the minimiser f* = −½bᵀx* = −½(1/11 + 14/11) = **−15/22 ≈ −0.682**"
+        },
+        {
+          "label": "STEP 4 · (b) Gradient at x₀",
+          "text": "g₀ = A·0 − b = (−1, −2)"
+        },
+        {
+          "label": "STEP 5 · (b) Fixed step",
+          "text": "**New point**\nx₁ = x₀ − γg₀ = [[0], [0]] − 0.1·[[−1], [−2]] = [[0 + 0.1], [0 + 0.2]] = **[[0.1], [0.2]]**\n**Ax₁** (row of A times x₁)\nrow 1: 4(0.1) + 1(0.2) = 0.4 + 0.2 = 0.6\nrow 2: 1(0.1) + 3(0.2) = 0.1 + 0.6 = 0.7\nAx₁ = [[0.6], [0.7]]\n**x₁ᵀAx₁** (x₁ dotted with Ax₁)\nx₁ᵀAx₁ = 0.1(0.6) + 0.2(0.7) = 0.06 + 0.14 = 0.2\n**bᵀx₁** (b dotted with x₁)\nbᵀx₁ = 1(0.1) + 2(0.2) = 0.1 + 0.4 = 0.5\n**f(x₁) = ½x₁ᵀAx₁ − bᵀx₁**\nf = ½(0.2) − 0.5 = 0.1 − 0.5 = **−0.4**"
+        },
+        {
+          "label": "STEP 6 · (c) Derive γ*",
+          "text": "h(γ) = f(x − γg)\nh′(γ) = −gᵀ(A(x − γg) − b) = −gᵀg + γ·gᵀAg = 0\n**γ* = gᵀg / (gᵀAg)**   (h″ = gᵀAg > 0, so a minimum)"
+        },
+        {
+          "label": "STEP 7 · (c) Apply at x₀",
+          "text": "**gᵀg**, with g₀ = [[−1], [−2]]\ngᵀg = (−1)² + (−2)² = 1 + 4 = 5\n**Ag₀**\nrow 1: 4(−1) + 1(−2) = −4 − 2 = −6\nrow 2: 1(−1) + 3(−2) = −1 − 6 = −7\nAg₀ = [[−6], [−7]]\n**gᵀAg** (g₀ dotted with Ag₀)\ngᵀAg = (−1)(−6) + (−2)(−7) = 6 + 14 = 20\n**γ*** = gᵀg / gᵀAg = 5/20 = **0.25**\n**New point**\nx₁ = x₀ − γ*g₀ = [[0], [0]] − 0.25·[[−1], [−2]] = **[[0.25], [0.5]]**\n**f(x₁)**\nAx₁: row 1: 4(0.25) + 1(0.5) = 1.5; row 2: 1(0.25) + 3(0.5) = 1.75\nx₁ᵀAx₁ = 0.25(1.5) + 0.5(1.75) = 0.375 + 0.875 = 1.25\nbᵀx₁ = 1(0.25) + 2(0.5) = 1.25\nf = ½(1.25) − 1.25 = 0.625 − 1.25 = **−0.625**"
+        },
+        {
+          "label": "STEP 8 · (c) Compare",
+          "text": "fixed γ = 0.1: −0.400\nexact γ* = 0.25: −0.625\noptimum: −0.682\nThe exact step gets much closer in one move."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "x* = (1/11, 7/11), f* = −15/22; fixed step f = −0.4; γ* = 0.25, f = −0.625."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Sign of g₀: it is −b, so x₁ = −0.1(−b) = +0.1b."
         }
       ],
       "answer": "x* = (1/11, 7/11), f* = −15/22; fixed step f = −0.4; γ* = 0.25, f = −0.625.",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
-      "marks": 8
+      "marks": 8,
+      "revisit": {
+        "note": "Not completed yet (2 Dec). Work through (b) and (c) again: Ax row by row, xᵀAx, bᵀx, then f."
+      }
     },
     {
       "title": "GD · Sir's L9 set Problem 7: derive the optimal step for 3x² + y² (8 marks)",
@@ -1875,16 +3252,56 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a) h(γ)",
-          "text": "∇f = (6x, 2y) ⇒ trial point ((1 − 6γ)x, (1 − 2γ)y) ⇒ **h = 3(1 − 6γ)²x² + (1 − 2γ)²y²**"
+          "label": "What is tested",
+          "text": "Deriving the exact line-search step for a quadratic (same method as slide 12)."
         },
         {
-          "label": "STEP 2 · (a) Minimise",
-          "text": "h′ = −36x²(1 − 6γ) − 4y²(1 − 2γ) = 0 ⇒ 36x² + 4y² = γ(216x² + 8y²) ⇒ **γ* = (9x² + y²)/(54x² + 2y²)**"
+          "label": "Plan",
+          "text": "Same 6 moves for every exact-step question:\n① gradient ∇f\n② new point = old point − γ∇f (γ left as a letter)\n③ h(γ) = f(new point)\n④ differentiate h with respect to γ\n⑤ set h′(γ) = 0 and solve for γ\n⑥ put in the numbers: γ, then the new point, then f"
         },
         {
-          "label": "STEP 3 · (b)",
-          "text": "At (1, 3): γ* = 18/72 = **¼** ⇒ new point **(−½, 3/2)**, f: 12 → **3** (75% removed)"
+          "label": "Notation",
+          "text": "γ = step size (η on the lecture boards)."
+        },
+        {
+          "label": "STEP 1 · (a) ① Gradient",
+          "text": "f = 3x² + y²\n∂f/∂x = 6x\n∂f/∂y = 2y\n∇f = (6x, 2y)"
+        },
+        {
+          "label": "STEP 2 · (a) ② New point after one step",
+          "text": "new point = (x, y) − γ(6x, 2y)\nnew x = x − 6γx = x(1 − 6γ)\nnew y = y − 2γy = y(1 − 2γ)\n(take x and y out as common factors)"
+        },
+        {
+          "label": "STEP 3 · (a) ③ h(γ) = f at the new point",
+          "text": "f takes 3 × the square of the first input plus the square of the second:\nh(γ) = 3(new x)² + (new y)²\n= 3[x(1 − 6γ)]² + [y(1 − 2γ)]²\n**h(γ) = 3(1 − 6γ)²x² + (1 − 2γ)²y²**   (the form the question asks you to show)"
+        },
+        {
+          "label": "STEP 4 · (a) ④ Differentiate with respect to γ",
+          "text": "Chain rule: d/dγ (1 − 6γ)² = 2(1 − 6γ)·(−6)\nd/dγ (1 − 2γ)² = 2(1 − 2γ)·(−2)\nh′(γ) = 3x²·2(1 − 6γ)(−6) + y²·2(1 − 2γ)(−2)\n= −36x²(1 − 6γ) − 4y²(1 − 2γ)"
+        },
+        {
+          "label": "STEP 5 · (a) ⑤ Set h′(γ) = 0 and solve",
+          "text": "−36x²(1 − 6γ) − 4y²(1 − 2γ) = 0\nOpen the brackets: −36x² + 216γx² − 4y² + 8γy² = 0\nγ terms on one side: γ(216x² + 8y²) = 36x² + 4y²\nγ = (36x² + 4y²) / (216x² + 8y²)\nDivide top and bottom by 4:\n**γ* = (9x² + y²) / (54x² + 2y²)**"
+        },
+        {
+          "label": "STEP 6 · (b) ⑥ Best γ at (1, 3)",
+          "text": "x² = 1, y² = 9\nγ* = (9·1 + 9) / (54·1 + 2·9) = 18/72 = **¼**"
+        },
+        {
+          "label": "STEP 7 · (b) ⑥ New point",
+          "text": "x₁ = x(1 − 6γ*) = 1·(1 − 6/4) = −½\ny₁ = y(1 − 2γ*) = 3·(1 − 2/4) = 3/2\n**(x₁, y₁) = (−½, 3/2)**"
+        },
+        {
+          "label": "STEP 8 · (b) ⑥ New f",
+          "text": "f(1, 3) = 3·1 + 9 = 12\nf(−½, 3/2) = 3·¼ + 9/4 = 3/4 + 9/4 = **3**\nf drops 12 → 3 (75% removed)."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "γ* = (9x² + y²)/(54x² + 2y²); γ* = ¼ at (1, 3); new point (−½, 3/2), f 12 → 3."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Chain rule: d/dγ (1 − 6γ)² = 2(1 − 6γ)(−6)."
         }
       ],
       "answer": "γ* = (9x² + y²)/(54x² + 2y²); ¼ at (1, 3); (−½, 3/2), f 12 → 3.",
@@ -1906,16 +3323,40 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "∂J/∂w₁ = 3w₁² + w₂² = **13**; ∂J/∂w₂ = 2w₁w₂ = **4**"
+          "label": "What is tested",
+          "text": "Gradient checking: forward vs central differences and their error sizes."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "J(2, 1) = 10. J(2.1, 1) = 11.361 ⇒ 13.61 (error 0.61); J(2, 1.1) = 10.42 ⇒ 4.20 (error 0.20)"
+          "label": "STEP 1 · (a) Analytic",
+          "text": "∂J/∂w₁ = 3w₁² + w₂² = 12 + 1 = **13**\n∂J/∂w₂ = 2w₁w₂ = **4**"
         },
         {
-          "label": "STEP 3 · (c)",
-          "text": "J(1.9, 1) = 8.759 ⇒ (11.361 − 8.759)/0.2 = **13.01** (error 0.01)\nForward error O(Δ) ≈ 0.6; central O(Δ²) ≈ 0.01."
+          "label": "STEP 2 · (b) Base value",
+          "text": "J(2, 1) = 8 + 2 = 10"
+        },
+        {
+          "label": "STEP 3 · (b) Forward in w₁",
+          "text": "J(2.1, 1) = 9.261 + 2.1 = 11.361\n(11.361 − 10)/0.1 = **13.61**, error 0.61"
+        },
+        {
+          "label": "STEP 4 · (b) Forward in w₂",
+          "text": "J(2, 1.1) = 8 + 2·1.21 = 10.42\n(10.42 − 10)/0.1 = **4.20**, error 0.20"
+        },
+        {
+          "label": "STEP 5 · (c) Central in w₁",
+          "text": "J(1.9, 1) = 6.859 + 1.9 = 8.759\n(11.361 − 8.759)/0.2 = **13.01**, error 0.01"
+        },
+        {
+          "label": "STEP 6 · (c) Compare",
+          "text": "Forward error ∝ Δ (≈ 0.6); central error ∝ Δ² (≈ 0.01): central is far more accurate."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "Analytic (13, 4); forward (13.61, 4.20), errors 0.61, 0.20; central 13.01, error 0.01."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Central difference divides by 2Δ = 0.2, not Δ."
         }
       ],
       "answer": "Analytic (13, 4); forward (13.61, 4.20), errors 0.61, 0.20; central 13.01, error 0.01.",
@@ -1937,16 +3378,40 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a) Direction",
-          "text": "∇J = (2x, 8y) ⇒ ∇J(w₀) = (4, 8), direction −(4, 8)"
+          "label": "What is tested",
+          "text": "One step of steepest descent with exact line search."
+        },
+        {
+          "label": "Notation",
+          "text": "γ = step size (η on the lecture boards)."
+        },
+        {
+          "label": "STEP 1 · (a) Gradient",
+          "text": "∇J = (2x, 8y)\n∇J(2, 1) = (4, 8); descent direction **−(4, 8)**"
         },
         {
           "label": "STEP 2 · (a) h(γ)",
-          "text": "h = (2 − 4γ)² + 4(1 − 8γ)²; h′ = −8(2 − 4γ) − 64(1 − 8γ) = 544γ − 80 = 0 ⇒ **γ* = 5/34 ≈ 0.147**"
+          "text": "w₀ − γ∇J = (2 − 4γ, 1 − 8γ)\nh(γ) = (2 − 4γ)² + 4(1 − 8γ)²"
         },
         {
-          "label": "STEP 3 · (b)",
-          "text": "w₁ = (2 − 20/34, 1 − 40/34) = **(24/17, −3/17) ≈ (1.412, −0.176)**; J: 8 → **36/17 ≈ 2.118** (≈ 74% drop). The y-coordinate overshoots past 0: zig-zag."
+          "label": "STEP 3 · (a) h′ = 0",
+          "text": "h′ = −8(2 − 4γ) − 64(1 − 8γ)\n= −16 + 32γ − 64 + 512γ = 544γ − 80 = 0\n**γ* = 80/544 = 5/34 ≈ 0.147**"
+        },
+        {
+          "label": "STEP 4 · (b) w₁",
+          "text": "x = 2 − 4·5/34 = 2 − 20/34 = 24/17\ny = 1 − 8·5/34 = 1 − 40/34 = −3/17\n**w₁ = (24/17, −3/17) ≈ (1.412, −0.176)**"
+        },
+        {
+          "label": "STEP 5 · (b) Drop in J",
+          "text": "J(w₀) = 4 + 4 = 8\nJ(w₁) = (24/17)² + 4(3/17)² = 576/289 + 36/289 = 612/289 = **36/17 ≈ 2.118**\nDrop ≈ 5.88 (about 74%). y overshoots past 0: the zig-zag."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "γ* = 5/34; w₁ = (24/17, −3/17); J 8 → 36/17."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• The 4 in front of y²: 4(1 − 8γ)² differentiates to −64(1 − 8γ)."
         }
       ],
       "answer": "γ* = 5/34; w₁ = (24/17, −3/17); J 8 → 36/17.",
@@ -1968,16 +3433,40 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "∇f = (2x + y, x + 2y) = 0 ⇒ **(0, 0)**; H = [[2, 1], [1, 2]], eigenvalues 3, 1 > 0 ⇒ global min"
+          "label": "What is tested",
+          "text": "A quadratic with a cross term: minimiser, Hessian, GD steps, and why x and y are coupled."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "| k | point | ∇f | f |\n| 0 | (2, 0) | (4, 2) | 4 |\n| 1 | (1.2, −0.4) | (2.0, 0.4) | 1.12 |\n| 2 | (0.8, −0.48) | – | 0.4864 |"
+          "label": "Notation",
+          "text": "γ = step size (η on the lecture boards)."
         },
         {
-          "label": "STEP 3 · (c)",
-          "text": "At (2, 0), ∂f/∂y = x + 2y = **2 ≠ 0** although y is already 0: the cross term xy drags y (the off-diagonal 1 in H)."
+          "label": "STEP 1 · (a) Gradient = 0",
+          "text": "∂f/∂x = 2x + y,   ∂f/∂y = x + 2y\n2x + y = 0 and x + 2y = 0 ⇒ **(0, 0)**"
+        },
+        {
+          "label": "STEP 2 · (a) Hessian",
+          "text": "H = [[2, 1], [1, 2]]: D₁ = 2 > 0, D₂ = 4 − 1 = 3 > 0 (eigenvalues 3 and 1) ⇒ positive definite ⇒ **global minimum**, f = 0"
+        },
+        {
+          "label": "STEP 3 · (b) Iteration 1",
+          "text": "∇f(2, 0) = (4, 2)\n(x₁, y₁) = (2 − 0.8, 0 − 0.4) = **(1.2, −0.4)**\nf = 1.44 − 0.48 + 0.16 = **1.12** (was 4)"
+        },
+        {
+          "label": "STEP 4 · (b) Iteration 2",
+          "text": "∇f(1.2, −0.4) = (2.4 − 0.4, 1.2 − 0.8) = (2.0, 0.4)\n(x₂, y₂) = (1.2 − 0.4, −0.4 − 0.08) = **(0.8, −0.48)**\nf = 0.64 − 0.384 + 0.2304 = **0.4864**"
+        },
+        {
+          "label": "STEP 5 · (c) Coupling",
+          "text": "At (2, 0), y is already 0, but ∂f/∂y = x + 2y = **2 ≠ 0**, so GD still moves y (to −0.4). The xy term (the off-diagonal 1 in H) links the coordinates."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(0, 0) min (eigenvalues 3, 1); (1.2, −0.4), f = 1.12; (0.8, −0.48), f = 0.4864; ∂f/∂y = 2 at (2, 0)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Dropping the cross term when computing f: xy is negative here."
         }
       ],
       "answer": "(0, 0) min (eigenvalues 3, 1); (1.2, −0.4) f = 1.12, (0.8, −0.48) f = 0.4864; ∂f/∂y = 2 at (2, 0).",
@@ -1994,28 +3483,60 @@
       "problem": [
         {
           "type": "p",
-          "text": "The line ŷ = ax + b is fitted to x = 0, 1, 2, 3 and y = 1, 3, 5, 7 by minimizing L(a, b) = Σ (yᵢ − (axᵢ + b))².\n(a) Find the exact minimizer (a*, b*) via the normal equations and interpret L*. [3]\n(b) From (a₀, b₀) = (0, 0) with γ = 0.05, perform two GD iterations; report the gradient, the parameters and L after each. [5]\n(c) The Hessian of L is H = 2[[Σxᵢ², Σxᵢ], [Σxᵢ, n]], with eigenvalues λ ≈ 33.6 and ≈ 2.4. Compute the largest usable learning rate γ_max = 2/λ_max and use it to explain the path seen in (b). [2]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+          "text": "The line ŷ = ax + b is fitted to x = 0, 1, 2, 3 and y = 1, 3, 5, 7 by minimizing L(a, b) = Σ (yᵢ − (axᵢ + b))².\n(a) Find the exact minimizer (a*, b*) via the normal equations and interpret L*. [3]\n(b) From (a₀, b₀) = (0, 0) with γ = 0.05, perform two GD iterations; report the gradient, the parameters and L after each. [5]\n(c) The Hessian of L is H = 2[[Σxᵢ², Σxᵢ], [Σxᵢ, n]], with eigenvalues λ ≈ 33.6 and ≈ 2.4. Compute the largest usable learning rate γ_{max} = 2/λ_{max} and use it to explain the path seen in (b). [2]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
         }
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "Σx = 6, Σx² = 14, Σy = 16, Σxy = 34, n = 4 ⇒ a* = (4·34 − 6·16)/(4·14 − 36) = 40/20 = **2**, b* = (16 − 12)/4 = **1**; y = 2x + 1 fits exactly ⇒ **L* = 0**"
+          "label": "What is tested",
+          "text": "Normal equations, GD on a regression loss, and the step-size limit 2/λ_{max}."
         },
         {
-          "label": "STEP 2 · (b) Iteration 1",
-          "text": "∂L/∂a = −2Σxᵢrᵢ, ∂L/∂b = −2Σrᵢ. At (0, 0): r = (1, 3, 5, 7), ∇L = (−68, −32), L₀ = 84 ⇒ **(3.4, 1.6)**, L = **38.96**"
+          "label": "Notation",
+          "text": "γ = step size; residual rᵢ = yᵢ − (axᵢ + b)."
         },
         {
-          "label": "STEP 3 · (b) Iteration 2",
-          "text": "r = (−0.6, −2, −3.4, −4.8) ⇒ ∇L = (46.4, 21.6) ⇒ **(1.08, 0.52)**, L ≈ **18.07**"
+          "label": "STEP 1 · (a) Sums",
+          "text": "n = 4, Σx = 6, Σx² = 14, Σy = 16, Σxy = 0 + 3 + 10 + 21 = 34"
         },
         {
-          "label": "STEP 4 · (c)",
-          "text": "γ_max = 2/33.6 ≈ **0.0595**; γ = 0.05 is just below it. Factor 1 − γλ_max ≈ −0.68: magnitude < 1 (L falls) but negative ⇒ **a overshoots 2 then comes back**."
+          "label": "STEP 2 · (a) Normal equations",
+          "text": "a* = (nΣxy − ΣxΣy) / (nΣx² − (Σx)²) = (136 − 96)/(56 − 36) = 40/20 = **2**\nb* = (Σy − a*Σx)/n = (16 − 12)/4 = **1**"
+        },
+        {
+          "label": "STEP 3 · (a) L*",
+          "text": "y = 2x + 1 passes through all four points ⇒ **L* = 0**"
+        },
+        {
+          "label": "STEP 4 · (b) Gradient formulas",
+          "text": "∂L/∂a = −2Σxᵢrᵢ,   ∂L/∂b = −2Σrᵢ"
+        },
+        {
+          "label": "STEP 5 · (b) Iteration 1",
+          "text": "At (0, 0): r = (1, 3, 5, 7), L₀ = 1 + 9 + 25 + 49 = 84\n∂L/∂a = −2(0 + 3 + 10 + 21) = −68\n∂L/∂b = −2(16) = −32\n(a₁, b₁) = (0 + 0.05·68, 0 + 0.05·32) = **(3.4, 1.6)**\nL₁ = **38.96**"
+        },
+        {
+          "label": "STEP 6 · (b) Iteration 2",
+          "text": "r = (1 − 1.6, 3 − 5, 5 − 8.4, 7 − 11.8) = (−0.6, −2, −3.4, −4.8)\n∂L/∂a = −2(0 − 2 − 6.8 − 14.4) = 46.4\n∂L/∂b = −2(−10.8) = 21.6\n(a₂, b₂) = (3.4 − 2.32, 1.6 − 1.08) = **(1.08, 0.52)**\nL₂ ≈ **18.07**"
+        },
+        {
+          "label": "STEP 7 · (c) Step-size limit",
+          "text": "γ_{max} = 2/λ_{max} = 2/33.6 ≈ **0.0595**\nγ = 0.05 is just below it."
+        },
+        {
+          "label": "STEP 8 · (c) Explain the path",
+          "text": "Factor along the steep direction: 1 − γλ_{max} = 1 − 0.05 × 33.6 ≈ −0.68.\n∣−0.68∣ < 1 ⇒ L still falls; negative ⇒ **a overshoots 2 (3.4) and swings back (1.08)**."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(2, 1), L* = 0; (3.4, 1.6), L = 38.96; (1.08, 0.52), L ≈ 18.07; γ_{max} ≈ 0.0595, oscillating but improving."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Sign of the gradient: ∂L/∂a = −2Σxr, so a negative gradient means a increases."
         }
       ],
-      "answer": "(2, 1), L* = 0; (3.4, 1.6) L = 38.96, (1.08, 0.52) L ≈ 18.07; γ_max ≈ 0.0595, oscillating but improving.",
+      "answer": "(2, 1), L* = 0; (3.4, 1.6) L = 38.96, (1.08, 0.52) L ≈ 18.07; γ_{max} ≈ 0.0595, oscillating but improving.",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 9 set; sir expects one GD question",
       "marks": 10
@@ -2029,17 +3550,49 @@
       "problem": [
         {
           "type": "p",
-          "text": "A line search must minimize the unimodal h(α) = α² − 5α + 8 over [0, α_max] = [0, 4].\n(a) Trace three iterations of binary search: at each midpoint m decide from the sign of the slope (compare h(m) with h(m + ε), ε = 10⁻⁶) whether the minimum lies left or right, and give the new interval. [4]\n(b) What is the bracket width after k iterations, and how many iterations guarantee width ≤ 0.01? [2]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
+          "text": "A line search must minimize the unimodal h(α) = α² − 5α + 8 over [0, α_{max}] = [0, 4].\n(a) Trace three iterations of binary search: at each midpoint m decide from the sign of the slope (compare h(m) with h(m + ε), ε = 10⁻⁶) whether the minimum lies left or right, and give the new interval. [4]\n(b) What is the bracket width after k iterations, and how many iterations guarantee width ≤ 0.01? [2]\n\n(Saurabh sir's `Lecture9_GradientDescent_Practice.pdf`)"
         }
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "h′ = 2α − 5\nm = 2: h′ = −1 < 0 ⇒ min to the right ⇒ [2, 4]\nm = 3: h′ = +1 > 0 ⇒ left ⇒ [2, 3]\nm = 2.5: h′ = 0, numerically increasing ⇒ **[2, 2.5]**\n(α* = 2.5 stays inside every bracket ✓)"
+          "label": "What is tested",
+          "text": "Binary-search line search (slide 23) and its iteration count."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "Width = 4/2ᵏ ≤ 0.01 ⇒ 2ᵏ ≥ 400 ⇒ **k = 9** (width 4/512 ≈ 0.0078)"
+          "label": "Plan",
+          "text": "Use the slope h′ (same as comparing h(m) with h(m + ε)) at each midpoint."
+        },
+        {
+          "label": "STEP 1 · (a) Slope",
+          "text": "h′(α) = 2α − 5"
+        },
+        {
+          "label": "STEP 2 · (a) Iteration 1",
+          "text": "[0, 4], m = 2: h′(2) = −1 < 0 ⇒ decreasing ⇒ minimum to the right ⇒ **[2, 4]**"
+        },
+        {
+          "label": "STEP 3 · (a) Iteration 2",
+          "text": "[2, 4], m = 3: h′(3) = +1 > 0 ⇒ increasing ⇒ minimum to the left ⇒ **[2, 3]**"
+        },
+        {
+          "label": "STEP 4 · (a) Iteration 3",
+          "text": "[2, 3], m = 2.5: h′ = 0; numerically h(2.5 + ε) > h(2.5) ⇒ increasing ⇒ **[2, 2.5]**\n(α* = 2.5 stays inside every bracket ✓)"
+        },
+        {
+          "label": "STEP 5 · (b) Width after k steps",
+          "text": "Each step halves the width: width = 4/2ᵏ"
+        },
+        {
+          "label": "STEP 6 · (b) Width ≤ 0.01",
+          "text": "4/2ᵏ ≤ 0.01 ⇒ 2ᵏ ≥ 400\n2⁸ = 256 < 400, 2⁹ = 512 ≥ 400 ⇒ **k = 9** (width 4/512 ≈ 0.0078)"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "[0, 4] → [2, 4] → [2, 3] → [2, 2.5]; width 4/2ᵏ; 9 iterations."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Keeping the wrong half: slope < 0 means the minimum is to the right."
         }
       ],
       "answer": "[0, 4] → [2, 4] → [2, 3] → [2, 2.5]; width 4/2ᵏ; 9 iterations.",
@@ -2062,7 +3615,7 @@
       "steps": [
         {
           "label": "Plan",
-          "text": "Don't expand the squares: chain rule on each term. Each iteration: gradient at the current point → update both → loss. Stability: α < 2/λ_max."
+          "text": "Don't expand the squares: chain rule on each term. Each iteration: gradient at the current point → update both → loss. Stability: α < 2/λ_{max}."
         },
         {
           "label": "STEP 1 · (a) Partials",
@@ -2082,11 +3635,11 @@
         },
         {
           "label": "STEP 5 · (d) Hessian",
-          "text": "H = [[5, 3], [3, 2]], trace 7, det 1 ⇒ λ = (7 ± √45)/2 ⇒ λ_max ≈ 6.854 ⇒ α_max = 2/6.854 ≈ **0.292**. α = 0.3 > 0.292 ⇒ **not safe** (factor 1 − 0.3·6.854 = −1.056: diverges)."
+          "text": "H = [[5, 3], [3, 2]], trace 7, det 1 ⇒ λ = (7 ± √45)/2 ⇒ λ_{max} ≈ 6.854 ⇒ α_{max} = 2/6.854 ≈ **0.292**. α = 0.3 > 0.292 ⇒ **not safe** (factor 1 − 0.3·6.854 = −1.056: diverges)."
         },
         {
           "label": "Where marks are lost",
-          "text": "Updating w first and using the new w for b's gradient; dropping the factor 2; quoting 1/λ_max instead of 2/λ_max."
+          "text": "Updating w first and using the new w for b's gradient; dropping the factor 2; quoting 1/λ_{max} instead of 2/λ_{max}."
         }
       ],
       "answer": "∂L/∂w = 5w + 3b − 13, ∂L/∂b = 3w + 2b − 8; (1.3, 0.8) L = 1.685, (1.71, 1.05) L = 0.169; α = 0.02; α = 0.3 unsafe (limit ≈ 0.292).",
@@ -2108,26 +3661,1040 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "∇f = (4x + y − 2, x + 2y − 1); ∇f(0, 0) = (−2, −1), ∇fᵀd₁ = −2 < 0 ⇒ descent ✓\nh(α) = f(α, 0) = **2α² − 2α** ⇒ h′ = 4α − 2 = 0 ⇒ **α₁* = 0.5**, w₁ = **(0.5, 0)**, f = −0.5"
+          "label": "What is tested",
+          "text": "Exact line search along any direction for a quadratic, and the general formula α* = −∇fᵀd / dᵀAd."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "∇f(0.5, 0) = (0, −0.5) ⇒ d₂ = (0, 0.5)\nh(α) = f(0.5, 0.5α) = **0.25α² − 0.25α − 0.5** ⇒ **α₂* = 0.5**, w₂ = **(0.5, 0.25)**, f = **−0.5625**\n*Check:* ∇f(w₂) = (0.25, 0) ⊥ d₂ ✓"
+          "label": "STEP 1 · (a) Gradient",
+          "text": "∇f = Aw − b = (4x + y − 2, x + 2y − 1)\n∇f(0, 0) = (−2, −1)"
         },
         {
-          "label": "STEP 3 · (c) General formula",
-          "text": "h(α) = f(w) + α∇f(w)ᵀd + ½α²dᵀAd ⇒ h′ = 0 ⇒ **α* = −∇fᵀd/(dᵀAd)**\n(a): −(−2)/4 = 0.5 ✓; (b): −(−0.25)/0.5 = 0.5 ✓"
+          "label": "STEP 2 · (a) Descent check",
+          "text": "∇fᵀd₁ = (−2)(1) + (−1)(0) = −2 < 0 ⇒ descent direction ✓"
         },
         {
-          "label": "STEP 4 · (d)",
-          "text": "4x + y = 2, x + 2y = 1 ⇒ **w* = (3/7, 2/7)**, f* = −28/49 ≈ **−0.5714**: two line searches reached −0.5625, within 0.009."
+          "label": "STEP 3 · (a) h(α)",
+          "text": "w₀ + αd₁ = (α, 0)\nh(α) = f(α, 0) = 2α² − 2α"
+        },
+        {
+          "label": "STEP 4 · (a) Minimise",
+          "text": "h′ = 4α − 2 = 0 ⇒ **α₁* = 0.5**\nw₁ = **(0.5, 0)**, f = 0.5 − 1 = −0.5"
+        },
+        {
+          "label": "STEP 5 · (b) New direction",
+          "text": "∇f(0.5, 0) = (2 − 2, 0.5 − 1) = (0, −0.5)\nd₂ = −∇f = (0, 0.5)"
+        },
+        {
+          "label": "STEP 6 · (b) h(α)",
+          "text": "w₁ + αd₂ = (0.5, 0.5α)\nh(α) = 2(0.25) + 0.5(0.5α) + 0.25α² − 1 − 0.5α = **0.25α² − 0.25α − 0.5**"
+        },
+        {
+          "label": "STEP 7 · (b) Minimise",
+          "text": "h′ = 0.5α − 0.25 = 0 ⇒ **α₂* = 0.5**\nw₂ = **(0.5, 0.25)**, f = **−0.5625**\n*Check:* ∇f(w₂) = (0.25, 0) ⊥ d₂ ✓"
+        },
+        {
+          "label": "STEP 8 · (c) General formula",
+          "text": "h(α) = f(w) + α∇f(w)ᵀd + ½α²dᵀAd\nh′(α) = ∇fᵀd + α·dᵀAd = 0 ⇒ **α* = −∇fᵀd / (dᵀAd)**"
+        },
+        {
+          "label": "STEP 9 · (c) Check",
+          "text": "(a): dᵀAd = 4 ⇒ α* = −(−2)/4 = 0.5 ✓\n(b): ∇fᵀd₂ = −0.25, dᵀAd = 0.25·2 = 0.5 ⇒ α* = 0.25/0.5 = 0.5 ✓"
+        },
+        {
+          "label": "STEP 10 · (d) True minimiser",
+          "text": "4x + y = 2, x + 2y = 1 ⇒ **w* = (3/7, 2/7)**\nf* = −½bᵀw* = −½(6/7 + 2/7) = −4/7 ≈ **−0.5714**\nTwo line searches reached −0.5625, within 0.009."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "α₁* = 0.5, w₁ = (0.5, 0); α₂* = 0.5, w₂ = (0.5, 0.25), f = −0.5625; α* = −∇fᵀd/dᵀAd; w* = (3/7, 2/7), f* ≈ −0.5714."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using d₂ = ∇f instead of −∇f."
         }
       ],
       "answer": "α₁* = 0.5, w₁ = (0.5, 0); α₂* = 0.5, w₂ = (0.5, 0.25), f = −0.5625; α* = −∇fᵀd/dᵀAd; w* = (3/7, 2/7), f* ≈ −0.5714.",
       "priority": "must",
       "priorityWhy": "Sir's GD & Optimizers set; exact line search came in Mar 2026",
       "marks": 6
+    },
+    {
+      "title": "GD · 2022 makeup Q1(a): stationary points of a quartic loss, and the better start (4 marks)",
+      "tags": [
+        "2022 makeup",
+        "End-sem"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A data science intern arrived at a loss function\nf(x) = 3x⁴ − 20x³ + 36x² + 10\n\n(i) Help the intern find the stationary points, classify them, and hence find the global minima. [3 marks]\n(ii) Suggest to the intern whether x = 0.5 or x = 3.5 is a better initial condition to find the global minima using simple gradient descent, with reasons. [1 mark]\n\n(End-sem 2022 makeup, Q1(a))"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Stationary points by f′ = 0, the second-derivative test, and which valley gradient descent rolls into."
+        },
+        {
+          "label": "Plan",
+          "text": "Factor f′, classify with f″, compare f at the two minima. For (ii), read the sign of f′ at each start: GD moves against it."
+        },
+        {
+          "label": "STEP 1 · (i) Stationary points",
+          "text": "f′(x) = 12x³ − 60x² + 72x\n= 12x(x² − 5x + 6)\n= 12x(x − 2)(x − 3) = 0\n⇒ x = 0, 2, 3"
+        },
+        {
+          "label": "STEP 2 · (i) Classify",
+          "text": "f″(x) = 36x² − 120x + 72\nf″(0) = 72 > 0 ⇒ local minimum\nf″(2) = 144 − 240 + 72 = −24 < 0 ⇒ local maximum\nf″(3) = 324 − 360 + 72 = 36 > 0 ⇒ local minimum"
+        },
+        {
+          "label": "STEP 3 · (i) Global minimum",
+          "text": "f(0) = 10\nf(3) = 243 − 540 + 324 + 10 = 37\n(f(2) = 48 − 160 + 144 + 10 = 42, the hump between them)\nf → +∞ as x → ±∞, so the lower minimum is global: **x = 0, f = 10**."
+        },
+        {
+          "label": "STEP 4 · (ii) Which start?",
+          "text": "x = 0.5: f′(0.5) = 12(0.5)(−1.5)(−2.5) = 22.5 > 0 ⇒ GD steps left, towards x = 0 (the global minimum).\nx = 3.5: f′(3.5) = 12(3.5)(1.5)(0.5) = 31.5 > 0 ⇒ GD steps left, towards x = 3, and stops at the local minimum (f = 37).\nThe hump at x = 2 separates the two valleys: every start x < 2 rolls to 0, every start x > 2 rolls to 3.\n⇒ **x = 0.5 is the better start**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Calling x = 3 the global minimum because it is the largest root. Answering (ii) without the sign of f′ or the hump at x = 2 as the reason."
+        },
+        {
+          "label": "Answer",
+          "text": "(i) x = 0 (min, f = 10, global), x = 2 (max), x = 3 (local min, f = 37). (ii) x = 0.5, because it lies left of the maximum at x = 2 and rolls into the global minimum."
+        }
+      ],
+      "answer": "Stationary 0 (global min, 10), 2 (max), 3 (local min, 37); start at 0.5.",
+      "priority": "must",
+      "priorityWhy": "Past end-sem question; same idea as sir's P21"
+    },
+    {
+      "title": "GD · 2022 makeup Q3(3): the direction and the exact step for ½‖Az − b‖² + ½‖z‖² + ‖b‖² (4 marks)",
+      "tags": [
+        "2022 makeup",
+        "End-sem"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider the function\ng(z) = ½‖Az − b‖₂² + ½‖z‖₂² + ‖b‖₂²\nwhere A ∈ ℝⁿˣⁿ is symmetric and positive definite and b ∈ ℝⁿ. You want to minimise g(z) using gradient descent.\n\n(a) Assuming the gradient descent iterates as z_{k+1} = z_{k} + αd_{k}, derive the expression for d_{k}. [2 marks]\n(b) Derive a closed-form expression for the optimal step size for the (k + 1)th iteration, defined as\nα = argmin_{α} g(z_{k} + αd_{k}). [2 marks]\n\n(End-sem 2022 makeup, Q3(3))"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The gradient of a quadratic in vector form, and exact line search: minimise g along the direction d."
+        },
+        {
+          "label": "Plan",
+          "text": "∇(½‖Az − b‖²) = Aᵀ(Az − b), ∇(½‖z‖²) = z, ‖b‖² is a constant. d = −∇g. Then g(z + αd) is a parabola in α: set its derivative to 0."
+        },
+        {
+          "label": "STEP 1 · (a) Gradient",
+          "text": "∇g(z) = Aᵀ(Az − b) + z\nA symmetric ⇒ Aᵀ = A:\n∇g(z) = (A² + I)z − Ab"
+        },
+        {
+          "label": "STEP 2 · (a) Direction",
+          "text": "d_{k} = −∇g(z_{k}) = **Ab − (A² + I)z_{k}**"
+        },
+        {
+          "label": "STEP 3 · (b) g along the line",
+          "text": "g is quadratic with Hessian H = A² + I, so\ng(z_{k} + αd_{k}) = g(z_{k}) + α∇g(z_{k})ᵀd_{k} + ½α² d_{k}ᵀ(A² + I)d_{k}"
+        },
+        {
+          "label": "STEP 4 · (b) Minimise in α",
+          "text": "d/dα = ∇g(z_{k})ᵀd_{k} + α d_{k}ᵀ(A² + I)d_{k} = 0\n∇g(z_{k}) = −d_{k} ⇒ −d_{k}ᵀd_{k} + α d_{k}ᵀ(A² + I)d_{k} = 0\nα = d_{k}ᵀd_{k} / d_{k}ᵀ(A² + I)d_{k} = **‖d_{k}‖² / (‖Ad_{k}‖² + ‖d_{k}‖²)**"
+        },
+        {
+          "label": "STEP 5 · It is a minimum",
+          "text": "d²/dα² = d_{k}ᵀ(A² + I)d_{k} = ‖Ad_{k}‖² + ‖d_{k}‖² > 0 for d_{k} ≠ 0."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting the + z from ½‖z‖², or writing Aᵀ without using symmetry. Writing α = 1/λ_{max} (that is the stable-step bound, not the exact line search)."
+        },
+        {
+          "label": "Answer",
+          "text": "(a) d_{k} = Ab − (A² + I)z_{k}. (b) α = ‖d_{k}‖² / (‖Ad_{k}‖² + ‖d_{k}‖²)."
+        }
+      ],
+      "answer": "d_{k} = Ab − (A² + I)z_{k}; α = ‖d_{k}‖²/(‖Ad_k‖² + ‖d_{k}‖²).",
+      "priority": "must",
+      "priorityWhy": "Past end-sem; the exact-line-search formula sir uses in P28 and Optimizers Q2"
+    },
+    {
+      "title": "GD · 2022 makeup Q4(1): gradient descent on ax² + bx + c in closed form (5 marks)",
+      "tags": [
+        "2022 makeup",
+        "End-sem"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x) = ax² + bx + c, where a > 0. We intend to find a local minimum of this function using gradient descent with hyperparameter λ. Let xₙ be the value of x after the n-th step.\n\n• Is it possible to write x_{n+k} = xₙPᵏ + Q, where P and Q are constants? If so, find P and Q; otherwise explain why not.\n• Does there exist a set of values of λ for which the algorithm is guaranteed to converge? If so, find these values of λ.\n\nGive a mathematical justification for your answer. (5 Marks)\n\n(End-sem 2022 makeup, Q4(1))"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Unrolling GD on a parabola: each step multiplies the distance to the minimum by the same factor."
+        },
+        {
+          "label": "Notation",
+          "text": "This paper's **λ is the step size** (η on the boards), not a multiplier."
+        },
+        {
+          "label": "STEP 1 · One step",
+          "text": "f′(x) = 2ax + b\nx_{n+1} = xₙ − λ(2axₙ + b) = (1 − 2aλ)xₙ − λb\nPut **P = 1 − 2aλ**: x_{n+1} = Pxₙ − λb"
+        },
+        {
+          "label": "STEP 2 · k steps [2M]",
+          "text": "x_{n+2} = P²xₙ − λb(1 + P)\n…\nx_{n+k} = Pᵏxₙ − λb(1 + P + … + P^{k−1}) = Pᵏxₙ − λb(1 − Pᵏ)/(1 − P)\n1 − P = 2aλ ⇒ λb/(1 − P) = b/(2a)\n⇒ **Q = −(b/2a)(1 − Pᵏ)**\nQ depends on k but not on n, so the form x_{n+k} = xₙPᵏ + Q holds."
+        },
+        {
+          "label": "STEP 3 · A neater way to see it",
+          "text": "x_{n+k} + b/2a = Pᵏ(xₙ + b/2a): the distance to the minimum x* = −b/2a is multiplied by P every step."
+        },
+        {
+          "label": "STEP 4 · Convergence [3M]",
+          "text": "Pᵏ → 0 ⇔ |P| < 1 ⇔ −1 < 1 − 2aλ < 1 ⇔ **0 < λ < 1/a**\nThen x_{n+k} → −b/2a, the minimum.\n0 < λ < 1/(2a): P ∈ (0, 1), monotone. 1/(2a) < λ < 1/a: P ∈ (−1, 0), oscillating but converging. λ = 1/(2a): P = 0, one step lands on the minimum."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Giving λ < 1/(2a) as the convergence condition: that is only the no-oscillation limit. Forgetting that Q depends on k."
+        },
+        {
+          "label": "Answer",
+          "text": "Yes: P = 1 − 2aλ, Q = −(b/2a)(1 − Pᵏ). Converges for 0 < λ < 1/a, to x* = −b/2a."
+        }
+      ],
+      "answer": "P = 1 − 2aλ, Q = −(b/2a)(1 − Pᵏ); converges iff 0 < λ < 1/a, to −b/2a.",
+      "priority": "must",
+      "priorityWhy": "Past end-sem; the step-size rule r = 1 − ηf″ in its purest form"
+    },
+    {
+      "title": "GD · Mar 2026 Q3: binary-search line search, then the exact optimum (7 marks)",
+      "tags": [
+        "Mar 2026",
+        "End-sem"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider the loss function\nL(w₁, w₂) = w₁⁴ + w₂⁴ − (w₁ + w₂)\nWe want to minimise it using gradient descent from the initial point (w₁⁰, w₂⁰) = (0, 0). Define the line search function\nφ(α) = L((w₁⁰, w₂⁰) + αd),  where d = −∇L(0, 0).\n\n(a) Apply the binary search method on the interval [0, 2] to determine the learning rate. At each iteration, compare the function values φ(m) and φ(m + 10⁻³), where m is the midpoint of the current interval. Compute the reduced interval after two iterations. [4M]\n(b) Using the second derivative test, determine the minimum of φ(α) and verify whether the reduced interval obtained in part (a) is shrinking toward the optimal value. [3M]\n\n(End-sem Mar 2026 makeup, Q3)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Line search by binary search (sir's P29 and L9 set Problem 12), then the exact step by calculus."
+        },
+        {
+          "label": "Plan",
+          "text": "Build φ(α) first. Each iteration: midpoint m; if φ(m + 10⁻³) > φ(m) the function is rising, keep the left half; otherwise keep the right half."
+        },
+        {
+          "label": "Notation",
+          "text": "The paper's symbol is kept: the learning rate is **α** (η on the boards)."
+        },
+        {
+          "label": "STEP 1 · Set up φ",
+          "text": "∇L = (4w₁³ − 1, 4w₂³ − 1) = (−1, −1) at (0, 0) ⇒ d = (1, 1)\nφ(α) = L(α, α) = 2α⁴ − 2α"
+        },
+        {
+          "label": "STEP 2 · (a) Iteration 1 [2M]",
+          "text": "Interval [0, 2], m = 1\nφ(1) = 2 − 2 = 0\nφ(1.001) = 2(1.001)⁴ − 2(1.001) = 2.008012 − 2.002 = 0.006012\nφ(1.001) > φ(1): rising at m ⇒ minimum is to the left ⇒ **[0, 1]**"
+        },
+        {
+          "label": "STEP 3 · (a) Iteration 2 [2M]",
+          "text": "Interval [0, 1], m = 0.5\nφ(0.5) = 0.125 − 1 = −0.875\nφ(0.501) = 0.126003 − 1.002 = −0.875997\nφ(0.501) < φ(0.5): falling at m ⇒ minimum is to the right ⇒ **[0.5, 1]**"
+        },
+        {
+          "label": "STEP 4 · (b) Exact minimum",
+          "text": "φ′(α) = 8α³ − 2 = 0 ⇒ α³ = 1/4 ⇒ **α* = (1/4)^{1/3} ≈ 0.63**\nφ″(α) = 24α² > 0 at α* ⇒ minimum."
+        },
+        {
+          "label": "STEP 5 · (b) Is the interval closing in?",
+          "text": "0.63 ∈ [0.5, 1] ✓ The interval went [0, 2] → [0, 1] → [0.5, 1], and each one contains α*. Its width halves every iteration."
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* comparing φ(m) with φ(m + 10⁻³) is the sign of φ′(m) done numerically: φ′(1) = 6 > 0, φ′(0.5) = −1 < 0."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting to build φ(α) from d = −∇L (using d = ∇L flips everything). Keeping the wrong half. In (b), not checking φ″ > 0."
+        },
+        {
+          "label": "Answer",
+          "text": "(a) [0, 2] → [0, 1] → [0.5, 1]. (b) α* = (1/4)^{1/3} ≈ 0.63, a minimum since φ″ = 24α² > 0; it lies in [0.5, 1], so the interval is closing in on it."
+        }
+      ],
+      "answer": "Reduced interval [0.5, 1]; α* = (1/4)^{1/3} ≈ 0.63 lies inside it.",
+      "priority": "must",
+      "priorityWhy": "One of the last three end-sem papers (7 marks)"
+    },
+    {
+      "title": "GD · 2023 Q1(C): the exact step for x² + βy² when β is unknown (3 marks)",
+      "tags": [
+        "2023 regular",
+        "End-sem"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider the quadratic function\nf(x, y) = x² + βy²\nwhere β > 0 is an unknown constant. We minimise f using gradient descent.\n\n(i) Derive a closed-form expression (involving β) for the optimal step size α for the first iteration of gradient descent, if the initial point is [[x₀], [y₀]] = [[1], [1]].\n(ii) If the optimal step size is α = 0.5, derive the value of β using the formula from (i).\n(3 marks)\n\n(End-sem 2023 regular, Q1(C))"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Exact line search on a quadratic with a letter in it."
+        },
+        {
+          "label": "Notation",
+          "text": "This paper's β is a **constant of f**, not a momentum parameter. α = step size (η on the boards)."
+        },
+        {
+          "label": "STEP 1 · (i) Gradient at the start",
+          "text": "∇f = (2x, 2βy) ⇒ g = ∇f(1, 1) = (2, 2β)"
+        },
+        {
+          "label": "STEP 2 · (i) f along the line",
+          "text": "Next point (1 − 2α, 1 − 2βα)\nφ(α) = (1 − 2α)² + β(1 − 2βα)²"
+        },
+        {
+          "label": "STEP 3 · (i) Minimise",
+          "text": "φ′(α) = −4(1 − 2α) − 4β²(1 − 2βα) = 0\n−4 + 8α − 4β² + 8β³α = 0\nα(8 + 8β³) = 4 + 4β²\n**α = (1 + β²) / (2(1 + β³))**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* the shortcut α = gᵀg / gᵀHg with H = diag(2, 2β): (4 + 4β²)/(8 + 8β³), the same."
+        },
+        {
+          "label": "STEP 4 · (ii) β from α = 0.5",
+          "text": "(1 + β²)/(2(1 + β³)) = ½\n1 + β² = 1 + β³\nβ²(β − 1) = 0\nβ > 0 ⇒ **β = 1**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using α = 1/λ_{max} or 2/λ_{max} (stability bounds) instead of the exact line search. Keeping β = 0, which the question rules out."
+        },
+        {
+          "label": "Answer",
+          "text": "(i) α = (1 + β²)/(2(1 + β³)). (ii) β = 1."
+        }
+      ],
+      "answer": "α = (1 + β²)/(2(1 + β³)); β = 1.",
+      "priority": "must",
+      "priorityWhy": "Past end-sem; exact line search like sir's P28"
+    },
+    {
+      "title": "GD · Sourabh Lecture 9 Companion §4: the slides' quadratic bowl, its true bottom and two GD steps",
+      "tags": [
+        "Sourabh sir",
+        "Companion"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "f(x) = ½xᵀAx + bᵀx with A = [[2, 1], [1, 20]], b = [[−5], [−3]].\n\n(a) Write f as a polynomial and find ∇f.\n(b) Find the true minimum x* and f(x*).\n(c) Starting at x₀ = (−3, −1) with γ = 0.085, carry out two gradient-descent steps and report f after each.\n(d) Why does x₂ swing up and down? What is the largest safe fixed γ?\n\n(Saurabh sir's `Lecture_9_Companion.pdf` §4, the slides' MATLAB example grad_descent1.m)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "GD on a 2-D quadratic bowl, its exact minimum Ax = −b, and the stable-step limit 2/λ_{max}."
+        },
+        {
+          "label": "Plan",
+          "text": "Multiply out f, take ∇f = Ax + b, solve Ax = −b, then iterate x ← x − γ∇f twice."
+        },
+        {
+          "label": "STEP 1 · (a) The polynomial",
+          "text": "½xᵀAx = ½(2x₁² + 2x₁x₂ + 20x₂²) = x₁² + x₁x₂ + 10x₂²\nf = x₁² + x₁x₂ + 10x₂² − 5x₁ − 3x₂\n∇f = Ax + b = (2x₁ + x₂ − 5, x₁ + 20x₂ − 3)"
+        },
+        {
+          "label": "STEP 2 · (b) The true bottom",
+          "text": "2x₁ + x₂ = 5 and x₁ + 20x₂ = 3\nx₂ = 5 − 2x₁ ⇒ x₁ + 100 − 40x₁ = 3 ⇒ x₁ = 97/39 ≈ 2.4872\nx₂ = 5 − 2(2.4872) ≈ 0.0256\nf(x*) = ½bᵀx* = ½(−5(2.4872) − 3(0.0256)) ≈ **−6.2564**"
+        },
+        {
+          "label": "STEP 3 · (c) Step 1",
+          "text": "f(−3, −1) = 9 + 3 + 10 + 15 + 3 = 40\n∇f(−3, −1) = (−6 − 1 − 5, −3 − 20 − 3) = (−12, −26)\nx₁ = (−3, −1) − 0.085(−12, −26) = (−3 + 1.02, −1 + 2.21) = **(−1.98, 1.21)**\nf(x₁) ≈ 22.44"
+        },
+        {
+          "label": "STEP 4 · (c) Step 2",
+          "text": "∇f(−1.98, 1.21) = (−3.96 + 1.21 − 5, −1.98 + 24.2 − 3) = (−7.75, 19.22)\nx₂ = (−1.98, 1.21) − 0.085(−7.75, 19.22) = **(−1.3213, −0.4237)**\nf(x₂) ≈ 11.98 (a third step gives 5.58)"
+        },
+        {
+          "label": "STEP 5 · (d) The zig-zag and the safe step",
+          "text": "The bowl is 10 times steeper along x₂ (the 20 in A), so x₂ overshoots: −1 → 1.21 → −0.42.\nEigenvalues of A: (22 ± √328)/2 ⇒ λ_{max} ≈ 20.06\nSafe fixed step: γ < 2/λ_{max} ≈ **0.0997**. Above that the steps grow."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Sign slips in ∇f (b enters with +). Using the ordinary length of the step instead of the update rule. Quoting 1/λ_{max} as the divergence limit (that is the no-oscillation limit)."
+        },
+        {
+          "label": "Answer",
+          "text": "x* ≈ (2.4872, 0.0256), f* ≈ −6.2564; x₁ = (−1.98, 1.21), f = 22.44; x₂ = (−1.3213, −0.4237), f = 11.98; γ must stay below 2/20.06 ≈ 0.0997."
+        }
+      ],
+      "answer": "x* ≈ (2.4872, 0.0256), f* ≈ −6.256; x₁ = (−1.98, 1.21), x₂ = (−1.3213, −0.4237); γ < 0.0997.",
+      "priority": "optional",
+      "priorityWhy": "Sir's Companion example of the slides' own run; reading practice for 2-D GD"
+    },
+    {
+      "title": "GD · Sourabh Lecture 9 Companion §5: one bowl, three fates (f = x² from x₀ = 4)",
+      "tags": [
+        "Sourabh sir",
+        "L9 Companion §5",
+        "Slide 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Take f(x) = x² and start at x₀ = 4. Run plain gradient descent x ← x − γ·f′(x) with three step sizes:\n(a) γ = 0.05   (b) γ = 0.45   (c) γ = 1.05\nWrite the first three iterates for each, say whether the run crawls, converges or diverges, and find the range of γ for which the walk converges.\n\n(Saurabh sir's `Lecture_9_Companion.pdf`, §5, p. 13; slide 11 of `Lecture_9.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Slide 11's dilemma made concrete: too small crawls, too big overshoots and diverges."
+        },
+        {
+          "label": "Plan",
+          "text": "On f = x² every step multiplies x by one fixed factor. Find that factor, then read each run off it."
+        },
+        {
+          "label": "Notation",
+          "text": "Sir's companion writes the step size as γ. On the lecture boards it is η; same thing."
+        },
+        {
+          "label": "STEP 1 · The update as a factor",
+          "text": "f′(x) = 2x\nx ← x − γ(2x) = (1 − 2γ)x\nSo every step multiplies x by **(1 − 2γ)**."
+        },
+        {
+          "label": "STEP 2 · (a) γ = 0.05",
+          "text": "Factor = 1 − 0.1 = 0.9\n4 → 3.6 → 3.24 → 2.916 → …\nAfter ten steps x ≈ 1.39: **converges, but crawls**."
+        },
+        {
+          "label": "STEP 3 · (b) γ = 0.45",
+          "text": "Factor = 1 − 0.9 = 0.1\n4 → 0.4 → 0.04 → 0.004\n**Converges fast**: three steps beat the crawl's ten."
+        },
+        {
+          "label": "STEP 4 · (c) γ = 1.05",
+          "text": "Factor = 1 − 2.1 = −1.1\n4 → −4.4 → 4.84 → −5.324\nThe sign flips (it jumps across the valley) and the size grows 10% a step: **diverges**."
+        },
+        {
+          "label": "STEP 5 · Safe range: where ∣1 − 2γ∣ < 1 comes from",
+          "text": "From STEP 1, every step multiplies x by the same factor r = 1 − 2γ.\nAfter k steps: x_{k} = (1 − 2γ)^{k} · x₀\nThis shrinks to 0 only if ∣r∣ < 1 (∣r∣ > 1 grows, ∣r∣ = 1 stays the same size):\n∣1 − 2γ∣ < 1\n−1 < 1 − 2γ < 1\nRight side: 1 − 2γ < 1  ⇒  γ > 0\nLeft side: 1 − 2γ > −1  ⇒  2γ < 2  ⇒  γ < 1\n⇒ **0 < γ < 1**\nAt γ = 1: r = 1 − 2(1) = −1, so x goes 4 → −4 → 4 → −4 …: the size never shrinks, the sign flips, it **bounces forever**."
+        },
+        {
+          "label": "Standard rule (any 1-D quadratic)",
+          "text": "The ∣1 − 2γ∣ < 1 comes from this f = x². The general version:\nfactor r = 1 − γλ, with λ = f″\nconverges when **0 < γ < 2/λ**\nHere f″ = 2, so 2/λ = 1: the same 0 < γ < 1.\n(Exam-day cheat sheet: \"GD step-size behaviour\".)"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* γ = 0.5 gives factor 0, one perfect step to x = 0. γ = 0.45 sits next to it, so it is fast, as Step 3 shows."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) 3.6, 3.24, 2.916: crawl. (b) 0.4, 0.04, 0.004: fast. (c) −4.4, 4.84, −5.324: diverges. Converges for 0 < γ < 1."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Writing 0 < γ < 2: that is the limit for f = ½x². Here f″ = 2, so the limit is 2/f″ = 1."
+        }
+      ],
+      "answer": "Factor (1 − 2γ). γ = 0.05 crawls (0.9 per step); γ = 0.45 converges fast (0.1); γ = 1.05 diverges (−1.1). Converges for 0 < γ < 1.",
+      "priority": "must",
+      "priorityWhy": "Sir's companion example for slide 11; the same factor method answers every 'classify the learning rate' question"
+    },
+    {
+      "title": "GD · Sourabh Lecture 9 Companion §5: the undo-and-halve rule rescuing a bad start",
+      "tags": [
+        "Sourabh sir",
+        "L9 Companion §5",
+        "Slide 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Take f(x) = x², x₀ = 4, and a deliberately bad first step size γ = 1.2. Use slide 11's heuristic: if a step raises f, undo it and halve γ; if it lowers f, keep it.\nRun until two steps have been accepted, and list the recorded losses.\n\n(Saurabh sir's `Lecture_9_Companion.pdf`, §5, p. 13–14; slide 11 of `Lecture_9.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Slide 11's adaptive step: undo-and-halve, and why it 'guarantees monotonic convergence'."
+        },
+        {
+          "label": "Plan",
+          "text": "Propose a step, compare the new f with the old f, then keep or undo. Only accepted steps change x."
+        },
+        {
+          "label": "Notation",
+          "text": "γ = step size (η on the lecture boards). f′(x) = 2x."
+        },
+        {
+          "label": "STEP 1 · Propose with γ = 1.2",
+          "text": "f′(4) = 8\nx = 4 − 1.2(8) = −5.6\nf(−5.6) = 31.36 > f(4) = 16: **worse**"
+        },
+        {
+          "label": "STEP 2 · Undo and halve",
+          "text": "Stay at x = 4. New γ = 1.2 / 2 = **0.6**"
+        },
+        {
+          "label": "STEP 3 · Try again",
+          "text": "x = 4 − 0.6(8) = −0.8\nf(−0.8) = 0.64 < 16: **accept**"
+        },
+        {
+          "label": "STEP 4 · Continue",
+          "text": "f′(−0.8) = −1.6\nx = −0.8 − 0.6(−1.6) = −0.8 + 0.96 = 0.16\nf(0.16) = 0.0256 < 0.64: **accept**"
+        },
+        {
+          "label": "STEP 5 · Recorded losses",
+          "text": "16 → 16 → 0.64 → 0.0256\nNever up: the rejected proposal cost a try, not progress."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "Reject −5.6 (f = 31.36), halve to γ = 0.6, accept −0.8 (f = 0.64), accept 0.16 (f = 0.0256). Losses 16, 16, 0.64, 0.0256."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Keeping the bad step and halving from −5.6. The rule says undo first: restart from x = 4."
+        }
+      ],
+      "answer": "−5.6 rejected (31.36 > 16); γ → 0.6; −0.8 accepted (0.64); 0.16 accepted (0.0256). Losses never rise.",
+      "priority": "must",
+      "priorityWhy": "Sir's companion example for slide 11; short theory question material"
+    },
+    {
+      "title": "GD · Lecture 9 slide 12: exact step on x² + 3y² from (2, 2), two moves",
+      "tags": [
+        "Sourabh sir",
+        "Slide 12",
+        "L9 Companion §6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Slide 12: choose γ to minimise h(γ) = f(xᵢ − γ∇f(xᵢ)ᵀ).\nFor f(x, y) = x² + 3y² starting at (2, 2):\n(a) Derive the best step γ as a formula in x and y.\n(b) Take two gradient-descent steps, each with its best γ, and give f after each.\n\n(slide 12 of `Lecture_9.pdf`; worked in full in Saurabh sir's `Lecture_9_Companion.pdf`, §6, p. 15–16)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Exact line search on a quadratic: freeze the direction, minimise a one-variable h(γ)."
+        },
+        {
+          "label": "Plan",
+          "text": "Same 6 moves for every exact-step question:\n① gradient ∇f\n② new point = old point − γ∇f (γ left as a letter)\n③ h(γ) = f(new point)\n④ differentiate h with respect to γ\n⑤ set h′(γ) = 0 and solve for γ\n⑥ put in the numbers: γ, then the new point, then f\nPart (b) repeats ⑥ twice, with a fresh γ each time."
+        },
+        {
+          "label": "Notation",
+          "text": "γ = step size (η on the lecture boards). Slide symbols kept."
+        },
+        {
+          "label": "STEP 1 · (a) ① Gradient",
+          "text": "f = x² + 3y²\n∂f/∂x = 2x\n∂f/∂y = 6y\n∇f = (2x, 6y)"
+        },
+        {
+          "label": "STEP 2 · (a) ② New point after one step",
+          "text": "new point = (x, y) − γ(2x, 6y)\nnew x = x − 2γx = x(1 − 2γ)\nnew y = y − 6γy = y(1 − 6γ)\n(take x and y out as common factors)"
+        },
+        {
+          "label": "STEP 3 · (a) ③ h(γ) = f at the new point",
+          "text": "f squares the first input and takes 3 × the square of the second:\nh(γ) = (new x)² + 3(new y)²\n= [x(1 − 2γ)]² + 3[y(1 − 6γ)]²\n**h(γ) = (1 − 2γ)²x² + 3(1 − 6γ)²y²**\nx, y are the current point (fixed numbers); only γ is unknown."
+        },
+        {
+          "label": "STEP 4 · (a) ④ Differentiate with respect to γ",
+          "text": "Chain rule: d/dγ (1 − 2γ)² = 2(1 − 2γ)·(−2)\nd/dγ (1 − 6γ)² = 2(1 − 6γ)·(−6)\nh′(γ) = x²·2(1 − 2γ)(−2) + 3y²·2(1 − 6γ)(−6)\n= −4x²(1 − 2γ) − 36y²(1 − 6γ)"
+        },
+        {
+          "label": "STEP 5 · (a) ⑤ Set h′(γ) = 0 and solve",
+          "text": "−4x²(1 − 2γ) − 36y²(1 − 6γ) = 0\nOpen the brackets: −4x² + 8γx² − 36y² + 216γy² = 0\nγ terms on one side: γ(8x² + 216y²) = 4x² + 36y²\nγ = (4x² + 36y²) / (8x² + 216y²)\nDivide top and bottom by 4:\n**γ = (x² + 9y²) / (2x² + 54y²)**"
+        },
+        {
+          "label": "STEP 6 · (b) ⑥ Move 1: best γ at (2, 2)",
+          "text": "x² = 4, y² = 4\nγ₀ = (4 + 9·4) / (2·4 + 54·4) = 40/224 = **5/28 ≈ 0.1786**"
+        },
+        {
+          "label": "STEP 7 · (b) ⑥ Move 1: new point and f",
+          "text": "x₁ = x(1 − 2γ₀) = 2(1 − 10/28) = 2·18/28 = 9/7 ≈ 1.2857\ny₁ = y(1 − 6γ₀) = 2(1 − 30/28) = 2·(−2/28) = −1/7 ≈ −0.1429\n**(x₁, y₁) = (9/7, −1/7)**\nf(2, 2) = 4 + 3·4 = 16\nf(x₁, y₁) = 81/49 + 3·1/49 = 84/49 = **12/7 ≈ 1.7143**"
+        },
+        {
+          "label": "STEP 8 · (b) ⑥ Move 2: best γ at (9/7, −1/7)",
+          "text": "New point, so a new γ (same formula from STEP 5):\nx² = 81/49, y² = 1/49\nγ₁ = (81/49 + 9/49) / (162/49 + 54/49) = 90/216 = **5/12 ≈ 0.4167**"
+        },
+        {
+          "label": "STEP 9 · (b) ⑥ Move 2: new point and f",
+          "text": "x₂ = x₁(1 − 2γ₁) = (9/7)(1 − 10/12) = (9/7)(1/6) = 3/14 ≈ 0.2143\ny₂ = y₁(1 − 6γ₁) = (−1/7)(1 − 30/12) = (−1/7)(−3/2) = 3/14 ≈ 0.2143\n**(x₂, y₂) = (3/14, 3/14)**\nf(x₂, y₂) = 9/196 + 3·9/196 = 36/196 = **9/49 ≈ 0.1837**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* the steps alternate 5/28, 5/12, 5/28, … on this bowl, and each new gradient is perpendicular to the last direction (see the 90° rule problem)."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) γ = (x² + 9y²)/(2x² + 54y²)\n(b) Move 1: γ₀ = 5/28 → (9/7, −1/7) ≈ (1.2857, −0.1429), f 16 → 12/7 ≈ 1.7143\nMove 2: γ₁ = 5/12 → (3/14, 3/14) ≈ (0.2143, 0.2143), f → 9/49 ≈ 0.1837"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using one γ for both steps. The best γ is recomputed at every point."
+        }
+      ],
+      "answer": "γ = (x² + 9y²)/(2x² + 54y²). Step 1: γ = 5/28, (1.2857, −0.1429), f = 1.7143. Step 2: γ = 5/12, (0.2143, 0.2143), f = 0.1837.",
+      "priority": "must",
+      "priorityWhy": "The slide's own example; exact-step questions (P28, 2023 Q1(C), Optimizers Q2) are this method"
+    },
+    {
+      "title": "GD · Sourabh Lecture 9 Companion §7: finite-difference check of J = w₁² + 3w₁w₂ at (1, 2)",
+      "tags": [
+        "Sourabh sir",
+        "L9 Companion §7",
+        "Slide 13"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Check the gradient of J(w₁, w₂) = w₁² + 3w₁w₂ at (1, 2) using slide 13's forward difference with Δ = 0.01. Compare each estimate with the analytic partial derivative and explain any mismatch.\n\n(Saurabh sir's `Lecture_9_Companion.pdf`, §7, p. 17–18; slide 13 of `Lecture_9.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Slide 13: ∂J/∂wᵢ ≈ [J(…, wᵢ + Δ, …) − J(…, wᵢ, …)] / Δ, compared with calculus."
+        },
+        {
+          "label": "Plan",
+          "text": "Analytic slopes first, then one nudge per parameter, then compare."
+        },
+        {
+          "label": "Notation",
+          "text": "Δ = the small nudge (slide 13's symbol)."
+        },
+        {
+          "label": "STEP 1 · Analytic slopes",
+          "text": "∂J/∂w₁ = 2w₁ + 3w₂ = 2 + 6 = **8**\n∂J/∂w₂ = 3w₁ = **3**"
+        },
+        {
+          "label": "STEP 2 · Base value",
+          "text": "J(1, 2) = 1 + 6 = 7"
+        },
+        {
+          "label": "STEP 3 · Nudge w₁",
+          "text": "J(1.01, 2) = 1.0201 + 6.06 = 7.0801\nEstimate = (7.0801 − 7) / 0.01 = **8.01** (off by 0.01)"
+        },
+        {
+          "label": "STEP 4 · Why 0.01?",
+          "text": "The forward difference picks up ½·(∂²J/∂w₁²)·Δ = ½·2·0.01 = 0.01. The mismatch is the method, not a bug."
+        },
+        {
+          "label": "STEP 5 · Nudge w₂",
+          "text": "J(1, 2.01) = 1 + 6.03 = 7.03\nEstimate = (7.03 − 7) / 0.01 = **3.00**: exact, because J is a straight line in w₂."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "Analytic (8, 3); estimates (8.01, 3.00). Gradient code passes."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Calling the 0.01 gap an error in the gradient. It is the curvature term ½J″Δ."
+        }
+      ],
+      "answer": "Analytic (8, 3). Forward differences 8.01 and 3.00; the 0.01 is ½·J″·Δ, so the gradient is correct.",
+      "priority": "optional",
+      "priorityWhy": "Slide 13's only example; gradient checking is rarely examined"
+    },
+    {
+      "title": "GD · Sourabh Lecture 9 Companion §8: exponential vs inverse decay, α₀ = 0.5, k = 0.5",
+      "tags": [
+        "Sourabh sir",
+        "L9 Companion §8",
+        "Slides 14–16"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "With α₀ = 0.5 and k = 0.5, tabulate the learning rate for epochs t = 0, 1, 2, 3, 4 under\n(a) exponential decay αₜ = α₀e^{−kt}\n(b) inverse decay αₜ = α₀ / (1 + kt)\nand say which brakes harder.\n\n(Saurabh sir's `Lecture_9_Companion.pdf`, §8, p. 19–20; slide 16 of `Lecture_9.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The two decay formulas on slide 16, and how they differ."
+        },
+        {
+          "label": "Plan",
+          "text": "Plug t = 0 … 4 into each formula; compare the t = 4 values."
+        },
+        {
+          "label": "Notation",
+          "text": "α = learning rate (η on the lecture boards); t counts epochs (full passes over the data, slide 15)."
+        },
+        {
+          "label": "STEP 1 · Exponential, t = 1",
+          "text": "α₁ = 0.5·e^{−0.5} = 0.5 × 0.6065 = **0.3033**"
+        },
+        {
+          "label": "STEP 2 · Inverse, t = 1",
+          "text": "α₁ = 0.5 / (1 + 0.5) = 0.5 / 1.5 = **0.3333**"
+        },
+        {
+          "label": "STEP 3 · The table",
+          "text": "t: 0, 1, 2, 3, 4\nexponential: 0.5, 0.3033, 0.1839, 0.1116, 0.0677\ninverse: 0.5, 0.3333, 0.2500, 0.2000, 0.1667"
+        },
+        {
+          "label": "STEP 4 · Compare",
+          "text": "By t = 4 exponential has lost 1 − 0.0677/0.5 = 86%; inverse 1 − 0.1667/0.5 = 67%.\n**Exponential brakes harder**; inverse keeps a long tail."
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* both start at α₀ at t = 0 (e⁰ = 1, 1 + 0 = 1)."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "Exponential 0.5, 0.3033, 0.1839, 0.1116, 0.0677. Inverse 0.5, 0.3333, 0.25, 0.2, 0.1667. Exponential decays faster."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Starting the table at t = 1 with α₀, or using e^{−k}·t instead of e^{−kt}."
+        }
+      ],
+      "answer": "Exponential: 0.5, 0.3033, 0.1839, 0.1116, 0.0677. Inverse: 0.5, 0.3333, 0.25, 0.2, 0.1667. Exponential brakes harder.",
+      "priority": "must",
+      "priorityWhy": "Decay schedules appear in Feb 2026 Q4(c) and sir's P30; this is the table drill"
+    },
+    {
+      "title": "GD · Sourabh Lecture 9 Companion §9: six bold-driver iterations on f = x², x₀ = 4, α₀ = 0.9",
+      "tags": [
+        "Sourabh sir",
+        "L9 Companion §9",
+        "Slide 17"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Run slide 17's bold-driver algorithm on f(x) = x² from x₀ = 4 with α₀ = 0.9: if a step lowers f, keep it and multiply α by 1.05; if it raises f, undo the step and multiply α by 0.5. Do six iterations and list the kept losses.\n\n(Saurabh sir's `Lecture_9_Companion.pdf`, §9, p. 21–22; slide 17 of `Lecture_9.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Slide 17's rules: +5% on improvement; undo and −50% on worsening."
+        },
+        {
+          "label": "Plan",
+          "text": "One row per iteration: slope, proposal, loss check, then keep/undo and the new α."
+        },
+        {
+          "label": "Notation",
+          "text": "α = learning rate (η on the lecture boards). f′(x) = 2x."
+        },
+        {
+          "label": "STEP 1 · Iteration 1",
+          "text": "slope 8; try 4 − 0.9(8) = −3.2\nf: 16 → 10.24, better: keep; α = 0.9 × 1.05 = **0.945**"
+        },
+        {
+          "label": "STEP 2 · Iteration 2",
+          "text": "slope −6.4; try −3.2 + 0.945(6.4) = 2.848\nf: 10.24 → 8.111, better: keep; α = **0.9923**"
+        },
+        {
+          "label": "STEP 3 · Iteration 3",
+          "text": "slope 5.696; try 2.848 − 0.9923(5.696) = −2.804\nf: 8.111 → 7.862, better (barely): keep; α = **1.0419**"
+        },
+        {
+          "label": "STEP 4 · Iteration 4: the crash",
+          "text": "slope −5.608; try −2.804 + 1.0419(5.608) = 3.039\nf: 7.862 → 9.233, **worse**: undo (stay at −2.804); α = 1.0419 × 0.5 = **0.5209**"
+        },
+        {
+          "label": "STEP 5 · Iteration 5",
+          "text": "slope −5.608; try −2.804 + 0.5209(5.608) = 0.117\nf: 7.862 → 0.0138, better: keep; α = **0.5470**"
+        },
+        {
+          "label": "STEP 6 · Iteration 6",
+          "text": "slope 0.235; try 0.117 − 0.5470(0.235) = −0.011\nf: 0.0138 → 0.0001, better: keep; α = 0.5743"
+        },
+        {
+          "label": "STEP 7 · Kept losses",
+          "text": "16, 10.24, 8.11, 7.86, 0.014, 0.0001: never up."
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* three raises pushed α past this bowl's safe ceiling of 1 (see the three-fates problem), which is why iteration 4 crashed."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "x: 4 → −3.2 → 2.848 → −2.804 → (3.039 rejected) → 0.117 → −0.011. α: 0.9, 0.945, 0.9923, 1.0419, 0.5209, 0.5470, 0.5743."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Keeping the worse step at iteration 4, or halving without undoing it."
+        }
+      ],
+      "answer": "Kept x: 4, −3.2, 2.848, −2.804, 0.117, −0.011; iteration 4 (3.039) is undone and α halves to 0.5209. Losses 16 → 0.0001, never rising.",
+      "priority": "must",
+      "priorityWhy": "Slide 17's only worked example; a likely short theory or trace question"
+    },
+    {
+      "title": "GD · Sourabh Lecture 9 Companion §10: the 90° rule, and bracketing h(γ) by a geometric sweep",
+      "tags": [
+        "Sourabh sir",
+        "L9 Companion §10",
+        "Slides 18–22"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Use f(x, y) = x² + 3y² and the exact step from (2, 2), which lands at w₁ = (1.2857, −0.1429).\n(a) Show that ∇f(w₁) is perpendicular to the search direction g₀ = −∇f(2, 2).\n(b) For h(γ) = 4(1 − 2γ)² + 12(1 − 6γ)², evaluate h at γ = 0.001, 0.01, 0.1, 0.5 and give a bracket [0, α_{max}] containing the minimum.\n\n(Saurabh sir's `Lecture_9_Companion.pdf`, §10, p. 23–25; slides 19–22 of `Lecture_9.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Slides 19–20: after an exact line search the new gradient is perpendicular to gₜ. Slides 21–22: find a range [0, α_{max}] by geometric sweep."
+        },
+        {
+          "label": "Plan",
+          "text": "(a) Dot product of g₀ and the new gradient. (b) Evaluate h at growing γ until it rises."
+        },
+        {
+          "label": "Notation",
+          "text": "gₜ = search direction, αₜ (or γ) = step, as on slides 18–19."
+        },
+        {
+          "label": "STEP 1 · (a) Direction",
+          "text": "∇f = (2x, 6y)\ng₀ = −∇f(2, 2) = −(4, 12) = **(−4, −12)**"
+        },
+        {
+          "label": "STEP 2 · (a) Gradient at the landing point",
+          "text": "∇f(1.2857, −0.1429) = (2.5714, −0.8571)"
+        },
+        {
+          "label": "STEP 3 · (a) Dot product",
+          "text": "(−4)(2.5714) + (−12)(−0.8571) = −10.2857 + 10.2857 = **0**: perpendicular."
+        },
+        {
+          "label": "STEP 4 · (a) Why it must be 0",
+          "text": "h′(α) = gₜᵀ∇J(wₜ + αgₜ). At the best α, h′ = 0, so gₜᵀ∇J(wₜ₊₁) = 0 (slide 20's Taylor argument)."
+        },
+        {
+          "label": "STEP 5 · (b) Sweep",
+          "text": "h(0.001) = 15.84\nh(0.01) = 14.44\nh(0.1) = 4.48\nh(0.5) = 48"
+        },
+        {
+          "label": "STEP 6 · (b) Bracket",
+          "text": "Falling, falling, falling, then up at 0.5. A unimodal curve that has risen cannot dip again:\n**[0, α_{max}] = [0, 0.5]**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* the exact minimiser 5/28 ≈ 0.1786 lies inside [0, 0.5]."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) g₀·∇f(w₁) = 0. (b) 15.84, 14.44, 4.48, 48 ⇒ bracket [0, 0.5]."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Claiming the 90° property after an inexact step: it holds only at the exact line minimum."
+        }
+      ],
+      "answer": "(a) (−4, −12)·(2.5714, −0.8571) = 0. (b) h = 15.84, 14.44, 4.48, 48; bracket [0, 0.5].",
+      "priority": "must",
+      "priorityWhy": "Slides 19–22 theory with numbers; the perpendicular property is a stock 2-mark question"
+    },
+    {
+      "title": "GD · Sourabh Lecture 9 Companion §11: four rounds of binary search on h(γ), bracket [0, 0.5]",
+      "tags": [
+        "Sourabh sir",
+        "L9 Companion §11",
+        "Slide 23"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise h(γ) = 4(1 − 2γ)² + 12(1 − 6γ)² on [0, 0.5] by slide 23's binary search with ε = 10⁻⁶: at the midpoint m compare h(m) with h(m + ε); if h is increasing keep [a, m + ε], otherwise keep [m, b]. Do four rounds and give the final bracket.\n\n(Saurabh sir's `Lecture_9_Companion.pdf`, §11, p. 26–27; slide 23 of `Lecture_9.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Slide 23's binary search: two evaluations per round, halve the bracket."
+        },
+        {
+          "label": "Plan",
+          "text": "One line per round: midpoint, h there, tilt, new bracket. ε is tiny, so brackets are written to 5 decimals."
+        },
+        {
+          "label": "Notation",
+          "text": "γ = the step being searched (slide 23 calls it α)."
+        },
+        {
+          "label": "STEP 1 · Round 1",
+          "text": "m = 0.25: h(0.25) = 4.0000, h(0.250001) slightly larger ⇒ increasing\nKeep **[0, 0.25]**"
+        },
+        {
+          "label": "STEP 2 · Round 2",
+          "text": "m = 0.125: h = 3.0000, probe smaller ⇒ decreasing\nKeep **[0.125, 0.25]**"
+        },
+        {
+          "label": "STEP 3 · Round 3",
+          "text": "m = 0.1875: h = 1.7500, increasing\nKeep **[0.125, 0.1875]**"
+        },
+        {
+          "label": "STEP 4 · Round 4",
+          "text": "m = 0.15625: h = 1.9375, decreasing\nKeep **[0.15625, 0.1875]**"
+        },
+        {
+          "label": "STEP 5 · Tally",
+          "text": "Width 0.5 → 0.03125, a factor of 2⁴ = 16, using 8 evaluations."
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* the true minimiser 5/28 ≈ 0.1786 is inside every kept bracket."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "[0, 0.25] → [0.125, 0.25] → [0.125, 0.1875] → [0.15625, 0.1875]."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Deciding the tilt from h(m) alone. Binary search needs the second point m + ε."
+        }
+      ],
+      "answer": "Brackets [0, 0.25], [0.125, 0.25], [0.125, 0.1875], [0.15625, 0.1875]; γ* = 5/28 ≈ 0.1786 inside.",
+      "priority": "must",
+      "priorityWhy": "Same method as Mar 2026 Q3 (7 marks) and sir's P29"
+    },
+    {
+      "title": "GD · Sourabh Lecture 9 Companion §12: two rounds of golden-section search on h(γ)",
+      "tags": [
+        "Sourabh sir",
+        "L9 Companion §12",
+        "Slides 24–25"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise h(γ) = 4(1 − 2γ)² + 12(1 − 6γ)² on [0, 0.5] by slides 24–25's golden-section rules. Use first mid-samples m₁ = 1/6, m₂ = 1/3, and in round 2 add q = 0.25. Give the bracket after two rounds.\n\n(Saurabh sir's `Lecture_9_Companion.pdf`, §12, p. 28–29; slides 24–25 of `Lecture_9.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Slide 24's dropping rules (compare values, no slopes) and slide 25's refill."
+        },
+        {
+          "label": "Plan",
+          "text": "Evaluate the four points, find the smallest, drop the piece the rule names, refill, repeat."
+        },
+        {
+          "label": "Notation",
+          "text": "Dropping rules (slide 24): min at a ⇒ drop (m₁, b]; at b ⇒ drop [a, m₂); at m₁ ⇒ drop (m₂, b]; at m₂ ⇒ drop [a, m₁)."
+        },
+        {
+          "label": "STEP 1 · Round 1: evaluate",
+          "text": "h(0) = 16\nh(1/6) = 4(2/3)² + 12(0)² = 16/9 = 1.778\nh(1/3) = 4(1/3)² + 12(−1)² = 12.444\nh(0.5) = 48"
+        },
+        {
+          "label": "STEP 2 · Round 1: drop",
+          "text": "Smallest at m₁ = 1/6 ⇒ drop (m₂, b] = (1/3, 0.5]\nSurvivor **[0, 1/3]**, holding one evaluated point p = 1/6"
+        },
+        {
+          "label": "STEP 3 · Refill (slide 25)",
+          "text": "Add q in the larger of [0, 1/6] and [1/6, 1/3] (equal here): q = 0.25, h(0.25) = 4"
+        },
+        {
+          "label": "STEP 4 · Round 2",
+          "text": "Points 0 (16), 1/6 (1.778), 0.25 (4), 1/3 (12.444)\nSmallest at m₁ = 1/6 ⇒ drop (0.25, 1/3]\nSurvivor **[0, 0.25]**"
+        },
+        {
+          "label": "STEP 5 · Why 'golden'",
+          "text": "Put the interior points 0.618 of the width from each end; one old point is reused each round, so a round costs one new evaluation (binary search costs two)."
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* widths 0.5 → 0.333 → 0.25, and γ* = 0.1786 survives both cuts."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "Round 1 → [0, 1/3]; round 2 → [0, 0.25]."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Dropping the wrong side: the minimum at m₁ removes everything beyond m₂, not beyond m₁."
+        }
+      ],
+      "answer": "Round 1: min at 1/6, drop (1/3, 0.5] → [0, 1/3]. Round 2 with q = 0.25: min at 1/6, drop (0.25, 1/3] → [0, 0.25].",
+      "priority": "optional",
+      "priorityWhy": "Slides 24–25 example; golden-section has not been examined numerically, but the rules are theory material"
+    },
+    {
+      "title": "GD · Sourabh Lecture 9 Companion §14: per-point gradients and why SGD is unbiased",
+      "tags": [
+        "Sourabh sir",
+        "L9 Companion §14",
+        "Slides 27–30"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data (x, y): (1, 3.1), (2, 4.9), (3, 7.3), (4, 9.1). Model ŷ = ax + b with w = (a, b) and Xᵢ = (xᵢ, 1), loss J(S) = Σ_{i∈S} (wᵀXᵢ − yᵢ)² (slide 28).\nAt w = (0, 0):\n(a) compute each single-point gradient ∇J({i}) = 2(wᵀXᵢ − yᵢ)Xᵢ;\n(b) compute the full-batch gradient;\n(c) show that picking one point at random and scaling by N = 4 gives the full gradient on average.\n\n(Saurabh sir's `Lecture_9_Companion.pdf`, §14, p. 32–34; slides 27–30 of `Lecture_9.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Slides 27–30: batch vs stochastic gradient, and the 'unbiased estimate' claim."
+        },
+        {
+          "label": "Plan",
+          "text": "Four per-point gradients, add them, then average the scaled single-point estimates."
+        },
+        {
+          "label": "Notation",
+          "text": "θ on slide 27 = w here. N = 4 points."
+        },
+        {
+          "label": "STEP 1 · (a) Point 1 (1, 3.1)",
+          "text": "miss = 0 − 3.1 = −3.1\n∇ = 2(−3.1)(1, 1) = **(−6.2, −6.2)**"
+        },
+        {
+          "label": "STEP 2 · (a) Point 2 (2, 4.9)",
+          "text": "∇ = 2(−4.9)(2, 1) = **(−19.6, −9.8)**"
+        },
+        {
+          "label": "STEP 3 · (a) Point 3 (3, 7.3)",
+          "text": "∇ = 2(−7.3)(3, 1) = **(−43.8, −14.6)**"
+        },
+        {
+          "label": "STEP 4 · (a) Point 4 (4, 9.1)",
+          "text": "∇ = 2(−9.1)(4, 1) = **(−72.8, −18.2)**"
+        },
+        {
+          "label": "STEP 5 · (b) Full batch",
+          "text": "Sum = (−6.2 − 19.6 − 43.8 − 72.8, −6.2 − 9.8 − 14.6 − 18.2) = **(−142.4, −48.8)**"
+        },
+        {
+          "label": "STEP 6 · (c) Unbiased",
+          "text": "Estimate = 4 × (one point's gradient), each point with probability ¼.\nAverage = ¼ × 4 × (sum of the four) = (−142.4, −48.8): exactly the full gradient."
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* single points miss the true direction by about 26.1°, 7.6°, 0.5°, 4.9°; larger batches miss by less (slide 30: lower variance)."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(−6.2, −6.2), (−19.6, −9.8), (−43.8, −14.6), (−72.8, −18.2); full (−142.4, −48.8); scaled single-point estimate averages to the full gradient."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting the factor 2 from the square, or the 1 in Xᵢ = (xᵢ, 1) for the intercept."
+        }
+      ],
+      "answer": "Per-point gradients (−6.2, −6.2), (−19.6, −9.8), (−43.8, −14.6), (−72.8, −18.2); full (−142.4, −48.8); E[4·∇J({i})] equals it.",
+      "priority": "optional",
+      "priorityWhy": "SGD has not been asked numerically; read once for slides 27–30"
     }
   ],
   "labs": [],

@@ -4,6 +4,57 @@
   "subtitle": "Contact session 5 · T1 Chapter 5 · non-linearity, forward pass, backpropagation, depth vs width and design rules",
   "lesson": [
     {
+      "title": "The chapter in one picture",
+      "lead": "Start here: the big idea first, the details later.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "In one line",
+          "color": "green",
+          "text": "A deep network is a team of tiny calculators standing in rows. Each one multiplies, adds, then decides. The team guesses, checks how wrong it was, and every member fixes itself a little. Repeat until the guesses are good."
+        },
+        {
+          "type": "tree",
+          "root": {
+            "label": "🧠 Deep feed-forward network: rows of tiny calculators",
+            "note": "M5",
+            "children": [
+              {
+                "label": "❓ Why more than one row?",
+                "note": "One neuron can't solve XOR; two rows can (M5 slides 5–8)"
+              },
+              {
+                "label": "🎚️ Activation = the 'decide' button",
+                "note": "ReLU, sigmoid, tanh. Without it, many rows act like one row (slides 10–13)"
+              },
+              {
+                "label": "➡️ Forward pass: make a guess",
+                "note": "z = Wx + b, a = f(z), row after row (slides 19, 28–30)"
+              },
+              {
+                "label": "📏 Loss: how wrong?",
+                "note": "MSE for numbers, cross-entropy for classes (slides 22–23, 31)"
+              },
+              {
+                "label": "⬅️ Backprop: who caused the mistake?",
+                "note": "Chain rule, from the last row back to the first (slides 32–37)"
+              },
+              {
+                "label": "🔧 Update: fix a little",
+                "note": "w ← w − η · gradient (slide 39)"
+              },
+              {
+                "label": "🧱 Deep vs wide",
+                "note": "Depth helps, but very deep nets get vanishing gradients (slides 44–47)"
+              }
+            ],
+            "kind": "root"
+          },
+          "caption": "The whole chapter in one picture. Slide numbers are from your printed deck."
+        }
+      ]
+    },
+    {
       "title": "Why go deep: XOR",
       "lead": "A single neuron draws one straight line, so it **cannot** solve XOR. Stack layers with **non-linear** activations.",
       "blocks": [
@@ -18,7 +69,7 @@
         {
           "type": "formula",
           "text": "h₁ = ReLU(x₁ + x₂),  h₂ = ReLU(x₁ + x₂ − 1),  ŷ = h₁ − 2h₂",
-          "caption": "inputs (0,0), (0,1), (1,0), (1,1) → h = (0,0), (1,0), (1,0), (2,1) → ŷ = 0, 1, 1, 0 ✓"
+          "caption": "Not on the slides: one weight choice that works. 📄 M5 slides 7–8 only show the idea (2 inputs → 2 hidden → 1 output; the hidden layer makes XOR separable). Check: (0,0), (0,1), (1,0), (1,1) → h = (0,0), (1,0), (1,0), (2,1) → ŷ = 0, 1, 1, 0 ✓"
         },
         {
           "type": "h",
@@ -27,7 +78,7 @@
         {
           "type": "formula",
           "text": "f(ax₁ + bx₂) ≠ a f(x₁) + b f(x₂)",
-          "caption": "the definition of a non-linear function"
+          "caption": "📄 M5 slide 10 · the definition of a non-linear function"
         },
         {
           "type": "trap",
@@ -98,11 +149,12 @@
         {
           "type": "formula",
           "text": "h⁽⁰⁾ = x,   z⁽ℓ⁾ = h⁽ℓ⁻¹⁾W⁽ℓ⁾ + b⁽ℓ⁾,   h⁽ℓ⁾ = σ⁽ℓ⁾(z⁽ℓ⁾),   ŷ = h⁽ᴸ⁾",
-          "caption": "main deck: W⁽ℓ⁾ is n_{ℓ−1} × n_ℓ, rows = examples (H = XW)"
+          "caption": "📄 M5 slides 19–20 · main deck: W⁽ℓ⁾ is n_{ℓ−1} × n_ℓ, rows = examples (H = XW)"
         },
         {
           "type": "formula",
-          "text": "Parameters = Σℓ n_ℓ (n_{ℓ−1} + 1)"
+          "text": "Parameters = Σℓ n_ℓ (n_{ℓ−1} + 1)",
+          "caption": "📄 M5 slide 21"
         },
         {
           "type": "p",
@@ -187,17 +239,25 @@
       "lead": "Backprop applies the **chain rule backwards**, reusing each layer's error signal δ.",
       "blocks": [
         {
-          "type": "formula",
-          "text": "δ⁽ᴸ⁾ = ŷ − y   (MSE + identity, BCE + sigmoid, CE + softmax: all the same!)"
+          "type": "note",
+          "label": "▶ Watch (optional)",
+          "color": "blue",
+          "text": "Closest to 📄 M5 slides 32–39: [▶ Andrew Ng: Forward and Backward Propagation (C1W4L06)](https://www.youtube.com/watch?v=qzPQ8cEsVK8) (11 min). His dZ = A − Y is slide 32's δ = (1/B)(Ŷ − Y); his dW = (1/m)·dZ·A[l−1]ᵀ is slide 35's (1/B)Hᵀδ written transposed (column form).\nFor the idea first: [▶ 3Blue1Brown: Backpropagation, intuitively](https://www.youtube.com/watch?v=Ilg3gGewQ5U) (13 min) → [▶ Backpropagation calculus](https://www.youtube.com/watch?v=tIeHLnjs5U8) (10 min)."
         },
         {
           "type": "formula",
-          "text": "δ⁽ℓ⁾ = (W⁽ℓ⁺¹⁾ᵀ δ⁽ℓ⁺¹⁾) ⊙ σ′(z⁽ℓ⁾)          ∂L/∂W⁽ℓ⁾ = δ⁽ℓ⁾ a⁽ℓ⁻¹⁾ᵀ     ∂L/∂b⁽ℓ⁾ = δ⁽ℓ⁾",
-          "caption": "row-neuron convention; mini-batch form divides by B"
+          "text": "δ⁽ᴸ⁾ = ∂J/∂Z⁽ᴸ⁾ = (1/B)(Ŷ − Y)",
+          "caption": "📄 M5 slide 32 (eqs. 37–38): the same for MSE + identity, BCE + sigmoid and CCE + softmax. One example (B = 1): ŷ − y"
         },
         {
           "type": "formula",
-          "text": "W ← W − η ∂L/∂W,     b ← b − η ∂L/∂b"
+          "text": "δ⁽ℓ⁾ = (δ⁽ℓ⁺¹⁾ W⁽ℓ⁺¹⁾ᵀ) ⊙ σ′⁽ℓ⁾(Z⁽ℓ⁾)\n∂J/∂W⁽ℓ⁾ = (1/B) H⁽ℓ⁻¹⁾ᵀ δ⁽ℓ⁾        ∂J/∂b⁽ℓ⁾ = (1/B) 1_Bᵀ δ⁽ℓ⁾",
+          "caption": "📄 M5 slide 34 (eq. 43), slide 35 (eqs. 44–45) · ⊙ = element-wise (Hadamard) product; rows = examples"
+        },
+        {
+          "type": "formula",
+          "text": "W⁽ℓ⁾ ← W⁽ℓ⁾ − η h⁽ℓ⁻¹⁾ᵀ δ⁽ℓ⁾        b⁽ℓ⁾ ← b⁽ℓ⁾ − η δ⁽ℓ⁾",
+          "caption": "📄 M5 slide 39 (eqs. 49–50), one example"
         },
         {
           "type": "h",
@@ -312,7 +372,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "|δ⁽ℓ⁻¹⁾| = |δ⁽ℓ⁾| · ‖W⁽ℓ⁾‖ · |g′|"
+          "text": "|δ⁽ˡ⁻¹⁾| = |δ⁽ˡ⁾| · ‖W⁽ˡ⁾‖ · |g′⁽ˡ⁻¹⁾|",
+          "caption": "📄 M5 Numerical slide 33 · example (slide 34): ‖W‖ = 0.8, g′ = 0.25 → ×0.2 per layer → 1 → 0.2 → 0.04 → 0.008. Concept: 📄 M5 slide 47"
         },
         {
           "type": "p",
@@ -416,7 +477,7 @@
         {
           "type": "formula",
           "text": "L ≤ log₂(M / (d × c)) + 1          parameters ≤ M / 5",
-          "caption": "M = training samples, d = features, c = classes"
+          "caption": "📄 M5 Numerical slides 36–41 · M = training samples, d = features, c = classes"
         },
         {
           "type": "steps",
@@ -470,6 +531,8 @@
     {
       "title": "Forward pass, 2 → 3 → 2",
       "tags": [
+        "📘 Classroom",
+        "📄 M5 Numerical slides 3–13",
         "numerical deck",
         "forward"
       ],
@@ -497,11 +560,15 @@
           "text": "σ(0.6) = 0.646, σ(−0.02) = 0.495"
         }
       ],
-      "answer": "ŷ = (0.646, 0.495)."
+      "answer": "ŷ = (0.646, 0.495).",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P5–P6 below"
     },
     {
       "title": "Backward pass and update",
       "tags": [
+        "📘 Classroom",
+        "📄 M5 Numerical slides 14–31",
         "numerical deck",
         "backprop"
       ],
@@ -541,11 +608,15 @@
           "text": "W⁽²⁾ = [[0.425, −0.1, 0.607], [0.165, 0.7, −0.31]], b⁽²⁾ = (0.235, −0.15), W⁽¹⁾ = [[0.504, 0.202], [−0.3, 0.8], [0.136, −0.382]], b⁽¹⁾ = (0.104, −0.2, 0.336)"
         }
       ],
-      "answer": "L = 0.560; the dead hidden neuron receives no update. Check every number in the Lab bench."
+      "answer": "L = 0.560; the dead hidden neuron receives no update. Check every number in the Lab bench.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P7 below"
     },
     {
       "title": "Gradient flow through 4 sigmoid layers",
       "tags": [
+        "📘 Classroom",
+        "📄 M5 slide 47 · M5 Numerical slides 33–34",
         "vanishing gradient"
       ],
       "problem": [
@@ -572,11 +643,15 @@
           "text": "0.008"
         }
       ],
-      "answer": "0.2, 0.04, 0.008: the first layer gets 0.8% of the signal (the vanishing gradient problem). With ReLU (g′ = 1) the factor would be 0.8."
+      "answer": "0.2, 0.04, 0.008: the first layer gets 0.8% of the signal (the vanishing gradient problem). With ReLU (g′ = 1) the factor would be 0.8.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir 60-Q Q5.7 below"
     },
     {
       "title": "Activations and derivatives at a vector",
       "tags": [
+        "📘 Classroom",
+        "📄 M5 slides 11–13, 37",
         "activations"
       ],
       "problem": [
@@ -599,11 +674,15 @@
           "text": "(2, 0, 0.8, 0); derivative (1, 0, 1, 0)"
         }
       ],
-      "answer": "Note how small σ′ is everywhere (≤ 0.25), while tanh′ reaches 0.915 near 0."
+      "answer": "Note how small σ′ is everywhere (≤ 0.25), while tanh′ reaches 0.915 near 0.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P4 below"
     },
     {
       "title": "Softmax, cross-entropy and gradient",
       "tags": [
+        "📘 Classroom",
+        "📄 M5 slides 22, 31 · M5 Numerical slides 57–61",
         "softmax"
       ],
       "problem": [
@@ -630,11 +709,15 @@
           "text": "ŷ − y = (0.638, −0.765, 0.095, 0.032)"
         }
       ],
-      "answer": "Loss ≈ 1.45; gradient (0.638, −0.765, 0.095, 0.032)."
+      "answer": "Loss ≈ 1.45; gradient (0.638, −0.765, 0.095, 0.032).",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir 60-Q Q5.9 below"
     },
     {
       "title": "Size a network for a small tabular dataset",
       "tags": [
+        "📘 Classroom",
+        "📄 M5 Numerical slides 36–41",
         "design rules"
       ],
       "problem": [
@@ -661,11 +744,15 @@
           "text": "[20, 6, 3] = 120 + 6 + 18 + 3 = 147 ✓"
         }
       ],
-      "answer": "[20, 6, 3] with regularisation."
+      "answer": "[20, 6, 3] with regularisation.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir 60-Q Q5.10 below"
     },
     {
       "title": "Count parameters",
       "tags": [
+        "📘 Classroom",
+        "📄 M5 slide 21",
         "parameters"
       ],
       "problem": [
@@ -688,7 +775,1171 @@
           "text": "128 × 10 + 10 = 1,290"
         }
       ],
-      "answer": "235,146 parameters."
+      "answer": "235,146 parameters.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P9 below"
+    },
+    {
+      "title": "Past paper · May 2026 Q1 · Exploding gradients (8 marks)",
+      "tags": [
+        "📄 Past paper · End-sem May 2026 Q1",
+        "📄 M5 slide 47 · M10 slides 45–46"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Input x = 1; every layer is y = w·(previous) with w = 2; dL/dy = 1; η = 0.01. Logs: epoch 1 loss 0.8, gradients 10–20; epoch 3 loss 15.2, gradients 300+; epoch 5 NaN."
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Depth",
+          "text": "dL/dw₁ = dL/dy · (product of the other L − 1 weights) · x = 2^{L−1}. For L = 5: 2⁴ = **16** (matches 10–20). For L = 10: 2⁹ = 512. So the logs fit a **~5-layer** network at epoch 1."
+        },
+        {
+          "label": "(b) 10 layers",
+          "text": "dL/dw₁ = 1 · 2⁹ · 1 = **512**"
+        },
+        {
+          "label": "(c) Root cause",
+          "text": "Weights > 1 multiply through depth, so **exploding gradients**; each update grows the weights, which grows the gradients further (16 → 300+)."
+        },
+        {
+          "label": "(c) NaN",
+          "text": "The gradients and activations overflow floating point (inf); inf − inf or inf·0 gives NaN, and the loss becomes NaN."
+        },
+        {
+          "label": "(d) Fixes",
+          "text": "Initialisation: Xavier/He so the product of weights ≈ 1 (here w ≈ 1). Training: **gradient clipping** (norm ≤ 1–5) and/or a lower η with warmup. Architecture: residual connections or normalisation (batch/layer norm) to keep signal scales stable."
+        }
+      ],
+      "answer": "~5 layers (2⁴ = 16); 512 for 10 layers; exploding gradients → overflow → NaN; fix with init, clipping, residuals or normalisation.",
+      "priority": "must",
+      "priorityWhy": "Asked in the 2026 end-sem (8 marks)"
+    },
+    {
+      "title": "Past paper · Sep 2025 Q1 · Short answers: capacity, initialisation, overfitting (5 marks)",
+      "tags": [
+        "📄 Past paper · End-sem Sep 2025 Q1",
+        "📄 M5 slides 10, 44–47, 55, 58–59"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Answer in 1–2 sentences each.\n\n(A) You train neural networks on 100×100 images to predict 5 classes. Network A is a single linear layer followed by a softmax output. Network B is a sequence of layers with dimensions 128, 512 and 32, followed by a softmax output. Both are trained with an identical procedure (batch size, learning rate, epochs) and **neither contains hidden activations**. What can you generally expect about the relative performance of A and B on the test data? [2M]\n\n(B) You train a network on a classification task and it converges to a final loss. Keeping everything else the same (learning rate, optimiser, epochs), is it possible to reach a lower loss by ONLY changing the network initialisation? [2M]\n\n(C) Four models are trained on a classification task; their training and validation loss curves over 10 epochs are plotted. Which model is overfitting? [1M]"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Model",
+            "Training loss",
+            "Validation loss"
+          ],
+          "rows": [
+            [
+              "DenseNet-121",
+              "0.63 → 0.575, falling",
+              "0.62 → 0.60, flat, stays close to training"
+            ],
+            [
+              "VGG19",
+              "0.65 → 0.47, falling steadily",
+              "0.62 → 0.61 until epoch 6, then **jumps to 0.68** and stays there"
+            ],
+            [
+              "InceptionV3",
+              "0.63 → 0.57, falling",
+              "about 0.60–0.62, flat, close to training"
+            ],
+            [
+              "EfficientNetV2",
+              "0.65 → 0.58, falling",
+              "0.60–0.63, one spike at epoch 8, back to 0.59"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Three one-liners: (A) that stacking **linear** layers adds no expressive power, (B) that the loss surface is non-convex so the starting point matters, (C) reading the overfitting signature off a loss plot."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "For each part: state the verdict in the first sentence, give the one reason in the second. Do not write more; the marks are for the verdict + the reason."
+        },
+        {
+          "label": "(A) Collapse the layers",
+          "text": "With no hidden activations, B computes W₄(W₃(W₂(W₁x + b₁) + b₂) + b₃) + b₄ = **W′x + b′**: a product of matrices is still one matrix.\nSo B is the **same family of functions** as A (one linear map into the softmax), just with many more parameters."
+        },
+        {
+          "label": "(A) Answer",
+          "text": "**Expect roughly the same test performance**: without non-linear activations B is also a linear classifier, so it cannot represent anything A cannot. If anything B may train slower or overfit slightly because it has far more parameters for the same function class."
+        },
+        {
+          "label": "(A) Note on the official key",
+          "text": "The official key says B will do better because it has \"more representational power\". That is only true when the hidden layers have activations; the question says they do not. Write the collapse argument above and, if you like, add one line: \"with ReLU between the layers, B would outperform A.\" That covers both readings."
+        },
+        {
+          "label": "(B) Answer",
+          "text": "**Yes.** The loss of a neural network is non-convex, so gradient descent ends in a local minimum (or flat region) that depends on where it starts; a different initialisation (e.g. a different seed, or He/Xavier scaling instead of a poor one) can converge to a lower minimum."
+        },
+        {
+          "label": "(C) Read the curves",
+          "text": "Overfitting = **training loss keeps falling while validation loss rises and the gap widens**.\nOnly VGG19 shows it: training 0.65 → 0.47, validation jumps from ≈ 0.61 to ≈ 0.68 after epoch 6. The other three have validation flat and close to training (EfficientNetV2's single spike at epoch 8 is noise, it comes straight back)."
+        },
+        {
+          "label": "(C) Answer",
+          "text": "**VGG19** is overfitting."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• (A): saying \"B is deeper so it is better\" without noticing \"no hidden activations\".\n• (B): answering \"no, the loss is fixed\". Gradient descent is not guaranteed to find the global minimum.\n• (C): picking EfficientNetV2 because of its one spike. A single spike is not a trend."
+        }
+      ],
+      "answer": "(A) About the same: with no activations B collapses to one linear map, the same as A. (B) Yes: the loss is non-convex, so the starting point decides which minimum you reach. (C) VGG19.",
+      "priority": "must",
+      "priorityWhy": "Recent end-sem theory"
+    },
+    {
+      "title": "Past paper · Sep 2025 Q2 · Bird classifier pipeline; computational graphs (5 marks)",
+      "tags": [
+        "📄 Past paper · End-sem Sep 2025 Q2",
+        "📄 M5 slides 18–19, 28–29"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(A) A company asks you to build an application that predicts which kind of bird is shown in an image. Which kind of task is this? List and explain the individual steps you would follow to solve it with deep learning (end-to-end steps get full marks). [2M]\n\n(B) Draw the computational graph for each equation, clearly showing the inputs, the intermediate nodes (weighted sum, hidden functions) and the final output. [3M]\n\no = a(w · x + b)\n\no = f(x) = f( g₁(h₁(x), h₂(x)), g₂(h₂(x), h₃(x)) )"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "(A) Naming the task and writing a complete deep-learning pipeline; the marking scheme gives 0.5 each for task type, data, preprocessing, training + evaluation. (B) Turning a formula into a graph: one node per operation, arrows for the flow."
+        },
+        {
+          "label": "(A) Task",
+          "text": "**Supervised multi-class image classification** (input: an image; output: one of K bird species). [0.5]"
+        },
+        {
+          "label": "(A) Steps 1–2: data",
+          "text": "1. **Collect and label** a dataset of bird images per species; split into train / validation / test (e.g. 70/15/15). [0.5]\n2. **Preprocess and augment**: resize to the network's input size (e.g. 224×224×3), normalise pixels, augment with flips, crops, rotation, colour jitter. [0.5]"
+        },
+        {
+          "label": "(A) Steps 3–5: model and training",
+          "text": "3. **Transfer learning**: take a CNN pre-trained on ImageNet (e.g. ResNet-50), remove its 1000-class head and add a new FC layer with K softmax outputs. Freeze the backbone, train the head; then unfreeze the last blocks and fine-tune with a small learning rate.\n4. **Train** with categorical cross-entropy, backpropagation and an optimiser such as Adam; use early stopping on validation loss.\n5. **Evaluate** on the test set (accuracy, per-class precision/recall, confusion matrix), then deploy. [0.5]"
+        },
+        {
+          "label": "(B) Graph 1: o = a(w · x + b)",
+          "text": "Nodes and arrows, left to right:\n1. **Inputs** x₁, x₂, …, xₙ and **weights** w₁, w₂, …, wₙ (leaf nodes).\n2. One **× node** per pair: xᵢ, wᵢ → (wᵢxᵢ).\n3. One **Σ node**: all the wᵢxᵢ and the **bias node b** → z = Σ wᵢxᵢ + b.\n4. **Activation node a**: z → a(z).\n5. **Output** o = a(z).\n\n[0.5 for the weighted sum with the bias node, 0.5 for the activation node producing o]"
+        },
+        {
+          "label": "(B) Graph 2: nested functions",
+          "text": "Read the formula from the inside out. Arrows:\n- x → h₁, x → h₂, x → h₃ (x branches into three nodes)\n- h₁ → g₁, h₂ → g₁\n- h₂ → g₂, h₃ → g₂\n- g₁ → f, g₂ → f, then f → o\n\nDraw x on the left, h₁, h₂, h₃ in a column, g₁ and g₂ in the next column, f on the right. **h₂ is one node with two outgoing arrows** (to g₁ and to g₂).\n\n[0.5 each: x branching into h₁, h₂, h₃; h₁, h₂ → g₁; h₂, h₃ → g₂; g₁, g₂ → f → o]"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• (A): naming the model but no data split, no preprocessing, or no evaluation metric. Each is 0.5.\n• (B) graph 1: forgetting the bias node, or drawing the activation before the sum.\n• (B) graph 2: drawing h₂ twice instead of one node with two arrows, or connecting h₁ to g₂."
+        }
+      ],
+      "answer": "(A) Supervised multi-class image classification: collect + label + split → preprocess + augment → fine-tune a pre-trained CNN with a new K-way softmax head → train with cross-entropy and Adam → evaluate on the test set. (B) x·w products → Σ (+ b) → a → o; and x → h₁, h₂, h₃, with h₁, h₂ → g₁, h₂, h₃ → g₂, g₁, g₂ → f → o.",
+      "priority": "must",
+      "priorityWhy": "Recent end-sem; computational graphs are a quick 3 marks"
+    },
+    {
+      "title": "Saurabh sir · P4 · Activations, derivatives and vanishing gradients",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P4",
+        "📄 M5 slides 11–13, 37, 47"
+      ],
+      "priority": "must",
+      "priorityWhy": "Same type as Practice Paper Q1(b)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A hidden neuron receives x = [1, 0.3, 0.5] with w = [0.4, 0.2, −0.2], b = −0.3."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Net input z and the output under ReLU, sigmoid and tanh.",
+            "(b) At z = −2: sigmoid, tanh, ReLU, Leaky ReLU (α = 0.01) outputs and derivatives.",
+            "(c) A gradient passes back through 5 sigmoid layers at their best case (σ′ = 0.25), unit weights: factor? Through 5 tanh layers at best case (tanh′ = 1), and at z = −2?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "z = 0.4 + 0.06 − 0.1 − 0.3 = **0.06**; ReLU **0.06**, σ **0.515**, tanh **0.0599**"
+        },
+        {
+          "label": "(b)",
+          "text": "| Function | Output | Derivative |\n| Sigmoid | 0.1192 | 0.1192(0.8808) = 0.105 |\n| Tanh | −0.964 | 1 − 0.964² = 0.0707 |\n| ReLU | 0 | 0 |\n| Leaky ReLU | −0.02 | 0.01 |"
+        },
+        {
+          "label": "(c)",
+          "text": "Sigmoid 0.25⁵ = **9.77 × 10⁻⁴**; tanh best case 1⁵ = **1**; tanh at z = −2: 0.0707⁵ = **1.76 × 10⁻⁶** (📄 M5 slide 47)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "σ′ = σ instead of σ(1 − σ); forgetting the bias; giving Leaky ReLU a 0 derivative for z < 0."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| σ′ | σ(1 − σ) | σ′(z) = σ(z)(1 − σ(z)), 📄 M5 slide 37 eq. 46 |\n| tanh′ | 1 − tanh² | 1 − tanh²(z), eq. 47 |\n| ReLU′ | 1 or 0 | 1 if z > 0, 0 if z ≤ 0, eq. 48 |\n| Leaky ReLU | z or 0.01z | only named on 📄 M5 slide 13, no formula |\n| (c) 0.25⁵ = 9.77 × 10⁻⁴ | product of derivatives | same idea, 📄 M5 slide 47 |\n**Verdict: same formulas, same answers.** The only extra is Leaky ReLU, whose formula isn't on the slides."
+        }
+      ],
+      "answer": "z = 0.06 (ReLU 0.06, σ 0.515, tanh 0.0599); table above; 9.77 × 10⁻⁴, 1, 1.76 × 10⁻⁶."
+    },
+    {
+      "title": "Saurabh sir · P5 · Forward pass, sigmoid output and BCE",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P5",
+        "📄 M5 slides 19–22, 28–31"
+      ],
+      "priority": "must",
+      "priorityWhy": "Forward pass with a binary output",
+      "problem": [
+        {
+          "type": "p",
+          "text": "2 inputs → 3 ReLU → 1 sigmoid. x = [1, 1], W⁽¹⁾ = [[−0.3,0.2],[0.4,−0.5],[−0.5,−0.2]], b⁽¹⁾ = [0.2, 0, −0.1], W⁽²⁾ = [0.3, 0.6, 0.6], b⁽²⁾ = 0. True label y = 0."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) z⁽¹⁾ and a⁽¹⁾.",
+            "(b) z⁽²⁾ and ŷ.",
+            "(c) BCE loss and predicted class at threshold 0.5.",
+            "(d) Trainable parameters."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "z⁽¹⁾ = W⁽¹⁾x + b⁽¹⁾ = [−0.1 + 0.2, −0.1 + 0, −0.7 − 0.1] = **[0.1, −0.1, −0.8]** → a⁽¹⁾ = ReLU = **[0.1, 0, 0]**"
+        },
+        {
+          "label": "(b)",
+          "text": "z⁽²⁾ = 0.3(0.1) = **0.03** → ŷ = σ(0.03) = **0.5075**"
+        },
+        {
+          "label": "(c)",
+          "text": "y = 0 → L = −ln(1 − 0.5075) = **0.7083**; ŷ ≥ 0.5 → class **1** (wrong)"
+        },
+        {
+          "label": "(d)",
+          "text": "2·3 + 3 + 3·1 + 1 = **13** (📄 M5 slide 21)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Wrong orientation of W; ReLU on the output; ln of the wrong class probability."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| Step | Sir: z = W·x + b | Slides: z = h·W + b (📄 M5 slide 19) |\n| Input | x = [[1], [1]] (column) | h⁽⁰⁾ = [1, 1] (row) |\n| W⁽¹⁾ | [[−0.3, 0.2], [0.4, −0.5], [−0.5, −0.2]] (3 × 2) | [[−0.3, 0.4, −0.5], [0.2, −0.5, −0.2]] (2 × 3, the transpose) |\n| z⁽¹⁾ | **[0.1, −0.1, −0.8]** | **[0.1, −0.1, −0.8]** |\n| ReLU | **[0.1, 0, 0]** | **[0.1, 0, 0]** |\n| W⁽²⁾ | [0.3, 0.6, 0.6] (1 × 3) | [[0.3], [0.6], [0.6]] (3 × 1) |\n| z⁽²⁾, ŷ | **0.03**, **0.5075** | **0.03**, **0.5075** |\n| Loss | **0.7083** | **0.7083** (BCE, slide 22) |\n| Params | **13** | **13** (n_ℓ(n_{ℓ−1} + 1), slide 21) |\n**Verdict: identical.** The slides store W as inputs × outputs and multiply h·W; sir stores the transpose and multiplies W·x. Every number is the same dot product. In the exam, use the orientation the question gives W in."
+        }
+      ],
+      "answer": "a⁽¹⁾ = [0.1, 0, 0]; ŷ = 0.5075; L = 0.7083, class 1; 13 params."
+    },
+    {
+      "title": "Saurabh sir · P6 · Forward pass, softmax output and cross-entropy",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P6",
+        "📄 M5 slides 19–22, 28–31"
+      ],
+      "priority": "must",
+      "priorityWhy": "Same type as Practice Paper Q1(a)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "2 inputs → 3 ReLU → 3 softmax. x = [0.8, 0.3], W⁽¹⁾ = [[0.1,0.4],[−0.2,0.1],[0.1,−0.5]], b⁽¹⁾ = [0, −0.1, 0.2], W⁽²⁾ = [[0.3,0.6,−0.2],[0.5,0.6,−0.4],[0.5,−0.2,0.7]], b⁽²⁾ = [−0.1, 0.1, −0.1]. True class index 2 (counting from 1)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) z⁽¹⁾ and a⁽¹⁾.",
+            "(b) z⁽²⁾ and the softmax probabilities.",
+            "(c) Cross-entropy loss and the predicted class.",
+            "(d) Trainable parameters."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "z⁽¹⁾ = **[0.2, −0.23, 0.13]** → a⁽¹⁾ = **[0.2, 0, 0.13]**"
+        },
+        {
+          "label": "(b)",
+          "text": "z⁽²⁾ = **[−0.066, 0.148, 0.091]** → p = **[0.2934, 0.3634, 0.3432]**"
+        },
+        {
+          "label": "(c)",
+          "text": "L = −ln 0.3634 = **1.0123**; predicted class **2** (largest p), correct"
+        },
+        {
+          "label": "(d)",
+          "text": "2·3 + 3 + 3·3 + 3 = **21**"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Layer rule | z = W·x + b (W is 3 × 2) | z = h·W + b, 📄 M5 slide 19 eq. 13 (W is 2 × 3, the transpose) |\n| z⁽¹⁾, a⁽¹⁾ | [0.2, −0.23, 0.13], [0.2, 0, 0.13] | same |\n| Softmax, CE | p = [0.2934, 0.3634, 0.3432], L = 1.0123 | CCE, 📄 M5 slide 22: same |\n| Parameters | 21 | n_ℓ(n_{ℓ−1} + 1), 📄 M5 slide 21: 21 |\n**Verdict: same answers.** Only W is written transposed (column vs row convention)."
+        }
+      ],
+      "answer": "a⁽¹⁾ = [0.2, 0, 0.13]; p = [0.2934, 0.3634, 0.3432]; L = 1.0123, class 2; 21 params."
+    },
+    {
+      "title": "Saurabh sir · P7 · Backpropagation and one update in a 2-2-1 network",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P7",
+        "📄 M5 slides 32–39"
+      ],
+      "priority": "must",
+      "priorityWhy": "The backprop template; same type as Practice Paper Q2(a)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "2 inputs → 2 sigmoid → 1 sigmoid, BCE loss. x = [2, −1], y = 0, W⁽¹⁾ = [[0.4,0.2],[0.1,−0.2]], b⁽¹⁾ = [0.1, 0], W⁽²⁾ = [−0.4, −0.4], b⁽²⁾ = 0, η = 0.5."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Forward: a⁽¹⁾, ŷ and the loss.",
+            "(b) Output layer: δ⁽²⁾ = ŷ − y, ∂L/∂W⁽²⁾, ∂L/∂b⁽²⁾.",
+            "(c) Hidden: δ⁽¹⁾ = (W⁽²⁾ᵀδ⁽²⁾) ⊙ a⁽¹⁾(1 − a⁽¹⁾) and ∂L/∂W⁽¹⁾.",
+            "(d) Update W⁽¹⁾ and W⁽²⁾."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "z⁽¹⁾ = [0.8 − 0.2 + 0.1, 0.2 + 0.2] = [0.7, 0.4] → a⁽¹⁾ = **[0.6682, 0.5987]**; z⁽²⁾ = −0.5068 → ŷ = **0.376**; L = −ln(1 − 0.376) = **0.4715**"
+        },
+        {
+          "label": "(b)",
+          "text": "δ⁽²⁾ = 0.376 − 0 = **0.376** (BCE + sigmoid shortcut, 📄 M5 slide 32); ∂L/∂W⁽²⁾ = δ⁽²⁾a⁽¹⁾ = **[0.2512, 0.2251]**; ∂L/∂b⁽²⁾ = 0.376"
+        },
+        {
+          "label": "(c)",
+          "text": "W⁽²⁾ᵀδ⁽²⁾ = [−0.1504, −0.1504]; a(1 − a) = [0.2217, 0.2403] → δ⁽¹⁾ = **[−0.0333, −0.0361]**; ∂L/∂W⁽¹⁾ = δ⁽¹⁾xᵀ = **[[−0.0667, 0.0333], [−0.0723, 0.0361]]** (📄 M5 slides 34–35)"
+        },
+        {
+          "label": "(d)",
+          "text": "W⁽¹⁾ ← W⁽¹⁾ − 0.5∇ = **[[0.4333, 0.1833], [0.1361, −0.2181]]**; W⁽²⁾ ← **[−0.5256, −0.5125]** (📄 M5 slide 39)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Multiplying by σ′ at the output on top of the BCE shortcut; using z inside a(1 − a); xδᵀ instead of δxᵀ."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| δ⁽²⁾ | ŷ − y = 0.376 | (1/B)(Ŷ − Y), 📄 M5 slide 32 eq. 38; B = 1 → 0.376 |\n| δ⁽¹⁾ | (W⁽²⁾ᵀδ⁽²⁾) ⊙ a(1 − a) = [−0.0333, −0.0361] | (δ⁽ˡ⁺¹⁾W⁽ˡ⁺¹⁾ᵀ) ⊙ σ′, 📄 M5 slide 34 eq. 43: same |\n| ∂L/∂W⁽¹⁾ | δ⁽¹⁾xᵀ = [[−0.0667, 0.0333], [−0.0723, 0.0361]] | H⁽ˡ⁻¹⁾ᵀδ⁽ˡ⁾, 📄 M5 slide 35 eq. 44 = the transpose, [[−0.0667, −0.0723], [0.0333, 0.0361]] |\n| Update | W ← W − η∇ | 📄 M5 slide 39: same numbers (transposed W) |\n**Verdict: same answers.** The slides' gradient matrix is the transpose of sir's because the slides store W as inputs × outputs."
+        }
+      ],
+      "answer": "a⁽¹⁾ = [0.6682, 0.5987], ŷ = 0.376, L = 0.4715; δ⁽²⁾ = 0.376; δ⁽¹⁾ = [−0.0333, −0.0361]; W⁽¹⁾ = [[0.4333, 0.1833], [0.1361, −0.2181]], W⁽²⁾ = [−0.5256, −0.5125]."
+    },
+    {
+      "title": "Saurabh sir · P8 · Backprop with symmetric initialisation",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P8",
+        "📄 M5 slides 32–39, 55"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same steps as P7; the point is the symmetry lesson",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Same 2-2-1 sigmoid network, BCE. x = [1, 0.5], y = 1, W⁽¹⁾ = [[0.3,0.3],[0.3,0.3]], b⁽¹⁾ = 0, W⁽²⁾ = [0.6, 0.6], b⁽²⁾ = 0, η = 0.5."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Forward pass and loss.",
+            "(b) δ⁽²⁾ and ∂L/∂W⁽²⁾.",
+            "(c) δ⁽¹⁾ and ∂L/∂W⁽¹⁾.",
+            "(d) Update both layers. What do the two rows of W⁽¹⁾ say about symmetric initialisation?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "z⁽¹⁾ = [0.45, 0.45] → a⁽¹⁾ = [0.6106, 0.6106]; z⁽²⁾ = 0.7328 → ŷ = **0.6754**; L = −ln 0.6754 = **0.3924**"
+        },
+        {
+          "label": "(b)",
+          "text": "δ⁽²⁾ = **−0.3246**; ∂L/∂W⁽²⁾ = **[−0.1982, −0.1982]**"
+        },
+        {
+          "label": "(c)",
+          "text": "δ⁽¹⁾ = **[−0.0463, −0.0463]**; ∂L/∂W⁽¹⁾ = [[−0.0463, −0.0232], [−0.0463, −0.0232]]"
+        },
+        {
+          "label": "(d)",
+          "text": "W⁽¹⁾ = **[[0.3232, 0.3116], [0.3232, 0.3116]]**, W⁽²⁾ = **[0.6991, 0.6991]**. The rows stay **identical**: equal weights get equal gradients forever, so the hidden units remain copies. Hence random initialisation (📄 M5 slide 55)."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| δ⁽²⁾ | ŷ − y = −0.3246 | 📄 M5 slide 32 eq. 38 (B = 1): same |\n| δ⁽¹⁾ | [−0.0463, −0.0463] | 📄 M5 slide 34 eq. 43: same |\n| ∂L/∂W⁽¹⁾ | δxᵀ: two identical rows | H⁽ˡ⁻¹⁾ᵀδ⁽ˡ⁾, 📄 M5 slide 35: two identical columns (transpose) |\n| Symmetry lesson | rows stay equal | 📄 M5 slide 55: \"Bad: zero (equal) initialization\" |\n**Verdict: same answers**, W transposed as in P7."
+        }
+      ],
+      "answer": "ŷ = 0.6754, L = 0.3924; rows stay identical → never initialise symmetrically."
+    },
+    {
+      "title": "Saurabh sir · P9 · Designing a DFNN and counting its parameters",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P9",
+        "📄 M5 slides 21, 50–52"
+      ],
+      "priority": "must",
+      "priorityWhy": "Parameter counts; same type as Practice Paper Q2(b)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "5-way sentiment from 1,000 word counts, 100,000 training samples. Architecture 1000 → 256 (ReLU) → 128 (ReLU) → 5 (softmax)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Weights and biases per layer, and the total.",
+            "(b) Output activation, loss and number of output neurons.",
+            "(c) Training samples per parameter, and model size in MB (32-bit floats).",
+            "(d) Double every hidden width: new total and growth factor."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "| Layer | Weights | Biases | Total |\n| 1000→256 | 256,000 | 256 | 256,256 |\n| 256→128 | 32,768 | 128 | 32,896 |\n| 128→5 | 640 | 5 | 645 |\nTotal **289,797** (📄 M5 slide 21)"
+        },
+        {
+          "label": "(b)",
+          "text": "**5 softmax** outputs with **categorical cross-entropy** (📄 M5 slide 50)"
+        },
+        {
+          "label": "(c)",
+          "text": "100,000/289,797 = **0.345** samples per parameter; 4 × 289,797/10⁶ = **1.159 MB**"
+        },
+        {
+          "label": "(d)",
+          "text": "1000→512→256→5: **645,125**, ×**2.226**"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Layer parameters | n_in·n_out + n_out | n_{ℓ−1} × n_ℓ + n_ℓ, 📄 M5 slide 21 eq. 20 |\n| Total | 289,797 | same |\n| Output | 5 softmax + CCE | 📄 M5 slide 50 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "289,797; 5 softmax + CCE; 0.345 per parameter, 1.159 MB; 645,125 (×2.226)."
+    },
+    {
+      "title": "Saurabh sir · P10 · Complete the code: forward and backward pass",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P10",
+        "📄 M5 slides 29–39"
+      ],
+      "priority": "optional",
+      "priorityWhy": "No coding questions in Sham sir's end-sem",
+      "problem": [
+        {
+          "type": "formula",
+          "text": "def sigmoid(z):\n    return ______                 # Blank 1\ndef train_step(X, y, W1, b1, W2, b2, lr):\n    Z1 = X @ W1 + b1\n    A1 = ______                   # Blank 2 (ReLU)\n    Z2 = A1 @ W2 + b2\n    Y_hat = sigmoid(Z2)\n    N = X.shape[0]\n    dZ2 = ______                  # Blank 3 (BCE + sigmoid shortcut)\n    dW2 = A1.T @ dZ2; db2 = dZ2.sum(axis=0)\n    dA1 = dZ2 @ W2.T\n    dZ1 = ______                  # Blank 4 (ReLU derivative)\n    dW1 = X.T @ dZ1; db1 = dZ1.sum(axis=0)\n    W1 -= lr * dW1; b1 -= lr * db1\n    W2 -= ______                  # Blank 5\n    b2 -= lr * db2"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Blank 1",
+          "text": "`1 / (1 + np.exp(-z))`"
+        },
+        {
+          "label": "Blank 2",
+          "text": "`np.maximum(0, Z1)`"
+        },
+        {
+          "label": "Blank 3",
+          "text": "`(Y_hat - y) / N`"
+        },
+        {
+          "label": "Blank 4",
+          "text": "`dA1 * (Z1 > 0)`"
+        },
+        {
+          "label": "Blank 5",
+          "text": "`lr * dW2`"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Blank 3 | (Y_hat − y) / N | δ⁽ᴸ⁾ = (1/B)(Ŷ − Y), 📄 M5 slide 32 eq. 38 |\n| dW1 = X.T @ dZ1 | row convention | ∂J/∂W = (1/B)H⁽ˡ⁻¹⁾ᵀδ⁽ˡ⁾, 📄 M5 slide 35 eq. 44 |\n| Blank 4 | dA1 * (Z1 > 0) | ReLU′, 📄 M5 slide 37 eq. 48 |\n**Verdict: same.** This code already uses the slides' row convention (X @ W1)."
+        }
+      ],
+      "answer": "The forward and backward equations of 📄 M5 slides 29–39 in code."
+    },
+    {
+      "title": "Saurabh sir · 60-Q Q5.1 · XOR door alarm: design and verify a 2-2-1 MLP",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q5.1",
+        "📄 M5 slides 4–8, 21"
+      ],
+      "priority": "optional",
+      "priorityWhy": "XOR is mostly a pre-mid topic",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Alarm y = 1 when exactly one of door x₁ / window x₂ is open (XOR): rows (0,0)→0, (0,1)→1, (1,0)→1, (1,1)→0. Step unit: step(z) = 1 if z > 0 else 0."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Propose an architecture.",
+            "(b) Show with four inequalities that one step unit can't do it.",
+            "(c) Draw the MLP and say what each hidden unit computes.",
+            "(d) Trainable parameters.",
+            "(e) With W⁽¹⁾ = [[1,1],[−1,−1]], b⁽¹⁾ = (−0.5, 1.5), W⁽²⁾ = [1, 1], b⁽²⁾ = −1.5, check all four rows."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "A **2-2-1 MLP** with step units"
+        },
+        {
+          "label": "(b)",
+          "text": "b ≤ 0; w₂ + b > 0; w₁ + b > 0; w₁ + w₂ + b ≤ 0. Rows 2 + 3: w₁ + w₂ + 2b > 0; rows 1 + 4: w₁ + w₂ + 2b ≤ 0 → **contradiction** (📄 M5 slides 5–6)"
+        },
+        {
+          "label": "(c)",
+          "text": "h₁ = step(x₁ + x₂ − 0.5) = **OR**; h₂ = step(−x₁ − x₂ + 1.5) = **NAND**; output = step(h₁ + h₂ − 1.5) = **AND** → XOR (📄 M5 slides 7–8)"
+        },
+        {
+          "label": "(d)",
+          "text": "2(2 + 1) + 1(2 + 1) = **9**"
+        },
+        {
+          "label": "(e)",
+          "text": "| x | h₁ | h₂ | z_out | ŷ |\n| (0,0) | 0 | 1 | −0.5 | 0 |\n| (0,1) | 1 | 1 | 0.5 | 1 |\n| (1,0) | 1 | 1 | 0.5 | 1 |\n| (1,1) | 1 | 0 | −0.5 | 0 |\nAll four correct."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| XOR fails for one unit | 4 inequalities | 📄 M5 slides 5–6 (no single line) |\n| 2-2-1 MLP | OR, NAND → AND | 📄 M5 slides 7–8 |\n| Parameters | 9 | n_ℓ(n_{ℓ−1} + 1), 📄 M5 slide 21 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "2-2-1 MLP; inequalities contradict; OR, NAND → AND; 9 params; outputs 0, 1, 1, 0."
+    },
+    {
+      "title": "Saurabh sir · 60-Q Q5.2 · Sentiment network 1,000 → 8 → 5",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q5.2",
+        "📄 M5 slides 17, 21, 44–46, 50–52"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Parameter counts and design theory; P9 covers the counts",
+      "problem": [
+        {
+          "type": "p",
+          "text": "5-way sentiment from 1,000 TF-IDF features; one hidden layer of 8, 5 outputs. N = 20,000, mini-batch B = 128, 10 epochs. Train accuracy 99%, validation 61%."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Parameters excluding biases.",
+            "(b) The per-layer formula with biases, and the total.",
+            "(c) How do (i) the narrow layer and (ii) the single hidden layer cause overfitting? Give a number for each.",
+            "(d) Hidden and output activations, with reasons.",
+            "(e) Mini-batches per epoch, size of the last one, updates in 10 epochs."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "1,000 × 8 + 8 × 5 = **8,040**"
+        },
+        {
+          "label": "(b)",
+          "text": "nₗ(nₗ₋₁ + 1): 8(1,001) + 5(9) = **8,053** (📄 M5 slide 21)"
+        },
+        {
+          "label": "(c)",
+          "text": "(i) 1,000 : 8 = **125 : 1** squeeze: a bottleneck that keeps training-specific patterns; (ii) one layer means **no hierarchy** of features (📄 M5 slides 44–45), so it memorises"
+        },
+        {
+          "label": "(d)",
+          "text": "Hidden **ReLU** (default, no vanishing gradient); output **softmax + categorical cross-entropy** (📄 M5 slides 50–52)"
+        },
+        {
+          "label": "(e)",
+          "text": "⌈20,000/128⌉ = **157** batches; last one **32**; **1,570** updates (📄 M5 slide 17)"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Parameters | 8,040 / 8,053 | 📄 M5 slide 21 eq. 20 |\n| Updates per epoch | ⌈20,000/128⌉ = 157 | ⌈N/B⌉, 📄 M4 slide 67, M5 slide 17 |\n| Activations | ReLU hidden, softmax + CCE | 📄 M5 slides 50–52 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "8,040; 8,053; 125:1 bottleneck, no hierarchy; ReLU / softmax + CCE; 157, 32, 1,570."
+    },
+    {
+      "title": "Saurabh sir · 60-Q Q5.3 · Full forward pass through a 2-3-2 network",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q5.3",
+        "📄 M5 slides 19, 28–31 · M5 Numerical slides 3–13"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same type as P5–P6; starts the Q5.3 → Q5.5 chain",
+      "problem": [
+        {
+          "type": "p",
+          "text": "2 inputs → 3 ReLU → 2 sigmoid. x = [0.5, 1.0], W⁽¹⁾ = [[0.4,0.3],[−0.5,0.2],[0.6,−0.2]], b⁽¹⁾ = [0.1, −0.1, 0.2], W⁽²⁾ = [[0.5,−0.2,0.4],[−0.3,0.6,0.2]], b⁽²⁾ = [0.2, −0.1], y = [0, 1]."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) z⁽¹⁾.",
+            "(b) a⁽¹⁾; which hidden unit is dead?",
+            "(c) z⁽²⁾.",
+            "(d) a⁽²⁾ = ŷ (3 decimals).",
+            "(e) BCE averaged over the two outputs."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "z⁽¹⁾ = (0.2 + 0.3 + 0.1, −0.25 + 0.2 − 0.1, 0.3 − 0.2 + 0.2) = **(0.6, −0.15, 0.3)**"
+        },
+        {
+          "label": "(b)",
+          "text": "a⁽¹⁾ = **(0.6, 0, 0.3)**; **h₂ is dead** (z ≤ 0)"
+        },
+        {
+          "label": "(c)",
+          "text": "z⁽²⁾ = (0.30 + 0.12 + 0.2, −0.18 + 0.06 − 0.1) = **(0.62, −0.22)**"
+        },
+        {
+          "label": "(d)",
+          "text": "ŷ = **(0.650, 0.445)**"
+        },
+        {
+          "label": "(e)",
+          "text": "L = −½[ln(1 − 0.650) + ln 0.445] = −½(−1.050 − 0.810) = **0.930**"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Layer rule | z = W·x + b (column, as the M5 Numerical deck) | z = h·W + b, 📄 M5 slide 19 (row): W transposed |\n| z⁽¹⁾, z⁽²⁾ | (0.6, −0.15, 0.3), (0.62, −0.22) | same |\n| Loss | BCE averaged over 2 outputs = 0.930 | BCE, 📄 M5 slide 22 eq. 23 per output; the ½ average is the Numerical deck's |\n**Verdict: same answers**, W transposed."
+        }
+      ],
+      "answer": "z⁽¹⁾ = (0.6, −0.15, 0.3); a⁽¹⁾ = (0.6, 0, 0.3), h₂ dead; z⁽²⁾ = (0.62, −0.22); ŷ = (0.650, 0.445); L = 0.930."
+    },
+    {
+      "title": "Saurabh sir · 60-Q Q5.4 · Backward pass for the same network (dead ReLU)",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q5.4",
+        "📄 M5 slides 32–37 · M5 Numerical slides 14–27"
+      ],
+      "priority": "must",
+      "priorityWhy": "Backprop with a ReLU hidden layer (P7 uses sigmoid)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Continuing Q5.3: x = (0.5, 1.0), z⁽¹⁾ = (0.6, −0.15, 0.3), a⁽¹⁾ = (0.6, 0, 0.3), a⁽²⁾ = (0.650, 0.445), y = (0, 1), W⁽²⁾ = [[0.5,−0.2,0.4],[−0.3,0.6,0.2]]. Use δ⁽²⁾ = a⁽²⁾ − y, ∂L/∂W⁽²⁾ = δ⁽²⁾(a⁽¹⁾)ᵀ, δ⁽¹⁾ = (W⁽²⁾)ᵀδ⁽²⁾ ⊙ ReLU′(z⁽¹⁾), ∂L/∂W⁽¹⁾ = δ⁽¹⁾xᵀ."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) δ⁽²⁾.",
+            "(b) ∂L/∂W⁽²⁾ (2 × 3) and ∂L/∂b⁽²⁾.",
+            "(c) (W⁽²⁾)ᵀδ⁽²⁾.",
+            "(d) δ⁽¹⁾.",
+            "(e) ∂L/∂W⁽¹⁾ (3 × 2) and ∂L/∂b⁽¹⁾; which entries are exactly 0, and why?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "δ⁽²⁾ = **(0.650, −0.555)**"
+        },
+        {
+          "label": "(b)",
+          "text": "∂L/∂W⁽²⁾ = **[[0.390, 0, 0.195], [−0.333, 0, −0.166]]**; ∂L/∂b⁽²⁾ = (0.650, −0.555)"
+        },
+        {
+          "label": "(c)",
+          "text": "(0.325 + 0.167, −0.130 − 0.333, 0.260 − 0.111) = **(0.492, −0.463, 0.149)**"
+        },
+        {
+          "label": "(d)",
+          "text": "ReLU′(z⁽¹⁾) = (1, 0, 1) → δ⁽¹⁾ = **(0.492, 0, 0.149)**"
+        },
+        {
+          "label": "(e)",
+          "text": "∂L/∂W⁽¹⁾ = **[[0.246, 0.492], [0, 0], [0.075, 0.149]]**; ∂L/∂b⁽¹⁾ = (0.492, 0, 0.149). **Five zeros**: the middle column of ∂L/∂W⁽²⁾ (a₂ = 0) and the middle row of ∂L/∂W⁽¹⁾ plus b₂ (ReLU′ = 0). The dead unit isn't updated."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "δ = y − ŷ (flips every sign); W⁽²⁾ instead of its transpose; letting −0.463 through without ReLU′."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| δ⁽²⁾ | a⁽²⁾ − y | 📄 M5 slide 32 eq. 38 (B = 1) |\n| δ⁽¹⁾ | (W⁽²⁾ᵀδ⁽²⁾) ⊙ ReLU′ | 📄 M5 slide 34 eq. 43 |\n| ∂L/∂W⁽¹⁾ | δ⁽¹⁾xᵀ (3 × 2) | H⁽ˡ⁻¹⁾ᵀδ⁽ˡ⁾, 📄 M5 slide 35 (2 × 3, the transpose) |\n| Dead unit | 5 zero gradients | ReLU′ = 0 for z ≤ 0, 📄 M5 slide 37 eq. 48 |\n**Verdict: same numbers**, gradient matrices transposed."
+        }
+      ],
+      "answer": "δ⁽²⁾ = (0.650, −0.555); δ⁽¹⁾ = (0.492, 0, 0.149); gradients above, 5 zeros from the dead unit."
+    },
+    {
+      "title": "Saurabh sir · 60-Q Q5.5 · Update all parameters (α = 0.1) and show the loss fell",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q5.5",
+        "📄 M5 slides 13, 39, 55 · M5 Numerical slides 28–31"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Completes the Q5.3–Q5.4 chain",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Continue from Q5.3 (old parameters) and Q5.4 (gradients), α = 0.1."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Update W⁽²⁾, b⁽²⁾.",
+            "(b) Update W⁽¹⁾, b⁽¹⁾.",
+            "(c) Redo the forward pass: new loss, and how much it fell.",
+            "(d) What happened to the dead unit h₂? One fix from the deck."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "W⁽²⁾ = **[[0.461, −0.2, 0.381], [−0.267, 0.6, 0.217]]**, b⁽²⁾ = **(0.135, −0.045)**"
+        },
+        {
+          "label": "(b)",
+          "text": "W⁽¹⁾ = **[[0.375, 0.251], [−0.5, 0.2], [0.593, −0.215]]**, b⁽¹⁾ = **(0.051, −0.1, 0.185)**"
+        },
+        {
+          "label": "(c)",
+          "text": "z⁽¹⁾ = (0.489, −0.15, 0.266), z⁽²⁾ = (0.462, −0.117), ŷ = (0.614, 0.471), L = **0.852**: down **0.078 (8.4%)**"
+        },
+        {
+          "label": "(d)",
+          "text": "Its weights didn't change, z₂ = −0.15 again: **still dead** (dying ReLU, 📄 M5 slide 13). Fix: **Leaky ReLU**, or He initialisation / a smaller learning rate (📄 M5 slide 55)"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Update | θ ← θ − α∇ | 📄 M5 slide 39 |\n| New loss | 0.852 (−8.4%) | same |\n| Dying ReLU fix | Leaky ReLU / He init | 📄 M5 slides 13, 55 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "New L = 0.852 (−8.4%); h₂ still dead → Leaky ReLU."
+    },
+    {
+      "title": "Saurabh sir · 60-Q Q5.6 · Find the flaws in an engineer's spec",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q5.6",
+        "📄 M5 slides 21, 37, 50–52, 55, 60"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Design theory; one-off type",
+      "problem": [
+        {
+          "type": "p",
+          "text": "12 features → 4 fault classes. Spec: Input 12 · Hidden 6 tanh · Hidden 10 sigmoid · Hidden 3 tanh · Output 4 softmax · loss MSE · all weights and biases initialised to 0."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Parameters layer by layer.",
+            "(b) Every flaw, with the deck's reason.",
+            "(c) Corrected spec 12 → 16 ReLU → 16 ReLU → 4 softmax, CCE, He init: parameters.",
+            "(d) Growth factor; the largest |σ′| through Hidden 2 vs an active ReLU unit."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "78 + 70 + 33 + 16 = **197**"
+        },
+        {
+          "label": "(b)",
+          "text": "1. **Sigmoid hidden layer**: σ′ ≤ 0.25 shrinks the gradient (📄 M5 slides 37, 52). 2. **3-unit layer before 4 classes**: a bottleneck. 3. **MSE with softmax**: use categorical cross-entropy (📄 M5 slide 50). 4. **Zero initialisation**: all units stay identical (📄 M5 slide 55)."
+        },
+        {
+          "label": "(c)",
+          "text": "208 + 272 + 68 = **548**"
+        },
+        {
+          "label": "(d)",
+          "text": "548/197 = **2.78×**; sigmoid **0.25** vs ReLU **1**"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Parameters | 197 → 548 | 📄 M5 slide 21 |\n| Sigmoid hidden | σ′ ≤ 0.25 | 📄 M5 slides 37, 52 |\n| Loss pairing | softmax + CCE | 📄 M5 slides 32, 50 |\n| Zero init | units stay identical | 📄 M5 slide 55 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "197; four flaws; 548; ×2.78, 0.25 vs 1."
+    },
+    {
+      "title": "Saurabh sir · 60-Q Q5.7 · Gradient flow: five sigmoid layers vs ReLU",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q5.7",
+        "📄 M5 slides 13, 47 · M5 Numerical slides 33–34"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same idea as P4(c) and classroom Problem 3",
+      "problem": [
+        {
+          "type": "p",
+          "text": "5-layer sigmoid network; every ‖W⁽ˡ⁾‖ = 0.9, every g′ = 0.25 (best case), |δ⁽⁵⁾| = 1. Rule: |δ⁽ˡ⁻¹⁾| = |δ⁽ˡ⁾| · ‖W‖ · |g′|."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) |δ⁽⁴⁾|, |δ⁽³⁾|, |δ⁽²⁾|, |δ⁽¹⁾|.",
+            "(b) Percentage reaching layer 1.",
+            "(c) Same with ReLU (g′ = 1). How many times larger is |δ⁽¹⁾|?",
+            "(d) Steps k before |δ| < 10⁻³ for sigmoid and for ReLU.",
+            "(e) Why does slide 47 list ReLU first?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Factor 0.9 × 0.25 = 0.225 per step: **0.225, 0.0506, 0.0114, 0.00256**"
+        },
+        {
+          "label": "(b)",
+          "text": "**0.256%**"
+        },
+        {
+          "label": "(c)",
+          "text": "Factor 0.9: **0.9, 0.81, 0.729, 0.656** → **256×** larger (= 4⁴)"
+        },
+        {
+          "label": "(d)",
+          "text": "Sigmoid: 0.225ᵏ < 10⁻³ → **k = 5**; ReLU: 0.9ᵏ < 10⁻³ → **k = 66**"
+        },
+        {
+          "label": "(e)",
+          "text": "σ′ ≤ 0.25 shrinks every layer; ReLU′ = 1 for active units, so only ‖W‖ remains (📄 M5 slide 47)"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Per-layer factor | ‖W‖ · |g′| = 0.225 | 📄 M5 Numerical slides 33–34 (same rule) |\n| ReLU factor | 0.9 | ReLU′ = 1, 📄 M5 slide 13 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "0.225, 0.0506, 0.0114, 0.00256 (0.256%); ReLU 0.9…0.656, 256×; k = 5 vs 66."
+    },
+    {
+      "title": "Saurabh sir · 60-Q Q5.8 · Sigmoid, tanh and ReLU at four pre-activations",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q5.8",
+        "📄 M5 slides 11–13, 37 · M5 Numerical slides 44–56"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same type as P4",
+      "problem": [
+        {
+          "type": "p",
+          "text": "z = (1.5, −0.5, 0, 2.0). Use e⁻¹·⁵ = 0.223, e⁰·⁵ = 1.649, e⁻⁰·⁵ = 0.607, e¹·⁵ = 4.482, e² = 7.389, e⁻² = 0.135."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) σ(z) and σ′(z).",
+            "(b) tanh(z) and tanh′(z).",
+            "(c) ReLU(z) and ReLU′(z) (ReLU′ = 0 for z ≤ 0).",
+            "(d) Largest derivative at z = 0, and by what factor over sigmoid.",
+            "(e) Two reasons to prefer tanh over sigmoid.",
+            "(f) Which units are dead under ReLU?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)–(c)",
+          "text": "| z | σ | σ′ | tanh | tanh′ | ReLU | ReLU′ |\n| 1.5 | 0.818 | 0.149 | 0.905 | 0.180 | 1.5 | 1 |\n| −0.5 | 0.378 | 0.235 | −0.462 | 0.786 | 0 | 0 |\n| 0 | 0.5 | 0.25 | 0 | 1 | 0 | 0 |\n| 2.0 | 0.881 | 0.105 | 0.964 | 0.070 | 2.0 | 1 |"
+        },
+        {
+          "label": "(d)",
+          "text": "**tanh**: 1 vs 0.25 = **4×**"
+        },
+        {
+          "label": "(e)",
+          "text": "Zero-centred outputs; stronger gradient (max 1 vs 0.25)"
+        },
+        {
+          "label": "(f)",
+          "text": "Units **2 and 3**: δ = 0, no update"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| σ, σ′ | 0.818 … / 0.149 … | 📄 M5 slide 37 eq. 46 |\n| tanh, tanh′ | 0.905 … / 0.180 … | eq. 47 |\n| ReLU′(0) | 0 | 0 for z ≤ 0, eq. 48 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "Table above; tanh 4×; zero-centred + stronger gradient; units 2 and 3 dead."
+    },
+    {
+      "title": "Saurabh sir · 60-Q Q5.9 · Stable softmax, cross-entropy and loss derivatives",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q5.9",
+        "📄 M5 slides 22, 31–32 · M5 Numerical slides 47–49, 57–61"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same type as classroom Problem 5",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Logits z = (1.0, 2.5, 0.5, −1.0), true class 2: y = (0, 1, 0, 0). Use e⁻¹·⁵ = 0.223, e⁻² = 0.135, e⁻³·⁵ = 0.030. Regression head: ŷ = 4.2, y = 5. Binary head: ŷ = 0.8, y = 1."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Stable softmax (subtract the max).",
+            "(b) Cross-entropy.",
+            "(c) ∂L/∂z = ŷ − y; check it sums to 0.",
+            "(d) MSE ½(ŷ − y)² and MAE |ŷ − y| with derivatives.",
+            "(e) BCE and ∂ℓ/∂ŷ = (ŷ − y)/(ŷ(1 − ŷ)).",
+            "(f) Why subtracting the max doesn't change softmax."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "z − 2.5 = (−1.5, 0, −2, −3.5) → e = (0.223, 1, 0.135, 0.030), sum 1.388 → ŷ = **(0.161, 0.720, 0.097, 0.022)**"
+        },
+        {
+          "label": "(b)",
+          "text": "−ln 0.720 = **0.328**"
+        },
+        {
+          "label": "(c)",
+          "text": "**(0.161, −0.280, 0.097, 0.022)**, sum 0"
+        },
+        {
+          "label": "(d)",
+          "text": "MSE **0.32**, derivative **−0.8**; MAE **0.8**, derivative **−1**"
+        },
+        {
+          "label": "(e)",
+          "text": "BCE −ln 0.8 = **0.223**; derivative −0.2/0.16 = **−1.25**"
+        },
+        {
+          "label": "(f)",
+          "text": "softmax(z + c) = softmax(z): eᶜ cancels; it prevents **overflow** of eᶻ"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Softmax + CE | 0.328 | CCE, 📄 M5 slide 22 |\n| ∂L/∂z | ŷ − y | 📄 M5 slide 32 eq. 38 |\n| MSE | ½(ŷ − y)² = 0.32 | ½‖ŷ − y‖², 📄 M5 slide 22 eq. 22 |\n| BCE | 0.223 | 📄 M5 slide 22 eq. 23 |\n| Stable softmax, MAE | subtract the max; |ŷ − y| | 📄 M5 Numerical slides 47–49, 64–73 (not on the M5 deck) |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "ŷ = (0.161, 0.720, 0.097, 0.022); CE 0.328; gradient sums to 0; MSE 0.32/−0.8, MAE 0.8/−1; BCE 0.223/−1.25."
+    },
+    {
+      "title": "Saurabh sir · 60-Q Q5.10 · Size a network with the deck's rules; count multiply-adds",
+      "tags": [
+        "🟩 Saurabh sir · 60-Q set Q5.10",
+        "📄 M5 slides 21, 30 · M5 Numerical slides 36–41"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Sizing rules from the numerical deck; one-off type",
+      "problem": [
+        {
+          "type": "p",
+          "text": "d = 40 features, c = 4 classes, M = 2,000 records. Rules: L ≤ log₂(M/(d·c)) + 1, parameters ≤ M/5 (log₂ 12.5 = 3.644)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Maximum layers L.",
+            "(b) Budget; parameters of [40,16,4], [40,8,4], [40,6,4].",
+            "(c) Recommendation and parameters per sample.",
+            "(d) Multiply-adds per forward pass for your choice and for 784 → 256 → 128 → 10; and for a batch of 128.",
+            "(e) The 784-network (235,146 params) on M = 5,000: parameters per sample vs budget."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "log₂(2,000/160) + 1 = 4.644 → **L ≤ 4**"
+        },
+        {
+          "label": "(b)",
+          "text": "Budget **400**: 724 ✗, **364 ✓**, 274 ✓"
+        },
+        {
+          "label": "(c)",
+          "text": "**[40, 8, 4]**, ReLU + softmax, with regularisation; 364/2,000 = **0.182**"
+        },
+        {
+          "label": "(d)",
+          "text": "**352** and **234,752** per example; ×128: **45,056** and **30,048,256**"
+        },
+        {
+          "label": "(e)",
+          "text": "**47** per sample vs a budget of 1,000: needs regularisation (dropout, L2)"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Depth bound | L ≤ log₂(M/(d·c)) + 1 | 📄 M5 Numerical slides 36–41 |\n| Budget | M/5 | same slides |\n| Parameters | 364 | 📄 M5 slide 21 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "L ≤ 4; budget 400 (724 ✗, 364 ✓, 274 ✓); [40, 8, 4], 0.182; 352 / 234,752; 47 vs 1,000."
+    },
+    {
+      "title": "Saurabh sir · Practice Paper Q1 · Medical X-ray triage network (15 marks)",
+      "tags": [
+        "🟩 Saurabh sir · Practice Paper Q1",
+        "📄 M5 slides 11–13, 19–22, 28–31, 37, 47"
+      ],
+      "priority": "must",
+      "priorityWhy": "Sir's full-paper question; do it under time in the mock first",
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) 2 inputs → 3 ReLU → 3 softmax. x = [0.2, 0.5], W⁽¹⁾ = [[0.4,0.4],[−0.2,0.6],[−0.2,−0.5]], b⁽¹⁾ = [0, 0.2, 0.2], W⁽²⁾ = [[−0.2,0.7,0.3],[−0.4,0.5,−0.2],[−0.2,0.3,0.3]], b⁽²⁾ = [0, 0.1, −0.1]. True class index 1 (counting from 1)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. [2.5 M] z⁽¹⁾ and a⁽¹⁾.",
+            "ii. [2.5 M] z⁽²⁾ and softmax probabilities.",
+            "iii. [1.5 M] Cross-entropy and predicted class.",
+            "iv. [1.5 M] Trainable parameters."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(b) A neuron receives x = [0.6, 0.4, 0.7], w = [0.3, 0.1, 0.3], b = −0.6."
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. [2 M] z and the output under ReLU, sigmoid, tanh.",
+            "ii. [3 M] At z = −1: sigmoid, tanh, ReLU, Leaky ReLU (α = 0.01) and derivatives.",
+            "iii. [2 M] Factor through 4 sigmoid layers at σ′ = 0.25; through 4 tanh layers at tanh′ = 1, and at z = −1."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) i.",
+          "text": "z⁽¹⁾ = **[0.28, 0.46, −0.09]** → a⁽¹⁾ = **[0.28, 0.46, 0]**"
+        },
+        {
+          "label": "(a) ii.",
+          "text": "z⁽²⁾ = **[0.266, 0.218, −0.018]** → p = **[0.3696, 0.3522, 0.2782]**"
+        },
+        {
+          "label": "(a) iii.",
+          "text": "L = −ln 0.3696 = **0.9954**; predicted class **1** (correct)"
+        },
+        {
+          "label": "(a) iv.",
+          "text": "2·3 + 3 + 3·3 + 3 = **21**"
+        },
+        {
+          "label": "(b) i.",
+          "text": "z = 0.18 + 0.04 + 0.21 − 0.6 = **−0.17**; ReLU **0**, σ **0.4576**, tanh **−0.1684**"
+        },
+        {
+          "label": "(b) ii.",
+          "text": "σ 0.2689 (σ′ 0.1966); tanh −0.7616 (tanh′ 0.42); ReLU 0 (0); Leaky −0.01 (0.01)"
+        },
+        {
+          "label": "(b) iii.",
+          "text": "0.25⁴ = **0.0039**; tanh best case **1**; at z = −1: 0.42⁴ = **0.0311**"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| (a) Layer rule | z = W·x + b | z = h·W + b, 📄 M5 slide 19: W transposed |\n| (a) p, L | [0.3696, 0.3522, 0.2782], 0.9954 | CCE, 📄 M5 slide 22: same |\n| (a) Parameters | 21 | 📄 M5 slide 21: same |\n| (b) Derivatives | σ(1 − σ), 1 − tanh² | 📄 M5 slide 37 eqs. 46–48: same |\n**Verdict: same answers**, W transposed in (a)."
+        }
+      ],
+      "answer": "(a) a⁽¹⁾ = [0.28, 0.46, 0], p = [0.3696, 0.3522, 0.2782], L = 0.9954, class 1, 21 params. (b) z = −0.17; 0.0039, 1, 0.0311."
+    },
+    {
+      "title": "Saurabh sir · Practice Paper Q2 · Churn model: training and design (15 marks)",
+      "tags": [
+        "🟩 Saurabh sir · Practice Paper Q2",
+        "📄 M5 slides 21, 32–39, 50"
+      ],
+      "priority": "must",
+      "priorityWhy": "Sir's full-paper question; do it under time in the mock first",
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) 2 inputs → 2 sigmoid → 1 sigmoid, BCE. x = [2, −1], y = 1, W⁽¹⁾ = [[0.2,−0.2],[0.4,0.3]], b⁽¹⁾ = 0, W⁽²⁾ = [0.6, 0.6], b⁽²⁾ = 0.1, η = 0.1."
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. [2.5 M] Forward: a⁽¹⁾, ŷ and the loss.",
+            "ii. [1.5 M] δ⁽²⁾, ∂L/∂W⁽²⁾, ∂L/∂b⁽²⁾.",
+            "iii. [2.5 M] δ⁽¹⁾ and ∂L/∂W⁽¹⁾.",
+            "iv. [1.5 M] Update W⁽¹⁾ and W⁽²⁾."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(b) Binary churn from 20 features, 100,000 samples. Architecture 20 → 32 (ReLU) → 16 (ReLU) → 1 (sigmoid)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. [2.5 M] Parameters per layer and total.",
+            "ii. [1.5 M] Output activation, loss, output neurons.",
+            "iii. [1.5 M] Samples per parameter; size in MB (32-bit).",
+            "iv. [1.5 M] Double every hidden width: new total and factor."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) i.",
+          "text": "z⁽¹⁾ = [0.4 + 0.2, 0.8 − 0.3] = [0.6, 0.5] → a⁽¹⁾ = **[0.6457, 0.6225]**; z⁽²⁾ = 0.8609 → ŷ = **0.7028**; L = −ln 0.7028 = **0.3526**"
+        },
+        {
+          "label": "(a) ii.",
+          "text": "δ⁽²⁾ = **−0.2972**; ∂L/∂W⁽²⁾ = **[−0.1919, −0.1850]**; ∂L/∂b⁽²⁾ = −0.2972"
+        },
+        {
+          "label": "(a) iii.",
+          "text": "W⁽²⁾ᵀδ⁽²⁾ = [−0.1783, −0.1783]; a(1 − a) = [0.2288, 0.2350] → δ⁽¹⁾ = **[−0.0408, −0.0419]**; ∂L/∂W⁽¹⁾ = **[[−0.0816, 0.0408], [−0.0838, 0.0419]]**"
+        },
+        {
+          "label": "(a) iv.",
+          "text": "W⁽¹⁾ = **[[0.2082, −0.2041], [0.4084, 0.2958]]**; W⁽²⁾ = **[0.6192, 0.6185]**"
+        },
+        {
+          "label": "(b) i.",
+          "text": "672 + 528 + 17 = **1,217**"
+        },
+        {
+          "label": "(b) ii.",
+          "text": "**1 sigmoid** output with **binary cross-entropy**"
+        },
+        {
+          "label": "(b) iii.",
+          "text": "100,000/1,217 = **82.17** per parameter; 4 × 1,217/10⁶ = **0.0049 MB**"
+        },
+        {
+          "label": "(b) iv.",
+          "text": "20 → 64 → 32 → 1: **3,457**, ×**2.84**"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| (a) δ⁽²⁾ | ŷ − y = −0.2972 | 📄 M5 slide 32 eq. 38: same |\n| (a) δ⁽¹⁾ | [−0.0408, −0.0419] | 📄 M5 slide 34 eq. 43: same |\n| (a) ∂L/∂W⁽¹⁾ | δxᵀ | H⁽ˡ⁻¹⁾ᵀδ⁽ˡ⁾, 📄 M5 slide 35: transpose |\n| (b) Parameters | 1,217 | 📄 M5 slide 21: same |\n**Verdict: same answers**, gradient and weight matrices transposed."
+        }
+      ],
+      "answer": "(a) ŷ = 0.7028, L = 0.3526; δ⁽²⁾ = −0.2972; δ⁽¹⁾ = [−0.0408, −0.0419]; W⁽¹⁾ = [[0.2082, −0.2041], [0.4084, 0.2958]], W⁽²⁾ = [0.6192, 0.6185]. (b) 1,217; sigmoid + BCE; 82.17, 0.0049 MB; 3,457 (×2.84)."
     }
   ],
   "labs": [
@@ -977,44 +2228,53 @@
   "formulas": [
     {
       "name": "Layer",
-      "formula": "z⁽ℓ⁾ = W⁽ℓ⁾a⁽ℓ⁻¹⁾ + b⁽ℓ⁾ (row-neuron form),  a⁽ℓ⁾ = σ(z⁽ℓ⁾)",
-      "note": "main deck: Z = HW + b with W as inputs × units"
+      "formula": "h⁽⁰⁾ = x,  z⁽ℓ⁾ = h⁽ℓ⁻¹⁾W⁽ℓ⁾ + b⁽ℓ⁾,  h⁽ℓ⁾ = σ⁽ℓ⁾(z⁽ℓ⁾),  ŷ = h⁽ᴸ⁾",
+      "note": "📄 M5 slide 19 (eqs. 12–15) · W⁽ℓ⁾ is n_{ℓ−1} × n_ℓ (inputs × units). Saurabh sir and the M5 Numerical deck write the transpose: z = W·a + b"
     },
     {
       "name": "Parameters",
-      "formula": "Σ n_ℓ(n_{ℓ−1} + 1)"
+      "formula": "Σ n_ℓ(n_{ℓ−1} + 1)",
+      "note": "📄 M5 slide 21 (eqs. 20–21)"
     },
     {
       "name": "Output error",
-      "formula": "δ⁽ᴸ⁾ = ŷ − y (MSE+identity, BCE+sigmoid, CE+softmax)"
+      "formula": "δ⁽ᴸ⁾ = (1/B)(Ŷ − Y)   (one example: ŷ − y)",
+      "note": "📄 M5 slide 32 (eq. 38): MSE + identity, BCE + sigmoid, CCE + softmax"
     },
     {
       "name": "Backprop",
-      "formula": "δ⁽ℓ⁾ = (W⁽ℓ⁺¹⁾ᵀδ⁽ℓ⁺¹⁾) ⊙ σ′(z⁽ℓ⁾);  ∂W = δ a⁽ℓ⁻¹⁾ᵀ;  ∂b = δ"
+      "formula": "δ⁽ℓ⁾ = (δ⁽ℓ⁺¹⁾W⁽ℓ⁺¹⁾ᵀ) ⊙ σ′⁽ℓ⁾(Z⁽ℓ⁾);  ∂J/∂W⁽ℓ⁾ = (1/B)H⁽ℓ⁻¹⁾ᵀδ⁽ℓ⁾;  ∂J/∂b⁽ℓ⁾ = (1/B)1ᵀδ⁽ℓ⁾",
+      "note": "📄 M5 slides 34–35 (eqs. 43–45)"
     },
     {
       "name": "Update",
-      "formula": "W ← W − η∂W,  b ← b − η∂b"
+      "formula": "W⁽ℓ⁾ ← W⁽ℓ⁾ − η h⁽ℓ⁻¹⁾ᵀδ⁽ℓ⁾,  b⁽ℓ⁾ ← b⁽ℓ⁾ − ηδ⁽ℓ⁾",
+      "note": "📄 M5 slide 39 (eqs. 49–50)"
     },
     {
       "name": "Activations",
-      "formula": "σ′ = σ(1 − σ) ≤ 0.25 · tanh′ = 1 − tanh² ≤ 1 · ReLU′ ∈ {0, 1}"
+      "formula": "σ′ = σ(1 − σ) ≤ 0.25 · tanh′ = 1 − tanh² ≤ 1 · ReLU′ ∈ {0, 1}",
+      "note": "📄 M5 slide 37 (eqs. 46–48); σ′ ≤ 0.25 from 📄 M4 slide 13"
     },
     {
       "name": "Loss derivatives",
-      "formula": "MSE: ŷ − y · MAE: sign(ŷ − y) · BCE: (ŷ − y)/(ŷ(1 − ŷ)) · CE: −y/ŷ"
+      "formula": "MSE: ŷ − y · MAE: sign(ŷ − y) · BCE: (ŷ − y)/(ŷ(1 − ŷ)) · CE: −y/ŷ",
+      "note": "📄 M5 Numerical slides 64–73"
     },
     {
       "name": "Gradient flow",
-      "formula": "|δ⁽ℓ⁻¹⁾| = |δ⁽ℓ⁾| · ‖W‖ · |g′|"
+      "formula": "|δ⁽ˡ⁻¹⁾| = |δ⁽ˡ⁾| · ‖W⁽ˡ⁾‖ · |g′⁽ˡ⁻¹⁾|",
+      "note": "📄 M5 Numerical slides 33–34"
     },
     {
       "name": "Sizing rules",
-      "formula": "L ≤ log₂(M/(d·c)) + 1;  params ≤ M/5"
+      "formula": "L ≤ log₂(M/(d·c)) + 1;  params ≤ M/5",
+      "note": "📄 M5 Numerical slides 36–41"
     },
     {
       "name": "Initialisation",
-      "formula": "Xavier (sigmoid/tanh) · He (ReLU) · biases 0 · never all-zero weights"
+      "formula": "Xavier (sigmoid/tanh) · He (ReLU) · biases 0 · never all-zero weights",
+      "note": "📄 M5 slide 55"
     }
   ]
 }

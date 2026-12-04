@@ -4,6 +4,162 @@
   "subtitle": "DNN comprehensive (EC-3) · Sat 5 Dec 2026, morning · open book (watermarked slides only) · 5 questions × 8 marks",
   "lesson": [
     {
+      "title": "Your 2-day plan before the end-sem",
+      "lead": "5 questions × 8 marks = 40. Study the 🎯 post-mid topics first: they are 24 of the 40 marks and come from Sham sir's new concluding bank. About 9 hours a day.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "1 · Chapters in study order, with weightage"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Order",
+            "Topic",
+            "Marks /40",
+            "Chapter on this site",
+            "Slides",
+            "Practise from",
+            "Optional video",
+            "Time"
+          ],
+          "rows": [
+            [
+              "==#1==",
+              "==🎯 **Optimization & Regularization**==",
+              "==8==",
+              "[Ch 10 Optimizers](#/sem1/aiml-zg511/ch10) (no chapter for M11)",
+              "M10 slides 4–58 · M11 slides 4–59 (watermarked pages 874–929)",
+              "Concluding bank §1–11 · Saurabh sir P41–P50",
+              "[▶ Momentum, RMSprop, Adam](https://www.youtube.com/watch?v=NE88eqLngkg) [▶ Dropout](https://www.youtube.com/watch?v=RQti-erQ2Gk)",
+              "==4 h=="
+            ],
+            [
+              "==#2==",
+              "==🎯 **RNN, LSTM & GRU**==",
+              "==8==",
+              "[Ch 7 RNN](#/sem1/aiml-zg511/ch07)",
+              "M7 slides 18–85 (GRU 60–73, LSTM 75–85)",
+              "Concluding bank §12–15 · P21–P29",
+              "[▶ StatQuest: LSTM](https://www.youtube.com/watch?v=YCzL96nL7j0) [▶ GRU](https://www.youtube.com/watch?v=IBs8D8PWMc8)",
+              "==3 h=="
+            ],
+            [
+              "==#3==",
+              "==🎯 **Attention & Transformers**==",
+              "==8==",
+              "[Ch 8 Attention](#/sem1/aiml-zg511/ch08) · [Ch 9 Transformers](#/sem1/aiml-zg511/ch09)",
+              "M8 (70 slides) · M9 (64 slides)",
+              "Concluding bank §16–17 + Transformer case studies · P30–P40",
+              "[▶ StatQuest: Attention](https://www.youtube.com/watch?v=PSs6nxngL6k) [▶ 3Blue1Brown: transformers and attention](https://www.youtube.com/watch?v=KJtZARuO3JY)",
+              "==3.5 h=="
+            ],
+            [
+              "#4",
+              "**CNN**",
+              "8",
+              "[Ch 6 CNN](#/sem1/aiml-zg511/ch06)",
+              "M6 slides 55–141",
+              "Pre-mid bank Q36–Q49 · P11–P20 · the Pending tab",
+              "·",
+              "1.5 h"
+            ],
+            [
+              "#5",
+              "**Neural networks: forward & backprop**",
+              "8",
+              "[Ch 5 Feedforward](#/sem1/aiml-zg511/ch05)",
+              "M5 DFNN + M5 Numerical",
+              "Pre-mid bank Q1–Q21, Q29–Q35 · P1–P10",
+              "[▶ 3Blue1Brown: Backpropagation calculus](https://www.youtube.com/watch?v=tIeHLnjs5U8)",
+              "1.5 h"
+            ],
+            [
+              "",
+              "**Saurabh sir's Practice Paper**, timed",
+              "",
+              "",
+              "",
+              "8 Qs · 120 marks (= 40 scaled) · 2 h 30 min",
+              "",
+              "3.5 h (2.5 write + 1 check)"
+            ],
+            [
+              "",
+              "**Total**",
+              "**40**",
+              "",
+              "",
+              "",
+              "",
+              "**17 h**"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Videos are optional: watch one only when the slides don't click. The 📄 slide numbers on the formula sheet (Cheat sheet tab) point to your printed slides."
+        },
+        {
+          "type": "h",
+          "text": "2 · Day by day"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Day",
+            "Block",
+            "What to do",
+            "Time"
+          ],
+          "rows": [
+            [
+              "**Day 1**",
+              "Morning",
+              "🎯 Optimization (M10): GD variants, momentum, RMSprop, Adam numericals. Then Regularization (M11): L1/L2, dropout, batch norm and layer norm numericals, early stopping. Solve concluding bank §1–11.",
+              "4 h"
+            ],
+            [
+              "",
+              "Afternoon",
+              "🎯 RNN, LSTM, GRU (M7): one forward step, BPTT, vanishing gradients, gate equations, parameter counts. Solve concluding bank §12–15.",
+              "3 h"
+            ],
+            [
+              "",
+              "Evening",
+              "🎯 Attention (M8): encoder–decoder, Q-K-V, scoring, softmax weights. Solve concluding bank §16.",
+              "2 h"
+            ],
+            [
+              "**Day 2**",
+              "Morning",
+              "🎯 Transformers (M9): parameter counts and shapes, the case studies (1.5 h). CNN: finish the Pending tab (1.5 h). Forward and backprop: pre-mid bank Q1–Q21 (1.5 h).",
+              "4.5 h"
+            ],
+            [
+              "",
+              "Afternoon",
+              "[Timed mock: Saurabh sir's Practice Paper](mocks/dnn-practice-paper-timed.html): closed book except your printed slides, **2 h 30 min, no pauses**, the same as the real exam. Then check against sir's Section B (1 h).",
+              "3.5 h"
+            ],
+            [
+              "",
+              "Night",
+              "Fix only the mistakes from the mock. Read this page and the formula sheet. Sleep early: the exam is at 9:00 AM.",
+              "1 h"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Practice Paper under time",
+          "color": "orange",
+          "text": "8 questions × 15 = 120 marks in 150 minutes ≈ **1.2 min per mark, about 18 min per question**. Move on when a question passes 20 min; step marks need every question attempted. Divide your score by 3 for the /40 equivalent."
+        }
+      ]
+    },
+    {
       "title": "What Sham sir said about the end-sem",
       "lead": "From Prof. Eht E Sham's concluding session. This is the paper setter's own description of the paper.",
       "blocks": [
@@ -103,67 +259,67 @@
     {
       "name": "Conv output size",
       "formula": "out = ⌊(n + 2p − k) / s⌋ + 1   (pooling: same formula, p = 0 unless given)",
-      "note": "Pre-mid bank Q36, Q37, Q41 · write the answer as H × W × C (e.g. 30 × 30 × 64), never just 30"
+      "note": "📄 M6 slide 59 · Pre-mid bank Q36, Q37, Q41 · write the answer as H × W × C (e.g. 30 × 30 × 64), never just 30"
     },
     {
       "name": "Conv parameters",
       "formula": "(k · k · C_in + 1) · C_out   (pooling layers: 0)",
-      "note": "Pre-mid bank Q37, Q38, Q39"
+      "note": "📄 M6 slides 94–95 (pooling: 96–97) · Pre-mid bank Q37, Q38, Q39"
     },
     {
       "name": "FC parameters",
       "formula": "n_in · n_out + n_out",
-      "note": "Pre-mid bank Q40"
+      "note": "📄 M6 slides 86–87 · Pre-mid bank Q40"
     },
     {
       "name": "Gradient through L layers",
       "formula": "g_first ≈ g_out · m^L   (m < 1 vanishes, m > 1 explodes)",
-      "note": "Pre-mid bank Q29, Q30"
+      "note": "📄 M7 slides 39–40 · M5 slide 47 · M5 Numerical slides 33–34 · Pre-mid bank Q29, Q30"
     },
     {
       "name": "Sigmoid derivative",
       "formula": "σ′(z) = σ(z)(1 − σ(z)),  largest value 0.25 at z = 0",
-      "note": "Pre-mid bank Q8, Q10"
+      "note": "📄 M5 slide 37 · M5 Numerical slide 45 · M4 slide 14 · Pre-mid bank Q8, Q10 · [▶ 3Blue1Brown: Backpropagation calculus](https://www.youtube.com/watch?v=tIeHLnjs5U8)"
     },
     {
       "name": "RNN step",
       "formula": "h_t = tanh(W h_{t−1} + U x_t),  y_t = V h_t",
-      "note": "Concluding bank Q12.1"
+      "note": "📄 M7 slides 20–21 (slides write W_hh h_{t−1} + W_hx x_t + b_h) · Concluding bank Q12.1"
     },
     {
       "name": "LSTM step",
       "formula": "c_t = f_t ⊙ c_{t−1} + i_t ⊙ c̃_t,   h_t = o_t ⊙ tanh(c_t)",
-      "note": "Concluding bank conventions, Q14.1"
+      "note": "📄 M7 slides 78–81 · Concluding bank conventions, Q14.1 · [▶ StatQuest: LSTM, clearly explained](https://www.youtube.com/watch?v=YCzL96nL7j0)"
     },
     {
       "name": "GRU step",
       "formula": "h_t = (1 − z_t) ⊙ h_{t−1} + z_t ⊙ h̃_t,   h̃_t = tanh(W x_t + U (r_t ⊙ h_{t−1}))",
-      "note": "Concluding bank conventions, Q15.1"
+      "note": "📄 M7 slides 63–66 · ⚠️ slide 66 writes h_t = z_t ⊙ h_{t−1} + (1 − z_t) ⊙ h̃_t (z swapped): use the convention the question gives · Concluding bank conventions, Q15.1 · [▶ Gated Recurrent Unit](https://www.youtube.com/watch?v=IBs8D8PWMc8)"
     },
     {
       "name": "Scaled dot-product attention",
       "formula": "Attention(Q, K, V) = softmax(Q Kᵀ / √d_k) V",
-      "note": "Concluding bank §16, Transformer case studies"
+      "note": "📄 M8 slide 33 (self-attention: slide 59; formula list: slide 68) · Concluding bank §16, Transformer case studies · [▶ StatQuest: Attention, clearly explained](https://www.youtube.com/watch?v=PSs6nxngL6k)"
     },
     {
       "name": "Momentum (Sham sir's form)",
       "formula": "v_t = β v_{t−1} + g_t,   w ← w − η v_t,   v₀ = 0",
-      "note": "Concluding bank Q3.1"
+      "note": "📄 M10 slides 19–20 · Concluding bank Q3.1"
     },
     {
       "name": "RMSProp",
       "formula": "v_t = ρ v_{t−1} + (1 − ρ) g_t²,   Δw = −η g_t / (√v_t + ε)",
-      "note": "Concluding bank Q4.1"
+      "note": "📄 M10 slides 27–29 (slides use γ for ρ) · Concluding bank Q4.1 · [▶ Andrew Ng: RMSProp (C2W2L07)](https://www.youtube.com/watch?v=_e-LFe_igno)"
     },
     {
       "name": "Adam",
       "formula": "m_t = β₁m_{t−1} + (1 − β₁)g_t,  v_t = β₂v_{t−1} + (1 − β₂)g_t²,  m̂ = m_t/(1 − β₁ᵗ),  v̂ = v_t/(1 − β₂ᵗ),  Δw = −η m̂ / (√v̂ + ε)",
-      "note": "Concluding bank Q5.2"
+      "note": "📄 M10 slides 31–34 · Concluding bank Q5.2 · [▶ Andrew Ng: Adam (C2W2L08)](https://www.youtube.com/watch?v=JXQT_vxqwIs)"
     },
     {
       "name": "Weight decay with SGD",
       "formula": "w ← (1 − ηλ) w − η ∇L",
-      "note": "Concluding bank Q8.1, Q8.3"
+      "note": "📄 M10 slide 36 (AdamW) · M11 slide 24 (L1/L2, watermarked page 894) · Concluding bank Q8.1, Q8.3"
     }
   ]
 }

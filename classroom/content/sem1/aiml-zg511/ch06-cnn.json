@@ -8,6 +8,59 @@
       "lead": "Plain CNN first, then each idea that follows from it. One video, one board, one problem per step.",
       "blocks": [
         {
+          "type": "h",
+          "text": "The chapter in one picture"
+        },
+        {
+          "type": "note",
+          "label": "In one line",
+          "color": "green",
+          "text": "A CNN looks at a picture through a small magnifying glass. It slides the glass everywhere, writes down what it sees, shrinks the notes, and finally votes on what the picture is."
+        },
+        {
+          "type": "tree",
+          "root": {
+            "label": "🖼️ CNN: look at pictures with a small magnifying glass",
+            "note": "M6",
+            "children": [
+              {
+                "label": "🔍 Convolution",
+                "note": "Slide a small filter; each stop gives one number. out = ⌊(n + 2p − k)/s⌋ + 1 (M6 slide 59)"
+              },
+              {
+                "label": "🧱 Padding and stride",
+                "note": "Padding = a border so edges count; stride = jump size"
+              },
+              {
+                "label": "📚 Many filters",
+                "note": "64 filters → 64 feature maps → shape H × W × 64 (slide 70)"
+              },
+              {
+                "label": "🌊 ReLU",
+                "note": "Keep positives, turn negatives into 0"
+              },
+              {
+                "label": "🗜️ Pooling",
+                "note": "Shrink: keep the biggest (max) or the average. 0 parameters (slides 96–97)"
+              },
+              {
+                "label": "🧮 Flatten → FC → softmax",
+                "note": "Line up, vote, turn votes into probabilities (slides 85–91)"
+              },
+              {
+                "label": "🏛️ Famous networks",
+                "note": "LeNet → AlexNet → VGG → GoogLeNet → ResNet (skip connections) (slides 105, 110–135)"
+              },
+              {
+                "label": "♻️ Transfer learning",
+                "note": "Borrow a trained network, retrain only the end (slides 137–141)"
+              }
+            ],
+            "kind": "root"
+          },
+          "caption": "The whole chapter in one picture. Slide numbers are from your printed deck."
+        },
+        {
           "type": "note",
           "label": "How to use",
           "text": "Go in order: **video → board → problem**, then the next step. Videos at 1.5×. Today: steps 1–6 (about 2 hours). Keep your printed M6 slides open at the slide numbers given.",
@@ -228,8 +281,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "(I ⋆ K)(i, j) = Σₘ Σₙ I(i + m, j + n) · K(m, n) + b",
-          "caption": "deep learning frameworks actually compute cross-correlation but call it convolution · 📄 M6 slide 37"
+          "text": "(I ⋆ K)(i, j) = Σₘ Σₙ I(i + m, j + n) · K(m, n)",
+          "caption": "📄 M6 slide 37 · cross-correlation: frameworks compute this but call it convolution (no kernel flip); a bias, if used, is added after"
         },
         {
           "type": "steps",
@@ -360,8 +413,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "parameters = (K × K × Cᵢₙ + 1) × Cₒᵤₜ",
-          "caption": "independent of the image's height and width · 📄 M6 slide 94"
+          "text": "Total parameters = (K × K × C_in + bias) × C_out,   bias = 1 if used, 0 otherwise",
+          "caption": "📄 M6 slide 94 · independent of the image's height and width"
         },
         {
           "type": "list",
@@ -528,7 +581,7 @@
         {
           "type": "formula",
           "text": "H × W × C → H · W · C",
-          "caption": "just reshapes the last feature maps into one vector · 0 parameters · e.g. 7 × 7 × 32 → 1,568"
+          "caption": "📄 M6 slide 85 · just reshapes the last feature maps into one vector · 0 parameters · e.g. 7 × 7 × 32 → 1,568"
         },
         {
           "type": "h",
@@ -1623,6 +1676,7 @@
       "title": "Past paper · Sep 2025 end-sem · Q3 · PyTorch CNN: shapes, parameters, ReLU, BatchNorm (10 marks)",
       "tags": [
         "📄 Past paper · Sep 2025 Q3",
+        "📄 M6 slides 59, 81, 94–97 · M11 slides 30–32",
         "Pre-mid"
       ],
       "priority": "must",
@@ -1716,6 +1770,7 @@
       "title": "Past paper · May 2026 end-sem · Q2 · CNN fails on a new camera (7 marks)",
       "tags": [
         "📄 Past paper · May 2026 Q2",
+        "📄 M6 slides 137–141 · M11 slides 41–44",
         "debugging"
       ],
       "problem": [
@@ -1750,6 +1805,7 @@
       "title": "Past paper · May 2026 end-sem · Q5 · Two filters with padding 1 (6 marks)",
       "tags": [
         "📄 Past paper · May 2026 Q5",
+        "📄 M6 slides 39–47, 57–62, 70",
         "convolution"
       ],
       "problem": [
@@ -1795,7 +1851,8 @@
     {
       "title": "Past paper · 2023 makeup end-sem · Q1 · LeNet-5 + RNN digit captioner",
       "tags": [
-        "📄 Past paper · 2023 makeup Q1"
+        "📄 Past paper · 2023 makeup Q1",
+        "📄 M6 slides 105 · M7 slides 20–24"
       ],
       "problem": [
         {
@@ -1832,7 +1889,8 @@
     {
       "title": "Past paper · 2023 makeup end-sem · Q3 · NiN block parameters",
       "tags": [
-        "📄 Past paper · 2023 makeup Q3"
+        "📄 Past paper · 2023 makeup Q3",
+        "📄 M6 slides 77–80"
       ],
       "problem": [
         {
@@ -1878,6 +1936,7 @@
       "title": "Past paper · 2023 makeup end-sem · Q4 · Complete the Keras CNN",
       "tags": [
         "📄 Past paper · 2023 makeup Q4",
+        "📄 M6 slides 59, 85–86, 94–97",
         "shapes"
       ],
       "problem": [
@@ -1980,6 +2039,10 @@
         {
           "label": "Where marks are lost",
           "text": "Height and width differ here (224 × 256): compute both. Forgetting the floor at the stride-2 conv; forgetting biases in the new head; counting the removed head as frozen."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| Conv parameters | (k·k·C_in + 1)·C_out | (K × K × C_in + bias) × C_out, 📄 M6 slide 94 |\n| Pooling | 0 parameters | 📄 M6 slide 96 |\n| Dense | n·m + m | m(n + 1), y = f(Wx + b), 📄 M6 slide 86 |\n**Verdict: same formulas, same answers.** Sir's CNN formulas are exactly the slides'."
         }
       ],
       "answer": "(a) …→ 14×16×128; convs 832, 51,264, 73,856; flatten 28,672, FC 114,692 (47.66%). (b) −2,049,000 / +1,052,679 / net −996,321; 1,052,679 trainable, 23,508,032 frozen; 15,157,498; 0.",
@@ -2026,6 +2089,10 @@
         {
           "label": "Where marks are lost",
           "text": "Forgetting Cᵢₙ in the conv count; giving pooling parameters; rounding up in the size formula."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| Conv parameters | (k·k·C_in + 1)·C_out | (K × K × C_in + bias) × C_out, 📄 M6 slide 94 |\n| Pooling | 0 parameters | 📄 M6 slide 96 |\n| Dense | n·m + m | m(n + 1), y = f(Wx + b), 📄 M6 slide 86 |\n**Verdict: same formulas, same answers.** Sir's CNN formulas are exactly the slides'."
         }
       ],
       "answer": "32×32×8 → 16×16×8 → 16×16×16 → 8×8×16 → 8×8×32 → 4×4×32; 224, 3,216, 4,640; 512 and 3,591; 30.77%."
@@ -2077,6 +2144,10 @@
         {
           "label": "Where marks are lost",
           "text": "Flipping the kernel (libraries use cross-correlation); moving by 2 when the stride is 1."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Convolution | element-wise product, then sum (no kernel flip) | \"perform element-wise product and add\", 📄 M6 slide 39 |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| ReLU, pooling | max(0, z); max / average | 📄 M6 slides 74–76, 81 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "3 × 3; [[−8,11,−5],[2,−7,5],[7,−8,3]]; ReLU [[0,11,0],[2,0,5],[7,0,3]]; pooled [[11,11],[7,5]]."
@@ -2128,6 +2199,10 @@
         {
           "label": "Where marks are lost",
           "text": "Forgetting the zero padding; moving by 1 when the stride is 2."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Convolution | element-wise product, then sum (no kernel flip) | \"perform element-wise product and add\", 📄 M6 slide 39 |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| ReLU, pooling | max(0, z); max / average | 📄 M6 slides 74–76, 81 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "3 × 3; [[3,5,−6],[−2,−6,3],[−10,−3,−10]]; ReLU [[3,5,0],[0,0,3],[0,0,0]]; pooled [5]."
@@ -2174,6 +2249,10 @@
         {
           "label": "Where marks are lost",
           "text": "Convolving each channel separately and not adding; thinking a 1 × 1 conv does nothing; counting only the 1 × 1 layer of the bottleneck."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Multi-channel | sum over all channels + bias | 📄 M6 slides 67–71 |\n| 1 × 1 conv | Σ_c Input(i, j, c)·w_c + b | 📄 M6 slide 78 |\n| Parameters | (k·k·C_in + 1)·C_out | 📄 M6 slide 94 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "(a) [[2,0],[−8,−6]] · (b) [[−5,−3,−3],[−1,−2,−3],[−4,−4,−6]] · (c) 147,456 vs 13,312 (≈11×)."
@@ -2216,6 +2295,10 @@
         {
           "label": "Where marks are lost",
           "text": "Not multiplying by the cumulative stride when there is pooling; thinking channels change the receptive field."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Receptive field | RF_l = RF_{l−1} + (k − 1)·Π strides | 📄 M6 slide 52 |\n| Dilation | k_eff = k + (k − 1)(r − 1) | 📄 M6 slide 63 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "5, 7, 9, 11, 13; k_eff 7 = three 3 × 3; 200,704 vs 110,592."
@@ -2266,6 +2349,10 @@
         {
           "label": "Where marks are lost",
           "text": "Changing every layer when only the first sees the raw channels; giving GAP parameters; forgetting the 1 × 1 conv's own parameters."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| 1 × 1 bottleneck | reduce channels, then the big conv | 📄 M6 slides 77–80 |\n| Parameters | (k·k·C_in + 1)·C_out | 📄 M6 slide 94 |\n| Dense layer | m(n + 1) | 📄 M6 slide 86 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "448 → 592 (+32.14%); no, no; 25,690,624 vs 131,584 (GAP) vs 3,220,000 (1×1)."
@@ -2305,6 +2392,10 @@
         {
           "label": "(d)",
           "text": "Total 42,378; FC share = **54.39%**."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| Conv parameters | (k·k·C_in + 1)·C_out | (K × K × C_in + bias) × C_out, 📄 M6 slide 94 |\n| Pooling | 0 parameters | 📄 M6 slide 96 |\n| Dense | n·m + m | m(n + 1), y = f(Wx + b), 📄 M6 slide 86 |\n**Verdict: same formulas, same answers.** Sir's CNN formulas are exactly the slides'."
         }
       ],
       "answer": "28×28×32 → 14×14×32 → 12×12×64 → 6×6×64; 832, 18,496; 2,304 and 23,050; 54.39%."
@@ -2348,6 +2439,10 @@
         {
           "label": "Blank 5",
           "text": "`max(axis=(1, 3))`"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Convolution | element-wise product, then sum (no kernel flip) | \"perform element-wise product and add\", 📄 M6 slide 39 |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| ReLU, pooling | max(0, z); max / average | 📄 M6 slides 74–76, 81 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "pad · (X.shape[0] − k)//stride + 1 · j*stride:j*stride+k · np.sum(patch*K) + b · max(axis=(1, 3))."
@@ -2391,6 +2486,10 @@
         {
           "label": "(d)",
           "text": "**0**."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Residual block | y = F(x) + x | H(x) = F(x) + x, 📄 M6 slide 129 |\n| New head | m(n + 1) per dense layer | 📄 M6 slide 86 |\n| Transfer learning | freeze backbone, train head | 📄 M6 slides 137–141 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "−513,000 / +66,567 / net −446,433; 66,567 vs 11,176,512; 6,772,474; 0.",
@@ -2449,6 +2548,10 @@
         {
           "label": "Where marks are lost",
           "text": "Applying ReLU before adding the shortcut; counting a 1 × 1 conv as 9 weights per channel pair."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Residual block | y = F(x) + x | H(x) = F(x) + x, 📄 M6 slide 129 |\n| New head | m(n + 1) per dense layer | 📄 M6 slide 86 |\n| Transfer learning | freeze backbone, train head | 📄 M6 slides 137–141 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "F(x) = (−0.15, 0.375, 0.45), y = (0.35, 0.875, 0.95); without skip (0, 0.375, 0.45); ReLU(x); 4,718,592 vs 278,528.",
@@ -2499,6 +2602,10 @@
         {
           "label": "Where marks are lost",
           "text": "Dropping the floor (23.5, 11.5 are not shapes); using Cᵢₙ = 3 for 4-band tiles; forgetting biases."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| Conv parameters | (k·k·C_in + 1)·C_out | (K × K × C_in + bias) × C_out, 📄 M6 slide 94 |\n| Pooling | 0 parameters | 📄 M6 slide 96 |\n| Dense | n·m + m | m(n + 1), y = f(Wx + b), 📄 M6 slide 86 |\n**Verdict: same formulas, same answers.** Sir's CNN formulas are exactly the slides'."
         }
       ],
       "answer": "92×92×8 → 46×46×8 → 23×23×16 → 11×11×16; 1,936; total 126,204; FC(64) 98.2%."
@@ -2558,6 +2665,10 @@
         {
           "label": "(d) (📄 M6 slide 47)",
           "text": "Max **3** at (0,0) and (2,2): the windows holding a full main diagonal. High value = the filter's pattern is strongly present."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Convolution | element-wise product, then sum (no kernel flip) | \"perform element-wise product and add\", 📄 M6 slide 39 |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| ReLU, pooling | max(0, z); max / average | 📄 M6 slides 74–76, 81 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "(a) [[3,−3,−1],[−3,1,−3],[−1,−3,3]] · (b) p = 1, 5 × 5, 2 and 1 · (c) [[3,−1],[−1,3]] · (d) 3 at (0,0), (2,2)."
@@ -2610,6 +2721,10 @@
         {
           "label": "Where marks are lost",
           "text": "Pooling Z instead of the ReLU map; sliding the pool by 1 (k = 2, s = 2 means no overlap); giving the pool parameters."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Convolution | element-wise product, then sum (no kernel flip) | \"perform element-wise product and add\", 📄 M6 slide 39 |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| ReLU, pooling | max(0, z); max / average | 📄 M6 slides 74–76, 81 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "(a) A as above · (b) [[2,3],[5,4]] · (c) [[0.75,1.25],[2,1.5]] · (d) 32 × 32 × 10 → 16 × 16 × 10; 280 and 0 · (e) 5 and 2; translation invariance."
@@ -2662,6 +2777,10 @@
         {
           "label": "(e) (📄 M6 slide 94)",
           "text": "⌊(64 − 2)/1⌋ + 1 = 63 → **63 × 63 × 8**; still **72**: the same filters slide everywhere (parameter sharing), so the count ignores H × W."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Multi-channel | sum over all channels + bias | 📄 M6 slides 67–71 |\n| 1 × 1 conv | Σ_c Input(i, j, c)·w_c + b | 📄 M6 slide 78 |\n| Parameters | (k·k·C_in + 1)·C_out | 📄 M6 slide 94 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "6.5, 7.5, −3.5, 5.5; 9; 2 × 2 × 8 and 72; 63 × 63 × 8 and still 72."
@@ -2719,6 +2838,10 @@
         {
           "label": "Where marks are lost",
           "text": "11 → 5 after pooling (floor), not 5.5; using 937 updates."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| Conv parameters | (k·k·C_in + 1)·C_out | (K × K × C_in + bias) × C_out, 📄 M6 slide 94 |\n| Pooling | 0 parameters | 📄 M6 slide 96 |\n| Dense | n·m + m | m(n + 1), y = f(Wx + b), 📄 M6 slide 86 |\n**Verdict: same formulas, same answers.** Sir's CNN formulas are exactly the slides'."
         }
       ],
       "answer": "26²×32 → 13²×32 → 11²×64 → 5²×64 → 1,600 → 128 → 10; multi-class; 225,034; 938 and 9,380; class 2 (0.62)."
@@ -2821,6 +2944,10 @@
         {
           "label": "(d)",
           "text": "When 2p = k_eff − 1: s = 1 keeps the size (layers 3, 5), s = 2 halves it (layers 1, 2, 4)."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Output size | ⌊(n + 2p − k_eff)/s⌋ + 1 | 📄 M6 slide 59 |\n| Dilation | k_eff = k + (k − 1)(r − 1) | 📄 M6 slide 63 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "112²×64 → 56²×64 → 56²×64 → 28²×128 → 28²×128; 9,472 and 73,856; 150,528 : 100,352 = 1.5."
@@ -2864,6 +2991,10 @@
         {
           "label": "(d) (📄 M6 slide 79)",
           "text": "**Dimensionality reduction** (256 → 64 channels, same 28 × 28) and **added non-linearity** (a ReLU after each 1 × 1)."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| 1 × 1 bottleneck | reduce channels, then the big conv | 📄 M6 slides 77–80 |\n| Parameters | (k·k·C_in + 1)·C_out | 📄 M6 slide 94 |\n| Dense layer | m(n + 1) | 📄 M6 slide 86 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "135,168 vs 1,638,400 (×12.12); 1.28 × 10⁹ vs 1.06 × 10⁸; channel reduction + non-linearity."
@@ -2936,6 +3067,10 @@
         {
           "label": "(d) Fixed",
           "text": "Conv 1 62 → pool **31 × 31 × 16** → Conv 2 (p = 1) **31 × 31 × 32** → pool ⌊(31 − 2)/2⌋ + 1 = **15 × 15 × 32** → flatten **7,200** → Dense 10 × 7,201 = **72,010**. Total **77,098**. Dense fell **16×** (two pools, each ÷4 in area)."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Output size | ⌊(n + 2p − k)/s⌋ + 1 | 📄 M6 slide 59 |\n| Conv parameters | (k·k·C_in + 1)·C_out | (K × K × C_in + bias) × C_out, 📄 M6 slide 94 |\n| Pooling | 0 parameters | 📄 M6 slide 96 |\n| Dense | n·m + m | m(n + 1), y = f(Wx + b), 📄 M6 slide 86 |\n**Verdict: same formulas, same answers.** Sir's CNN formulas are exactly the slides'."
         }
       ],
       "answer": "62²×16, 60²×32, 115,200; total 1,157,098 (99.6% Dense); 4 flaws; fixed: 7,200 → 72,010, total 77,098, ×16."
@@ -2984,6 +3119,10 @@
         {
           "label": "(e) (📄 M6 slides 140–141)",
           "text": "Small + similar → **feature extraction**: freeze the convs, train the classifier. FC 512 → 5: 5 × 513 = **2,565** parameters."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Residual block | y = F(x) + x | H(x) = F(x) + x, 📄 M6 slide 129 |\n| New head | m(n + 1) per dense layer | 📄 M6 slide 86 |\n| Transfer learning | freeze backbone, train head | 📄 M6 slides 137–141 |\n**Verdict: same formulas, same answers.**"
         }
       ],
       "answer": "73,728 / 73,856; 69,632 vs 589,824 (×8.47); y = (3.1, 0.9); 10⁻⁵ vs 1.611; freeze convs, 2,565.",
@@ -3271,8 +3410,8 @@
   "formulas": [
     {
       "name": "Convolution",
-      "formula": "(I ⋆ K)(i, j) = Σₘ Σₙ I(i + m, j + n)K(m, n) + b",
-      "note": "M6 slide 37"
+      "formula": "(I ⋆ K)(i, j) = Σₘ Σₙ I(i + m, j + n)·K(m, n)",
+      "note": "📄 M6 slide 37 (cross-correlation)"
     },
     {
       "name": "Output size",
@@ -3286,8 +3425,8 @@
     },
     {
       "name": "Conv parameters",
-      "formula": "(K·K·Cᵢₙ + 1)·Cₒᵤₜ;  pooling: 0",
-      "note": "M6 slide 94"
+      "formula": "(K·K·C_in + bias)·C_out, bias = 1 or 0;  pooling: 0",
+      "note": "📄 M6 slides 94, 96"
     },
     {
       "name": "Flatten",

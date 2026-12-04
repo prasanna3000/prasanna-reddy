@@ -171,5 +171,7 @@
     }
   }
 
-  window.ChalkPlot = { draw, CHALK };
+  /* the colour a series name gets on this canvas's board (dark chalk or light ink) */
+  const colorOn = (canvas, name) => paletteFor(canvas)[name] || name;
+  window.ChalkPlot = { draw, CHALK, colorOn };
 })();

@@ -20,8 +20,8 @@
         {
           "type": "list",
           "items": [
-            "l_jj = √(a_jj − Σ_{k<j} l_jk²),   l_ij = (a_ij − Σ_{k<j} l_ik l_jk)/l_jj (i > j).",
-            "det A = (Π l_jj)².",
+            "l_{jj} = √(a_{jj} − Σ_{k<j} l_{jk}²),   l_{ij} = (a_{ij} − Σ_{k<j} l_{ik} l_{jk})/l_jj (i > j).",
+            "det A = (Π l_{jj})².",
             "Solve Ax = b with A = LLᵀ: forward Ly = b, then back Lᵀx = y."
           ]
         },
@@ -60,7 +60,7 @@
         },
         {
           "label": "Plan",
-          "text": "Fill L column by column: diagonal l_jj = √(a_jj − Σ l_jk²), below it l_ij = (a_ij − Σ l_ik l_jk)/l_jj."
+          "text": "Fill L column by column: diagonal l_{jj} = √(a_{jj} − Σ l_{jk}²), below it l_{ij} = (a_{ij} − Σ l_{ik} l_{jk})/l_jj."
         },
         {
           "label": "STEP 1 · (a) Column 1",
@@ -90,6 +90,41 @@
       "answer": "L = [[2, 0, 0], [1, 2, 0], [1, 1, 2]]; y = (2, −1, 2), x = (1, −1, 1); det A = 64.",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Solved Practice Set; Cholesky is in the Lecture 4 title and the handout"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Determinant and row operations",
+      "formula": "replacement Rᵢ + cRⱼ: no change;  swap: × (−1);  scale Rᵢ → cRᵢ: × c;  triangular: product of the diagonal",
+      "note": "Sir's P6: det = product of pivots"
+    },
+    {
+      "name": "Determinant rules",
+      "formula": "det(AB) = det A·det B;  det(Aᵀ) = det A;  det(A⁻¹) = 1/det A;  det(Aᵏ) = (det A)ᵏ"
+    },
+    {
+      "name": "Characteristic polynomial",
+      "formula": "det(A − λI) = 0;  2 × 2: λ² − (tr A)λ + det A = 0"
+    },
+    {
+      "name": "Trace and determinant",
+      "formula": "tr A = Σλᵢ;  det A = Πλᵢ",
+      "note": "Quick check of eigenvalues · L4–5 P6"
+    },
+    {
+      "name": "Eigenvalues of functions of A",
+      "formula": "Aᵏ: λᵏ;  A⁻¹: 1/λ;  p(A): p(λ)  (same eigenvectors)",
+      "note": "L4–5 P7"
+    },
+    {
+      "name": "Diagonalisable",
+      "formula": "diagonalisable ⇔ gm = am for every λ;  gm = n − rank(A − λI)",
+      "note": "Symmetric ⇒ always (spectral theorem) · L4–5 P1"
+    },
+    {
+      "name": "Cholesky",
+      "formula": "l_{jj} = √(a_{jj} − Σ_{k<j} l_{jk}²);  l_{ij} = (a_{ij} − Σ_{k<j} l_{ik}l_{jk})/l_{jj};  det A = (Π l_{jj})²",
+      "note": "Solve Ly = b, then Lᵀx = y · Sir's P18"
     }
   ]
 }

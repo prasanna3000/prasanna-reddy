@@ -176,5 +176,30 @@
       "priority": "must",
       "priorityWhy": "Sir's Lecture 7 set; chain rule came in Sep 2025 Q3"
     }
+  ],
+  "formulas": [
+    {
+      "name": "Activation derivatives",
+      "formula": "σ′(z) = σ(z)(1 − σ(z));  tanh′(z) = 1 − tanh²(z)"
+    },
+    {
+      "name": "One neuron",
+      "formula": "δ = ∂L/∂z = (∂L/∂ŷ)·σ′(z);  ∂L/∂wᵢ = δ·xᵢ;  ∂L/∂b = δ",
+      "note": "Compute δ once, reuse · Sir's P25, L7 C2"
+    },
+    {
+      "name": "Squared loss",
+      "formula": "L = ½(ŷ − t)² ⇒ ∂L/∂ŷ = ŷ − t"
+    },
+    {
+      "name": "Linear layer",
+      "formula": "z = Wx ⇒ ∇ₓL = Wᵀ∇_{z}L",
+      "note": "L7 C1"
+    },
+    {
+      "name": "Several paths",
+      "formula": "∂f/∂x = Σ over intermediates u: (∂f/∂u)(∂u/∂x)",
+      "note": "L7 C3"
+    }
   ]
 }

@@ -27,7 +27,7 @@
             [
               "Feb 2026 regular",
               "Q3d",
-              "KKT conditions verified at a point (slides p. 11)",
+              "KKT conditions verified at a point (`Lecture_14.pdf` s. 11)",
               "3",
               "[Exam hall →](#/sem1/aiml-zc416/p-es-reg-2026/worked/3)"
             ],
@@ -91,9 +91,206 @@
       ]
     },
     {
+      "title": "Study order: Lecture 14, slide by slide",
+      "lead": "Go down the table in order: it follows `Lecture_14.pdf` from s. 1 to s. 24. Then [Lecture 15's order](#/sem1/aiml-zc416/ch15/lesson/1), then [Lecture 16's](#/sem1/aiml-zc416/ch16/lesson/1).",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "**Slides:** open the slide numbers given (**s.** = slide).",
+            "**Read:** the board for that topic on this site.",
+            "**Solve:** ★ problems first, on paper, before revealing the steps. Then the rest: every SVM question from sir's material and the past papers is in one of these rows.",
+            "**Video:** only if a slide is still unclear. I picked them by title and description as the closest to the slides; I haven't watched them."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Order",
+            "Topic",
+            "Slides",
+            "Read",
+            "Solve (★ first)",
+            "Time",
+            "Video (only if stuck)"
+          ],
+          "leftCols": 2,
+          "rows": [
+            [
+              "1",
+              "[Vectors: dot product, length, distance to a line](#/sem1/aiml-zc416/ch14/lesson/4)",
+              "`Lecture_3.pdf` s. 2–3, 7",
+              "[P1 · Vectors](#/sem1/aiml-zc416/ch14/lesson/4)",
+              "the quick check on [Prerequisites](#/sem1/aiml-zc416/ch14/lesson/3)",
+              "15 min",
+              "[3Blue1Brown · Dot products](https://www.youtube.com/watch?v=LyGKycYT2v0)"
+            ],
+            [
+              "2",
+              "[Optimisation problem, Lagrangian, quadratic programming](#/sem1/aiml-zc416/ch14/lesson/5)",
+              "s. 3–7 (and `Lecture_11.pdf` s. 19–21)",
+              "[P2 · Lagrange and KKT](#/sem1/aiml-zc416/ch14/lesson/5)",
+              "[★ Sir P37: verify KKT](#/sem1/aiml-zc416/ch11/f-lagrange/45)",
+              "20 min",
+              "—"
+            ],
+            [
+              "3",
+              "[Weak and strong duality, Slater's condition, KKT](#/sem1/aiml-zc416/ch14/lesson/5)",
+              "s. 8–11",
+              "same board",
+              "[★ KKT set P15: tiny SVM, primal → dual](#/sem1/aiml-zc416/ch11/f-dual/44) · [Feb 2026 Q3(d): KKT at a point](#/sem1/aiml-zc416/p-es-reg-2026/worked/3)",
+              "35 min",
+              "[Visualizing KKT conditions](https://www.youtube.com/watch?v=yDMlNumgZ9E)"
+            ],
+            [
+              "4",
+              "[Hyperplane: w is perpendicular to the line](#/sem1/aiml-zc416/ch14/lesson/4)",
+              "s. 12–13",
+              "[P1 · Vectors](#/sem1/aiml-zc416/ch14/lesson/4)",
+              "(used in every M1 problem below)",
+              "5 min",
+              "—"
+            ],
+            [
+              "5",
+              "[Kernel functions and the kernel matrix (M6)](#/sem1/aiml-zc416/ch14/lesson/7)",
+              "s. 14–16",
+              "[M6 · Kernel matrix](#/sem1/aiml-zc416/ch14/lesson/7)",
+              "[★ 2023 Q2B](#/sem1/aiml-zc416/ch14/f-kernels/5) · [★ Sep 2025 Q6 (b)](#/sem1/aiml-zc416/ch14/f-kernels/3)",
+              "25 min",
+              "—"
+            ],
+            [
+              "6",
+              "[Constructing kernels: feature map ↔ kernel (M7)](#/sem1/aiml-zc416/ch14/lesson/8)",
+              "s. 17–18",
+              "[M7 · Feature map ↔ kernel](#/sem1/aiml-zc416/ch14/lesson/8)",
+              "[★ Sir P51](#/sem1/aiml-zc416/ch14/f-kernels/10) · [★ 2022 makeup Q4(2) = Sep 2024 Q(B)](#/sem1/aiml-zc416/ch14/f-kernels/4) · [★ Sep 2025 Q6 (a)](#/sem1/aiml-zc416/ch14/f-kernels/3) · [★ Companion Q13](#/sem1/aiml-zc416/ch14/f-kernels/14) · then [Companion Q12](#/sem1/aiml-zc416/ch14/f-kernels/13), [2023 DS Q2B (cubic)](#/sem1/aiml-zc416/ch14/f-kernels/6)",
+              "50 min",
+              "[StatQuest · SVM Part 2: polynomial kernel](https://www.youtube.com/watch?v=Toet3EiSFcM)"
+            ],
+            [
+              "7",
+              "[Linear classifier and the hard-margin primal (M1)](#/sem1/aiml-zc416/ch14/lesson/6)",
+              "s. 19–24",
+              "[M1 · Hard-margin primal](#/sem1/aiml-zc416/ch14/lesson/6)",
+              "[★ Sir P44](#/sem1/aiml-zc416/ch14/f-hard/7) · [★ Sir P46](#/sem1/aiml-zc416/ch14/f-hard/9) · [★ Practice Paper Q6](#/sem1/aiml-zc416/ch14/f-hard/2) · [★ Feb 2026 Q5 (8 M)](#/sem1/aiml-zc416/ch14/f-hard/1) · [★ Companion Q7](#/sem1/aiml-zc416/ch14/f-hard/12) · [★ Sir P45 (1-D, KKT)](#/sem1/aiml-zc416/ch14/f-hard/8) · [★ Companion Q6 (1-D, KKT)](#/sem1/aiml-zc416/ch14/f-hard/11)",
+              "75 min",
+              "[StatQuest · SVM Part 1](https://www.youtube.com/watch?v=efR1C6CvhmE)"
+            ],
+            [
+              "",
+              "**Total**",
+              "",
+              "",
+              "**21 problems**",
+              "**≈ 3.9 h**",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Good to know",
+          "color": "blue",
+          "text": "The [8 question models](#/sem1/aiml-zc416/ch14/lesson/2) board sorts the same problems by marks (sir's 3 types first). Use this table to read; use that one if time runs out."
+        }
+      ]
+    },
+    {
       "title": "SVM across Lectures 14, 15, 16: the 8 question models",
       "lead": "Every SVM question so far is one of these 8 models. Each model is taught in one lecture: this card has M1, M6, M7 and the KKT basics.",
       "blocks": [
+        {
+          "type": "tree",
+          "root": {
+            "label": "SVM exam questions: 8 models",
+            "note": "80.5 marks in 10 papers · 30 of Saurabh sir's problems · click a model to open its board",
+            "kind": "root",
+            "children": [
+              {
+                "label": "Before the models: prerequisites",
+                "note": "not exam models themselves, but the tools the models use",
+                "kind": "group",
+                "children": [
+                  {
+                    "label": "[**P1** Vectors: dot product, length, distance to a line](#/sem1/aiml-zc416/ch14/lesson/4)",
+                    "note": "wᵀx, ‖w‖, distance ∣wᵀx + b∣/‖w‖ · `Lecture_3.pdf` s. 2–3, 7 · `Lecture_14.pdf` s. 12–13 · needed by every model",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[**P2** Lagrangian and KKT](#/sem1/aiml-zc416/ch14/lesson/5)",
+                    "note": "L = f + Σλᵢgᵢ; KKT = stationarity, primal feasibility, λᵢ ≥ 0, λᵢgᵢ = 0 · `Lecture_11.pdf` s. 19–25, 31–33 · `Lecture_14.pdf` s. 3–11 · needed by M2 (proofs), M3, M8 · full set of problems: [Lecture 11](#/sem1/aiml-zc416/ch11/lesson/6)",
+                    "kind": "leaf"
+                  }
+                ]
+              },
+              {
+                "label": "Linear, data separable: hard margin",
+                "note": "min ½‖w‖² subject to yᵢ(wᵀxᵢ + b) ≥ 1 for every point",
+                "kind": "group",
+                "children": [
+                  {
+                    "label": "[**M1** Hard-margin primal, separating line, margin](#/sem1/aiml-zc416/ch14/lesson/6)",
+                    "note": "Which line is the SVM? margin = 2/‖w‖ · L14 s. 19–24 · 8 marks · priority 3 · sir: P44, P46, PP Q6, Companion Q7, Q15",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[**M2** Support vectors and boundary from tiny data](#/sem1/aiml-zc416/ch15/lesson/5)",
+                    "note": "Guess the support vectors, solve for β and b, w = Σβᵢxᵢ · L15 s. 7–13 · 5 marks · priority 7 · sir's type 1 (28 Nov class, Companion Q8, Q9, Q10)",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[**M3** Solve or reason with the dual](#/sem1/aiml-zc416/ch15/lesson/6)",
+                    "note": "max Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼxᵢᵀxⱼ with Σαᵢyᵢ = 0, αᵢ ≥ 0 · L15 s. 5–6 · 11 marks · priority 6 · sir: P47, Companion Q14",
+                    "kind": "leaf"
+                  }
+                ]
+              },
+              {
+                "label": "Linear, noisy data: soft margin",
+                "note": "min ½‖w‖² + CΣξᵢ subject to yᵢ(wᵀxᵢ + b) ≥ 1 − ξᵢ, ξᵢ ≥ 0",
+                "kind": "group",
+                "children": [
+                  {
+                    "label": "[**M4** Hinge loss and the objective](#/sem1/aiml-zc416/ch15/lesson/3)",
+                    "note": "ξᵢ = max(0, 1 − yᵢf(xᵢ)), then ½‖w‖² + CΣξᵢ; smaller total wins · L15 s. 14–15, 19–27 · 18 marks · priority 1 · sir's type 2 (P48, Companion Q11)",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[**M5** Effect of C, reading a soft-margin model](#/sem1/aiml-zc416/ch15/lesson/4)",
+                    "note": "Small C: wide margin, errors allowed. Large C: narrow margin, few errors · L15 s. 18 · 5 marks · priority 8 · sir: Companion Q16",
+                    "kind": "leaf"
+                  }
+                ]
+              },
+              {
+                "label": "Non-linear data: kernels",
+                "note": "replace every xᵢᵀxⱼ by k(xᵢ, xⱼ) = φ(xᵢ)ᵀφ(xⱼ)",
+                "kind": "group",
+                "children": [
+                  {
+                    "label": "[**M6** Kernel matrix](#/sem1/aiml-zc416/ch14/lesson/7)",
+                    "note": "Kᵢⱼ = k(xᵢ, xⱼ) for every pair: symmetric, positive semidefinite · L14 s. 14–16 · 9 marks · priority 5",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[**M7** Feature map ↔ kernel](#/sem1/aiml-zc416/ch14/lesson/8)",
+                    "note": "Expand (xᵀz + c)² to read off φ, or build k from φ · L14 s. 17–18 · 14.5 marks · priority 2 · sir's type 3 (P51, Companion Q12, Q13)",
+                    "kind": "leaf"
+                  },
+                  {
+                    "label": "[**M8** Kernel SVM on non-separable data](#/sem1/aiml-zc416/ch16/lesson/3)",
+                    "note": "Kernel matrix → dual → b → f(x) = Σαᵢyᵢk(xᵢ, x) + b · L16 (no slides) · 10 marks · priority 4 · sir: P49, P50, P52, PP Q7, Companion Q1–Q5, Q17",
+                    "kind": "leaf"
+                  }
+                ]
+              }
+            ]
+          },
+          "caption": "Three families: the hard margin is the base, the soft margin adds slack ξ, kernels swap the dot product. Priority = past-paper marks (1 = most)."
+        },
         {
           "type": "table",
           "head": [
@@ -227,7 +424,7 @@
               "**1** 👨‍🏫",
               "**M1 + M2** Boundary and margin from data (sir's type 1)",
               "Guess the support vectors, short dual for those two, w = Σαᵢyᵢxᵢ, b, margin = 2/‖w‖",
-              "[M1 board](#/sem1/aiml-zc416/ch14/lesson/5), [M2 board](#/sem1/aiml-zc416/ch15/lesson/4)",
+              "[M1 board](#/sem1/aiml-zc416/ch14/lesson/6), [M2 board](#/sem1/aiml-zc416/ch15/lesson/5)",
               "Sir's picks first: [28 Nov class problem](#/sem1/aiml-zc416/ch15/f-hard/10) → [Companion Q15](#/sem1/aiml-zc416/ch15/f-hard/11) (\"must come\") → [Q8](#/sem1/aiml-zc416/ch15/f-hard/8) → [Q9](#/sem1/aiml-zc416/ch15/f-hard/9). Then [Feb 2026 Q5](#/sem1/aiml-zc416/ch14/f-hard/1) → [Practice Paper Q6](#/sem1/aiml-zc416/ch14/f-hard/2)",
               "~2 h"
             ],
@@ -235,7 +432,7 @@
               "**2** 👨‍🏫",
               "**M4** Soft-margin cost (sir's type 2)",
               "yᵢ(wᵀxᵢ + b) for each point, ξᵢ = hinge loss, ½‖w‖² + CΣξᵢ",
-              "[M4 board](#/sem1/aiml-zc416/ch15/lesson/2)",
+              "[M4 board](#/sem1/aiml-zc416/ch15/lesson/3)",
               "[Mar 2026 Q6](#/sem1/aiml-zc416/ch15/f-soft/4) → [Sep 2025 Q5](#/sem1/aiml-zc416/ch15/f-soft/5) → [2023 Q2C](#/sem1/aiml-zc416/ch15/f-soft/6)",
               "~1.5 h"
             ],
@@ -243,7 +440,7 @@
               "**3** 👨‍🏫",
               "**M6 + M7** Kernels (sir's type 3)",
               "Project the points one dimension up, take dot products; kernel matrix Kᵢⱼ = k(xᵢ, xⱼ); expand (a + b)² to find φ",
-              "[M6](#/sem1/aiml-zc416/ch14/lesson/6), [M7](#/sem1/aiml-zc416/ch14/lesson/7)",
+              "[M6](#/sem1/aiml-zc416/ch14/lesson/7), [M7](#/sem1/aiml-zc416/ch14/lesson/8)",
               "[Sep 2025 Q6](#/sem1/aiml-zc416/ch14/f-kernels/3) → [2022 makeup Q4(2)](#/sem1/aiml-zc416/ch14/f-kernels/4) → [2023 Q2B](#/sem1/aiml-zc416/ch14/f-kernels/5)",
               "~1.5 h"
             ],
@@ -251,7 +448,7 @@
               "**4**",
               "**M3** Dual",
               "Lagrangian → dual in the α's → solve (keep it to two support vectors)",
-              "[M3 board](#/sem1/aiml-zc416/ch15/lesson/5)",
+              "[M3 board](#/sem1/aiml-zc416/ch15/lesson/6)",
               "[2022 regular Q1c](#/sem1/aiml-zc416/ch15/f-dual/2) → [Sep 2024 Q(A)](#/sem1/aiml-zc416/ch15/f-dual/3)",
               "~1 h"
             ],
@@ -259,7 +456,7 @@
               "**5**",
               "**M5** Effect of C, and the rest of M2",
               "Small C versus large C; support vectors from more points",
-              "[M5](#/sem1/aiml-zc416/ch15/lesson/3), [M2](#/sem1/aiml-zc416/ch15/lesson/4)",
+              "[M5](#/sem1/aiml-zc416/ch15/lesson/4), [M2](#/sem1/aiml-zc416/ch15/lesson/5)",
               "[Sep 2024 makeup Q(A)](#/sem1/aiml-zc416/ch15/f-soft/7) → [2023 DS makeup Q2A](#/sem1/aiml-zc416/ch15/f-hard/1)",
               "~0.5 h"
             ],
@@ -267,7 +464,7 @@
               "**6**",
               "**M8** Kernel SVM",
               "Map data no line separates, then solve with the dual",
-              "[M8 board](#/sem1/aiml-zc416/ch16/lesson/2)",
+              "[M8 board](#/sem1/aiml-zc416/ch16/lesson/3)",
               "[2023 Q2A](#/sem1/aiml-zc416/ch16/worked/1) → [Practice Paper Q7](#/sem1/aiml-zc416/ch16/worked/3)",
               "~0.5 h"
             ]
@@ -394,7 +591,7 @@
         {
           "type": "note",
           "label": "Suggested order",
-          "text": "Follow the **Study route** on the [SVM across Lectures 14, 15, 16](#/sem1/aiml-zc416/ch14/lesson/1) board: M1 → M6 + M7 → M4 → M3 → M8, with M5 and M2 only if time."
+          "text": "Follow the **Study route** on the [SVM across Lectures 14, 15, 16](#/sem1/aiml-zc416/ch14/lesson/2) board: M1 → M6 + M7 → M4 → M3 → M8, with M5 and M2 only if time."
         },
         {
           "type": "h",
@@ -558,7 +755,7 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_3.pdf` p. 4–5 (norms, inner products), p. 9 (lengths and distances); `Lecture_14.pdf` p. 12–13 (hyperplane); SVM Companion §2 (w is perpendicular to the boundary, distance formula).",
+            "**Read:** `Lecture_3.pdf` s. 2–3 (norms, inner products), s. 7 (lengths and distances); `Lecture_14.pdf` s. 12–13 (hyperplane); SVM Companion §2 (w is perpendicular to the boundary, distance formula).",
             "**Do:** the quick check on the previous board.",
             "**Video, only if stuck:** [3Blue1Brown · Dot products and duality](https://www.youtube.com/watch?v=LyGKycYT2v0), only if wᵀx still feels like just arithmetic."
           ]
@@ -589,9 +786,9 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_11.pdf` p. 20–22 (Lagrangian, primal and dual); `Lecture_14.pdf` p. 3–4 and 8–11 (weak and strong duality, Slater, KKT); SVM Companion §6.2 (the four KKT conditions).",
+            "**Read:** `Lecture_11.pdf` s. 19–21 (Lagrangian, primal and dual); `Lecture_14.pdf` s. 3–4 and 8–11 (weak and strong duality, Slater, KKT); SVM Companion §6.2 (the four KKT conditions).",
             "**Do:** Solved Practice Set P37 (verify KKT), KKT set P15 (tiny SVM capstone).",
-            "**Video, only if stuck:** [Visualizing KKT conditions](https://www.youtube.com/watch?v=yDMlNumgZ9E), only if complementary slackness (λ·g = 0) is not clear."
+            "**Video, only if stuck:** [Visualizing KKT conditions](https://www.youtube.com/watch?v=yDMlNumgZ9E), only if complementary slackness (λ·g = 0) is not clear. For the Lagrangian itself: [Constrained optimisation: intuition behind the Lagrangian](https://www.youtube.com/watch?v=GR4ff0dTLTw)."
           ]
         }
       ]
@@ -649,7 +846,7 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_14.pdf` p. 20–24 (linear classifier); SVM Companion §1–5 (why maximise the margin, one inequality replaces two, the convex QP).",
+            "**Read:** `Lecture_14.pdf` s. 20–24 (linear classifier); SVM Companion §1–5 (why maximise the margin, one inequality replaces two, the convex QP).",
             "**Do:** P44, P46, Practice Paper Q6, then Feb 2026 Q5 timed (8 marks, 28 min).",
             "**Video, only if stuck:** [StatQuest · SVM Part 1](https://www.youtube.com/watch?v=efR1C6CvhmE), only if you can't picture the margin. Otherwise skip."
           ]
@@ -730,7 +927,7 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_14.pdf` p. 14–16 (kernel functions and their property); SVM Companion §11.7 (the kernel matrix).",
+            "**Read:** `Lecture_14.pdf` s. 14–16 (kernel functions and their property); SVM Companion §11.7 (the kernel matrix).",
             "**Do:** 2023 Q2B and Sep 2025 Q6b (both 3 marks).",
             "**Video, only if stuck:** No video: the slides and the companion cover it."
           ]
@@ -1010,7 +1207,7 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_14.pdf` p. 17–18 (constructing kernels); SVM Companion §11.5–11.6 (the kernels you meet, how many features).",
+            "**Read:** `Lecture_14.pdf` s. 17–18 (constructing kernels); SVM Companion §11.5–11.6 (the kernels you meet, how many features).",
             "**Do:** P51, Companion Q12, Q13, then the repeated question (2022 makeup Q4(2) = Sep 2024 Q(B)).",
             "**Video, only if stuck:** [StatQuest · SVM Part 2: Polynomial kernel](https://www.youtube.com/watch?v=Toet3EiSFcM), only if expanding (xᵀz + c)² into φ(x)ᵀφ(z) is unclear."
           ]
@@ -1074,7 +1271,7 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "M1, the hard-margin SVM (`Lecture_14.pdf` p. 20–24):\n• (a) writing the primal with every constraint substituted;\n• (b), (c) checking a line separates the data (sign test);\n• (d) margin = 1/‖w‖ and which line is better."
+          "text": "M1, the hard-margin SVM (`Lecture_14.pdf` s. 20–24):\n• (a) writing the primal with every constraint substituted;\n• (b), (c) checking a line separates the data (sign test);\n• (d) margin = 1/‖w‖ and which line is better."
         },
         {
           "label": "Plan of attack",
@@ -1149,7 +1346,7 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "M1, the hard-margin SVM (`Lecture_14.pdf` p. 20–24), read **backwards**: you are given w and b and must prove they are optimal.\n• (a) the primal with every constraint substituted;\n• (b) the KKT checks: primal feasibility, support vectors (complementary slackness), α's from stationarity;\n• (c) the margin;\n• (d) the prediction rule sign(wᵀx + b)."
+          "text": "M1, the hard-margin SVM (`Lecture_14.pdf` s. 20–24), read **backwards**: you are given w and b and must prove they are optimal.\n• (a) the primal with every constraint substituted;\n• (b) the KKT checks: primal feasibility, support vectors (complementary slackness), α's from stationarity;\n• (c) the margin;\n• (d) the prediction rule sign(wᵀx + b)."
         },
         {
           "label": "Plan of attack",
@@ -1774,7 +1971,7 @@
       "label": "Kernels",
       "icon": "φ",
       "title": "Kernels: kernel matrix and feature map",
-      "lead": "Models M6 and M7 (taught on Lecture_14.pdf p. 14–18). Two of these questions came back word for word.",
+      "lead": "Models M6 and M7 (taught on Lecture_14.pdf s. 14–18). Two of these questions came back word for word.",
       "problems": [
         "Kernels ·"
       ],
@@ -1854,26 +2051,100 @@
   ],
   "formulas": [
     {
+      "group": "Lecture 14 slides",
+      "name": "Constrained problem and Lagrangian",
+      "formula": "min f(x) s.t. gᵢ(x) ≤ 0, hⱼ(x) = 0;  L = f(x) + Σλᵢgᵢ(x) + Σνⱼhⱼ(x)",
+      "note": "s. 3–4 · the slide writes ν for the equality multipliers (μ on the Lecture 11 boards)"
+    },
+    {
+      "group": "Lecture 14 slides",
+      "name": "QP Lagrangian",
+      "formula": "min ½xᵀQx + cᵀx s.t. Ax ≤ b;  L(x, λ) = ½xᵀQx + (c + Aᵀλ)ᵀx − λᵀb;  ∂L/∂x = 0 ⇒ Qx + c + Aᵀλ = 0 ⇒ x = −Q⁻¹(c + Aᵀλ)",
+      "note": "s. 5–7 · slide 7 drops the minus sign in x; D(λ) below is right"
+    },
+    {
+      "group": "Lecture 14 slides",
+      "name": "QP dual",
+      "formula": "D(λ) = −½(c + Aᵀλ)ᵀQ⁻¹(c + Aᵀλ) − λᵀb;  max D(λ) s.t. λ ≥ 0",
+      "note": "s. 7"
+    },
+    {
+      "group": "Lecture 14 slides",
+      "name": "Weak and strong duality",
+      "formula": "weak: dual optimum ≤ primal optimum (always);  strong: dual optimum = primal optimum",
+      "note": "s. 8–9"
+    },
+    {
+      "group": "Lecture 14 slides",
+      "name": "Slater's condition",
+      "formula": "f, gᵢ convex and hⱼ linear;  some x̄ with gᵢ(x̄) < 0 and hⱼ(x̄) = 0;  ⇒ strong duality",
+      "note": "s. 10 · slide example: min x⁴ + y⁴ s.t. x² + y² − 3 ≤ 0, x̄ = (0, 0) gives −3 < 0"
+    },
+    {
+      "group": "Lecture 14 slides",
+      "name": "KKT conditions (4)",
+      "formula": "① feasibility: gᵢ(x*) ≤ 0, hⱼ(x*) = 0;  ② λᵢ* ≥ 0;  ③ complementary slackness: λᵢ*gᵢ(x*) = 0;  ④ stationarity: ∇f(x*) + Σλᵢ*∇gᵢ(x*) + Σνⱼ*∇hⱼ(x*) = 0",
+      "note": "s. 11 · strong duality ⇒ primal and dual optima satisfy KKT"
+    },
+    {
+      "group": "Lecture 14 slides",
+      "name": "w is perpendicular to the hyperplane",
+      "formula": "xₐ, x_{b} on wᵀx + b = 0 ⇒ wᵀ(xₐ − x_{b}) = 0 ⇒ w ⊥ the line",
+      "note": "s. 12–13"
+    },
+    {
+      "group": "Lecture 14 slides",
+      "name": "Kernel function",
+      "formula": "K(x, y) = K(y, x) (symmetric);  K(xᵢ, xⱼ) = φ(xᵢ)ᵀφ(xⱼ)",
+      "note": "s. 14–15"
+    },
+    {
+      "group": "Lecture 14 slides",
+      "name": "Mercer's theorem",
+      "formula": "every positive-semidefinite symmetric function is a kernel",
+      "note": "s. 16 · use it when φ is hard to write"
+    },
+    {
+      "group": "Lecture 14 slides",
+      "name": "Kernel examples",
+      "formula": "linear: K = xᵢᵀxⱼ;  polynomial of power p: K = (1 + xᵢᵀxⱼ)ᵖ;  sigmoid: K = tanh(β₀xᵢᵀxⱼ + β₁)",
+      "note": "s. 18"
+    },
+    {
+      "group": "Lecture 14 slides",
+      "name": "Linear classifier",
+      "formula": "f(x, w, b) = sign(w·x + b)",
+      "note": "s. 20–24 · many lines separate the data; SVM picks the widest margin"
+    },
+    {
+      "group": "Lecture 14 slides",
       "name": "Hard-margin primal",
-      "formula": "min ½‖w‖²  s.t.  yᵢ(wᵀxᵢ + b) ≥ 1"
+      "formula": "min ½‖w‖²  s.t.  yᵢ(wᵀxᵢ + b) ≥ 1",
+      "note": "Lecture 15 s. 3, s. 22"
     },
     {
+      "group": "From the questions",
       "name": "Distance from a point to the line",
-      "formula": "|wᵀx + b| ÷ ‖w‖"
+      "formula": "|wᵀx + b| ÷ ‖w‖",
+      "note": "SVM Companion §2.2 · P44, Companion Q15"
     },
     {
+      "group": "From the questions",
       "name": "Margin",
       "formula": "1/‖w‖ to each side, 2/‖w‖ full width",
-      "note": "After scaling so the closest point has |wᵀx + b| = 1"
+      "note": "After scaling so the closest point has |wᵀx + b| = 1 · SVM Companion §3–4"
     },
     {
+      "group": "From the questions",
       "name": "Kernel matrix",
       "formula": "Kᵢⱼ = k(xᵢ, xⱼ) = φ(xᵢ)ᵀφ(xⱼ)",
-      "note": "Symmetric; diagonal = ‖φ(xᵢ)‖²"
+      "note": "Symmetric; diagonal = ‖φ(xᵢ)‖² · N × N whatever the kernel · SVM Companion §11.7"
     },
     {
+      "group": "From the questions",
       "name": "Quadratic kernel in 1-D",
-      "formula": "(1 + xz)² = φ(x)ᵀφ(z) with φ(x) = [1, √2·x, x²]"
+      "formula": "(1 + xz)² = φ(x)ᵀφ(z) with φ(x) = [1, √2·x, x²]",
+      "note": "Sep 2025 Q6, Practice Paper Q7"
     }
   ],
   "readme": {

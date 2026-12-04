@@ -90,11 +90,11 @@
       "steps": [
         {
           "label": "STEP 1 · (a) ∂f/∂x",
-          "text": "g = x²y, g_x = 2xy; w = (x + 2y)⁻¹, w_x = −(x + 2y)⁻²\n∂f/∂x = 2xy/(x + 2y) − x²y/(x + 2y)² = **xy(x + 4y)/(x + 2y)²**"
+          "text": "g = x²y, g_{x} = 2xy; w = (x + 2y)⁻¹, w_{x} = −(x + 2y)⁻²\n∂f/∂x = 2xy/(x + 2y) − x²y/(x + 2y)² = **xy(x + 4y)/(x + 2y)²**"
         },
         {
           "label": "STEP 2 · (b) ∂f/∂y",
-          "text": "g_y = x², w_y = −2(x + 2y)⁻²\n∂f/∂y = x²/(x + 2y) − 2x²y/(x + 2y)² = **x³/(x + 2y)²**"
+          "text": "g_{y} = x², w_{y} = −2(x + 2y)⁻²\n∂f/∂y = x²/(x + 2y) − 2x²y/(x + 2y)² = **x³/(x + 2y)²**"
         },
         {
           "label": "STEP 3 · (c) At (1, 1)",
@@ -115,6 +115,12 @@
         {
           "type": "p",
           "text": "Let f(x, y, z) = x²eʸ + y cos z.\n(a) Compute ∂f/∂x, ∂f/∂y, ∂f/∂z.\n(b) Write ∇f and evaluate it at (1, 0, 0).\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
+        },
+        {
+          "type": "note",
+          "label": "Calculator: radians",
+          "color": "red",
+          "text": "The angles here are 0, so cos 0 = 1 and sin 0 = 0 in either mode; if a point gives z ≠ 0, use **RAD**. Casio fx-82MS: **MODE** twice → `Deg Rad Gra` → **2** (Rad); an **R** shows at the top. Back to degrees: MODE, MODE, **1**."
         }
       ],
       "steps": [
@@ -208,17 +214,17 @@
       "problem": [
         {
           "type": "p",
-          "text": "Consider f: ℝ² → ℝ³, f(x, y) = (x² − y², xeʸ, ln(1 + x² + y²)).\n(a) Compute the Jacobian J_f(x, y) and state its dimensions.\n(b) Evaluate it at (1, 0).\n(c) Say in words what the rows and columns represent.\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
+          "text": "Consider f: ℝ² → ℝ³, f(x, y) = (x² − y², xeʸ, ln(1 + x² + y²)).\n(a) Compute the Jacobian J_{f}(x, y) and state its dimensions.\n(b) Evaluate it at (1, 0).\n(c) Say in words what the rows and columns represent.\n\n(Saurabh sir's `Practice_Problems_Lecture6.pdf`)"
         }
       ],
       "steps": [
         {
           "label": "STEP 1 · (a) Six partials",
-          "text": "Row 1: [2x, −2y]\nRow 2: [eʸ, xeʸ]\nRow 3: [2x/(1 + x² + y²), 2y/(1 + x² + y²)]\n**J_f is 3 × 2** (one row per output, one column per input)."
+          "text": "Row 1: [2x, −2y]\nRow 2: [eʸ, xeʸ]\nRow 3: [2x/(1 + x² + y²), 2y/(1 + x² + y²)]\n**J_{f} is 3 × 2** (one row per output, one column per input)."
         },
         {
           "label": "STEP 2 · (b) At (1, 0)",
-          "text": "**J_f(1, 0) = [[2, 0], [1, 1], [1, 0]]**"
+          "text": "**J_{f}(1, 0) = [[2, 0], [1, 1], [1, 0]]**"
         },
         {
           "label": "STEP 3 · (c) Meaning",
@@ -288,6 +294,36 @@
       "answer": "f = x₁² + 2x₁x₂ + 3x₂² − x₁ − x₂; ∇f = [2x₁ + 2x₂ − 1, 2x₁ + 6x₂ − 1]; [3, 7] at (1, 1).",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 6 set; gradients are on sir's pre-mid list"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Partial derivative",
+      "formula": "∂f/∂x: treat every other variable as a constant"
+    },
+    {
+      "name": "Gradient",
+      "formula": "∇f = [∂f/∂x₁, …, ∂f/∂xₙ]  (row vector)"
+    },
+    {
+      "name": "Jacobian",
+      "formula": "f: ℝⁿ → ℝᵐ ⇒ J is m × n;  Jᵢⱼ = ∂fᵢ/∂xⱼ;  row i = ∇fᵢ",
+      "note": "L6 P6"
+    },
+    {
+      "name": "Chain rule",
+      "formula": "df/dt = Σᵢ (∂f/∂xᵢ)(dxᵢ/dt);  ∇(g(h)) = g′(h)∇h",
+      "note": "L6 P4, P5 · Sep 2025 Q3"
+    },
+    {
+      "name": "Vector identities",
+      "formula": "∇(bᵀx) = bᵀ;  ∇(xᵀx) = 2xᵀ;  ∇(xᵀAx) = xᵀ(A + Aᵀ)  (= 2xᵀA if A symmetric)",
+      "note": "L6 P8"
+    },
+    {
+      "name": "Norm",
+      "formula": "∇‖x‖ = xᵀ/‖x‖;  ∇ ln‖x‖² = 2xᵀ/‖x‖²",
+      "note": "L6 P4"
     }
   ]
 }

@@ -10,7 +10,21 @@
        **bold**   *italic*   `code`   [text](url)   ==highlight==   new lines -> <br>
        | a | b | lines -> a real table    "- " / "1. " lines -> a list
      (a * glued to a letter is left alone: formulas use w*, J* and p*q*) */
+  /* LaTeX via KaTeX (js/vendor/katex): $$ … $$ = a displayed equation, \( … \) = inline maths.
+     The maths is pulled out first, so the markup below never touches it. */
+  function tex(src, display) {
+    if (!window.katex) return `<code>${esc(src)}</code>`;
+    try { return window.katex.renderToString(src, { displayMode: display, throwOnError: false, output: 'html' }); }
+    catch (e) { return `<code>${esc(src)}</code>`; }
+  }
   function md(s) {
+    const maths = [];
+    s = String(s ?? '').replace(/\$\$([\s\S]+?)\$\$/g, (m, x) => { maths.push(tex(x, true)); return `\u0001${maths.length - 1}\u0001`; })
+      .replace(/\\\(([\s\S]+?)\\\)/g, (m, x) => { maths.push(tex(x, false)); return `\u0001${maths.length - 1}\u0001`; });
+    let t = mdCore(s);
+    return maths.length ? t.replace(/\u0001(\d+)\u0001/g, (m, i) => maths[+i]) : t;
+  }
+  function mdCore(s) {
     let t = esc(s);
     t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
     t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');

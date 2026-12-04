@@ -57,7 +57,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "ŷ = w₀ + w₁x₁ + w₂x₂ + … + w_d x_d  =  wᵀx"
+          "text": "ŷ = f(wᵀx) = f(w₀ + w₁x₁ + w₂x₂ + ⋯ + w_d x_d),   f(z) = z\nall examples at once:  ŷ = Xw",
+          "caption": "📄 M3 slide 14 (eqs. 2–3) · w = [w₀, w₁, …, w_d]ᵀ, x = [1, x₁, …, x_d]ᵀ"
         },
         {
           "type": "list",
@@ -131,7 +132,8 @@
         },
         {
           "type": "formula",
-          "text": "ŷ = f(wᵀx),   f(z) = z,   f′(z) = 1"
+          "text": "ŷ = f(wᵀx),   f(z) = z,   f′(z) = 1",
+          "caption": "📄 M3 slides 13, 15–16"
         },
         {
           "type": "list",
@@ -225,12 +227,12 @@
         {
           "type": "formula",
           "text": "ℓ⁽ⁱ⁾ = ½ (ŷ⁽ⁱ⁾ − y⁽ⁱ⁾)²",
-          "caption": "loss for one example"
+          "caption": "📄 M3 slide 17 · loss for one example"
         },
         {
           "type": "formula",
-          "text": "J(w) = (1/N) Σ ½ (wᵀx⁽ⁱ⁾ − y⁽ⁱ⁾)²  =  (1/2N) ‖Xw − y‖²",
-          "caption": "total loss; goal: w* = argmin J(w)"
+          "text": "J(w) = (1/N) Σᵢ ½ (wᵀx⁽ⁱ⁾ − y⁽ⁱ⁾)²      w* = arg min J(w)",
+          "caption": "📄 M3 slide 17 (eqs. 6–7)"
         },
         {
           "type": "note",
@@ -266,12 +268,13 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "∂J/∂wⱼ = (1/N) Σ (ŷ⁽ⁱ⁾ − y⁽ⁱ⁾) · xⱼ⁽ⁱ⁾        ∂J/∂w₀ = (1/N) Σ (ŷ⁽ⁱ⁾ − y⁽ⁱ⁾)"
+          "text": "∇J(w) = ∂J/∂w = (1/N) Σᵢ (wᵀx⁽ⁱ⁾ − y⁽ⁱ⁾) x⁽ⁱ⁾",
+          "caption": "📄 M3 slide 22 (eq. 9) · the first entry (x₀ = 1) is the bias gradient"
         },
         {
           "type": "formula",
           "text": "∇J(w) = (1/N) Xᵀ (Xw − y)",
-          "caption": "matrix form: the matrix product does the Σ for you"
+          "caption": "📄 M3 slide 22 · matrix form: the matrix product does the Σ for you"
         },
         {
           "type": "p",
@@ -295,7 +298,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "w⁽ᵗ⁺¹⁾ = w⁽ᵗ⁾ − η ∇J(w⁽ᵗ⁾)  =  w⁽ᵗ⁾ − (η/N) Xᵀ(Xw⁽ᵗ⁾ − y)"
+          "text": "w⁽ᵗ⁺¹⁾ = w⁽ᵗ⁾ − η ∇J(w⁽ᵗ⁾)  =  w⁽ᵗ⁾ − (η/N) Xᵀ(Xw⁽ᵗ⁾ − y)",
+          "caption": "📄 M3 slides 20–23"
         },
         {
           "type": "h",
@@ -585,7 +589,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "min-max:  x′ = (x − min) / (max − min)        z-score:  x′ = (x − μ) / σ"
+          "text": "min-max:  x′ = (x − min) / (max − min)        z-score:  x′ = (x − μ) / σ",
+          "caption": "📄 M3 slides 39–40 (scale features)"
         },
         {
           "type": "list",
@@ -654,7 +659,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "Set ∇J = 0:  XᵀX w = Xᵀy   ⇒   w* = (XᵀX)⁻¹ Xᵀy"
+          "text": "Set ∇J = 0:  XᵀX w = Xᵀy   ⇒   w* = (XᵀX)⁻¹ Xᵀy",
+          "caption": "Not on the M3 slides (T1 Chapter 3)"
         },
         {
           "type": "p",
@@ -662,7 +668,8 @@
         },
         {
           "type": "formula",
-          "text": "One feature:  w₁ = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²),    w₀ = (Σy − w₁Σx) / N"
+          "text": "One feature:  w₁ = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²),    w₀ = (Σy − w₁Σx) / N",
+          "caption": "Not on the M3 slides (T1 Chapter 3)"
         },
         {
           "type": "p",
@@ -707,7 +714,8 @@
         },
         {
           "type": "formula",
-          "text": "minimise  J(w) + (λ/2)‖w‖²   ⇒   w ← (1 − ηλ) w − η∇J"
+          "text": "minimise  J(w) + (λ/2)‖w‖²   ⇒   w ← (1 − ηλ) w − η∇J",
+          "caption": "Not on the M3 slides (T1 Chapter 3); weight decay is on 📄 M10 slide 36 and M11 slide 24"
         },
         {
           "type": "h",
@@ -1414,61 +1422,73 @@
   "formulas": [
     {
       "name": "Model",
-      "formula": "ŷ = f(wᵀx) = w₀ + w₁x₁ + … + w_d x_d,   f(z) = z,  f′ = 1"
+      "formula": "ŷ = f(wᵀx) = f(w₀ + w₁x₁ + … + w_d x_d),   f(z) = z,  f′ = 1",
+      "note": "📄 M3 slides 14–16"
     },
     {
       "name": "Vectorised",
-      "formula": "ŷ = Xw   (X is N × (d+1) with a 1s column)"
+      "formula": "ŷ = Xw   (X is N × (d+1) with a 1s column)",
+      "note": "📄 M3 slide 14 (eq. 3)"
     },
     {
       "name": "Per-example loss",
-      "formula": "ℓ = ½(ŷ − y)²"
+      "formula": "ℓ = ½(ŷ − y)²",
+      "note": "📄 M3 slide 17 (eq. 5)"
     },
     {
       "name": "Training loss",
-      "formula": "J(w) = (1/2N)‖Xw − y‖²"
+      "formula": "J(w) = (1/N) Σᵢ ½ (wᵀx⁽ⁱ⁾ − y⁽ⁱ⁾)²",
+      "note": "📄 M3 slide 17 (eq. 6)"
     },
     {
       "name": "Gradient",
-      "formula": "∇J = (1/N) Xᵀ(Xw − y) = (1/N) Σ (wᵀx⁽ⁱ⁾ − y⁽ⁱ⁾) x⁽ⁱ⁾"
+      "formula": "∇J = (1/N) Xᵀ(Xw − y) = (1/N) Σ (wᵀx⁽ⁱ⁾ − y⁽ⁱ⁾) x⁽ⁱ⁾",
+      "note": "📄 M3 slide 22 (eqs. 9–10)"
     },
     {
       "name": "Update",
-      "formula": "w⁽ᵗ⁺¹⁾ = w⁽ᵗ⁾ − η∇J(w⁽ᵗ⁾)"
+      "formula": "w⁽ᵗ⁺¹⁾ = w⁽ᵗ⁾ − η∇J(w⁽ᵗ⁾)",
+      "note": "📄 M3 slides 21, 23 (eq. 11)"
     },
     {
       "name": "Normal equation",
       "formula": "w* = (XᵀX)⁻¹Xᵀy",
-      "note": "One feature: w₁ = (NΣxy − ΣxΣy)/(NΣx² − (Σx)²), w₀ = (Σy − w₁Σx)/N"
+      "note": "Not on the M3 slides (T1 Chapter 3) · One feature: w₁ = (NΣxy − ΣxΣy)/(NΣx² − (Σx)²), w₀ = (Σy − w₁Σx)/N"
     },
     {
       "name": "Learning rate on a bowl",
       "formula": "gap × (1 − ηc) per step;  converges if 0 < η < 2/c;  one step if η = 1/c",
-      "note": "The loss shrinks by (1 − ηc)²"
+      "note": "Not on the M3 slides (worked out on this site) · The loss shrinks by (1 − ηc)²"
     },
     {
       "name": "Stopping rules",
-      "formula": "‖∇J‖ < ε · |J⁽ᵗ⁾ − J⁽ᵗ⁻¹⁾| < ε · t = T_max · validation loss rises"
+      "formula": "‖∇J‖ < ε · |J⁽ᵗ⁾ − J⁽ᵗ⁻¹⁾| < ε · t = T_max · validation loss rises",
+      "note": "📄 M3 slide 39"
     },
     {
       "name": "MSE · RMSE · MAE",
-      "formula": "(1/N)Σ(ŷ − y)²  ·  √MSE  ·  (1/N)Σ|y − ŷ|"
+      "formula": "(1/N)Σ(ŷ − y)²  ·  √MSE  ·  (1/N)Σ|y − ŷ|",
+      "note": "📄 M3 slide 34 (eqs. 12–14)"
     },
     {
       "name": "R²",
-      "formula": "1 − Σ(y − ŷ)² / Σ(y − ȳ)²"
+      "formula": "1 − Σ(y − ŷ)² / Σ(y − ȳ)²",
+      "note": "📄 M3 slide 35 (eq. 15)"
     },
     {
       "name": "Scaling",
-      "formula": "min-max (x − min)/(max − min)  ·  z-score (x − μ)/σ (population σ)"
+      "formula": "min-max (x − min)/(max − min)  ·  z-score (x − μ)/σ (population σ)",
+      "note": "📄 M3 slide 40"
     },
     {
       "name": "Weight decay",
-      "formula": "J + (λ/2)‖w‖²  ⇒  w ← (1 − ηλ)w − η∇J"
+      "formula": "J + (λ/2)‖w‖²  ⇒  w ← (1 − ηλ)w − η∇J",
+      "note": "Not on the M3 slides; see 📄 M10 slide 36, M11 slide 24"
     },
     {
       "name": "Dense layer parameters",
-      "formula": "inputs × units + units"
+      "formula": "inputs × units + units",
+      "note": "📄 M5 slide 21"
     }
   ]
 }

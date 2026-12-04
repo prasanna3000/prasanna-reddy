@@ -295,6 +295,26 @@
   /* green blinking "Current" badge for the semester in progress (catalog: "current": true) */
   const liveBadge = () => '<span class="live-badge" title="Current semester"><span class="live-dot" aria-hidden="true"></span>Current</span>';
 
+  /* Dashboard: every problem flagged `revisit` in any loaded chapter, so nothing pending is missed */
+  function homePendingHTML(only) {
+    const items = [];
+    catalog.semesters.forEach((sem) => sem.courses.filter((c) => !only || c === only).forEach((c) => c.chapters.forEach((ch) => {
+      const data = ch.file && chapterCache[ch.file];
+      (data?.worked || []).forEach((w, i) => {
+        if (w.revisit) items.push({ course: c, href: `#/${sem.id}/${c.id}/${ch.id}/pending/${i + 1}`, where: ch.label || (ch.number != null ? `L${ch.number}` : ch.title), w });
+      });
+    })));
+    if (!items.length) return '';
+    const courses = [...new Set(items.map((x) => x.course))];
+    const opened = store.get('classroom.homePendingOpen', {}) || {};
+    return `<section class="pending-box home-pending" aria-label="Pending: problems to revisit">
+        <h3>Pending · revisit (${items.length})</h3>
+        ${courses.map((c) => { const its = items.filter((x) => x.course === c); return `<details class="hp-course" data-c="${esc(c.id)}"${only || opened[c.id] ? ' open' : ''}>
+          <summary><b>${esc(c.code || '')}</b> ${esc(c.title)} · ${its.length}</summary>
+          <ul>${its.map((x) => `<li><a href="${x.href}">${esc(x.where)} · ${md(x.w.title)}</a>${x.w.revisit.note ? `<span class="pending-why">${md(x.w.revisit.note)}</span>` : ''}</li>`).join('')}</ul></details>`; }).join('')}
+      </section>`;
+  }
+
   function viewHome() {
     setCrumbs([{ label: 'Dashboard' }]); setTitle('');
     /* totals across every chapter you have touched */
@@ -352,6 +372,9 @@
             }).join('')}
           </div>
         </section>`).join('')}`;
+    app.querySelectorAll('details.hp-course').forEach((d) => d.addEventListener('toggle', () => {
+      const o = store.get('classroom.homePendingOpen', {}) || {}; o[d.dataset.c] = d.open; store.set('classroom.homePendingOpen', o);
+    }));
     /* optional catalog.school.schedule and sem.overlap (same shape as course.weightage) */
     app.querySelectorAll('details.weightage').forEach((d) => d.addEventListener('toggle', (ev) => {
       const all = store.get('classroom.wtOpen', {}) || {};
@@ -472,6 +495,7 @@
           <div class="cb-nums"><span><b>${st.ready}</b> / ${st.total} chapters ready</span><span><b>${st.done}</b> completed</span></div>
         </div>
       </section>
+      ${homePendingHTML(course)}
       ${targetHTML(course.target)}
       ${mocksHTML(course.mocks)}
       ${weightageHTML(course.weightage, course.id)}
@@ -714,7 +738,7 @@
           <nav class="nb-flow" aria-label="Solution flowchart">
             <span class="flow-title">Solution path</span>
             <ol>
-              ${m.steps.map((s, j) => `<li><button class="fl-box${j === 0 ? ' next' : ''}${lost(s)}" data-act="upto" data-j="${j}" type="button" title="Reveal up to this step"><span class="fl-n">${j + 1}</span>${md(s.label || `Step ${j + 1}`)}</button></li>`).join('')}
+              ${m.steps.map((s, j) => `<li><button class="fl-box${j === 0 ? ' next' : ''}${lost(s)}" data-act="upto" data-j="${j}" type="button" title="Reveal up to this step"><span class="fl-n">${j + 1}</span>${md((s.label || `Step ${j + 1}`).replace(/^[⓪①②③④⑤⑥⑦⑧⑨⑩]\s*/, ''))}</button></li>`).join('')}
               ${answer ? '<li><span class="fl-box fl-end">Answer</span></li>' : ''}
             </ol>
           </nav>
@@ -783,7 +807,21 @@
     const nPost = idx.filter((i) => phases[i] === 'post' || phases[i] === 'mixed').length;
     const showPhase = idx.some((i) => phases[i] === 'pre' || phases[i] === 'mixed') && idx.some((i) => phases[i] === 'post' || phases[i] === 'mixed') && idx.some((i) => phases[i] !== 'mixed');
     let phaseSel = showPhase ? (localStorage.getItem('classroom.phase') || 'all') : 'all';
-    const visible = (i) => (!mustOnly || ch.worked[i].priority !== 'optional') && (phaseSel === 'all' || phases[i] === phaseSel || phases[i] === 'mixed');
+    /* topic filter: problems with `topic` (and optional `subtopic`) get a row of topic buttons, then a row of its sections */
+    const topics = [...new Set(idx.map((i) => ch.worked[i].topic).filter(Boolean))];
+    const tKey = `classroom.topic.${key}`;
+    let [topSel, subSel] = (topics.length > 1 ? (localStorage.getItem(tKey) || 'all|all') : 'all|all').split('|');
+    if (topSel !== 'all' && !topics.includes(topSel)) { topSel = 'all'; subSel = 'all'; }
+    const topicOK = (i) => { const w = ch.worked[i]; return topSel === 'all' || (w.topic === topSel && (subSel === 'all' || w.subtopic === subSel)); };
+    const subsOf = (t) => [...new Set(idx.filter((i) => ch.worked[i].topic === t).map((i) => ch.worked[i].subtopic).filter(Boolean))];
+    const cnt = (f) => idx.filter(f).length;
+    const topicBar = () => topics.length > 1 ? `<div class="phase-bar topic-bar"><span class="pb-label">Topic:</span>
+        <button class="btn${topSel === 'all' ? ' btn-chalk' : ''}" type="button" data-topic="all">All · ${idx.length}</button>
+        ${topics.map((t) => `<button class="btn${topSel === t ? ' btn-chalk' : ''}" type="button" data-topic="${esc(t)}">${md(t)} · ${cnt((i) => ch.worked[i].topic === t)}</button>`).join('')}
+        ${topSel !== 'all' && subsOf(topSel).length > 1 ? `<div class="sub-row"><span class="pb-label">Section:</span>
+          <button class="btn${subSel === 'all' ? ' btn-chalk' : ''}" type="button" data-sub="all">All</button>
+          ${subsOf(topSel).map((s) => `<button class="btn${subSel === s ? ' btn-chalk' : ''}" type="button" data-sub="${esc(s)}">${md(s)} · ${cnt((i) => ch.worked[i].topic === topSel && ch.worked[i].subtopic === s)}</button>`).join('')}</div>` : ''}</div>` : '';
+    const visible = (i) => (!mustOnly || ch.worked[i].priority !== 'optional') && (phaseSel === 'all' || phases[i] === phaseSel || phases[i] === 'mixed') && topicOK(i);
     body.innerHTML = `<p class="tab-intro">Try each step on paper first, then reveal it. A problem counts as done once every step is revealed.</p>
       ${nMust ? `<div class="prio-bar"><span class="tag tag-must">★ Must do</span> ${nMust} &nbsp;·&nbsp; <span class="tag tag-optional">If time</span> ${nOpt}
         <span class="prio-btns"><button class="btn${mustOnly ? '' : ' btn-chalk'}" type="button" data-prio="all">Show all</button><button class="btn${mustOnly ? ' btn-chalk' : ''}" type="button" data-prio="must">Must do only</button></span>
@@ -793,6 +831,7 @@
         <button class="btn${phaseSel === 'pre' ? ' btn-chalk' : ''}" type="button" data-phase="pre">Pre-mid (L1–8) · ${nPre}</button>
         <button class="btn${phaseSel === 'post' ? ' btn-chalk' : ''}" type="button" data-phase="post">Post-mid (L9–16) · ${nPost}</button>
         <span class="pb-note">A question with parts from both halves shows under both.</span></div>` : ''}
+      <div class="topic-slot">${topicBar()}</div>
       <div class="notebooks${mustOnly ? ' must-only' : ''}">
       ${idx.map((i) => [ch.worked[i], i]).map(([w, i]) => `
         <article class="notebook${w.revisit ? ' nb-revisit' : ''}${w.sirPick ? ' nb-sirpick' : ''}${w.priority === 'optional' ? ' nb-optional' : ''}" data-i="${i}" data-phase="${phases[i]}"${visible(i) ? '' : ' hidden'}>
@@ -811,14 +850,29 @@
     const target = parseInt(ctx.sub, 10);
     const hit = target > 0 && body.querySelector(`.notebook[data-i="${target - 1}"]`);
     if (hit) {
+      hit.hidden = false; /* a direct link always shows its problem, whatever filter is on */
       hit.classList.add('nb-target');
-      setTimeout(() => hit.scrollIntoView({ behavior: 'instant', block: 'start' }), 150);
+      /* retry: on a slow first load (file://, big bundle) the layout and route() can still move the page after 150 ms */
+      let userMoved = false;
+      const stop = () => { userMoved = true; };
+      ['wheel', 'touchstart', 'keydown'].forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
+      [150, 500, 1000, 1800].forEach((ms) => setTimeout(() => {
+        if (userMoved || !hit.isConnected) return;
+        if (Math.abs(hit.getBoundingClientRect().top) > 150) hit.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }, ms));
     }
     body.addEventListener('click', (ev) => {
       /* only the filter buttons; the notebooks themselves also carry data-phase */
       const pb = ev.target.closest('button[data-prio]');
       const ph = ev.target.closest('button[data-phase]');
-      if (pb || ph) {
+      const tb = ev.target.closest('button[data-topic]');
+      const sb = ev.target.closest('button[data-sub]');
+      if (pb || ph || tb || sb) {
+        if (tb || sb) {
+          if (tb) { topSel = tb.dataset.topic; subSel = 'all'; } else subSel = sb.dataset.sub;
+          localStorage.setItem(tKey, `${topSel}|${subSel}`);
+          body.querySelector('.topic-slot').innerHTML = topicBar();
+        }
         if (pb) {
           const on = pb.dataset.prio === 'must';
           localStorage.setItem('classroom.mustOnly', on ? '1' : '0');
@@ -833,7 +887,7 @@
         const must = body.querySelector('.notebooks').classList.contains('must-only');
         body.querySelectorAll('.notebook').forEach((n) => {
           const i = +n.dataset.i;
-          n.hidden = (must && ch.worked[i].priority === 'optional') || !(phaseSel === 'all' || phases[i] === phaseSel || phases[i] === 'mixed');
+          n.hidden = (must && ch.worked[i].priority === 'optional') || !(phaseSel === 'all' || phases[i] === phaseSel || phases[i] === 'mixed') || !topicOK(i);
         });
         return;
       }
@@ -1057,13 +1111,41 @@
   /* --- Cheat sheet --- */
   function tabSheet(ctx) {
     const { ch, body } = ctx;
-    body.innerHTML = `
+    /* optional formula.svg: an inline diagram (authored content in content/*.json) */
+    const row = (f) => `<tr><th>${md(f.name)}</th><td><div class="cs-f">${alignedFormula(f.formula)}</div>${f.note ? `<div class="cs-note">${md(f.note)}</div>` : ''}${f.svg ? `<figure class="cs-fig">${f.svg}${f.caption ? `<figcaption>${md(f.caption)}</figcaption>` : ''}</figure>` : ''}</td></tr>`;
+    /* Optional formula.group: one tab per group (e.g. one per lecture), plus "All" (what Print uses). */
+    const groups = [...new Set(ch.formulas.map((f) => f.group).filter(Boolean))];
+    if (!groups.length) {
+      body.innerHTML = `
       <div class="cheat-sheet">
         <div class="cs-head"><b>Cheat sheet</b> · ${esc(ch.title)} <button class="btn small-btn" type="button" onclick="window.print()">Print</button></div>
-        <table class="cs-table"><tbody>
-        ${ch.formulas.map((f) => `<tr><th>${md(f.name)}</th><td><div class="cs-f">${alignedFormula(f.formula)}</div>${f.note ? `<div class="cs-note">${md(f.note)}</div>` : ''}</td></tr>`).join('')}
-        </tbody></table>
+        <table class="cs-table"><tbody>${ch.formulas.map(row).join('')}</tbody></table>
       </div>`;
+      return;
+    }
+    const KEY = `classroom.csTab.${ch.id}`;
+    let cur = store.get(KEY, groups[0]);
+    if (cur !== 'All' && !groups.includes(cur)) cur = groups[0];
+    const inG = (g) => ch.formulas.filter((f) => f.group === g);
+    const section = (g) => `<section class="cs-group" data-g="${esc(g)}"${cur !== 'All' && cur !== g ? ' hidden' : ''}>
+        <h3 class="cs-gtitle">${md(g)} <span>${inG(g).length}</span></h3>
+        <table class="cs-table"><tbody>${inG(g).map(row).join('')}</tbody></table></section>`;
+    body.innerHTML = `
+      <div class="cheat-sheet cs-grouped">
+        <div class="cs-head"><b>Cheat sheet</b> · ${esc(ch.title)} <button class="btn small-btn" type="button" onclick="window.print()">Print all</button></div>
+        <nav class="cs-tabs" aria-label="Cheat sheet sections">${[...groups, 'All'].map((g) => `<button type="button" class="cs-tab${g === cur ? ' on' : ''}" data-g="${esc(g)}" aria-pressed="${g === cur}">${md(g)}</button>`).join('')}</nav>
+        ${groups.map(section).join('')}
+      </div>`;
+    const nav = body.querySelector('.cs-tabs');
+    const onTab = nav.querySelector('.cs-tab.on');
+    if (onTab) nav.scrollLeft = onTab.offsetLeft - nav.clientWidth / 2 + onTab.clientWidth / 2;
+    nav.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.cs-tab'); if (!b) return;
+      cur = b.dataset.g; store.set(KEY, cur);
+      body.querySelectorAll('.cs-tab').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      body.querySelectorAll('.cs-group').forEach((s) => { s.hidden = cur !== 'All' && s.dataset.g !== cur; });
+      b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    });
   }
 
   /* ---------- router ---------- */
@@ -1236,4 +1318,66 @@
   });
   window.addEventListener('hashchange', route);
   route();
+
+  /* ---------- floating quick-reference card: trig values, angles from cos, roots, small formulas ---------- */
+  (function quickRef() {
+    const trig = [
+      ['0°', '0', '1', '0'], ['30°', '1/2', '√3/2 ≈ 0.866', '1/√3 ≈ 0.577'], ['45°', '1/√2 ≈ 0.707', '1/√2 ≈ 0.707', '1'],
+      ['60°', '√3/2 ≈ 0.866', '1/2', '√3 ≈ 1.732'], ['90°', '1', '0', '–'], ['120°', '√3/2', '−1/2', '−√3'],
+      ['135°', '1/√2', '−1/√2', '−1'], ['150°', '1/2', '−√3/2', '−1/√3'], ['180°', '0', '−1', '0'],
+    ];
+    const roots = [['√2', '1.4142'], ['√3', '1.7321'], ['√5', '2.2361'], ['√6', '2.4495'], ['√7', '2.6458'], ['√8 = 2√2', '2.8284'],
+      ['√10', '3.1623'], ['√13', '3.6056'], ['√17', '4.1231'], ['√21', '4.5826'], ['1/√2', '0.7071'], ['1/√3', '0.5774']];
+    const facts = [
+      ['Angle between vectors', 'cos ω = ⟨x, y⟩ / (‖x‖‖y‖);  ⟨x, y⟩ = 0 ⇒ 90°'],
+      ['Identity', 'sin²θ + cos²θ = 1'],
+      ['2 × 2 determinant', 'det [[a, b], [c, d]] = ad − bc'],
+      ['2 × 2 inverse', '(1/(ad − bc)) [[d, −b], [−c, a]]'],
+      ['2 × 2 eigenvalues', 'λ² − (tr)λ + det = 0;  λ = tr/2 ± √((tr/2)² − det)'],
+      ['Quadratic formula', 'x = (−b ± √(b² − 4ac)) / 2a'],
+      ['Cross product', 'a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁)'],
+      ['3 × 3 determinant', 'a(ei − fh) − b(di − fg) + c(dh − eg)'],
+      ['Exponentials, logs', 'e ≈ 2.7183;  e^{0.1} ≈ 1.1052;  e^{−1} ≈ 0.3679;  ln 2 ≈ 0.6931'],
+      ['Calculator mode', '**RAD** for calculus (Taylor, derivatives): sin 0.2 = 0.19867. DEG gives 0.00349 (that is sin 0.2°). Use DEG only for angles written with °.'],
+      ['Sigmoid, tanh','σ(0) = 0.5, σ′ = σ(1 − σ);  tanh(0.5) ≈ 0.4621, tanh′ = 1 − tanh²'],
+    ];
+    const derivs = [
+      ['xⁿ', 'n·xⁿ⁻¹'], ['c (constant)', '0'], ['eˣ', 'eˣ'], ['e^{ax}', 'a·e^{ax}'], ['aˣ', 'aˣ·ln a'],
+      ['ln x', '1/x'], ['log_{a} x', '1/(x ln a)'], ['√x', '1/(2√x)'], ['1/x', '−1/x²'],
+      ['sin x', 'cos x'], ['cos x', '−sin x'], ['tan x', 'sec²x = 1 + tan²x'],
+      ['σ(x) = 1/(1 + e^{−x})', 'σ(x)(1 − σ(x))'], ['tanh x', '1 − tanh²x'], ['ReLU max(0, x)', '1 if x > 0, 0 if x < 0'],
+    ];
+    const rules = [
+      ['Sum', '(f + g)′ = f′ + g′'], ['Product', '(fg)′ = f′g + fg′'], ['Quotient', '(f/g)′ = (f′g − fg′)/g²'],
+      ['Chain', '(f(g(x)))′ = f′(g(x))·g′(x)'], ['Example', 'd/dx ln(1 + x²) = 2x/(1 + x²);  d/dx e^{x²} = 2x·e^{x²}'],
+      ['Vector', '∇(aᵀx) = a;  ∇(xᵀx) = 2x;  ∇(xᵀAx) = (A + Aᵀ)x = 2Ax if A symmetric'],
+      ['Least squares', '∇‖Ax − b‖² = 2Aᵀ(Ax − b)'],
+    ];
+    const box = document.createElement('div');
+    box.className = 'qref';
+    box.innerHTML = `
+      <div class="qref-panel" id="qref-panel" role="dialog" aria-label="Quick reference" hidden>
+        <div class="qref-head"><b>Quick reference</b><button type="button" class="qref-x" aria-label="Close">×</button></div>
+        <h4>sin, cos, tan</h4>
+        <table class="qref-t"><thead><tr><th>θ</th><th>sin</th><th>cos</th><th>tan</th></tr></thead>
+          <tbody>${trig.map((r) => `<tr>${r.map((c, i) => `<${i ? 'td' : 'th'}>${esc(c)}</${i ? 'td' : 'th'}>`).join('')}</tr>`).join('')}</tbody></table>
+        <p class="qref-n">Angle from cos ω: 1 → 0°, 0.866 → 30°, 0.707 → 45°, 0.5 → 60°, 0 → 90°, −0.5 → 120°, −0.707 → 135°, −1 → 180°.</p>
+        <h4>Derivatives</h4>
+        <table class="qref-t"><thead><tr><th>f(x)</th><th>f′(x)</th></tr></thead>
+          <tbody>${derivs.map(([a, b]) => `<tr><th>${md(a)}</th><td>${md(b)}</td></tr>`).join('')}</tbody></table>
+        <dl class="qref-f">${rules.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${md(b)}</dd>`).join('')}</dl>
+        <h4>Square roots</h4>
+        <div class="qref-roots">${roots.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div>
+        <h4>Small formulas</h4>
+        <dl class="qref-f">${facts.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${md(b)}</dd>`).join('')}</dl>
+      </div>
+      <button type="button" class="qref-fab" aria-controls="qref-panel" aria-expanded="false" title="Quick reference: sin, cos, roots, small formulas">cos<span>√</span></button>`;
+    document.body.appendChild(box);
+    const panel = box.querySelector('.qref-panel'), btn = box.querySelector('.qref-fab');
+    const set = (open) => { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => set(panel.hidden));
+    box.querySelector('.qref-x').addEventListener('click', () => set(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    document.addEventListener('click', (e) => { if (!panel.hidden && !box.contains(e.target)) set(false); });
+  })();
 })();

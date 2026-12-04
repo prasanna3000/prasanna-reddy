@@ -1256,7 +1256,7 @@ a.need-chip:hover { background: #e9efec; border-style: solid; }
 }
 
 /* Lab: animated convolution (conv-anim) */
-.ca { background: #fff; border-radius: 12px; padding: 12px 14px; border: 1px solid #e3e7f3; margin: 10px 0; }
+.ca { color: #1B2559; background: #fff; border-radius: 12px; padding: 12px 14px; border: 1px solid #e3e7f3; margin: 10px 0; }
 .ca-bar { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-bottom: 10px; }
 .ca-opt { font-size: .82rem; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 4px; }
 .ca-opt select { font: inherit; padding: 2px 4px; border-radius: 6px; border: 1px solid #d6dbea; }
@@ -1290,3 +1290,80 @@ a.need-chip:hover { background: #e9efec; border-style: solid; }
 .mock-text b { font-size: 17px; }
 .mock-text span { font-size: 14px; color: #5d4a2a; }
 .mock-go { font-weight: 700; color: #b26a00; white-space: nowrap; }
+
+/* cheat sheet with one tab per lecture (formula.group) */
+.cs-tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; padding: 6px 0 10px; margin: 0 0 8px; position: sticky; top: 56px; z-index: 5; background: inherit; }
+.cs-tab { flex: 0 0 auto; border: 1.5px solid var(--paper-line, #d8d4c8); background: #fff; color: inherit; border-radius: 999px; padding: 7px 14px; font: 600 .9rem/1.2 var(--font-body, system-ui); cursor: pointer; white-space: nowrap; min-height: 36px; }
+.cs-tab.on { background: #4318FF; border-color: #4318FF; color: #fff; }
+.cs-tab:focus-visible { outline: 3px solid rgba(67,24,255,.35); outline-offset: 2px; }
+.cs-gtitle { font-size: 1.05rem; margin: 14px 0 4px; }
+.cs-gtitle span { font-size: .8rem; font-weight: 600; color: var(--ink-soft, #667); background: rgba(67,24,255,.08); border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
+.cs-grouped .cs-group[hidden] { display: none; }
+@media (max-width: 700px) {
+  .cs-tabs { top: 52px; margin: 0 -14px 8px; padding: 6px 14px 10px; }
+  .cs-tab { padding: 8px 14px; font-size: .95rem; min-height: 40px; }
+  .cs-f { font-size: 1rem; overflow-wrap: anywhere; }
+  /* aligned lines wrap on a phone instead of running off the edge */
+  .cs-f .fx-grid { display: block; }
+  .cs-f .eq-l, .cs-f .eq-o, .cs-f .eq-r { display: inline; white-space: normal; text-align: left; }
+  .cs-f .eq-o { margin: 0 .3em; }
+  .cs-f .eq-r::after { content: ''; display: block; height: 5px; }
+  .cs-f .eq-all { display: block; white-space: normal; margin-bottom: 5px; }
+  .cs-note { font-size: .82rem; }
+}
+@media print {
+  .cs-tabs { display: none !important; }
+  .cs-grouped .cs-group[hidden] { display: block !important; }
+  .cs-group { break-inside: avoid-page; }
+}
+
+/* cheat-sheet diagrams (formula.svg) */
+.cs-fig { margin: 10px 0 4px; }
+.cs-fig svg { display: block; width: 100%; max-width: 560px; height: auto; }
+.cs-fig figcaption { font-size: .82rem; color: var(--ink-soft, #667); margin-top: 4px; }
+@media print { .cs-fig svg { max-width: 420px; } }
+
+.cs-fig-pair { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.cs-fig-pair svg { flex: 1 1 240px; max-width: 320px; border: 1px solid rgba(29,35,64,.08); border-radius: 10px; background: #fff; }
+@media (max-width: 700px) { .cs-fig-pair svg { flex-basis: 100%; max-width: none; } }
+
+/* floating quick-reference card (cos, sin, roots, small formulas) */
+.qref { position: fixed; right: 20px; bottom: 86px; z-index: 31; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.qref-fab { width: 54px; height: 54px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; line-height: 1;
+  font: 700 .95rem/1 var(--font-body, system-ui); color: #fff; background: #0f8a5f; border: 3px solid #0b6b49; box-shadow: 0 4px 14px rgba(20,35,45,.35); }
+.qref-fab span { font-size: .8rem; margin-top: -2px; }
+.qref-fab:hover, .qref-fab[aria-expanded="true"] { background: #0b6b49; transform: translateY(-1px); }
+.qref-panel { width: min(380px, calc(100vw - 28px)); max-height: min(72vh, 640px); overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; color: #1d2340; border: 1px solid #d3dde2; border-radius: 14px; padding: 10px 14px 14px; box-shadow: 0 10px 30px rgba(20,35,45,.25); }
+.qref-panel[hidden] { display: none; }
+.qref-head { display: flex; justify-content: space-between; align-items: center; position: sticky; top: -10px; background: #fff; padding: 4px 0 6px; }
+.qref-head b { font-size: 1.05rem; }
+.qref-x { border: 0; background: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #556; padding: 0 4px; }
+.qref-panel h4 { margin: 10px 0 6px; font-size: .9rem; color: #0b6b49; }
+.qref-t { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.qref-t th, .qref-t td { border-bottom: 1px solid #eef1f4; padding: 4px 6px; text-align: left; white-space: nowrap; }
+.qref-t thead th { color: #667; font-weight: 600; }
+.qref-n { font-size: .8rem; color: #556; margin: 6px 0 0; }
+.qref-roots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 10px; font-size: .85rem; }
+.qref-f { margin: 0; font-size: .84rem; }
+.qref-f dt { font-weight: 700; margin-top: 7px; }
+.qref-f dd { margin: 1px 0 0; }
+@media (max-width: 600px) {
+  .qref { right: 14px; bottom: 76px; }
+  .qref-fab { width: 50px; height: 50px; }
+  .qref-roots { grid-template-columns: repeat(2, 1fr); }
+}
+@media print { .qref { display: none !important; } }
+
+.home-pending .hp-course { margin: 6px 0; }
+.home-pending .hp-course summary { cursor: pointer; font-weight: 600; }
+.home-pending .hp-course ul { margin: 6px 0 4px; }
+.topic-bar .sub-row { flex-basis: 100%; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-top: .3rem; }
+.rnn-u-explain { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #f6f7fd; border: 1px solid #e3e7f3; font-size: .95rem; line-height: 1.55; min-height: 110px; }
+.rnn-u-explain .rx-title { font-weight: 800; font-size: 1.02rem; margin-bottom: 4px; }
+.rnn-u-explain .rx-plain, .rnn-u-explain .rx-rule, .rnn-u-explain .rx-calc { margin: 3px 0; }
+.rnn-u-tbl { border-collapse: collapse; margin-top: 4px; font-size: .9rem; }
+.rnn-u-tbl th, .rnn-u-tbl td { border: 1px solid #d9deef; padding: 3px 10px; text-align: left; }
+.rnn-u-tbl th { background: #eef1fb; }
+.rnn-u-explain .rx-rule { color: #5a6380; }
+.rnn-u-explain .rx-calc { font-family: 'JetBrains Mono', monospace; font-size: .88rem; }

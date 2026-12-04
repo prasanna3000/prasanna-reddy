@@ -1,7 +1,7 @@
 {
   "id": "ch11",
   "title": "Lecture 11 · Momentum, Adam & Constrained Optimisation",
-  "subtitle": "Lecture 11 · `Lecture_11.pdf` (34 pages) · momentum and adaptive methods (p. 2–19), constrained optimisation, duality, convexity, LP, QP (p. 20–34)",
+  "subtitle": "Lecture 11 · `Lecture_11.pdf` (34 pages) · momentum and adaptive methods (s. 2–18), constrained optimisation, duality, convexity, LP, QP (s. 19–33)",
   "lesson": [
     {
       "title": "Where the marks are: Lecture 11",
@@ -105,6 +105,147 @@
       ]
     },
     {
+      "title": "Study order: Lecture 11, slide by slide",
+      "lead": "Parts 3 and 4 of the [optimisation journey](#/sem1/aiml-zc416/ch09/lesson/0): faster walkers, then walking with fences.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Study order"
+        },
+        {
+          "type": "note",
+          "label": "Revision",
+          "color": "green",
+          "text": "Every slide and both companions mapped on one page: [Lecture 11 revision checklist](#/sem1/aiml-zc416/ch11/lesson/16)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Slides:** open the slide numbers given (**s.** = the number printed on the slide).",
+            "**Read:** the board for that topic on this site.",
+            "**Solve:** ★ problems first, on paper, before revealing the steps. Then the rest: every problem from Saurabh sir's material and the past papers on this topic is in one of these rows.",
+            "**Video:** only if a slide is still unclear. Picked by title as the closest to the slides; I haven't watched them."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Order",
+            "Topic",
+            "Slides",
+            "Read",
+            "Solve (★ first)",
+            "Time",
+            "Video (only if stuck)"
+          ],
+          "leftCols": 2,
+          "rows": [
+            [
+              "1",
+              "[Difficult topologies, then momentum](#/sem1/aiml-zc416/ch11/lesson/4)",
+              "s. 2–12",
+              "[Cliffs and valleys](#/sem1/aiml-zc416/ch11/lesson/11), [Momentum](#/sem1/aiml-zc416/ch11/lesson/4), [Reverse momentum](#/sem1/aiml-zc416/ch11/lesson/5)",
+              "★ [Companion §2: GD baseline](#/sem1/aiml-zc416/ch11/f-momentum/54) · [★ Practice Paper Q4](#/sem1/aiml-zc416/ch11/f-momentum/3) · [★ Mar 2026 Q4](#/sem1/aiml-zc416/ch11/f-momentum/1) · [★ Sep 2025 Q4 (7 M)](#/sem1/aiml-zc416/ch11/f-momentum/2) · [★ 2023 Q1A: find β](#/sem1/aiml-zc416/ch11/f-momentum/5) · [★ Sep 2024 Q(C)](#/sem1/aiml-zc416/ch11/f-momentum/6) · [Sir P31](#/sem1/aiml-zc416/ch11/f-momentum/4) · [Optimizers Q3](#/sem1/aiml-zc416/ch11/f-momentum/21) · [Optimizers Q7](#/sem1/aiml-zc416/ch11/f-momentum/22) · [Companion §3](#/sem1/aiml-zc416/ch11/f-momentum/23)",
+              "100 min",
+              "[Gradient descent with momentum](https://www.youtube.com/watch?v=Q_sHSpRBbtw)"
+            ],
+            [
+              "2",
+              "[AdaGrad, RMSProp, Adam](#/sem1/aiml-zc416/ch11/lesson/10)",
+              "s. 13–18",
+              "[Adaptive methods](#/sem1/aiml-zc416/ch11/lesson/10)",
+              "[★ Sir P32 (RMSProp)](#/sem1/aiml-zc416/ch11/f-adaptive/7) · [★ Sir P33 (AdaGrad)](#/sem1/aiml-zc416/ch11/f-adaptive/8) · [★ Sir P34 (Adam)](#/sem1/aiml-zc416/ch11/f-adaptive/9) · [Companion §4](#/sem1/aiml-zc416/ch11/f-adaptive/24) · [Companion §5](#/sem1/aiml-zc416/ch11/f-adaptive/25) · [Companion §6](#/sem1/aiml-zc416/ch11/f-adaptive/26) · [Optimizers Q4](#/sem1/aiml-zc416/ch11/f-adaptive/27) · [Optimizers Q5](#/sem1/aiml-zc416/ch11/f-adaptive/28) · [Optimizers Q6](#/sem1/aiml-zc416/ch11/f-adaptive/29)",
+              "75 min",
+              "[Momentum, RMSprop, AdaGrad, Adam](https://www.youtube.com/watch?v=NE88eqLngkg)"
+            ],
+            [
+              "3",
+              "[Constrained optimisation: formulate and write the Lagrangian](#/sem1/aiml-zc416/ch11/lesson/6)",
+              "s. 19–20",
+              "[Indicator → Lagrangian](#/sem1/aiml-zc416/ch11/lesson/12), [Constrained optimisation](#/sem1/aiml-zc416/ch11/lesson/6)",
+              "★ [Companion §1–2: standard form](#/sem1/aiml-zc416/ch11/f-lagrange/55) · [★ KKT set P1](#/sem1/aiml-zc416/ch11/f-lagrange/30) · [★ Sir's class 31 Oct: xy = 1](#/sem1/aiml-zc416/ch11/f-lagrange/51) · [★ Sep 2025 Q3b](#/sem1/aiml-zc416/ch11/f-lagrange/11) · [★ Feb 2026 Q3(b–d)](#/sem1/aiml-zc416/ch11/f-lagrange/10) · [★ 2024 makeup Q1A (10 M)](#/sem1/aiml-zc416/ch11/f-lagrange/12) · [Previous batch Q6: AM–GM](#/sem1/aiml-zc416/ch11/f-lagrange/52) · [2022 makeup Q1c](#/sem1/aiml-zc416/ch11/f-lagrange/13) · [2022 regular Q3c](#/sem1/aiml-zc416/ch11/f-lagrange/14) · [2024 makeup Q(B)](#/sem1/aiml-zc416/ch11/f-lagrange/15)",
+              "100 min",
+              "[Intuition behind the Lagrangian](https://www.youtube.com/watch?v=GR4ff0dTLTw)"
+            ],
+            [
+              "4",
+              "[Equality constraints and the meaning of λ](#/sem1/aiml-zc416/ch11/lesson/7)",
+              "s. 25",
+              "[Equality constraints](#/sem1/aiml-zc416/ch11/lesson/7)",
+              "★ [Companion §10: max xy](#/sem1/aiml-zc416/ch11/f-lagrange/57) · [★ Sir P35](#/sem1/aiml-zc416/ch11/f-lagrange/16) · [KKT set P2](#/sem1/aiml-zc416/ch11/f-lagrange/31) · [KKT set P3](#/sem1/aiml-zc416/ch11/f-lagrange/32) · [KKT set P4](#/sem1/aiml-zc416/ch11/f-lagrange/33) · [KKT set P5](#/sem1/aiml-zc416/ch11/f-lagrange/34)",
+              "45 min",
+              "[Khan · Lagrange multipliers, using tangency](https://www.youtube.com/watch?v=yuqB-d5MjZA)"
+            ],
+            [
+              "5",
+              "[Inequality constraints: the KKT conditions](#/sem1/aiml-zc416/ch11/lesson/13)",
+              "Companion Part 2 §5–9 · `Lecture_14.pdf` s. 11",
+              "[KKT: five conditions](#/sem1/aiml-zc416/ch11/lesson/13), [Constrained optimisation](#/sem1/aiml-zc416/ch11/lesson/6), [Lecture 14 · P2 KKT](#/sem1/aiml-zc416/ch14/lesson/5)",
+              "★ [Companion §9: four cases](#/sem1/aiml-zc416/ch11/f-lagrange/56) · ★ [Companion §12 Part A](#/sem1/aiml-zc416/ch11/f-lagrange/59) · [★ KKT set P6](#/sem1/aiml-zc416/ch11/f-lagrange/35) · [★ Sir P38](#/sem1/aiml-zc416/ch11/f-lagrange/46) · [Sir P37](#/sem1/aiml-zc416/ch11/f-lagrange/45) · [KKT set P7](#/sem1/aiml-zc416/ch11/f-lagrange/36) · [KKT set P8](#/sem1/aiml-zc416/ch11/f-lagrange/37) · [KKT set P9](#/sem1/aiml-zc416/ch11/f-lagrange/38) · [KKT set P10](#/sem1/aiml-zc416/ch11/f-lagrange/39) · [KKT set P14](#/sem1/aiml-zc416/ch11/f-lagrange/43) · [Companion §13: test yourself](#/sem1/aiml-zc416/ch11/f-lagrange/61)",
+              "105 min",
+              "[Visualizing KKT conditions](https://www.youtube.com/watch?v=yDMlNumgZ9E)"
+            ],
+            [
+              "6",
+              "[Primal and dual, minimax, LP and QP](#/sem1/aiml-zc416/ch11/lesson/8)",
+              "s. 21–24, 28–33",
+              "[Primal, dual, minimax](#/sem1/aiml-zc416/ch11/lesson/14), [LP and QP](#/sem1/aiml-zc416/ch11/lesson/15), [The dual](#/sem1/aiml-zc416/ch11/lesson/8)",
+              "★ [Companion §11: dual of (x − 3)²](#/sem1/aiml-zc416/ch11/f-dual/58) · ★ [Companion §12 Part B](#/sem1/aiml-zc416/ch11/f-dual/60) · [★ Sir P36](#/sem1/aiml-zc416/ch11/f-dual/17) · [★ KKT set P11](#/sem1/aiml-zc416/ch11/f-dual/40) · [★ KKT set P12](#/sem1/aiml-zc416/ch11/f-dual/41) · [Sir P39 (LP)](#/sem1/aiml-zc416/ch11/f-dual/18) · [KKT set P13](#/sem1/aiml-zc416/ch11/f-dual/42) · [Slides s. 31–33 QP](#/sem1/aiml-zc416/ch11/f-lagrange/50) · [KKT set P15 (tiny SVM)](#/sem1/aiml-zc416/ch11/f-dual/44)",
+              "100 min",
+              "[Duality, KKT optimality conditions](https://www.youtube.com/watch?v=FfjJOBzxV7Y)"
+            ],
+            [
+              "7",
+              "[Convex sets and convex functions](#/sem1/aiml-zc416/ch11/lesson/9)",
+              "s. 26–27",
+              "[Convexity](#/sem1/aiml-zc416/ch11/lesson/9)",
+              "[★ Sir P23](#/sem1/aiml-zc416/ch11/f-convex/47) · [★ Sir P24](#/sem1/aiml-zc416/ch11/f-convex/48) · [★ Previous batch Q7: ∩ and ∪](#/sem1/aiml-zc416/ch11/f-convex/53) · [2022 regular Q2a](#/sem1/aiml-zc416/ch11/f-convex/19) · [2022 makeup Q3(1)(ii)](#/sem1/aiml-zc416/ch11/f-convex/20) · [L7 B2](#/sem1/aiml-zc416/ch11/f-convex/49)",
+              "45 min",
+              "[Convex functions explained](https://www.youtube.com/watch?v=fxxe1EbgY6M)"
+            ],
+            [
+              "",
+              "**Total**",
+              "",
+              "",
+              "**61 problems**",
+              "**≈ 9.5 h**",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "See it move"
+        },
+        {
+          "type": "widget",
+          "widget": "optimizer-race",
+          "config": {
+            "a": 0.5,
+            "b": 5,
+            "w": "1, 1",
+            "eta": 0.1,
+            "beta": 0.9,
+            "gamma": 0.9,
+            "beta2": 0.999,
+            "steps": 6,
+            "opt": "momentum"
+          }
+        },
+        {
+          "type": "note",
+          "label": "How to read it",
+          "color": "blue",
+          "text": "Sir's Companion valley J = ½w₁² + 5w₂² from (1, 1), α = 0.1, β = 0.9 (`Lecture_11_Companion_Part1.pdf` §1). All five optimizers race on the same valley; pick one in the menu to see its step table. The widget writes momentum as v ← βv + g, w ← w − ηv: the same iterates as the slides' v ← βv − η∇f, w ← w + v."
+        },
+        {
+          "type": "p",
+          "text": "Then [Lecture 14 · KKT](#/sem1/aiml-zc416/ch14/lesson/5) and the [SVM study order](#/sem1/aiml-zc416/ch14/lesson/1)."
+        }
+      ]
+    },
+    {
       "title": "The question models in Lecture 11",
       "lead": "Seven models across the two halves of the deck. Ordered by marks.",
       "blocks": [
@@ -121,49 +262,49 @@
             [
               "1",
               "**Momentum iterations** (2 steps, compare with GD)",
-              "p. 8–13",
+              "s. 7–12",
               "11 (in all 3 recent papers)",
               "P31, Practice Paper Q4, Optimizers Set Q3, Companion §3"
             ],
             [
               "2",
               "**Formulate + Lagrangian** from a word problem",
-              "p. 20–21",
+              "s. 19–20",
               "16 (incl. 2024 Q1A)",
               "Companion Part 2 §2, §5; P37 (a)"
             ],
             [
               "3",
               "**Dual function and dual problem**",
-              "p. 22–25, 29–33",
+              "s. 21–24, 28–32",
               "6",
               "P36, P39; Companion Part 2 §11"
             ],
             [
               "4",
               "**Equality constraints**, meaning of λ",
-              "p. 26",
+              "s. 25",
               "7",
               "P35; Companion Part 2 §10"
             ],
             [
               "5",
               "**Reverse momentum** (find β, unroll the average)",
-              "p. 10",
+              "s. 9",
               "6",
               "Optimizers Set Q3 (α and β), Q7(b) (diagnose)"
             ],
             [
               "6",
               "**Convex sets and functions** proofs",
-              "p. 27–28",
+              "s. 26–27",
               "5",
               "·"
             ],
             [
               "7",
               "**AdaGrad, RMSProp, Adam** one step",
-              "p. 14–19",
+              "s. 13–18",
               "0 (never asked)",
               "P32–P34; Companion Part 1 §4–6"
             ]
@@ -172,7 +313,7 @@
         {
           "type": "trap",
           "label": "Where KKT went",
-          "text": "Verifying KKT at a point (Feb 2026 Q3d) is on `Lecture_14.pdf` p. 11: see the [Lecture 14 card](#/sem1/aiml-zc416/ch14/lesson), board P2."
+          "text": "Verifying KKT at a point (Feb 2026 Q3d) is on `Lecture_14.pdf` s. 11: see the [Lecture 14 card](#/sem1/aiml-zc416/ch14/lesson), board P2."
         }
       ]
     },
@@ -201,17 +342,17 @@
           "rows": [
             [
               "Momentum, AdaGrad, RMSProp, Adam",
-              "`Lecture_11.pdf` p. 2–19",
+              "`Lecture_11.pdf` s. 1–18",
               "The plain GD step w ← w − η∇J ([Lecture 9](#/sem1/aiml-zc416/ch09/lesson)); the gradient (Lecture 6)"
             ],
             [
               "Constrained optimisation, Lagrangian, dual",
-              "`Lecture_11.pdf` p. 20–26",
+              "`Lecture_11.pdf` s. 19–25",
               "Gradient (Lecture 6); solving 2–3 linear equations"
             ],
             [
               "Convexity, LP, QP",
-              "`Lecture_11.pdf` p. 27–34",
+              "`Lecture_11.pdf` s. 26–33",
               "Positive-definite Hessian test (Lecture 8)"
             ]
           ]
@@ -219,7 +360,7 @@
         {
           "type": "note",
           "label": "Page numbers",
-          "text": "Page numbers here are PDF pages; the slide footer number is one less (PDF p. 20 shows \"19 / 34\")."
+          "text": "Slide numbers here (**s. N**) are the numbers printed in the slide footer (\"19 / 34\" is s. 19). Your PDF viewer's page number is one more."
         }
       ]
     },
@@ -293,14 +434,14 @@
               "7",
               "**Explain in words**: overshoot, a rising loss, cliffs/valleys/plateaus, why β < 1",
               "Sep 2025 Q4 (conclusion)",
-              "Companion §3, Lecture 10 companion, slides p. 3–13",
+              "Companion §3, Lecture 10 companion, `Lecture_11.pdf` s. 2–12",
               "list below"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Plain GD bounces between the walls of a narrow valley (`Lecture_11.pdf` p. 5–6, \"Difficult topologies – valleys\"). Momentum keeps a running velocity, so steps that agree add up and steps that flip sign cancel (p. 8–13, \"Gradient descent with momentum\" and \"Momentum-based learning\")."
+          "text": "Plain GD bounces between the walls of a narrow valley (`Lecture_11.pdf` s. 4–5, \"Difficult topologies – valleys\"). Momentum keeps a running velocity, so steps that agree add up and steps that flip sign cancel (s. 7–12, \"Gradient descent with momentum\" and \"Momentum-based learning\")."
         },
         {
           "type": "formula",
@@ -310,7 +451,7 @@
         {
           "type": "formula",
           "text": "xᵢ₊₁ = xᵢ − γ∇f(xᵢ) + β(xᵢ − xᵢ₋₁)",
-          "caption": "The slides' form (p. 10). Same numbers: β(xᵢ − xᵢ₋₁) is β times the last step, i.e. βvᵢ"
+          "caption": "The slides' form (s. 9). Same numbers: β(xᵢ − xᵢ₋₁) is β times the last step, i.e. βvᵢ"
         },
         {
           "type": "h",
@@ -336,7 +477,7 @@
         {
           "type": "list",
           "items": [
-            "**Step 5.** The idea (`Lecture_11.pdf` p. 10): to the plain-GD step, **add a fraction β of the previous step**.",
+            "**Step 5.** The idea (`Lecture_11.pdf` s. 9): to the plain-GD step, **add a fraction β of the previous step**.",
             "**Step 6.** The previous step is the change from iteration t − 1 to t:  previous step = wₜ − wₜ₋₁",
             "**Step 7.** So:  new step = (plain-GD step) + β × (previous step)",
             "**Step 8.** Put in (2) and Step 6:  wₜ₊₁ − wₜ = −η∇f(wₜ) + β(wₜ − wₜ₋₁)   … (3)",
@@ -509,7 +650,7 @@
           "type": "list",
           "items": [
             "**Why it is faster:** consecutive gradients that point the same way add up in v, so the step grows (Optimizers Q3: v = 1.0, 1.6, 1.76).",
-            "**Why it zig-zags less:** across a narrow valley the gradient flips sign each step, so those parts of v cancel (slides p. 5–6, 11).",
+            "**Why it zig-zags less:** across a narrow valley the gradient flips sign each step, so those parts of v cancel (s. 4–5, 10).",
             "**Why it overshoots:** v keeps a fraction β of the old speed even when the slope says stop, so it rolls past the minimum and swings back (Companion §3: w₂ goes from 0 to −0.9).",
             "**Why the loss can rise for a step:** momentum is not always downhill; J went 0.405 → 4.31 in Companion §3 while speed was building. That is normal, not a mistake.",
             "**Why β < 1:** β is friction. With β ≥ 1 nothing drains the extra speed, so it swings forever or blows up.",
@@ -785,10 +926,29 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_11.pdf` p. 7–13; `Lecture_11_Companion_Part1.pdf` (Prof. Saurabh → Companion_Doc) §2–3 (plain walker, momentum, the worked example).",
+            "**Read:** `Lecture_11.pdf` s. 6–12; `Lecture_11_Companion_Part1.pdf` (Prof. Saurabh → Companion_Doc) §2–3 (plain walker, momentum, the worked example).",
             "**Do:** P31, Practice Paper Q4, Optimizers Set Q3 and Q7 (`MFML_GD_Optimizers_Practice_Set.pdf` (Prof. Saurabh → practice_problems)), then Mar 2026 Q4 and Sep 2025 Q4 timed.",
             "**Video, only if stuck:** [Gradient Descent With Momentum](https://www.youtube.com/watch?v=Q_sHSpRBbtw), only if the velocity idea doesn't click."
           ]
+        },
+        {
+          "type": "widget",
+          "widget": "optimizer-race",
+          "config": {
+            "a": 0.5,
+            "b": 5,
+            "w": "1, 1",
+            "eta": 0.1,
+            "beta": 0.9,
+            "steps": 4,
+            "opt": "momentum"
+          }
+        },
+        {
+          "type": "note",
+          "label": "Animation",
+          "color": "blue",
+          "text": "Plain GD (white) zig-zags across the steep w₂ direction; momentum (yellow) builds speed along w₁. Same valley as Companion Part 1 §3."
         }
       ]
     },
@@ -1116,7 +1276,7 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_11.pdf` p. 10 (the slide form) and p. 16 (RMSProp's ρᵗ weighting: the same fading-memory idea).",
+            "**Read:** `Lecture_11.pdf` s. 9 (the slide form) and s. 15 (RMSProp's ρᵗ weighting: the same fading-memory idea).",
             "**Do:** [2023 Q1A](#/sem1/aiml-zc416/ch11/f-momentum/5), then [Sep 2024 regular Q2(C)](#/sem1/aiml-zc416/p-es-reg-2024/worked/2).",
             "**Video, only if stuck:** No video: a few lines of algebra."
           ]
@@ -1132,8 +1292,8 @@
           "items": [
             "**Objective:** read off what to minimise. \"Squared distance to (0, 0)\" ⇒ x² + y²; a norm ‖·‖_{A} ⇒ xᵀAx.",
             "**Standard form:** every inequality as g(x) ≤ 0. x + y − 1 ≥ 0 becomes 1 − x − y ≤ 0.",
-            "**Lagrangian:** L = f + Σλᵢgᵢ with λᵢ ≥ 0 (p. 20–21).",
-            "**Equalities** h(x) = 0 get a multiplier μ with no sign rule (p. 26)."
+            "**Lagrangian:** L = f + Σλᵢgᵢ with λᵢ ≥ 0 (s. 19–20).",
+            "**Equalities** h(x) = 0 get a multiplier μ with no sign rule (s. 25)."
           ]
         },
         {
@@ -1346,7 +1506,7 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_11.pdf` p. 20–21, 26; `Lecture_11_Companion_Part2.pdf` §2 (standard form) and §5 (the Lagrangian, sign rules).",
+            "**Read:** `Lecture_11.pdf` s. 19–20, 25; `Lecture_11_Companion_Part2.pdf` §2 (standard form) and §5 (the Lagrangian, sign rules).",
             "**Do:** Feb 2026 Q3b–c, Sep 2025 Q3b(i), 2024 makeup Q1A(i–ii), 2022 makeup Q1c(i–ii).",
             "**Video, only if stuck:** [Lagrange multipliers, using tangency](https://www.youtube.com/watch?v=yuqB-d5MjZA), only if why ∇f ∥ ∇g is unclear."
           ]
@@ -1532,7 +1692,7 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_11.pdf` p. 26; `Lecture_11_Companion_Part2.pdf` §10.",
+            "**Read:** `Lecture_11.pdf` s. 25; `Lecture_11_Companion_Part2.pdf` §10.",
             "**Do:** P35, 2022 regular Q3c, 2024 makeup Q(B).",
             "**Video, only if stuck:** No video: the companion covers it."
           ]
@@ -1546,16 +1706,16 @@
         {
           "type": "formula",
           "text": "D(λ) = minₓ L(x, λ);  dual: max D(λ) s.t. λ ≥ 0",
-          "caption": "p. 22"
+          "caption": "s. 21"
         },
         {
           "type": "list",
           "items": [
-            "**Weak duality** (p. 23–25): max D ≤ min f always (the minimax inequality).",
-            "**Strong duality** (p. 27): equal when f and the gᵢ are convex.",
-            "**LP** (p. 29–31): min cᵀx s.t. Ax ≤ b has dual max −bᵀλ s.t. c + Aᵀλ = 0, λ ≥ 0.",
-            "**QP** (p. 32–33): min ½xᵀQx + cᵀx s.t. Ax ≤ b has D(λ) = −½(c + Aᵀλ)ᵀQ⁻¹(c + Aᵀλ) − bᵀλ.",
-            "D(λ) is always concave (p. 34)."
+            "**Weak duality** (s. 22–24): max D ≤ min f always (the minimax inequality).",
+            "**Strong duality** (s. 26): equal when f and the gᵢ are convex.",
+            "**LP** (s. 28–30): min cᵀx s.t. Ax ≤ b has dual max −bᵀλ s.t. c + Aᵀλ = 0, λ ≥ 0.",
+            "**QP** (s. 31–32): min ½xᵀQx + cᵀx s.t. Ax ≤ b has D(λ) = −½(c + Aᵀλ)ᵀQ⁻¹(c + Aᵀλ) − bᵀλ.",
+            "D(λ) is always concave (s. 33)."
           ]
         },
         {
@@ -1673,7 +1833,7 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_11.pdf` p. 22–25, 29–34; `Lecture_11_Companion_Part2.pdf` §11 (primal and dual as a game).",
+            "**Read:** `Lecture_11.pdf` s. 21–24, 28–33; `Lecture_11_Companion_Part2.pdf` §11 (primal and dual as a game).",
             "**Do:** P36, P39, then Sep 2025 Q3b(ii).",
             "**Video, only if stuck:** [Duality, KKT optimality conditions](https://www.youtube.com/watch?v=FfjJOBzxV7Y), only if weak vs strong duality is unclear."
           ]
@@ -1693,7 +1853,7 @@
           "groups": [
             {
               "label": "Convex set",
-              "ref": "`Lecture_11.pdf` p. 28",
+              "ref": "`Lecture_11.pdf` s. 27",
               "lines": [
                 [
                   "θx + (1 − θ)y",
@@ -1705,7 +1865,7 @@
             },
             {
               "label": "Convex function",
-              "ref": "p. 28",
+              "ref": "s. 27",
               "lines": [
                 [
                   "f(θx + (1 − θ)y)",
@@ -1717,7 +1877,7 @@
             },
             {
               "label": "Gradient test (first-order)",
-              "ref": "p. 28",
+              "ref": "s. 27",
               "lines": [
                 [
                   "f(y)",
@@ -1839,14 +1999,14 @@
         },
         {
           "type": "h",
-          "text": "3 · Why convexity matters (slide p. 27)"
+          "text": "3 · Why convexity matters (s. 26)"
         },
         {
           "type": "list",
           "items": [
-            "**Convex optimisation problem:** convex objective f, convex inequality constraints g, straight-line (affine) equality constraints h. (p. 27)",
-            "Then any local minimum is the **global** minimum. (p. 27)",
-            "**Strong duality** holds: the primal and dual optima are equal (with Slater's condition). (p. 27)",
+            "**Convex optimisation problem:** convex objective f, convex inequality constraints g, straight-line (affine) equality constraints h. (s. 26)",
+            "Then any local minimum is the **global** minimum. (s. 26)",
+            "**Strong duality** holds: the primal and dual optima are equal (with Slater's condition). (s. 26)",
             "A point that passes all four KKT conditions is the global minimum: KKT is **sufficient only for convex problems** (`Lecture_11_Companion_Part2.pdf` p. 18). For a non-convex problem, check the point another way."
           ]
         },
@@ -1892,7 +2052,7 @@
             ],
             [
               "Why is the KKT / dual answer the global optimum?",
-              "Name the convexity (p. 27)",
+              "Name the convexity (s. 26)",
               "Dual tab, KKT Set P12"
             ]
           ]
@@ -1904,7 +2064,7 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_11.pdf` p. 27–28; `Lecture_11_Companion_Part2.pdf` p. 18.",
+            "**Read:** `Lecture_11.pdf` s. 26–27; `Lecture_11_Companion_Part2.pdf` p. 18.",
             "**Do:** [Feb 2026 Q4(a)](#/sem1/aiml-zc416/p-es-reg-2026/worked/4), [Sourabh P23](#/sem1/aiml-zc416/ch11/f-convex/47), [P24](#/sem1/aiml-zc416/ch11/f-convex/48) (Hessian); then [2022 regular Q2a](#/sem1/aiml-zc416/ch11/f-convex/19) and [2022 makeup Q3(1)(ii)](#/sem1/aiml-zc416/ch11/f-convex/20) (definition proofs).",
             "**Video, only if stuck:** No video needed: the Hessian test is the same leading-minor check as rule 1 on your exam-day page."
           ]
@@ -1926,17 +2086,17 @@
             [
               "AdaGrad",
               "Aᵢ ← Aᵢ + (∂f/∂wᵢ)²;  wᵢ ← wᵢ − η(∂f/∂wᵢ)/√Aᵢ",
-              "p. 14–15"
+              "s. 13–14"
             ],
             [
               "RMSProp",
               "Aᵢ ← ρAᵢ + (1 − ρ)(∂f/∂wᵢ)²;  wᵢ ← wᵢ − η(∂f/∂wᵢ)/√Aᵢ",
-              "p. 16"
+              "s. 15"
             ],
             [
               "Adam",
               "Fᵢ ← ρ_{f}Fᵢ + (1 − ρ_{f})(∂f/∂wᵢ);  Aᵢ as RMSProp;  wᵢ ← wᵢ − ηₜFᵢ/√Aᵢ,  ηₜ = η√(1 − ρᵗ)/(1 − ρ_{f}ᵗ)",
-              "p. 17–19"
+              "s. 16–18"
             ]
           ]
         },
@@ -2090,10 +2250,503 @@
         {
           "type": "steps",
           "items": [
-            "**Read:** `Lecture_11.pdf` p. 14–19; `Lecture_11_Companion_Part1.pdf` §4–7 (all five walkers on one valley).",
+            "**Read:** `Lecture_11.pdf` s. 13–18; `Lecture_11_Companion_Part1.pdf` §4–7 (all five walkers on one valley).",
             "**Do:** P32, P33, P34; Companion §4–6; Optimizers Set Q4, Q5, Q6 (all in the AdaGrad · RMSProp · Adam tab).",
             "**Video, only if stuck:** Skip unless every other lecture is done: [Momentum, RMSprop, AdaGrad, Adam](https://www.youtube.com/watch?v=NE88eqLngkg)."
           ]
+        },
+        {
+          "type": "widget",
+          "widget": "optimizer-race",
+          "config": {
+            "a": 0.5,
+            "b": 5,
+            "w": "1, 1",
+            "eta": 0.1,
+            "beta": 0.9,
+            "gamma": 0.9,
+            "beta2": 0.999,
+            "steps": 4,
+            "opt": "adam"
+          }
+        },
+        {
+          "type": "note",
+          "label": "Animation",
+          "color": "blue",
+          "text": "AdaGrad, RMSProp and Adam give each weight its own step size, so the steep w₂ and the gentle w₁ move at similar speeds. Pick an optimizer in the menu for its step table (Companion Part 1 §4–6 numbers)."
+        }
+      ]
+    },
+    {
+      "title": "Difficult topologies: cliffs, valleys, and why one step size fails (slides 2-6)",
+      "lead": "The reason momentum and the adaptive methods exist.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Shape",
+            "Slides",
+            "What plain GD does",
+            "Fix"
+          ],
+          "rows": [
+            [
+              "Cliff",
+              "s. 2–3",
+              "The slope changes sharply along one axis: a modest η makes tiny progress on the gentle part and overshoots on the steep part.",
+              "Curvature (second-order) information"
+            ],
+            [
+              "Valley",
+              "s. 4–5",
+              "Steep U across, gentle slope along: GD bounces between the walls and barely moves along the floor.",
+              "Momentum: magnify consistent directions"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Slide 6: adjusting first-order derivatives"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Magnify movement along **consistent** gradient directions, damp the oscillating ones → **momentum** (s. 7–12).",
+            "Second-order information would fix it, but is expensive to compute.",
+            "Cheaper: a **different learning rate per parameter**, since large partial derivatives oscillate and small ones are consistent → **AdaGrad, RMSProp, Adam** (s. 13–18)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Sir's valley: J = ½w₁² + 5w₂² from [1, 1], α = 0.1, two steps each"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Method",
+            "w⁽¹⁾",
+            "w⁽²⁾",
+            "J after two steps"
+          ],
+          "rows": [
+            [
+              "Plain GD",
+              "[0.9, 0]",
+              "[0.81, 0]",
+              "0.3281"
+            ],
+            [
+              "Momentum (β = 0.9)",
+              "[0.9, 0]",
+              "[0.72, −0.9]",
+              "4.3092"
+            ],
+            [
+              "AdaGrad",
+              "[0.9, 0.9]",
+              "[0.8331, 0.8331]",
+              "3.8173"
+            ],
+            [
+              "RMSProp (ρ = 0.9)",
+              "[0.6838, 0.6838]",
+              "[0.4989, 0.4989]",
+              "1.3688"
+            ],
+            [
+              "Adam",
+              "[0.9, 0.9]",
+              "[0.8004, 0.8004]",
+              "3.5236"
+            ]
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "optimizer-race",
+          "config": {
+            "a": 0.5,
+            "b": 5,
+            "w": "1, 1",
+            "eta": 0.18,
+            "beta": 0.9,
+            "gamma": 0.9,
+            "beta2": 0.999,
+            "steps": 8,
+            "opt": "gd"
+          }
+        },
+        {
+          "type": "note",
+          "label": "Try it",
+          "color": "blue",
+          "text": "Plain GD with η = 0.18 on the valley: w₂ (steep) overshoots and bounces while w₁ (gentle) crawls, exactly slide 5. Set η to 0.1 to see sir's lucky step, then switch the optimizer."
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "color": "green",
+          "text": "★ [Companion §2: the plain-GD baseline](#/sem1/aiml-zc416/ch11/f-momentum/54), then [Momentum](#/sem1/aiml-zc416/ch11/lesson/4) and [AdaGrad, RMSProp, Adam](#/sem1/aiml-zc416/ch11/lesson/10)."
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "Do not crown a winner from a two-step race: the lesson is the mechanism (memory, per-weight steps), not the finishing order."
+        }
+      ]
+    },
+    {
+      "title": "From constraints to the Lagrangian: standard form and sign rules (slides 19-20)",
+      "lead": "Turn a constrained problem into an unconstrained one by charging for broken rules.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Slide 19: the indicator trick"
+        },
+        {
+          "type": "formula",
+          "text": "J(x) = f(x) + Σᵢ 1(gᵢ(x)),   1(z) = 0 if z ≤ 0,  ∞ if z > 0"
+        },
+        {
+          "type": "p",
+          "text": "J is infinite whenever a constraint is broken, so minimising J solves the constrained problem. But a step function is hard to optimise."
+        },
+        {
+          "type": "h",
+          "text": "Slide 20: replace the step by a straight line"
+        },
+        {
+          "type": "formula",
+          "text": "L(x, λ) = f(x) + Σᵢ λᵢgᵢ(x) = f(x) + λᵀg(x),   λᵢ ≥ 0"
+        },
+        {
+          "type": "h",
+          "text": "Standard form in two moves"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Write the problem as min f(x) subject to e(x) = 0 and gᵢ(x) ≤ 0.",
+            "Flip every ≥ by multiplying by −1: x ≥ 0 becomes −x ≤ 0.",
+            "Move everything to the left: x + y ≤ 1 becomes x + y − 1 ≤ 0.",
+            "Never a strict < : it can leave no minimum."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Multiplier",
+            "For",
+            "Sign rule",
+            "Why"
+          ],
+          "rows": [
+            [
+              "λ (on the slides: for gᵢ)",
+              "inequality gᵢ ≤ 0",
+              "≥ 0",
+              "a fine must raise the bill for crossing the fence"
+            ],
+            [
+              "μ or λ (equality, slide 25)",
+              "equality h(x) = 0",
+              "free",
+              "h = 0 is two inequalities h ≤ 0 and h ≥ 0"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Symbols",
+          "color": "blue",
+          "text": "The slides use λ for inequality multipliers. Sir's Part 2 companion uses λ for the equality and μ for inequalities. Write which you use in the Notation line."
+        },
+        {
+          "type": "note",
+          "label": "Ridge is a constrained problem",
+          "color": "blue",
+          "text": "min MSE subject to Σβⱼ² ≤ s has Lagrangian MSE + λ(Σβⱼ² − s); drop the constant −λs and you get the ridge penalty MSE + λΣβⱼ², whose solution is (XᵀX + λI)⁻¹Xᵀy (`Lecture_11_Companion_Part2.pdf` §3)."
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "color": "green",
+          "text": "★ [Companion §1–2: wall, standard form, strict <](#/sem1/aiml-zc416/ch11/f-lagrange/55) · ★ [KKT set P1: frame a word problem](#/sem1/aiml-zc416/ch11/f-lagrange/30) · then the past papers in [formulate and write the Lagrangian](#/sem1/aiml-zc416/ch11/lesson/6)."
+        }
+      ]
+    },
+    {
+      "title": "KKT: the picture, slack variables, complementary slackness and the five conditions",
+      "lead": "Sir's Lecture 11 Companion Part 2 §4-8. The slides state KKT on Lecture 14 s. 11; this is where it comes from.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "The picture (§4)"
+        },
+        {
+          "type": "p",
+          "text": "At the answer on a fence, ∇f and ∇g lie on one line, pointing opposite ways: ∇f(x*) = −μ∇g(x*), μ ≥ 0. Parallel, not equal."
+        },
+        {
+          "type": "h",
+          "text": "Slack variable (§6) and complementary slackness (§7)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Write each fence as an equation: gᵢ(x) + tᵢ² = 0 (tᵢ² is the room left).",
+            "Differentiate L with respect to tᵢ: 2μᵢtᵢ = 0.",
+            "Multiply by tᵢ: μᵢtᵢ² = 0, and tᵢ² = −gᵢ.",
+            "So **μᵢgᵢ(x*) = 0**: either the fine is zero, or the fence is touched."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The five KKT conditions (§8)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "#",
+            "Condition",
+            "Formula",
+            "From"
+          ],
+          "rows": [
+            [
+              "1",
+              "Stationarity",
+              "∇f + λ∇e + Σμᵢ∇gᵢ = 0",
+              "∂L/∂x"
+            ],
+            [
+              "2",
+              "Primal feasibility (path)",
+              "e(x*) = 0",
+              "∂L/∂λ"
+            ],
+            [
+              "3",
+              "Primal feasibility (fences)",
+              "gᵢ(x*) ≤ 0",
+              "∂L/∂μᵢ"
+            ],
+            [
+              "4",
+              "Complementary slackness",
+              "μᵢgᵢ(x*) = 0",
+              "∂L/∂tᵢ"
+            ],
+            [
+              "5",
+              "Dual feasibility",
+              "μᵢ ≥ 0 (λ free)",
+              "the sign rule"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The case method"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Condition 4 gives two branches per fence: **2ᵐ cases** (m = 3 → 8, not 9). Equalities do not branch.",
+            "In each case solve conditions 1–2 with the branch choices.",
+            "Reject a case if a fence is broken (3) or a μ < 0 (5).",
+            "Compare the surviving f values.",
+            "Convex problem ⇒ the KKT point is the global minimum. Not convex ⇒ verify another way."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "color": "green",
+          "text": "★ [Companion §9: x² + 2y², four cases](#/sem1/aiml-zc416/ch11/f-lagrange/56) · ★ [Companion §12 Part A: x ≥ 3 bites](#/sem1/aiml-zc416/ch11/f-lagrange/59) · ★ [KKT set P6](#/sem1/aiml-zc416/ch11/f-lagrange/35) · ★ [Sir P38](#/sem1/aiml-zc416/ch11/f-lagrange/46) · [Sir P37](#/sem1/aiml-zc416/ch11/f-lagrange/45) · [P7](#/sem1/aiml-zc416/ch11/f-lagrange/36) · [P8](#/sem1/aiml-zc416/ch11/f-lagrange/37) · [P9](#/sem1/aiml-zc416/ch11/f-lagrange/38) · [P10](#/sem1/aiml-zc416/ch11/f-lagrange/39) · [P14](#/sem1/aiml-zc416/ch11/f-lagrange/43) · [test yourself](#/sem1/aiml-zc416/ch11/f-lagrange/61)"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "An active fence (g = 0) usually has μ > 0. Only an inactive fence (g < 0) forces μ = 0."
+        }
+      ]
+    },
+    {
+      "title": "Primal, dual and the minimax inequality (slides 21-24)",
+      "lead": "Why the dual is always a lower bound.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "Primal: min f(x) s.t. gᵢ(x) ≤ 0      Dual: max_{λ≥0} D(λ),   D(λ) = minₓ L(x, λ)"
+        },
+        {
+          "type": "h",
+          "text": "Slides 21-22: the minimax inequality and its proof"
+        },
+        {
+          "type": "formula",
+          "text": "max_y min_x φ(x, y) ≤ min_x max_y φ(x, y)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Let the left side be φ(x_A, y_A) and the right side φ(x_B, y_B).",
+            "Fix y = y_A: x_A minimises over x, so φ(x_A, y_A) ≤ φ(x_B, y_A).",
+            "Fix x = x_B: y_B maximises over y, so φ(x_B, y_B) ≥ φ(x_B, y_A).",
+            "Chain them: φ(x_A, y_A) ≤ φ(x_B, y_A) ≤ φ(x_B, y_B)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Slides 23-24: weak duality"
+        },
+        {
+          "type": "list",
+          "items": [
+            "For λ ≥ 0, L(x, λ) is a lower bound on J(x) (the linear fine replaces the ∞ step).",
+            "max_{λ≥0} L(x, λ) = J(x): if x is feasible the max is at λ = 0 and equals f(x); if some gᵢ > 0, λᵢ → ∞.",
+            "So the primal is minₓ max_{λ≥0} L, and the minimax inequality gives **minₓ max_λ L ≥ max_λ minₓ L = max D(λ)**: weak duality, d* ≤ p*.",
+            "Strong duality (d* = p*) for convex f, g, h (slide 26).",
+            "D(λ) is a pointwise minimum of affine functions of λ, so it is **concave** even if f, g are not (slide 33)."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Game picture (Companion §11)",
+          "color": "blue",
+          "text": "You pick x, the guard picks the fine λ. Primal: you move first (min max). Dual: the guard announces λ first (max min). Moving first is a disadvantage, so d* ≤ p*."
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "color": "green",
+          "text": "★ [Companion §11: dual of (x − 3)², x ≤ 1](#/sem1/aiml-zc416/ch11/f-dual/58) · ★ [Companion §12 Part B: two-multiplier dual](#/sem1/aiml-zc416/ch11/f-dual/60) · ★ [Sir P36](#/sem1/aiml-zc416/ch11/f-dual/17) · ★ [KKT set P11](#/sem1/aiml-zc416/ch11/f-dual/40) · ★ [P12](#/sem1/aiml-zc416/ch11/f-dual/41) · [P13](#/sem1/aiml-zc416/ch11/f-dual/42)"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "Weak duality is the inequality itself and always holds. Before reporting d*, check the maximiser has every μ ≥ 0."
+        }
+      ]
+    },
+    {
+      "title": "Linear and quadratic programs and their duals (slides 28-33)",
+      "lead": "The two convex problems the slides dualise in matrix form.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "LP (slides 28-30)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Primal: min cᵀx s.t. Ax ≤ b (A is m × d).",
+            "L = cᵀx + λᵀ(Ax − b) = (c + Aᵀλ)ᵀx − λᵀb.",
+            "∂L/∂x = 0 ⇒ c + Aᵀλ = 0, and then D(λ) = −λᵀb.",
+            "Dual: max −bᵀλ s.t. c + Aᵀλ = 0, λ ≥ 0.",
+            "Primal has d variables, dual has m: solve whichever is smaller (slide 30)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "QP (slides 31-32)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Primal: min ½xᵀQx + cᵀx s.t. Ax ≤ b.",
+            "L = ½xᵀQx + (c + Aᵀλ)ᵀx − λᵀb.",
+            "∂L/∂x = Qx + c + Aᵀλ = 0 ⇒ x = −Q⁻¹(c + Aᵀλ) (Q invertible).",
+            "D(λ) = −½(c + Aᵀλ)ᵀQ⁻¹(c + Aᵀλ) − λᵀb.",
+            "Dual: max D(λ) s.t. λ ≥ 0."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Slide 33",
+          "color": "blue",
+          "text": "For fixed λ, D(λ) = minₓ L is an unconstrained problem, and D is concave. The SVM dual (Lecture 15) is exactly this QP dual."
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "color": "green",
+          "text": "★ [Sir P39: dual of an LP](#/sem1/aiml-zc416/ch11/f-dual/18) · ★ [slides 31–33: a QP in matrix form](#/sem1/aiml-zc416/ch11/f-lagrange/50) · [KKT set P15: tiny SVM](#/sem1/aiml-zc416/ch11/f-dual/44)"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "In the LP dual the stationarity condition c + Aᵀλ = 0 becomes a constraint, because L is linear in x (otherwise minₓ L = −∞)."
+        }
+      ]
+    },
+    {
+      "title": "Lecture 11 revision checklist: every slide covered",
+      "lead": "All 33 slides and both of sir's companions now have a board and problems. Tick through this list in revision.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Slides",
+            "Board",
+            "Problems"
+          ],
+          "leftCols": 1,
+          "rows": [
+            [
+              "2–6",
+              "[Cliffs, valleys, one step size fails](#/sem1/aiml-zc416/ch11/lesson/11)",
+              "[Companion §2 baseline](#/sem1/aiml-zc416/ch11/f-momentum/54)"
+            ],
+            [
+              "7–12",
+              "[Momentum](#/sem1/aiml-zc416/ch11/lesson/4), [reverse momentum](#/sem1/aiml-zc416/ch11/lesson/5)",
+              "[Mar 2026 Q4](#/sem1/aiml-zc416/ch11/f-momentum/1), [Sep 2025 Q4](#/sem1/aiml-zc416/ch11/f-momentum/2), [PP Q4](#/sem1/aiml-zc416/ch11/f-momentum/3), [P31](#/sem1/aiml-zc416/ch11/f-momentum/4), [2023 Q1A](#/sem1/aiml-zc416/ch11/f-momentum/5), [Sep 2024 Q(C)](#/sem1/aiml-zc416/ch11/f-momentum/6), [Opt. Q3](#/sem1/aiml-zc416/ch11/f-momentum/21), [Opt. Q7](#/sem1/aiml-zc416/ch11/f-momentum/22), [Companion §3](#/sem1/aiml-zc416/ch11/f-momentum/23)"
+            ],
+            [
+              "13–18",
+              "[AdaGrad, RMSProp, Adam](#/sem1/aiml-zc416/ch11/lesson/10)",
+              "[P32](#/sem1/aiml-zc416/ch11/f-adaptive/7), [P33](#/sem1/aiml-zc416/ch11/f-adaptive/8), [P34](#/sem1/aiml-zc416/ch11/f-adaptive/9), [§4](#/sem1/aiml-zc416/ch11/f-adaptive/24), [§5](#/sem1/aiml-zc416/ch11/f-adaptive/25), [§6](#/sem1/aiml-zc416/ch11/f-adaptive/26), [Opt. Q4](#/sem1/aiml-zc416/ch11/f-adaptive/27), [Q5](#/sem1/aiml-zc416/ch11/f-adaptive/28), [Q6](#/sem1/aiml-zc416/ch11/f-adaptive/29)"
+            ],
+            [
+              "19–20",
+              "[Indicator → Lagrangian, standard form](#/sem1/aiml-zc416/ch11/lesson/12), [formulate](#/sem1/aiml-zc416/ch11/lesson/6)",
+              "[Companion §1–2](#/sem1/aiml-zc416/ch11/f-lagrange/55), [KKT P1](#/sem1/aiml-zc416/ch11/f-lagrange/30), [Feb 2026 Q3](#/sem1/aiml-zc416/ch11/f-lagrange/10), [Sep 2025 Q3b](#/sem1/aiml-zc416/ch11/f-lagrange/11), [2024 mkp Q1A](#/sem1/aiml-zc416/ch11/f-lagrange/12), [2022 mkp Q1c](#/sem1/aiml-zc416/ch11/f-lagrange/13), [prev batch Q6](#/sem1/aiml-zc416/ch11/f-lagrange/52)"
+            ],
+            [
+              "KKT (Companion)",
+              "[KKT: five conditions, case method](#/sem1/aiml-zc416/ch11/lesson/13)",
+              "[§9 four cases](#/sem1/aiml-zc416/ch11/f-lagrange/56), [§12 A](#/sem1/aiml-zc416/ch11/f-lagrange/59), [P6](#/sem1/aiml-zc416/ch11/f-lagrange/35)–[P10](#/sem1/aiml-zc416/ch11/f-lagrange/39), [P14](#/sem1/aiml-zc416/ch11/f-lagrange/43), [P37](#/sem1/aiml-zc416/ch11/f-lagrange/45), [P38](#/sem1/aiml-zc416/ch11/f-lagrange/46), [test yourself](#/sem1/aiml-zc416/ch11/f-lagrange/61)"
+            ],
+            [
+              "21–24",
+              "[Primal, dual, minimax](#/sem1/aiml-zc416/ch11/lesson/14), [the dual](#/sem1/aiml-zc416/ch11/lesson/8)",
+              "[§11 dual](#/sem1/aiml-zc416/ch11/f-dual/58), [§12 B](#/sem1/aiml-zc416/ch11/f-dual/60), [P36](#/sem1/aiml-zc416/ch11/f-dual/17), [P11](#/sem1/aiml-zc416/ch11/f-dual/40), [P12](#/sem1/aiml-zc416/ch11/f-dual/41), [P13](#/sem1/aiml-zc416/ch11/f-dual/42)"
+            ],
+            [
+              "25",
+              "[Equality constraints, meaning of λ](#/sem1/aiml-zc416/ch11/lesson/7)",
+              "[§10 max xy](#/sem1/aiml-zc416/ch11/f-lagrange/57), [xy = 1](#/sem1/aiml-zc416/ch11/f-lagrange/51), [P35](#/sem1/aiml-zc416/ch11/f-lagrange/16), [P2](#/sem1/aiml-zc416/ch11/f-lagrange/31)–[P5](#/sem1/aiml-zc416/ch11/f-lagrange/34), [2022 Q3c](#/sem1/aiml-zc416/ch11/f-lagrange/14), [2024 mkp Q(B)](#/sem1/aiml-zc416/ch11/f-lagrange/15)"
+            ],
+            [
+              "26–27",
+              "[Convex sets and functions](#/sem1/aiml-zc416/ch11/lesson/9)",
+              "[P23](#/sem1/aiml-zc416/ch11/f-convex/47), [P24](#/sem1/aiml-zc416/ch11/f-convex/48), [L7 B2](#/sem1/aiml-zc416/ch11/f-convex/49), [2022 Q2a](#/sem1/aiml-zc416/ch11/f-convex/19), [2022 mkp Q3](#/sem1/aiml-zc416/ch11/f-convex/20), [prev batch Q7](#/sem1/aiml-zc416/ch11/f-convex/53)"
+            ],
+            [
+              "28–33",
+              "[LP and QP duals](#/sem1/aiml-zc416/ch11/lesson/15)",
+              "[P39 LP](#/sem1/aiml-zc416/ch11/f-dual/18), [QP s. 31–33](#/sem1/aiml-zc416/ch11/f-lagrange/50), [P15 tiny SVM](#/sem1/aiml-zc416/ch11/f-dual/44)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Next",
+          "color": "blue",
+          "text": "Then [Lecture 14 · KKT on the slides](#/sem1/aiml-zc416/ch14/lesson/5) and the [SVM study order](#/sem1/aiml-zc416/ch14/lesson/1)."
         }
       ]
     }
@@ -2505,7 +3158,7 @@
         },
         {
           "label": "STEP 1 · Update rule",
-          "text": "Slide form (`Lecture_11.pdf` p. 10), per coordinate: xᵢ₊₁ = xᵢ − α ∂f/∂x(xᵢ) + β(xᵢ − xᵢ₋₁), and the same for y. The first step has no previous step, so **no β term**."
+          "text": "Slide form (`Lecture_11.pdf` s. 9), per coordinate: xᵢ₊₁ = xᵢ − α ∂f/∂x(xᵢ) + β(xᵢ − xᵢ₋₁), and the same for y. The first step has no previous step, so **no β term**."
         },
         {
           "label": "STEP 2 · Gradient",
@@ -2580,7 +3233,7 @@
             },
             {
               "label": "STEP 1 · Update rule",
-              "text": "Slide form (`Lecture_11.pdf` p. 10), per coordinate: xᵢ₊₁ = xᵢ − α ∂f/∂x(xᵢ) + β(xᵢ − xᵢ₋₁), and the same for y. The first step has no previous step, so **no β term**."
+              "text": "Slide form (`Lecture_11.pdf` s. 9), per coordinate: xᵢ₊₁ = xᵢ − α ∂f/∂x(xᵢ) + β(xᵢ − xᵢ₋₁), and the same for y. The first step has no previous step, so **no β term**."
             },
             {
               "label": "STEP 2 · Gradient",
@@ -2817,7 +3470,7 @@
         },
         {
           "label": "Notation",
-          "text": "Sourabh sir's symbols are kept: **g** = dL/dw (∇L on the lecture boards), A = running average of g², η = step size. RMSProp (`Lecture_11.pdf` p. 16): A ← ρA + (1 − ρ)g², w ← w − ηg/√A. ε ≈ 10⁻⁸ is ignored."
+          "text": "Sourabh sir's symbols are kept: **g** = dL/dw (∇L on the lecture boards), A = running average of g², η = step size. RMSProp (`Lecture_11.pdf` s. 15): A ← ρA + (1 − ρ)g², w ← w − ηg/√A. ε ≈ 10⁻⁸ is ignored."
         },
         {
           "label": "STEP 1.1 · (a) Read the data",
@@ -2912,7 +3565,7 @@
         },
         {
           "label": "Notation",
-          "text": "Sourabh sir's symbols are kept: **g** = slope (gradient), **G** = running total of g² (A on the slides and lecture boards), **η** = step size. AdaGrad (`Lecture_11.pdf` p. 14): Gᵢ ← Gᵢ + gᵢ², then wᵢ ← wᵢ − η·gᵢ/√Gᵢ, done **separately for each weight**.\n**Careful with the small numbers:** here w₁ and w₂ are the **two weights** (the two coordinates of the point), not step numbers. The step number is written as \"old\" and \"new\" (or w⁽⁰⁾, w⁽¹⁾, … for the whole point)."
+          "text": "Sourabh sir's symbols are kept: **g** = slope (gradient), **G** = running total of g² (A on the slides and lecture boards), **η** = step size. AdaGrad (`Lecture_11.pdf` s. 13): Gᵢ ← Gᵢ + gᵢ², then wᵢ ← wᵢ − η·gᵢ/√Gᵢ, done **separately for each weight**.\n**Careful with the small numbers:** here w₁ and w₂ are the **two weights** (the two coordinates of the point), not step numbers. The step number is written as \"old\" and \"new\" (or w⁽⁰⁾, w⁽¹⁾, … for the whole point)."
         },
         {
           "label": "Big idea first",
@@ -3011,7 +3664,7 @@
         },
         {
           "label": "Notation",
-          "text": "Sourabh sir's symbols are kept: **m, v, β₁, β₂** (F, A, ρ_{f}, ρ on the slides and boards), **g** = gradient. m ← β₁m + (1 − β₁)g; v ← β₂v + (1 − β₂)g²; m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ); w ← w − ηm̂/√v̂ (`Lecture_11.pdf` p. 17–18)."
+          "text": "Sourabh sir's symbols are kept: **m, v, β₁, β₂** (F, A, ρ_{f}, ρ on the slides and boards), **g** = gradient. m ← β₁m + (1 − β₁)g; v ← β₂v + (1 − β₂)g²; m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ); w ← w − ηm̂/√v̂ (`Lecture_11.pdf` s. 16–17)."
         },
         {
           "label": "STEP 1 · Gradient",
@@ -3064,7 +3717,7 @@
       "priorityWhy": "The Adam problem to do"
     },
     {
-      "title": "Lagrangian · Feb 2026 Q3b–c: formulate, Lagrangian, dual (3 marks)",
+      "title": "Lagrangian · Feb 2026 Q3(b–d): formulate, Lagrangian, dual, verify KKT (6 marks)",
       "tags": [
         "Past paper",
         "Newest paper"
@@ -3072,7 +3725,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "Let A = [[3, 1], [1, 3]]. An inner product on ℝ² is defined by ⟨u, v⟩ = uᵀAv, for u, v ∈ ℝ². The norm induced by this inner product is ‖x‖ = √⟨x, x⟩.\n\nA signal tower is located at the origin (0, 0). The cost of placing a receiver at a point (x, y) ∈ ℝ² is\nC(x, y) = 2‖(x, y)‖²\nThe receiver must be placed in the region\nR = {(x, y) ∈ ℝ² : x + y − 1 ≥ 0, x + y − 3 ≤ 0}\n\n(b) Formulate the constrained optimization problem to determine the point in the region R at which the cost function C(x, y) is minimized. [1M]\n(c) Let λ₁ ≥ 0 and λ₂ ≥ 0 be the Lagrange multipliers corresponding to the constraints x + y − 1 ≥ 0 and x + y − 3 ≤ 0 respectively. Formulate the Lagrangian function and hence write the corresponding Lagrangian dual problem. [2M]\n\n(Part (a), why A gives an inner product, is Lecture 3.)"
+          "text": "Let A = [[3, 1], [1, 3]]. An inner product on ℝ² is defined by ⟨u, v⟩ = uᵀAv, for u, v ∈ ℝ². The norm induced by this inner product is ‖x‖ = √⟨x, x⟩.\n\nA signal tower is located at the origin (0, 0). The cost of placing a receiver at a point (x, y) ∈ ℝ² is\nC(x, y) = 2‖(x, y)‖²\nThe receiver must be placed in the region\nR = {(x, y) ∈ ℝ² : x + y − 1 ≥ 0, x + y − 3 ≤ 0}\n\n(b) Formulate the constrained optimization problem to determine the point in the region R at which the cost function C(x, y) is minimized. [1M]\n(c) Let λ₁ ≥ 0 and λ₂ ≥ 0 be the Lagrange multipliers corresponding to the constraints x + y − 1 ≥ 0 and x + y − 3 ≤ 0 respectively. Formulate the Lagrangian function and hence write the corresponding Lagrangian dual problem. [2M]\n(d) Verify that the Karush–Kuhn–Tucker (KKT) conditions are satisfied at (x, y, λ₁, λ₂) = (½, ½, 8, 0). [3M]\n\n(Part (a), why A gives an inner product, is [Lecture 3](#/sem1/aiml-zc416/ch03/f-ip/1).)"
         }
       ],
       "steps": [
@@ -3113,8 +3766,24 @@
           "text": "∂L/∂x = 12x + 4y − λ₁ + λ₂ = 0, ∂L/∂y = 4x + 12y − λ₁ + λ₂ = 0 ⇒ x = y = (λ₁ − λ₂)/16. Substituting: D = −(λ₁ − λ₂)²/16 + λ₁ − 3λ₂. At λ = (8, 0): D = −4 + 8 = 4 = C(½, ½) = 1.5 + 1 + 1.5 ✓ (strong duality)."
         },
         {
-          "label": "Part (d)",
-          "text": "Verifying KKT at (½, ½, 8, 0) is Lecture 14: [open it in the Exam hall](#/sem1/aiml-zc416/p-es-reg-2026/worked/3)."
+          "label": "STEP 7 · (d) Standard form",
+          "text": "g₁(x, y) = 1 − x − y ≤ 0 (from x + y − 1 ≥ 0) with λ₁\ng₂(x, y) = x + y − 3 ≤ 0 with λ₂\nC(x, y) = 2(3x² + 2xy + 3y²) = 6x² + 4xy + 6y²"
+        },
+        {
+          "label": "STEP 8 · (d) Primal feasibility [0.5M]",
+          "text": "g₁(½, ½) = 1 − 1 = 0 ≤ 0 ✓ (active)\ng₂(½, ½) = 1 − 3 = −2 ≤ 0 ✓ (inactive)"
+        },
+        {
+          "label": "STEP 9 · (d) Dual feasibility [0.5M]",
+          "text": "λ₁ = 8 ≥ 0 ✓, λ₂ = 0 ≥ 0 ✓"
+        },
+        {
+          "label": "STEP 10 · (d) Complementary slackness [0.5M]",
+          "text": "λ₁g₁ = 8 × 0 = 0 ✓\nλ₂g₂ = 0 × (−2) = 0 ✓"
+        },
+        {
+          "label": "STEP 11 · (d) Stationarity [1.5M]",
+          "text": "∇C = (12x + 4y, 4x + 12y) = (8, 8) at (½, ½)\n∇g₁ = (−1, −1), ∇g₂ = (1, 1)\n∇C + λ₁∇g₁ + λ₂∇g₂ = (8, 8) + 8(−1, −1) + 0(1, 1) = (0, 0) ✓\nAll four KKT conditions hold, so (½, ½) with λ = (8, 0) is a KKT point (and, C being convex, the minimum)."
         },
         {
           "label": "Answers at a glance",
@@ -3125,7 +3794,7 @@
           "text": "• Leaving x + y − 1 ≥ 0 as it is (the sign rule λ ≥ 0 needs g ≤ 0).\n• Forgetting the factor 2 in C = 2‖X‖²."
         }
       ],
-      "answer": "min 6x² + 4xy + 6y² on 1 ≤ x + y ≤ 3; L as above; dual max D(λ), λ ≥ 0.",
+      "answer": "min 6x² + 4xy + 6y² on 1 ≤ x + y ≤ 3; L as above; dual max D(λ), λ ≥ 0. (d) Feasible (g₁ = 0, g₂ = −2), λ ≥ 0, λ₁g₁ = λ₂g₂ = 0, ∇C + 8∇g₁ = 0: KKT holds.",
       "priority": "must",
       "priorityWhy": "Newest paper (Feb 2026)"
     },
@@ -3609,7 +4278,7 @@
         },
         {
           "label": "STEP 3 · (b) D(λ)",
-          "text": "A linear function of x has minimum −∞ unless its coefficients are 0 (`Lecture_11.pdf` p. 29–30). So D(λ) = −bᵀλ = 4λ₁ + 6λ₂ when 3 − λ₁ − λ₂ − λ₃ = 0 and 2 − λ₁ − 3λ₂ − λ₄ = 0; otherwise −∞."
+          "text": "A linear function of x has minimum −∞ unless its coefficients are 0 (`Lecture_11.pdf` s. 28–29). So D(λ) = −bᵀλ = 4λ₁ + 6λ₂ when 3 − λ₁ − λ₂ − λ₃ = 0 and 2 − λ₁ − 3λ₂ − λ₄ = 0; otherwise −∞."
         },
         {
           "label": "STEP 4 · (c) Dual",
@@ -3670,7 +4339,7 @@
         },
         {
           "label": "STEP 1 · Definition (write it first)",
-          "text": "f is convex if, for all x, y and every λ ∈ [0, 1]:\nf(λx + (1 − λ)y) ≤ λf(x) + (1 − λ)f(y)\n(`Lecture_11.pdf` p. 28)"
+          "text": "f is convex if, for all x, y and every λ ∈ [0, 1]:\nf(λx + (1 − λ)y) ≤ λf(x) + (1 − λ)f(y)\n(`Lecture_11.pdf` s. 27)"
         },
         {
           "label": "STEP 2 · (i) The two norm properties you will use",
@@ -3758,7 +4427,7 @@
         },
         {
           "label": "STEP 1 · Definition",
-          "text": "C is convex if, for all z₁, z₂ ∈ C and every λ ∈ [0, 1]:\nλz₁ + (1 − λ)z₂ ∈ C\n(`Lecture_11.pdf` p. 28)"
+          "text": "C is convex if, for all z₁, z₂ ∈ C and every λ ∈ [0, 1]:\nλz₁ + (1 − λ)z₂ ∈ C\n(`Lecture_11.pdf` s. 27)"
         },
         {
           "label": "STEP 2 · Take two general members  [given]",
@@ -3876,7 +4545,7 @@
       "priority": "optional"
     },
     {
-      "title": "Momentum · Sourabh Optimizers Set Q7(a–b): plain GD or momentum? (4 marks)",
+      "title": "Momentum · Sourabh Optimizers Set Q7: plain GD, momentum and a decaying learning rate (6 marks)",
       "tags": [
         "Sourabh sir",
         "Diagnose"
@@ -4088,7 +4757,7 @@
         },
         {
           "label": "STEP 9 · What it shows",
-          "text": "The step shrank from 0.1 to 0.0669. A only grows, so AdaGrad's steps only shrink (slides p. 15)."
+          "text": "The step shrank from 0.1 to 0.0669. A only grows, so AdaGrad's steps only shrink (s. 14)."
         },
         {
           "label": "Answers at a glance",
@@ -4186,7 +4855,7 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "Adam exactly as written on the slides (p. 17–18), including the iteration-dependent step size αₜ."
+          "text": "Adam exactly as written on the slides (s. 16–17), including the iteration-dependent step size αₜ."
         },
         {
           "label": "Plan of attack",
@@ -5594,7 +6263,7 @@
         },
         {
           "label": "STEP 7 · Why this is the global minimum",
-          "text": "J is convex, so the single point where ∇J = 0 is the global minimum (slide p. 27)."
+          "text": "J is convex, so the single point where ∇J = 0 is the global minimum (s. 26)."
         },
         {
           "label": "Answers at a glance",
@@ -5845,6 +6514,626 @@
       "answer": "λ = 2; minimisers (1, 1) and (−1, −1); minimum value 2 (λ = −2 gives no real point).",
       "priority": "must",
       "priorityWhy": "Saurabh sir solved it in the 31 Oct class and said equality-constraint questions are the more likely kind."
+    },
+    {
+      "title": "Lagrangian · Previous batch Q6: maximise a product of squares under a budget, then prove AM–GM",
+      "tags": [
+        "Previous batch",
+        "End-sem"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A data analyst modelled the objective function f : ℝⁿ → ℝ as the **product of squares** of n features xᵢ, with n ≥ 2. He has to maximise the objective function such that the **sum of squares** of the n features is less than or equal to c², where c ∈ ℝ.\n\n• Write the mathematical formulation of the problem and solve it.\n• Using the above result, prove the inequality\n(a₁a₂⋯aₙ)^{1/n} ≤ (a₁ + ⋯ + aₙ)/n  for any aᵢ > 0, i = 1, …, n.\n\n(End-sem, previous batch (about Apr 2023), Q6)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Setting up a constrained maximum, solving it with a multiplier, then reading off an inequality."
+        },
+        {
+          "label": "Notation",
+          "text": "λ = multiplier of the budget constraint (λ ≥ 0, as on the boards). P = x₁²⋯xₙ² (the product)."
+        },
+        {
+          "label": "STEP 1 · Formulate",
+          "text": "max P = x₁²x₂²⋯xₙ² s.t. x₁² + … + xₙ² − c² ≤ 0\nAt the maximum the budget is used up (raising any xᵢ² raises P), so the constraint is active: Σxᵢ² = c²."
+        },
+        {
+          "label": "STEP 2 · Lagrangian",
+          "text": "L = x₁²⋯xₙ² − λ(x₁² + … + xₙ² − c²)   (− λg for a maximum)"
+        },
+        {
+          "label": "STEP 3 · Stationarity",
+          "text": "∂L/∂xₖ = 2P/xₖ − 2λxₖ = 0 ⇒ xₖ² = P/λ for every k\n⇒ all xₖ² are **equal**"
+        },
+        {
+          "label": "STEP 4 · Solve",
+          "text": "nxₖ² = c² ⇒ **xₖ² = c²/n** ⇒ max P = **(c²/n)ⁿ**"
+        },
+        {
+          "label": "STEP 5 · Prove AM–GM",
+          "text": "So for any xᵢ: x₁²⋯xₙ² ≤ ((x₁² + … + xₙ²)/n)ⁿ (take c² = Σxᵢ²).\nPut aᵢ = xᵢ² > 0: a₁⋯aₙ ≤ ((a₁ + … + aₙ)/n)ⁿ\nTake the n-th root: **(a₁⋯aₙ)^{1/n} ≤ (a₁ + … + aₙ)/n** ∎ (equality when all aᵢ are equal)"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "xᵢ² = c²/n, maximum (c²/n)ⁿ; with aᵢ = xᵢ² this is the AM–GM inequality."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Not explaining why the constraint is active at the maximum.\n• Stopping at the maximum without the substitution aᵢ = xᵢ² for the proof."
+        },
+        {
+          "label": "Answer",
+          "text": "Max at xᵢ² = c²/n, value (c²/n)ⁿ ⇒ AM–GM."
+        }
+      ],
+      "answer": "Max at xᵢ² = c²/n, value (c²/n)ⁿ ⇒ AM–GM.",
+      "priority": "must",
+      "priorityWhy": "Past end-sem; a full Lagrange solve plus a proof"
+    },
+    {
+      "title": "Convexity · Previous batch Q7: intersection and union of convex sets",
+      "tags": [
+        "Previous batch",
+        "End-sem"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider two sets named H₁ and H₂. It is known that these two sets are convex sets.\n\n(a) Prove or disprove that H₁ ∩ H₂ is a convex set. Here ∩ represents the set intersection operation.\n(b) Prove or disprove that H₁ ∪ H₂ is a convex set. Here ∪ represents the set union operation.\n\n(End-sem, previous batch (about Apr 2023), Q7)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The convex-set definition: θx + (1 − θ)y stays in the set."
+        },
+        {
+          "label": "STEP 1 · (a) Intersection: convex",
+          "text": "Take x, y ∈ H₁ ∩ H₂ and θ ∈ [0, 1].\nx, y ∈ H₁ and H₁ convex ⇒ θx + (1 − θ)y ∈ H₁\nx, y ∈ H₂ and H₂ convex ⇒ θx + (1 − θ)y ∈ H₂\n⇒ θx + (1 − θ)y ∈ H₁ ∩ H₂ ⇒ **convex** ∎"
+        },
+        {
+          "label": "STEP 2 · (b) Union: not convex (counterexample)",
+          "text": "H₁ = [0, 1], H₂ = [2, 3] on the real line (both convex).\nx = 1 ∈ H₁, y = 2 ∈ H₂, θ = ½: midpoint 1.5 is in neither ⇒ H₁ ∪ H₂ is **not convex** in general."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) Always convex. (b) Not always (e.g. [0, 1] ∪ [2, 3])."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• (b) Saying \"false\" without a concrete counterexample.\n• (a) Using one particular θ instead of a general θ ∈ [0, 1]."
+        },
+        {
+          "label": "Answer",
+          "text": "(a) Convex. (b) Not convex in general."
+        }
+      ],
+      "answer": "(a) Convex. (b) Not convex in general.",
+      "priority": "must",
+      "priorityWhy": "Past end-sem; the convex-set definition, one proof and one counterexample"
+    },
+    {
+      "title": "Momentum · Sourabh Companion §2: the plain-GD baseline on the squashed valley",
+      "tags": [
+        "Sourabh sir",
+        "L11 Companion Part 1 §2",
+        "Slides 2–6"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "J(w) = ½w₁² + 5w₂², start w⁽⁰⁾ = [1, 1], step size α = 0.1.\n(a) Take two plain gradient-descent steps and give J after each.\n(b) Explain why no single α suits both weights (slides 4–6).\n\n(Saurabh sir's `Lecture_11_Companion_Part1.pdf`, §1–2, p. 1–5)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The baseline every optimizer in Lecture 11 is compared against, and the valley problem of slides 4–6."
+        },
+        {
+          "label": "Plan",
+          "text": "Gradient, then w ← w − α∇J twice, entry by entry."
+        },
+        {
+          "label": "Notation",
+          "text": "Sir writes the step size as α (η on the Lecture 9 boards)."
+        },
+        {
+          "label": "STEP 1 · Gradient",
+          "text": "∇J = [w₁, 10w₂]\nJ(1, 1) = ½ + 5 = 5.5"
+        },
+        {
+          "label": "STEP 2 · Step 1",
+          "text": "∇J([1, 1]) = [1, 10]\nα∇J = [0.1, 1]\nw⁽¹⁾ = [1, 1] − [0.1, 1] = **[0.9, 0]**\nJ = ½(0.81) + 0 = **0.405**"
+        },
+        {
+          "label": "STEP 3 · Step 2",
+          "text": "∇J([0.9, 0]) = [0.9, 0]\nα∇J = [0.09, 0]\nw⁽²⁾ = **[0.81, 0]**\nJ = ½(0.6561) = **0.3281**"
+        },
+        {
+          "label": "STEP 4 · (b) Why one α fails",
+          "text": "Steep w₂ (slope 10w₂): α = 0.1 lands it on 0 in one step; any larger α overshoots and bounces (slide 5).\nGentle w₁ (slope w₁): it only shrinks by a factor 0.9 per step, a crawl.\nRaise α ⇒ w₂ bounces. Lower α ⇒ w₁ crawls even more. Slide 6: use different learning rates per parameter, or remember past steps."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "w⁽¹⁾ = [0.9, 0], J = 0.405; w⁽²⁾ = [0.81, 0], J = 0.3281. One shared α cannot suit a steep and a gentle direction."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting the factor 10 in ∂J/∂w₂ = 10w₂ (from 5w₂²)."
+        }
+      ],
+      "answer": "[0.9, 0] (J = 0.405), then [0.81, 0] (J = 0.3281). The steep weight wants a small α, the gentle one a large α.",
+      "priority": "must",
+      "priorityWhy": "The baseline for every momentum/adaptive comparison question"
+    },
+    {
+      "title": "Lagrangian · Sourabh Companion Part 2 §1–2: one wall, standard form, and why no strict <",
+      "tags": [
+        "Sourabh sir",
+        "L11 Companion Part 2 §1–2",
+        "Slides 19–20"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) Minimise f(x) = x² subject to x ≥ 2. Where is the answer, and is f′ = 0 there?\n(b) Write in standard form (min f subject to e = 0, gᵢ ≤ 0): minimise x² + y² subject to x + y = 1, x ≥ 0, y ≥ 0.\n(c) Why does standard form never use a strict < ? Use min x subject to x > 2.\n\n(Saurabh sir's `Lecture_11_Companion_Part2.pdf`, §1–2, p. 1–4)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Why constraints need a new test, and the two moves that put any problem in standard form."
+        },
+        {
+          "label": "Plan",
+          "text": "(a) by eye. (b) flip each ≥ by multiplying by −1, move everything left. (c) look for a smallest allowed value."
+        },
+        {
+          "label": "STEP 1 · (a) The wall",
+          "text": "The bowl's bottom x = 0 is banned. Slide as close as allowed: **x = 2, f = 4**.\nf′(2) = 4 ≠ 0: the answer sits on the edge, so 'set the derivative to zero' fails. That is why KKT is needed."
+        },
+        {
+          "label": "STEP 2 · (b) Objective",
+          "text": "f(x, y) = x² + y²"
+        },
+        {
+          "label": "STEP 3 · (b) Equality (the path)",
+          "text": "x + y = 1 ⇒ **e(x, y) = x + y − 1 = 0**"
+        },
+        {
+          "label": "STEP 4 · (b) Inequalities (fences)",
+          "text": "x ≥ 0 ⇒ **g₁ = −x ≤ 0**\ny ≥ 0 ⇒ **g₂ = −y ≤ 0**\nOne path, m = 2 fences."
+        },
+        {
+          "label": "STEP 5 · (c) Strict <",
+          "text": "min x subject to x > 2: 2.1 is beaten by 2.01, which is beaten by 2.001, … The values approach 2 but 2 is banned, so **there is no minimum**. With x ≥ 2 the answer x = 2 exists."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) x = 2, f = 4, f′ = 4 ≠ 0. (b) e = x + y − 1 = 0, g₁ = −x ≤ 0, g₂ = −y ≤ 0. (c) A strict inequality can leave no smallest value."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Writing g₁ = x for x ≥ 0. It is g₁ = −x, so ∇g₁ = (−1, 0); the wrong sign flips μ and breaks the solve."
+        }
+      ],
+      "answer": "(a) x = 2, f = 4, with f′(2) = 4 ≠ 0. (b) e = x + y − 1, g₁ = −x, g₂ = −y. (c) Strict < can leave no minimum.",
+      "priority": "must",
+      "priorityWhy": "Standard form is step 1 of every Lagrangian/KKT question (2–3 marks each paper)"
+    },
+    {
+      "title": "Lagrangian · Sourabh Companion Part 2 §9: x² + 2y² on x + y = 1 with x, y ≥ 0, all four KKT cases",
+      "tags": [
+        "Sourabh sir",
+        "L11 Companion Part 2 §9",
+        "KKT"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise f(x, y) = x² + 2y² subject to x + y = 1, x ≥ 0, y ≥ 0. Write the Lagrangian, the KKT conditions, test all four complementary-slackness cases, and give the minimiser, the multipliers and f*.\n\n(Saurabh sir's `Lecture_11_Companion_Part2.pdf`, §9, p. 20–22)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The full KKT run with one equality and two inequalities: 2² = 4 cases, rejecting by signs."
+        },
+        {
+          "label": "Plan",
+          "text": "Standard form → L → stationarity → use the path to remove y → complementary slackness cases → check signs."
+        },
+        {
+          "label": "Notation",
+          "text": "λ for the equality (free sign), μ₁, μ₂ for the fences (μ ≥ 0), as in sir's companion."
+        },
+        {
+          "label": "STEP 1 · Standard form",
+          "text": "e = x + y − 1 = 0\ng₁ = −x ≤ 0, g₂ = −y ≤ 0 ⇒ m = 2, 4 cases"
+        },
+        {
+          "label": "STEP 2 · Lagrangian",
+          "text": "L = x² + 2y² + λ(x + y − 1) − μ₁x − μ₂y"
+        },
+        {
+          "label": "STEP 3 · Stationarity",
+          "text": "∂L/∂x = 2x + λ − μ₁ = 0 ⇒ μ₁ = 2x + λ   (E1)\n∂L/∂y = 4y + λ − μ₂ = 0 ⇒ μ₂ = 4y + λ   (E2)"
+        },
+        {
+          "label": "STEP 4 · Path",
+          "text": "y = 1 − x   (E3)\n(E2) becomes μ₂ = 4 − 4x + λ   (E4)"
+        },
+        {
+          "label": "STEP 5 · Complementary slackness",
+          "text": "μ₁x = 0 and μ₂y = 0\nCases: (μ₁ = 0, μ₂ = 0), (μ₁ = 0, y = 0), (x = 0, μ₂ = 0), (x = 0, y = 0)"
+        },
+        {
+          "label": "STEP 6 · Case 1: μ₁ = μ₂ = 0",
+          "text": "(E1): λ = −2x. (E4): λ = 4x − 4.\n−2x = 4x − 4 ⇒ x = 2/3, y = 1/3, λ = −4/3\nx, y ≥ 0 ✓, μ's = 0 ✓, path ✓ ⇒ **survives**, f = 4/9 + 2/9 = 2/3"
+        },
+        {
+          "label": "STEP 7 · Case 2: μ₁ = 0, y = 0",
+          "text": "y = 0 ⇒ x = 1. (E1): λ = −2. (E4): μ₂ = 4 − 4 − 2 = −2 < 0 ⇒ **rejected**"
+        },
+        {
+          "label": "STEP 8 · Case 3: x = 0, μ₂ = 0",
+          "text": "x = 0 ⇒ y = 1. (E2): λ = −4. (E1): μ₁ = 0 − 4 = −4 < 0 ⇒ **rejected**"
+        },
+        {
+          "label": "STEP 9 · Case 4: x = y = 0",
+          "text": "x + y = 0 ≠ 1 ⇒ **rejected** (path fails)"
+        },
+        {
+          "label": "STEP 10 · Global?",
+          "text": "f is a convex bowl and every constraint is linear ⇒ the one KKT point is the global minimum."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "x* = 2/3, y* = 1/3, λ* = −4/3, μ₁* = μ₂* = 0, f* = 2/3."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forcing λ ≥ 0 (it is free; λ* = −4/3 is fine). Testing only the all-zero case and stopping without saying why the others fail."
+        }
+      ],
+      "answer": "x* = 2/3, y* = 1/3, λ* = −4/3, μ₁* = μ₂* = 0, f* = 2/3. Cases 2 and 3 fail on μ < 0, case 4 on the path.",
+      "priority": "must",
+      "priorityWhy": "The case method that 2024 makeup Q1A (10 marks) and sir's P38 use"
+    },
+    {
+      "title": "Lagrangian · Sourabh Companion Part 2 §10: maximise xy subject to x + y = 6",
+      "tags": [
+        "Sourabh sir",
+        "L11 Companion Part 2 §10",
+        "Slide 25"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Maximise f(x, y) = xy subject to x + y = 6 with a Lagrange multiplier. Then redo it with ∇f = −λ∇e and show only the sign of λ changes.\n\n(Saurabh sir's `Lecture_11_Companion_Part2.pdf`, §10, p. 23)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "With only an equality, KKT is ∇f ∥ ∇e plus the constraint; λ is free in sign."
+        },
+        {
+          "label": "Plan",
+          "text": "Set ∇f = λ∇e, solve, use the path. Then flip the sign convention."
+        },
+        {
+          "label": "STEP 1 · Set up",
+          "text": "e = x + y − 6 = 0\n∇f = (y, x), ∇e = (1, 1)"
+        },
+        {
+          "label": "STEP 2 · Parallel gradients",
+          "text": "(y, x) = λ(1, 1) ⇒ y = λ, x = λ"
+        },
+        {
+          "label": "STEP 3 · Use the path",
+          "text": "2λ = 6 ⇒ λ = 3 ⇒ **x = y = 3**"
+        },
+        {
+          "label": "STEP 4 · Value",
+          "text": "f = 3 × 3 = **9**"
+        },
+        {
+          "label": "STEP 5 · Flip the sign",
+          "text": "∇f = −λ∇e ⇒ y = −λ, x = −λ ⇒ −2λ = 6 ⇒ λ = −3 ⇒ x = y = 3, f = 9. Same point, opposite λ."
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* on the line y = 6 − x, f = 6x − x² has f′ = 6 − 2x = 0 at x = 3, f″ = −2 < 0: a maximum."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(3, 3), f = 9; λ = 3 (or −3 with the other sign convention)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Calling λ = −3 wrong. Equality multipliers have no sign rule (slide 25)."
+        }
+      ],
+      "answer": "x = y = 3, f_{max} = 9, λ = 3 (−3 if written ∇f = −λ∇e).",
+      "priority": "must",
+      "priorityWhy": "Two-minute equality-constraint question; 2022 regular Q3c and 2024 makeup Q(B) are this type"
+    },
+    {
+      "title": "Dual · Sourabh Companion Part 2 §11: build the dual of min (x − 3)² subject to x ≤ 1",
+      "tags": [
+        "Sourabh sir",
+        "L11 Companion Part 2 §11",
+        "Slides 21–24"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise (x − 3)² subject to x ≤ 1.\n(a) Solve the primal by eye: x*, p*.\n(b) Write the Lagrangian and the dual function d(μ).\n(c) Maximise d over μ ≥ 0; compare d* with p*, recover x*, and check complementary slackness.\n\n(Saurabh sir's `Lecture_11_Companion_Part2.pdf`, §11, p. 25–27)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Slide 21's D(λ) = minₓ L, slides 22–24's weak duality, and strong duality for a convex problem."
+        },
+        {
+          "label": "Plan",
+          "text": "Inner min over x with μ fixed, substitute back, then maximise the concave d(μ)."
+        },
+        {
+          "label": "Notation",
+          "text": "Sir uses μ for the inequality multiplier; slide 21 calls it λ."
+        },
+        {
+          "label": "STEP 1 · (a) Primal",
+          "text": "g(x) = x − 1 ≤ 0. The bowl's bottom x = 3 is banned, so slide to the fence: **x* = 1, p* = (1 − 3)² = 4**"
+        },
+        {
+          "label": "STEP 2 · (b) Lagrangian",
+          "text": "L(x, μ) = (x − 3)² + μ(x − 1), μ ≥ 0"
+        },
+        {
+          "label": "STEP 3 · (b) Inner minimum",
+          "text": "∂L/∂x = 2(x − 3) + μ = 0 ⇒ x = 3 − μ/2\n∂²L/∂x² = 2 > 0: a minimum"
+        },
+        {
+          "label": "STEP 4 · (b) Dual function",
+          "text": "d(μ) = (−μ/2)² + μ(2 − μ/2)\n= μ²/4 + 2μ − μ²/2\n= **2μ − μ²/4**   (concave: an upside-down parabola)"
+        },
+        {
+          "label": "STEP 5 · (c) Maximise",
+          "text": "d′(μ) = 2 − μ/2 = 0 ⇒ **μ* = 4** (≥ 0 ✓)\nd* = 8 − 16/4 = **4**"
+        },
+        {
+          "label": "STEP 6 · (c) Compare",
+          "text": "p* = d* = 4: zero gap, **strong duality**."
+        },
+        {
+          "label": "STEP 7 · (c) Recover and check",
+          "text": "x* = 3 − 4/2 = 1 ✓\nμ*·g(x*) = 4 × 0 = 0 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "x* = 1, p* = 4; d(μ) = 2μ − μ²/4; μ* = 4, d* = 4; strong duality."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Assuming an active constraint has μ = 0. Here the fence is active and μ* = 4 > 0; μ = 0 is forced only when g < 0."
+        }
+      ],
+      "answer": "x* = 1, p* = 4. d(μ) = 2μ − μ²/4, μ* = 4, d* = 4 = p*; x* = 3 − μ*/2 = 1.",
+      "priority": "must",
+      "priorityWhy": "Building a dual is asked in Sep 2025 Q3b(ii) and Feb 2026 Q3c"
+    },
+    {
+      "title": "Lagrangian · Sourabh Companion Part 2 §12 Part A: min x² + y² with x + y = 4 and x ≥ 3, by KKT",
+      "tags": [
+        "Sourabh sir",
+        "L11 Companion Part 2 §12",
+        "KKT"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise f(x, y) = x² + y² subject to x + y = 4 and x ≥ 3. Solve with all five KKT conditions, and estimate how f* changes if the fence moves to x ≥ 2.9.\n\n(Saurabh sir's `Lecture_11_Companion_Part2.pdf`, §12 Part A, p. 28–31)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "KKT with one path and one fence that really bites, plus μ as a shadow price."
+        },
+        {
+          "label": "Plan",
+          "text": "Standard form, L, stationarity, then 2¹ = 2 cases."
+        },
+        {
+          "label": "STEP 1 · Standard form",
+          "text": "e = x + y − 4 = 0\nx ≥ 3 ⇒ g = 3 − x ≤ 0 (m = 1, 2 cases)"
+        },
+        {
+          "label": "STEP 2 · Lagrangian",
+          "text": "L = x² + y² + λ(x + y − 4) + μ(3 − x), μ ≥ 0"
+        },
+        {
+          "label": "STEP 3 · Stationarity",
+          "text": "∂L/∂x = 2x + λ − μ = 0   (S1)\n∂L/∂y = 2y + λ = 0 ⇒ λ = −2y   (S2)"
+        },
+        {
+          "label": "STEP 4 · Case 1: μ = 0",
+          "text": "(S1): λ = −2x; with (S2): x = y. Path: x = y = 2.\nFence: g = 3 − 2 = 1 > 0 ⇒ x ≥ 3 broken ⇒ **rejected**"
+        },
+        {
+          "label": "STEP 5 · Case 2: g = 0",
+          "text": "x = 3 ⇒ y = 1. (S2): λ = −2. (S1): μ = 2(3) − 2 = 4"
+        },
+        {
+          "label": "STEP 6 · Check Case 2",
+          "text": "Path 3 + 1 = 4 ✓. Fence g = 0 ✓. μ = 4 ≥ 0 ✓. μg = 0 ✓. ⇒ **survives**"
+        },
+        {
+          "label": "STEP 7 · Answer",
+          "text": "x* = 3, y* = 1, λ* = −2, μ* = 4, **p* = 9 + 1 = 10**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* shadow price. Fence x ≥ 2.9 ⇒ new point (2.9, 1.1), f = 8.41 + 1.21 = 9.62, a drop of 0.38 ≈ μ*·0.1 = 0.4."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(3, 1), λ* = −2, μ* = 4, f* = 10."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Keeping Case 1's (2, 2): it has a smaller f but breaks the fence."
+        }
+      ],
+      "answer": "x* = 3, y* = 1, λ* = −2, μ* = 4, f* = 10 (Case 1 (2, 2) breaks x ≥ 3).",
+      "priority": "must",
+      "priorityWhy": "Sir's end-to-end problem; the same shape as 2024 makeup Q1A"
+    },
+    {
+      "title": "Dual · Sourabh Companion Part 2 §12 Part B: the same problem through its dual d(λ, μ)",
+      "tags": [
+        "Sourabh sir",
+        "L11 Companion Part 2 §12",
+        "Slides 21–25"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "For min x² + y² subject to x + y = 4, x ≥ 3 (Lagrangian L = x² + y² + λ(x + y − 4) + μ(3 − x)):\n(a) Minimise L over x, y to get d(λ, μ).\n(b) Show d is concave.\n(c) Maximise d over λ free, μ ≥ 0; compare with p* = 10 and recover (x*, y*).\n\n(Saurabh sir's `Lecture_11_Companion_Part2.pdf`, §12 Part B, p. 29–31)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Building a two-variable dual (equality multiplier free, inequality μ ≥ 0) and strong duality."
+        },
+        {
+          "label": "Plan",
+          "text": "∂L/∂x = ∂L/∂y = 0, substitute in three groups, collect μ², λ², λμ terms, then maximise."
+        },
+        {
+          "label": "STEP 1 · (a) Inner minimum",
+          "text": "2x + λ − μ = 0 ⇒ x = (μ − λ)/2\n2y + λ = 0 ⇒ y = −λ/2"
+        },
+        {
+          "label": "STEP 2 · (a) Substitute: the squares",
+          "text": "x² + y² = (μ − λ)²/4 + λ²/4 = μ²/4 − λμ/2 + λ²/4 + λ²/4"
+        },
+        {
+          "label": "STEP 3 · (a) Substitute: the fines",
+          "text": "x + y − 4 = μ/2 − λ − 4 ⇒ λ(x + y − 4) = λμ/2 − λ² − 4λ\n3 − x = 3 − μ/2 + λ/2 ⇒ μ(3 − x) = 3μ − μ²/2 + λμ/2"
+        },
+        {
+          "label": "STEP 4 · (a) Collect",
+          "text": "μ²: 1/4 − 1/2 = −1/4\nλ²: 1/4 + 1/4 − 1 = −1/2\nλμ: −1/2 + 1/2 + 1/2 = +1/2\n**d(λ, μ) = −μ²/4 − λ²/2 + λμ/2 − 4λ + 3μ**"
+        },
+        {
+          "label": "STEP 5 · (b) Concave",
+          "text": "Hessian in (λ, μ) = [[−1, 1/2], [1/2, −1/2]]\ndet = 1/2 − 1/4 = 1/4 > 0, trace = −3/2 < 0 ⇒ both eigenvalues negative ⇒ concave"
+        },
+        {
+          "label": "STEP 6 · (c) Maximise",
+          "text": "∂d/∂λ = −λ + μ/2 − 4 = 0   (D1)\n∂d/∂μ = −μ/2 + λ/2 + 3 = 0 ⇒ μ = λ + 6   (D2)\n(D1): λ = (λ + 6)/2 − 4 ⇒ λ/2 = −1 ⇒ **λ* = −2, μ* = 4** (μ ≥ 0 ✓)"
+        },
+        {
+          "label": "STEP 7 · (c) Dual value",
+          "text": "d* = −16/4 − 4/2 + (−2)(4)/2 − 4(−2) + 3(4)\n= −4 − 2 − 4 + 8 + 12 = **10** = p*: strong duality"
+        },
+        {
+          "label": "STEP 8 · (c) Recover",
+          "text": "x* = (4 − (−2))/2 = 3, y* = −(−2)/2 = 1: the same (3, 1) as Part A"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "d = −μ²/4 − λ²/2 + λμ/2 − 4λ + 3μ; λ* = −2, μ* = 4, d* = 10 = p*; (x*, y*) = (3, 1)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Skipping the μ ≥ 0 check: if the peak had μ < 0, the best allowed μ would be on the edge μ = 0."
+        }
+      ],
+      "answer": "d(λ, μ) = −μ²/4 − λ²/2 + λμ/2 − 4λ + 3μ; peak λ* = −2, μ* = 4, d* = 10 = p*; recovers (3, 1).",
+      "priority": "must",
+      "priorityWhy": "Full dual construction with two multipliers; a 4–6 mark dual question"
+    },
+    {
+      "title": "Lagrangian · Sourabh Companion Part 2 §13: test yourself, eleven short questions",
+      "tags": [
+        "Sourabh sir",
+        "L11 Companion Part 2 §13",
+        "Theory"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Answer each in one or two lines:\n(a) Why does standard form ban a strict < ?\n(b) Convert x + 2y ≥ 5 to standard form.\n(c) A problem has three fences. How many complementary-slackness cases?\n(d) At the answer, are ∇f and ∇g equal?\n(e) Testing a case you find μ₂ = −3. What do you do?\n(f) You find λ = −4 for the equality. What do you do?\n(g) A fence is active at the answer. Must its μ be zero?\n(h) Where does the name 'complementary slackness' come from?\n(i) Primal value 12, dual value 12. What is that called?\n(j) A point passes all five KKT conditions. Is it the minimum?\n(k) Why can one point appear in two of the 2ᵐ cases?\n\n(Saurabh sir's `Lecture_11_Companion_Part2.pdf`, §13, p. 32)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Every sign rule and definition of the Lagrangian/KKT/duality part, as short theory answers."
+        },
+        {
+          "label": "STEP 1 · (a)",
+          "text": "The best point may sit on the boundary; a strict rule removes it and can leave no smallest value."
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "Multiply by −1: −x − 2y ≤ −5, so g = −x − 2y + 5 ≤ 0."
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "2³ = 8 (not 3² = 9)."
+        },
+        {
+          "label": "STEP 4 · (d)",
+          "text": "No, parallel: ∇f = −μ∇g. The lengths usually differ."
+        },
+        {
+          "label": "STEP 5 · (e)",
+          "text": "Reject the case: dual feasibility needs μᵢ ≥ 0."
+        },
+        {
+          "label": "STEP 6 · (f)",
+          "text": "Nothing: an equality multiplier is free in sign."
+        },
+        {
+          "label": "STEP 7 · (g)",
+          "text": "No. Active means g = 0, so μg = 0 for any μ; μ is usually positive there. μ = 0 is forced only when g < 0."
+        },
+        {
+          "label": "STEP 8 · (h)",
+          "text": "From the slack variable tᵢ: ∂L/∂tᵢ = 2μᵢtᵢ = 0; multiply by tᵢ and use tᵢ² = −gᵢ to get μᵢgᵢ = 0."
+        },
+        {
+          "label": "STEP 9 · (i)",
+          "text": "Strong duality (zero duality gap). In general only d* ≤ p* (weak duality)."
+        },
+        {
+          "label": "STEP 10 · (j)",
+          "text": "Only if the problem is convex; otherwise it is just a KKT point (could be a max or saddle), so check another way."
+        },
+        {
+          "label": "STEP 11 · (k)",
+          "text": "Degenerate point: μᵢ = 0 and gᵢ = 0 together satisfy both branches."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Mixing up the two sign rules: λ (equality) free, μ (inequality) ≥ 0. And m² instead of 2ᵐ cases."
+        }
+      ],
+      "answer": "Strict < can lose the boundary answer; g = −x − 2y + 5 ≤ 0; 2ᵐ cases; ∇f ∥ ∇g; reject μ < 0; λ free; active fence may have μ > 0; μg = 0 from slack; d* = p* is strong duality; KKT ⇒ min only if convex.",
+      "priority": "must",
+      "priorityWhy": "Short theory questions (1–2 marks) on the constrained-optimisation slides"
     }
   ],
   "families": [
@@ -5867,7 +7156,7 @@
         {
           "type": "formula",
           "text": "vₜ₊₁ = βvₜ − η∇f(wₜ),  wₜ₊₁ = wₜ + vₜ₊₁,  v₀ = 0",
-          "caption": "The update every question uses (board notation). The slides write it as xᵢ₊₁ = xᵢ − γ∇f(xᵢ) + β(xᵢ − xᵢ₋₁). Full 34-step derivation: [momentum board](#/sem1/aiml-zc416/ch11/lesson/3)."
+          "caption": "The update every question uses (board notation). The slides write it as xᵢ₊₁ = xᵢ − γ∇f(xᵢ) + β(xᵢ − xᵢ₋₁). Full 34-step derivation: [momentum board](#/sem1/aiml-zc416/ch11/lesson/4)."
         },
         {
           "type": "table",
@@ -5926,7 +7215,7 @@
               "**Explain in words**: overshoot, rising loss, β < 1",
               "Sep 2025 Q4 (conclusion)",
               "Companion §3",
-              "[answers on the board](#/sem1/aiml-zc416/ch11/lesson/3)"
+              "[answers on the board](#/sem1/aiml-zc416/ch11/lesson/4)"
             ]
           ]
         },
@@ -5975,7 +7264,7 @@
       "label": "AdaGrad · RMSProp · Adam",
       "icon": "√",
       "title": "Adaptive step sizes: AdaGrad, RMSProp, Adam",
-      "lead": "Not asked in an end-sem paper yet, but on the slides (`Lecture_11.pdf` p. 14–19) and in **9 of Saurabh sir's problems**. Learn the three slide formulas, the first-step facts and one worked example of each.",
+      "lead": "Not asked in an end-sem paper yet, but on the slides (`Lecture_11.pdf` s. 13–18) and in **9 of Saurabh sir's problems**. Learn the three slide formulas, the first-step facts and one worked example of each.",
       "problems": [
         "Adaptive ·"
       ],
@@ -5999,7 +7288,7 @@
           "groups": [
             {
               "label": "AdaGrad",
-              "ref": "`Lecture_11.pdf` p. 14",
+              "ref": "`Lecture_11.pdf` s. 13",
               "lines": [
                 [
                   "Aᵢ",
@@ -6015,7 +7304,7 @@
             },
             {
               "label": "RMSProp",
-              "ref": "p. 16",
+              "ref": "s. 15",
               "lines": [
                 [
                   "Aᵢ",
@@ -6031,7 +7320,7 @@
             },
             {
               "label": "Adam",
-              "ref": "p. 17–18",
+              "ref": "s. 16–17",
               "lines": [
                 [
                   "Aᵢ",
@@ -6066,13 +7355,13 @@
         {
           "type": "list",
           "items": [
-            "**ε = 10⁻⁸** is added to Aᵢ to avoid dividing by zero (ill-conditioning). Ignore it in hand calculations. (p. 14)",
-            "**AdaGrad's Aᵢ records size, not sign.** A gradient that flips +100, −100, +100 makes Aᵢ large, so the step is small; a steady 0.1 keeps Aᵢ small, so the step is comparatively large. The consistent direction is emphasised over the oscillating one. (p. 15)",
-            "**AdaGrad slows down over time:** Aᵢ only increases, so every step keeps shrinking. (p. 15)",
-            "**RMSProp fixes this** with an exponential average: a gradient from t steps ago is weighted by **ρᵗ**, so old gradients fade and Aᵢ does not keep growing. (p. 16)",
-            "**Adam = RMSProp + two changes:** (1) the gradient is replaced by the smoothed Fᵢ (this adds momentum); (2) the step size αₜ depends on the iteration t. (p. 18)",
-            "**Why αₜ:** Fᵢ and Aᵢ start at 0, which biases the early averages towards 0. αₜ corrects this. As t → ∞, ρᵗ → 0 and ρ_{f}ᵗ → 0, so αₜ → α. (p. 18)",
-            "**Defaults:** ρ_{f} = 0.9 and ρ = 0.999. (p. 18) Count t from **1** in Adam (at t = 0 the denominator 1 − ρ_{f}⁰ = 0)."
+            "**ε = 10⁻⁸** is added to Aᵢ to avoid dividing by zero (ill-conditioning). Ignore it in hand calculations. (s. 13)",
+            "**AdaGrad's Aᵢ records size, not sign.** A gradient that flips +100, −100, +100 makes Aᵢ large, so the step is small; a steady 0.1 keeps Aᵢ small, so the step is comparatively large. The consistent direction is emphasised over the oscillating one. (s. 14)",
+            "**AdaGrad slows down over time:** Aᵢ only increases, so every step keeps shrinking. (s. 14)",
+            "**RMSProp fixes this** with an exponential average: a gradient from t steps ago is weighted by **ρᵗ**, so old gradients fade and Aᵢ does not keep growing. (s. 15)",
+            "**Adam = RMSProp + two changes:** (1) the gradient is replaced by the smoothed Fᵢ (this adds momentum); (2) the step size αₜ depends on the iteration t. (s. 17)",
+            "**Why αₜ:** Fᵢ and Aᵢ start at 0, which biases the early averages towards 0. αₜ corrects this. As t → ∞, ρᵗ → 0 and ρ_{f}ᵗ → 0, so αₜ → α. (s. 17)",
+            "**Defaults:** ρ_{f} = 0.9 and ρ = 0.999. (s. 17) Count t from **1** in Adam (at t = 0 the denominator 1 − ρ_{f}⁰ = 0)."
           ]
         },
         {
@@ -6172,7 +7461,7 @@
                   "αₜ · {{ F // {{sqrt: A}} }}"
                 ]
               ],
-              "note": "The last line is the slide's Adam step (p. 17–18): the two corrections are folded into one number αₜ."
+              "note": "The last line is the slide's Adam step (s. 16–17): the two corrections are folded into one number αₜ."
             }
           ]
         },
@@ -6499,7 +7788,7 @@
           "groups": [
             {
               "label": "Convex set",
-              "ref": "`Lecture_11.pdf` p. 28",
+              "ref": "`Lecture_11.pdf` s. 27",
               "lines": [
                 [
                   "θx + (1 − θ)y",
@@ -6511,7 +7800,7 @@
             },
             {
               "label": "Convex function",
-              "ref": "p. 28",
+              "ref": "s. 27",
               "lines": [
                 [
                   "f(θx + (1 − θ)y)",
@@ -6523,7 +7812,7 @@
             },
             {
               "label": "Gradient test (first-order)",
-              "ref": "p. 28",
+              "ref": "s. 27",
               "lines": [
                 [
                   "f(y)",
@@ -6753,7 +8042,7 @@
         "Undefined for LPs"
       ],
       "answer": 1,
-      "explain": "It is a pointwise minimum of affine functions of λ (slide p. 34).",
+      "explain": "It is a pointwise minimum of affine functions of λ (s. 33).",
       "set": "Concepts"
     },
     {
@@ -6944,61 +8233,61 @@
     {
       "name": "Momentum (answer keys)",
       "formula": "v ← βv − η∇f,  w ← w + v",
-      "note": "Slides p. 10: xᵢ₊₁ = xᵢ − γ∇f + β(xᵢ − xᵢ₋₁)"
+      "note": "Slides s. 9: xᵢ₊₁ = xᵢ − γ∇f + β(xᵢ − xᵢ₋₁)"
     },
     {
       "name": "AdaGrad",
       "formula": "A ← A + (∇f)²,  w ← w − η∇f/√A",
-      "note": "p. 14 (the slides write α for η)"
+      "note": "s. 13 (the slides write α for η)"
     },
     {
       "name": "RMSProp",
       "formula": "A ← ρA + (1 − ρ)(∇f)²,  w ← w − η∇f/√A",
-      "note": "p. 16"
+      "note": "s. 15"
     },
     {
       "name": "Adam",
       "formula": "F ← ρ_{f}F + (1 − ρ_{f})∇f,  w ← w − ηₜF/√A,  ηₜ = η√(1 − ρᵗ)/(1 − ρ_{f}ᵗ)",
-      "note": "p. 17–18 (Sourabh sir: m, v, β₁, β₂)"
+      "note": "s. 16–17 (Sourabh sir: m, v, β₁, β₂)"
     },
     {
       "name": "Lagrangian",
       "formula": "L = f + Σλᵢgᵢ + Σμⱼhⱼ,  gᵢ ≤ 0,  hⱼ = 0,  λᵢ ≥ 0,  μⱼ any sign",
-      "note": "p. 20–21"
+      "note": "s. 19–20"
     },
     {
       "name": "Dual",
       "formula": "D(λ) = minₓ L;  max D(λ) s.t. λ ≥ 0",
-      "note": "p. 22"
+      "note": "s. 21"
     },
     {
       "name": "Weak duality",
       "formula": "maxλ minₓ L ≤ minₓ maxλ L",
-      "note": "p. 22–25"
+      "note": "s. 21–24"
     },
     {
       "name": "LP dual",
       "formula": "min cᵀx s.t. Ax ≤ b  ⇒  max −bᵀλ s.t. c + Aᵀλ = 0, λ ≥ 0",
-      "note": "p. 29–31"
+      "note": "s. 28–30"
     },
     {
       "name": "QP dual",
       "formula": "D(λ) = −½(c + Aᵀλ)ᵀQ⁻¹(c + Aᵀλ) − bᵀλ",
-      "note": "p. 32–33"
+      "note": "s. 31–32"
     },
     {
       "name": "Convex function",
       "formula": "f(θx + (1 − θ)y) ≤ θf(x) + (1 − θ)f(y)",
-      "note": "p. 28"
+      "note": "s. 27"
     }
   ],
   "readme": {
-    "summary": "**p. N** = PDF page number in your viewer; the slide footer shows **N − 1** (PDF p. 6 = \"5 / 34\"). **One notation everywhere:** η step size, β momentum, v velocity, λ / μ multipliers; past-paper and Sourabh sir's solutions keep their own symbols, with a **Notation** line that maps them to these. **Start with Prof. Saurabh's class recording of 24 Oct 2026 for the intuition.**",
+    "summary": "**s. N** = the slide number printed in the footer (\"5 / 34\" is s. 5; your PDF viewer shows page 6). **One notation everywhere:** η step size, β momentum, v velocity, λ / μ multipliers; past-paper and Sourabh sir's solutions keep their own symbols, with a **Notation** line that maps them to these. **Start with Prof. Saurabh's class recording of 24 Oct 2026 for the intuition.**",
     "sections": [
       {
         "title": "Page numbers",
         "items": [
-          "**p. N** is the page number your PDF viewer shows for `Lecture_11.pdf`. The footer printed on the slide is one less: PDF p. 6 shows \"5 / 34\"."
+          "**s. N** is the slide number printed in the footer of `Lecture_11.pdf`. Your PDF viewer's page number is one more: s. 5 is viewer page 6."
         ]
       },
       {
@@ -7016,7 +8305,7 @@
           ],
           [
             "η",
-            "γ (slides p. 10), α (slides p. 9, 14–19; Sep 2025; 2023), (1 − γ) (Sep 2024)",
+            "γ (s. 9), α (s. 8, 13–18; Sep 2025; 2023), (1 − γ) (Sep 2024)",
             "step size / learning rate"
           ],
           [

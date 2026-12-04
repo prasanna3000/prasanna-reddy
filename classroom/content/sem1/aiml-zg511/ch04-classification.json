@@ -9,7 +9,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "f : Rᵈ → {1, 2, …, K}"
+          "text": "f : Rᵈ → {1, 2, …, K}",
+          "caption": "📄 M4 slides 4, 8"
         },
         {
           "type": "table",
@@ -53,7 +54,7 @@
         {
           "type": "formula",
           "text": "z = wᵀx = w₀ + w₁x₁ + … + w_d x_d          ŷ = σ(z) = 1 / (1 + e⁻ᶻ)",
-          "caption": "z is called the logit (pre-activation)"
+          "caption": "📄 M4 slides 13, 18–19 · z is called the logit (pre-activation)"
         },
         {
           "type": "table",
@@ -91,7 +92,7 @@
         {
           "type": "formula",
           "text": "predict 1 if ŷ ≥ 0.5  ⇔  wᵀx ≥ 0;   predict 0 otherwise",
-          "caption": "the decision boundary wᵀx = 0 is a hyperplane"
+          "caption": "📄 M4 slide 20 · the decision boundary wᵀx = 0 is a hyperplane"
         },
         {
           "type": "p",
@@ -115,7 +116,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "ℓ = −[ y log ŷ + (1 − y) log(1 − ŷ) ]          J(w) = (1/N) Σ ℓ⁽ⁱ⁾"
+          "text": "ℓ(w; x⁽ⁱ⁾, y⁽ⁱ⁾) = −[ y⁽ⁱ⁾ log ŷ⁽ⁱ⁾ + (1 − y⁽ⁱ⁾) log(1 − ŷ⁽ⁱ⁾) ]\nJ(w) = −(1/N) Σᵢ [ y⁽ⁱ⁾ log ŷ⁽ⁱ⁾ + (1 − y⁽ⁱ⁾) log(1 − ŷ⁽ⁱ⁾) ]",
+          "caption": "📄 M4 slide 21 (eq. 7), slide 22 (eq. 8)"
         },
         {
           "type": "list",
@@ -146,8 +148,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "∇ℓ = (ŷ⁽ⁱ⁾ − y⁽ⁱ⁾) x⁽ⁱ⁾          w ← w − η (ŷ − y) x",
-          "caption": "the same form as the regression gradient: error × input"
+          "text": "∇_w ℓ(w; x⁽ⁱ⁾, y⁽ⁱ⁾) = (ŷ⁽ⁱ⁾ − y⁽ⁱ⁾) x⁽ⁱ⁾      w⁽ᵗ⁺¹⁾ = w⁽ᵗ⁾ − η ∇ℓ(w⁽ᵗ⁾; x⁽ⁱ⁾, y⁽ⁱ⁾)",
+          "caption": "📄 M4 slide 26 (eq. 10), slide 25 · the same form as the regression gradient: error × input"
         },
         {
           "type": "steps",
@@ -249,7 +251,8 @@
         },
         {
           "type": "formula",
-          "text": "Accuracy = (TP + TN)/(TP + TN + FP + FN)    Precision = TP/(TP + FP)    Recall = TP/(TP + FN)    F1 = 2PR/(P + R)"
+          "text": "Accuracy = (TP + TN)/(TP + TN + FP + FN)    Precision = TP/(TP + FP)    Recall = TP/(TP + FN)    F1 = 2PR/(P + R)",
+          "caption": "📄 M4 slides 39–41"
         },
         {
           "type": "table",
@@ -292,7 +295,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "z = Wᵀx  (W is (d+1) × K, one column per class)        ŷₖ = e^{zₖ} / Σⱼ e^{zⱼ}"
+          "text": "z = Wᵀx  (W is (d+1) × K, one column per class)        ŷₖ = e^{zₖ} / Σⱼ e^{zⱼ}",
+          "caption": "📄 M4 slides 54–57"
         },
         {
           "type": "list",
@@ -344,7 +348,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "ℓ = −Σₖ yₖ log ŷₖ = −log ŷ_true          J(W) = −(1/N) Σᵢ Σₖ yₖ⁽ⁱ⁾ log ŷₖ⁽ⁱ⁾"
+          "text": "ℓ = −Σₖ yₖ log ŷₖ = −log ŷ_true          J(W) = −(1/N) Σᵢ Σₖ yₖ⁽ⁱ⁾ log ŷₖ⁽ⁱ⁾",
+          "caption": "📄 M4 slides 61–62"
         },
         {
           "type": "table",
@@ -377,7 +382,8 @@
         },
         {
           "type": "formula",
-          "text": "∂ℓ/∂z = ŷ − y          ∇_W J_B = (1/B) X_Bᵀ (Ŷ_B − Y_B)"
+          "text": "∇_W J_B = (1/B) X_Bᵀ (Ŷ_B − Y_B)",
+          "caption": "📄 M4 slide 68 (eq. 25) · per example this is (ŷ − y) times the input, as on M5 slide 32"
         },
         {
           "type": "trap",
@@ -392,7 +398,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "iterations per epoch = ⌈N / B⌉          W ← W − (η/B) X_Bᵀ(Ŷ_B − Y_B)"
+          "text": "iterations per epoch = ⌈N / B⌉          W ← W − (η/B) X_Bᵀ(Ŷ_B − Y_B)",
+          "caption": "📄 M4 slides 67, 69"
         },
         {
           "type": "p",
@@ -453,7 +460,8 @@
         },
         {
           "type": "formula",
-          "text": "Precisionₖ = TPₖ/(TPₖ + FPₖ)   Recallₖ = TPₖ/(TPₖ + FNₖ)   (one class vs the rest)"
+          "text": "Precisionₖ = TPₖ/(TPₖ + FPₖ)   Recallₖ = TPₖ/(TPₖ + FNₖ)   (one class vs the rest)",
+          "caption": "📄 M4 slides 84–86"
         },
         {
           "type": "table",
@@ -1003,44 +1011,53 @@
   "formulas": [
     {
       "name": "Sigmoid neuron",
-      "formula": "ŷ = σ(wᵀx) = 1/(1 + e^{−wᵀx}),  σ′ = σ(1 − σ)"
+      "formula": "ŷ = σ(wᵀx) = 1/(1 + e^{−wᵀx}),  σ′ = σ(1 − σ)",
+      "note": "📄 M4 slides 13, 19"
     },
     {
       "name": "Decision rule",
-      "formula": "ŷ ≥ 0.5 ⇔ wᵀx ≥ 0"
+      "formula": "ŷ ≥ 0.5 ⇔ wᵀx ≥ 0",
+      "note": "📄 M4 slide 20 (eqs. 5–6)"
     },
     {
       "name": "Binary cross-entropy",
-      "formula": "−[y log ŷ + (1 − y) log(1 − ŷ)]"
+      "formula": "−[y log ŷ + (1 − y) log(1 − ŷ)]",
+      "note": "📄 M4 slide 21 (eq. 7)"
     },
     {
       "name": "SGD step",
-      "formula": "w ← w − η(ŷ − y)x"
+      "formula": "w ← w − η(ŷ − y)x",
+      "note": "📄 M4 slides 25–26 (eq. 10)"
     },
     {
       "name": "Softmax",
       "formula": "ŷₖ = e^{zₖ} / Σⱼ e^{zⱼ}",
-      "note": "stable: subtract max z"
+      "note": "📄 M4 slide 57 (eqs. 17–18) · subtracting the max: 📄 M5 Numerical slide 58 · stable: subtract max z"
     },
     {
       "name": "Categorical CE",
-      "formula": "−Σₖ yₖ log ŷₖ"
+      "formula": "−Σₖ yₖ log ŷₖ",
+      "note": "📄 M4 slides 61–62"
     },
     {
       "name": "Softmax + CE gradient",
-      "formula": "∂ℓ/∂z = ŷ − y;   ∇_W = (1/B) X_Bᵀ(Ŷ − Y)"
+      "formula": "∇_W J_B = (1/B) X_Bᵀ(Ŷ_B − Y_B)",
+      "note": "📄 M4 slide 68 (eq. 25) · per example the logit gradient is ŷ − y (📄 M5 slide 32)"
     },
     {
       "name": "Metrics",
-      "formula": "Acc = (TP+TN)/all · P = TP/(TP+FP) · R = TP/(TP+FN) · F1 = 2PR/(P+R)"
+      "formula": "Acc = (TP+TN)/all · P = TP/(TP+FP) · R = TP/(TP+FN) · F1 = 2PR/(P+R)",
+      "note": "📄 M4 slides 40–41 (eqs. 11–14)"
     },
     {
       "name": "Mini-batch",
-      "formula": "iterations/epoch = ⌈N/B⌉"
+      "formula": "iterations/epoch = ⌈N/B⌉",
+      "note": "📄 M4 slide 67"
     },
     {
       "name": "Parameters",
-      "formula": "(d + 1) × K"
+      "formula": "(d + 1) × K",
+      "note": "📄 M4 slide 54"
     }
   ]
 }

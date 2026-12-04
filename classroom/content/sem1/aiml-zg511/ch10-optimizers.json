@@ -4,16 +4,99 @@
   "subtitle": "Module 10 · T1 Chapter 12 · GD variants, momentum, Nesterov, AdaGrad, RMSprop, Adam/AdamW, schedules, clipping and tuning",
   "lesson": [
     {
+      "title": "The chapter in one picture",
+      "lead": "Start here: the big idea first, the details later.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "In one line",
+          "color": "green",
+          "text": "Training is like walking down a foggy hill to the lowest point. Optimizers decide how big each step is and which way to go. Regularization stops the network from memorising the homework so it also does well on the exam."
+        },
+        {
+          "type": "tree",
+          "root": {
+            "label": "⛰️ Optimization & Regularization: get down the hill, don't memorise",
+            "note": "M10 + M11",
+            "children": [
+              {
+                "label": "🚶 Gradient descent",
+                "note": "Step downhill: w ← w − η·g. Batch, SGD, mini-batch (M10 slides 10–14)"
+              },
+              {
+                "label": "🎳 Momentum",
+                "note": "Roll like a ball: remember past steps (slides 17–21)"
+              },
+              {
+                "label": "🎛️ Adaptive steps",
+                "note": "AdaGrad, RMSprop: smaller steps where it's steep (slides 25–29)"
+              },
+              {
+                "label": "⭐ Adam = momentum + RMSprop",
+                "note": "With bias correction; AdamW adds weight decay (slides 31–37)"
+              },
+              {
+                "label": "📉 LR schedules and clipping",
+                "note": "Step, exponential, cosine, warmup; clip huge gradients (slides 39–46)"
+              },
+              {
+                "label": "🛡️ Regularization (M11)",
+                "note": "Stop memorising (watermarked pages 871–930)",
+                "children": [
+                  {
+                    "label": "L1 / L2 weight penalty",
+                    "note": "Keep weights small (M11 slide 24)"
+                  },
+                  {
+                    "label": "Dropout",
+                    "note": "Randomly switch neurons off while training (slides 27–29)"
+                  },
+                  {
+                    "label": "Batch Norm / Layer Norm",
+                    "note": "Keep numbers in a steady range (slides 30–38)"
+                  },
+                  {
+                    "label": "Early stopping",
+                    "note": "Stop when validation error rises (slides 39–40; M10 slides 50–51)"
+                  },
+                  {
+                    "label": "Data augmentation",
+                    "note": "Make more training pictures by flipping, rotating (slides 41–44)"
+                  }
+                ]
+              }
+            ],
+            "kind": "root"
+          },
+          "caption": "The whole chapter in one picture. Slide numbers are from your printed deck."
+        }
+      ]
+    },
+    {
       "title": "Why optimisation is hard",
       "lead": "No closed form exists for deep networks, so we iterate, and the landscape fights back.",
       "blocks": [
         {
           "type": "formula",
-          "text": "θ* = argmin L(θ)        θ ← θ − η∇L(θ)"
+          "text": "θ* = argmin L(θ)        θ ← θ − η∇L(θ)",
+          "caption": "📄 M10 slides 4–5"
         },
         {
           "type": "p",
-          "text": "One step on f(x, y) = x² + y² from (3, 4), η = 0.1: ∇f = (6, 8) → (2.4, 3.2); loss 25 → 16 (−36%)."
+          "text": "**Worked example: one gradient-descent step** (📄 M10 slide 5). Minimise f(x, y) = x² + y² (lowest point (0, 0)), start at (3, 4), η = 0.1."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Loss now:** f(3, 4) = 9 + 16 = **25**",
+            "**Gradient** (which way is uphill): ∂f/∂x = 2x = 6, ∂f/∂y = 2y = 8 → ∇f = **(6, 8)**",
+            "**Step downhill:** (x, y) ← (x, y) − η∇f = (3 − 0.1·6, 4 − 0.1·8) = **(2.4, 3.2)**",
+            "**Loss after:** 2.4² + 3.2² = 5.76 + 10.24 = **16**, down from 25 (36% less)"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Repeat the same step and it keeps getting closer to (0, 0). In the exam this is the one-line rule behind every optimizer question: compute the gradient, multiply by η, subtract."
         },
         {
           "type": "table",
@@ -64,6 +147,31 @@
               "⌈10,000/32⌉ = 313"
             ]
           ]
+        },
+        {
+          "type": "h",
+          "text": "Ravine: zig-zag and crawl"
+        },
+        {
+          "type": "p",
+          "text": "A long, narrow valley: **steep across** (w₂), **gentle along** (w₁). With one η, plain GD overshoots across the steep walls (**zig-zag**) and takes tiny steps along the floor (**crawl**). **Momentum** cancels the side-to-side pushes; **RMSprop/Adam** give each direction its own step size (📄 M10 slides 15, 18)."
+        },
+        {
+          "type": "p",
+          "text": "**Watch it:** press ▶ Play. The navy ball (plain GD) bounces across the valley and inches forward; the yellow ball (momentum) rolls down the middle. Switch β to **0.9** to see momentum overshoot (the EC-3 2026 question, Problem 1)."
+        },
+        {
+          "type": "widget",
+          "widget": "ravine-anim",
+          "config": {
+            "a": 1,
+            "b": 20,
+            "w": "4, 1",
+            "eta": 0.045,
+            "beta": 0.5,
+            "steps": 25,
+            "speed": 600
+          }
         }
       ]
     },
@@ -73,7 +181,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "∇L = (2w₁, 8w₂)      start (4, 2): L = 16 + 16 = 32,  g = (8, 16)"
+          "text": "∇L = (2w₁, 8w₂)      start (4, 2): L = 16 + 16 = 32,  g = (8, 16)",
+          "caption": "📄 M10 slide 12"
         },
         {
           "type": "table",
@@ -137,7 +246,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "vₜ = β vₜ₋₁ + gₜ          θₜ₊₁ = θₜ − η vₜ       (β ≈ 0.9: keep 90% of the old velocity)"
+          "text": "vₜ = β vₜ₋₁ + gₜ          θₜ₊₁ = θₜ − η vₜ       (β ≈ 0.9: keep 90% of the old velocity)",
+          "caption": "📄 M10 slide 19"
         },
         {
           "type": "table",
@@ -191,7 +301,7 @@
         {
           "type": "formula",
           "text": "Nesterov: vₜ = β vₜ₋₁ + ∇L(θₜ − β vₜ₋₁),  θₜ₊₁ = θₜ − η vₜ",
-          "caption": "look ahead first, then compute the gradient: more responsive, slightly faster"
+          "caption": "📄 M10 slide 21 · look ahead first, then compute the gradient: more responsive, slightly faster"
         }
       ]
     },
@@ -202,12 +312,12 @@
         {
           "type": "formula",
           "text": "AdaGrad:  sₜ = sₜ₋₁ + gₜ²,   θ ← θ − η gₜ / √(sₜ + ε)",
-          "caption": "s only grows, so the effective rate shrinks towards 0 and learning stops; good for sparse features"
+          "caption": "📄 M10 slide 25 · s only grows, so the effective rate shrinks towards 0 and learning stops; good for sparse features"
         },
         {
           "type": "formula",
           "text": "RMSprop:  sₜ = γ sₜ₋₁ + (1 − γ) gₜ²,   θ ← θ − η gₜ / √(sₜ + ε)",
-          "caption": "an exponential moving average, so the rate doesn't vanish; γ = 0.9, η = 0.001"
+          "caption": "📄 M10 slides 26–27 · an exponential moving average, so the rate doesn't vanish; γ = 0.9, η = 0.001"
         },
         {
           "type": "table",
@@ -262,7 +372,7 @@
         {
           "type": "formula",
           "text": "m = β₁m + (1 − β₁)g      v = β₂v + (1 − β₂)g²      m̂ = m/(1 − β₁ᵗ)      v̂ = v/(1 − β₂ᵗ)      θ ← θ − η m̂/(√v̂ + ε)",
-          "caption": "defaults β₁ = 0.9, β₂ = 0.999, η = 0.001, ε = 1e-8"
+          "caption": "📄 M10 slides 31–32 · defaults β₁ = 0.9, β₂ = 0.999, η = 0.001, ε = 1e-8"
         },
         {
           "type": "p",
@@ -305,7 +415,7 @@
         {
           "type": "formula",
           "text": "AdamW:  θ ← θ − η ( m̂/(√v̂ + ε) + λθ )",
-          "caption": "weight decay applied directly, decoupled from the adaptive scaling; λ = 0.01; usually generalises better than Adam + L2"
+          "caption": "📄 M10 slide 36 · weight decay applied directly, decoupled from the adaptive scaling; λ = 0.01; usually generalises better than Adam + L2"
         },
         {
           "type": "note",
@@ -361,7 +471,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "norm clipping: g ← g · τ/‖g‖ if ‖g‖ > τ   (τ ≈ 1–5; keeps the direction)        value clipping: gᵢ ← clip(gᵢ, −τ, τ)  (may change direction)"
+          "text": "norm clipping: g ← g · τ/‖g‖ if ‖g‖ > τ   (τ ≈ 1–5; keeps the direction)        value clipping: gᵢ ← clip(gᵢ, −τ, τ)  (may change direction)",
+          "caption": "📄 M10 slides 45–46"
         },
         {
           "type": "p",
@@ -529,6 +640,8 @@
     {
       "title": "Momentum velocity (EC-3 2026 Q6)",
       "tags": [
+        "📄 Past paper · EC-3 2026 Q6",
+        "📄 M10 slides 19–20",
         "past paper",
         "momentum"
       ],
@@ -564,11 +677,15 @@
           "text": "Lower β (e.g. 0.9 → effective 10×) and/or lower η; add LR decay or warmup; Nesterov momentum looks ahead and brakes earlier."
         }
       ],
-      "answer": "v₃ = 31.28 (deck form). Reduce β and η."
+      "answer": "v₃ = 31.28 (deck form). Reduce β and η.",
+      "priority": "must",
+      "priorityWhy": "Asked in the 2026 end-sem; Sham sir's concluding bank §3 is the same type"
     },
     {
       "title": "Three optimizers, one step each",
       "tags": [
+        "📘 Classroom",
+        "📄 M10 slides 12–13, 19, 27, 32",
         "toy problem"
       ],
       "problem": [
@@ -595,11 +712,15 @@
           "text": "m̂ = g, v̂ = g² → step = 0.05·sign(g) → w = (3.95, 1.95)"
         }
       ],
-      "answer": "(3.6, 1.2), (3.84, 1.84), (3.95, 1.95). Adaptive methods equalise the step across directions."
+      "answer": "(3.6, 1.2), (3.84, 1.84), (3.95, 1.95). Adaptive methods equalise the step across directions.",
+      "priority": "must",
+      "priorityWhy": "One step of SGD, momentum and Adam side by side: the core numerical"
     },
     {
       "title": "SGD on t = (2p + 3)² (EC-2 makeup 2023 Q4)",
       "tags": [
+        "📄 Past paper · EC-2 makeup 2023 Q4",
+        "📄 M10 slides 5, 10–11",
         "past paper",
         "gradient descent"
       ],
@@ -627,11 +748,15 @@
           "text": "−1.2 − 0.1(2.4) = −1.44"
         }
       ],
-      "answer": "−1.44 after 3 steps, heading to the minimum at p = −1.5 (where t = 0). Each step shrinks the gap by 1 − 0.1·8 = 0.2."
+      "answer": "−1.44 after 3 steps, heading to the minimum at p = −1.5 (where t = 0). Each step shrinks the gap by 1 − 0.1·8 = 0.2.",
+      "priority": "optional",
+      "priorityWhy": "Older past paper; the same GD step is in Problem 2"
     },
     {
       "title": "Learning-rate schedule values",
       "tags": [
+        "📘 Classroom",
+        "📄 M10 slides 40–43",
         "schedules"
       ],
       "problem": [
@@ -658,11 +783,15 @@
           "text": "0.1 × 2/5 = 0.04"
         }
       ],
-      "answer": "0.01, 0.0368, 0.0855 / 0.0505, 0.04."
+      "answer": "0.01, 0.0368, 0.0855 / 0.0505, 0.04.",
+      "priority": "must",
+      "priorityWhy": "Schedules appear in Saurabh sir P45 and Sham sir Q2.2"
     },
     {
       "title": "Gradient clipping",
       "tags": [
+        "📘 Classroom",
+        "📄 M10 slides 45–46",
         "clipping"
       ],
       "problem": [
@@ -681,7 +810,708 @@
           "text": "(clip(3), clip(4)) = (1, 1): the direction changes from 53° to 45°"
         }
       ],
-      "answer": "(0.6, 0.8) vs (1, 1)."
+      "answer": "(0.6, 0.8) vs (1, 1).",
+      "priority": "optional",
+      "priorityWhy": "Clipping is mostly asked as theory (Sham sir Q13.5 covers it)"
+    },
+    {
+      "title": "Saurabh sir · P41 · Reading optimiser and LR-schedule curves",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P41",
+        "📄 M10 slides 42, 53"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Graph-reading; the same type is Practice Paper Q7(a)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "HealthPulse trains a fraud detector with four optimisers (SGD, SGD+Momentum, RMSProp, Adam). Curves (training loss, 100 epochs), read from sir's figure (Solved Set page 48):"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Curve",
+            "Start",
+            "Shape",
+            "Loss at epoch 100"
+          ],
+          "rows": [
+            [
+              "S",
+              "2.8",
+              "slow, smooth straight-ish decline",
+              "≈ 1.1"
+            ],
+            [
+              "R",
+              "2.55",
+              "smooth, medium speed",
+              "≈ 0.4"
+            ],
+            [
+              "P",
+              "2.3",
+              "fast, noisy",
+              "≈ 0.2"
+            ],
+            [
+              "Q",
+              "2.1",
+              "fastest, lowest",
+              "≈ 0.08"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Three Adam schedules (validation accuracy, 50 epochs): **Z** jumps to ≈ 0.8 and stays noisy; **Y** climbs slowly to 0.81; **X** rises smoothly to 0.86, dips at epoch 30, then reaches 0.92."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Match P, Q, R, S to the optimisers.",
+            "(b) Match X, Y, Z to constant high LR, constant low LR, cosine annealing with warm restarts.",
+            "(c) At which epoch does the warm-restart schedule dip, and why?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Rule",
+          "text": "Speed: Adam ≳ RMSProp > Momentum > SGD; SGD slowest and highest."
+        },
+        {
+          "label": "(a)",
+          "text": "S = SGD, R = SGD + Momentum, P = RMSProp, Q = Adam"
+        },
+        {
+          "label": "(b)",
+          "text": "Z = constant high LR (fast but noisy), Y = constant low LR (slow), X = cosine annealing with warm restarts"
+        },
+        {
+          "label": "(c)",
+          "text": "≈ epoch 30: the LR is reset to its maximum, kicking the model out of its basin before it settles in a better one (📄 M10 slide 42)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Judging only the first few epochs; calling the restart dip divergence."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Speed order | Adam ≳ RMSProp > Momentum > SGD | 📄 M10 slide 53 |\n| Warm restarts | LR jumps back up | 📄 M10 slide 42 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "S SGD, R Momentum, P RMSProp, Q Adam; Z high, Y low, X restarts; dip at epoch 30."
+    },
+    {
+      "title": "Saurabh sir · P42 · Momentum vs plain gradient descent",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P42",
+        "📄 M10 slides 13, 19–20"
+      ],
+      "priority": "must",
+      "priorityWhy": "Momentum numerical in the slides' own form",
+      "problem": [
+        {
+          "type": "p",
+          "text": "L(w₁, w₂) = w₁² + 4w₂² from w = (4, 2), η = 0.1. Momentum: v ← βv + ∇L, w ← w − ηv, β = 0.9, v₀ = 0."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) 3 iterations of momentum (gradient, velocity, new w, loss before each step).",
+            "(b) 3 iterations of plain GD from the same start.",
+            "(c) Compare the losses after 3 iterations."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Gradient",
+          "text": "∇L = (2w₁, 8w₂) (📄 M10 slide 19 rule)"
+        },
+        {
+          "label": "(a) Momentum",
+          "text": "| It | w | L | ∇L | v | new w |\n| 0 | (4, 2) | 32 | (8, 16) | (8, 16) | (3.2, 0.4) |\n| 1 | (3.2, 0.4) | 10.88 | (6.4, 3.2) | (13.6, 17.6) | (1.84, −1.36) |\n| 2 | (1.84, −1.36) | 10.784 | (3.68, −10.88) | (15.92, 4.96) | (0.248, −1.856) |"
+        },
+        {
+          "label": "(b) Plain GD",
+          "text": "| It | w | ∇L | new w |\n| 0 | (4, 2) | (8, 16) | (3.2, 0.4) |\n| 1 | (3.2, 0.4) | (6.4, 3.2) | (2.56, 0.08) |\n| 2 | (2.56, 0.08) | (5.12, 0.64) | (2.048, 0.016) |"
+        },
+        {
+          "label": "(c)",
+          "text": "Momentum: L(0.248, −1.856) = **13.8404**; GD: L(2.048, 0.016) = **4.1953** → plain GD is lower here: momentum overshot in w₂."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using (1 − β)g (the EMA form) when the question gives v ← βv + g; resetting v each step."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Momentum | v ← βv + ∇L, w ← w − ηv | 📄 M10 slide 19: same form |\n| w₃ | (0.248, −1.856) | same |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "Momentum w₃ = (0.248, −1.856), L = 13.84; GD w₃ = (2.048, 0.016), L = 4.195; GD lower."
+    },
+    {
+      "title": "Saurabh sir · P43 · Two steps of Adam with bias correction",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P43",
+        "📄 M10 slides 31–34"
+      ],
+      "priority": "must",
+      "priorityWhy": "Adam numerical: Sham Q5.2 type",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Adam (η = 0.1, β₁ = 0.9, β₂ = 0.999, ε ≈ 0) on L = w₁² + 4w₂² from w = (2, 1), m₀ = v₀ = 0."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Iteration 1: gradient, m₁, v₁, m̂₁, v̂₁, new w.",
+            "(b) Iteration 2.",
+            "(c) In iteration 1, what is each weight's step size, and why are they equal?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Rules",
+          "text": "m = β₁m + (1 − β₁)g, v = β₂v + (1 − β₂)g², m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ), w ← w − η·m̂/(√v̂ + ε) (📄 M10 slide 32)"
+        },
+        {
+          "label": "(a) t = 1",
+          "text": "g = (4, 8); m = (0.4, 0.8); v = (0.016, 0.064); m̂ = (4, 8); v̂ = (16, 64); w = (2 − 0.1·4/4, 1 − 0.1·8/8) = **(1.9, 0.9)**"
+        },
+        {
+          "label": "(b) t = 2",
+          "text": "g = (3.8, 7.2); m = (0.74, 1.44); v = (0.030424, 0.115776); m̂ = (3.8947, 7.5789); v̂ = (15.2196, 57.917); w = **(1.8002, 0.8004)**"
+        },
+        {
+          "label": "(c)",
+          "text": "Both move by η = 0.1: at t = 1, m̂/√v̂ = g/|g| = ±1, so the first step ignores the gradient's size."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Skipping bias correction; g instead of g² in v; square-rooting m."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Moments | m = β₁m + (1 − β₁)g, v = β₂v + (1 − β₂)g² | 📄 M10 slide 32 |\n| Bias correction | m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ) | same |\n| Step | w − η m̂/(√v̂ + ε) | same |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "w₁ = (1.9, 0.9); w₂ = (1.8002, 0.8004); first step 0.1 each."
+    },
+    {
+      "title": "Saurabh sir · P44 · AdaGrad vs RMSProp",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P44",
+        "📄 M10 slides 25–29"
+      ],
+      "priority": "must",
+      "priorityWhy": "Adaptive-rate numerical: Sham Q4.2 type",
+      "problem": [
+        {
+          "type": "p",
+          "text": "AdaGrad (s ← s + g²) and RMSProp (s ← 0.9s + 0.1g²), with w ← w − (η/√s)·g, η = 0.1, s₀ = 0, ε ≈ 0, on L = w₁² + 2w₂² from w = (2, 2)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Two iterations of AdaGrad: s, effective learning rates η/√s, and w.",
+            "(b) Two iterations of RMSProp.",
+            "(c) Why does AdaGrad's effective rate keep shrinking while RMSProp's does not?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Gradient",
+          "text": "∇L = (2w₁, 4w₂)"
+        },
+        {
+          "label": "(a) AdaGrad (📄 M10 slide 25)",
+          "text": "| t | g | s | η/√s | new w |\n| 1 | (4, 8) | (16, 64) | (0.025, 0.0125) | (1.9, 1.9) |\n| 2 | (3.8, 7.6) | (30.44, 121.76) | (0.0181, 0.0091) | (1.8311, 1.8311) |"
+        },
+        {
+          "label": "(b) RMSProp (📄 M10 slides 26–28)",
+          "text": "| t | g | s | η/√s | new w |\n| 1 | (4, 8) | (1.6, 6.4) | (0.0791, 0.0395) | (1.6838, 1.6838) |\n| 2 | (3.3675, 6.7351) | (2.574, 10.2961) | (0.0623, 0.0312) | (1.4739, 1.4739) |"
+        },
+        {
+          "label": "(c)",
+          "text": "AdaGrad's s is a running **sum** that only grows; RMSProp uses an exponential **moving average** (the 0.9 decay) that forgets old gradients."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting the √; one learning rate for both weights; swapping γ and 1 − γ."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| AdaGrad | s ← s + g², w ← w − ηg/√s | sₜ = sₜ₋₁ + gₜ², θ − η/√(sₜ + ε) ⊙ gₜ, 📄 M10 slide 25 |\n| RMSprop | s ← 0.9s + 0.1g² | s ← γs + (1 − γ)g², 📄 M10 slide 27 |\n**Verdict: same formulas, same answers.** (ε ≈ 0.)"
+        }
+      ],
+      "answer": "AdaGrad w₂ = (1.8311, 1.8311); RMSProp w₂ = (1.4739, 1.4739); sum vs moving average."
+    },
+    {
+      "title": "Saurabh sir · P45 · Learning-rate schedules by the numbers",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P45",
+        "📄 M10 slides 40–43"
+      ],
+      "priority": "must",
+      "priorityWhy": "Schedule values: Sham Q2.2 type",
+      "problem": [
+        {
+          "type": "p",
+          "text": "η₀ = 0.1, T = 50 epochs."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Step decay (halve every 10 epochs): LR at epoch 30?",
+            "(b) Exponential decay η₀γᵗ, γ = 0.9: LR at epoch 30?",
+            "(c) Cosine annealing ηₜ = (η₀/2)(1 + cos(πt/T)): LR at epochs 30 and 50?",
+            "(d) Linear warmup over the first 5 epochs: LR at epoch 3?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Step (📄 M10 slide 40)",
+          "text": "⌊30/10⌋ = 3 → 0.1 × 0.5³ = **0.0125**"
+        },
+        {
+          "label": "(b) Exponential (slide 41)",
+          "text": "0.1 × 0.9³⁰ = **0.004239**"
+        },
+        {
+          "label": "(c) Cosine (slide 42)",
+          "text": "t = 30: 0.05(1 + cos 0.6π) = 0.05(1 − 0.3090) = **0.034549**; t = 50: 0.05(1 + cos π) = **0**"
+        },
+        {
+          "label": "(d) Warmup (slide 43)",
+          "text": "0.1 × 3/5 = **0.06**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Rounding t/k instead of flooring; cosine in degrees; starting warmup at the full LR."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Step decay | η₀·0.5^{⌊t/10⌋} | η₀·γ^{⌊t/step⌋}, 📄 M10 slide 40 (γ = 0.5, step = 10): 0.0125 |\n| Exponential | η₀·γᵗ, γ = 0.9 → 0.004239 | η₀·e^{−λt}, 📄 M10 slide 41: same value with λ = −ln 0.9 = 0.1054 |\n| Cosine | (η₀/2)(1 + cos(πt/T)) | η_min + (η_max − η_min)·½(1 + cos(πt/T)), 📄 M10 slide 42, with η_min = 0 |\n| Warmup | η₀·t/t_w = 0.06 | 📄 M10 slide 43: same |\n**Verdict: same answers.** Watch the exponential form: the slides write **e^{−λt}**, sir writes **γᵗ**. They match when γ = e^{−λ}."
+        }
+      ],
+      "answer": "0.0125; 0.004239; 0.034549 and 0; 0.06."
+    },
+    {
+      "title": "Saurabh sir · P46 · Complete the code: one Adam update",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P46",
+        "📄 M10 slide 32"
+      ],
+      "priority": "optional",
+      "priorityWhy": "No coding questions in Sham sir's end-sem; useful only to check the Adam formula",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Fill the five blanks (write only the expression):"
+        },
+        {
+          "type": "formula",
+          "text": "def adam_step(w, g, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8):\n    m = ______            # Blank 1\n    v = ______            # Blank 2\n    m_hat = ______        # Blank 3\n    v_hat = v / (1 - b2 ** t)\n    w = w - ______        # Blank 4\n    return w, m, v\n# usage on L(w) = w1^2 + 4 w2^2\nw = np.array([4.0, 2.0]); m = np.zeros(2); v = np.zeros(2)\nfor t in range(1, 3):\n    g = ______            # Blank 5\n    w, m, v = adam_step(w, g, m, v, t, lr=0.05)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Blank 1",
+          "text": "`b1 * m + (1 - b1) * g`"
+        },
+        {
+          "label": "Blank 2",
+          "text": "`b2 * v + (1 - b2) * g ** 2`"
+        },
+        {
+          "label": "Blank 3",
+          "text": "`m / (1 - b1 ** t)`"
+        },
+        {
+          "label": "Blank 4",
+          "text": "`lr * m_hat / (np.sqrt(v_hat) + eps)`"
+        },
+        {
+          "label": "Blank 5",
+          "text": "`np.array([2 * w[0], 8 * w[1]])`"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Blanks 1–4 | the Adam lines | 📄 M10 slide 32 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "The five lines of Adam from 📄 M10 slide 32."
+    },
+    {
+      "title": "Saurabh sir · P47 · Diagnosing regularisation from learning curves",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P47",
+        "📄 M11 slides 4, 23, 39–40 (watermarked pages 874, 893, 909–910)"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Graph-reading; the same type is Practice Paper Q8(a)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "CityCare Clinics runs four regularisation experiments (accuracy %, 100 epochs), read from sir's figure (Solved Set page 54):"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Run",
+            "Train",
+            "Validation",
+            "Shape"
+          ],
+          "rows": [
+            [
+              "1",
+              "≈ 62",
+              "≈ 60",
+              "both low, flat, close"
+            ],
+            [
+              "2",
+              "≈ 92",
+              "≈ 89",
+              "both high, small gap"
+            ],
+            [
+              "3",
+              "≈ 77",
+              "≈ 78",
+              "both still rising slowly at 100"
+            ],
+            [
+              "4",
+              "≈ 99",
+              "peaks ≈ 80 at epoch 25, falls to ≈ 69",
+              "big, growing gap"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Another run's validation loss per epoch: 0.89, 0.68, 0.55, 0.49, 0.46, 0.45, 0.47, 0.50, 0.54, 0.59."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Classify each run: overfitting, underfitting, well-regularised, over-regularised.",
+            "(b) With early stopping (patience 3), when does training stop and which epoch's weights are restored?",
+            "(c) For the overfitting run, the final train–validation gap, and one technique to reduce it."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "How to read",
+          "text": "Overfitting: large, growing gap. Underfitting: both low and close. Well-regularised: both high, small gap. Over-regularised: slow, validation ≈ train, mediocre (📄 M11 slide 4)."
+        },
+        {
+          "label": "(a)",
+          "text": "Run 1 = underfitting, Run 2 = well-regularised, Run 3 = over-regularised, Run 4 = overfitting"
+        },
+        {
+          "label": "(b)",
+          "text": "Best loss 0.45 at epoch 6; epochs 7, 8, 9 don't improve → **stop at epoch 9, restore epoch 6** (📄 M11 slides 39–40)"
+        },
+        {
+          "label": "(c)",
+          "text": "Gap ≈ 99 − 69 = **30 points**; use dropout, weight decay, data augmentation or early stopping."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Stopping at the first increase instead of after the patience window; restoring the last epoch instead of the best."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Early stopping | stop after patience epochs, restore best | 📄 M11 slide 40 (watermarked page 910): same algorithm |\n| Diagnosis | gaps between train and validation | 📄 M11 slide 4 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "1 under, 2 well, 3 over-regularised, 4 overfit; stop 9 restore 6; gap ≈ 30."
+    },
+    {
+      "title": "Saurabh sir · P48 · BatchNorm and LayerNorm by hand",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P48",
+        "📄 M11 slides 30–38 (watermarked pages 900–908)"
+      ],
+      "priority": "must",
+      "priorityWhy": "Sham Q9.1 type; BN and LN both have numerical slides",
+      "problem": [
+        {
+          "type": "p",
+          "text": "One hidden feature over a mini-batch of 4: x = [8, 16, 16, 10], γ = 0.5, β = 0, ε = 0.01 (population variance)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Batch mean and variance.",
+            "(b) x̂ and y = γx̂ + β.",
+            "(c) For the 2 × 3 batch [[4,1,4],[1,3,4]], apply LayerNorm (γ = 1, β = 0, ε ≈ 0) to each sample.",
+            "(d) Which one uses statistics that depend on the other samples?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Rule",
+          "text": "x̂ = (x − μ)/√(σ² + ε), y = γx̂ + β (📄 M11 slide 31)"
+        },
+        {
+          "label": "(a)",
+          "text": "μ = 50/4 = **12.5**; σ² = (20.25 + 12.25 + 12.25 + 6.25)/4 = **12.75**"
+        },
+        {
+          "label": "(b)",
+          "text": "√12.76 = 3.5721 → x̂ = [−1.2598, 0.9798, 0.9798, −0.6999]; y = 0.5x̂ = **[−0.6299, 0.4899, 0.4899, −0.3499]**"
+        },
+        {
+          "label": "(c) LayerNorm (📄 M11 slides 34–35)",
+          "text": "Row 1: μ = 3, σ² = 2 → [0.7071, −1.4142, 0.7071]. Row 2: μ = 2.6667, σ² = 1.5556 → [−1.3363, 0.2673, 1.069]"
+        },
+        {
+          "label": "(d)",
+          "text": "**BatchNorm** (statistics down the batch); LayerNorm uses each sample's own features (📄 M11 slide 38)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "n − 1 in the variance; forgetting ε; normalising LayerNorm down the batch."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| BatchNorm | x̂ = (x − μ)/√(σ² + ε), population variance | 📄 M11 slide 31: σ² = (1/m)Σ(x − μ)², same |\n| LayerNorm | over each sample's features | 📄 M11 slides 34–35: same |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "μ = 12.5, σ² = 12.75, y = [−0.6299, 0.4899, 0.4899, −0.3499]; LN rows as above; BatchNorm."
+    },
+    {
+      "title": "Saurabh sir · P49 · Dropout at training and inference",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P49",
+        "📄 M11 slides 27–29 (watermarked pages 897–899)"
+      ],
+      "priority": "must",
+      "priorityWhy": "Dropout numerical",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Drop probability p = 0.25 on h = [1, 1, 1, 1.5, 3, 1]; sampled keep-mask m = [1, 1, 0, 0, 1, 0] (1 = keep)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Standard dropout: training output.",
+            "(b) Inference output (scale by 1 − p) and the expected training output per unit.",
+            "(c) Inverted dropout (divide kept units by 1 − p in training): training and inference outputs.",
+            "(d) Trainable parameters added by a dropout layer?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "h ⊙ m = **[1, 1, 0, 0, 3, 0]**"
+        },
+        {
+          "label": "(b)",
+          "text": "0.75h = **[0.75, 0.75, 0.75, 1.125, 2.25, 0.75]**, which equals the expected training output (1 − p)h"
+        },
+        {
+          "label": "(c)",
+          "text": "Train: h ⊙ m / 0.75 = **[1.3333, 1.3333, 0, 0, 4, 0]**; inference: h unchanged = [1, 1, 1, 1.5, 3, 1]"
+        },
+        {
+          "label": "(d)",
+          "text": "**0**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using p as the keep probability; dropout at inference; scaling twice."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Train | h ⊙ m, m ~ Bernoulli(1 − p) | 📄 M11 slide 27: same |\n| Inference | (1 − p)·h | f(W(1 − p)h + b), 📄 M11 slide 27: same |\n| Inverted dropout | ÷(1 − p) in training | not on the slides |\n**Verdict: same formulas, same answers.** (Inverted dropout is an extra.)"
+        }
+      ],
+      "answer": "[1,1,0,0,3,0]; inference 0.75h; inverted train [1.333,1.333,0,0,4,0], test h; 0 params."
+    },
+    {
+      "title": "Saurabh sir · P50 · Weight decay (L2) and L1 in one update",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P50",
+        "📄 M11 slide 24 (watermarked page 894) · M10 slide 36"
+      ],
+      "priority": "must",
+      "priorityWhy": "Sham Q8.1/Q8.3 type",
+      "problem": [
+        {
+          "type": "p",
+          "text": "w = [0.5, −1.5, 0.05], data gradient g = [0.2, 0.5, −0.4], η = 0.1, λ = 0.5."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) L2 penalty (λ/2)‖w‖² and L1 penalty λ‖w‖₁.",
+            "(b) Updated w with no regularisation, with L2 (g + λw) and with L1 (g + λ·sign(w)).",
+            "(c) Show L2 = shrink w by (1 − ηλ) then the plain step. What is the factor?",
+            "(d) Which weight does L1 push hardest towards zero relative to its size?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "L2 = 0.25 × (0.25 + 2.25 + 0.0025) = **0.6256**; L1 = 0.5 × 2.05 = **1.025**"
+        },
+        {
+          "label": "(b)",
+          "text": "| | w₁ | w₂ | w₃ |\n| none | 0.48 | −1.55 | 0.09 |\n| L2 | 0.455 | −1.475 | 0.0875 |\n| L1 | 0.43 | −1.5 | 0.04 |"
+        },
+        {
+          "label": "(c)",
+          "text": "w − η(g + λw) = (1 − ηλ)w − ηg; factor = 1 − 0.1 × 0.5 = **0.95** (📄 M10 slide 36)"
+        },
+        {
+          "label": "(d)",
+          "text": "**w₃** = 0.05: L1 removes the same ηλ = 0.05 from every weight, the biggest fraction of the smallest one."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using λ|w| as the L1 gradient; forgetting the ½ in the L2 penalty value."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| L2 penalty value | (λ/2)‖w‖² = **0.6256** | λΣwᵢ² on 📄 M11 slide 24 = **1.2513** (M10 slide 36 writes λ/2‖θ‖² = 0.6256) |\n| L2 gradient | λw | λwᵢ, 📄 M11 slide 24: same |\n| L1 | λ‖w‖₁ = 1.025; gradient λ·sign(w) | 📄 M11 slide 24: same |\n| Updated weights | L2 [0.455, −1.475, 0.0875]; L1 [0.43, −1.5, 0.04] | same (the gradients are the same) |\n**Verdict: the updates match; the L2 penalty value doesn't.** M11 slide 24 writes λΣw² (no ½) but gives the gradient λw, which needs the ½. Sir follows the ½ form of 📄 M10 slide 36."
+        }
+      ],
+      "answer": "L2 0.6256, L1 1.025; L2 w = [0.455, −1.475, 0.0875], L1 w = [0.43, −1.5, 0.04]; factor 0.95; w₃."
+    },
+    {
+      "title": "Saurabh sir · Practice Paper Q7 · Fraud detector: optimisers (15 marks)",
+      "tags": [
+        "🟩 Saurabh sir · Practice Paper Q7",
+        "📄 M10 slides 31–34, 42"
+      ],
+      "priority": "must",
+      "priorityWhy": "Sir's full-paper question; do it under time in the mock first",
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) [7 M] Same type as P41 with new curves (see the [timed mock](mocks/dnn-practice-paper-timed.html) for the figures): match curves P, Q, R, S to SGD, Momentum, RMSProp, Adam; match schedules X, Y, Z; find the warm-restart dip."
+        },
+        {
+          "type": "p",
+          "text": "(b) Adam (η = 0.1, β₁ = 0.9, β₂ = 0.999, ε ≈ 0) on L = w₁² + 2w₂² from w = (4, 3), m₀ = v₀ = 0."
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. [4 M] Iteration 1: gradient, m₁, v₁, m̂₁, v̂₁, new w.",
+            "ii. [3.5 M] Iteration 2.",
+            "iii. [0.5 M] Step size of each weight in iteration 1, and why they are equal."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Sir's answer",
+          "text": "Q = SGD, R = SGD + Momentum, P = RMSProp, S = Adam; X = constant high LR, Y = constant low LR, Z = cosine with warm restarts; dip ≈ epoch 30 (LR reset)."
+        },
+        {
+          "label": "(b) Gradient",
+          "text": "∇L = (2w₁, 4w₂)"
+        },
+        {
+          "label": "(b) i. t = 1",
+          "text": "g = (8, 12); m = (0.8, 1.2); v = (0.064, 0.144); m̂ = (8, 12); v̂ = (64, 144); w = **(3.9, 2.9)**"
+        },
+        {
+          "label": "(b) ii. t = 2",
+          "text": "g = (7.8, 11.6); m = (1.5, 2.24); v = (0.124776, 0.278416); m̂ = (7.8947, 11.7895); v̂ = (62.4192, 139.2776); w = **(3.8001, 2.8001)**"
+        },
+        {
+          "label": "(b) iii.",
+          "text": "0.1 each: m̂/√v̂ = g/|g| = ±1 at t = 1 (📄 M10 slide 35)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Skipping bias correction; g instead of g² in v."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| (a) | curve reading | 📄 M10 slides 42, 53 |\n| (b) Adam | m, v, m̂, v̂, w − ηm̂/√v̂ | 📄 M10 slide 32: same |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "(b) w₁ = (3.9, 2.9), w₂ = (3.8001, 2.8001), step 0.1 each."
+    },
+    {
+      "title": "Saurabh sir · Practice Paper Q8 · Fraud detector: regularisation (15 marks)",
+      "tags": [
+        "🟩 Saurabh sir · Practice Paper Q8",
+        "📄 M11 slides 30–40 (watermarked pages 900–910)"
+      ],
+      "priority": "must",
+      "priorityWhy": "Sir's full-paper question; do it under time in the mock first",
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) [7 M] Same type as P47 with new runs (see the [timed mock](mocks/dnn-practice-paper-timed.html) for the figures): classify four runs; early stopping with patience 3 on validation loss 0.89, 0.68, 0.55, 0.49, 0.46, 0.45, 0.47, 0.50, 0.54, 0.59; gap of the overfitting run."
+        },
+        {
+          "type": "p",
+          "text": "(b) One feature over a mini-batch of 4: x = [10, 8, 16, 6], γ = 1, β = 0, ε = 0.01 (population variance)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. [2 M] Batch mean and variance.",
+            "ii. [2.5 M] x̂ and y = γx̂ + β.",
+            "iii. [2 M] LayerNorm (γ = 1, β = 0, ε ≈ 0) on the 2 × 3 batch [[2,1,3],[2,1,3]].",
+            "iv. [1.5 M] Which one uses statistics that depend on the other samples?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) Sir's answer",
+          "text": "Run 1 = underfitting, Run 2 = over-regularised, Run 3 = overfitting, Run 4 = well-regularised; stop at epoch 9, restore epoch 6; gap ≈ 30 points (fix: dropout, weight decay, augmentation, early stopping)."
+        },
+        {
+          "label": "(b) i.",
+          "text": "μ = 40/4 = **10**; σ² = (0 + 4 + 36 + 16)/4 = **14**"
+        },
+        {
+          "label": "(b) ii.",
+          "text": "√14.01 = 3.743 → x̂ = y = **[0, −0.5343, 1.603, −1.0687]**"
+        },
+        {
+          "label": "(b) iii.",
+          "text": "Each row: μ = 2, σ² = 0.6667 → **[0, −1.2247, 1.2247]** for both rows (📄 M11 slides 34–35)"
+        },
+        {
+          "label": "(b) iv.",
+          "text": "**BatchNorm**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "n − 1 in the variance; forgetting ε; LayerNorm down the batch."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| (a) Early stopping | patience 3 → stop 9, restore 6 | 📄 M11 slide 40: same |\n| (b) BatchNorm | population variance, ε inside √ | 📄 M11 slide 31: same |\n| (b) LayerNorm | per sample | 📄 M11 slides 34–35: same |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "(b) μ = 10, σ² = 14, y = [0, −0.5343, 1.603, −1.0687]; LN [0, −1.2247, 1.2247]; BatchNorm."
     }
   ],
   "labs": [
@@ -916,43 +1746,53 @@
   "formulas": [
     {
       "name": "GD",
-      "formula": "θ ← θ − η∇L"
+      "formula": "θ ← θ − η∇L",
+      "note": "📄 M10 slides 4–5"
     },
     {
       "name": "Momentum (deck)",
-      "formula": "v = βv + g;  θ ← θ − ηv"
+      "formula": "v = βv + g;  θ ← θ − ηv",
+      "note": "📄 M10 slide 19"
     },
     {
       "name": "Nesterov",
-      "formula": "v = βv + ∇L(θ − βv);  θ ← θ − ηv"
+      "formula": "v = βv + ∇L(θ − βv);  θ ← θ − ηv",
+      "note": "📄 M10 slide 21"
     },
     {
       "name": "AdaGrad",
-      "formula": "s += g²;  θ ← θ − ηg/√(s + ε)"
+      "formula": "s ← s + g ⊙ g;  θ ← θ − η/√(s + ε) ⊙ g",
+      "note": "📄 M10 slide 25"
     },
     {
       "name": "RMSprop",
-      "formula": "s = γs + (1 − γ)g²;  θ ← θ − ηg/√(s + ε)"
+      "formula": "s = γs + (1 − γ)g²;  θ ← θ − ηg/√(s + ε)",
+      "note": "📄 M10 slides 26–27"
     },
     {
       "name": "Adam",
-      "formula": "m = β₁m + (1−β₁)g; v = β₂v + (1−β₂)g²; m̂ = m/(1−β₁ᵗ); v̂ = v/(1−β₂ᵗ); θ ← θ − ηm̂/(√v̂ + ε)"
+      "formula": "m = β₁m + (1−β₁)g; v = β₂v + (1−β₂)g²; m̂ = m/(1−β₁ᵗ); v̂ = v/(1−β₂ᵗ); θ ← θ − ηm̂/(√v̂ + ε)",
+      "note": "📄 M10 slide 32"
     },
     {
       "name": "AdamW",
-      "formula": "θ ← θ − η(m̂/(√v̂ + ε) + λθ)"
+      "formula": "θ ← θ − η(m̂/(√v̂ + ε) + λθ)",
+      "note": "📄 M10 slide 36"
     },
     {
       "name": "Schedules",
-      "formula": "step η₀γ^{⌊t/s⌋} · exp η₀e^{−λt} · cosine η_min + ½(η_max − η_min)(1 + cos πt/T) · warmup η₀t/T_w"
+      "formula": "step η₀γ^{⌊t/s⌋} · exp η₀e^{−λt} · cosine η_min + ½(η_max − η_min)(1 + cos πt/T) · warmup η₀t/T_w",
+      "note": "📄 M10 slides 40–43"
     },
     {
       "name": "Clipping",
-      "formula": "g ← gτ/‖g‖ if ‖g‖ > τ"
+      "formula": "g ← gτ/‖g‖ if ‖g‖ > τ",
+      "note": "📄 M10 slide 46 (norm-based); value-based: gᵢ ← clip(gᵢ, −τ, τ)"
     },
     {
       "name": "Defaults",
-      "formula": "Adam η 0.001, β₁ 0.9, β₂ 0.999 · SGD η 0.01–0.1 · β 0.9"
+      "formula": "Adam η 0.001, β₁ 0.9, β₂ 0.999 · SGD η 0.01–0.1 · β 0.9",
+      "note": "📄 M10 slide 55"
     }
   ]
 }

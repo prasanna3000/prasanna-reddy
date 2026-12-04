@@ -4,243 +4,215 @@
   "subtitle": "MFML comprehensive (EC-3) · 6 Dec 2026, morning · open book · 150 minutes · quick checks and rules collected while studying",
   "lesson": [
     {
-      "title": "Tonight (Tue 1 Dec): quick sweep of Saurabh sir's problems",
-      "lead": "Smaller chapters first: skim sir's slides, then 48 of his short problems (about 5.8 hours with the skims). The big chapters start fresh tomorrow morning.",
+      "title": "Schedule: Wed 2 → Sun 6 Dec (Lectures 8–14 first)",
+      "lead": "Today: Lectures 8 → 14 in order, then L15–16 if time. Saturday evening (after DNN): the other chapters if time. Thu–Fri go to DNN.",
       "blocks": [
-        {
-          "type": "note",
-          "label": "How to work each chapter",
-          "color": "blue",
-          "text": "• **1 · Skim the slides** listed for the chapter (Saurabh sir's `Lecture_N.pdf`, the slide-page numbers shown): read the definitions and the worked example, don't take notes.\n• **2 · Solve** the linked problems on paper, then press **Show all** and compare. Stuck for more than 3 minutes? Reveal just the next step.\n• Revealing every step ticks the problem off: the chapter's progress ring fills up.\n• Running late? Keep the skim, cut the last 1–2 problems of a block."
-        },
         {
           "type": "table",
           "head": [
-            "Order",
+            "Day",
+            "Time",
             "Chapter",
-            "1 · Skim the slides first",
-            "2 · Then solve (click to open)",
-            "Count",
-            "Time"
+            "Budget",
+            "Marks ≈ /40",
+            "Solve, in this order (★ = sir's picks 👨‍🏫 first)",
+            "Cut if running late"
           ],
+          "leftCols": 3,
           "rows": [
             [
-              "1",
-              "**L6 Gradients**",
-              "`Lecture_6.pdf` p. 14–28: partials & gradient 14–17, rules 18, chain rule 19–22, Jacobian 23–28 (≈ 10 min)",
-              "[P1](#/sem1/aiml-zc416/ch06/worked/1), [P2](#/sem1/aiml-zc416/ch06/worked/2), [P3](#/sem1/aiml-zc416/ch06/worked/3), [P4](#/sem1/aiml-zc416/ch06/worked/4), [P5](#/sem1/aiml-zc416/ch06/worked/5), [P6 Jacobian](#/sem1/aiml-zc416/ch06/worked/6), [P8 xᵀAx](#/sem1/aiml-zc416/ch06/worked/8)",
-              "7",
-              "50 min"
-            ],
-            [
-              "2",
-              "**L7 Backprop**",
-              "`Lecture_7.pdf` p. 4–18: gradient identities 4, backprop 5–14, sigmoid layer 17–18 (≈ 8 min)",
-              "[C3 chain rule](#/sem1/aiml-zc416/ch07/worked/4), [C1 linear layer](#/sem1/aiml-zc416/ch07/worked/2), [C2 tanh neuron](#/sem1/aiml-zc416/ch07/worked/3), [P25 sigmoid neuron](#/sem1/aiml-zc416/ch07/worked/1)",
-              "4",
-              "33 min"
-            ],
-            [
-              "3",
-              "**L8 Taylor & extrema**",
-              "`Lecture_6.pdf` p. 7–10 (Taylor 1-D), `Lecture_8.pdf` p. 12–19 (Taylor in 2 variables, Hessian) (≈ 10 min)",
-              "[A1 ln x](#/sem1/aiml-zc416/ch08/worked/5), [A3 √4.2](#/sem1/aiml-zc416/ch08/worked/7), [A2 eˣ sin y](#/sem1/aiml-zc416/ch08/worked/6), [P22 x eʸ](#/sem1/aiml-zc416/ch08/worked/4), [B1](#/sem1/aiml-zc416/ch08/worked/8), [P19](#/sem1/aiml-zc416/ch08/worked/1), [P20](#/sem1/aiml-zc416/ch08/worked/2)",
-              "7",
-              "55 min"
-            ],
-            [
-              "4",
-              "**L2 Vector spaces**",
-              "`Lecture_2.pdf` p. 10–13 subspaces, 14–31 independence (Gaussian elimination 19–22), 33–42 basis & dimension (≈ 10 min)",
-              "[§1 Q3](#/sem1/aiml-zc416/ch02/worked/7), [§1 Q4](#/sem1/aiml-zc416/ch02/worked/8), [§1 Q5](#/sem1/aiml-zc416/ch02/worked/9), [§2 Q3](#/sem1/aiml-zc416/ch02/worked/13), [§2 Q4](#/sem1/aiml-zc416/ch02/worked/14), [§2 Q5](#/sem1/aiml-zc416/ch02/worked/15), [§2 Q6](#/sem1/aiml-zc416/ch02/worked/16), [§3 Q3](#/sem1/aiml-zc416/ch02/worked/19), [§3 Q4](#/sem1/aiml-zc416/ch02/worked/20), [§3 Q5](#/sem1/aiml-zc416/ch02/worked/21), [§3 Q6](#/sem1/aiml-zc416/ch02/worked/22)",
-              "11",
-              "50 min"
-            ],
-            [
-              "5",
-              "**L1 Linear systems**",
-              "`Lecture_1.pdf` p. 28–37 structure of the solution, 47–57 REF, RREF, general solution (≈ 12 min)",
-              "[Self-test (8 quick checks)](#/sem1/aiml-zc416/ch01/worked/13), [P3 no solution](#/sem1/aiml-zc416/ch01/worked/5), [P4 a line of answers](#/sem1/aiml-zc416/ch01/worked/6), [P5 homogeneous](#/sem1/aiml-zc416/ch01/worked/7), [P6 rank 4 × 4](#/sem1/aiml-zc416/ch01/worked/8), [P7 more unknowns](#/sem1/aiml-zc416/ch01/worked/9)",
-              "6",
-              "47 min"
-            ],
-            [
-              "6",
-              "**L4 Cholesky**",
-              "`Lecture_4.pdf` p. 32–33 Cholesky (≈ 3 min)",
-              "[P18](#/sem1/aiml-zc416/ch04/worked/1)",
-              "1",
-              "13 min"
-            ],
-            [
-              "7",
-              "**L5 Eigen (quick ones)**",
-              "`Lecture_4.pdf` p. 13–22 trace, characteristic polynomial, eigen; `Lecture_5.pdf` p. 4–11 diagonalisation (≈ 10 min)",
-              "[Sheet P1 am/gm](#/sem1/aiml-zc416/ch05/f-eigen/21), [Sheet P5](#/sem1/aiml-zc416/ch05/f-eigen/25), [Sheet P6 det/trace of powers](#/sem1/aiml-zc416/ch05/f-eigen/26), [Sheet P7 p(A)](#/sem1/aiml-zc416/ch05/f-eigen/27), [Sheet P8 PDP⁻¹](#/sem1/aiml-zc416/ch05/f-eigen/28)",
-              "5",
-              "40 min"
-            ],
-            [
-              "8",
-              "**L3 Inner products (quick ones)**",
-              "`Lecture_3.pdf` p. 4–18: norms, inner products, SPD matrices 7–8, lengths, angles & orthogonality (≈ 8 min)",
-              "[Sheet Q1](#/sem1/aiml-zc416/ch03/f-geom/22), [Sheet Q5 A(t)](#/sem1/aiml-zc416/ch03/f-ip/24), [Sheet Q8](#/sem1/aiml-zc416/ch03/f-geom/26)",
-              "3",
-              "28 min"
-            ],
-            [
-              "9",
-              "**L10 Optimisation in practice**",
-              "`Lecture_10.pdf` p. 10–24: feature processing 10, local optima 12, differential curvature 17–22, normalisation 23 (≈ 8 min)",
-              "[P1 scaling](#/sem1/aiml-zc416/ch10/worked/1), [P2 imbalance](#/sem1/aiml-zc416/ch10/worked/2), [P4 9x² + y²](#/sem1/aiml-zc416/ch10/worked/4), [P5 one GD step](#/sem1/aiml-zc416/ch10/worked/5)",
-              "4",
-              "33 min"
+              "**Wed 2 Dec**",
+              "2:00–2:45 PM",
+              "**L8** Hessian, Taylor, extrema",
+              "45 min",
+              "≈ 2",
+              "[P19 four stationary points](#/sem1/aiml-zc416/ch08/worked/1) → [P20 cubic surface](#/sem1/aiml-zc416/ch08/worked/2) → [B2 positive definite](#/sem1/aiml-zc416/ch08/worked/10) → [A3 √4.2 by Taylor](#/sem1/aiml-zc416/ch08/worked/7)",
+              "A3"
             ],
             [
               "",
-              "**Total**",
-              "",
-              "",
-              "**48**",
-              "≈ 5.8 h"
-            ]
-          ]
-        },
-        {
-          "type": "h",
-          "text": "Tomorrow (Wed 2 Dec), early morning: the big chapters with full focus"
-        },
-        {
-          "type": "list",
-          "items": [
-            "**First, fresh: SVM, PCA, Lagrange/KKT, GD/momentum**: Day 2 blocks 1–5 of the [2-day plan](#/sem1/aiml-zc416/exam-day/lesson/1) (SVM boundary & margin with sir's picks, soft margin & kernels, PCA, Lagrangian/KKT/dual) and GD, momentum, Adam.",
-            "**Pre-mid tougher ones (after the big chapters):**",
-            "**L1:** [P8 two dials a, b](#/sem1/aiml-zc416/ch01/worked/10), [P9 4 × 5 system](#/sem1/aiml-zc416/ch01/worked/11), [P10 allowed right-hand sides](#/sem1/aiml-zc416/ch01/worked/12), Solved Set [P1](#/sem1/aiml-zc416/ch01/worked/1), [P2](#/sem1/aiml-zc416/ch01/worked/2)",
-            "**L2:** Solved Set [P3](#/sem1/aiml-zc416/ch02/worked/1), [P4](#/sem1/aiml-zc416/ch02/worked/2), [P5](#/sem1/aiml-zc416/ch02/worked/3), [P6](#/sem1/aiml-zc416/ch02/worked/4)",
-            "**L3:** [P7](#/sem1/aiml-zc416/ch03/f-ip/3), [P10 Gram–Schmidt](#/sem1/aiml-zc416/ch03/f-gs/16), [P9](#/sem1/aiml-zc416/ch03/f-gs/17)",
-            "**L5:** Sheet [P2](#/sem1/aiml-zc416/ch05/f-eigen/22), [P9 spectral 3 × 3](#/sem1/aiml-zc416/ch05/f-eigen/29), [P12 SVD 2 × 3](#/sem1/aiml-zc416/ch05/f-svd/30); Solved Set [P12](#/sem1/aiml-zc416/ch05/f-eigen/2), [P14](#/sem1/aiml-zc416/ch05/f-eigen/3), [P15 SVD](#/sem1/aiml-zc416/ch05/f-svd/9), [P16 SVD](#/sem1/aiml-zc416/ch05/f-svd/10), [P17 rank-one](#/sem1/aiml-zc416/ch05/f-lowrank/15)",
-            "**L8:** [P21 local vs global + GD](#/sem1/aiml-zc416/ch08/worked/3)",
-            "**Then the pre-mid tougher ones above**, and the timed Sep 2025 paper in the evening if time allows."
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Last 2 days: revision plan (Tue 1 – Wed 2 Dec)",
-      "lead": "Updated Tue evening: smaller chapters tonight, the big post-mid chapters first thing Wednesday. End-sem on Sun 6 Dec. 👨‍🏫 = sir's pick.",
-      "blocks": [
-        {
-          "type": "note",
-          "label": "How to work each problem",
-          "color": "blue",
-          "text": "• **Already solved before?** Revision mode: read the question, write the setup and the first two lines on paper, then jump to *Answers at a glance*. Full solve only if you get stuck or the answer differs.\n• **New to you?** Solve on paper with a timer (about **3.5 min per mark**), then reveal the steps.\n• Keep a **mistakes list** on one sheet: it is what you read on Saturday evening.\n• Don't skip a block: if time runs short, do the 👨‍🏫 and the first two links of each block, then come back."
-        },
-        {
-          "type": "h",
-          "text": "Day 1 · Tue 1 Dec (tonight) · the smaller chapters"
-        },
-        {
-          "type": "table",
-          "head": [
-            "Block",
-            "Topic",
-            "Do, in this order",
-            "Marks at stake /40",
-            "Time"
-          ],
-          "rows": [
-            [
-              "Tonight",
-              "**Smaller chapters: skim sir's slides, then 48 of his short problems** (L6, L7, L8, L2, L1, L4, L5, L3, L10)",
-              "Follow the [Tonight board](#/sem1/aiml-zc416/exam-day/lesson/0) block by block: slide pages first, then the linked problems.",
-              "≈ 15 (pre-mid)",
-              "≈ 5.8 h"
-            ]
-          ]
-        },
-        {
-          "type": "h",
-          "text": "Day 2 · Wed 2 Dec · start early, fresh: SVM, PCA, KKT, GD, then the tougher pre-mid"
-        },
-        {
-          "type": "table",
-          "head": [
-            "Block",
-            "Topic",
-            "Do, in this order",
-            "Marks at stake /40",
-            "Time"
-          ],
-          "rows": [
-            [
-              "1",
-              "**SVM: boundary and margin** (sir's type 1, 2 questions expected)",
-              "👨‍🏫 [28 Nov class problem](#/sem1/aiml-zc416/ch15/f-hard/10) → 👨‍🏫 [Companion Q15](#/sem1/aiml-zc416/ch15/f-hard/11) → 👨‍🏫 [Q8](#/sem1/aiml-zc416/ch15/f-hard/8) → 👨‍🏫 [Q9](#/sem1/aiml-zc416/ch15/f-hard/9) → [Feb 2026 Q5](#/sem1/aiml-zc416/ch14/f-hard/1) → [Practice Paper Q6](#/sem1/aiml-zc416/ch14/f-hard/2) → sir's [P44](#/sem1/aiml-zc416/ch14/f-hard/7), [P45](#/sem1/aiml-zc416/ch14/f-hard/8), [P46](#/sem1/aiml-zc416/ch14/f-hard/9)",
-              "≈ 5–8",
-              "1.5 h"
+              "2:45–3:45",
+              "**L9** Gradient descent, line search",
+              "1 h",
+              "≈ 3",
+              "[Feb 2026 Q4 (8 M)](#/sem1/aiml-zc416/ch09/f-gd/3) → [P26 two learning rates](#/sem1/aiml-zc416/ch09/f-gd/2) → [three learning rates](#/sem1/aiml-zc416/ch09/f-gd/5) → [P28 exact step](#/sem1/aiml-zc416/ch09/f-gd/7) → [Mar 2026 Q3 binary search](#/sem1/aiml-zc416/ch09/f-gd/27)",
+              "Mar 2026 Q3"
             ],
             [
-              "2",
-              "**SVM: soft margin, kernels, dual** (sir's types 2 and 3)",
-              "[Mar 2026 Q6](#/sem1/aiml-zc416/ch15/f-soft/4) → [2023 Q2C](#/sem1/aiml-zc416/ch15/f-soft/6) → [2023 Q2B kernel matrix](#/sem1/aiml-zc416/ch14/f-kernels/5) → [2022 makeup Q4(2) find φ](#/sem1/aiml-zc416/ch14/f-kernels/4) → [Practice Paper Q7](#/sem1/aiml-zc416/ch16/worked/3) → [2023 Q2A](#/sem1/aiml-zc416/ch16/worked/1) → [2022 Q1c dual](#/sem1/aiml-zc416/ch15/f-dual/2) → [Sep 2024 Q(A)](#/sem1/aiml-zc416/ch15/f-dual/3) → sir's [P48 soft margin](#/sem1/aiml-zc416/ch15/f-soft/13), [P51 φ](#/sem1/aiml-zc416/ch14/f-kernels/10), [P50](#/sem1/aiml-zc416/ch16/worked/5)",
-              "≈ 4–5",
-              "2 h"
+              "",
+              "3:45–4:15",
+              "**L10** Optimisation in practice",
+              "30 min",
+              "≈ 1",
+              "skim [Lecture 10 study order](#/sem1/aiml-zc416/ch10/lesson/1) → [L10 P4: 9x² + y² canyon](#/sem1/aiml-zc416/ch10/worked/4) → [2024 makeup Q2(A) zone of attraction](#/sem1/aiml-zc416/ch10/worked/8)",
+              "Q2(A)"
             ],
             [
-              "3",
-              "**PCA** (1 question: 70–80% numerical, else the eigenvector proof)",
-              "[Practice Paper Q5](#/sem1/aiml-zc416/ch12/f-full/2) → [Mar 2026 Q5](#/sem1/aiml-zc416/ch12/f-full/1) → [P40 four points](#/sem1/aiml-zc416/ch12/f-full/4) → [Companion Q1](#/sem1/aiml-zc416/ch12/f-full/6) → [P41 derivation](#/sem1/aiml-zc416/ch12/f-derive/12) → [Companion Q2 faults](#/sem1/aiml-zc416/ch12/f-derive/13) → [Companion Q3 project a point](#/sem1/aiml-zc416/ch13/f-reduce/2) → [P42](#/sem1/aiml-zc416/ch13/f-reduce/1) → [P43 Gram matrix](#/sem1/aiml-zc416/ch13/f-wide/5)",
+              "",
+              "4:15–4:30",
+              "break",
+              "15 min",
+              "",
+              " ",
+              ""
+            ],
+            [
+              "",
+              "4:30–5:15",
+              "**L11** Momentum (s. 2–18)",
+              "45 min",
+              "≈ 3",
+              "[Mar 2026 Q4](#/sem1/aiml-zc416/ch11/f-momentum/1) → [Practice Paper Q4](#/sem1/aiml-zc416/ch11/f-momentum/3) → [2023 Q1A find β](#/sem1/aiml-zc416/ch11/f-momentum/5) → read the adaptive table on [cliffs and valleys](#/sem1/aiml-zc416/ch11/lesson/11)",
+              "the table"
+            ],
+            [
+              "",
+              "5:15–6:45",
+              "**L11** Lagrangian, KKT, dual (s. 19–33)",
+              "1.5 h",
+              "≈ 5",
+              "👨‍🏫 [31 Oct: xy = 1](#/sem1/aiml-zc416/ch11/f-lagrange/51) → [P35 meaning of λ](#/sem1/aiml-zc416/ch11/f-lagrange/16) → [Feb 2026 Q3(b–d)](#/sem1/aiml-zc416/ch11/f-lagrange/10) → 👨‍🏫 [KKT Set P6](#/sem1/aiml-zc416/ch11/f-lagrange/35) → [Companion: dual of (x − 3)²](#/sem1/aiml-zc416/ch11/f-dual/58) → [KKT Set P11 primal → dual](#/sem1/aiml-zc416/ch11/f-dual/40)",
+              "P11"
+            ],
+            [
+              "",
+              "6:45–7:30",
+              "dinner",
+              "45 min",
+              "",
+              " ",
+              ""
+            ],
+            [
+              "",
+              "7:30–9:00",
+              "**L12–13** PCA",
+              "1.5 h",
               "≈ 6",
-              "2 h"
+              "[Companion Q1 (scores, Var = λ₁)](#/sem1/aiml-zc416/ch12/f-full/6) → [Practice Paper Q5](#/sem1/aiml-zc416/ch12/f-full/2) → [Mar 2026 Q5](#/sem1/aiml-zc416/ch12/f-full/1) → [Companion Q3 project a point](#/sem1/aiml-zc416/ch13/f-reduce/2) → read [P41 derivation](#/sem1/aiml-zc416/ch12/f-derive/12)",
+              "P41"
             ],
             [
-              "4",
-              "**Lagrangian, KKT, dual** (1 question: Lagrangian → primal → dual → solve)",
-              "👨‍🏫 [31 Oct: xy = 1](#/sem1/aiml-zc416/ch11/f-lagrange/51) → 👨‍🏫 [KKT Set P6](#/sem1/aiml-zc416/ch11/f-lagrange/35) → [Feb 2026 Q3b–c](#/sem1/aiml-zc416/ch11/f-lagrange/10) → [P35 equality, meaning of λ](#/sem1/aiml-zc416/ch11/f-lagrange/16) → [KKT Set P11 primal → dual](#/sem1/aiml-zc416/ch11/f-dual/40) → ★ [KKT Set P12 strong duality, Slater](#/sem1/aiml-zc416/ch11/f-dual/41) → [P36 solve via the dual](#/sem1/aiml-zc416/ch11/f-dual/17) → [KKT Set P1 word problem](#/sem1/aiml-zc416/ch11/f-lagrange/30) → [P38 two constraints](#/sem1/aiml-zc416/ch11/f-lagrange/46) → [2024 makeup Q1A (10 M)](#/sem1/aiml-zc416/ch11/f-lagrange/12)",
-              "≈ 4–6",
-              "2 h"
+              "",
+              "9:00–9:15",
+              "break",
+              "15 min",
+              "",
+              " ",
+              ""
             ],
             [
-              "5",
-              "**GD, momentum, Adam** (1 question: simple GD or momentum)",
-              "[Feb 2026 Q4](#/sem1/aiml-zc416/ch09/f-gd/3) → [P26 two learning rates](#/sem1/aiml-zc416/ch09/f-gd/2) → [Step-size behaviour](#/sem1/aiml-zc416/ch09/f-gd/5) → [Mar 2026 Q4 momentum](#/sem1/aiml-zc416/ch11/f-momentum/1) → [Practice Paper Q4](#/sem1/aiml-zc416/ch11/f-momentum/3) → [2023 Q1A find β](#/sem1/aiml-zc416/ch11/f-momentum/5) → [Sep 2024 Q(C)](#/sem1/aiml-zc416/ch11/f-momentum/6) → [P32 RMSProp](#/sem1/aiml-zc416/ch11/f-adaptive/7) → [P33 AdaGrad](#/sem1/aiml-zc416/ch11/f-adaptive/8) → [P34 Adam](#/sem1/aiml-zc416/ch11/f-adaptive/9) → [Mar 2026 Q3 line search](#/sem1/aiml-zc416/p-es-mkp-2026/worked/3) → [P23](#/sem1/aiml-zc416/ch11/f-convex/47), [P24](#/sem1/aiml-zc416/ch11/f-convex/48) convexity → sir's [P27](#/sem1/aiml-zc416/ch09/f-gd/6), [P28](#/sem1/aiml-zc416/ch09/f-gd/7), [P29](#/sem1/aiml-zc416/ch09/f-gd/8), [P30](#/sem1/aiml-zc416/ch09/f-gd/9) → sir's [Lecture 10 set](#/sem1/aiml-zc416/ch10/worked) (scaling, step-size limits)",
-              "≈ 6",
-              "1.5 h"
+              "",
+              "9:15–10:30",
+              "**L14** KKT for SVM, hyperplanes, kernels",
+              "1.25 h",
+              "≈ 5",
+              "[Sir P44](#/sem1/aiml-zc416/ch14/f-hard/7) → [Practice Paper Q6](#/sem1/aiml-zc416/ch14/f-hard/2) → [Feb 2026 Q5 (8 M)](#/sem1/aiml-zc416/ch14/f-hard/1) → [2023 Q2B kernel matrix](#/sem1/aiml-zc416/ch14/f-kernels/5) → [Sep 2025 Q6 kernel 2-D → 3-D](#/sem1/aiml-zc416/ch14/f-kernels/3) → [Sir P51 find φ](#/sem1/aiml-zc416/ch14/f-kernels/10)",
+              "P51"
             ],
             [
-              "6",
-              "**Tougher pre-mid problems** (the ones left from tonight)",
-              "Sir's: **L1:** [P8 two dials a, b](#/sem1/aiml-zc416/ch01/worked/10), [P9 4 × 5 system](#/sem1/aiml-zc416/ch01/worked/11), [P10 allowed right-hand sides](#/sem1/aiml-zc416/ch01/worked/12), Solved Set [P1](#/sem1/aiml-zc416/ch01/worked/1), [P2](#/sem1/aiml-zc416/ch01/worked/2); **L2:** Solved Set [P3](#/sem1/aiml-zc416/ch02/worked/1), [P4](#/sem1/aiml-zc416/ch02/worked/2), [P5](#/sem1/aiml-zc416/ch02/worked/3), [P6](#/sem1/aiml-zc416/ch02/worked/4); **L3:** [P7](#/sem1/aiml-zc416/ch03/f-ip/3), [P10 Gram–Schmidt](#/sem1/aiml-zc416/ch03/f-gs/16), [P9](#/sem1/aiml-zc416/ch03/f-gs/17); **L5:** Sheet [P2](#/sem1/aiml-zc416/ch05/f-eigen/22), [P9 spectral 3 × 3](#/sem1/aiml-zc416/ch05/f-eigen/29), [P12 SVD 2 × 3](#/sem1/aiml-zc416/ch05/f-svd/30); Solved Set [P12](#/sem1/aiml-zc416/ch05/f-eigen/2), [P14](#/sem1/aiml-zc416/ch05/f-eigen/3), [P15 SVD](#/sem1/aiml-zc416/ch05/f-svd/9), [P16 SVD](#/sem1/aiml-zc416/ch05/f-svd/10), [P17 rank-one](#/sem1/aiml-zc416/ch05/f-lowrank/15); **L8:** [P21 local vs global + GD](#/sem1/aiml-zc416/ch08/worked/3). Past papers: [Practice Paper Q1](#/sem1/aiml-zc416/p-pp/worked/1) → [Feb 2026 Q1](#/sem1/aiml-zc416/ch05/f-eigen/1) → [Mar 2026 Q1 triangular](#/sem1/aiml-zc416/p-es-mkp-2026/worked/1) → [P12 repeated eigenvalue](#/sem1/aiml-zc416/ch05/f-eigen/2) → [P14 spectral, powers](#/sem1/aiml-zc416/ch05/f-eigen/3) → [SVD, sir 5 Sep](#/sem1/aiml-zc416/ch05/f-svd/7) → [P15 2 × 2 SVD](#/sem1/aiml-zc416/ch05/f-svd/9) → [P16 2 × 3 SVD](#/sem1/aiml-zc416/ch05/f-svd/10) → [P17 rank-one](#/sem1/aiml-zc416/ch05/f-lowrank/15) → [P18 Cholesky](#/sem1/aiml-zc416/ch04/worked/1) · [Practice Paper Q2 two parameters](#/sem1/aiml-zc416/p-pp/worked/2) → [Feb 2026 Q2](#/sem1/aiml-zc416/p-es-reg-2026/worked/2) → [Sep 2024 Q1 general solution](#/sem1/aiml-zc416/p-es-reg-2024/worked/1) → [Sep 2024 makeup Q4 four subspaces](#/sem1/aiml-zc416/p-es-mkp-2024/worked/4) → sir's [P1](#/sem1/aiml-zc416/ch01/worked/1), [P2](#/sem1/aiml-zc416/ch01/worked/2), [P3](#/sem1/aiml-zc416/ch02/worked/1), [P4](#/sem1/aiml-zc416/ch02/worked/2), [P5](#/sem1/aiml-zc416/ch02/worked/3), [P6](#/sem1/aiml-zc416/ch02/worked/4) · [Practice Paper Q3](#/sem1/aiml-zc416/ch03/f-gs/15) → [Mar 2026 Q2](#/sem1/aiml-zc416/ch03/f-gs/14) → [Feb 2026 Q3(a)](#/sem1/aiml-zc416/ch03/f-ip/1) → [2022 Q3(a) for which ρ](#/sem1/aiml-zc416/ch03/f-ip/2) → [P10 weighted GS](#/sem1/aiml-zc416/ch03/f-gs/16) → [2022 makeup distance](#/sem1/aiml-zc416/ch03/f-norm/19) → [P11 projection](#/sem1/aiml-zc416/ch03/f-geom/21) · [Sep 2024 makeup Q2 cubic critical points](#/sem1/aiml-zc416/p-es-mkp-2024/worked/2) → the Hessian test in [Practice Paper Q4(c)](#/sem1/aiml-zc416/p-pp/worked/4) → sir's [P19](#/sem1/aiml-zc416/ch08/worked/1), [P20](#/sem1/aiml-zc416/ch08/worked/2), [P21](#/sem1/aiml-zc416/ch08/worked/3), [P22 Taylor](#/sem1/aiml-zc416/ch08/worked/4), [P25 chain rule](#/sem1/aiml-zc416/ch07/worked/1) → sir's [Lecture 6 set](#/sem1/aiml-zc416/ch06/worked) (gradients, Jacobians)",
-              "(part of the ≈ 15)",
-              "2 h"
+              "",
+              "10:30–11:45",
+              "*If time:* **L15–16** SVM dual, soft margin",
+              "1.25 h",
+              "≈ 5",
+              "👨‍🏫 [28 Nov class problem](#/sem1/aiml-zc416/ch15/f-hard/10) → 👨‍🏫 [Companion Q15 (must come)](#/sem1/aiml-zc416/ch15/f-hard/11) → 👨‍🏫 [Q8](#/sem1/aiml-zc416/ch15/f-hard/8) → 👨‍🏫 [Q9](#/sem1/aiml-zc416/ch15/f-hard/9) → [Mar 2026 Q6 soft-margin cost](#/sem1/aiml-zc416/ch15/f-soft/4)",
+              "Q9"
             ],
             [
-              "7",
-              "**Timed paper: Sep 2025** (only if time is left)",
-              "Closed site, timer at **2 h 30 min**, open book like the real exam. Then mark it with [the solutions](#/sem1/aiml-zc416/p-es-reg-2025) and add every slip to the mistakes list. (Sep 2025 questions are kept out of the blocks above so this paper is fresh.)",
-              "practice",
-              "3 h"
+              "",
+              "11:45 PM–12:00",
+              "read-through",
+              "15 min",
+              "",
+              "[Quick checks](#/sem1/aiml-zc416/exam-day/lesson/1) rules 1–16. Sleep by 12:15.",
+              ""
             ],
             [
-              "Night",
-              "Read-through, no new problems",
-              "[Quick checks board](#/sem1/aiml-zc416/exam-day/lesson/1) rules 13–16 + the Formulas tab · your mistakes list",
-              "–",
-              "20 min"
+              "**Thu 3 – Fri 4**",
+              "",
+              "DNN",
+              "—",
+              "",
+              "No MFML.",
+              ""
+            ],
+            [
+              "**Sat 5 Dec** (after DNN)",
+              "5:00–6:00 PM",
+              "*If time:* **L3** Inner product, Gram–Schmidt",
+              "1 h",
+              "≈ 3",
+              "[Sir P7](#/sem1/aiml-zc416/ch03/f-ip/3) → [Feb 2026 Q3(a)](#/sem1/aiml-zc416/ch03/f-ip/1) → [Practice Paper Q3 (GS)](#/sem1/aiml-zc416/ch03/f-gs/15) → [Mar 2026 Q2 (8 M)](#/sem1/aiml-zc416/ch03/f-gs/14)",
+              "Mar 2026 Q2"
+            ],
+            [
+              "",
+              "6:00–7:00",
+              "*If time:* **L5** Eigen, SVD",
+              "1 h",
+              "≈ 4",
+              "[Feb 2026 Q1](#/sem1/aiml-zc416/ch05/f-eigen/1) → [Mar 2026 Q1 triangular](#/sem1/aiml-zc416/p-es-mkp-2026/worked/1) → [P14 spectral, powers](#/sem1/aiml-zc416/ch05/f-eigen/3) → [P15 2 × 2 SVD](#/sem1/aiml-zc416/ch05/f-svd/9)",
+              "P15"
+            ],
+            [
+              "",
+              "7:00–7:30",
+              "*If time:* **L1–2** Rank, REF, subspaces",
+              "30 min",
+              "≈ 3",
+              "[Practice Paper Q2](#/sem1/aiml-zc416/p-pp/worked/2) → [Sep 2024 Q1 general solution](#/sem1/aiml-zc416/p-es-reg-2024/worked/1) → [Feb 2026 Q2](#/sem1/aiml-zc416/p-es-reg-2026/worked/2) → [↻ 2023 Q3(A): null space is a subspace](#/sem1/aiml-zc416/p-es-reg-2023/pending/3)",
+              "Feb 2026 Q2"
+            ],
+            [
+              "",
+              "7:30–7:50",
+              "*If time:* **L4, L6, L7** Cholesky, gradients, backprop",
+              "20 min",
+              "≈ 1",
+              "[P18 Cholesky](#/sem1/aiml-zc416/ch04/worked/1) → [P25 chain rule](#/sem1/aiml-zc416/ch07/worked/1)",
+              "P25"
+            ],
+            [
+              "",
+              "7:50–8:20",
+              "read-through, no new problems",
+              "30 min",
+              "",
+              "Your mistakes list → [Quick checks](#/sem1/aiml-zc416/exam-day/lesson/1) → re-do sir's 👨‍🏫 picks from memory (setup + answer only) → pack notes, calculator, hall ticket. Sleep early.",
+              ""
+            ],
+            [
+              "**Sun 6 Dec**",
+              "9:00 AM",
+              "**MFML end-sem**",
+              "",
+              "",
+              "Reach 45 min early.",
+              ""
+            ],
+            [
+              "",
+              "",
+              "**Total MFML**",
+              "**≈ 12 h**",
+              "**≈ 40**",
+              "Wed L8–14 ≈ 7.5 h (+ L15–16 if time) · Sat ≈ 3.3 h",
+              ""
             ]
           ]
         },
         {
           "type": "note",
-          "label": "Why this order",
+          "label": "How to keep to it",
           "color": "blue",
-          "text": "• **Post-mid is ≈ 60% of the paper** (SVM ≈ 10, PCA ≈ 6, KKT ≈ 4–6, GD ≈ 6), so it gets the fresh morning hours.\n• Pre-mid ≈ 15/40 in the 2026 papers (sir guessed ≈ 10): tonight's sweep covers most of it; the tougher pre-mid problems close the gap tomorrow afternoon.\n• Target 30/40: about 13 from pre-mid + 17 from post-mid.\n• If Wednesday runs out, drop block 7 (the timed paper) first, never blocks 1–5."
+          "text": "• Already solved before? Write the setup and first two lines, then check *Answers at a glance*. New? Solve on paper, about 3.5 min per mark.\n• Over budget by 15 min: cut the last problem in that row (right-hand column) and move on. Never drop SVM, PCA or the Lagrangian rows.\n• Keep the one-sheet mistakes list; it is Saturday's read-through."
         },
         {
           "type": "note",
-          "label": "After Wed: Sat 5 Dec evening (after the DNN exam)",
+          "label": "If you find spare time",
           "color": "green",
-          "text": "No new problems. Read your mistakes list, re-do the 👨‍🏫 sir's picks from memory (setup + answer only), read the Quick checks board and the Formulas tab, pack the bound notes (MFML allows class notes and slides), calculator, hall ticket. Sleep early: reporting time is 45 min before 9:00."
+          "text": "In this order: the rest of [Lecture 15 study order](#/sem1/aiml-zc416/ch15/lesson/1) (≈ 1 h) · [KKT four cases](#/sem1/aiml-zc416/ch11/f-lagrange/56) and [2024 makeup Q1A (10 M)](#/sem1/aiml-zc416/ch11/f-lagrange/12) · the rest of [Lecture 3 study order](#/sem1/aiml-zc416/ch03/lesson/1) (≈ 1.5 h) · [Lecture 2 Pending tab](#/sem1/aiml-zc416/ch02/pending) (≈ 45 min) · the timed [Sep 2025 paper](#/sem1/aiml-zc416/p-es-reg-2025) (2.5 h)."
         }
       ]
     },
@@ -518,6 +490,80 @@
         },
         {
           "type": "note",
+          "label": "Same thing, three names",
+          "color": "blue",
+          "text": "**Zero solution = trivial solution = x = y = z = 0** (x = 0). It always solves Ax = 0, so it tells you nothing.\n**Non-zero solution = non-trivial solution**: at least one variable ≠ 0. It exists ⇔ rank(A) < n (square A: ⇔ det A = 0)."
+        },
+        {
+          "type": "h",
+          "text": "Which test does the question want? Subspace vs basis vs norm vs inner product",
+          "_whichtest": true
+        },
+        {
+          "type": "table",
+          "_whichtest": true,
+          "head": [
+            "",
+            "Subspace test (L2 §1)",
+            "Basis test (L3 Sheet Q1(c), L2 §3)"
+          ],
+          "rows": [
+            [
+              "**The question is about**",
+              "a **set** W (often infinitely many vectors, given by a rule)",
+              "a **specific list** of vectors {u, v, w}"
+            ],
+            [
+              "**It asks**",
+              "\"Is W a vector space by itself?\"",
+              "\"Do these few vectors build the whole space, with none wasted?\""
+            ],
+            [
+              "**The checks**",
+              "(1) 0 ∈ W · (2) closed under + · (3) closed under scalar ·",
+              "(1) **independent** · (2) **spans** the space"
+            ],
+            [
+              "**Typical tool**",
+              "plug the rule into general u, v, c (one counter-example disproves)",
+              "det ≠ 0, or row-reduce and count pivots"
+            ],
+            [
+              "**Answer looks like**",
+              "\"W is / is not a subspace\"",
+              "\"{u, v, w} is a basis, dim = 3\""
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "How they connect",
+          "color": "blue",
+          "_whichtest": true,
+          "text": "First the set must be a space (subspace test), then a basis is the smallest list that builds it. Example [L2 §3 Q4](#/sem1/aiml-zc416/ch02/worked/20): the plane x + y + z = 0 is a subspace; basis {(−1, 1, 0), (−1, 0, 1)}, dim = 2."
+        },
+        {
+          "type": "list",
+          "_whichtest": true,
+          "items": [
+            "\"Is this **set** a subspace / vector space?\" → **0 ∈ W, closed under +, closed under scalar ·**",
+            "\"Are these **vectors** a basis?\" → **independent + spans** (det ≠ 0 gives both)",
+            "\"Is this **function** a norm / distance?\" → **‖x‖ ≥ 0 (= 0 only for 0), ‖cx‖ = |c|‖x‖, triangle inequality**",
+            "\"Is this an **inner product**?\" → **symmetric + positive definite** (bilinear is automatic for xᵀAy)"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "17 · Calculator in radians for calculus"
+        },
+        {
+          "type": "note",
+          "label": "Before the exam starts",
+          "color": "red",
+          "text": "Taylor, derivatives, e^{x} sin y: angles are in **radians**. sin 0.2 = 0.198669 (RAD), not 0.00349 (DEG). Quick check: for a small angle, sin y ≈ y.\nCasio fx-82MS: press **MODE** twice until `Deg Rad Gra` shows, then **2** (Rad); an **R** appears at the top. Check: sin 0.2 = 0.198669. Back to degrees: MODE, MODE, **1** (a **D** appears).\nUse DEG only when the angle is written with °, e.g. cos 60°. Example: [L7 set A2](#/sem1/aiml-zc416/ch08/worked/6)."
+        },
+        {
+          "type": "note",
           "color": "red",
           "label": "Keep adding",
           "text": "New rules go at the end of this board as they come up while studying."
@@ -599,67 +645,673 @@
     {
       "name": "Finding a minimiser",
       "formula": "∇J = 0, solve; then H positive definite (leading minors > 0) ⇒ minimum",
-      "note": "Practice Paper Q4(c)"
+      "note": "Practice Paper Q4(c)",
+      "group": "Exam day"
     },
     {
       "name": "Momentum, first step",
       "formula": "v₁ = −η∇f(w₀) ⇒ w₁ = w₀ − η∇f(w₀) (same as plain GD)",
-      "note": "The difference starts at step 2"
+      "note": "The difference starts at step 2",
+      "group": "Exam day"
     },
     {
       "name": "Momentum update",
       "formula": "vₜ₊₁ = βvₜ − η∇f(wₜ),  wₜ₊₁ = wₜ + vₜ₊₁,  v₀ = 0",
-      "note": "Use the question's own form if it gives one"
+      "note": "Use the question's own form if it gives one",
+      "group": "Exam day"
     },
     {
       "name": "Double-check signs",
       "formula": "Check the sign before every number: −η × (−g) = +ηg;  w + v with v < 0 means subtract",
-      "note": "One wrong sign breaks every later step"
+      "note": "One wrong sign breaks every later step",
+      "group": "Exam day"
     },
     {
       "name": "Time per question",
       "formula": "150 min, 40 marks, 6 questions ⇒ ~25 min per question; keep 15 min aside ⇒ ~3.4 min per mark (4 m ≈ 14 min, 6 m ≈ 20, 7 m ≈ 24, 8 m ≈ 27)",
-      "note": "Stuck at 1.5× the budget? Move on and come back"
+      "note": "Stuck at 1.5× the budget? Move on and come back",
+      "group": "Exam day"
     },
     {
       "name": "Momentum, starting velocity",
       "formula": "v₀ = (0, 0) unless given; w₀ is the starting point (a different thing)",
-      "note": "Write \"assume v₀ = 0\" · ✓ confirmed by Saurabh sir (2023 Q1A)"
+      "note": "Write \"assume v₀ = 0\" · ✓ confirmed by Saurabh sir (2023 Q1A)",
+      "group": "Exam day"
     },
     {
       "name": "GD step-size behaviour",
       "formula": "r = 1 − αλ (λ = f″): α < 1/λ monotone; 1/λ < α < 2/λ oscillating; α > 2/λ divergent",
-      "note": "f = x²: cut-offs 0.5 and 1 · α = (1 − r)/2"
+      "note": "f = x²: cut-offs 0.5 and 1 · α = (1 − r)/2",
+      "group": "Exam day"
     },
     {
       "name": "Directional derivative",
       "formula": "D_{u} f = ∇f · u,  u = d/‖d‖ (unit length first)",
-      "note": "d = (3, 4) ⇒ u = (3/5, 4/5); skipping it gives 5× too big"
+      "note": "d = (3, 4) ⇒ u = (3/5, 4/5); skipping it gives 5× too big",
+      "group": "Exam day"
     },
     {
       "name": "PCA: verify Var(Y₁) = λ₁",
       "formula": "Y₁ₙ = α₁ᵀ(xₙ − μ) → mean of Y₁ₙ → Var = (1/N) Σ (Y₁ₙ − mean)² = λ₁   (1/N, not 1/(N − 1))",
-      "note": "Unit α₁, centred points, divide by N"
+      "note": "Unit α₁, centred points, divide by N",
+      "group": "Exam day"
     },
     {
       "name": "SVM: guess first",
       "formula": "closest ± pair = support vectors → α₁ = α₂ = α → D(α) = 2α − ½(…)α², dD/dα = 0 → w = Σαᵢyᵢxᵢ → b from yₛ(wᵀxₛ + b) = 1",
-      "note": "Two points: α = 2/‖x₁ − x₂‖² · check all scores ≥ 1"
+      "note": "Two points: α = 2/‖x₁ − x₂‖² · check all scores ≥ 1",
+      "group": "Exam day"
     },
     {
       "name": "SVM: margin",
       "formula": "margin = 2/‖w‖",
-      "note": "w = (½, ½) ⇒ 2/(1/√2) = 2√2"
+      "note": "w = (½, ½) ⇒ 2/(1/√2) = 2√2",
+      "group": "Exam day"
     },
     {
       "name": "SVM: soft-margin cost",
       "formula": "½‖w‖² + C Σ ξᵢ,   ξᵢ = max(0, 1 − yᵢ(wᵀxᵢ + b))",
-      "note": "C and w, b (or ξᵢ) given: just compute"
+      "note": "C and w, b (or ξᵢ) given: just compute",
+      "group": "Exam day"
     },
     {
       "name": "Equality constraint",
       "formula": "∇f = λ∇h and h = 0 → solve; λ any sign",
-      "note": "x² + y², xy = 1 ⇒ λ = 2, (±1, ±1), min 2"
+      "note": "x² + y², xy = 1 ⇒ λ = 2, (±1, ±1), min 2",
+      "group": "Exam day"
+    },
+    {
+      "group": "Exam day",
+      "name": "Classify a 1-D stationary point",
+      "formula": "f′ = 0;  f″ > 0 ⇒ local min;  f″ < 0 ⇒ local max;  f″ = 0 ⇒ test fails",
+      "note": "No D in one variable. [L9 set P1](#/sem1/aiml-zc416/ch09/f-gd/10)"
+    },
+    {
+      "group": "Exam day",
+      "name": "Global minimum (one variable)",
+      "formula": "any end → −∞ ⇒ no global min;  both ends → +∞ ⇒ global min = smallest local min",
+      "note": "Odd power (x³): never. Even power, + coefficient (3x⁴): yes, the lowest local min. Even power, − coefficient: never. [Sir P21](#/sem1/aiml-zc416/ch08/worked/3)"
+    },
+    {
+      "group": "Exam day",
+      "name": "GD: watch out, write every step",
+      "formula": "① gradient at the OLD point: ∇f(xₖ);  ② move = γ∇f(xₖ);  ③ new point = old point − move  (xₖ₊₁ = xₖ − γ∇f(xₖ)), never gradient − move;  ④ f at the new point, every iteration (\"reporting f each time\")",
+      "note": "Check: f must drop and the point must move toward the minimiser · L9 set P4: (0, 0) → (0.5, 1) → (0.75, 1.5), f 5 → 1.25 → 0.3125"
+    },
+    {
+      "name": "Number of solutions",
+      "formula": "rank(A) < rank([A|b]) ⇒ none;  rank(A) = rank([A|b]) = n ⇒ unique;  = r < n ⇒ infinitely many",
+      "note": "n − r free variables · L1 P3, P4",
+      "group": "L1 Systems"
+    },
+    {
+      "name": "General solution",
+      "formula": "x = x_{p} + (null-space part);  x_{p}: free variables = 0;  null vectors: one free variable = 1, b → 0",
+      "note": "Sir's P1, L1 P4",
+      "group": "L1 Systems"
+    },
+    {
+      "name": "Rank–nullity",
+      "formula": "rank(A) + nullity(A) = n (number of columns)",
+      "note": "L1 P6",
+      "group": "L1 Systems"
+    },
+    {
+      "name": "REF vs RREF",
+      "formula": "REF: rank, consistency, det, independence;  RREF: general solution, null-space basis, inverse",
+      "note": "Match the question's wording",
+      "group": "L1 Systems"
+    },
+    {
+      "name": "Other names",
+      "formula": "REF = row echelon form = echelon form = staircase form (result of Gaussian elimination);  RREF = reduced row echelon form = row canonical form = Gauss–Jordan form",
+      "note": "\"Reduce to echelon form\" ⇒ REF is enough; \"reduced\" / \"canonical\" / \"Gauss–Jordan\" ⇒ go to RREF",
+      "group": "L1 Systems"
+    },
+    {
+      "name": "Inverse",
+      "formula": "[A | I] → RREF → [I | A⁻¹];  2 × 2: A⁻¹ = (1/(ad − bc))[[d, −b], [−c, a]]",
+      "note": "Lecture_1 p. 61–62",
+      "group": "L1 Systems"
+    },
+    {
+      "name": "Parametric system",
+      "formula": "Eliminate keeping the parameter; last row [0 0 a − 3 | b − 14]: a ≠ 3 unique; a = 3, b ≠ 14 none; a = 3, b = 14 infinitely many",
+      "note": "Never divide by a − 3 before the case split · L1 P8, PP Q2",
+      "group": "L1 Systems"
+    },
+    {
+      "name": "Trivial vs non-trivial",
+      "formula": "zero solution = trivial solution = x = 0 (x = y = z = 0): always solves Ax = 0;  non-zero = non-trivial: exists ⇔ rank(A) < n",
+      "note": "Square A: non-trivial ⇔ det A = 0 · L1 P5",
+      "group": "L1 Systems"
+    },
+    {
+      "name": "Subspace test",
+      "formula": "0 ∈ W;  u, v ∈ W ⇒ u + v ∈ W;  c ∈ ℝ ⇒ cu ∈ W",
+      "note": "One counter-example disproves · L2 §1",
+      "group": "L2 Spaces"
+    },
+    {
+      "name": "Independence",
+      "formula": "c₁v₁ + … + cₖvₖ = 0 ⇒ all cᵢ = 0;  n vectors in ℝⁿ: det ≠ 0 ⇔ independent",
+      "note": "Rank = number of vectors · L2 §2",
+      "group": "L2 Spaces"
+    },
+    {
+      "name": "Span vs basis",
+      "formula": "span{v₁, …, vₖ} = all c₁v₁ + … + cₖvₖ (a subspace; extras allowed);  basis = independent + spans;  dim = number of basis vectors",
+      "note": "Basis of a span: row-reduce, keep the pivot columns of the original matrix · Sir's P5: span of 4 vectors = plane x − y + z = 0, basis {v₁, v₂}",
+      "svg": "<div class=\"cs-fig-pair\"><svg viewBox=\"0 0 280 292\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Span: span{v₁, v₂, v₃} = the whole shaded plane\"><defs><marker id=\"sbSB\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1f6feb\"/></marker><marker id=\"sbSG\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#0f8a5f\"/></marker><marker id=\"sbSO\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#e8833a\"/></marker></defs><text x=\"140\" y=\"26\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2340\">SPAN</text><text x=\"140\" y=\"48\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#1d2340\">span{v₁, v₂, v₃} = the whole shaded plane</text><text x=\"140\" y=\"66\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#1d2340\">(every c₁v₁ + c₂v₂ + c₃v₃)</text><text x=\"140\" y=\"278\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#1d2340\">3 vectors, but only a 2-D plane</text><polygon points=\"25,210 175,240 260,123 110,93\" fill=\"#4318FF\" fill-opacity=\".08\" stroke=\"#4318FF\" stroke-opacity=\".35\" stroke-width=\"1.5\"/><line x1=\"115\" y1=\"180\" x2=\"185\" y2=\"195\" stroke=\"#1f6feb\" stroke-width=\"3\" marker-end=\"url(#sbSB)\"/><line x1=\"115\" y1=\"180\" x2=\"135\" y2=\"115\" stroke=\"#0f8a5f\" stroke-width=\"3\" marker-end=\"url(#sbSG)\"/><line x1=\"115\" y1=\"180\" x2=\"205\" y2=\"130\" stroke=\"#e8833a\" stroke-width=\"3\" marker-end=\"url(#sbSO)\"/><circle cx=\"115\" cy=\"180\" r=\"3.5\" fill=\"#1d2340\"/><text x=\"99\" y=\"196\" font-size=\"14\" fill=\"#1d2340\">0</text><text x=\"191\" y=\"210\" font-size=\"17\" font-weight=\"700\" fill=\"#1f6feb\">v₁</text><text x=\"109\" y=\"111\" font-size=\"17\" font-weight=\"700\" fill=\"#0f8a5f\">v₂</text><text x=\"217\" y=\"120\" font-size=\"17\" font-weight=\"700\" fill=\"#e8833a\">v₃</text></svg><svg viewBox=\"0 0 280 292\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Basis: {v₁, v₂}: independent + spans the plane\"><defs><marker id=\"sbBB\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1f6feb\"/></marker><marker id=\"sbBG\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#0f8a5f\"/></marker><marker id=\"sbBO\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#e8833a\"/></marker></defs><text x=\"140\" y=\"26\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d2340\">BASIS</text><text x=\"140\" y=\"48\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#1d2340\">{v₁, v₂}: independent + spans the plane</text><text x=\"140\" y=\"66\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#1d2340\">⇒ basis, dim = 2</text><text x=\"140\" y=\"278\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#d33\">v₃ = v₁ + v₂ is redundant</text><polygon points=\"25,210 175,240 260,123 110,93\" fill=\"#4318FF\" fill-opacity=\".08\" stroke=\"#4318FF\" stroke-opacity=\".35\" stroke-width=\"1.5\"/><line x1=\"115\" y1=\"180\" x2=\"185\" y2=\"195\" stroke=\"#1f6feb\" stroke-width=\"3\" marker-end=\"url(#sbBB)\"/><line x1=\"115\" y1=\"180\" x2=\"135\" y2=\"115\" stroke=\"#0f8a5f\" stroke-width=\"3\" marker-end=\"url(#sbBG)\"/><line x1=\"115\" y1=\"180\" x2=\"205\" y2=\"130\" stroke=\"#e8833a\" stroke-width=\"3\" marker-end=\"url(#sbBO)\" stroke-dasharray=\"6 5\" stroke-opacity=\".5\"/><path d=\"M193,118 l22,22 M215,118 l-22,22\" stroke=\"#d33\" stroke-width=\"2.5\"/><circle cx=\"115\" cy=\"180\" r=\"3.5\" fill=\"#1d2340\"/><text x=\"99\" y=\"196\" font-size=\"14\" fill=\"#1d2340\">0</text><text x=\"191\" y=\"210\" font-size=\"17\" font-weight=\"700\" fill=\"#1f6feb\">v₁</text><text x=\"109\" y=\"111\" font-size=\"17\" font-weight=\"700\" fill=\"#0f8a5f\">v₂</text><text x=\"217\" y=\"120\" font-size=\"17\" font-weight=\"700\" fill=\"#e8833a\">v₃</text></svg></div>",
+      "caption": "Span is the set you can reach; a basis is the shortest list that reaches all of it. Removing a basis vector shrinks the span; adding any vector makes the list dependent.",
+      "group": "L2 Spaces"
+    },
+    {
+      "name": "Basis and dimension",
+      "formula": "basis = independent + spanning;  dim = number of basis vectors = number of pivots",
+      "note": "n independent vectors in ℝⁿ are automatically a basis",
+      "group": "L2 Spaces"
+    },
+    {
+      "name": "Column space",
+      "formula": "basis = pivot columns of the original A (not of the RREF)",
+      "note": "Sir's P4",
+      "group": "L2 Spaces"
+    },
+    {
+      "name": "Membership",
+      "formula": "u ∈ span{v₁, …} ⇔ [v₁ … | u] is consistent",
+      "note": "Sir's P4, P5",
+      "group": "L2 Spaces"
+    },
+    {
+      "name": "Plane through 0",
+      "formula": "n = a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁);  plane: n·x = 0",
+      "note": "Sir's P5",
+      "group": "L2 Spaces"
+    },
+    {
+      "name": "Norm",
+      "formula": "‖λx‖ = |λ|‖x‖;  ‖x + y‖ ≤ ‖x‖ + ‖y‖;  ‖x‖ = 0 ⇔ x = 0",
+      "note": "p. 2",
+      "group": "L3 Inner products"
+    },
+    {
+      "name": "Inner product from A",
+      "formula": "⟨x, y⟩ = xᵀAy, A symmetric positive definite",
+      "note": "p. 5",
+      "group": "L3 Inner products"
+    },
+    {
+      "name": "Positive definite test",
+      "formula": "Leading minors D₁, D₂, … > 0 (or all λ > 0)",
+      "note": "Lecture 4",
+      "group": "L3 Inner products"
+    },
+    {
+      "name": "Induced norm, distance",
+      "formula": "‖x‖ = √⟨x, x⟩;  d(x, y) = ‖x − y‖",
+      "note": "p. 7, 9",
+      "group": "L3 Inner products"
+    },
+    {
+      "name": "Cauchy–Schwarz",
+      "formula": "|⟨x, y⟩| ≤ ‖x‖‖y‖",
+      "note": "p. 7–8",
+      "group": "L3 Inner products"
+    },
+    {
+      "name": "Angle, orthogonality",
+      "formula": "cos ω = ⟨x, y⟩/(‖x‖‖y‖);  x ⊥ y ⇔ ⟨x, y⟩ = 0",
+      "note": "p. 11–14",
+      "group": "L3 Inner products"
+    },
+    {
+      "name": "Orthogonal matrix",
+      "formula": "QᵀQ = I = QQᵀ;  ‖Qx‖ = ‖x‖",
+      "note": "p. 17–19",
+      "group": "L3 Inner products"
+    },
+    {
+      "name": "Gram–Schmidt",
+      "formula": "uₖ = vₖ − Σⱼ<ₖ (⟨vₖ, uⱼ⟩/⟨uⱼ, uⱼ⟩)uⱼ;  eₖ = uₖ/‖uₖ‖",
+      "note": "p. 20–22, Companion §6",
+      "group": "L3 Inner products"
+    },
+    {
+      "name": "Determinant and row operations",
+      "formula": "replacement Rᵢ + cRⱼ: no change;  swap: × (−1);  scale Rᵢ → cRᵢ: × c;  triangular: product of the diagonal",
+      "note": "Sir's P6: det = product of pivots",
+      "group": "L4 Det, eigen, Cholesky"
+    },
+    {
+      "name": "Determinant rules",
+      "formula": "det(AB) = det A·det B;  det(Aᵀ) = det A;  det(A⁻¹) = 1/det A;  det(Aᵏ) = (det A)ᵏ",
+      "group": "L4 Det, eigen, Cholesky"
+    },
+    {
+      "name": "Characteristic polynomial",
+      "formula": "det(A − λI) = 0;  2 × 2: λ² − (tr A)λ + det A = 0",
+      "group": "L4 Det, eigen, Cholesky"
+    },
+    {
+      "name": "Trace and determinant",
+      "formula": "tr A = Σλᵢ;  det A = Πλᵢ",
+      "note": "Quick check of eigenvalues · L4–5 P6",
+      "group": "L4 Det, eigen, Cholesky"
+    },
+    {
+      "name": "Eigenvalues of functions of A",
+      "formula": "Aᵏ: λᵏ;  A⁻¹: 1/λ;  p(A): p(λ)  (same eigenvectors)",
+      "note": "L4–5 P7",
+      "group": "L4 Det, eigen, Cholesky"
+    },
+    {
+      "name": "Diagonalisable",
+      "formula": "diagonalisable ⇔ gm = am for every λ;  gm = n − rank(A − λI)",
+      "note": "Symmetric ⇒ always (spectral theorem) · L4–5 P1",
+      "group": "L4 Det, eigen, Cholesky"
+    },
+    {
+      "name": "Cholesky",
+      "formula": "l_{jj} = √(a_{jj} − Σ_{k<j} l_{jk}²);  l_{ij} = (a_{ij} − Σ_{k<j} l_{ik}l_{jk})/l_{jj};  det A = (Π l_{jj})²",
+      "note": "Solve Ly = b, then Lᵀx = y · Sir's P18",
+      "group": "L4 Det, eigen, Cholesky"
+    },
+    {
+      "name": "Eigendecomposition",
+      "formula": "A = PDP⁻¹,  Aᵏ = PDᵏP⁻¹",
+      "note": "p. 4–6",
+      "group": "L5 Eigen, SVD"
+    },
+    {
+      "name": "Spectral decomposition",
+      "formula": "A = QΛQᵀ = Σ λᵢqᵢqᵢᵀ (symmetric)",
+      "note": "p. 10",
+      "group": "L5 Eigen, SVD"
+    },
+    {
+      "name": "SVD",
+      "formula": "A = UΣVᵀ; U m × m, Σ m × n, V n × n",
+      "note": "p. 12–13",
+      "group": "L5 Eigen, SVD"
+    },
+    {
+      "name": "Singular values",
+      "formula": "σᵢ = √λᵢ(AᵀA)",
+      "note": "p. 14",
+      "group": "L5 Eigen, SVD"
+    },
+    {
+      "name": "Left / right vectors",
+      "formula": "uᵢ = Avᵢ/σᵢ;  vᵢ = Aᵀuᵢ/σᵢ",
+      "note": "p. 16",
+      "group": "L5 Eigen, SVD"
+    },
+    {
+      "name": "Rank-k approximation",
+      "formula": "Â(k) = Σᵢ≤ₖ σᵢuᵢvᵢᵀ",
+      "note": "p. 26–27",
+      "group": "L5 Eigen, SVD"
+    },
+    {
+      "name": "Norms",
+      "formula": "‖A‖₂ = σ₁;  ‖A‖²_{F} = Σσᵢ²",
+      "note": "p. 28",
+      "group": "L5 Eigen, SVD"
+    },
+    {
+      "name": "PCA link",
+      "formula": "X̂ = UΣVᵀ ⇒ λ = σ²/N, PCs = columns of V",
+      "note": "Lecture 13",
+      "group": "L5 Eigen, SVD"
+    },
+    {
+      "name": "Partial derivative",
+      "formula": "∂f/∂x: treat every other variable as a constant",
+      "group": "L6 Gradients"
+    },
+    {
+      "name": "Gradient",
+      "formula": "∇f = [∂f/∂x₁, …, ∂f/∂xₙ]  (row vector)",
+      "group": "L6 Gradients"
+    },
+    {
+      "name": "Jacobian",
+      "formula": "f: ℝⁿ → ℝᵐ ⇒ J is m × n;  Jᵢⱼ = ∂fᵢ/∂xⱼ;  row i = ∇fᵢ",
+      "note": "L6 P6",
+      "group": "L6 Gradients"
+    },
+    {
+      "name": "Chain rule",
+      "formula": "df/dt = Σᵢ (∂f/∂xᵢ)(dxᵢ/dt);  ∇(g(h)) = g′(h)∇h",
+      "note": "L6 P4, P5 · Sep 2025 Q3",
+      "group": "L6 Gradients"
+    },
+    {
+      "name": "Vector identities",
+      "formula": "∇(bᵀx) = bᵀ;  ∇(xᵀx) = 2xᵀ;  ∇(xᵀAx) = xᵀ(A + Aᵀ)  (= 2xᵀA if A symmetric)",
+      "note": "L6 P8",
+      "group": "L6 Gradients"
+    },
+    {
+      "name": "Norm",
+      "formula": "∇‖x‖ = xᵀ/‖x‖;  ∇ ln‖x‖² = 2xᵀ/‖x‖²",
+      "note": "L6 P4",
+      "group": "L6 Gradients"
+    },
+    {
+      "name": "Activation derivatives",
+      "formula": "σ′(z) = σ(z)(1 − σ(z));  tanh′(z) = 1 − tanh²(z)",
+      "group": "L7 Backprop"
+    },
+    {
+      "name": "One neuron",
+      "formula": "δ = ∂L/∂z = (∂L/∂ŷ)·σ′(z);  ∂L/∂wᵢ = δ·xᵢ;  ∂L/∂b = δ",
+      "note": "Compute δ once, reuse · Sir's P25, L7 C2",
+      "group": "L7 Backprop"
+    },
+    {
+      "name": "Squared loss",
+      "formula": "L = ½(ŷ − t)² ⇒ ∂L/∂ŷ = ŷ − t",
+      "group": "L7 Backprop"
+    },
+    {
+      "name": "Linear layer",
+      "formula": "z = Wx ⇒ ∇ₓL = Wᵀ∇_{z}L",
+      "note": "L7 C1",
+      "group": "L7 Backprop"
+    },
+    {
+      "name": "Several paths",
+      "formula": "∂f/∂x = Σ over intermediates u: (∂f/∂u)(∂u/∂x)",
+      "note": "L7 C3",
+      "group": "L7 Backprop"
+    },
+    {
+      "name": "Taylor, one variable",
+      "formula": "f(x) ≈ f(a) + f′(a)(x − a) + f″(a)(x − a)²/2! + f‴(a)(x − a)³/3! + …",
+      "note": "L7 A1, A3",
+      "group": "L8 Taylor, Hessian"
+    },
+    {
+      "name": "Taylor, two variables",
+      "formula": "f(x₀ + h) ≈ f(x₀) + ∇f(x₀)ᵀh + ½hᵀH(x₀)h",
+      "note": "Cross term: ½·2f_{xy}h₁h₂ · Sir's P22",
+      "group": "L8 Taylor, Hessian"
+    },
+    {
+      "name": "Hessian",
+      "formula": "H = [[f_{xx}, f_{xy}], [f_{xy}, f_{yy}]]",
+      "group": "L8 Taylor, Hessian"
+    },
+    {
+      "name": "Second-derivative test",
+      "formula": "D = f_{xx}f_{yy} − f_{xy}²:  D > 0, f_{xx} > 0 ⇒ min;  D > 0, f_{xx} < 0 ⇒ max;  D < 0 ⇒ saddle;  D = 0 ⇒ inconclusive",
+      "note": "Sir's P19, P20",
+      "group": "L8 Taylor, Hessian"
+    },
+    {
+      "name": "One variable",
+      "formula": "F′(c) = 0;  F″(c) > 0 ⇒ local min;  F″(c) < 0 ⇒ local max;  check ±∞ before saying global",
+      "note": "Sir's P21, L9 P1",
+      "group": "L8 Taylor, Hessian"
+    },
+    {
+      "name": "Gradient descent rule",
+      "formula": "wₜ₊₁ = wₜ − η∇f(wₜ)",
+      "note": "Slide 9 (the slide writes x(i+1) = x(i) − γᵢ((∇f)(x(i)))ᵀ). η is the step size.",
+      "group": "L9 GD"
+    },
+    {
+      "name": "Learning rate decay",
+      "formula": "wₜ₊₁ = wₜ − ηₜ∇J\nexponential: ηₜ = η₀·e^(−kt)\ninverse: ηₜ = {{ η₀ // 1 + k·t }}",
+      "note": "Slides 15-16.",
+      "group": "L9 GD"
+    },
+    {
+      "name": "Loss for a line (slide 4)",
+      "formula": "L(a, b) = Σ (y − (a·x + b))²\nexam form: J = ½ Σ (ŷ − y)²",
+      "note": "a is the slope and b the intercept; the exam uses w1 and w0.",
+      "group": "L9 GD"
+    },
+    {
+      "name": "Second-derivative / Hessian test",
+      "formula": "one variable: second derivative > 0 means minimum\ntwo variables: fxx > 0 and fxx·fyy − fxy² > 0",
+      "note": "Slide 7 and Lecture 8 slides 16-17.",
+      "group": "L9 GD"
+    },
+    {
+      "name": "Stable step size (add-on)",
+      "formula": "0 < η < 2 / λmax(H)",
+      "note": "Sourabh sir's Lecture 10 companion and Problems 26-27.",
+      "group": "L9 GD"
+    },
+    {
+      "name": "Min-max scaling",
+      "formula": "x′ = (x − min)/(max − min)",
+      "note": "Use the training min, max · L10 P1",
+      "group": "L10 Optimisation"
+    },
+    {
+      "name": "Standardisation",
+      "formula": "z = (x − μ)/σ  (population σ)",
+      "note": "L10 P1, P3",
+      "group": "L10 Optimisation"
+    },
+    {
+      "name": "Per-direction factor",
+      "formula": "GD on a quadratic: error × (1 − γλᵢ) per step;  stable ⇔ 0 < γ < 2/λ_max;  negative factor ⇒ oscillates",
+      "note": "L10 P4",
+      "group": "L10 Optimisation"
+    },
+    {
+      "name": "Condition number",
+      "formula": "κ = λ_{max}/λ_min  (κ ≈ 1 ⇒ fast GD; scaling lowers κ)",
+      "note": "L10 P4, P7",
+      "group": "L10 Optimisation"
+    },
+    {
+      "name": "Random restarts",
+      "formula": "P(at least one success in k runs) = 1 − (1 − p)ᵏ",
+      "note": "L10 P6",
+      "group": "L10 Optimisation"
+    },
+    {
+      "name": "Finding a minimiser",
+      "formula": "∇J = 0, solve; then H positive definite ⇒ minimum",
+      "note": "Quick check on exam day",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "Momentum (answer keys)",
+      "formula": "v ← βv − η∇f,  w ← w + v",
+      "note": "Slides p. 10: xᵢ₊₁ = xᵢ − γ∇f + β(xᵢ − xᵢ₋₁)",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "AdaGrad",
+      "formula": "A ← A + (∇f)²,  w ← w − η∇f/√A",
+      "note": "p. 14 (the slides write α for η)",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "RMSProp",
+      "formula": "A ← ρA + (1 − ρ)(∇f)²,  w ← w − η∇f/√A",
+      "note": "p. 16",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "Adam",
+      "formula": "F ← ρ_{f}F + (1 − ρ_{f})∇f,  w ← w − ηₜF/√A,  ηₜ = η√(1 − ρᵗ)/(1 − ρ_{f}ᵗ)",
+      "note": "p. 17–18 (Sourabh sir: m, v, β₁, β₂)",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "Lagrangian",
+      "formula": "L = f + Σλᵢgᵢ + Σμⱼhⱼ,  gᵢ ≤ 0,  hⱼ = 0,  λᵢ ≥ 0,  μⱼ any sign",
+      "note": "p. 20–21",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "Dual",
+      "formula": "D(λ) = minₓ L;  max D(λ) s.t. λ ≥ 0",
+      "note": "p. 22",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "Weak duality",
+      "formula": "maxλ minₓ L ≤ minₓ maxλ L",
+      "note": "p. 22–25",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "LP dual",
+      "formula": "min cᵀx s.t. Ax ≤ b  ⇒  max −bᵀλ s.t. c + Aᵀλ = 0, λ ≥ 0",
+      "note": "p. 29–31",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "QP dual",
+      "formula": "D(λ) = −½(c + Aᵀλ)ᵀQ⁻¹(c + Aᵀλ) − bᵀλ",
+      "note": "p. 32–33",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "Convex function",
+      "formula": "f(θx + (1 − θ)y) ≤ θf(x) + (1 − θ)f(y)",
+      "note": "p. 28",
+      "group": "L11 Momentum, KKT"
+    },
+    {
+      "name": "Covariance (centred)",
+      "formula": "S = (1/N) Σ xₙxₙᵀ",
+      "note": "p. 5, 8 · say if you use N − 1",
+      "group": "L12 PCA"
+    },
+    {
+      "name": "PCA problem",
+      "formula": "max bᵀSb s.t. bᵀb = 1 ⇒ Sb = λb, Var = λ",
+      "note": "p. 11–13",
+      "group": "L12 PCA"
+    },
+    {
+      "name": "2 × 2 eigenvalues",
+      "formula": "λ = tr/2 ± √((tr/2)² − det)",
+      "note": "check sum = tr, product = det",
+      "group": "L12 PCA"
+    },
+    {
+      "name": "Score",
+      "formula": "z = v₁ᵀ(x − μ)",
+      "note": "mean of z² = λ₁",
+      "group": "L12 PCA"
+    },
+    {
+      "name": "Share of variance",
+      "formula": "λ₁ / Σλ",
+      "note": "",
+      "group": "L12 PCA"
+    },
+    {
+      "name": "Code and rebuild",
+      "formula": "z = Bᵀx, x̃ = Bz",
+      "note": "p. 6",
+      "group": "L12 PCA"
+    },
+    {
+      "name": "Code and rebuild",
+      "formula": "z = Bᵀ(x − μ), x̃ = μ + Bz",
+      "note": "p. 22–23",
+      "group": "L13 PCA practice"
+    },
+    {
+      "name": "Variance kept / lost",
+      "formula": "kept Σ_{m≤M}λₘ/tr S; lost Σ_{m>M}λₘ",
+      "note": "",
+      "group": "L13 PCA practice"
+    },
+    {
+      "name": "Wide data",
+      "formula": "(1/N)XᵀXc = λc ⇒ b = Xc/‖Xc‖",
+      "note": "p. 14–16",
+      "group": "L13 PCA practice"
+    },
+    {
+      "name": "SVD link",
+      "formula": "λ_{d} = σ_{d}²/N",
+      "note": "p. 6",
+      "group": "L13 PCA practice"
+    },
+    {
+      "name": "Eckart–Young",
+      "formula": "X̃_{M} = U_{M}Σ_{M}V_{M}ᵀ; ‖X − X̃_{M}‖₂ = σ_{M+1}",
+      "note": "p. 8–9",
+      "group": "L13 PCA practice"
+    },
+    {
+      "name": "Power iteration",
+      "formula": "xₖ₊₁ = Sxₖ/‖Sxₖ‖",
+      "note": "p. 13",
+      "group": "L13 PCA practice"
+    },
+    {
+      "name": "Hard-margin primal",
+      "formula": "min ½‖w‖²  s.t.  yᵢ(wᵀxᵢ + b) ≥ 1",
+      "group": "L14 SVM primal, kernels"
+    },
+    {
+      "name": "Distance from a point to the line",
+      "formula": "|wᵀx + b| ÷ ‖w‖",
+      "group": "L14 SVM primal, kernels"
+    },
+    {
+      "name": "Margin",
+      "formula": "1/‖w‖ to each side, 2/‖w‖ full width",
+      "note": "After scaling so the closest point has |wᵀx + b| = 1",
+      "group": "L14 SVM primal, kernels"
+    },
+    {
+      "name": "Kernel matrix",
+      "formula": "Kᵢⱼ = k(xᵢ, xⱼ) = φ(xᵢ)ᵀφ(xⱼ)",
+      "note": "Symmetric; diagonal = ‖φ(xᵢ)‖²",
+      "group": "L14 SVM primal, kernels"
+    },
+    {
+      "name": "Quadratic kernel in 1-D",
+      "formula": "(1 + xz)² = φ(x)ᵀφ(z) with φ(x) = [1, √2·x, x²]",
+      "group": "L14 SVM primal, kernels"
+    },
+    {
+      "name": "Soft-margin primal",
+      "formula": "min ½‖w‖² + C·Σξᵢ  s.t.  yᵢ(wᵀxᵢ + b) ≥ 1 − ξᵢ, ξᵢ ≥ 0",
+      "group": "L15 SVM dual, soft"
+    },
+    {
+      "name": "Hinge form",
+      "formula": "min ½‖w‖² + C·Σ max(0, 1 − yᵢ(wᵀxᵢ + b))",
+      "group": "L15 SVM dual, soft"
+    },
+    {
+      "name": "Hinge loss of one point",
+      "formula": "lᵢ = max(0, 1 − yᵢ·f(xᵢ))",
+      "note": "0 outside the margin, between 0 and 1 inside it, ≥ 1 when misclassified",
+      "group": "L15 SVM dual, soft"
+    },
+    {
+      "name": "Dual",
+      "formula": "max Σαᵢ − ½ΣΣ αᵢαⱼyᵢyⱼ k(xᵢ, xⱼ)  s.t.  Σαᵢyᵢ = 0, 0 ≤ αᵢ (≤ C for soft margin)",
+      "group": "L15 SVM dual, soft"
+    },
+    {
+      "name": "From α to w and b",
+      "formula": "w = Σ αᵢyᵢxᵢ,  b = yₛ − wᵀxₛ for a support vector xₛ",
+      "group": "L15 SVM dual, soft"
+    },
+    {
+      "name": "Kernel decision function",
+      "formula": "f(x) = Σ αᵢyᵢ k(xᵢ, x) + b",
+      "group": "L16 Kernel SVM"
     }
   ]
 }

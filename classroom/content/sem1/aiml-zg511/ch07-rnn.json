@@ -4,9 +4,204 @@
   "subtitle": "Contact session 7 · T1 Chapters 9–10 · sequence models, RNNs, BPTT, vanishing gradients, bidirectional and deep RNNs, GRU and LSTM",
   "lesson": [
     {
+      "title": "The chapter in one picture",
+      "lead": "Start here: the big idea first, the details later.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "In one line",
+          "color": "green",
+          "text": "An RNN reads one word at a time and keeps a little notebook (memory) of what it has read so far. Plain RNNs forget things from long ago, so GRU and LSTM add 'gates': little doors that decide what to keep and what to throw away."
+        },
+        {
+          "type": "tree",
+          "root": {
+            "label": "🔁 RNN: a network with a memory notebook",
+            "note": "M7",
+            "children": [
+              {
+                "label": "📖 Order matters",
+                "note": "'dog bites man' ≠ 'man bites dog' (M7 slides 4–6)"
+              },
+              {
+                "label": "📝 Hidden state h = the notebook",
+                "note": "h_t = tanh(W_hh h_{t−1} + W_hx x_t + b_h); same weights every step (slides 20–22)"
+              },
+              {
+                "label": "⏪ BPTT: learn by walking back in time",
+                "note": "Unroll, then backprop through every step (slides 32–38)"
+              },
+              {
+                "label": "😵 Vanishing gradients",
+                "note": "Long ago = multiplied by small numbers many times → fades away (slides 39–41)"
+              },
+              {
+                "label": "🚪 Gates fix the forgetting",
+                "children": [
+                  {
+                    "label": "GRU · 2 doors",
+                    "note": "Reset and update gates (slides 60–73)"
+                  },
+                  {
+                    "label": "LSTM · 3 doors + a conveyor belt",
+                    "note": "Forget, input, output gates; cell state c carries memory (slides 75–84)"
+                  },
+                  {
+                    "label": "GRU vs LSTM",
+                    "note": "GRU: fewer parameters; LSTM: more control (slide 85)"
+                  }
+                ]
+              },
+              {
+                "label": "↔️ Bidirectional and deep",
+                "note": "Read both ways; stack layers (slides 43–58)"
+              },
+              {
+                "label": "📈 Time series",
+                "note": "Predict tomorrow from past days (slides 87–91)"
+              }
+            ],
+            "kind": "root"
+          },
+          "caption": "The whole chapter in one picture. Slide numbers are from your printed deck."
+        },
+        {
+          "type": "note",
+          "label": "▶ The video series for this chapter",
+          "color": "blue",
+          "text": "Alex Smola's lectures for UC Berkeley STAT-157 (2019). He co-wrote *Dive into Deep Learning*, the book the M7 slides are built on (📄 M7 slide 95), so the topics, order and letters (W_hh, W_hx, b_h) match the slides closely. Each section of this chapter has its video at the top. Skip the \"in Python / in Gluon\" parts: no coding in the exam.\nOrder: L18/2 → L18/3 → L19/1 → L19/3 → L19/5 → L19/6 → L19/8 → L20/1 → L20/3 (about 2 h 15 min in all)."
+        },
+        {
+          "type": "h",
+          "text": "Topic-by-topic summary"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Topic",
+            "Core idea",
+            "Key formula (how it's used)",
+            "Advantage",
+            "Disadvantage",
+            "Takeaway"
+          ],
+          "rows": [
+            [
+              "**Sequence models** (slides 4–6)",
+              "Order matters; the model must remember the past",
+              "—",
+              "Handles variable-length input and context",
+              "—",
+              "Feedforward nets fail: fixed input size, no memory, no sharing across positions"
+            ],
+            [
+              "**Autoregressive** (8–9)",
+              "Next value depends on **all** previous values",
+              "P(x₁…x_T) = Π P(xₜ | x₁…xₜ₋₁)",
+              "Exact; uses the full history",
+              "History grows with t: too costly",
+              "Chain rule of probability: predict one step at a time"
+            ],
+            [
+              "**Markov** (10–11)",
+              "Keep only the last k steps",
+              "P(xₜ | x₁…xₜ₋₁) ≈ P(xₜ | xₜ₋ₖ…xₜ₋₁)",
+              "Fixed-size context; cheap",
+              "Forgets anything older than k (\"cat\", \"sat\")",
+              "Bigram (k = 1), trigram (k = 2)"
+            ],
+            [
+              "**Latent variable** (12–16)",
+              "Summarise all of the past in one hidden state",
+              "hₜ = f(xₜ, hₜ₋₁), P(xₜ | …) = P(xₜ | hₜ)",
+              "Fixed size, yet keeps long history",
+              "The summary is lossy",
+              "**The foundation of RNNs**"
+            ],
+            [
+              "**Vanilla RNN** (18–28)",
+              "One cell reused at every step; h carries memory",
+              "hₜ = φ(W_hh hₜ₋₁ + W_hx xₜ + b_h), oₜ = W_ho hₜ + b_o; params h(d + h + V + 1) + V",
+              "Any length; same weights every step (parameter sharing, slide 22)",
+              "Vanishing gradients: fails beyond ~10–20 steps (slide 93)",
+              "Use for forward passes and parameter counts"
+            ],
+            [
+              "**BPTT** (30–38)",
+              "Unroll in time, backprop, **sum** each shared weight's gradient",
+              "∂L/∂hₜ = ∂ℓₜ/∂hₜ + ∂L/∂hₜ₊₁·diag(1 − hₜ₊₁²)W_hh; ∂L/∂W_hh = Σₜ(∂L/∂hₜ)diag(1 − hₜ²)hₜ₋₁ᵀ",
+              "Exact gradients for shared weights",
+              "Long chains of products → vanishing/exploding",
+              "Work backwards from t = T to 1, then add over time"
+            ],
+            [
+              "**Vanishing / exploding** (39–41)",
+              "The gradient is a product of T − 1 Jacobians",
+              "∂L/∂h₁ = ∂L/∂h_T·Π diag(φ′)W_hh; e.g. (0.8 × 0.5)²⁰ ≈ 10⁻⁸",
+              "—",
+              "‖W_hh‖ < 1 → vanishes (long-term patterns not learned); > 1 → explodes",
+              "Fixes: LSTM/GRU, careful init, skip connections, clipping"
+            ],
+            [
+              "**Bidirectional** (43–49)",
+              "Read left→right **and** right→left, concatenate",
+              "hₜ = [h→ₜ ; h←ₜ]; params h_f² + h_b² + d(h_f + h_b) + V(h_f + h_b) + h_f + h_b + V",
+              "Uses future context (\"I met Paris in Paris\")",
+              "Needs the whole sequence: no streaming, forecasting or language modelling; 2× cost",
+              "Output layer sees 2h features"
+            ],
+            [
+              "**Deep (stacked)** (51–58)",
+              "Stack layers; layer ℓ's input is layer ℓ − 1's state",
+              "hₜ⁽ℓ⁾ = φ(W_hh⁽ℓ⁾hₜ₋₁⁽ℓ⁾ + W_hx⁽ℓ⁾hₜ⁽ℓ⁻¹⁾ + b_h⁽ℓ⁾)",
+              "Hierarchical features (characters → words → phrases)",
+              "Gradients vanish through time **and** depth; 2–4 layers in practice",
+              "Layer 2's W_hx is h₂ × h₁, not h × d"
+            ],
+            [
+              "**GRU** (60–73)",
+              "2 gates decide what to reset and what to keep",
+              "r, z = σ(Wx + Uh + b); h̃ = tanh(W_h x + U_h(r ⊙ h₋₁) + b_h); h = z ⊙ h₋₁ + (1 − z) ⊙ h̃",
+              "Direct path z·h₋₁ keeps gradients alive (slide 73); ~25% fewer params than LSTM; faster",
+              "One state mixes long- and short-term memory; good to ~50–100 steps",
+              "Params 3(hd + h² + h); z ≈ 1 keeps the old state"
+            ],
+            [
+              "**LSTM** (75–85)",
+              "Separate **cell state** (long-term) from hidden state; 3 gates",
+              "f, i, o = σ(…); c̃ = tanh(…); c = f ⊙ c₋₁ + i ⊙ c̃; h = o ⊙ tanh(c)",
+              "∂cₜ/∂cₜ₋₁ = fₜ: uninterrupted gradient when f ≈ 1 (slide 84); best for 100+ steps",
+              "More parameters, slower, more memory",
+              "Params 4(hd + h² + h); keep f large, i small to remember"
+            ],
+            [
+              "**Time series** (87–91)",
+              "Predict future values from past observations",
+              "x̂ₜ₊₁…x̂ₜ₊ₖ = f(x₁…xₜ); MSE, RMSE, MAE",
+              "Learns temporal patterns; multivariate inputs capture cross-variable effects",
+              "—",
+              "Many-to-one (next step) vs many-to-many (several steps)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "The whole chapter in 3 lines (📄 M7 slide 94)",
+          "color": "blue",
+          "text": "1. A hidden state + shared weights let one network read sequences of any length.\n2. Plain RNNs forget long-range information because gradients vanish (or explode) through time.\n3. Gates fix it: GRU (2 gates, lighter) and LSTM (3 gates + cell state, strongest); bidirectional adds future context, stacking adds depth."
+        }
+      ]
+    },
+    {
       "title": "Why sequence models?",
       "lead": "In sequences **order matters** and context can come from far back.",
       "blocks": [
+        {
+          "type": "note",
+          "label": "▶ Watch (optional)",
+          "color": "blue",
+          "text": "[▶ L18/2 Sequence Models](https://www.youtube.com/watch?v=FyPzttu9k-M) (15 min)"
+        },
         {
           "type": "list",
           "items": [
@@ -43,19 +238,25 @@
       "lead": "Three ways to model P(x₁, …, x_T). The **latent** (hidden-state) idea becomes the RNN.",
       "blocks": [
         {
+          "type": "note",
+          "label": "▶ Watch (optional)",
+          "color": "blue",
+          "text": "[▶ L18/3 Markov Assumption & Autoregressive Models](https://www.youtube.com/watch?v=MP1p04Jp32s) (14 min)"
+        },
+        {
           "type": "formula",
           "text": "P(x₁, …, x_T) = Πₜ P(xₜ | x₁, …, xₜ₋₁)",
-          "caption": "autoregressive: each value depends on all previous ones; the history keeps growing"
+          "caption": "📄 M7 slide 8 · autoregressive: each value depends on all previous ones; the history keeps growing"
         },
         {
           "type": "formula",
           "text": "k-th order Markov:  P(xₜ | x₁…xₜ₋₁) ≈ P(xₜ | xₜ₋ₖ, …, xₜ₋₁)",
-          "caption": "fixed window: tractable, but forgets long-range context (bigram k = 1, trigram k = 2)"
+          "caption": "📄 M7 slide 10 · fixed window: tractable, but forgets long-range context (bigram k = 1, trigram k = 2)"
         },
         {
           "type": "formula",
-          "text": "Latent variable:  hₜ = f(xₜ, hₜ₋₁),   P(xₜ | x₁…xₜ₋₁) ≈ P(xₜ | hₜ)",
-          "caption": "a fixed-size summary of the whole history, updated each step"
+          "text": "Latent variable:  hₜ = f(xₜ, hₜ₋₁),   P(xₜ | x₁, …, xₜ₋₁) = P(xₜ | hₜ)",
+          "caption": "📄 M7 slide 12 (eqs. 5–6) · a fixed-size summary of the whole history, updated each step"
         },
         {
           "type": "p",
@@ -68,9 +269,15 @@
       "lead": "Process one step at a time, carrying a **hidden state**, with the **same weights at every step**.",
       "blocks": [
         {
+          "type": "note",
+          "label": "▶ Watch (optional)",
+          "color": "blue",
+          "text": "[▶ L19/1 Recurrent Neural Networks](https://www.youtube.com/watch?v=JiS6G8BZz_U) (9 min) · [▶ L19/3 RNN Mechanics](https://www.youtube.com/watch?v=JcNZiS78QjM) (8 min)\nSimpler alternative: [▶ StatQuest: RNNs, Clearly Explained](https://www.youtube.com/watch?v=AsNTP8Kwu80) (17 min)"
+        },
+        {
           "type": "formula",
-          "text": "hₜ = φ(W_hh hₜ₋₁ + W_hx xₜ + b_h)          oₜ = W_ho hₜ + b_o          P(xₜ₊₁) = softmax(oₜ)",
-          "caption": "φ is usually tanh; h₀ = 0 (or learned)"
+          "text": "hₜ = φ(W_hh hₜ₋₁ + W_hx xₜ + b_h)\noₜ = W_ho hₜ + b_o\nP(xₜ = k | x₁, …, xₜ₋₁) = exp(oₜ⁽ᵏ⁾) / Σⱼ exp(oₜ⁽ʲ⁾)",
+          "caption": "📄 M7 slide 20 (eq. 7), slide 21 (eqs. 8–9) · φ is usually tanh or ReLU; h₀ = 0 or learned"
         },
         {
           "type": "table",
@@ -112,7 +319,7 @@
         {
           "type": "formula",
           "text": "parameters = hd + h² + h + Vh + V = h(d + h + V + 1) + V",
-          "caption": "d = 100, h = 256, V = 10,000 → 2,661,392"
+          "caption": "📄 M7 slide 23: W_hx (h × d) + W_hh (h × h) + b_h (h) + W_ho (V × h) + b_o (V). Example (📄 M7 slide 24): d = 100, h = 256, V = 10,000 → 25,600 + 65,536 + 256 + 2,560,000 + 10,000 = 2,661,392"
         },
         {
           "type": "widget",
@@ -131,22 +338,57 @@
       "lead": "**Backpropagation through time**: unroll the network, backprop as usual, and **sum** each shared weight's gradient over time.",
       "blocks": [
         {
-          "type": "formula",
-          "text": "L = Σₜ ℓₜ,   ℓₜ = −log P(xₜ | x₁…xₜ₋₁)   (cross-entropy per step)",
-          "caption": "maximise likelihood = minimise negative log-likelihood; report the average per token"
+          "type": "note",
+          "label": "▶ Watch (optional)",
+          "color": "blue",
+          "text": "[▶ L19/5 Truncated Backprop through Time](https://www.youtube.com/watch?v=q4mVeRLitsU) (27 min, Alex Smola: same book as the slides)\nShorter, step by step: [▶ Learn With Jay: Backpropagation in RNN](https://www.youtube.com/watch?v=Wu9BsMSKqyk) (9 min)"
+        },
+        {
+          "type": "note",
+          "label": "The standard procedure (use it for every RNN numerical)",
+          "color": "blue",
+          "text": "**The standard procedure for every RNN numerical** (slide notation, 📄 M7 slides 20–21, 31–38)\n**⓪ Given:** write \\(d\\) (input size), \\(h\\) (hidden size), \\(V\\) (output size), activation tanh, \\(b_h\\), \\(b_o\\), \\(W_{hh}, W_{hx}, W_{ho}\\), \\(h_0\\), the inputs \\(x_t\\) and targets \\(y_t\\); draw \\(x_t \\to h_t \\to o_t\\) with \\(h_{t-1} \\to h_t\\).\n**① Equations:** \\(z_t = W_{hh}h_{t-1} + W_{hx}x_t + b_h\\), \\(h_t = \\tanh(z_t)\\), \\(o_t = W_{ho}h_t + b_o\\) (slides 20–21).\n**② Time step t = 1, 2, …, T:**\n- \\(z_t\\): put in the matrices (write sizes 2 × 2, 2 × 1), multiply **row × column**, write the products, add → \\(z_t\\)\n- \\(h_t = \\tanh(z_t)\\)\n- \\(o_t = W_{ho}h_t + b_o\\), the same way\n- then a **summary table**: Time | \\(h_t\\) | \\(o_t\\)\n**③ Output probabilities:** \\(p_{t,i} = e^{o_{t,i}} / \\sum_j e^{o_{t,j}}\\) for each t (slide 31)\n**④ Loss:** \\(L_t = -\\sum_i y_{t,i}\\log p_{t,i}\\) for each t; total sequence loss \\(L = \\sum_t L_t\\) (slide 34, eq. 16). (Or the loss the question gives, e.g. \\(\\tfrac12(o_T - \\text{target})^2\\).)\n**⑤ Output gradients:** \\(\\partial L/\\partial o_t = P_t - y_t\\) for each t (cross-entropy, slides 34, 37), or \\(o_T - \\text{target}\\) (squared error, last step only).\n**⑥ Back through time, t = T, T − 1, …, 1** (two rules only: product → multiply by the *other* factor; tanh → multiply by \\(1 - h^2\\)):\n- \\(\\partial L/\\partial h_t = W_{ho}^\\top\\,\\partial L/\\partial o_t\\) (**local part**, this step's output) \\(+\\ W_{hh}^\\top\\,\\partial L/\\partial z_{t+1}\\) (**future part**, from step t + 1; zero at t = T) (slide 34, eq. 18). Write the matrices out and multiply row × column, as in the forward pass.\n- \\(\\partial L/\\partial z_t = \\partial L/\\partial h_t \\times (1 - h_t^2)\\), entry by entry.\n**⑦ Parameter gradients** (shared weights → add the pieces over t; slide 38, eqs. 20–22):\n- \\(\\partial L/\\partial W_{ho} = \\sum_t \\partial L/\\partial o_t\\,h_t^\\top\\)\n- \\(\\partial L/\\partial W_{hh} = \\sum_t \\partial L/\\partial z_t\\,h_{t-1}^\\top\\) (the **previous** h)\n- \\(\\partial L/\\partial W_{hx} = \\sum_t \\partial L/\\partial z_t\\,x_t^\\top\\)\n- biases: \\(\\partial L/\\partial b_h = \\sum_t \\partial L/\\partial z_t\\), \\(\\partial L/\\partial b_o = \\sum_t \\partial L/\\partial o_t\\)\n**⑧ Update:** \\(W \\leftarrow W - \\eta\\,\\partial L/\\partial W\\) (slide 38); if no \\(\\eta\\) is given, stop at the gradients."
         },
         {
           "type": "formula",
-          "text": "∂L/∂hₜ = ∂ℓₜ/∂hₜ + (∂L/∂hₜ₊₁)(∂hₜ₊₁/∂hₜ),   ∂hₜ₊₁/∂hₜ = diag(1 − hₜ₊₁²) W_hh"
+          "text": "L = Σₜ₌₁ᵀ ℓₜ      ℓₜ = −Σₖ 1[xₜ = k] log P(xₜ = k | x₁, …, xₜ₋₁)",
+          "caption": "📄 M7 slide 31 (eq. 13) and slide 34 (eq. 16)"
         },
         {
           "type": "formula",
-          "text": "∂L/∂W_hh = Σₜ δₜ hₜ₋₁ᵀ,   ∂L/∂W_hx = Σₜ δₜ xₜᵀ,   ∂L/∂W_ho = Σₜ (∂ℓₜ/∂oₜ) hₜᵀ",
-          "caption": "δₜ = (∂L/∂hₜ) ⊙ (1 − hₜ²) for tanh"
+          "text": "∂L/∂oₜ = ∂ℓₜ/∂oₜ = softmax(oₜ) − yₜ",
+          "caption": "📄 M7 slide 34 (eq. 17) and slide 37"
+        },
+        {
+          "type": "formula",
+          "text": "∂L/∂hₜ = ∂ℓₜ/∂hₜ + (∂L/∂hₜ₊₁) · (∂hₜ₊₁/∂hₜ)",
+          "caption": "📄 M7 slide 34 (eq. 18)"
+        },
+        {
+          "type": "formula",
+          "text": "∂hₜ₊₁/∂hₜ = diag(1 − hₜ₊₁²) · W_hh",
+          "caption": "📄 M7 slide 37, written as ∂h₃/∂h₂ = diag(1 − h₃²) · W_hh"
+        },
+        {
+          "type": "formula",
+          "text": "∂L/∂W_ho = Σₜ (∂ℓₜ/∂oₜ) · hₜᵀ\n∂L/∂W_hh = Σₜ (∂L/∂hₜ) · diag(1 − hₜ²) · hₜ₋₁ᵀ\n∂L/∂W_hx = Σₜ (∂L/∂hₜ) · diag(1 − hₜ²) · xₜᵀ",
+          "caption": "📄 M7 slide 38 (eqs. 20, 21, 22). Then W ← W − η ∂L/∂W."
         },
         {
           "type": "p",
-          "text": "Output gradient with softmax + CE: ∂ℓₜ/∂oₜ = softmax(oₜ) − yₜ."
+          "text": "**Watch it happen:** the slide example (📄 M7 slides 35–38). Press ▶ Play all, or Step ▶ one step at a time."
+        },
+        {
+          "type": "widget",
+          "widget": "rnn-unroll",
+          "config": {
+            "Whh": "0.5 0.3; 0.2 0.4",
+            "Whx": "0.4 0.3; 0.2 0.5",
+            "Who": "0.6 0.4; 0.3 0.7",
+            "xs": "1 0; 0 1; 1 1",
+            "loss": "ce",
+            "ys": "1 0; 0 1; 1 0"
+          }
         }
       ]
     },
@@ -155,29 +397,47 @@
       "lead": "BPTT multiplies the same Jacobian again and again, so gradients shrink or blow up **exponentially** in sequence length.",
       "blocks": [
         {
+          "type": "note",
+          "label": "▶ Watch (optional)",
+          "color": "blue",
+          "text": "[▶ L8/1 Gradient Exploding and Vanishing](https://www.youtube.com/watch?v=OWQNTURBdxw) (10 min) (the same idea for deep networks; for RNNs it is covered inside L19/5)"
+        },
+        {
           "type": "formula",
-          "text": "∂L/∂h₁ = ∂L/∂h_T · Πₜ diag(φ′(zₜ)) W_hh"
+          "text": "∂L/∂hₜ = (∂L/∂hₜ₊₁) · (∂hₜ₊₁/∂hₜ) = (∂L/∂hₜ₊₁) · diag(φ′(zₜ)) · W_hh",
+          "caption": "📄 M7 slide 39 (eq. 23)"
+        },
+        {
+          "type": "formula",
+          "text": "∂L/∂h₁ = (∂L/∂h_T) · Πₜ₌₁ᵀ⁻¹ diag(φ′(zₜ)) · W_hh",
+          "caption": "📄 M7 slide 39 (eq. 24): a product of many matrices"
         },
         {
           "type": "list",
           "items": [
-            "If ‖W_hh‖ < 1 and |φ′| < 1 (tanh): **vanishes**. If ‖W_hh‖ > 1: **explodes**."
+            "If ‖W_hh‖ < 1 and |φ′| < 1 (e.g. tanh): the gradient **vanishes**.",
+            "If ‖W_hh‖ > 1: the gradient **explodes**.",
+            "(📄 M7 slide 39)"
           ]
+        },
+        {
+          "type": "p",
+          "text": "**Slide 40 example:** h = 3, W_hh with λ_max = 0.8, and |φ′(zₜ)| ≈ 0.5 at each step."
         },
         {
           "type": "table",
           "head": [
-            "Steps back",
+            "After k steps",
             "(0.8 × 0.5)ᵏ"
           ],
           "rows": [
             [
               "5",
-              "0.4⁵ = 0.0102"
+              "0.4⁵ = 0.01024"
             ],
             [
               "10",
-              "0.4¹⁰ ≈ 0.0001"
+              "0.4¹⁰ = 0.0001"
             ],
             [
               "20",
@@ -187,12 +447,12 @@
         },
         {
           "type": "p",
-          "text": "Effect: early steps get almost no learning signal, so long-range patterns (\"France … French\", yearly seasonality) aren't learned."
+          "text": "So the gradient at t = 1 is 10⁻⁸ times the gradient at t = 20: early time steps get almost no learning signal (📄 M7 slide 40)."
         },
         {
           "type": "note",
-          "label": "Solutions",
-          "text": "Fixes: **LSTM / GRU** gates, careful initialisation, skip connections; **gradient clipping** for exploding gradients."
+          "label": "Why it's a problem and the fixes (📄 M7 slide 41)",
+          "text": "Parameters for early time steps barely update, so long-term patterns aren't learned: e.g. \"I grew up in France … [50 words] … I speak fluent ___\", or yearly seasonality in a time series.\n**Solutions:** LSTM, GRU · careful initialisation · skip connections. For **exploding** gradients: gradient clipping (📄 M10 slides 45–46)."
         }
       ]
     },
@@ -201,8 +461,20 @@
       "lead": "Bidirectional RNNs read **both directions**; deep RNNs **stack** recurrent layers.",
       "blocks": [
         {
+          "type": "note",
+          "label": "▶ Watch (optional)",
+          "color": "blue",
+          "text": "[▶ L20/1 Advanced RNNs: Deep RNNs](https://www.youtube.com/watch?v=AZ6-imdRVSo) (17 min) · [▶ L20/3 Bidirectional RNNs](https://www.youtube.com/watch?v=tWTDsjBXmig) (20 min)"
+        },
+        {
           "type": "formula",
-          "text": "h→ₜ = φ(W→ h→ₜ₋₁ + …),   h←ₜ = φ(W← h←ₜ₊₁ + …),   hₜ = [h→ₜ ; h←ₜ],   oₜ = W_ho hₜ + b_o"
+          "text": "h→ₜ = φ(W→_hh h→ₜ₋₁ + W→_hx xₜ + b→_h)\nh←ₜ = φ(W←_hh h←ₜ₊₁ + W←_hx xₜ + b←_h)",
+          "caption": "📄 M7 slide 45 (eqs. 25–26): forward reads x₁ → x_T, backward reads x_T → x₁"
+        },
+        {
+          "type": "formula",
+          "text": "hₜ = [h→ₜ ; h←ₜ]\noₜ = W_ho hₜ + b_o = W_ho [h→ₜ ; h←ₜ] + b_o",
+          "caption": "📄 M7 slide 45 (eqs. 27–28): [ ; ] means concatenation"
         },
         {
           "type": "table",
@@ -212,14 +484,19 @@
           ],
           "rows": [
             [
-              "Whole sequence available: text classification, named-entity recognition (\"I met Paris in Paris\"), translation encoders",
-              "Real-time / streaming, language modelling, forecasting (the future can't be used)"
+              "Whole sequence available: text classification, named-entity recognition (\"I met Paris in Paris\"), machine translation (encoder)",
+              "Real-time / online prediction, language modelling, real-time speech recognition, time-series forecasting"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Bi-RNN parameters double the recurrent part, and the output layer sees 2h features. Example: d = 100, h = 128 each way, V = 10,000 → 29,312 + 29,312 + (10,000 × 256 + 10,000) = **2,628,624**."
+          "text": "(📄 M7 slide 49)"
+        },
+        {
+          "type": "formula",
+          "text": "Total = h_f² + h_b² + d(h_f + h_b) + V(h_f + h_b) + h_f + h_b + V",
+          "caption": "📄 M7 slide 46 · example (slides 47–48): d = 100, h_f = h_b = 128, V = 10,000 → 29,312 + 29,312 + 2,570,000 = 2,628,624"
         },
         {
           "type": "h",
@@ -227,11 +504,17 @@
         },
         {
           "type": "formula",
-          "text": "hₜ⁽ℓ⁾ = φ(W_hh⁽ℓ⁾ hₜ₋₁⁽ℓ⁾ + W_hx⁽ℓ⁾ hₜ⁽ℓ⁻¹⁾ + b⁽ℓ⁾),   hₜ⁽⁰⁾ = xₜ"
+          "text": "hₜ⁽ℓ⁾ = φ(W_hh⁽ℓ⁾ hₜ₋₁⁽ℓ⁾ + W_hx⁽ℓ⁾ hₜ⁽ℓ⁻¹⁾ + b_h⁽ℓ⁾),   hₜ⁽⁰⁾ = xₜ\noₜ = W_ho hₜ⁽ᴸ⁾ + b_o",
+          "caption": "📄 M7 slide 53 (eqs. 29–30)"
+        },
+        {
+          "type": "formula",
+          "text": "Total = h₁d + Σₗ₌₁ᴸ (h_ℓ² + h_ℓ) + Σₗ₌₂ᴸ h_ℓ h_{ℓ−1} + V h_L + V",
+          "caption": "📄 M7 slide 54 · layer 1 takes x (size d); each layer above takes the layer below (size h_{ℓ−1})"
         },
         {
           "type": "p",
-          "text": "Lower layers learn simple patterns (characters, phonemes, short trends); higher layers learn abstract ones. Gradients vanish through **both** time and depth, so use 2–4 layers with LSTM/GRU, residual connections and layer norm."
+          "text": "Lower layers learn simple patterns (characters, phonemes, short-term trends), higher layers abstract ones (📄 M7 slide 51). Gradients vanish through **both** time and depth; use LSTM/GRU, residual connections, careful initialisation and layer normalisation, and 2–4 layers in practice (📄 M7 slide 58). Worked forward pass: 📄 M7 slides 55–57."
         }
       ]
     },
@@ -240,12 +523,20 @@
       "lead": "Two sigmoid **gates** decide what to reset and how much to update.",
       "blocks": [
         {
-          "type": "formula",
-          "text": "rₜ = σ(W_r xₜ + U_r hₜ₋₁ + b_r)          zₜ = σ(W_z xₜ + U_z hₜ₋₁ + b_z)"
+          "type": "note",
+          "label": "▶ Watch (optional)",
+          "color": "blue",
+          "text": "[▶ L19/6 Gated Recurrent Unit (GRU)](https://www.youtube.com/watch?v=8Q582ng8Lxo) (18 min)"
         },
         {
           "type": "formula",
-          "text": "h̃ₜ = tanh(W_h xₜ + U_h (rₜ ⊙ hₜ₋₁) + b_h)          hₜ = zₜ ⊙ hₜ₋₁ + (1 − zₜ) ⊙ h̃ₜ"
+          "text": "rₜ = σ(W_r xₜ + U_r hₜ₋₁ + b_r)          zₜ = σ(W_z xₜ + U_z hₜ₋₁ + b_z)",
+          "caption": "📄 M7 slides 63–64"
+        },
+        {
+          "type": "formula",
+          "text": "h̃ₜ = tanh(W_h xₜ + U_h (rₜ ⊙ hₜ₋₁) + b_h)          hₜ = zₜ ⊙ hₜ₋₁ + (1 − zₜ) ⊙ h̃ₜ",
+          "caption": "📄 M7 slides 65–66"
         },
         {
           "type": "table",
@@ -279,7 +570,7 @@
         {
           "type": "formula",
           "text": "GRU parameters = 3(hd + h² + h) + Vh + V",
-          "caption": "d = 100, h = 256 → 274,176 before the output layer"
+          "caption": "📄 M7 slide 72 · d = 100, h = 256 → 274,176 before the output layer"
         }
       ]
     },
@@ -288,12 +579,20 @@
       "lead": "LSTM keeps a separate **cell state cₜ** (long-term memory) controlled by three gates.",
       "blocks": [
         {
-          "type": "formula",
-          "text": "fₜ = σ(W_f xₜ + U_f hₜ₋₁ + b_f)    iₜ = σ(W_i xₜ + U_i hₜ₋₁ + b_i)    oₜ = σ(W_o xₜ + U_o hₜ₋₁ + b_o)"
+          "type": "note",
+          "label": "▶ Watch (optional)",
+          "color": "blue",
+          "text": "[▶ L19/8 Long Short Term Memory](https://www.youtube.com/watch?v=qI7oqgbJXJA) (7 min)\nSimpler alternative: [▶ StatQuest: LSTM, Clearly Explained](https://www.youtube.com/watch?v=YCzL96nL7j0) (21 min)"
         },
         {
           "type": "formula",
-          "text": "c̃ₜ = tanh(W_c xₜ + U_c hₜ₋₁ + b_c)    cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ    hₜ = oₜ ⊙ tanh(cₜ)"
+          "text": "fₜ = σ(W_f xₜ + U_f hₜ₋₁ + b_f)    iₜ = σ(W_i xₜ + U_i hₜ₋₁ + b_i)    oₜ = σ(W_o xₜ + U_o hₜ₋₁ + b_o)",
+          "caption": "📄 M7 slides 78–79, 81"
+        },
+        {
+          "type": "formula",
+          "text": "c̃ₜ = tanh(W_c xₜ + U_c hₜ₋₁ + b_c)    cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ    hₜ = oₜ ⊙ tanh(cₜ)",
+          "caption": "📄 M7 slides 79–81"
         },
         {
           "type": "table",
@@ -323,7 +622,7 @@
         {
           "type": "formula",
           "text": "LSTM parameters = 4(hd + h² + h) + Vh + V",
-          "caption": "d = 100, h = 256 → 365,568 before the output layer"
+          "caption": "📄 M7 slide 83 · d = 100, h = 256 → 365,568 before the output layer"
         },
         {
           "type": "table",
@@ -411,6 +710,8 @@
     {
       "title": "RNN forward pass over three steps",
       "tags": [
+        "📘 Classroom",
+        "📄 M7 slides 20–27",
         "forward",
         "tanh"
       ],
@@ -418,27 +719,61 @@
         {
           "type": "p",
           "text": "W_hx = [[0.5, 0.3], [0.2, 0.4]], W_hh = [[0.1, 0.2], [0.3, 0.1]], b = 0, h₀ = 0, φ = tanh. Inputs x₁ = (1, 0), x₂ = (0, 1), x₃ = (1, 1)."
+        },
+        {
+          "type": "p",
+          "text": "**Animate it:** the same F/B steps on the diagram. ▶ Play all, or Step ▶ one step at a time."
+        },
+        {
+          "type": "widget",
+          "widget": "rnn-unroll",
+          "config": {
+            "Whh": "0.1 0.2; 0.3 0.1",
+            "Whx": "0.5 0.3; 0.2 0.4",
+            "xs": "1 0; 0 1; 1 1",
+            "loss": "none"
+          }
         }
       ],
       "steps": [
         {
-          "label": "t = 1",
-          "text": "z₁ = W_hx x₁ = (0.5, 0.2) → h₁ = tanh = (0.462, 0.197)"
+          "label": "⓪ Given",
+          "text": "**Their letters = the slide letters:** \\(W_{hh} = \\begin{bmatrix}0.1 & 0.2\\\\0.3 & 0.1\\end{bmatrix}\\), \\(W_{hx} = \\begin{bmatrix}0.5 & 0.3\\\\0.2 & 0.4\\end{bmatrix}\\), \\(b_h = 0\\), \\(h_0 = [0, 0]\\), activation tanh.\n**Sizes:** \\(d = 2,\\ h = 2\\); no output layer is given, so we stop at \\(h_t\\). Inputs \\(x_1 = [1, 0],\\ x_2 = [0, 1],\\ x_3 = [1, 1]\\)."
         },
         {
-          "label": "t = 2",
-          "text": "W_hh h₁ = (0.086, 0.158); W_hx x₂ = (0.3, 0.4) → z₂ = (0.386, 0.558) → h₂ = (0.368, 0.507)"
+          "label": "① Equations",
+          "text": "$$z_t = W_{hh}h_{t-1} + W_{hx}x_t + b_h\\qquad h_t = \\tanh(z_t)\\qquad\\text{(M7 slide 20; no output layer here)}$$**Steps:** ② for each time step: \\(z_t\\) → \\(h_t\\) → \\(o_t\\) (substitute the matrices with their sizes, multiply row by row, add) → summary table → ③ output probabilities (softmax) → ④ loss per step and total"
         },
         {
-          "label": "t = 3",
-          "text": "W_hh h₂ = (0.138, 0.161); W_hx x₃ = (0.8, 0.6) → z₃ = (0.938, 0.761) → h₃ = (0.734, 0.642)"
+          "label": "② Time step 1",
+          "text": "**\\(z_1\\)** (the sum)\n$$z_1 = W_{hh}h_0 + W_{hx}x_1 + b_h$$$$= \\underbrace{\\begin{bmatrix}0.1 & 0.2\\\\0.3 & 0.1\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0\\\\0\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.5 & 0.3\\\\0.2 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}1\\\\0\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.1(0) + 0.2(0)\\\\0.3(0) + 0.1(0)\\end{bmatrix} + \\begin{bmatrix}0.5(1) + 0.3(0)\\\\0.2(1) + 0.4(0)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0 + 0\\\\0 + 0\\end{bmatrix} + \\begin{bmatrix}0.5 + 0\\\\0.2 + 0\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.5\\\\0.2\\end{bmatrix}}$$\n**\\(h_1\\)** (tanh)\n$$h_1 = \\tanh(z_1) = \\tanh\\left(\\begin{bmatrix}0.5\\\\0.2\\end{bmatrix}\\right) = \\boxed{\\begin{bmatrix}0.4621\\\\0.1974\\end{bmatrix}}$$"
+        },
+        {
+          "label": "② Time step 2",
+          "text": "**\\(z_2\\)** (the sum)\n$$z_2 = W_{hh}h_1 + W_{hx}x_2 + b_h$$$$= \\underbrace{\\begin{bmatrix}0.1 & 0.2\\\\0.3 & 0.1\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0.4621\\\\0.1974\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.5 & 0.3\\\\0.2 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0\\\\1\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.1(0.4621) + 0.2(0.1974)\\\\0.3(0.4621) + 0.1(0.1974)\\end{bmatrix} + \\begin{bmatrix}0.5(0) + 0.3(1)\\\\0.2(0) + 0.4(1)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.0462 + 0.0395\\\\0.1386 + 0.0197\\end{bmatrix} + \\begin{bmatrix}0 + 0.3\\\\0 + 0.4\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.3857\\\\0.5584\\end{bmatrix}}$$\n**\\(h_2\\)** (tanh)\n$$h_2 = \\tanh(z_2) = \\tanh\\left(\\begin{bmatrix}0.3857\\\\0.5584\\end{bmatrix}\\right) = \\boxed{\\begin{bmatrix}0.3676\\\\0.5068\\end{bmatrix}}$$"
+        },
+        {
+          "label": "② Time step 3",
+          "text": "**\\(z_3\\)** (the sum)\n$$z_3 = W_{hh}h_2 + W_{hx}x_3 + b_h$$$$= \\underbrace{\\begin{bmatrix}0.1 & 0.2\\\\0.3 & 0.1\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0.3676\\\\0.5068\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.5 & 0.3\\\\0.2 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}1\\\\1\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.1(0.3676) + 0.2(0.5068)\\\\0.3(0.3676) + 0.1(0.5068)\\end{bmatrix} + \\begin{bmatrix}0.5(1) + 0.3(1)\\\\0.2(1) + 0.4(1)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.0368 + 0.1014\\\\0.1103 + 0.0507\\end{bmatrix} + \\begin{bmatrix}0.5 + 0.3\\\\0.2 + 0.4\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.9381\\\\0.761\\end{bmatrix}}$$\n**\\(h_3\\)** (tanh)\n$$h_3 = \\tanh(z_3) = \\tanh\\left(\\begin{bmatrix}0.9381\\\\0.761\\end{bmatrix}\\right) = \\boxed{\\begin{bmatrix}0.7344\\\\0.6416\\end{bmatrix}}$$"
+        },
+        {
+          "label": "② Summary table",
+          "text": "| Time | \\(z_t\\) | \\(h_t\\) |\n| 1 | [0.5, 0.2] | [0.4621, 0.1974] |\n| 2 | [0.3857, 0.5584] | [0.3676, 0.5068] |\n| 3 | [0.9381, 0.761] | [0.7344, 0.6416] |"
+        },
+        {
+          "label": "⑩ Answer in the question's letters",
+          "text": "h₁ = [0.4621, 0.1974], h₂ = [0.3676, 0.5068], h₃ = [0.7344, 0.6416]; the same two matrices are used at every step"
         }
       ],
-      "answer": "h₃ = (0.734, 0.642). The same two matrices were used at every step. Check it in the Lab bench."
+      "answer": "h₃ = (0.734, 0.642). The same two matrices were used at every step.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P21–P22 below"
     },
     {
       "title": "Parameter counts: RNN vs GRU vs LSTM",
       "tags": [
+        "📘 Classroom",
+        "📄 M7 slides 23–24, 72, 83",
         "parameters"
       ],
       "problem": [
@@ -469,11 +804,15 @@
           "text": "4 × 91,392 = 365,568 (+ output = 2,935,568)"
         }
       ],
-      "answer": "RNN 2,661,392 · GRU core 274,176 · LSTM core 365,568. The output layer dominates when V is large."
+      "answer": "RNN 2,661,392 · GRU core 274,176 · LSTM core 365,568. The output layer dominates when V is large.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P24 below"
     },
     {
       "title": "Bidirectional RNN parameters",
       "tags": [
+        "📘 Classroom",
+        "📄 M7 slides 46–48",
         "parameters",
         "bidirectional"
       ],
@@ -497,11 +836,15 @@
           "text": "10,000 × (128 + 128) + 10,000 = 2,570,000"
         }
       ],
-      "answer": "2,628,624 parameters."
+      "answer": "2,628,624 parameters.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P24(d) below"
     },
     {
       "title": "How fast gradients vanish",
       "tags": [
+        "📘 Classroom",
+        "📄 M7 slides 39–41",
         "vanishing gradient"
       ],
       "problem": [
@@ -528,11 +871,114 @@
           "text": "0.4²⁰ ≈ 1.1 × 10⁻⁸"
         }
       ],
-      "answer": "About 1%, 0.01% and 10⁻⁸: long-range dependencies can't be learned by a vanilla RNN."
+      "answer": "About 1%, 0.01% and 10⁻⁸: long-range dependencies can't be learned by a vanilla RNN.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P29 below"
+    },
+    {
+      "title": "Slide example · BPTT on M7 slides 35–38, worked to the end",
+      "tags": [
+        "📘 Classroom · M7 slides 35–39 example",
+        "📄 M7 slides 35–39"
+      ],
+      "priority": "must",
+      "priorityWhy": "The slides' own BPTT example; the slides stop half-way and have two arithmetic slips",
+      "problem": [
+        {
+          "type": "p",
+          "text": "d = h = V = 2, biases 0, φ = tanh. W_hh = [[0.5, 0.3], [0.2, 0.4]], W_hx = [[0.4, 0.3], [0.2, 0.5]], W_ho = [[0.6, 0.4], [0.3, 0.7]]. Inputs x₁ = [1, 0], x₂ = [0, 1], x₃ = [1, 1]; h₀ = 0. Targets y₁ = [1, 0], y₂ = [0, 1], y₃ = [1, 0]; softmax + cross-entropy at every step."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Forward pass: h₁, h₂, h₃ and o₁, o₂, o₃ (📄 M7 slide 36).",
+            "(b) Output gradients ∂ℓₜ/∂oₜ = softmax(oₜ) − yₜ (📄 slide 37).",
+            "(c) Hidden-state gradients ∂L/∂h₃, ∂L/∂h₂, ∂L/∂h₁ (📄 slide 37, eq. 18).",
+            "(d) ∂L/∂W_ho, ∂L/∂W_hh, ∂L/∂W_hx (📄 slide 38, eqs. 20–22)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Animate it:** the same F/B steps on the diagram. ▶ Play all, or Step ▶ one step at a time."
+        },
+        {
+          "type": "widget",
+          "widget": "rnn-unroll",
+          "config": {
+            "Whh": "0.5 0.3; 0.2 0.4",
+            "Whx": "0.4 0.3; 0.2 0.5",
+            "Who": "0.6 0.4; 0.3 0.7",
+            "xs": "1 0; 0 1; 1 1",
+            "loss": "ce",
+            "ys": "1 0; 0 1; 1 0"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "⓪ Given",
+          "text": "**The slide's own letters** (📄 M7 slide 35): \\(W_{hh} = \\begin{bmatrix}0.5 & 0.3\\\\0.2 & 0.4\\end{bmatrix}\\), \\(W_{hx} = \\begin{bmatrix}0.4 & 0.3\\\\0.2 & 0.5\\end{bmatrix}\\), \\(W_{ho} = \\begin{bmatrix}0.6 & 0.4\\\\0.3 & 0.7\\end{bmatrix}\\), biases 0, \\(h_0 = [0, 0]\\), \\(\\varphi = \\tanh\\).\n**Sizes:** \\(d = h = V = 2\\). Inputs \\(x_1 = [1, 0],\\ x_2 = [0, 1],\\ x_3 = [1, 1]\\); targets \\(y_1 = [1, 0],\\ y_2 = [0, 1],\\ y_3 = [1, 0]\\) (slide 37); loss = softmax + cross-entropy at every step (slide 31).\n⚠️ Slide 36 has an arithmetic slip at t = 2 (0.576 should be 0.655); the numbers below are the corrected ones."
+        },
+        {
+          "label": "① Equations",
+          "text": "$$z_t = W_{hh}h_{t-1} + W_{hx}x_t + b_h\\qquad h_t = \\tanh(z_t)\\qquad o_t = W_{ho}h_t + b_o\\qquad\\text{(M7 slides 20–21)}$$$$p_{t,i} = \\frac{e^{o_{t,i}}}{\\sum_j e^{o_{t,j}}}\\qquad L_t = -\\sum_i y_{t,i}\\log p_{t,i}\\qquad L = \\sum_t L_t\\qquad\\text{(M7 slides 31, 34)}$$**log = natural log (ln).****Steps:** ② for each time step: \\(z_t\\) → \\(h_t\\) → \\(o_t\\) (substitute the matrices with their sizes, multiply row by row, add) → summary table → ③ output probabilities (softmax) → ④ loss per step and total"
+        },
+        {
+          "label": "② Time step 1",
+          "text": "**\\(z_1\\)** (the sum)\n$$z_1 = W_{hh}h_0 + W_{hx}x_1 + b_h$$$$= \\underbrace{\\begin{bmatrix}0.5 & 0.3\\\\0.2 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0\\\\0\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.4 & 0.3\\\\0.2 & 0.5\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}1\\\\0\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.5(0) + 0.3(0)\\\\0.2(0) + 0.4(0)\\end{bmatrix} + \\begin{bmatrix}0.4(1) + 0.3(0)\\\\0.2(1) + 0.5(0)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0 + 0\\\\0 + 0\\end{bmatrix} + \\begin{bmatrix}0.4 + 0\\\\0.2 + 0\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.4\\\\0.2\\end{bmatrix}}$$\n**\\(h_1\\)** (tanh)\n$$h_1 = \\tanh(z_1) = \\tanh\\left(\\begin{bmatrix}0.4\\\\0.2\\end{bmatrix}\\right) = \\boxed{\\begin{bmatrix}0.3799\\\\0.1974\\end{bmatrix}}$$\n**\\(o_1\\)** (the output)\n$$o_1 = W_{ho}h_1 + b_o$$$$= \\underbrace{\\begin{bmatrix}0.6 & 0.4\\\\0.3 & 0.7\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0.3799\\\\0.1974\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.6(0.3799) + 0.4(0.1974)\\\\0.3(0.3799) + 0.7(0.1974)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.228 + 0.079\\\\0.114 + 0.1382\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.3069\\\\0.2521\\end{bmatrix}}$$"
+        },
+        {
+          "label": "② Time step 2",
+          "text": "**\\(z_2\\)** (the sum)\n$$z_2 = W_{hh}h_1 + W_{hx}x_2 + b_h$$$$= \\underbrace{\\begin{bmatrix}0.5 & 0.3\\\\0.2 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0.3799\\\\0.1974\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.4 & 0.3\\\\0.2 & 0.5\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0\\\\1\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.5(0.3799) + 0.3(0.1974)\\\\0.2(0.3799) + 0.4(0.1974)\\end{bmatrix} + \\begin{bmatrix}0.4(0) + 0.3(1)\\\\0.2(0) + 0.5(1)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.19 + 0.0592\\\\0.076 + 0.079\\end{bmatrix} + \\begin{bmatrix}0 + 0.3\\\\0 + 0.5\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.5492\\\\0.6549\\end{bmatrix}}$$\n**\\(h_2\\)** (tanh)\n$$h_2 = \\tanh(z_2) = \\tanh\\left(\\begin{bmatrix}0.5492\\\\0.6549\\end{bmatrix}\\right) = \\boxed{\\begin{bmatrix}0.4999\\\\0.575\\end{bmatrix}}$$\n**\\(o_2\\)** (the output)\n$$o_2 = W_{ho}h_2 + b_o$$$$= \\underbrace{\\begin{bmatrix}0.6 & 0.4\\\\0.3 & 0.7\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0.4999\\\\0.575\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.6(0.4999) + 0.4(0.575)\\\\0.3(0.4999) + 0.7(0.575)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.2999 + 0.23\\\\0.15 + 0.4025\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.5299\\\\0.5525\\end{bmatrix}}$$"
+        },
+        {
+          "label": "② Time step 3",
+          "text": "**\\(z_3\\)** (the sum)\n$$z_3 = W_{hh}h_2 + W_{hx}x_3 + b_h$$$$= \\underbrace{\\begin{bmatrix}0.5 & 0.3\\\\0.2 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0.4999\\\\0.575\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.4 & 0.3\\\\0.2 & 0.5\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}1\\\\1\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.5(0.4999) + 0.3(0.575)\\\\0.2(0.4999) + 0.4(0.575)\\end{bmatrix} + \\begin{bmatrix}0.4(1) + 0.3(1)\\\\0.2(1) + 0.5(1)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.25 + 0.1725\\\\0.1 + 0.23\\end{bmatrix} + \\begin{bmatrix}0.4 + 0.3\\\\0.2 + 0.5\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}1.1225\\\\1.03\\end{bmatrix}}$$\n**\\(h_3\\)** (tanh)\n$$h_3 = \\tanh(z_3) = \\tanh\\left(\\begin{bmatrix}1.1225\\\\1.03\\end{bmatrix}\\right) = \\boxed{\\begin{bmatrix}0.8084\\\\0.7739\\end{bmatrix}}$$\n**\\(o_3\\)** (the output)\n$$o_3 = W_{ho}h_3 + b_o$$$$= \\underbrace{\\begin{bmatrix}0.6 & 0.4\\\\0.3 & 0.7\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0.8084\\\\0.7739\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.6(0.8084) + 0.4(0.7739)\\\\0.3(0.8084) + 0.7(0.7739)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.4851 + 0.3096\\\\0.2425 + 0.5417\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.7946\\\\0.7843\\end{bmatrix}}$$"
+        },
+        {
+          "label": "② Summary table",
+          "text": "| Time | \\(z_t\\) | \\(h_t\\) | \\(o_t\\) |\n| 1 | [0.4, 0.2] | [0.3799, 0.1974] | [0.3069, 0.2521] |\n| 2 | [0.5492, 0.6549] | [0.4999, 0.575] | [0.5299, 0.5525] |\n| 3 | [1.1225, 1.03] | [0.8084, 0.7739] | [0.7946, 0.7843] |"
+        },
+        {
+          "label": "③ Output probabilities",
+          "text": "$$p_{t,i} = \\frac{e^{o_{t,i}}}{\\sum_j e^{o_{t,j}}}\\qquad\\text{(M7 slide 31)}$$\n$$P_1 = \\begin{bmatrix}\\dfrac{e^{0.3069}}{e^{0.3069} + e^{0.2521}}\\\\[12pt]\\dfrac{e^{0.2521}}{e^{0.3069} + e^{0.2521}}\\end{bmatrix} = \\begin{bmatrix}\\dfrac{1.3592}{1.3592 + 1.2868}\\\\[12pt]\\dfrac{1.2868}{1.3592 + 1.2868}\\end{bmatrix} = \\begin{bmatrix}\\dfrac{1.3592}{2.646}\\\\[12pt]\\dfrac{1.2868}{2.646}\\end{bmatrix} = \\boxed{\\begin{bmatrix}0.5137\\\\0.4863\\end{bmatrix}}$$\n$$P_2 = \\begin{bmatrix}\\dfrac{e^{0.5299}}{e^{0.5299} + e^{0.5525}}\\\\[12pt]\\dfrac{e^{0.5525}}{e^{0.5299} + e^{0.5525}}\\end{bmatrix} = \\begin{bmatrix}\\dfrac{1.6988}{1.6988 + 1.7375}\\\\[12pt]\\dfrac{1.7375}{1.6988 + 1.7375}\\end{bmatrix} = \\begin{bmatrix}\\dfrac{1.6988}{3.4364}\\\\[12pt]\\dfrac{1.7375}{3.4364}\\end{bmatrix} = \\boxed{\\begin{bmatrix}0.4944\\\\0.5056\\end{bmatrix}}$$\n$$P_3 = \\begin{bmatrix}\\dfrac{e^{0.7946}}{e^{0.7946} + e^{0.7843}}\\\\[12pt]\\dfrac{e^{0.7843}}{e^{0.7946} + e^{0.7843}}\\end{bmatrix} = \\begin{bmatrix}\\dfrac{2.2136}{2.2136 + 2.1908}\\\\[12pt]\\dfrac{2.1908}{2.2136 + 2.1908}\\end{bmatrix} = \\begin{bmatrix}\\dfrac{2.2136}{4.4044}\\\\[12pt]\\dfrac{2.1908}{4.4044}\\end{bmatrix} = \\boxed{\\begin{bmatrix}0.5026\\\\0.4974\\end{bmatrix}}$$"
+        },
+        {
+          "label": "④ Loss",
+          "text": "$$L_t = -\\sum_i y_{t,i}\\log p_{t,i}\\qquad\\text{(M7 slides 31, 34)}$$\n**t = 1**, target \\(y_1 = \\begin{bmatrix}1\\\\0\\end{bmatrix}\\): $$L_1 = -\\big[(1)\\log(0.5137) + (0)\\log(0.4863)\\big] = -\\big[-0.6661 + 0\\big] = \\boxed{0.6661}$$\n**t = 2**, target \\(y_2 = \\begin{bmatrix}0\\\\1\\end{bmatrix}\\): $$L_2 = -\\big[(0)\\log(0.4944) + (1)\\log(0.5056)\\big] = -\\big[0 - 0.6819\\big] = \\boxed{0.6819}$$\n**t = 3**, target \\(y_3 = \\begin{bmatrix}1\\\\0\\end{bmatrix}\\): $$L_3 = -\\big[(1)\\log(0.5026) + (0)\\log(0.4974)\\big] = -\\big[-0.688 + 0\\big] = \\boxed{0.688}$$\n**Total sequence loss:** $$L = \\sum_t L_t = 0.6661 + 0.6819 + 0.688 = \\boxed{2.0361}$$"
+        },
+        {
+          "label": "⑤ Output gradients",
+          "text": "**Rule:** softmax + cross-entropy gives the shortcut \\(\\dfrac{\\partial L_t}{\\partial o_t} = P_t - y_t\\) (📄 M7 slides 34, 37).\n$$\\frac{\\partial L}{\\partial o_3} = P_3 - y_3 = \\begin{bmatrix}0.5026\\\\0.4974\\end{bmatrix} - \\begin{bmatrix}1\\\\0\\end{bmatrix} = \\boxed{\\begin{bmatrix}-0.4974\\\\0.4974\\end{bmatrix}}$$\n$$\\frac{\\partial L}{\\partial o_2} = P_2 - y_2 = \\begin{bmatrix}0.4944\\\\0.5056\\end{bmatrix} - \\begin{bmatrix}0\\\\1\\end{bmatrix} = \\boxed{\\begin{bmatrix}0.4944\\\\-0.4944\\end{bmatrix}}$$\n$$\\frac{\\partial L}{\\partial o_1} = P_1 - y_1 = \\begin{bmatrix}0.5137\\\\0.4863\\end{bmatrix} - \\begin{bmatrix}1\\\\0\\end{bmatrix} = \\boxed{\\begin{bmatrix}-0.4863\\\\0.4863\\end{bmatrix}}$$"
+        },
+        {
+          "label": "⑥ Back through time · t = 3",
+          "text": "**\\(\\partial L/\\partial h_3\\)** (local part from o3 + future part from z4; this is the last step, so the future part is 0; 📄 M7 slide 34, eq. 18)\n$$\\frac{\\partial L}{\\partial h_3} = \\underbrace{W_{ho}^{\\top}\\frac{\\partial L}{\\partial o_3}}_{\\text{local: this step's output}} + \\underbrace{W_{hh}^{\\top}\\frac{\\partial L}{\\partial z_4}}_{\\text{future: 0, there is no step 4}}$$$$= \\underbrace{\\begin{bmatrix}0.6 & 0.3\\\\0.4 & 0.7\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}-0.4974\\\\0.4974\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.5 & 0.2\\\\0.3 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0\\\\0\\end{bmatrix}}_{2\\times1}$$$$= \\begin{bmatrix}0.6(-0.4974) + 0.3(0.4974)\\\\0.4(-0.4974) + 0.7(0.4974)\\end{bmatrix} + \\begin{bmatrix}0.5(0) + 0.2(0)\\\\0.3(0) + 0.4(0)\\end{bmatrix}$$$$= \\begin{bmatrix}-0.2984 + 0.1492\\\\-0.199 + 0.3482\\end{bmatrix} + \\begin{bmatrix}0 + 0\\\\0 + 0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}-0.1492\\\\0.1492\\end{bmatrix}}$$\n**\\(\\partial L/\\partial z_3\\)** (back through tanh: multiply by its slope \\(1 - h_3^2\\), entry by entry)\n$$\\frac{\\partial L}{\\partial z_3} = \\frac{\\partial L}{\\partial h_3} \\times (1 - h_3^2) = \\begin{bmatrix}-0.1492\\,(1 - 0.8084^2)\\\\0.1492\\,(1 - 0.7739^2)\\end{bmatrix}$$$$= \\begin{bmatrix}-0.1492\\,(0.3465)\\\\0.1492\\,(0.4011)\\end{bmatrix} = \\boxed{\\begin{bmatrix}-0.0517\\\\0.0599\\end{bmatrix}}$$"
+        },
+        {
+          "label": "⑥ Back through time · t = 2",
+          "text": "**\\(\\partial L/\\partial h_2\\)** (local part from o2 + future part from z3; 📄 M7 slide 34, eq. 18)\n$$\\frac{\\partial L}{\\partial h_2} = \\underbrace{W_{ho}^{\\top}\\frac{\\partial L}{\\partial o_2}}_{\\text{local: this step's output}} + \\underbrace{W_{hh}^{\\top}\\frac{\\partial L}{\\partial z_3}}_{\\text{future: from step 3}}$$$$= \\underbrace{\\begin{bmatrix}0.6 & 0.3\\\\0.4 & 0.7\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0.4944\\\\-0.4944\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.5 & 0.2\\\\0.3 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}-0.0517\\\\0.0599\\end{bmatrix}}_{2\\times1}$$$$= \\begin{bmatrix}0.6(0.4944) + 0.3(-0.4944)\\\\0.4(0.4944) + 0.7(-0.4944)\\end{bmatrix} + \\begin{bmatrix}0.5(-0.0517) + 0.2(0.0599)\\\\0.3(-0.0517) + 0.4(0.0599)\\end{bmatrix}$$$$= \\begin{bmatrix}0.2966 - 0.1483\\\\0.1977 - 0.3461\\end{bmatrix} + \\begin{bmatrix}-0.0258 + 0.012\\\\-0.0155 + 0.0239\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.1344\\\\-0.1399\\end{bmatrix}}$$\n**\\(\\partial L/\\partial z_2\\)** (back through tanh: multiply by its slope \\(1 - h_2^2\\), entry by entry)\n$$\\frac{\\partial L}{\\partial z_2} = \\frac{\\partial L}{\\partial h_2} \\times (1 - h_2^2) = \\begin{bmatrix}0.1344\\,(1 - 0.4999^2)\\\\-0.1399\\,(1 - 0.575^2)\\end{bmatrix}$$$$= \\begin{bmatrix}0.1344\\,(0.7501)\\\\-0.1399\\,(0.6694)\\end{bmatrix} = \\boxed{\\begin{bmatrix}0.1008\\\\-0.0936\\end{bmatrix}}$$"
+        },
+        {
+          "label": "⑥ Back through time · t = 1",
+          "text": "**\\(\\partial L/\\partial h_1\\)** (local part from o1 + future part from z2; 📄 M7 slide 34, eq. 18)\n$$\\frac{\\partial L}{\\partial h_1} = \\underbrace{W_{ho}^{\\top}\\frac{\\partial L}{\\partial o_1}}_{\\text{local: this step's output}} + \\underbrace{W_{hh}^{\\top}\\frac{\\partial L}{\\partial z_2}}_{\\text{future: from step 2}}$$$$= \\underbrace{\\begin{bmatrix}0.6 & 0.3\\\\0.4 & 0.7\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}-0.4863\\\\0.4863\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.5 & 0.2\\\\0.3 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0.1008\\\\-0.0936\\end{bmatrix}}_{2\\times1}$$$$= \\begin{bmatrix}0.6(-0.4863) + 0.3(0.4863)\\\\0.4(-0.4863) + 0.7(0.4863)\\end{bmatrix} + \\begin{bmatrix}0.5(0.1008) + 0.2(-0.0936)\\\\0.3(0.1008) + 0.4(-0.0936)\\end{bmatrix}$$$$= \\begin{bmatrix}-0.2918 + 0.1459\\\\-0.1945 + 0.3404\\end{bmatrix} + \\begin{bmatrix}0.0504 - 0.0187\\\\0.0303 - 0.0375\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}-0.1142\\\\0.1387\\end{bmatrix}}$$\n**\\(\\partial L/\\partial z_1\\)** (back through tanh: multiply by its slope \\(1 - h_1^2\\), entry by entry)\n$$\\frac{\\partial L}{\\partial z_1} = \\frac{\\partial L}{\\partial h_1} \\times (1 - h_1^2) = \\begin{bmatrix}-0.1142\\,(1 - 0.3799^2)\\\\0.1387\\,(1 - 0.1974^2)\\end{bmatrix}$$$$= \\begin{bmatrix}-0.1142\\,(0.8556)\\\\0.1387\\,(0.961)\\end{bmatrix} = \\boxed{\\begin{bmatrix}-0.0977\\\\0.1333\\end{bmatrix}}$$"
+        },
+        {
+          "label": "⑦ Parameter gradients",
+          "text": "**Shared weights → add the pieces from every time step** (📄 M7 slide 38, eqs. 20–22). Each piece = (gradient at the box the weight feeds) × (the thing the weight multiplied)ᵀ.\n**\\(\\partial L/\\partial W_{ho}\\):** $$\\frac{\\partial L}{\\partial W_{ho}} = \\sum_t \\frac{\\partial L}{\\partial o_t}\\,h_t^{\\top}$$\nt = 1: $$\\frac{\\partial L}{\\partial o_1}h_1^{\\top} = \\begin{bmatrix}-0.4863\\\\0.4863\\end{bmatrix}\\begin{bmatrix}0.3799 & 0.1974\\end{bmatrix}$$$$= \\begin{bmatrix}-0.4863(0.3799) & -0.4863(0.1974)\\\\0.4863(0.3799) & 0.4863(0.1974)\\end{bmatrix} = \\begin{bmatrix}-0.1848 & -0.096\\\\0.1848 & 0.096\\end{bmatrix}$$\nt = 2: $$\\frac{\\partial L}{\\partial o_2}h_2^{\\top} = \\begin{bmatrix}0.4944\\\\-0.4944\\end{bmatrix}\\begin{bmatrix}0.4999 & 0.575\\end{bmatrix}$$$$= \\begin{bmatrix}0.4944(0.4999) & 0.4944(0.575)\\\\-0.4944(0.4999) & -0.4944(0.575)\\end{bmatrix} = \\begin{bmatrix}0.2471 & 0.2843\\\\-0.2471 & -0.2843\\end{bmatrix}$$\nt = 3: $$\\frac{\\partial L}{\\partial o_3}h_3^{\\top} = \\begin{bmatrix}-0.4974\\\\0.4974\\end{bmatrix}\\begin{bmatrix}0.8084 & 0.7739\\end{bmatrix}$$$$= \\begin{bmatrix}-0.4974(0.8084) & -0.4974(0.7739)\\\\0.4974(0.8084) & 0.4974(0.7739)\\end{bmatrix} = \\begin{bmatrix}-0.4021 & -0.3849\\\\0.4021 & 0.3849\\end{bmatrix}$$\n$$\\text{sum} = \\begin{bmatrix}-0.1848 & -0.096\\\\0.1848 & 0.096\\end{bmatrix} + \\begin{bmatrix}0.2471 & 0.2843\\\\-0.2471 & -0.2843\\end{bmatrix} + \\begin{bmatrix}-0.4021 & -0.3849\\\\0.4021 & 0.3849\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}-0.3397 & -0.1967\\\\0.3397 & 0.1967\\end{bmatrix}}$$\n**\\(\\partial L/\\partial W_{hh}\\):** $$\\frac{\\partial L}{\\partial W_{hh}} = \\sum_t \\frac{\\partial L}{\\partial z_t}\\,h_{t-1}^{\\top}\\quad(\\text{use the PREVIOUS } h)$$\nt = 1: $$\\frac{\\partial L}{\\partial z_1}h_0^{\\top} = \\begin{bmatrix}-0.0977\\\\0.1333\\end{bmatrix}\\begin{bmatrix}0 & 0\\end{bmatrix}$$$$= \\begin{bmatrix}-0.0977(0) & -0.0977(0)\\\\0.1333(0) & 0.1333(0)\\end{bmatrix} = \\begin{bmatrix}0 & 0\\\\0 & 0\\end{bmatrix}$$\nt = 2: $$\\frac{\\partial L}{\\partial z_2}h_1^{\\top} = \\begin{bmatrix}0.1008\\\\-0.0936\\end{bmatrix}\\begin{bmatrix}0.3799 & 0.1974\\end{bmatrix}$$$$= \\begin{bmatrix}0.1008(0.3799) & 0.1008(0.1974)\\\\-0.0936(0.3799) & -0.0936(0.1974)\\end{bmatrix} = \\begin{bmatrix}0.0383 & 0.0199\\\\-0.0356 & -0.0185\\end{bmatrix}$$\nt = 3: $$\\frac{\\partial L}{\\partial z_3}h_2^{\\top} = \\begin{bmatrix}-0.0517\\\\0.0599\\end{bmatrix}\\begin{bmatrix}0.4999 & 0.575\\end{bmatrix}$$$$= \\begin{bmatrix}-0.0517(0.4999) & -0.0517(0.575)\\\\0.0599(0.4999) & 0.0599(0.575)\\end{bmatrix} = \\begin{bmatrix}-0.0258 & -0.0297\\\\0.0299 & 0.0344\\end{bmatrix}$$\n$$\\text{sum} = \\begin{bmatrix}0 & 0\\\\0 & 0\\end{bmatrix} + \\begin{bmatrix}0.0383 & 0.0199\\\\-0.0356 & -0.0185\\end{bmatrix} + \\begin{bmatrix}-0.0258 & -0.0297\\\\0.0299 & 0.0344\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.0125 & -0.0098\\\\-0.0057 & 0.0159\\end{bmatrix}}$$\n**\\(\\partial L/\\partial W_{hx}\\):** $$\\frac{\\partial L}{\\partial W_{hx}} = \\sum_t \\frac{\\partial L}{\\partial z_t}\\,x_t^{\\top}$$\nt = 1: $$\\frac{\\partial L}{\\partial z_1}x_1^{\\top} = \\begin{bmatrix}-0.0977\\\\0.1333\\end{bmatrix}\\begin{bmatrix}1 & 0\\end{bmatrix}$$$$= \\begin{bmatrix}-0.0977(1) & -0.0977(0)\\\\0.1333(1) & 0.1333(0)\\end{bmatrix} = \\begin{bmatrix}-0.0977 & 0\\\\0.1333 & 0\\end{bmatrix}$$\nt = 2: $$\\frac{\\partial L}{\\partial z_2}x_2^{\\top} = \\begin{bmatrix}0.1008\\\\-0.0936\\end{bmatrix}\\begin{bmatrix}0 & 1\\end{bmatrix}$$$$= \\begin{bmatrix}0.1008(0) & 0.1008(1)\\\\-0.0936(0) & -0.0936(1)\\end{bmatrix} = \\begin{bmatrix}0 & 0.1008\\\\0 & -0.0936\\end{bmatrix}$$\nt = 3: $$\\frac{\\partial L}{\\partial z_3}x_3^{\\top} = \\begin{bmatrix}-0.0517\\\\0.0599\\end{bmatrix}\\begin{bmatrix}1 & 1\\end{bmatrix}$$$$= \\begin{bmatrix}-0.0517(1) & -0.0517(1)\\\\0.0599(1) & 0.0599(1)\\end{bmatrix} = \\begin{bmatrix}-0.0517 & -0.0517\\\\0.0599 & 0.0599\\end{bmatrix}$$\n$$\\text{sum} = \\begin{bmatrix}-0.0977 & 0\\\\0.1333 & 0\\end{bmatrix} + \\begin{bmatrix}0 & 0.1008\\\\0 & -0.0936\\end{bmatrix} + \\begin{bmatrix}-0.0517 & -0.0517\\\\0.0599 & 0.0599\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}-0.1494 & 0.0491\\\\0.1931 & -0.0338\\end{bmatrix}}$$\n**Biases** (a bias multiplies 1, so its piece is just the gradient itself):$$\\frac{\\partial L}{\\partial b_h} = \\sum_t \\frac{\\partial L}{\\partial z_t} = \\begin{bmatrix}-0.0977\\\\0.1333\\end{bmatrix} + \\begin{bmatrix}0.1008\\\\-0.0936\\end{bmatrix} + \\begin{bmatrix}-0.0517\\\\0.0599\\end{bmatrix} = \\boxed{\\begin{bmatrix}-0.0486\\\\0.0995\\end{bmatrix}}$$\n$$\\frac{\\partial L}{\\partial b_o} = \\sum_t \\frac{\\partial L}{\\partial o_t} = \\begin{bmatrix}-0.4863\\\\0.4863\\end{bmatrix} + \\begin{bmatrix}0.4944\\\\-0.4944\\end{bmatrix} + \\begin{bmatrix}-0.4974\\\\0.4974\\end{bmatrix} = \\boxed{\\begin{bmatrix}-0.4894\\\\0.4894\\end{bmatrix}}$$"
+        },
+        {
+          "label": "⑩ Answer in the question's letters",
+          "text": "h = [0.3799, 0.1974], [0.4999, 0.575], [0.8084, 0.7739]; o = [0.3069, 0.2521], [0.5299, 0.5525], [0.7946, 0.7843]; P = [0.5137, 0.4863], [0.4944, 0.5056], [0.5026, 0.4974]; L = 0.6661 + 0.6819 + 0.688 = 2.0361 (handwritten with fewer decimals: 2.0351); ∂L/∂W_ho = [[−0.3397, −0.1967], [0.3397, 0.1967]], ∂L/∂W_hh = [[0.0125, −0.0098], [−0.0057, 0.0159]], ∂L/∂W_hx = [[−0.1494, 0.0491], [0.1931, −0.0338]], ∂L/∂b_h = [−0.0486, 0.0995], ∂L/∂b_o = [−0.4894, 0.4894]"
+        }
+      ],
+      "answer": "h = [0.380, 0.197], [0.500, 0.575], [0.808, 0.774]; ∂L/∂h₃ = [−0.149, 0.149], ∂L/∂h₂ = [0.134, −0.140], ∂L/∂h₁ = [−0.114, 0.139]; gradients as in (d)."
     },
     {
       "title": "One GRU step (scalar)",
       "tags": [
+        "📘 Classroom",
+        "📄 M7 slides 63–66",
         "GRU"
       ],
       "problem": [
@@ -563,11 +1009,15 @@
           "text": "0.622·0.5 + 0.378·0.763 = 0.599"
         }
       ],
-      "answer": "hₜ = 0.599: about 62% old state and 38% new candidate."
+      "answer": "hₜ = 0.599: about 62% old state and 38% new candidate.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P28 below (scalar version)"
     },
     {
       "title": "One LSTM step (scalar)",
       "tags": [
+        "📘 Classroom",
+        "📄 M7 slides 78–81",
         "LSTM"
       ],
       "problem": [
@@ -594,11 +1044,15 @@
           "text": "h = 0.622·tanh(1.029) = 0.622·0.774 = 0.481"
         }
       ],
-      "answer": "cₜ = 1.029, hₜ = 0.481. The cell can grow past 1; h is squashed by tanh and gated by o."
+      "answer": "cₜ = 1.029, hₜ = 0.481. The cell can grow past 1; h is squashed by tanh and gated by o.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P26 below"
     },
     {
       "title": "Autoregressive temperature forecast",
       "tags": [
+        "📘 Classroom",
+        "📄 M7 slides 14–16",
         "time series"
       ],
       "problem": [
@@ -617,7 +1071,878 @@
           "text": "Uses the prediction: 0.8 × 20.8 + 4 = 20.64 °C"
         }
       ],
-      "answer": "20.8 °C, then 20.64 °C. First-order models only see yesterday and their errors accumulate. A hidden state captures the trend."
+      "answer": "20.8 °C, then 20.64 °C. First-order models only see yesterday and their errors accumulate. A hidden state captures the trend.",
+      "priority": "optional",
+      "priorityWhy": "Time-series forecasting is mostly asked as theory (Sep 2025 Q6)"
+    },
+    {
+      "title": "Past paper · Sep 2025 Q4 · RNN encoder by hand; why LSTMs remember (10 marks)",
+      "tags": [
+        "📄 Past paper · End-sem Sep 2025 Q4",
+        "📄 M7 slides 20–27, 39–41, 75–84"
+      ],
+      "priority": "must",
+      "priorityWhy": "Recent end-sem; the same template as Saurabh sir P22",
+      "problem": [
+        {
+          "type": "p",
+          "text": "I) A simple RNN encoder has this configuration:\n• Word embeddings (2-dimensional): x_Deep = [[0], [1]], x_learning = [[1], [0]], x_works = [[−1], [−1]], x_⟨stop⟩ = [[1], [1]]\n• Input-to-hidden weights W_hx = [[0, −1], [2, 0], [1, 1]] (3 × 2)\n• Recurrent weights W_hh = I (identity), initial state h₀ = 0, all biases zero\n• Activation: ReLU, elementwise\n\nCompute the final hidden state h₄ for the input \"Deep learning works ⟨stop⟩\", showing:\n(A) the weighted sum at each time step [2M]; (B) the hidden state after ReLU at each step [3M]; (C) the final hidden state h₄ [2M].\n\nII) You are predicting the sentiment of a long (200+ words) movie review whose key sentiment is only near the end.\n(A) In 1–2 sentences, why would a vanilla RNN struggle, and how does it affect training? [1.5M]\n(B) In 1–2 sentences, which gating mechanism in an LSTM helps, and how does it preserve the critical information? [1.5M]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Unrolling an RNN by hand: the same W_hx and W_hh at every step, the previous state fed back in, and ReLU applied elementwise. Then two lines each on vanishing gradients and LSTM gates."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Write the update once: aₜ = W_hx xₜ + W_hh hₜ₋₁ (+ b = 0), hₜ = ReLU(aₜ).\n2. W_hh = I, so W_hh hₜ₋₁ is just hₜ₋₁.\n3. For each word: multiply W_hx by xₜ row by row, add hₜ₋₁, then zero the negatives."
+        },
+        {
+          "label": "Notation",
+          "text": "aₜ is the weighted sum (pre-activation) at step t, hₜ the hidden state. W_hx has 3 rows, so every aₜ and hₜ has 3 entries. Rows of W_hx: r₁ = (0, −1), r₂ = (2, 0), r₃ = (1, 1)."
+        },
+        {
+          "label": "(A) t = 1 · Deep",
+          "text": "x₁ = [[0], [1]]\nW_hx x₁: r₁·x₁ = 0·0 + (−1)·1 = −1; r₂·x₁ = 2·0 + 0·1 = 0; r₃·x₁ = 1·0 + 1·1 = 1\nW_hh h₀ = 0\na₁ = **[[−1], [0], [1]]**"
+        },
+        {
+          "label": "(B) h₁",
+          "text": "h₁ = ReLU([[−1], [0], [1]]) = **[[0], [0], [1]]**"
+        },
+        {
+          "label": "(A) t = 2 · learning",
+          "text": "x₂ = [[1], [0]]\nW_hx x₂: r₁·x₂ = 0; r₂·x₂ = 2; r₃·x₂ = 1 → [[0], [2], [1]]\n+ h₁ = [[0], [0], [1]]\na₂ = **[[0], [2], [2]]**"
+        },
+        {
+          "label": "(B) h₂",
+          "text": "h₂ = ReLU([[0], [2], [2]]) = **[[0], [2], [2]]**"
+        },
+        {
+          "label": "(A) t = 3 · works",
+          "text": "x₃ = [[−1], [−1]]\nW_hx x₃: r₁·x₃ = 0·(−1) + (−1)(−1) = 1; r₂·x₃ = 2·(−1) + 0 = −2; r₃·x₃ = −1 − 1 = −2 → [[1], [−2], [−2]]\n+ h₂ = [[0], [2], [2]]\na₃ = **[[1], [0], [0]]**"
+        },
+        {
+          "label": "(B) h₃",
+          "text": "h₃ = ReLU([[1], [0], [0]]) = **[[1], [0], [0]]**"
+        },
+        {
+          "label": "(A) t = 4 · ⟨stop⟩",
+          "text": "x₄ = [[1], [1]]\nW_hx x₄: r₁·x₄ = 0 − 1 = −1; r₂·x₄ = 2 + 0 = 2; r₃·x₄ = 1 + 1 = 2 → [[−1], [2], [2]]\n+ h₃ = [[1], [0], [0]]\na₄ = **[[0], [2], [2]]**"
+        },
+        {
+          "label": "(B) h₄",
+          "text": "h₄ = ReLU([[0], [2], [2]]) = **[[0], [2], [2]]**"
+        },
+        {
+          "label": "(C) Final hidden state",
+          "text": "| t | word | aₜ | hₜ |\n| 1 | Deep | (−1, 0, 1)ᵀ | (0, 0, 1)ᵀ |\n| 2 | learning | (0, 2, 2)ᵀ | (0, 2, 2)ᵀ |\n| 3 | works | (1, 0, 0)ᵀ | (1, 0, 0)ᵀ |\n| 4 | ⟨stop⟩ | (0, 2, 2)ᵀ | (0, 2, 2)ᵀ |\n\n**h₄ = [[0], [2], [2]]**: the encoder's summary of the whole sentence."
+        },
+        {
+          "label": "II (A) Vanilla RNN",
+          "text": "Backpropagation through time multiplies the gradient by W_hh and the activation derivative once per step, so over 200 steps it **vanishes (or explodes)**; the weights receive almost no learning signal linking the output to words far back, so long-range dependencies are not learned and training is slow or unstable. (Here the key words are near the end, so the bigger risk is that the early context is lost and the gradient through the long sequence is unstable.)"
+        },
+        {
+          "label": "II (B) LSTM gates",
+          "text": "The LSTM's **cell state** cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ is updated additively: the **forget gate** fₜ ≈ 1 keeps what matters with almost no shrinking, and the **input gate** iₜ writes the new sentiment information in, so the gradient flows along the cell state without vanishing and the late sentiment reaches the final prediction."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting to add hₜ₋₁ (W_hh = I does not mean \"ignore the past\").\n• Applying ReLU before adding hₜ₋₁: ReLU acts on the full sum aₜ.\n• Arithmetic in r₂·x₃ = 2·(−1) = −2, which is then cancelled by h₂'s 2 to give 0.\n• II(B): naming \"the gates\" without saying which one and how (forget gate keeps, input gate writes, additive cell state)."
+        },
+        {
+          "label": "More",
+          "text": "Method and similar problems: [Chapter 7 · RNN](#/sem1/aiml-zg511/ch07)."
+        }
+      ],
+      "answer": "a₁ = (−1, 0, 1), h₁ = (0, 0, 1); a₂ = h₂ = (0, 2, 2); a₃ = h₃ = (1, 0, 0); a₄ = (0, 2, 2), **h₄ = (0, 2, 2)ᵀ**. II: vanishing/exploding gradients over 200 steps; the LSTM's forget and input gates with the additive cell state keep the information."
+    },
+    {
+      "title": "Past paper · Sep 2025 Q6 · Demand forecasting model; one-shot NAS (5 marks)",
+      "tags": [
+        "📄 Past paper · End-sem Sep 2025 Q6",
+        "📄 M7 slides 87–91"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "I) A renewable-energy company wants to forecast the next 24 hours of electricity demand from hourly data (temperature, past demand, weather indicators). [3M]\n(A) Propose a deep-learning model (e.g. LSTM, CNN-LSTM, GRU) suitable for this task.\n(B) In 1–2 sentences, justify how the model handles multivariate inputs, temporal dependencies and noisy data.\n\nII) Your team is exploring Neural Architecture Search (NAS) but faces high computational cost. [2M]\n(A) In 1–2 sentences, how does one-shot NAS reduce this cost?\n(B) Mention one trade-off or challenge of this approach."
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Part I: choosing and justifying a sequence model for multivariate time series (1 mark for the model, 2 for the justification). Part II: one-shot NAS, which is **not in the course slides**: answer it in two lines from the idea of weight sharing, and spend your time elsewhere."
+        },
+        {
+          "label": "I (A) Model",
+          "text": "A **stacked LSTM (or GRU) encoder** over the last 7 days of hourly data (168 steps × 3+ features), optionally with a 1-D convolution in front (CNN-LSTM) to smooth local patterns, followed by a dense layer with **24 outputs**, one per hour ahead."
+        },
+        {
+          "label": "I (B) Justification",
+          "text": "• **Multivariate:** each time step's input is a vector [temperature, past demand, weather, …], so all features enter the gates together.\n• **Temporal dependencies:** the LSTM cell state, controlled by the forget and input gates, carries daily and weekly patterns across many steps without vanishing gradients.\n• **Noisy data:** the gates learn to down-weight spikes, the convolution front-end smooths noise, and dropout plus early stopping prevent fitting to it."
+        },
+        {
+          "label": "II (A) One-shot NAS",
+          "text": "Instead of training every candidate architecture from scratch, one-shot NAS trains **one large supernet once** that contains all candidates as sub-paths; each candidate is then evaluated by **reusing (sharing) the supernet's weights**, so search costs about one training run."
+        },
+        {
+          "label": "II (B) Trade-off",
+          "text": "The shared weights are a compromise across all sub-networks, so a candidate's score inside the supernet can be **biased**: the ranking may not match how each architecture performs when trained alone, and the supernet itself is memory-hungry."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• I: naming \"LSTM\" without covering all three things the question lists (multivariate, temporal, noisy).\n• I: a single output instead of 24 for a 24-hour forecast.\n• II: leaving it blank. Two sentences on \"train once, share weights\" and \"biased estimates\" take 2 minutes."
+        }
+      ],
+      "answer": "I: stacked LSTM/GRU (optionally CNN-LSTM) over a window of multivariate hourly vectors with a 24-unit output; gates handle long patterns, conv + dropout handle noise. II: one-shot NAS trains one supernet and shares its weights across candidates; trade-off: biased performance estimates.",
+      "priority": "optional",
+      "priorityWhy": "Theory only; part II (NAS) is outside the slides"
+    },
+    {
+      "title": "Past paper · 2023 makeup Q5 · GRU parameters for weather forecasting",
+      "tags": [
+        "📄 Past paper · End-sem makeup 2023 Q5",
+        "📄 M7 slides 46–48, 72"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "24 features per day, 15 days, hidden 128, 5 outputs (next 5 days)."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Per gate",
+          "text": "24·128 + 128·128 + 128 = 3,072 + 16,384 + 128 = 19,584"
+        },
+        {
+          "label": "3 blocks",
+          "text": "reset + update + candidate = 3 × 19,584 = **58,752**"
+        },
+        {
+          "label": "Output",
+          "text": "128·5 + 5 = 645 → total **59,397**"
+        },
+        {
+          "label": "Bidirectional",
+          "text": "Recurrent part doubles: 117,504; output sees 256 → 1,285 → total **118,789**"
+        },
+        {
+          "label": "Justified?",
+          "text": "**No.** Forecasting is causal: the backward pass over past days doesn't add future information. Bidirectionality suits tasks where the whole sequence is known (tagging, classification)."
+        }
+      ],
+      "answer": "58,752 (+645 output = 59,397); bidirectional ≈ 2×; not justified for forecasting.",
+      "priority": "optional",
+      "priorityWhy": "Older paper; Saurabh sir P24 is the same type"
+    },
+    {
+      "title": "Saurabh sir · P21 · Scalar RNN over three steps",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P21",
+        "📄 M7 slides 20–22, 25–27"
+      ],
+      "priority": "must",
+      "priorityWhy": "Forward pass: the base of every RNN question",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Scalar RNN hₜ = tanh(w_hx·xₜ + w_hh·hₜ₋₁), output oₜ = w_oh·hₜ, with w_hx = 1, w_hh = 0.7, w_oh = 1, h₀ = 0. Inputs x₁, x₂, x₃ = −1, −1, −1."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Pre-activation and hidden state at each step.",
+            "(b) Outputs o₁, o₂, o₃.",
+            "(c) How many parameters, and does the count depend on the sequence length?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Animate it:** the same F/B steps on the diagram. ▶ Play all, or Step ▶ one step at a time."
+        },
+        {
+          "type": "widget",
+          "widget": "rnn-unroll",
+          "config": {
+            "Whh": "0.7",
+            "Whx": "1",
+            "Who": "1",
+            "xs": "-1; -1; -1",
+            "loss": "none"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "⓪ Given",
+          "text": "| In the question | On the slides |\n| \\(w_{hx} = 1\\) | \\(W_{hx}\\) |\n| \\(w_{hh} = 0.7\\) | \\(W_{hh}\\) |\n| \\(w_{oh} = 1\\) | \\(W_{ho}\\) |\n**Sizes:** \\(d = h = V = 1\\). **Also:** no bias, \\(h_0 = 0\\); inputs \\(x_1 = x_2 = x_3 = -1\\). No loss is asked, so only the forward pass."
+        },
+        {
+          "label": "① Equations",
+          "text": "$$z_t = W_{hh}h_{t-1} + W_{hx}x_t + b_h\\qquad h_t = \\tanh(z_t)\\qquad o_t = W_{ho}h_t + b_o\\qquad\\text{(M7 slides 20–21)}$$**Steps:** ② for each time step: \\(z_t\\) → \\(h_t\\) → \\(o_t\\) (substitute the matrices with their sizes, multiply row by row, add) → summary table → ③ output probabilities (softmax) → ④ loss per step and total"
+        },
+        {
+          "label": "② Time step 1",
+          "text": "**\\(z_1\\)** (the sum)\n$$z_1 = W_{hh}h_0 + W_{hx}x_1 + b_h = 0.7(0) + 1(-1) + 0 = 0 - 1 + 0 = \\boxed{-1}$$\n**\\(h_1\\)** (tanh)\n$$h_1 = \\tanh(z_1) = \\tanh\\left(-1\\right) = \\boxed{-0.7616}$$\n**\\(o_1\\)** (the output)\n$$o_1 = W_{ho}h_1 + b_o = 1(-0.7616) + 0 = -0.7616 + 0 = \\boxed{-0.7616}$$"
+        },
+        {
+          "label": "② Time step 2",
+          "text": "**\\(z_2\\)** (the sum)\n$$z_2 = W_{hh}h_1 + W_{hx}x_2 + b_h = 0.7(-0.7616) + 1(-1) + 0 = -0.5331 - 1 + 0 = \\boxed{-1.5331}$$\n**\\(h_2\\)** (tanh)\n$$h_2 = \\tanh(z_2) = \\tanh\\left(-1.5331\\right) = \\boxed{-0.911}$$\n**\\(o_2\\)** (the output)\n$$o_2 = W_{ho}h_2 + b_o = 1(-0.911) + 0 = -0.911 + 0 = \\boxed{-0.911}$$"
+        },
+        {
+          "label": "② Time step 3",
+          "text": "**\\(z_3\\)** (the sum)\n$$z_3 = W_{hh}h_2 + W_{hx}x_3 + b_h = 0.7(-0.911) + 1(-1) + 0 = -0.6377 - 1 + 0 = \\boxed{-1.6377}$$\n**\\(h_3\\)** (tanh)\n$$h_3 = \\tanh(z_3) = \\tanh\\left(-1.6377\\right) = \\boxed{-0.9271}$$\n**\\(o_3\\)** (the output)\n$$o_3 = W_{ho}h_3 + b_o = 1(-0.9271) + 0 = -0.9271 + 0 = \\boxed{-0.9271}$$"
+        },
+        {
+          "label": "② Summary table",
+          "text": "| Time | \\(z_t\\) | \\(h_t\\) | \\(o_t\\) |\n| 1 | −1 | −0.7616 | −0.7616 |\n| 2 | −1.5331 | −0.911 | −0.911 |\n| 3 | −1.6377 | −0.9271 | −0.9271 |"
+        },
+        {
+          "label": "⑨ Part (c) · parameters",
+          "text": "\\(W_{hx}, W_{hh}, W_{ho}\\) = **3**, shared at every step (📄 M7 slide 22), so the count **does not depend on the sequence length**."
+        },
+        {
+          "label": "⑩ Answer in the question's letters",
+          "text": "h = −0.7616, −0.9110, −0.9271; o = −0.7616, −0.9110, −0.9271; 3 parameters, independent of length"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Not carrying hₜ₋₁ forward; thinking parameters grow with length."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Step | hₜ = tanh(w_hx xₜ + w_hh hₜ₋₁) | hₜ = φ(W_hh hₜ₋₁ + W_hx xₜ + b_h), 📄 M7 slide 20 (b = 0) |\n| h₁, h₂, h₃ | −0.7616, −0.9110, −0.9271 | same |\n| Parameters | 3, shared over time | 📄 M7 slide 22 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "h = −0.7616, −0.9110, −0.9271; o = h; 3 parameters, independent of length."
+    },
+    {
+      "title": "Saurabh sir · P22 · Matrix RNN encoder over three steps",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P22",
+        "📄 M7 slides 20–27"
+      ],
+      "priority": "must",
+      "priorityWhy": "Same template as the Sep 2025 Q4 (7 marks)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "hₜ = tanh(W_hh·hₜ₋₁ + W_hx·xₜ), biases zero, h₀ = 0, W_hh = [[0.2,0.1],[0.1,0.4]], W_hx = [[0.4,0],[0,1]]. Inputs x₁ = [1, −1], x₂ = [0, −1], x₃ = [−1, 1]."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Pre-activation and hidden state at each step.",
+            "(b) The final encoding h₃.",
+            "(c) Trainable parameters of the recurrence (with biases)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Animate it:** the same F/B steps on the diagram. ▶ Play all, or Step ▶ one step at a time."
+        },
+        {
+          "type": "widget",
+          "widget": "rnn-unroll",
+          "config": {
+            "Whh": "0.2 0.1; 0.1 0.4",
+            "Whx": "0.4 0; 0 1",
+            "xs": "1 -1; 0 -1; -1 1",
+            "loss": "none"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "⓪ Given",
+          "text": "**Their letters = the slide letters:** \\(W_{hh} = \\begin{bmatrix}0.2 & 0.1\\\\0.1 & 0.4\\end{bmatrix}\\), \\(W_{hx} = \\begin{bmatrix}0.4 & 0\\\\0 & 1\\end{bmatrix}\\), biases 0, \\(h_0 = [0, 0]\\).\n**Sizes:** \\(d = 2\\) (each \\(x_t\\) has 2 numbers), \\(h = 2\\) (each \\(h_t\\) has 2 numbers); there is no output layer. Inputs \\(x_1 = [1, -1],\\ x_2 = [0, -1],\\ x_3 = [-1, 1]\\).\n**Matrix × vector:** each entry = (row of the matrix) · (the vector), e.g. \\(W_{hh}h_1\\), row 1 = 0.2·h₁[1] + 0.1·h₁[2]."
+        },
+        {
+          "label": "① Equations",
+          "text": "$$z_t = W_{hh}h_{t-1} + W_{hx}x_t + b_h\\qquad h_t = \\tanh(z_t)\\qquad\\text{(M7 slide 20; no output layer here)}$$**Steps:** ② for each time step: \\(z_t\\) → \\(h_t\\) → \\(o_t\\) (substitute the matrices with their sizes, multiply row by row, add) → summary table → ③ output probabilities (softmax) → ④ loss per step and total"
+        },
+        {
+          "label": "② Time step 1",
+          "text": "**\\(z_1\\)** (the sum)\n$$z_1 = W_{hh}h_0 + W_{hx}x_1 + b_h$$$$= \\underbrace{\\begin{bmatrix}0.2 & 0.1\\\\0.1 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0\\\\0\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.4 & 0\\\\0 & 1\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}1\\\\-1\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.2(0) + 0.1(0)\\\\0.1(0) + 0.4(0)\\end{bmatrix} + \\begin{bmatrix}0.4(1) + 0(-1)\\\\0(1) + 1(-1)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0 + 0\\\\0 + 0\\end{bmatrix} + \\begin{bmatrix}0.4 + 0\\\\0 - 1\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}0.4\\\\-1\\end{bmatrix}}$$\n**\\(h_1\\)** (tanh)\n$$h_1 = \\tanh(z_1) = \\tanh\\left(\\begin{bmatrix}0.4\\\\-1\\end{bmatrix}\\right) = \\boxed{\\begin{bmatrix}0.3799\\\\-0.7616\\end{bmatrix}}$$"
+        },
+        {
+          "label": "② Time step 2",
+          "text": "**\\(z_2\\)** (the sum)\n$$z_2 = W_{hh}h_1 + W_{hx}x_2 + b_h$$$$= \\underbrace{\\begin{bmatrix}0.2 & 0.1\\\\0.1 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0.3799\\\\-0.7616\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.4 & 0\\\\0 & 1\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}0\\\\-1\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.2(0.3799) + 0.1(-0.7616)\\\\0.1(0.3799) + 0.4(-0.7616)\\end{bmatrix} + \\begin{bmatrix}0.4(0) + 0(-1)\\\\0(0) + 1(-1)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.076 - 0.0762\\\\0.038 - 0.3046\\end{bmatrix} + \\begin{bmatrix}0 + 0\\\\0 - 1\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}-0.0002\\\\-1.2666\\end{bmatrix}}$$\n**\\(h_2\\)** (tanh)\n$$h_2 = \\tanh(z_2) = \\tanh\\left(\\begin{bmatrix}-0.0002\\\\-1.2666\\end{bmatrix}\\right) = \\boxed{\\begin{bmatrix}-0.0002\\\\-0.8529\\end{bmatrix}}$$"
+        },
+        {
+          "label": "② Time step 3",
+          "text": "**\\(z_3\\)** (the sum)\n$$z_3 = W_{hh}h_2 + W_{hx}x_3 + b_h$$$$= \\underbrace{\\begin{bmatrix}0.2 & 0.1\\\\0.1 & 0.4\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}-0.0002\\\\-0.8529\\end{bmatrix}}_{2\\times1} + \\underbrace{\\begin{bmatrix}0.4 & 0\\\\0 & 1\\end{bmatrix}}_{2\\times2}\\underbrace{\\begin{bmatrix}-1\\\\1\\end{bmatrix}}_{2\\times1} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0.2(-0.0002) + 0.1(-0.8529)\\\\0.1(-0.0002) + 0.4(-0.8529)\\end{bmatrix} + \\begin{bmatrix}0.4(-1) + 0(1)\\\\0(-1) + 1(1)\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\begin{bmatrix}0 - 0.0853\\\\0 - 0.3412\\end{bmatrix} + \\begin{bmatrix}-0.4 + 0\\\\0 + 1\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix}$$$$= \\boxed{\\begin{bmatrix}-0.4853\\\\0.6588\\end{bmatrix}}$$\n**\\(h_3\\)** (tanh)\n$$h_3 = \\tanh(z_3) = \\tanh\\left(\\begin{bmatrix}-0.4853\\\\0.6588\\end{bmatrix}\\right) = \\boxed{\\begin{bmatrix}-0.4505\\\\0.5776\\end{bmatrix}}$$"
+        },
+        {
+          "label": "② Summary table",
+          "text": "| Time | \\(z_t\\) | \\(h_t\\) |\n| 1 | [0.4, −1] | [0.3799, −0.7616] |\n| 2 | [−0.0002, −1.2666] | [−0.0002, −0.8529] |\n| 3 | [−0.4853, 0.6588] | [−0.4505, 0.5776] |"
+        },
+        {
+          "label": "⑨ Part (c) · parameters",
+          "text": "\\(W_{hh}\\) (2 × 2 = 4) + \\(W_{hx}\\) (2 × 2 = 4) + \\(b_h\\) (2) = **10** (📄 M7 slide 23)"
+        },
+        {
+          "label": "⑩ Answer in the question's letters",
+          "text": "h₃ = [−0.4505, 0.5776]; 10 parameters"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Multiplying row-by-column the wrong way; forgetting to add W_hh hₜ₋₁."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Step | tanh(W_hh hₜ₋₁ + W_hx xₜ) | 📄 M7 slide 20 (b = 0) |\n| h₃ | [−0.4505, 0.5776] | same |\n| Parameters | 2×2 + 2×2 + 2 = 10 | W_hx h×d + W_hh h×h + b_h h, 📄 M7 slide 23 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "h₁ = [0.3799, −0.7616], h₂ = [−0.0002, −0.8529], h₃ = [−0.4505, 0.5776]; 10 parameters."
+    },
+    {
+      "title": "Saurabh sir · P23 · BPTT and vanishing gradients",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P23",
+        "📄 M7 slides 32–41"
+      ],
+      "priority": "must",
+      "priorityWhy": "BPTT by hand: Sham Q12.2 type",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Scalar RNN hₜ = tanh(w·xₜ + u·hₜ₋₁), h₀ = 0, loss L = ½(h₃ − y)² on the last step only. w = 1, u = 0.9, x = [−1, −1, 0.5], y = 0.5."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Forward pass and L.",
+            "(b) BPTT: ∂L/∂h₃, ∂L/∂h₂, ∂L/∂h₁, then ∂L/∂u and ∂L/∂w (summed over time).",
+            "(c) If each backward step multiplies the gradient by about 0.5, what fraction survives 50 steps?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Animate it:** the same F/B steps on the diagram. ▶ Play all, or Step ▶ one step at a time."
+        },
+        {
+          "type": "widget",
+          "widget": "rnn-unroll",
+          "config": {
+            "Whh": "0.9",
+            "Whx": "1",
+            "Who": "1",
+            "xs": "-1; -1; 0.5",
+            "loss": "mse-last",
+            "target": "0.5",
+            "trainWho": false,
+            "biases": false
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "⓪ Given",
+          "text": "| In the question | On the slides |\n| \\(u = 0.9\\) (multiplies \\(h_{t-1}\\)) | \\(W_{hh}\\) |\n| \\(w = 1\\) (multiplies \\(x_t\\)) | \\(W_{hx}\\) |\n| loss on \\(h_3\\) directly | treat as \\(o_3 = W_{ho}h_3\\) with \\(W_{ho} = 1\\) |\n⚠️ Careful: here **u** is the recurrent weight and **w** the input weight (Sham sir's Q12 uses w for the recurrent one).\n**Sizes:** \\(d = h = 1\\). **Also:** \\(h_0 = 0\\); \\(x = (-1, -1, 0.5)\\); \\(L = \\tfrac12(h_3 - 0.5)^2\\). There is no output weight to train, so step ⑦ skips \\(W_{ho}\\); no biases either."
+        },
+        {
+          "label": "① Equations",
+          "text": "$$z_t = W_{hh}h_{t-1} + W_{hx}x_t + b_h\\qquad h_t = \\tanh(z_t)\\qquad o_t = W_{ho}h_t + b_o\\qquad\\text{(M7 slides 20–21)}$$$$L = \\tfrac12\\,(o_T - \\text{target})^2\\quad\\text{(the loss the question gives, on the last output)}$$**Steps:** ② for each time step: \\(z_t\\) → \\(h_t\\) → \\(o_t\\) (substitute the matrices with their sizes, multiply row by row, add) → summary table → ③ output probabilities (softmax) → ④ loss per step and total"
+        },
+        {
+          "label": "② Time step 1",
+          "text": "**\\(z_1\\)** (the sum)\n$$z_1 = W_{hh}h_0 + W_{hx}x_1 + b_h = 0.9(0) + 1(-1) + 0 = 0 - 1 + 0 = \\boxed{-1}$$\n**\\(h_1\\)** (tanh)\n$$h_1 = \\tanh(z_1) = \\tanh\\left(-1\\right) = \\boxed{-0.7616}$$\n**\\(o_1\\)** (the output)\n$$o_1 = W_{ho}h_1 + b_o = 1(-0.7616) + 0 = -0.7616 + 0 = \\boxed{-0.7616}$$"
+        },
+        {
+          "label": "② Time step 2",
+          "text": "**\\(z_2\\)** (the sum)\n$$z_2 = W_{hh}h_1 + W_{hx}x_2 + b_h = 0.9(-0.7616) + 1(-1) + 0 = -0.6854 - 1 + 0 = \\boxed{-1.6854}$$\n**\\(h_2\\)** (tanh)\n$$h_2 = \\tanh(z_2) = \\tanh\\left(-1.6854\\right) = \\boxed{-0.9336}$$\n**\\(o_2\\)** (the output)\n$$o_2 = W_{ho}h_2 + b_o = 1(-0.9336) + 0 = -0.9336 + 0 = \\boxed{-0.9336}$$"
+        },
+        {
+          "label": "② Time step 3",
+          "text": "**\\(z_3\\)** (the sum)\n$$z_3 = W_{hh}h_2 + W_{hx}x_3 + b_h = 0.9(-0.9336) + 1(0.5) + 0 = -0.8402 + 0.5 + 0 = \\boxed{-0.3402}$$\n**\\(h_3\\)** (tanh)\n$$h_3 = \\tanh(z_3) = \\tanh\\left(-0.3402\\right) = \\boxed{-0.3277}$$\n**\\(o_3\\)** (the output)\n$$o_3 = W_{ho}h_3 + b_o = 1(-0.3277) + 0 = -0.3277 + 0 = \\boxed{-0.3277}$$"
+        },
+        {
+          "label": "② Summary table",
+          "text": "| Time | \\(z_t\\) | \\(h_t\\) | \\(o_t\\) |\n| 1 | −1 | −0.7616 | −0.7616 |\n| 2 | −1.6854 | −0.9336 | −0.9336 |\n| 3 | −0.3402 | −0.3277 | −0.3277 |"
+        },
+        {
+          "label": "④ Loss",
+          "text": "$$L = \\tfrac12(o_3 - \\text{target})^2 = \\tfrac12\\big(-0.3277 - 0.5\\big)^2 = \\tfrac12(-0.8277)^2 = \\boxed{0.3425}$$"
+        },
+        {
+          "label": "⑤ Output gradients",
+          "text": "**Rule:** \\(L = \\tfrac12(o_T - \\text{target})^2 \\Rightarrow \\dfrac{\\partial L}{\\partial o_T} = o_T - \\text{target}\\); the other outputs have no loss, so their gradient is 0.\n$$\\frac{\\partial L}{\\partial o_3} = o_3 - \\text{target} = -0.3277 - 0.5 = \\boxed{-0.8277}$$\n\\(\\partial L/\\partial o_t = 0\\) for t = 1, 2 (no loss there)."
+        },
+        {
+          "label": "⑥ Back through time · t = 3",
+          "text": "**\\(\\partial L/\\partial h_3\\)** (local part from o3 + future part from z4; this is the last step, so the future part is 0; 📄 M7 slide 34, eq. 18)\n$$\\frac{\\partial L}{\\partial h_3} = W_{ho}^{\\top}\\frac{\\partial L}{\\partial o_3} + W_{hh}^{\\top}\\frac{\\partial L}{\\partial z_4} = 1(-0.8277) + 0.9(0) = -0.8277 + 0 = \\boxed{-0.8277}$$\n**\\(\\partial L/\\partial z_3\\)** (back through tanh: multiply by its slope \\(1 - h_3^2\\), entry by entry)\n$$\\frac{\\partial L}{\\partial z_3} = \\frac{\\partial L}{\\partial h_3} \\times (1 - h_3^2) = -0.8277\\,(1 - (-0.3277)^2)= -0.8277\\,(0.8926) = \\boxed{-0.7388}$$"
+        },
+        {
+          "label": "⑥ Back through time · t = 2",
+          "text": "**\\(\\partial L/\\partial h_2\\)** (local part from o2 + future part from z3; no loss at t = 2, so \\(\\partial L/\\partial o_2 = 0\\) and the local part is 0; 📄 M7 slide 34, eq. 18)\n$$\\frac{\\partial L}{\\partial h_2} = W_{ho}^{\\top}\\frac{\\partial L}{\\partial o_2} + W_{hh}^{\\top}\\frac{\\partial L}{\\partial z_3} = 1(0) + 0.9(-0.7388) = 0 - 0.6649 = \\boxed{-0.6649}$$\n**\\(\\partial L/\\partial z_2\\)** (back through tanh: multiply by its slope \\(1 - h_2^2\\), entry by entry)\n$$\\frac{\\partial L}{\\partial z_2} = \\frac{\\partial L}{\\partial h_2} \\times (1 - h_2^2) = -0.6649\\,(1 - (-0.9336)^2)= -0.6649\\,(0.1285) = \\boxed{-0.0854}$$"
+        },
+        {
+          "label": "⑥ Back through time · t = 1",
+          "text": "**\\(\\partial L/\\partial h_1\\)** (local part from o1 + future part from z2; no loss at t = 1, so \\(\\partial L/\\partial o_1 = 0\\) and the local part is 0; 📄 M7 slide 34, eq. 18)\n$$\\frac{\\partial L}{\\partial h_1} = W_{ho}^{\\top}\\frac{\\partial L}{\\partial o_1} + W_{hh}^{\\top}\\frac{\\partial L}{\\partial z_2} = 1(0) + 0.9(-0.0854) = 0 - 0.0769 = \\boxed{-0.0769}$$\n**\\(\\partial L/\\partial z_1\\)** (back through tanh: multiply by its slope \\(1 - h_1^2\\), entry by entry)\n$$\\frac{\\partial L}{\\partial z_1} = \\frac{\\partial L}{\\partial h_1} \\times (1 - h_1^2) = -0.0769\\,(1 - (-0.7616)^2)= -0.0769\\,(0.42) = \\boxed{-0.0323}$$"
+        },
+        {
+          "label": "⑦ Parameter gradients",
+          "text": "**Shared weights → add the pieces from every time step** (📄 M7 slide 38, eqs. 20–22). Each piece = (gradient at the box the weight feeds) × (the thing the weight multiplied)ᵀ.\n**\\(\\partial L/\\partial W_{hh}\\):** $$\\frac{\\partial L}{\\partial W_{hh}} = \\sum_t \\frac{\\partial L}{\\partial z_t}\\,h_{t-1}^{\\top}\\quad(\\text{use the PREVIOUS } h)$$\nt = 1: $$\\frac{\\partial L}{\\partial z_1}h_0^{\\top} = -0.0323(0) = 0$$\nt = 2: $$\\frac{\\partial L}{\\partial z_2}h_1^{\\top} = -0.0854(-0.7616) = 0.0651$$\nt = 3: $$\\frac{\\partial L}{\\partial z_3}h_2^{\\top} = -0.7388(-0.9336) = 0.6897$$\n$$\\text{sum} = 0 + 0.0651 + 0.6897 = \\boxed{0.7548}$$\n**\\(\\partial L/\\partial W_{hx}\\):** $$\\frac{\\partial L}{\\partial W_{hx}} = \\sum_t \\frac{\\partial L}{\\partial z_t}\\,x_t^{\\top}$$\nt = 1: $$\\frac{\\partial L}{\\partial z_1}x_1^{\\top} = -0.0323(-1) = 0.0323$$\nt = 2: $$\\frac{\\partial L}{\\partial z_2}x_2^{\\top} = -0.0854(-1) = 0.0854$$\nt = 3: $$\\frac{\\partial L}{\\partial z_3}x_3^{\\top} = -0.7388(0.5) = -0.3694$$\n$$\\text{sum} = 0.0323 + 0.0854 + (-0.3694) = \\boxed{-0.2517}$$"
+        },
+        {
+          "label": "⑨ Part (c) · vanishing",
+          "text": "Each step back multiplies by about 0.5 → after 50 steps \\(0.5^{50} = 8.88 \\times 10^{-16}\\): effectively zero (📄 M7 slides 39–40)."
+        },
+        {
+          "label": "⑩ Answer in the question's letters",
+          "text": "∂L/∂u = 0.7548, ∂L/∂w = −0.2517; L = 0.3425; 0.5⁵⁰ = 8.9 × 10⁻¹⁶"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using only the last step for a shared weight; dropping the tanh derivative; mixing hₜ₋₁ and xₜ."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Backward step | ∂L/∂hₜ₋₁ = ∂L/∂hₜ·(1 − hₜ²)·u | ∂L/∂hₜ₊₁ · diag(1 − hₜ₊₁²) · W_hh, 📄 M7 slide 37 |\n| ∂L/∂u | Σ ∂L/∂hₜ·(1 − hₜ²)·hₜ₋₁ = 0.7548 | 📄 M7 slide 38 eq. 21 (scalar form) |\n| ∂L/∂w | Σ ∂L/∂hₜ·(1 − hₜ²)·xₜ = −0.2517 | eq. 22 |\n| Loss | ½(h₃ − y)² | the slides use cross-entropy (slide 31); only the first factor changes |\n**Verdict: same formulas, same answers.** (The loss is sir's choice; the BPTT steps are the slides'.)"
+        }
+      ],
+      "answer": "L = 0.3425; ∂L/∂u = 0.7548, ∂L/∂w = −0.2517; 0.5⁵⁰ ≈ 8.9 × 10⁻¹⁶."
+    },
+    {
+      "title": "Saurabh sir · P24 · Parameter counts: RNN, GRU, LSTM, stacked, bidirectional",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P24",
+        "📄 M7 slides 23–24, 46–48, 54, 72, 83"
+      ],
+      "priority": "must",
+      "priorityWhy": "Parameter counts are asked in almost every paper",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Input d = 100, hidden h = 256, dense output of 3 units on the last hidden state."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Recurrent-layer parameters (with biases) for a vanilla RNN, a GRU and an LSTM.",
+            "(b) Add the output layer: totals.",
+            "(c) A 2-layer stacked LSTM (second layer input = h): recurrent parameters?",
+            "(d) A bidirectional GRU feeding the output layer on the concatenated states: total?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Block",
+          "text": "One gate/candidate = h² + hd + h = 65,536 + 25,600 + 256 = **91,392**. RNN × 1, GRU × 3 (📄 M7 slide 72), LSTM × 4 (📄 M7 slide 83)"
+        },
+        {
+          "label": "(a)",
+          "text": "RNN **91,392**; GRU **274,176**; LSTM **365,568**"
+        },
+        {
+          "label": "(b)",
+          "text": "Output 256·3 + 3 = 771 → **92,163**, **274,947**, **366,339**"
+        },
+        {
+          "label": "(c)",
+          "text": "Layer 2 input is h = 256: 4(256² + 256² + 256) = 525,312 → 365,568 + 525,312 = **890,880** (📄 M7 slide 54)"
+        },
+        {
+          "label": "(d)",
+          "text": "2 × 274,176 + (2·256)·3 + 3 = **549,891** (📄 M7 slides 46–48)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using d as layer 2's input; forgetting one bias per gate; output layer sees 2h when bidirectional."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| RNN | h² + hd + h | 📄 M7 slide 23 |\n| GRU | 3(hd + h² + h) = 274,176 | 📄 M7 slide 72 (same example!) |\n| LSTM | 4(hd + h² + h) = 365,568 | 📄 M7 slide 83 (same example!) |\n| Stacked, bidirectional | layer 2 input = h; 2 directions | 📄 M7 slides 46, 54 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "RNN 91,392 / GRU 274,176 / LSTM 365,568; totals 92,163 / 274,947 / 366,339; stacked 890,880; bi-GRU 549,891."
+    },
+    {
+      "title": "Saurabh sir · P25 · Masked loss, perplexity and teacher forcing",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P25",
+        "📄 M8 slide 9"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Seq2seq training detail; teacher forcing is also theory in the attention chapter",
+      "problem": [
+        {
+          "type": "p",
+          "text": "A decoder's target is padded to length 5; only the first 4 tokens are real."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Position",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            [
+              "Loss",
+              "1.61",
+              "1.47",
+              "0.73",
+              "0.91",
+              "1.27"
+            ],
+            [
+              "Mask",
+              "1",
+              "1",
+              "1",
+              "1",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Masked average loss.",
+            "(b) Unmasked average and the error from not masking.",
+            "(c) Perplexity e^(masked loss).",
+            "(d) With teacher forcing, what is fed to the decoder at step 3 during training?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "(1.61 + 1.47 + 0.73 + 0.91)/4 = **1.18**"
+        },
+        {
+          "label": "(b)",
+          "text": "5 tokens: 5.99/5 = **1.198**; error **0.018**"
+        },
+        {
+          "label": "(c)",
+          "text": "e^1.18 = **3.2544**"
+        },
+        {
+          "label": "(d)",
+          "text": "The **true** step-2 token, not the model's own prediction (📄 M8 slide 9)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Dividing by the padded length; feeding predictions under teacher forcing."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Teacher forcing | feed the true token | 📄 M8 slide 9 |\n| Masked loss, perplexity | Σ m·ℓ / Σ m; e^L | not on the slides |\n**Verdict:** teacher forcing matches the slides; masking and perplexity are extra (not on the slides)."
+        }
+      ],
+      "answer": "1.18; 1.198 (error 0.018); 3.2544; the true token."
+    },
+    {
+      "title": "Saurabh sir · P26 · One LSTM step (scalar)",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P26",
+        "📄 M7 slides 78–81"
+      ],
+      "priority": "must",
+      "priorityWhy": "LSTM step: Sham Q14.1 type",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Scalar LSTM: xₜ = 1, hₜ₋₁ = 0.2, cₜ₋₁ = 0.8. Each gate g = σ(w·xₜ + u·hₜ₋₁ + b); the candidate uses tanh."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Gate",
+            "w",
+            "u",
+            "b"
+          ],
+          "rows": [
+            [
+              "forget f",
+              "0.5",
+              "−1",
+              "0.5"
+            ],
+            [
+              "input i",
+              "0.2",
+              "0.5",
+              "0.5"
+            ],
+            [
+              "output o",
+              "−0.5",
+              "1",
+              "0"
+            ],
+            [
+              "candidate c̃",
+              "0.5",
+              "−1",
+              "−0.5"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) fₜ, iₜ, oₜ, c̃ₜ.",
+            "(b) cₜ and hₜ.",
+            "(c) Which gate would you push towards 1 to keep cₜ₋₁ almost unchanged?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "| Gate | pre-activation | value |\n| f | 0.5 − 0.2 + 0.5 = 0.8 | σ = 0.69 |\n| i | 0.2 + 0.1 + 0.5 = 0.8 | σ = 0.69 |\n| o | −0.5 + 0.2 = −0.3 | σ = 0.4256 |\n| c̃ | 0.5 − 0.2 − 0.5 = −0.2 | tanh = −0.1974 |"
+        },
+        {
+          "label": "(b)",
+          "text": "cₜ = f·cₜ₋₁ + i·c̃ = 0.69(0.8) + 0.69(−0.1974) = **0.4158** (📄 M7 slide 80); hₜ = o·tanh(cₜ) = 0.4256 × 0.3933 = **0.1674** (📄 M7 slide 81)"
+        },
+        {
+          "label": "(c)",
+          "text": "The **forget gate** fₜ (with iₜ ≈ 0)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Sigmoid for the candidate (it is tanh); tanh of cₜ₋₁ instead of cₜ."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Gates | σ(w x + u h + b); candidate tanh | 📄 M7 slides 78–79, 81 |\n| Cell | c = f·c₋₁ + i·c̃ = 0.4158 | 📄 M7 slide 80 |\n| Hidden | h = o·tanh(c) = 0.1674 | 📄 M7 slide 81 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "f = i = 0.69, o = 0.4256, c̃ = −0.1974; c = 0.4158, h = 0.1674; forget gate."
+    },
+    {
+      "title": "Saurabh sir · P27 · LSTM cell state over three steps",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P27",
+        "📄 M7 slides 80, 84"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Same cell-state rule as P26",
+      "problem": [
+        {
+          "type": "p",
+          "text": "C₀ = 50; candidate C̃ₜ = 60 every step; gates: t = 1: f = 0.85, i = 0.1; t = 2: f = 0.85, i = 0.5; t = 3: f = 0.6, i = 0.1."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) C₁, C₂, C₃ with Cₜ = fₜCₜ₋₁ + iₜC̃ₜ.",
+            "(b) With o₃ = 0.5, h₃ = o₃·tanh(C₃/100).",
+            "(c) What fraction of C₀'s contribution survives in C₃?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "C₁ = 0.85(50) + 0.1(60) = **48.5**; C₂ = 0.85(48.5) + 0.5(60) = **71.225**; C₃ = 0.6(71.225) + 0.1(60) = **48.735**"
+        },
+        {
+          "label": "(b)",
+          "text": "0.5 × tanh(0.4874) = **0.2261**"
+        },
+        {
+          "label": "(c)",
+          "text": "f₁f₂f₃ = 0.85 × 0.85 × 0.6 = **0.4335** (the forget gates multiply: 📄 M7 slide 84)"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Cell | Cₜ = fₜCₜ₋₁ + iₜC̃ₜ | 📄 M7 slide 80 |\n| h₃ | o·tanh(C/100) | slide 81 uses tanh(c); the ÷100 is this question's own design |\n**Verdict: same formulas, same answers.** (Except the ÷100 scaling, which the question sets.)"
+        }
+      ],
+      "answer": "48.5, 71.225, 48.735; h₃ = 0.2261; 0.4335."
+    },
+    {
+      "title": "Saurabh sir · P28 · One GRU step (2-D)",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P28",
+        "📄 M7 slides 63–72"
+      ],
+      "priority": "must",
+      "priorityWhy": "Same type as Practice Paper Q4(a)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "GRU, d = h = 2, biases zero: W_r = [[0.2,0.5],[0.5,0.2]], U_r = [[0.4,0.1],[0.5,0.4]], W_z = [[0.5,0.2],[0.5,0.4]], U_z = [[0.3,0.2],[0.2,0.5]], W_h = [[0.5,0.4],[0.5,0.4]], U_h = [[0.1,0.1],[0.2,0.4]]; xₜ = [0.5, 1], hₜ₋₁ = [0.6, 0.4]. Use hₜ = zₜ ⊙ hₜ₋₁ + (1 − zₜ) ⊙ h̃ₜ."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Reset gate rₜ and update gate zₜ.",
+            "(b) h̃ₜ = tanh(W_h xₜ + U_h(rₜ ⊙ hₜ₋₁)).",
+            "(c) hₜ.",
+            "(d) Weight matrices in a GRU vs an LSTM?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "r = σ(W_r x + U_r h) = σ([0.88, 0.91]) = **[0.7068, 0.7130]**; z = σ([0.71, 0.97]) = **[0.6704, 0.7251]** (📄 M7 slides 63–64)"
+        },
+        {
+          "label": "(b)",
+          "text": "r ⊙ h = [0.4241, 0.2852]; W_h x + U_h(r ⊙ h) = [0.7209, 0.8489] → h̃ = **[0.6175, 0.6905]** (📄 M7 slide 65)"
+        },
+        {
+          "label": "(c)",
+          "text": "h = z ⊙ hₜ₋₁ + (1 − z) ⊙ h̃ = [0.6704(0.6) + 0.3296(0.6175), 0.7251(0.4) + 0.2749(0.6905)] = **[0.6058, 0.4799]** (📄 M7 slide 66)"
+        },
+        {
+          "label": "(d)",
+          "text": "GRU **6** (3 W/U pairs) vs LSTM **8** (4 pairs)"
+        },
+        {
+          "label": "⚠️ Convention",
+          "text": "Slides and Saurabh sir: z keeps the **old** state. Sham sir's bank uses h = (1 − z)hₜ₋₁ + z·h̃. Use whichever the question gives."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Swapping z and 1 − z; applying the reset gate to xₜ; sigmoid for the candidate."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Gates | r, z = σ(W x + U h) | 📄 M7 slides 63–64 |\n| Candidate | tanh(W_h x + U_h(r ⊙ h)) | 📄 M7 slide 65 |\n| Final | h = z ⊙ h₋₁ + (1 − z) ⊙ h̃ | 📄 M7 slide 66 eq. 34: same convention |\n| Result | [0.6058, 0.4799] | same |\n**Verdict: same formulas, same answers.** (Sham sir's bank is the one that swaps z.)"
+        }
+      ],
+      "answer": "r = [0.7068, 0.7130], z = [0.6704, 0.7251]; h̃ = [0.6175, 0.6905]; h = [0.6058, 0.4799]; 6 vs 8."
+    },
+    {
+      "title": "Saurabh sir · P29 · Why gates keep gradients alive",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P29",
+        "📄 M7 slides 39–41, 73"
+      ],
+      "priority": "must",
+      "priorityWhy": "Same type as Practice Paper Q4(b)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "10-step sequence, ∂L/∂h₁₀ = 1. GRU: hₜ = zₜhₜ₋₁ + (1 − zₜ)h̃ₜ with zₜ = 0.95 every step (ignore the candidate path). Vanilla RNN: each step multiplies by w_hh·tanh′ with w_hh = 0.8, tanh′ = 0.7."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) ∂L/∂h₁ for the GRU.",
+            "(b) ∂L/∂h₁ for the vanilla RNN.",
+            "(c) How many times larger is the GRU's gradient? Which zₜ passes the gradient back unchanged?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Steps",
+          "text": "h₁₀ back to h₁ is **9** backward steps (T − 1)."
+        },
+        {
+          "label": "(a) GRU",
+          "text": "∂hₜ/∂hₜ₋₁ ≈ zₜ → 0.95⁹ = **0.6302** (📄 M7 slide 73)"
+        },
+        {
+          "label": "(b) RNN",
+          "text": "(0.8 × 0.7)⁹ = 0.56⁹ = **0.005416** (📄 M7 slides 39–40)"
+        },
+        {
+          "label": "(c)",
+          "text": "0.6302 / 0.005416 ≈ **116×**; **zₜ = 1** copies the state and the gradient exactly"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using 10 factors instead of 9; adding factors instead of multiplying."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| GRU factor | zₜ (candidate path ignored) | ∂hₜ/∂hₜ₋₁ = zₜ + (1 − zₜ)∂h̃ₜ/∂hₜ₋₁, 📄 M7 slide 73 eq. 35: sir keeps the first term |\n| RNN factor | w_hh · tanh′ | diag(φ′) · W_hh, 📄 M7 slide 39 |\n**Verdict: same formulas, same answers.** (The question says to ignore the candidate path.)"
+        }
+      ],
+      "answer": "GRU 0.6302, RNN 0.005416, ≈ 116× larger; z = 1."
+    },
+    {
+      "title": "Saurabh sir · Practice Paper Q4 · Anomaly detection with gated RNNs (15 marks)",
+      "tags": [
+        "🟩 Saurabh sir · Practice Paper Q4",
+        "📄 M7 slides 39–41, 63–73"
+      ],
+      "priority": "must",
+      "priorityWhy": "Sir's full-paper question; do it under time in the mock first",
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) GRU, d = h = 2, biases zero: W_r = [[0.1,0.1],[0.2,0.1]], U_r = [[0.3,0.4],[0.2,0.3]], W_z = [[0.5,0.2],[0.5,0.1]], U_z = [[0.2,0.2],[0.3,0.2]], W_h = [[0.4,0.2],[0.1,0.1]], U_h = [[0.5,0.4],[0.5,0.5]]; xₜ = [1, 0.5], hₜ₋₁ = [0.5, 0.4]. Use hₜ = zₜ ⊙ hₜ₋₁ + (1 − zₜ) ⊙ h̃ₜ."
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. [3 M] rₜ and zₜ.",
+            "ii. [2.5 M] h̃ₜ = tanh(W_h xₜ + U_h(rₜ ⊙ hₜ₋₁)).",
+            "iii. [2 M] hₜ.",
+            "iv. [0.5 M] Weight matrices in a GRU vs an LSTM?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(b) 10-step sequence, ∂L/∂h₁₀ = 1. GRU with zₜ = 0.9 every step (ignore the candidate path); vanilla RNN factor w_hh·tanh′ with w_hh = 0.8, tanh′ = 0.5."
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. [2 M] ∂L/∂h₁ for the GRU.",
+            "ii. [2.5 M] ∂L/∂h₁ for the vanilla RNN.",
+            "iii. [2.5 M] How many times larger is the GRU's gradient? Which zₜ passes it back unchanged?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) i.",
+          "text": "r = σ([0.46, 0.47]) = **[0.6130, 0.6154]**; z = σ([0.78, 0.78]) = **[0.6857, 0.6857]**"
+        },
+        {
+          "label": "(a) ii.",
+          "text": "r ⊙ h = [0.3065, 0.2462]; pre-activation [0.7517, 0.4263] → h̃ = **[0.6362, 0.4022]**"
+        },
+        {
+          "label": "(a) iii.",
+          "text": "h = [0.6857(0.5) + 0.3143(0.6362), 0.6857(0.4) + 0.3143(0.4022)] = **[0.5428, 0.4007]**"
+        },
+        {
+          "label": "(a) iv.",
+          "text": "GRU **6** vs LSTM **8**"
+        },
+        {
+          "label": "(b) i.",
+          "text": "0.9⁹ = **0.3874**"
+        },
+        {
+          "label": "(b) ii.",
+          "text": "(0.8 × 0.5)⁹ = 0.4⁹ = **0.000262**"
+        },
+        {
+          "label": "(b) iii.",
+          "text": "0.3874 / 0.000262 ≈ **1,478×**; **zₜ = 1**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Swapping z and 1 − z; 10 factors instead of 9."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| (a) GRU step | h = z ⊙ h₋₁ + (1 − z) ⊙ h̃ | 📄 M7 slides 63–66: same convention |\n| (b) GRU factor | zₜ | 📄 M7 slide 73 (first term) |\n| (b) RNN factor | w_hh · tanh′ | 📄 M7 slide 39 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "(a) r = [0.6130, 0.6154], z = [0.6857, 0.6857], h̃ = [0.6362, 0.4022], h = [0.5428, 0.4007], 6 vs 8; (b) 0.3874, 0.000262, ≈ 1,478×, z = 1."
     }
   ],
   "labs": [
@@ -873,35 +2198,43 @@
   "formulas": [
     {
       "name": "Autoregressive",
-      "formula": "P(x₁…x_T) = Π P(xₜ | x₁…xₜ₋₁)"
+      "formula": "P(x₁…x_T) = Π P(xₜ | x₁…xₜ₋₁)",
+      "note": "📄 M7 slide 8 (eq. 1)"
     },
     {
       "name": "RNN",
-      "formula": "hₜ = tanh(W_hh hₜ₋₁ + W_hx xₜ + b_h);  oₜ = W_ho hₜ + b_o"
+      "formula": "hₜ = tanh(W_hh hₜ₋₁ + W_hx xₜ + b_h);  oₜ = W_ho hₜ + b_o",
+      "note": "📄 M7 slides 20–21 (eqs. 7–8)"
     },
     {
       "name": "RNN parameters",
-      "formula": "hd + h² + h + Vh + V"
+      "formula": "hd + h² + h + Vh + V",
+      "note": "📄 M7 slide 23"
     },
     {
       "name": "BPTT",
-      "formula": "∂L/∂W = Σₜ (…);  ∂hₜ₊₁/∂hₜ = diag(1 − h²ₜ₊₁)W_hh"
+      "formula": "∂L/∂W_hh = Σₜ (∂L/∂hₜ)·diag(1 − hₜ²)·hₜ₋₁ᵀ;  ∂hₜ₊₁/∂hₜ = diag(1 − hₜ₊₁²)·W_hh",
+      "note": "📄 M7 slide 38 (eq. 21), slide 37"
     },
     {
       "name": "GRU",
-      "formula": "r = σ(·), z = σ(·), h̃ = tanh(W_h x + U_h(r ⊙ h₋₁)), h = z ⊙ h₋₁ + (1 − z) ⊙ h̃"
+      "formula": "r = σ(·), z = σ(·), h̃ = tanh(W_h x + U_h(r ⊙ h₋₁)), h = z ⊙ h₋₁ + (1 − z) ⊙ h̃",
+      "note": "📄 M7 slides 63–66 (eqs. 31–34) · ⚠️ Sham sir's bank swaps z"
     },
     {
       "name": "LSTM",
-      "formula": "f, i, o = σ(·); c̃ = tanh(·); c = f ⊙ c₋₁ + i ⊙ c̃; h = o ⊙ tanh(c)"
+      "formula": "f, i, o = σ(·); c̃ = tanh(·); c = f ⊙ c₋₁ + i ⊙ c̃; h = o ⊙ tanh(c)",
+      "note": "📄 M7 slides 78–81"
     },
     {
       "name": "Gated parameters",
-      "formula": "GRU 3(hd + h² + h) · LSTM 4(hd + h² + h)"
+      "formula": "GRU 3hd + 3h² + 3h + Vh + V · LSTM 4hd + 4h² + 4h + Vh + V",
+      "note": "📄 M7 slides 72, 83"
     },
     {
       "name": "Bidirectional",
-      "formula": "hₜ = [h→ₜ; h←ₜ]; recurrent parameters doubled; output sees 2h"
+      "formula": "hₜ = [h→ₜ ; h←ₜ];  total h_f² + h_b² + d(h_f + h_b) + V(h_f + h_b) + h_f + h_b + V",
+      "note": "📄 M7 slides 45–46"
     }
   ]
 }

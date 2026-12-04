@@ -4,6 +4,53 @@
   "subtitle": "Module 8 · T1 Chapter 11 · encoder–decoder, the context bottleneck, query–key–value, scoring functions, Bahdanau attention, attention types and positional encoding",
   "lesson": [
     {
+      "title": "The chapter in one picture",
+      "lead": "Start here: the big idea first, the details later.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "In one line",
+          "color": "green",
+          "text": "When you answer a question about a story, you don't re-read every word equally: you look hardest at the important words. Attention lets the network do that: it gives every word a score, turns scores into weights, and mixes the words by those weights."
+        },
+        {
+          "type": "tree",
+          "root": {
+            "label": "👀 Attention: look hardest at what matters",
+            "note": "M8",
+            "children": [
+              {
+                "label": "🍾 The bottleneck problem",
+                "note": "The encoder squeezes a whole sentence into one vector → long sentences get lost (M8 slides 4–12)"
+              },
+              {
+                "label": "⚖️ Weighted mix",
+                "note": "Score every word, softmax the scores into weights, add up (slides 18–23)"
+              },
+              {
+                "label": "🔑 Query, Key, Value",
+                "note": "Like a library: question (Q) matched to labels (K) to fetch books (V) (slides 25–29)"
+              },
+              {
+                "label": "🧮 Scoring",
+                "note": "Dot product, scaled by √d_k (slides 31–34), or additive/Bahdanau (slides 35–41)"
+              },
+              {
+                "label": "🪞 Kinds of attention",
+                "note": "Self, cross, masked, multi-head (slides 47–57)"
+              },
+              {
+                "label": "📍 Positional encoding",
+                "note": "Attention ignores order, so add position signals (slides 62–65)"
+              }
+            ],
+            "kind": "root"
+          },
+          "caption": "The whole chapter in one picture. Slide numbers are from your printed deck."
+        }
+      ]
+    },
+    {
       "title": "Encoder–decoder and its bottleneck",
       "lead": "Seq2seq splits **reading** (encoder) from **writing** (decoder), but squeezes the whole input into **one fixed vector c**.",
       "blocks": [
@@ -13,7 +60,8 @@
         },
         {
           "type": "formula",
-          "text": "encoder: hₜᵉⁿᶜ = φ(W hₜ₋₁ + U xₜ + b),  c = h_Tᵉⁿᶜ     decoder: h₀ᵈᵉᶜ = c,  hₜᵈᵉᶜ = φ(W hₜ₋₁ + U yₜ₋₁ + b),  P(yₜ) = softmax(W_o hₜᵈᵉᶜ)"
+          "text": "Encoder:  hₜᵉⁿᶜ = φ(W_hhᵉⁿᶜ hₜ₋₁ᵉⁿᶜ + W_hxᵉⁿᶜ xₜ + b_hᵉⁿᶜ),   c = h_Tᵉⁿᶜ\nDecoder:  h₀ᵈᵉᶜ = c,   hₜᵈᵉᶜ = φ(W_hhᵈᵉᶜ hₜ₋₁ᵈᵉᶜ + W_hyᵈᵉᶜ yₜ₋₁ + b_hᵈᵉᶜ)\nP(yₜ | y_<ₜ, c) = softmax(W_o hₜᵈᵉᶜ + b_o)",
+          "caption": "📄 M8 slide 7"
         },
         {
           "type": "table",
@@ -55,7 +103,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "cₜ = Σᵢ αₜ,ᵢ hᵢ,    αₜ,ᵢ ≥ 0,    Σᵢ αₜ,ᵢ = 1"
+          "text": "without attention:  output = f(Σᵢ xᵢ)      with attention:  output = f(Σᵢ αᵢ xᵢ),   Σᵢ αᵢ = 1",
+          "caption": "📄 M8 slide 19 · in Bahdanau attention the same idea is the context vector cₜ = Σᵢ αₜ,ᵢ hᵢ (📄 M8 slide 41)"
         },
         {
           "type": "p",
@@ -187,7 +236,8 @@
         },
         {
           "type": "formula",
-          "text": "Attention(Q, K, V) = softmax(QKᵀ / √d_k) V"
+          "text": "Attention(Q, K, V) = softmax(QKᵀ / √d_k) V",
+          "caption": "📄 M8 slide 33"
         },
         {
           "type": "p",
@@ -294,12 +344,13 @@
         },
         {
           "type": "formula",
-          "text": "causal mask: Mᵢⱼ = 0 if j ≤ i, −∞ if j > i   (lower-triangular; −∞ becomes weight 0 after softmax)"
+          "text": "causal mask: Mᵢⱼ = 0 if j ≤ i, −∞ if j > i   (lower-triangular; −∞ becomes weight 0 after softmax)",
+          "caption": "📄 M8 slides 53–54"
         },
         {
           "type": "formula",
           "text": "MultiHead(Q, K, V) = Concat(head₁, …, head_h) W^O,   headᵢ = Attention(QWᵢ^Q, KWᵢ^K, VWᵢ^V)",
-          "caption": "typical: h = 8, d_model = 512, d_k = d_v = 64"
+          "caption": "📄 M8 slides 55–56 · typical: h = 8, d_model = 512, d_k = d_v = 64"
         },
         {
           "type": "p",
@@ -354,7 +405,8 @@
         },
         {
           "type": "formula",
-          "text": "Q = XW^Q, K = XW^K, V = XW^V,   Z = softmax(QKᵀ/√d_k) V ∈ R^{n×d_v}"
+          "text": "Q = XW^Q, K = XW^K, V = XW^V,   Z = softmax(QKᵀ/√d_k) V ∈ R^{n×d_v}",
+          "caption": "📄 M8 slide 59"
         },
         {
           "type": "p",
@@ -372,7 +424,8 @@
         },
         {
           "type": "formula",
-          "text": "PE(pos, 2i) = sin(pos / 10000^{2i/d_model}),   PE(pos, 2i+1) = cos(pos / 10000^{2i/d_model})"
+          "text": "PE(pos, 2i) = sin(pos / 10000^{2i/d_model}),   PE(pos, 2i+1) = cos(pos / 10000^{2i/d_model})",
+          "caption": "📄 M8 slide 64"
         },
         {
           "type": "table",
@@ -410,7 +463,8 @@
     {
       "title": "Context vector and its sensitivity (EC-3 2026 Q3)",
       "tags": [
-        "past paper",
+        "📄 Past paper · May 2026 Q3",
+        "📄 M8 slides 18–23",
         "context vector"
       ],
       "problem": [
@@ -441,11 +495,15 @@
           "text": "Training uses ground-truth inputs, inference uses the model's own. An attention error causes a wrong token, which shifts the next query, which misaligns attention again: errors compound."
         }
       ],
-      "answer": "0.40 → 0.16 (−0.24). Attention is most sensitive to the input with the largest weight."
+      "answer": "0.40 → 0.16 (−0.24). Attention is most sensitive to the input with the largest weight.",
+      "priority": "must",
+      "priorityWhy": "Asked in the 2026 end-sem (8 marks)"
     },
     {
       "title": "Dot-product attention weights (slide example)",
       "tags": [
+        "📘 Classroom",
+        "📄 M8 slide 32",
         "softmax",
         "dot product"
       ],
@@ -469,11 +527,15 @@
           "text": "(0.276, 0.484, 0.240)"
         }
       ],
-      "answer": "α = (0.276, 0.484, 0.240). The slide's 0.21, 0.62, 0.17 is an arithmetic slip; key 2 wins either way."
+      "answer": "α = (0.276, 0.484, 0.240). The slide's 0.21, 0.62, 0.17 is an arithmetic slip; key 2 wins either way.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P30 below"
     },
     {
       "title": "Scaled self-attention on 3 tokens",
       "tags": [
+        "📘 Classroom",
+        "📄 M8 slides 33, 59",
         "self-attention",
         "matrix"
       ],
@@ -501,11 +563,15 @@
           "text": "row 1 (3.0, 4.0); row 2 (3.41, 4.41); row 3 (3.51, 4.51)"
         }
       ],
-      "answer": "Each output row is a convex mix of the value rows. Check it in the Lab bench."
+      "answer": "Each output row is a convex mix of the value rows. Check it in the Lab bench.",
+      "priority": "optional",
+      "priorityWhy": "Same type as Saurabh sir P31 below"
     },
     {
       "title": "Gold-price attention context",
       "tags": [
+        "📘 Classroom",
+        "📄 M8 slides 19–20",
         "time series"
       ],
       "problem": [
@@ -524,7 +590,527 @@
           "text": "186 + 309 + 430.5 + 937.5 + 1570 + 1442.1 + 1386 = 6261.1"
         }
       ],
-      "answer": "c ≈ ₹6,261: recent days dominate."
+      "answer": "c ≈ ₹6,261: recent days dominate.",
+      "priority": "optional",
+      "priorityWhy": "Extra practice of the one-query attention type"
+    },
+    {
+      "title": "Past paper · Sep 2025 Q5 · Self-attention with identity Q, K, V (5 marks)",
+      "tags": [
+        "📄 Past paper · End-sem Sep 2025 Q5",
+        "📄 M8 slides 31–33, 48–50"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Three tokens have embeddings X₁ = [1, 0], X₂ = [0, 1], X₃ = [1, 1]. Assume the query, key and value matrices are the identity matrix.\n\n(A) Compute the raw attention scores between X₁ and all tokens (including itself). [2M]\n(B) Apply the softmax function to normalise these scores. [2M]\n(C) In one sentence, explain what self-attention achieves in this example. [1M]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Dot-product attention scores, a softmax with e, and the meaning of the weights. With identity Q, K, V every query, key and value is the embedding itself."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. q₁ = X₁, kⱼ = Xⱼ. 2. Score s₁ⱼ = q₁ · kⱼ. 3. Softmax: e^{s} / Σ e^{s}. 4. One sentence on similarity-based mixing."
+        },
+        {
+          "label": "(A) Raw scores",
+          "text": "s₁₁ = X₁ · X₁ = 1·1 + 0·0 = 1\ns₁₂ = X₁ · X₂ = 1·0 + 0·1 = 0\ns₁₃ = X₁ · X₃ = 1·1 + 0·1 = 1\n→ **[1, 0, 1]**"
+        },
+        {
+          "label": "(B) Softmax",
+          "text": "Numerators: e¹ = 2.7183, e⁰ = 1, e¹ = 2.7183\nSum: 2e + 1 = 6.4366\nα₁₁ = 2.7183 / 6.4366 = **0.4223**\nα₁₂ = 1 / 6.4366 = **0.1554**\nα₁₃ = 2.7183 / 6.4366 = **0.4223**\nCheck: 0.4223 + 0.1554 + 0.4223 = 1.0000 ✓"
+        },
+        {
+          "label": "Optional · the output vector",
+          "text": "Not asked, but it is the next line in a longer question: z₁ = Σ α₁ⱼ Vⱼ = 0.4223·[1, 0] + 0.1554·[0, 1] + 0.4223·[1, 1] = **[0.8446, 0.5777]**."
+        },
+        {
+          "label": "Optional · if the question had said \"scaled\"",
+          "text": "Scaled dot-product divides by √d_k = √2 first: scores [0.7071, 0, 0.7071] → weights ≈ [0.4011, 0.1978, 0.4011]. This question says \"raw\", so do not scale; state that you did not."
+        },
+        {
+          "label": "(C) One sentence",
+          "text": "Self-attention lets X₁ build a **content-weighted mix of all tokens**, giving the most weight to the tokens most similar to it (itself and X₃, 0.42 each) and little to the unrelated X₂ (0.16)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing e⁰ = 0 (it is 1).\n• Weights that do not sum to 1: always add them as a check.\n• Scaling by √d_k when the question asks for raw scores, without saying so."
+        },
+        {
+          "label": "More",
+          "text": "Method and similar problems: [Chapter 8 · Attention](#/sem1/aiml-zg511/ch08)."
+        }
+      ],
+      "answer": "Scores [1, 0, 1]; softmax [0.4223, 0.1554, 0.4223]; X₁ attends mostly to itself and X₃, the tokens similar to it.",
+      "priority": "must",
+      "priorityWhy": "Recent end-sem; the same steps as Saurabh sir P30–P31"
+    },
+    {
+      "title": "Saurabh sir · P30 · Scaled dot-product attention for one query",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P30",
+        "📄 M8 slides 31–33, 53–54"
+      ],
+      "priority": "must",
+      "priorityWhy": "Core attention numerical; same type as Practice Paper Q5(a)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Query q = [1, 0]; three past events:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Event",
+            "key k",
+            "value v"
+          ],
+          "rows": [
+            [
+              "Phones",
+              "[3, 2]",
+              "[3, 4]"
+            ],
+            [
+              "Bags",
+              "[3, 0]",
+              "[3, 3]"
+            ],
+            [
+              "Headset",
+              "[1, 0]",
+              "[4, 0]"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Raw scores q·kᵢ and scaled scores (d_k = 2).",
+            "(b) Softmax weights and the context vector.",
+            "(c) Causal mask: a query at position 2 can't see position 3. Weights over the first two events?",
+            "(d) Which event gets the most attention in (b)?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Rule",
+          "text": "α = softmax(q·kᵢ/√d_k), context = Σ αᵢvᵢ (📄 M8 slide 33)"
+        },
+        {
+          "label": "(a)",
+          "text": "Raw [3, 3, 1]; ÷√2 → **[2.1213, 2.1213, 0.7071]**"
+        },
+        {
+          "label": "(b)",
+          "text": "α = **[0.4458, 0.4458, 0.1084]**; context = 0.4458[3, 4] + 0.4458[3, 3] + 0.1084[4, 0] = **[3.1084, 3.1207]**"
+        },
+        {
+          "label": "(c)",
+          "text": "Position 3 gets −∞ (📄 M8 slide 53) → softmax of [2.1213, 2.1213] = **[0.5, 0.5]**"
+        },
+        {
+          "label": "(d)",
+          "text": "Phones and Bags **tie** at 0.4458 (sir's key says Phones)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting √d_k; summing keys instead of values; keeping the masked position in the denominator."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Score | q·k/√d_k | 📄 M8 slide 33 |\n| Weights, context | softmax, Σ αᵢvᵢ | 📄 M8 slides 19, 33 |\n| Mask | −∞ for future positions | 📄 M8 slide 53 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "Scaled [2.1213, 2.1213, 0.7071]; α = [0.4458, 0.4458, 0.1084]; context [3.1084, 3.1207]; masked [0.5, 0.5]."
+    },
+    {
+      "title": "Saurabh sir · P31 · Self-attention from projection matrices",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P31",
+        "📄 M8 slides 48–50, 59"
+      ],
+      "priority": "must",
+      "priorityWhy": "Full self-attention head by hand",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Three tokens (rows of X), row-vector convention Q = XW_Q: X = [[1,1],[0,1],[2,1]], W_Q = [[0.5,0],[1,1]], W_K = [[1,0],[0,2]], W_V = [[0,1],[1,1]]."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Q, K, V.",
+            "(b) Scaled scores QKᵀ/√2.",
+            "(c) Row-wise softmax A and the output AV."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Q = **[[1.5,1],[1,1],[2,1]]**, K = **[[1,2],[0,2],[2,2]]**, V = **[[1,2],[1,1],[1,3]]**"
+        },
+        {
+          "label": "(b)",
+          "text": "S = QKᵀ/√2 = **[[2.4749, 1.4142, 3.5355], [2.1213, 1.4142, 2.8284], [2.8284, 1.4142, 4.2426]]**"
+        },
+        {
+          "label": "(c) A",
+          "text": "Softmax each **row**: A = [[0.2362, 0.0818, 0.6821], [0.2840, 0.1400, 0.5760], [0.1867, 0.0454, 0.7679]]"
+        },
+        {
+          "label": "(c) AV",
+          "text": "**[[1, 2.6003], [1, 2.4359], [1, 2.7225]]** (column 1 is 1 because every value starts with 1) (📄 M8 slide 59)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Softmaxing columns; using KᵀQ."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Projections | Q = XW_Q, K = XW_K, V = XW_V (rows) | 📄 M8 slide 59: same row convention |\n| Output | softmax(QKᵀ/√d_k)V | 📄 M8 slide 59 |\n| Causal mask | −∞ above the diagonal | 📄 M8 slide 53 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "AV = [[1, 2.6003], [1, 2.4359], [1, 2.7225]]."
+    },
+    {
+      "title": "Saurabh sir · P32 · Self-attention with a causal mask",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P32",
+        "📄 M8 slides 53–54, 59"
+      ],
+      "priority": "must",
+      "priorityWhy": "Masked (decoder) attention by hand",
+      "problem": [
+        {
+          "type": "p",
+          "text": "Decoder head (causal mask), row-vector convention: X = [[2,0],[0,1],[2,0]], W_Q = [[0.5,−1],[1,2]], W_K = [[0,0],[0,1]], W_V = [[1,0],[0,0]]."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Q, K, V.",
+            "(b) Scaled scores QKᵀ/√2 with the causal mask.",
+            "(c) Row-wise softmax A and the output AV."
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a)",
+          "text": "Q = **[[1,−2],[1,2],[1,−2]]**, K = **[[0,0],[0,1],[0,0]]**, V = **[[2,0],[0,0],[2,0]]**"
+        },
+        {
+          "label": "(b)",
+          "text": "Mask sets j > i to −∞ (📄 M8 slide 53): S = **[[0, −∞, −∞], [0, 1.4142, −∞], [0, −1.4142, 0]]**"
+        },
+        {
+          "label": "(c) A",
+          "text": "[[1, 0, 0], [0.1956, 0.8044, 0], [0.4458, 0.1084, 0.4458]]"
+        },
+        {
+          "label": "(c) AV",
+          "text": "**[[2, 0], [0.3911, 0], [1.7832, 0]]**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Masked positions get weight 0, not a negative weight; row 1 can only see itself."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Projections | Q = XW_Q, K = XW_K, V = XW_V (rows) | 📄 M8 slide 59: same row convention |\n| Output | softmax(QKᵀ/√d_k)V | 📄 M8 slide 59 |\n| Causal mask | −∞ above the diagonal | 📄 M8 slide 53 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "AV = [[2, 0], [0.3911, 0], [1.7832, 0]]."
+    },
+    {
+      "title": "Saurabh sir · P33 · Additive (Bahdanau) attention",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P33",
+        "📄 M8 slides 35, 40–41"
+      ],
+      "priority": "must",
+      "priorityWhy": "Same type as Practice Paper Q5(b)",
+      "problem": [
+        {
+          "type": "p",
+          "text": "eᵢ = vᵀ tanh(W_q q + W_k kᵢ), q = [2, 2], W_q = [[1,0],[0.5,−0.5]], W_k = [[−0.5,0],[−0.5,0.5]], v = [2, 1]."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Event",
+            "key",
+            "value"
+          ],
+          "rows": [
+            [
+              "1",
+              "[2, 0]",
+              "[0, 3]"
+            ],
+            [
+              "2",
+              "[0, 2]",
+              "[2, 2]"
+            ],
+            [
+              "3",
+              "[2, 2]",
+              "[2, 1]"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) The three alignment scores eᵢ.",
+            "(b) Weights and context vector.",
+            "(c) Learnable parameters of this scoring function?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "W_q q",
+          "text": "[2, 0] (same for every event)"
+        },
+        {
+          "label": "(a)",
+          "text": "e₁: W_k k₁ = [−1, −1] → tanh([1, −1]) = [0.7616, −0.7616] → 2(0.7616) − 0.7616 = **0.7616**\ne₂: W_k k₂ = [0, 1] → tanh([2, 1]) = [0.9640, 0.7616] → **2.6896**\ne₃: W_k k₃ = [−1, 0] → tanh([1, 0]) = [0.7616, 0] → **1.5232**"
+        },
+        {
+          "label": "(b)",
+          "text": "α = softmax(e) = **[0.0998, 0.6864, 0.2138]**; context = **[1.8004, 1.8860]**"
+        },
+        {
+          "label": "(c)",
+          "text": "W_q 4 + W_k 4 + v 2 = **10**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "tanh after the dot with v; keys instead of values in the context."
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Score | eᵢ = vᵀ tanh(W_q q + W_k kᵢ) | e_{t,i} = vᵀ tanh(W_s s_{t−1} + W_h hᵢ), 📄 M8 slide 41 |\n| Letters | q, k, W_q, W_k | s_{t−1}, hᵢ, W_s, W_h |\n| Weights, context | softmax(e), Σ αᵢvᵢ | 📄 M8 slide 41 |\n**Verdict: same formula, renamed letters; same answers.**"
+        }
+      ],
+      "answer": "e = [0.7616, 2.6896, 1.5232]; α = [0.0998, 0.6864, 0.2138]; context [1.8004, 1.886]; 10 params."
+    },
+    {
+      "title": "Saurabh sir · P35 · Sinusoidal positional encoding",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P35",
+        "📄 M8 slides 62–65"
+      ],
+      "priority": "optional",
+      "priorityWhy": "Not yet asked in a past paper",
+      "problem": [
+        {
+          "type": "p",
+          "text": "d_model = 4, PE(pos, 2i) = sin(pos/10000^(2i/d)), PE(pos, 2i+1) = cos(pos/10000^(2i/d)), radians."
+        },
+        {
+          "type": "list",
+          "items": [
+            "(a) Encodings for positions 4 and 0.",
+            "(b) Their dot product.",
+            "(c) Without positional encoding, what happens to self-attention outputs when two tokens swap places?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "Frequencies",
+          "text": "i = 0: pos/1; i = 1: pos/10000^(2/4) = pos/100 (📄 M8 slide 64)"
+        },
+        {
+          "label": "(a)",
+          "text": "PE(4) = [sin 4, cos 4, sin 0.04, cos 0.04] = **[−0.7568, −0.6536, 0.0400, 0.9992]**; PE(0) = **[0, 1, 0, 1]**"
+        },
+        {
+          "label": "(b)",
+          "text": "−0.6536 + 0.9992 = **0.3456**"
+        },
+        {
+          "label": "(c)",
+          "text": "The outputs are just **permuted**: attention can't see word order without PE (📄 M8 slide 62)"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| PE | sin / cos(pos/10000^{2i/d}) | 📄 M8 slide 64 |\n| Order | attention is permutation-equivariant | 📄 M8 slide 62 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "PE(4) = [−0.7568, −0.6536, 0.04, 0.9992], PE(0) = [0, 1, 0, 1]; dot 0.3456; permuted."
+    },
+    {
+      "title": "Saurabh sir · P36 · Complete the code: attention with a causal mask",
+      "tags": [
+        "🟩 Saurabh sir · Solved Set P36",
+        "📄 M8 slides 33, 53"
+      ],
+      "priority": "optional",
+      "priorityWhy": "No coding questions in Sham sir's end-sem",
+      "problem": [
+        {
+          "type": "formula",
+          "text": "def softmax(S):\n    S = S - S.max(axis=-1, keepdims=True)\n    E = np.exp(S)\n    return ______                      # Blank 1\ndef attention(X, Wq, Wk, Wv, causal=False):\n    Q, K, V = X @ Wq, X @ Wk, X @ Wv\n    d_k = ______                       # Blank 2\n    S = ______                         # Blank 3\n    if causal:\n        L = S.shape[0]\n        mask = np.triu(np.ones((L, L)), k=1).astype(bool)\n        S = np.where(mask, ______, S)  # Blank 4\n    A = softmax(S)\n    return ______                      # Blank 5"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Blank 1",
+          "text": "`E / E.sum(axis=-1, keepdims=True)`"
+        },
+        {
+          "label": "Blank 2",
+          "text": "`K.shape[-1]`"
+        },
+        {
+          "label": "Blank 3",
+          "text": "`Q @ K.T / np.sqrt(d_k)`"
+        },
+        {
+          "label": "Blank 4",
+          "text": "`-np.inf`"
+        },
+        {
+          "label": "Blank 5",
+          "text": "`A @ V`"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| Blank 3 | Q @ K.T / sqrt(d_k) | 📄 M8 slide 33 |\n| Blank 4 | −inf | 📄 M8 slide 53 |\n**Verdict: same formulas, same answers.**"
+        }
+      ],
+      "answer": "The attention formula softmax(QKᵀ/√d_k)V in code."
+    },
+    {
+      "title": "Saurabh sir · Practice Paper Q5 · Attention for recommendations and health records (15 marks)",
+      "tags": [
+        "🟩 Saurabh sir · Practice Paper Q5",
+        "📄 M8 slides 31–35, 40–41, 53"
+      ],
+      "priority": "must",
+      "priorityWhy": "Sir's full-paper question; do it under time in the mock first",
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) Query q = [0, 3]:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Event",
+            "key k",
+            "value v"
+          ],
+          "rows": [
+            [
+              "Login",
+              "[1, 0]",
+              "[3, 1]"
+            ],
+            [
+              "Search",
+              "[1, 1]",
+              "[4, 3]"
+            ],
+            [
+              "Checkout",
+              "[0, 1]",
+              "[4, 2]"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. [2 M] Raw and scaled scores (d_k = 2).",
+            "ii. [2 M] Weights and context.",
+            "iii. [2 M] Causal mask at position 2: weights over the first two events.",
+            "iv. [1 M] Which event gets the most attention?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(b) Additive attention eᵢ = vᵀ tanh(W_q q + W_k kᵢ), q = [2, 0], W_q = [[0.5,0.5],[0.5,0.5]], W_k = [[0.5,0],[0,0.5]], v = [2, 0.5]."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Event",
+            "key",
+            "value"
+          ],
+          "rows": [
+            [
+              "1",
+              "[0, 1]",
+              "[2, 3]"
+            ],
+            [
+              "2",
+              "[1, 1]",
+              "[1, 2]"
+            ],
+            [
+              "3",
+              "[1, 0]",
+              "[0, 1]"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "i. [4 M] The three scores eᵢ.",
+            "ii. [2.5 M] Weights and context.",
+            "iii. [1.5 M] Learnable parameters?"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "(a) i.",
+          "text": "Raw [0, 3, 3]; scaled **[0, 2.1213, 2.1213]**"
+        },
+        {
+          "label": "(a) ii.",
+          "text": "α = **[0.0565, 0.4717, 0.4717]**; context = **[3.9435, 2.4152]**"
+        },
+        {
+          "label": "(a) iii.",
+          "text": "softmax([0, 2.1213]) = **[0.107, 0.893]**"
+        },
+        {
+          "label": "(a) iv.",
+          "text": "Search and Checkout **tie** at 0.4717 (sir's key says Search)"
+        },
+        {
+          "label": "(b) i.",
+          "text": "W_q q = [1, 1]. e₁: W_k k = [0, 0.5] → tanh([1, 1.5]) = [0.7616, 0.9051] → **1.9758**; e₂: [0.5, 0.5] → [0.9051, 0.9051] → **2.2629**; e₃: [0.5, 0] → [0.9051, 0.7616] → **2.1911**"
+        },
+        {
+          "label": "(b) ii.",
+          "text": "α = **[0.2799, 0.3730, 0.3471]**; context = **[0.9328, 1.9328]**"
+        },
+        {
+          "label": "(b) iii.",
+          "text": "4 + 4 + 2 = **10**"
+        },
+        {
+          "label": "Side by side: sir's format vs the slide format",
+          "text": "| | Saurabh sir | Slides |\n| (a) | softmax(q·k/√d_k), mask −∞ | 📄 M8 slides 33, 53 |\n| (b) | vᵀ tanh(W_q q + W_k k) | vᵀ tanh(W_s s_{t−1} + W_h hᵢ), 📄 M8 slide 41 (renamed) |\n**Verdict: same answers**, letters renamed in (b)."
+        }
+      ],
+      "answer": "(a) α = [0.0565, 0.4717, 0.4717], context [3.9435, 2.4152], masked [0.107, 0.893]; (b) e = [1.9758, 2.2629, 2.1911], α = [0.2799, 0.373, 0.3471], context [0.9328, 1.9328], 10."
     }
   ],
   "labs": [
@@ -757,35 +1343,43 @@
   "formulas": [
     {
       "name": "Attention",
-      "formula": "c = Σᵢ αᵢvᵢ,  αᵢ = softmax(score(q, kᵢ))"
+      "formula": "output = Σᵢ αᵢvᵢ  (learned weights, Σαᵢ = 1)",
+      "note": "📄 M8 slides 19, 29 (attention = weighted pooling)"
     },
     {
       "name": "Scaled dot product",
-      "formula": "softmax(QKᵀ/√d_k) V"
+      "formula": "softmax(QKᵀ/√d_k) V",
+      "note": "📄 M8 slide 33"
     },
     {
       "name": "Additive score",
-      "formula": "vᵀ tanh(W_q q + W_k k)"
+      "formula": "e_{t,i} = vᵀ tanh(W_s s_{t−1} + W_h hᵢ)",
+      "note": "📄 M8 slides 35, 41"
     },
     {
       "name": "Bahdanau step",
-      "formula": "eₜ,ᵢ = vᵀtanh(W_s sₜ₋₁ + W_h hᵢ); cₜ = Σ αₜ,ᵢ hᵢ; sₜ = RNN([yₜ₋₁; cₜ], sₜ₋₁)"
+      "formula": "eₜ,ᵢ = vᵀtanh(W_s sₜ₋₁ + W_h hᵢ); cₜ = Σ αₜ,ᵢ hᵢ; sₜ = RNN([yₜ₋₁; cₜ], sₜ₋₁)",
+      "note": "📄 M8 slide 41"
     },
     {
       "name": "Causal mask",
-      "formula": "Mᵢⱼ = 0 (j ≤ i), −∞ (j > i)"
+      "formula": "Mᵢⱼ = 0 (j ≤ i), −∞ (j > i)",
+      "note": "📄 M8 slide 53"
     },
     {
       "name": "Multi-head",
-      "formula": "Concat(head₁…head_h)W^O,  headᵢ = Attention(QWᵢ^Q, KWᵢ^K, VWᵢ^V)"
+      "formula": "Concat(head₁…head_h)W^O,  headᵢ = Attention(QWᵢ^Q, KWᵢ^K, VWᵢ^V)",
+      "note": "📄 M8 slide 56"
     },
     {
       "name": "Positional encoding",
-      "formula": "sin(pos/10000^{2i/d}),  cos(pos/10000^{2i/d})"
+      "formula": "sin(pos/10000^{2i/d}),  cos(pos/10000^{2i/d})",
+      "note": "📄 M8 slide 64"
     },
     {
       "name": "Complexity",
-      "formula": "Self-attention O(n²d) · RNN O(nd²) · CNN O(knd²)"
+      "formula": "Self-attention O(n²·d) · RNN O(n·d²) · CNN O(k·n·d²)",
+      "note": "📄 M8 slide 60"
     }
   ]
 }

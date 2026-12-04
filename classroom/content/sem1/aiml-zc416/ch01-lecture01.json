@@ -50,40 +50,36 @@
       "problem": [
         {
           "type": "p",
-          "text": "Solve\nx₁ + 2x₂ + 3x₄ = 4,   2x₁ + 4x₂ + x₃ + 8x₄ = 11,   x₁ + 2x₂ + x₃ + 5x₄ = 7.\n\n(a) Find the RREF of the augmented matrix and identify pivot and free variables.\n(b) State rank(A), rank([A|b]) and the nullity of A.\n(c) Write the general solution as x_p + s n₁ + t n₂.\n(d) Give the solution with x₂ = 1, x₄ = −1.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 1)"
+          "text": "Solve\nx₁ + 2x₂ + 3x₄ = 4,   2x₁ + 4x₂ + x₃ + 8x₄ = 11,   x₁ + 2x₂ + x₃ + 5x₄ = 7.\n\n(a) Find the RREF of the augmented matrix and identify pivot and free variables.\n(b) State rank(A), rank([A|b]) and the nullity of A.\n(c) Write the general solution as x_{p} + s n₁ + t n₂.\n(d) Give the solution with x₂ = 1, x₄ = −1.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 1)"
         }
       ],
       "steps": [
         {
-          "label": "What is tested",
-          "text": "Plain RREF of an augmented matrix and the particular + null-space form of the answer."
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[A | b] = [[1, 2, 0, 3, 4], [2, 4, 1, 8, 11], [1, 2, 1, 5, 7]]"
         },
         {
-          "label": "Plan",
-          "text": "RREF; set the free variables to 0 for x_p; then switch on one free variable at a time (with b replaced by 0) for the null-space vectors."
+          "label": "STEP 2 · Clear column 1",
+          "text": "R₂ → R₂ − 2R₁, R₃ → R₃ − R₁: [[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 1, 2, 3]]"
         },
         {
-          "label": "STEP 1 · (a) Eliminate",
-          "text": "[A|b] = [[1, 2, 0, 3, 4], [2, 4, 1, 8, 11], [1, 2, 1, 5, 7]]\nR₂ → R₂ − 2R₁, R₃ → R₃ − R₁: [[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 1, 2, 3]]\nR₃ → R₃ − R₂: **[[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 0, 0, 0]]** (already RREF; last column is b)\n\nPivots in columns 1 and 3 ⇒ **pivot variables x₁, x₃; free x₂, x₄**."
+          "label": "STEP 3 · (a) Answer: RREF, pivot and free variables",
+          "text": "R₃ → R₃ − R₂: **[[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 0, 0, 0]]** (RREF)\n**Pivot: x₁, x₃;  free: x₂, x₄**"
         },
         {
-          "label": "STEP 2 · (b) Ranks",
-          "text": "rank(A) = rank([A|b]) = **2** ⇒ consistent. Nullity = 4 − 2 = **2**."
+          "label": "STEP 4 · (b) Answer: ranks and nullity",
+          "text": "**rank(A) = rank([A | b]) = 2**, **nullity = 4 − 2 = 2**"
         },
         {
-          "label": "STEP 3 · (c) General solution",
-          "text": "Row 1: x₁ = 4 − 2x₂ − 3x₄. Row 2: x₃ = 3 − 2x₄. Put x₂ = s, x₄ = t:\nx = [[4], [0], [3], [0]] + s[[−2], [1], [0], [0]] + t[[−3], [0], [−2], [1]]"
+          "label": "STEP 5 · (c) Answer: general solution",
+          "text": "x₂ = s, x₄ = t ⇒ x₁ = 4 − 2s − 3t, x₃ = 3 − 2t\n**x = (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1)**"
         },
         {
-          "label": "STEP 4 · (d) x₂ = 1, x₄ = −1",
-          "text": "s = 1, t = −1: x = (4 − 2 + 3, 1, 3 + 2, −1) = **(5, 1, 5, −1)**\n*Check row 2:* 2(5) + 4(1) + 5 + 8(−1) = 11 ✓"
-        },
-        {
-          "label": "Where marks are lost",
-          "text": "• Putting b's entries into the null-space vectors.\n• Mixing up which variable is free when columns 1 and 2 are proportional."
+          "label": "STEP 6 · (d) Answer: x₂ = 1, x₄ = −1",
+          "text": "s = 1, t = −1 ⇒ **x = (5, 1, 5, −1)**"
         }
       ],
-      "answer": "Pivots x₁, x₃; free x₂, x₄; ranks 2, 2, nullity 2; x = (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1); (5, 1, 5, −1).",
+      "answer": "Pivots x₁, x₃, free x₂, x₄; ranks 2, 2, nullity 2; x = (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1); (5, 1, 5, −1).",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Solved Practice Set; sir listed rank and echelon form for the pre-mid questions"
     },
@@ -101,35 +97,31 @@
       ],
       "steps": [
         {
-          "label": "What is tested",
-          "text": "Rank conditions for a parametric system and the structure of the general solution (same type as Practice Paper Q2)."
+          "label": "STEP 1 · (a) Answer: singular for every k",
+          "text": "det A = 1(20 − 16) − 1(10 − 4) + 1(4 − 2) = 4 − 6 + 2 = **0** (k appears only in b) ⇒ singular"
         },
         {
-          "label": "Plan",
-          "text": "Eliminate once, keeping k in the last column. The last row becomes [0 0 0 | g(k)]: consistent only where g(k) = 0. Then back-substitute with z free."
+          "label": "STEP 2 · Augmented matrix",
+          "text": "[A | b] = [[1, 1, 1, 1], [1, 2, 4, k], [1, 4, 10, k²]]"
         },
         {
-          "label": "STEP 1 · (a) Determinant",
-          "text": "det [[1, 1, 1], [1, 2, 4], [1, 4, 10]] = 1(20 − 16) − 1(10 − 4) + 1(4 − 2) = 4 − 6 + 2 = **0** for every k (k is only on the right-hand side)."
+          "label": "STEP 3 · (b) Echelon form",
+          "text": "R₂ → R₂ − R₁, R₃ → R₃ − R₁: [[1, 1, 1, 1], [0, 1, 3, k − 1], [0, 3, 9, k² − 1]]\nR₃ → R₃ − 3R₂: **[[1, 1, 1, 1], [0, 1, 3, k − 1], [0, 0, 0, k² − 3k + 2]]**"
         },
         {
-          "label": "STEP 2 · (b) Echelon form",
-          "text": "R₂ → R₂ − R₁, R₃ → R₃ − R₁: [[1, 1, 1, 1], [0, 1, 3, k − 1], [0, 3, 9, k² − 1]]\nR₃ → R₃ − 3R₂: [[1, 1, 1, 1], [0, 1, 3, k − 1], **[0, 0, 0, k² − 3k + 2]**]\n\nConsistent ⇔ k² − 3k + 2 = (k − 1)(k − 2) = 0 ⇔ **k = 1 or k = 2**."
+          "label": "STEP 4 · (b) Answer: consistent when",
+          "text": "k² − 3k + 2 = (k − 1)(k − 2) = 0 ⇒ **k = 1 or k = 2**"
         },
         {
-          "label": "STEP 3 · (c) Unique?",
-          "text": "rank(A) = 2 < 3 for every k, so whenever the system is consistent there is a free variable: **never unique**."
+          "label": "STEP 5 · (c) Answer: unique?",
+          "text": "rank(A) = 2 < 3 for every k ⇒ **never unique**"
         },
         {
-          "label": "STEP 4 · (d) k = 2",
-          "text": "Row 2: y + 3z = 1 ⇒ y = 1 − 3z. Row 1: x = 1 − y − z = 2z. With z = t:\nx = [[0], [1], [0]] + t[[2], [−3], [1]]\n*Check:* A(2, −3, 1)ᵀ = (0, 0, 0) ✓ and A(0, 1, 0)ᵀ = (1, 2, 4) = (1, k, k²) at k = 2 ✓"
-        },
-        {
-          "label": "Where marks are lost",
-          "text": "• Concluding 'unique' just because the system is consistent.\n• Dropping the k² when doing R₃ − 3R₂."
+          "label": "STEP 6 · (d) Answer: k = 2",
+          "text": "y + 3z = 1, x + y + z = 1; z = t ⇒ y = 1 − 3t, x = 2t\n**x = (0, 1, 0) + t(2, −3, 1)**"
         }
       ],
-      "answer": "det = 0; consistent for k = 1 or 2; never unique; k = 2: (0, 1, 0) + t(2, −3, 1).",
+      "answer": "det = 0; consistent iff k = 1 or 2; never unique; k = 2: (0, 1, 0) + t(2, −3, 1).",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Solved Practice Set; same type as his Practice Paper Q2"
     },
@@ -147,27 +139,27 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Augmented matrix → one elimination step → read ranks → back-substitute; then push on to RREF."
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[A | b] = [[1, 2, 8], [3, −1, 3]]"
         },
         {
-          "label": "STEP 1 · REF",
-          "text": "[A | b] = [[1, 2, 8], [3, −1, 3]] → R₂ → R₂ − 3R₁: [[1, 2, 8], [0, −7, −21]]"
+          "label": "STEP 2 · REF",
+          "text": "R₂ → R₂ − 3R₁: [[1, 2, 8], [0, −7, −21]]"
         },
         {
-          "label": "STEP 2 · Ranks",
-          "text": "Two pivots in A ⇒ rank(A) = 2; none in the b column ⇒ rank([A | b]) = 2; n = 2 ⇒ **unique** solution."
+          "label": "STEP 3 · Answer: ranks and number of solutions",
+          "text": "rank(A) = rank([A | b]) = 2 = n ⇒ **unique solution**"
         },
         {
-          "label": "STEP 3 · Back-substitute",
-          "text": "−7y = −21 ⇒ **y = 3**; x = 8 − 2(3) = **2**. *Check:* 2 + 6 = 8 ✓, 6 − 3 = 3 ✓"
+          "label": "STEP 4 · Back-substitute (method 1)",
+          "text": "−7y = −21 ⇒ **y = 3**; x = 8 − 2(3) = **2**"
         },
         {
-          "label": "STEP 4 · RREF",
-          "text": "R₂ → −(1/7)R₂: [[1, 2, 8], [0, 1, 3]] → R₁ → R₁ − 2R₂: **[[1, 0, 2], [0, 1, 3]]** = [I | (2, 3)ᵀ]: the solution is read directly."
+          "label": "STEP 5 · RREF (method 2)",
+          "text": "R₂ → −R₂/7: [[1, 2, 8], [0, 1, 3]] → R₁ → R₁ − 2R₂: **[[1, 0, 2], [0, 1, 3]]** ⇒ x = 2, y = 3"
         }
       ],
-      "answer": "x = 2, y = 3; unique because rank(A) = rank([A|b]) = 2 = n.",
+      "answer": "x = 2, y = 3; unique since rank(A) = rank([A|b]) = 2 = n.",
       "priority": "optional",
       "priorityWhy": "Easy warm-up from sir's Lecture 1 set"
     },
@@ -185,24 +177,28 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Clear column 1, swap to avoid fractions, clear column 2, then go up to RREF (right to left)."
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[A | b] = [[1, 1, 1, 6], [2, −1, 1, 3], [1, 2, −1, 2]]"
         },
         {
-          "label": "STEP 1 · Column 1",
-          "text": "[[1, 1, 1, 6], [2, −1, 1, 3], [1, 2, −1, 2]] → R₂ − 2R₁, R₃ − R₁: [[1, 1, 1, 6], [0, −3, −1, −9], [0, 1, −2, −4]]"
+          "label": "STEP 2 · Clear column 1",
+          "text": "R₂ → R₂ − 2R₁, R₃ → R₃ − R₁: [[1, 1, 1, 6], [0, −3, −1, −9], [0, 1, −2, −4]]"
         },
         {
-          "label": "STEP 2 · Swap and column 2",
-          "text": "R₂ ↔ R₃: [[1, 1, 1, 6], [0, 1, −2, −4], [0, −3, −1, −9]] → R₃ + 3R₂: **[[1, 1, 1, 6], [0, 1, −2, −4], [0, 0, −7, −21]]** (REF)\nrank(A) = rank([A|b]) = 3 = n ⇒ **unique**."
+          "label": "STEP 3 · REF",
+          "text": "R₂ ↔ R₃, then R₃ → R₃ + 3R₂: [[1, 1, 1, 6], [0, 1, −2, −4], [0, 0, −7, −21]]"
         },
         {
-          "label": "STEP 3 · Up to RREF",
-          "text": "R₃ → −R₃/7: [0 0 1 | 3]. R₂ + 2R₃: [0 1 0 | 2]; R₁ − R₃: [1 1 0 | 3]; R₁ − R₂: [1 0 0 | 1].\n**x = 1, y = 2, z = 3**. *Check:* 6 ✓, 3 ✓, 2 ✓"
+          "label": "STEP 4 · Answer: classification",
+          "text": "rank(A) = rank([A | b]) = 3 = n ⇒ **unique solution**"
         },
         {
-          "label": "Where marks are lost",
-          "text": "Clearing column 2 before column 3 on the way up: go right to left."
+          "label": "STEP 5 · RREF",
+          "text": "R₃ → −R₃/7; R₂ → R₂ + 2R₃; R₁ → R₁ − R₃; R₁ → R₁ − R₂: **[[1, 0, 0, 1], [0, 1, 0, 2], [0, 0, 1, 3]]**"
+        },
+        {
+          "label": "STEP 6 · Answer",
+          "text": "**x = 1, y = 2, z = 3**"
         }
       ],
       "answer": "x = 1, y = 2, z = 3 (unique, rank 3 = n).",
@@ -223,23 +219,27 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · Eliminate",
-          "text": "[[1, 1, 1, 3], [2, 3, 1, 5], [3, 4, 2, 10]] → R₂ − 2R₁, R₃ − 3R₁: [[1, 1, 1, 3], [0, 1, −1, −1], [0, 1, −1, 1]] → R₃ − R₂: **[[1, 1, 1, 3], [0, 1, −1, −1], [0, 0, 0, 2]]**"
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[A | b] = [[1, 1, 1, 3], [2, 3, 1, 5], [3, 4, 2, 10]]"
         },
         {
-          "label": "STEP 2 · The fatal row",
-          "text": "Row 3 = [0 0 0 | 2] means 0 = 2: impossible."
+          "label": "STEP 2 · Clear column 1",
+          "text": "R₂ → R₂ − 2R₁, R₃ → R₃ − 3R₁:\n[[1, 1, 1, 3], [0, 1, −1, −1], [0, 1, −1, 1]]"
         },
         {
-          "label": "STEP 3 · In rank language",
-          "text": "rank(A) = 2 < 3 = rank([A | b]) ⇒ **inconsistent, no solution**.\n(Eq1 + Eq2 = Eq3 on the left, but 3 + 5 = 8 ≠ 10 on the right.)"
+          "label": "STEP 3 · Clear column 2",
+          "text": "R₃ → R₃ − R₂:\n[[1, 1, 1, 3], [0, 1, −1, −1], [0, 0, 0, 2]]"
         },
         {
-          "label": "Where marks are lost",
-          "text": "Carrying on to RREF or writing a 'solution' after a [0 … 0 | c ≠ 0] row."
+          "label": "STEP 4 · The proving row",
+          "text": "Row 3: **[0 0 0 | 2]** ⇒ 0 = 2, impossible."
+        },
+        {
+          "label": "STEP 5 · Conclude with ranks",
+          "text": "rank(A) = 2 < rank([A | b]) = 3 ⇒ **inconsistent, no solution**."
         }
       ],
-      "answer": "No solution: the row [0 0 0 | 2]; rank(A) = 2 < rank([A|b]) = 3.",
+      "answer": "No solution: row [0 0 0 | 2]; rank(A) = 2 < rank([A | b]) = 3.",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
     },
@@ -257,27 +257,31 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Same A as Problem 3, different b."
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[A | b] = [[1, 1, 1, 3], [2, 3, 1, 5], [3, 4, 2, 8]]"
         },
         {
-          "label": "STEP 1 · REF",
-          "text": "→ [[1, 1, 1, 3], [0, 1, −1, −1], [0, 0, 0, 0]]: rank(A) = rank([A|b]) = 2 < 3 = n ⇒ **infinitely many**, n − r = **1 free variable**."
+          "label": "STEP 2 · REF",
+          "text": "R₂ → R₂ − 2R₁, R₃ → R₃ − 3R₁: [[1, 1, 1, 3], [0, 1, −1, −1], [0, 1, −1, −1]]\nR₃ → R₃ − R₂: [[1, 1, 1, 3], [0, 1, −1, −1], [0, 0, 0, 0]]"
         },
         {
-          "label": "STEP 2 · RREF",
-          "text": "R₁ − R₂: **[[1, 0, 2, 4], [0, 1, −1, −1], [0, 0, 0, 0]]**. x, y basic; z = t free."
+          "label": "STEP 3 · RREF",
+          "text": "R₁ → R₁ − R₂: [[1, 0, 2, 4], [0, 1, −1, −1], [0, 0, 0, 0]]"
         },
         {
-          "label": "STEP 3 · General solution",
-          "text": "x = 4 − 2t, y = −1 + t, z = t\n**(x, y, z) = (4, −1, 0) + t(−2, 1, 1)**, t ∈ ℝ\n*Check:* every t-term cancels in all three equations ✓"
+          "label": "STEP 4 · Answer: number of free variables and why",
+          "text": "rank(A) = rank([A | b]) = 2 ⇒ consistent.\nn = 3 unknowns, r = 2 pivots ⇒ **free variables = n − r = 3 − 2 = 1**.\nWhy: column 3 has no pivot ⇒ **z is free**; x, y are basic."
         },
         {
-          "label": "Note",
-          "text": "Changing b can switch between 'none' and 'infinitely many', but never change rank(A): with r = 2 < 3 a unique solution was never possible."
+          "label": "STEP 5 · Answer: parametric form",
+          "text": "Put z = t:\n**x = 4 − 2t,  y = −1 + t,  z = t,  t ∈ ℝ**"
+        },
+        {
+          "label": "STEP 6 · Answer: vector form",
+          "text": "**[[x], [y], [z]] = [[4], [−1], [0]] + t[[−2], [1], [1]]**,  t ∈ ℝ\n(particular solution + null-space direction)"
         }
       ],
-      "answer": "(4, −1, 0) + t(−2, 1, 1); one free variable since n − r = 1.",
+      "answer": "Free variables: 1 (n − r = 3 − 2; z has no pivot). Parametric: x = 4 − 2t, y = −1 + t, z = t. Vector: (x, y, z) = (4, −1, 0) + t(−2, 1, 1).",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
     },
@@ -295,23 +299,31 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · REF",
-          "text": "[[1, 2, 3], [2, 5, 7], [3, 7, 10]] → R₂ − 2R₁, R₃ − 3R₁: [[1, 2, 3], [0, 1, 1], [0, 1, 1]] → R₃ − R₂: [[1, 2, 3], [0, 1, 1], [0, 0, 0]]\nrank 2 < 3 ⇒ **non-trivial solutions exist** (1 free variable)."
+          "label": "STEP 1 · Coefficient matrix",
+          "text": "Homogeneous (b = 0), so work with A only:\nA = [[1, 2, 3], [2, 5, 7], [3, 7, 10]]"
         },
         {
-          "label": "STEP 2 · RREF and solve",
-          "text": "R₁ − 2R₂: [[1, 0, 1], [0, 1, 1], [0, 0, 0]]; z = t ⇒ x = −t, y = −t.\n**x = t(−1, −1, 1)**; null-space basis **{(−1, −1, 1)}**."
+          "label": "STEP 2 · REF",
+          "text": "R₂ → R₂ − 2R₁, R₃ → R₃ − 3R₁: [[1, 2, 3], [0, 1, 1], [0, 1, 1]]\nR₃ → R₃ − R₂: [[1, 2, 3], [0, 1, 1], [0, 0, 0]]"
         },
         {
-          "label": "STEP 3 · Checks",
-          "text": "(−1, −1, 1): −1 − 2 + 3 = 0 ✓, −2 − 5 + 7 = 0 ✓, −3 − 7 + 10 = 0 ✓\nRank–nullity: 2 + 1 = 3 = n ✓"
+          "label": "STEP 3 · Answer: non-zero solution?",
+          "text": "rank(A) = 2 < n = 3 ⇒ **yes, non-zero solutions exist** (3 − 2 = 1 free variable)."
         },
         {
-          "label": "Where marks are lost",
-          "text": "Writing the null space as the single vector: it is the whole set {t(−1, −1, 1)}; the vector is its basis."
+          "label": "STEP 4 · RREF",
+          "text": "R₁ → R₁ − 2R₂: [[1, 0, 1], [0, 1, 1], [0, 0, 0]]"
+        },
+        {
+          "label": "STEP 5 · Answer: every solution",
+          "text": "z = t (free): x = −t, y = −t\n**x = t[[−1], [−1], [1]],  t ∈ ℝ**"
+        },
+        {
+          "label": "STEP 6 · Answer: null-space basis",
+          "text": "**Basis of Null(A) = {(−1, −1, 1)}**, nullity 1 (check: 2 + 1 = 3 = n ✓)"
         }
       ],
-      "answer": "Yes; all solutions t(−1, −1, 1); basis {(−1, −1, 1)}.",
+      "answer": "Yes (rank 2 < 3). All solutions: t(−1, −1, 1). Null-space basis: {(−1, −1, 1)}.",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
     },
@@ -329,23 +341,39 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Look first: R₂ = 2R₁ and R₁ + R₃ = R₄, so expect rank 2."
+          "label": "STEP 1 · Matrix",
+          "text": "A = [[1, 2, 3, 4], [2, 4, 6, 8], [1, 3, 5, 7], [2, 5, 8, 11]]"
         },
         {
-          "label": "STEP 1 · REF",
-          "text": "R₂ − 2R₁, R₃ − R₁, R₄ − 2R₁: [[1, 2, 3, 4], [0, 0, 0, 0], [0, 1, 2, 3], [0, 1, 2, 3]] → R₂ ↔ R₃, R₄ − R₂: [[1, 2, 3, 4], [0, 1, 2, 3], [0, 0, 0, 0], [0, 0, 0, 0]]\n**rank(A) = 2**; n − r = 2 > 0 ⇒ non-trivial solutions."
+          "label": "STEP 2 · Clear column 1",
+          "text": "R₂ → R₂ − 2R₁, R₃ → R₃ − R₁, R₄ → R₄ − 2R₁:\n[[1, 2, 3, 4], [0, 0, 0, 0], [0, 1, 2, 3], [0, 1, 2, 3]]"
         },
         {
-          "label": "STEP 2 · RREF",
-          "text": "R₁ − 2R₂: [[1, 0, −1, −2], [0, 1, 2, 3], 0, 0] ⇒ x₁ = s + 2t, x₂ = −2s − 3t with x₃ = s, x₄ = t free."
+          "label": "STEP 3 · REF",
+          "text": "R₂ ↔ R₃, then R₄ → R₄ − R₂:\n[[1, 2, 3, 4], [0, 1, 2, 3], [0, 0, 0, 0], [0, 0, 0, 0]]"
         },
         {
-          "label": "STEP 3 · Null-space basis",
-          "text": "x = s(1, −2, 1, 0) + t(2, −3, 0, 1) ⇒ basis **{(1, −2, 1, 0), (2, −3, 0, 1)}**, nullity 2.\n*Check with row 4:* 2 − 10 + 8 = 0 ✓; 4 − 15 + 11 = 0 ✓. Rank–nullity: 2 + 2 = 4 ✓"
+          "label": "STEP 4 · Answer: rank",
+          "text": "Two pivots ⇒ **rank(A) = 2**"
+        },
+        {
+          "label": "STEP 5 · Answer: non-trivial solution?",
+          "text": "n − r = 4 − 2 = 2 > 0 ⇒ **yes** (2 free variables)"
+        },
+        {
+          "label": "STEP 6 · RREF and solve",
+          "text": "R₁ → R₁ − 2R₂: [[1, 0, −1, −2], [0, 1, 2, 3], 0, 0]\nx₃ = s, x₄ = t ⇒ x₁ = s + 2t, x₂ = −2s − 3t"
+        },
+        {
+          "label": "STEP 7 · Answer: null-space basis",
+          "text": "x = s[[1], [−2], [1], [0]] + t[[2], [−3], [0], [1]]\n**Basis {(1, −2, 1, 0), (2, −3, 0, 1)}**, nullity 2"
+        },
+        {
+          "label": "STEP 8 · Answer: rank–nullity",
+          "text": "rank + nullity = 2 + 2 = 4 = n ✓"
         }
       ],
-      "answer": "rank 2; null space basis (1, −2, 1, 0), (2, −3, 0, 1); 2 + 2 = 4.",
+      "answer": "rank 2; non-trivial solutions exist; null-space basis {(1, −2, 1, 0), (2, −3, 0, 1)}; 2 + 2 = 4 ✓.",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
     },
@@ -363,19 +391,31 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · REF",
-          "text": "[[1, 2, −1, 1, 1], [2, 4, 1, −1, 5]] → R₂ − 2R₁: [[1, 2, −1, 1, 1], [0, 0, 3, −3, 3]] → R₂/3: [[1, 2, −1, 1, 1], [0, 0, 1, −1, 1]]\nColumn 2 is zero below row 1, so the second pivot is in **column 3**."
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[A | b] = [[1, 2, −1, 1, 1], [2, 4, 1, −1, 5]]"
         },
         {
-          "label": "STEP 2 · RREF",
-          "text": "R₁ + R₂: **[[1, 2, 0, 0, 2], [0, 0, 1, −1, 1]]**\nPivots: x₁, x₃. **Free: x₂ = s, x₄ = t** (the columns without pivots, not 'the last two')."
+          "label": "STEP 2 · REF",
+          "text": "R₂ → R₂ − 2R₁: [[1, 2, −1, 1, 1], [0, 0, 3, −3, 3]]\nR₂ → R₂/3: [[1, 2, −1, 1, 1], [0, 0, 1, −1, 1]]"
         },
         {
-          "label": "STEP 3 · Vector form",
-          "text": "x₁ = 2 − 2s, x₃ = 1 + t\n**x = (2, 0, 1, 0) + s(−2, 1, 0, 0) + t(0, 0, 1, 1)**\n*Check:* eq1 (2 − 2s) + 2s − (1 + t) + t = 1 ✓; eq2 4 − 4s + 4s + 1 + t − t = 5 ✓"
+          "label": "STEP 3 · RREF",
+          "text": "R₁ → R₁ + R₂: [[1, 2, 0, 0, 2], [0, 0, 1, −1, 1]]"
+        },
+        {
+          "label": "STEP 4 · Answer: pivot and free variables",
+          "text": "Pivots in columns 1 and 3 ⇒ **pivot variables x₁, x₃**; **free variables x₂, x₄** (columns without pivots).\nrank = 2 = rank([A | b]) ⇒ consistent; 4 − 2 = 2 free."
+        },
+        {
+          "label": "STEP 5 · Solve",
+          "text": "x₂ = s, x₄ = t ⇒ x₁ = 2 − 2s, x₃ = 1 + t"
+        },
+        {
+          "label": "STEP 6 · Answer: vector form",
+          "text": "**x = [[2], [0], [1], [0]] + s[[−2], [1], [0], [0]] + t[[0], [0], [1], [1]]**,  s, t ∈ ℝ"
         }
       ],
-      "answer": "x = (2, 0, 1, 0) + s(−2, 1, 0, 0) + t(0, 0, 1, 1); free x₂, x₄.",
+      "answer": "Pivot variables x₁, x₃; free x₂, x₄; x = (2, 0, 1, 0) + s(−2, 1, 0, 0) + t(0, 0, 1, 1).",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
     },
@@ -393,28 +433,24 @@
       ],
       "steps": [
         {
-          "label": "Plan",
-          "text": "Eliminate with safe pivots; the last row decides everything. Don't divide by a − 3 until you know it isn't 0."
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[A | b] = [[1, 1, 1, 6], [1, 2, 3, 14], [1, 2, a, b]]"
         },
         {
-          "label": "STEP 1 · Eliminate",
-          "text": "R₂ − R₁, R₃ − R₁: [[1, 1, 1, 6], [0, 1, 2, 8], [0, 1, a − 1, b − 6]] → R₃ − R₂: **[[1, 1, 1, 6], [0, 1, 2, 8], [0, 0, a − 3, b − 14]]**"
+          "label": "STEP 2 · REF",
+          "text": "R₂ → R₂ − R₁, R₃ → R₃ − R₁: [[1, 1, 1, 6], [0, 1, 2, 8], [0, 1, a − 1, b − 6]]\nR₃ → R₃ − R₂: **[[1, 1, 1, 6], [0, 1, 2, 8], [0, 0, a − 3, b − 14]]**"
         },
         {
-          "label": "STEP 2 · (i) a ≠ 3",
-          "text": "Three pivots ⇒ **unique** for any b:\nz = (b − 14)/(a − 3), y = 8 − 2(b − 14)/(a − 3), x = −2 + (b − 14)/(a − 3).\n*Spot check a = 4, b = 15:* (−1, 6, 1) satisfies all three ✓"
+          "label": "STEP 3 · (i) Answer: unique",
+          "text": "**a ≠ 3** (any b): z = (b − 14)/(a − 3), y = 8 − 2(b − 14)/(a − 3), x = −2 + (b − 14)/(a − 3)"
         },
         {
-          "label": "STEP 3 · (ii) a = 3, b ≠ 14",
-          "text": "Row 3 = [0 0 0 | b − 14 ≠ 0] ⇒ rank(A) = 2 < 3 ⇒ **no solution**."
+          "label": "STEP 4 · (ii) Answer: no solution",
+          "text": "**a = 3, b ≠ 14**: row [0 0 0 | b − 14 ≠ 0] ⇒ rank(A) = 2 < 3"
         },
         {
-          "label": "STEP 4 · (iii) a = 3, b = 14",
-          "text": "Row 3 vanishes; rank 2 < 3 ⇒ **infinitely many**. RREF [[1, 0, −1, −2], [0, 1, 2, 8], 0] ⇒ **(x, y, z) = (−2, 8, 0) + t(1, −2, 1)**."
-        },
-        {
-          "label": "Where marks are lost",
-          "text": "Dividing by a − 3 without first treating a = 3 separately. a (left of the bar) controls the rank; b (right of the bar) controls consistency."
+          "label": "STEP 5 · (iii) Answer: infinitely many",
+          "text": "**a = 3, b = 14**: RREF [[1, 0, −1, −2], [0, 1, 2, 8], 0]; z = t ⇒ **x = (−2, 8, 0) + t(1, −2, 1)**"
         }
       ],
       "answer": "Unique if a ≠ 3; none if a = 3, b ≠ 14; infinitely many if a = 3, b = 14: (−2, 8, 0) + t(1, −2, 1).",
@@ -435,27 +471,35 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · Column 1",
-          "text": "R₂ − 2R₁, R₃ − 3R₁, R₄ − R₁: rows [0, 0, 1, −2, 1 | −1], [0, 0, 1, −2, 1 | −1], [0, 0, 2, −3, 4 | −1]"
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[A | b] = [[1, 2, −1, 3, 1, 3], [2, 4, −1, 4, 3, 5], [3, 6, −2, 7, 4, 8], [1, 2, 1, 0, 5, 2]]"
         },
         {
-          "label": "STEP 2 · Column 3",
-          "text": "R₃ − R₂ → zero row; R₄ − 2R₂ → [0, 0, 0, 1, 2 | 1]; swap the zero row down:\nREF [[1, 2, −1, 3, 1, 3], [0, 0, 1, −2, 1, −1], [0, 0, 0, 1, 2, 1], [0, 0, 0, 0, 0, 0]]\n**rank(A) = rank([A|b]) = 3**, n − r = **2 free variables** (pivots in columns 1, 3, 4)."
+          "label": "STEP 2 · Clear column 1",
+          "text": "R₂ − 2R₁, R₃ − 3R₁, R₄ − R₁: [[1, 2, −1, 3, 1, 3], [0, 0, 1, −2, 1, −1], [0, 0, 1, −2, 1, −1], [0, 0, 2, −3, 4, −1]]"
         },
         {
-          "label": "STEP 3 · RREF",
-          "text": "R₂ + 2R₃, R₁ − 3R₃, then R₁ + R₂: [[1, 2, 0, 0, 0, 1], [0, 0, 1, 0, 5, 1], [0, 0, 0, 1, 2, 1], 0]"
+          "label": "STEP 3 · REF",
+          "text": "R₃ − R₂, R₄ − 2R₂, then swap the zero row down: [[1, 2, −1, 3, 1, 3], [0, 0, 1, −2, 1, −1], [0, 0, 0, 1, 2, 1], [0, 0, 0, 0, 0, 0]]"
         },
         {
-          "label": "STEP 4 · General solution",
-          "text": "x₂ = s, x₅ = t: x₁ = 1 − 2s, x₃ = 1 − 5t, x₄ = 1 − 2t\n**x = (1, 0, 1, 1, 0) + s(−2, 1, 0, 0, 0) + t(0, 0, −5, −2, 1)**\nNull-space basis **{(−2, 1, 0, 0, 0), (0, 0, −5, −2, 1)}**; 3 + 2 = 5 ✓\n*Check s = t = 1:* (−1, 1, −4, −1, 1) gives 3, 5, 8, 2 ✓"
+          "label": "STEP 4 · Answer: ranks and free variables",
+          "text": "**rank(A) = rank([A | b]) = 3**; **free variables = 5 − 3 = 2** (x₂, x₅)"
         },
         {
-          "label": "Where marks are lost",
-          "text": "Assuming 4 equations give 4 pivots (eq3 = eq1 + eq2), or that the free variables are the last ones (they are x₂ and x₅)."
+          "label": "STEP 5 · RREF",
+          "text": "R₂ + 2R₃, R₁ − 3R₃, R₁ + R₂: [[1, 2, 0, 0, 0, 1], [0, 0, 1, 0, 5, 1], [0, 0, 0, 1, 2, 1], 0]"
+        },
+        {
+          "label": "STEP 6 · Answer: general solution",
+          "text": "x₂ = s, x₅ = t: **x = (1, 0, 1, 1, 0) + s(−2, 1, 0, 0, 0) + t(0, 0, −5, −2, 1)**"
+        },
+        {
+          "label": "STEP 7 · Answer: null-space basis",
+          "text": "**{(−2, 1, 0, 0, 0), (0, 0, −5, −2, 1)}**"
         }
       ],
-      "answer": "rank 3 = rank([A|b]); 2 free; x = (1, 0, 1, 1, 0) + s(−2, 1, 0, 0, 0) + t(0, 0, −5, −2, 1).",
+      "answer": "rank 3 = rank([A|b]); 2 free (x₂, x₅); x = (1, 0, 1, 1, 0) + s(−2, 1, 0, 0, 0) + t(0, 0, −5, −2, 1); null-space basis as shown.",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
     },
@@ -473,27 +517,31 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · Eliminate with symbols",
-          "text": "R₂ − 2R₁, R₃ − R₁: [[1, 2, 3, b₁], [0, 1, 2, b₂ − 2b₁], [0, 1, 2, b₃ − b₁]] → R₃ − R₂: **[[1, 2, 3, b₁], [0, 1, 2, b₂ − 2b₁], [0, 0, 0, b₁ − b₂ + b₃]]**"
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[A | b] = [[1, 2, 3, b₁], [2, 5, 8, b₂], [1, 3, 5, b₃]]"
         },
         {
-          "label": "STEP 2 · Rank and condition",
-          "text": "**rank(A) = 2** for every b. Consistent ⇔ **b₁ − b₂ + b₃ = 0**; then infinitely many (never unique)."
+          "label": "STEP 2 · REF",
+          "text": "R₂ − 2R₁, R₃ − R₁, then R₃ − R₂: **[[1, 2, 3, b₁], [0, 1, 2, b₂ − 2b₁], [0, 0, 0, b₁ − b₂ + b₃]]**"
         },
         {
-          "label": "STEP 3 · General solution",
-          "text": "R₁ − 2R₂: [1, 0, −1 | 5b₁ − 2b₂]. With z = t:\n**(x, y, z) = (5b₁ − 2b₂, b₂ − 2b₁, 0) + t(1, −2, 1)**"
+          "label": "STEP 3 · Answer: rank",
+          "text": "**rank(A) = 2**"
         },
         {
-          "label": "STEP 4 · Verify b = (1, 3, 2)",
-          "text": "1 − 3 + 2 = 0 ✓ ⇒ x = −1 + t, y = 1 − 2t, z = t. t = 0: (−1, 1, 0) gives 1, 3, 2 ✓\n*Failing case:* b = (1, 3, 5): 1 − 3 + 5 = 3 ≠ 0 ⇒ [0 0 0 | 3] ⇒ no solution."
+          "label": "STEP 4 · Answer: consistency condition",
+          "text": "**b₁ − b₂ + b₃ = 0**"
         },
         {
-          "label": "Intuition",
-          "text": "The columns of A span a plane with normal (1, −1, 1); Ax = b is solvable exactly when b lies on that plane."
+          "label": "STEP 5 · Answer: general solution",
+          "text": "R₁ − 2R₂: [1, 0, −1 | 5b₁ − 2b₂]; z = t ⇒ **x = (5b₁ − 2b₂, b₂ − 2b₁, 0) + t(1, −2, 1)**"
+        },
+        {
+          "label": "STEP 6 · Answer: check b = (1, 3, 2)",
+          "text": "1 − 3 + 2 = 0 ✓ ⇒ consistent; x = (−1, 1, 0) + t(1, −2, 1)"
         }
       ],
-      "answer": "rank 2; consistent iff b₁ − b₂ + b₃ = 0; then (5b₁ − 2b₂, b₂ − 2b₁, 0) + t(1, −2, 1).",
+      "answer": "rank 2; consistent iff b₁ − b₂ + b₃ = 0; x = (5b₁ − 2b₂, b₂ − 2b₁, 0) + t(1, −2, 1); b = (1, 3, 2) satisfies it.",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 1 set; rank and REF/RREF are on sir's pre-mid list"
     },
@@ -536,16 +584,58 @@
         },
         {
           "label": "Q7",
-          "text": "b is a combination of the columns of A: **b is in the column space** (no new pivot)."
+          "text": "rank(A) = rank([A | b]) ⇒ b ∈ C(A) (a linear combination of the columns of A) ⇒ the system is consistent."
         },
         {
           "label": "Q8",
           "text": "r = n = 4: Ax = b has **exactly one solution for every b**, Ax = 0 has **only x = 0**; A is invertible."
         }
       ],
-      "answer": "Q1 infinitely many, 2 free; Q2 no; Q3 zero or one; Q4 yes; Q5 no; Q6 not necessarily; Q7 b ∈ column space; Q8 unique for every b, only trivial null space.",
+      "answer": "Q1 infinitely many, 2 free; Q2 no; Q3 zero or one; Q4 yes; Q5 no; Q6 not necessarily; Q7 b ∈ C(A), consistent; Q8 unique for every b, only trivial null space.",
       "priority": "must",
       "priorityWhy": "Sir's Lecture 1 self-test; one-line theory marks"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Number of solutions",
+      "formula": "rank(A) < rank([A|b]) ⇒ none;  rank(A) = rank([A|b]) = n ⇒ unique;  = r < n ⇒ infinitely many",
+      "note": "n − r free variables · L1 P3, P4"
+    },
+    {
+      "name": "General solution",
+      "formula": "x = x_{p} + (null-space part);  x_{p}: free variables = 0;  null vectors: one free variable = 1, b → 0",
+      "note": "Sir's P1, L1 P4"
+    },
+    {
+      "name": "Trivial vs non-trivial",
+      "formula": "zero solution = trivial solution = x = 0 (x = y = z = 0): always solves Ax = 0;  non-zero = non-trivial: exists ⇔ rank(A) < n",
+      "note": "Square A: non-trivial ⇔ det A = 0 · L1 P5"
+    },
+    {
+      "name": "Rank–nullity",
+      "formula": "rank(A) + nullity(A) = n (number of columns)",
+      "note": "L1 P6"
+    },
+    {
+      "name": "REF vs RREF",
+      "formula": "REF: rank, consistency, det, independence;  RREF: general solution, null-space basis, inverse",
+      "note": "Match the question's wording"
+    },
+    {
+      "name": "Other names",
+      "formula": "REF = row echelon form = echelon form = staircase form (result of Gaussian elimination);  RREF = reduced row echelon form = row canonical form = Gauss–Jordan form",
+      "note": "\"Reduce to echelon form\" ⇒ REF is enough; \"reduced\" / \"canonical\" / \"Gauss–Jordan\" ⇒ go to RREF"
+    },
+    {
+      "name": "Inverse",
+      "formula": "[A | I] → RREF → [I | A⁻¹];  2 × 2: A⁻¹ = (1/(ad − bc))[[d, −b], [−c, a]]",
+      "note": "Lecture_1 p. 61–62"
+    },
+    {
+      "name": "Parametric system",
+      "formula": "Eliminate keeping the parameter; last row [0 0 a − 3 | b − 14]: a ≠ 3 unique; a = 3, b ≠ 14 none; a = 3, b = 14 infinitely many",
+      "note": "Never divide by a − 3 before the case split · L1 P8, PP Q2"
     }
   ]
 }

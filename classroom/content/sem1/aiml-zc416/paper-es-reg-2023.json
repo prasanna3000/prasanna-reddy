@@ -184,7 +184,40 @@
       "problem": [
         {
           "type": "p",
-          "text": "Answer the following questions with justifications.\n\n**(A)** Consider a system of equations Ax = b, where A is m × m. Let Rᵢ ∈ ℝᵐ (i = 1, …, m) be such that Rᵢᵀ is the i-th row of A. Each Rᵢ is orthogonal to x with respect to the standard inner product.\n(i) Find b. (1 mark)\n(ii) Let S = {x ∈ ℝᵐ | Rᵢ is orthogonal to x for all i = 1, …, m}, with the standard inner product. Prove that S is a subspace of ℝᵐ. (2 marks)\n(iii) If rank(A) = m, find the dimension of S and S. (1 mark)\n\n**(B)** Let σ(z) = (1 + e^{−z})^{−1}.\n(i) Prove dσ/dz = σ(z)(1 − σ(z)). (1 mark)\n(ii) If\nf(x, y) = α ln(1/σ(x + βy)) + (1 − α) ln(1/(1 − σ(x + βy)))\nprove f(x, y) = (1 − α)(x + βy) − ln σ(x + βy). (2 marks)\n(iii) Prove that ∂f/∂x = −α + σ(x + βy) and ∂f/∂y = β(−α + σ(x + βy)). (2 marks)\n(iv) Compute the Taylor polynomial of degree 1 of f at (0, 0). (1 mark)"
+          "text": "Answer the following questions with justifications."
+        },
+        {
+          "type": "p",
+          "text": "**(A) Rows orthogonal to x  [4 marks]**"
+        },
+        {
+          "type": "p",
+          "text": "Consider a system Ax = b, where A is an m × m matrix.\nLet Rᵢ ∈ ℝᵐ (i = 1, …, m) be such that Rᵢᵀ is the i-th row of A.\nEach Rᵢ is orthogonal to x (standard inner product)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**(i)** Find b.  [1 mark]",
+            "**(ii)** Let S = {x ∈ ℝᵐ : Rᵢ is orthogonal to x for all i = 1, …, m}. Prove that S is a subspace of ℝᵐ.  [2 marks]",
+            "**(iii)** If rank(A) = m, find S and its dimension.  [1 mark]"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**(B) Sigmoid, log-loss and Taylor  [6 marks]**"
+        },
+        {
+          "type": "formula",
+          "text": "σ(z) = 1 / (1 + e^{−z})"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**(i)** Prove that dσ/dz = σ(z)(1 − σ(z)).  [1 mark]",
+            "**(ii)** If f(x, y) = α ln(1/σ(x + βy)) + (1 − α) ln(1/(1 − σ(x + βy))), prove that f(x, y) = (1 − α)(x + βy) − ln σ(x + βy).  [2 marks]",
+            "**(iii)** Prove that ∂f/∂x = −α + σ(x + βy) and ∂f/∂y = β(−α + σ(x + βy)).  [2 marks]",
+            "**(iv)** Compute the Taylor polynomial of degree 1 of f at (0, 0).  [1 mark]"
+          ]
         }
       ],
       "steps": [
@@ -210,19 +243,19 @@
         },
         {
           "label": "(B)(i) STEP 4 · σ′",
-          "text": "σ′(z) = e^{−z}/(1 + e^{−z})² = [1/(1 + e^{−z})]·[e^{−z}/(1 + e^{−z})] = **σ(1 − σ)**, since 1 − σ = e^{−z}/(1 + e^{−z})."
+          "text": "σ(z) = 1/(1 + e^{−z}) = (1 + e^{−z})^{−1}\n\nDifferentiate (chain rule):\nσ′(z) = −(1 + e^{−z})^{−2} · (−e^{−z})\n= e^{−z} / (1 + e^{−z})²\n\nSplit into two fractions:\nσ′(z) = [1 / (1 + e^{−z})] · [e^{−z} / (1 + e^{−z})]\n\nFirst bracket = σ(z).\nSecond bracket = 1 − σ(z), because\n1 − σ = 1 − 1/(1 + e^{−z}) = e^{−z}/(1 + e^{−z})\n\n**σ′(z) = σ(z)(1 − σ(z))**"
         },
         {
           "label": "(B)(ii) STEP 5 · Simplify f",
-          "text": "1 − σ(u) = e^{−u}σ(u) ⇒ ln(1/(1 − σ)) = u − ln σ\nf = −α ln σ + (1 − α)(u − ln σ) = (1 − α)u − ln σ ✓"
+          "text": "Let u = x + βy, so f = α ln(1/σ(u)) + (1 − α) ln(1/(1 − σ(u)))\n\nKey fact: 1 − σ(u) = e^{−u}σ(u), so\nln(1/(1 − σ)) = ln(1/(e^{−u}σ)) = u − ln σ\n\nAlso ln(1/σ) = −ln σ\n\nSubstitute:\nf = −α ln σ + (1 − α)(u − ln σ)\n= (1 − α)u − α ln σ − (1 − α) ln σ\n= **(1 − α)u − ln σ(u)** ✓"
         },
         {
           "label": "(B)(iii) STEP 6 · Gradient",
-          "text": "∂f/∂x = (1 − α) − σ′/σ = (1 − α) − (1 − σ) = **σ(u) − α**\n∂f/∂y = β(1 − α) − β(1 − σ) = **β(σ(u) − α)**"
+          "text": "f = (1 − α)u − ln σ(u),   ∂u/∂x = 1,   ∂u/∂y = β\n\nd/du (−ln σ) = −σ′/σ = −σ(1 − σ)/σ = −(1 − σ)\n\n∂f/∂x = (1 − α)·1 − (1 − σ)·1\n= 1 − α − 1 + σ\n= **σ(x + βy) − α**\n\n∂f/∂y = (1 − α)·β − (1 − σ)·β\n= **β(σ(x + βy) − α)**"
         },
         {
           "label": "(B)(iv) STEP 7 · Taylor at (0, 0)",
-          "text": "σ(0) = ½ ⇒ f(0, 0) = −ln ½ = ln 2; ∇f(0, 0) = (½ − α, β(½ − α))\n**T₁ = ln 2 + (½ − α)(x + βy)**"
+          "text": "T₁(x, y) = f(0, 0) + f_{x}(0, 0)·x + f_{y}(0, 0)·y\n\nAt (0, 0): u = 0, σ(0) = 1/(1 + 1) = ½\n\nf(0, 0) = (1 − α)·0 − ln ½ = **ln 2**\nf_{x}(0, 0) = ½ − α\nf_{y}(0, 0) = β(½ − α)\n\nT₁ = ln 2 + (½ − α)x + β(½ − α)y\n= **ln 2 + (½ − α)(x + βy)**"
         },
         {
           "label": "Answers at a glance",
@@ -231,7 +264,10 @@
       ],
       "answer": "(A) b = 0, S = {0} when rank m. (B) T₁ = ln 2 + (½ − α)(x + βy).",
       "priority": "optional",
-      "priorityWhy": "Older paper (2022–2023): its question types are covered in the lectures"
+      "priorityWhy": "Older paper (2022–2023): its question types are covered in the lectures",
+      "revisit": {
+        "note": "Part (A) for Saturday (Lecture 2 null space). Part (B) done on 2 Dec: σ′ = σ(1 − σ), log-loss gradient, degree-1 Taylor."
+      }
     },
     {
       "title": "Q4 · PCA on four points from a figure (10 marks)",

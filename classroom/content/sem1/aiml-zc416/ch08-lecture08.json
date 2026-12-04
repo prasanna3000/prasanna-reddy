@@ -5,37 +5,930 @@
   "lesson": [
     {
       "title": "Saurabh sir's formulas and where this comes in papers",
-      "lead": "Read this, then do the worked problems.",
+      "lead": "The formulas to keep open in the exam, then where Lecture 8 has been asked.",
       "blocks": [
         {
           "type": "note",
-          "label": "This page so far",
+          "label": "This lecture",
           "color": "blue",
-          "text": "Saurabh sir's Solved Practice Set problems for this lecture, fully worked. The lecture board itself is still to come; use the slides for theory."
+          "text": "Start with the [study order](#/sem1/aiml-zc416/ch08/lesson/1): seven boards cover slides 2–18 and sir's Lecture 8 Companion, with every problem linked."
         },
         {
           "type": "h",
-          "text": "Formulas you need (Saurabh sir's list)"
+          "text": "1 · Formulas (Saurabh sir's list)"
         },
         {
-          "type": "list",
-          "items": [
-            "∇f = (∂f/∂x, ∂f/∂y); stationary point: ∇f = 0.",
-            "Hessian test at a stationary point: D = f_xx f_yy − f_xy². D > 0, f_xx > 0 ⇒ min; D > 0, f_xx < 0 ⇒ max; D < 0 ⇒ saddle; D = 0 ⇒ inconclusive.",
-            "1-D: F′(c) = 0, F″(c) > 0 ⇒ local min; F″(c) < 0 ⇒ local max.",
-            "T₂(x₀ + h) = f(x₀) + ∇f(x₀)ᵀh + ½hᵀH(x₀)h."
+          "type": "table",
+          "head": [
+            "Use",
+            "Formula"
+          ],
+          "leftCols": 1,
+          "rows": [
+            [
+              "Gradient",
+              "∇f = (∂f/∂x, ∂f/∂y)"
+            ],
+            [
+              "Stationary (critical) point",
+              "∇f = 0"
+            ],
+            [
+              "Second-order Taylor",
+              "f(x₀ + h) ≈ f(x₀) + ∇f(x₀)ᵀh + ½hᵀH(x₀)h"
+            ],
+            [
+              "Linearization (first order)",
+              "f(x₀ + h) ≈ f(x₀) + ∇f(x₀)ᵀh"
+            ],
+            [
+              "Hessian (2 variables)",
+              "H = [[f_{xx}, f_{xy}], [f_{xy}, f_{yy}]],   D = f_{xx}f_{yy} − f_{xy}²"
+            ]
           ]
         },
         {
           "type": "h",
-          "text": "The same topic in past papers"
+          "text": "2 · Classify a stationary point"
+        },
+        {
+          "type": "table",
+          "head": [
+            "One variable",
+            "Two variables",
+            "Point"
+          ],
+          "rows": [
+            [
+              "F″(c) > 0",
+              "D > 0 and f_{xx} > 0",
+              "**local minimum**"
+            ],
+            [
+              "F″(c) < 0",
+              "D > 0 and f_{xx} < 0",
+              "**local maximum**"
+            ],
+            [
+              "—",
+              "D < 0",
+              "**saddle point**"
+            ],
+            [
+              "F″(c) = 0",
+              "D = 0",
+              "test fails"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "3 · Where it came in papers"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Question",
+            "Marks",
+            "What is asked"
+          ],
+          "leftCols": 2,
+          "rows": [
+            [
+              "Sep 2024 makeup",
+              "[Q2(A): cubic, critical points and their nature](#/sem1/aiml-zc416/p-es-mkp-2024/worked/2)",
+              "3 (+3 zone of attraction)",
+              "f′ = 0, then f″ sign"
+            ],
+            [
+              "Previous batch",
+              "[Q9: quadratic form, extremum and its type](#/sem1/aiml-zc416/p-es-prev-2023/worked/8)",
+              "5",
+              "∇f = 0, Hessian definiteness"
+            ],
+            [
+              "2022 makeup",
+              "[Q1(a): stationary points of a quartic](#/sem1/aiml-zc416/ch09/f-gd/24)",
+              "4",
+              "f′ = 0, f″ sign, global minimum"
+            ],
+            [
+              "Practice Paper",
+              "[Q4(a), (c): Hessian, convexity, exact minimiser](#/sem1/aiml-zc416/p-pp/worked/4)",
+              "2 + 1",
+              "H positive definite, ∇J = 0"
+            ],
+            [
+              "2023 regular",
+              "[Q3(B)(iv): degree-1 Taylor polynomial at (0, 0)](#/sem1/aiml-zc416/p-es-reg-2023/worked/3)",
+              "1",
+              "linearization"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Study order: Lecture 8, slide by slide",
+      "lead": "Read the slide, read the board, then solve the ★ problems first.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Order",
+            "Topic",
+            "Slides",
+            "Solve (★ first)",
+            "Time",
+            "Video (only if stuck)"
+          ],
+          "leftCols": 2,
+          "rows": [
+            [
+              "1",
+              "[Taylor's theorem with the remainder](#/sem1/aiml-zc416/ch08/lesson/3)",
+              "s. 2–3",
+              "★ [A1: T₄ of ln x](#/sem1/aiml-zc416/ch08/worked/5) · ★ [A3: √4.2](#/sem1/aiml-zc416/ch08/worked/7)",
+              "35 min",
+              "[3Blue1Brown · Taylor series](https://www.youtube.com/watch?v=3d6DsjIBzJ4) · [The Lagrange error bound (remainder)](https://www.youtube.com/watch?v=RITyy0lseIs)"
+            ],
+            [
+              "2",
+              "[Mean-value and Rolle's theorems](#/sem1/aiml-zc416/ch08/lesson/4)",
+              "s. 4–6",
+              "(read; theory only)",
+              "10 min",
+              "[Mean value theorem](https://www.youtube.com/watch?v=bGNMXfaNR5Q) · [Introduction to Rolle's theorem](https://www.youtube.com/watch?v=RA3BLUc9pYs)"
+            ],
+            [
+              "3",
+              "[Where the Taylor series comes from](#/sem1/aiml-zc416/ch08/lesson/5)",
+              "s. 7–10",
+              "(read the proof once)",
+              "15 min",
+              "[Lagrange remainder and Taylor's theorem](https://www.youtube.com/watch?v=yCR1-FL34sw) (closest; no video follows sir's Proposition P proof exactly, so the slides come first)"
+            ],
+            [
+              "4",
+              "[Taylor in two variables](#/sem1/aiml-zc416/ch08/lesson/6)",
+              "s. 11–13",
+              "★ [Sir P22](#/sem1/aiml-zc416/ch08/worked/4) · ★ [A2: eˣ sin y](#/sem1/aiml-zc416/ch08/worked/6) · [2023 Q3(B)(iv)](#/sem1/aiml-zc416/p-es-reg-2023/worked/3)",
+              "35 min",
+              "[Vector form of the multivariable quadratic approximation](https://www.youtube.com/watch?v=ClFrIg0PpnM) · [worked example](https://www.youtube.com/watch?v=fW3snxnCPEY)"
+            ],
+            [
+              "5",
+              "[Why the Hessian decides: min, max, saddle](#/sem1/aiml-zc416/ch08/lesson/7)",
+              "s. 13–15",
+              "★ [Sir P19](#/sem1/aiml-zc416/ch08/worked/1) · ★ [Sir P20](#/sem1/aiml-zc416/ch08/worked/2) · ★ [B1](#/sem1/aiml-zc416/ch08/worked/8) · [★ 2024 makeup Q2](#/sem1/aiml-zc416/p-es-mkp-2024/worked/2) · [B3](#/sem1/aiml-zc416/ch08/worked/9) · [L9 P1](#/sem1/aiml-zc416/ch09/f-gd/10) · [L9 P5](#/sem1/aiml-zc416/ch09/f-gd/14)",
+              "75 min",
+              "[Second partial derivative test intuition](https://www.youtube.com/watch?v=sJo7D74PAak) · [example part 1](https://www.youtube.com/watch?v=shWXeUn5BHk) · [part 2](https://www.youtube.com/watch?v=TqslX-bUTD8)"
+            ],
+            [
+              "6",
+              "[The Hessian matrix: Sylvester and eigenvalues](#/sem1/aiml-zc416/ch08/lesson/8)",
+              "s. 16–18",
+              "★ [B2](#/sem1/aiml-zc416/ch08/worked/10) · ★ [Sir P21](#/sem1/aiml-zc416/ch08/worked/3) · [★ Prev batch Q9](#/sem1/aiml-zc416/p-es-prev-2023/worked/8) · [PP Q4(c)](#/sem1/aiml-zc416/p-pp/worked/4) · [2022 mkp Q1(a)](#/sem1/aiml-zc416/ch09/f-gd/24)",
+              "50 min",
+              "[Khan · The Hessian matrix](https://www.youtube.com/watch?v=LbBcuZukCAw) · [Second derivative test with leading minors (3 variables)](https://www.youtube.com/watch?v=ahWMaayl17M)"
+            ],
+            [
+              "7",
+              "[Linearization and backpropagation](#/sem1/aiml-zc416/ch08/lesson/9)",
+              "Companion",
+              "★ [Ex 1](#/sem1/aiml-zc416/ch08/worked/11) · ★ [Ex 2](#/sem1/aiml-zc416/ch08/worked/12) · ★ [x = 2 graph](#/sem1/aiml-zc416/ch08/worked/13) · [P1](#/sem1/aiml-zc416/ch08/worked/14) · [P2a](#/sem1/aiml-zc416/ch08/worked/15) · [P2b](#/sem1/aiml-zc416/ch08/worked/16)",
+              "50 min",
+              "[3Blue1Brown · Backpropagation calculus](https://www.youtube.com/watch?v=tIeHLnjs5U8) · [What is backpropagation really doing?](https://www.youtube.com/watch?v=Ilg3gGewQ5U)"
+            ],
+            [
+              "",
+              "**Total**",
+              "",
+              "**16 problems here + 7 linked**",
+              "**≈ 4.5 h**",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Videos",
+          "color": "blue",
+          "text": "Only if a slide is unclear: [Videos for Lecture 8](#/sem1/aiml-zc416/ch08/lesson/2)."
+        }
+      ]
+    },
+    {
+      "title": "Videos for Lecture 8 (only if a slide is unclear)",
+      "lead": "Read `Lecture_8.pdf` and sir's `lecture_8_Companion.pdf` first. Use a video only for the item you are stuck on.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Order",
+            "Topic",
+            "Video",
+            "Watch for"
+          ],
+          "leftCols": 2,
+          "rows": [
+            [
+              "1",
+              "What a Taylor series is (one variable)",
+              "[3Blue1Brown · Taylor series](https://www.youtube.com/watch?v=3d6DsjIBzJ4)",
+              "Matching derivatives at a point builds the approximating polynomial"
+            ],
+            [
+              "1b",
+              "Taylor remainder (s. 2–3)",
+              "[The Lagrange error bound](https://www.youtube.com/watch?v=RITyy0lseIs)",
+              "The remainder f⁽ⁿ⁾(c)/n!·(b − a)ⁿ bounds the error of a truncated series"
+            ],
+            [
+              "1c",
+              "Mean-value and Rolle's theorems (s. 4–6)",
+              "[Mean value theorem](https://www.youtube.com/watch?v=bGNMXfaNR5Q) · [Rolle's theorem](https://www.youtube.com/watch?v=RA3BLUc9pYs)",
+              "A tangent parallel to the chord; Rolle is the f(a) = f(b) case"
+            ],
+            [
+              "2",
+              "Taylor in many variables",
+              "[Vector form of multivariable quadratic approximation](https://www.youtube.com/watch?v=ClFrIg0PpnM) · [worked example](https://www.youtube.com/watch?v=fW3snxnCPEY)",
+              "f(x + δ) ≈ f(x) + ∇f(x)ᵀδ + ½δᵀHδ: the gradient gives the slope term, the Hessian the curvature term"
+            ],
+            [
+              "3",
+              "★ The Hessian matrix",
+              "[Khan · The Hessian matrix](https://www.youtube.com/watch?v=LbBcuZukCAw)",
+              "H = all second partial derivatives in a symmetric matrix"
+            ],
+            [
+              "4",
+              "★ Classify min, max, saddle",
+              "[Second partial derivative test intuition](https://www.youtube.com/watch?v=sJo7D74PAak) · [example part 1](https://www.youtube.com/watch?v=shWXeUn5BHk) · [part 2](https://www.youtube.com/watch?v=TqslX-bUTD8)",
+              "∇f = 0, then D = f_{xx}f_{yy} − f_{xy}²: D > 0 and f_{xx} > 0 min; D > 0 and f_{xx} < 0 max; D < 0 saddle"
+            ],
+            [
+              "5",
+              "Three variables: leading principal minors",
+              "[Multivariable second derivative test (Hessian)](https://www.youtube.com/watch?v=ahWMaayl17M)",
+              "D₁, D₂, D₃ all > 0 ⇒ positive definite ⇒ minimum"
+            ],
+            [
+              "6",
+              "Backpropagation (Companion)",
+              "[3Blue1Brown · Backpropagation calculus](https://www.youtube.com/watch?v=tIeHLnjs5U8)",
+              "The chain rule on a computation graph, node by node"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Short on time",
+          "color": "blue",
+          "text": "Watch only rows 3 and 4 (★). They are what the exam asks: find ∇f = 0, build H, check D₁ and D₂ (or the eigenvalues), say min, max or saddle."
+        },
+        {
+          "type": "note",
+          "label": "Note",
+          "color": "blue",
+          "text": "Picked by title and channel as closest to the slides; I have not watched them."
+        }
+      ]
+    },
+    {
+      "title": "Topic 1: Taylor's theorem with the remainder (slides 2-3)",
+      "lead": "A truncated Taylor series is exact if you add one remainder term evaluated at some unknown c.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "f(b) = Σ_{k=0}^{n−1} f⁽ᵏ⁾(a)/k! · (b − a)ᵏ  +  f⁽ⁿ⁾(c)/n! · (b − a)ⁿ,   for some c ∈ (a, b)"
         },
         {
           "type": "list",
           "items": [
-            "[Sep 2024 makeup Q2: cubic critical points, zone of attraction (10 marks)](#/sem1/aiml-zc416/p-es-mkp-2024/worked/2)",
-            "[Practice Paper Q4(c): Hessian test on a loss](#/sem1/aiml-zc416/p-pp/worked/4)"
+            "**Conditions:** f is n times differentiable on (a, b), and f, f′, …, f⁽ⁿ⁻¹⁾ extend continuously to [a, b].",
+            "The first n terms are the Taylor polynomial about a; the last term is the **remainder**: the error you make by stopping.",
+            "c is not known; only that it lies between a and b. So the remainder is used to **bound** the error."
           ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "n",
+            "What the theorem says"
+          ],
+          "rows": [
+            [
+              "1",
+              "f(b) = f(a) + f′(c)(b − a): the mean-value theorem (s. 4)"
+            ],
+            [
+              "2",
+              "f(b) = f(a) + f′(a)(b − a) + ½f″(c)(b − a)²"
+            ],
+            [
+              "n → ∞",
+              "the full Taylor series, if the remainder → 0"
+            ]
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "ln x and its Taylor polynomials about 1",
+            "height": 250,
+            "xlim": [
+              0.3,
+              2.4
+            ],
+            "ylim": [
+              -1.4,
+              1.1
+            ],
+            "xlabel": "x",
+            "ylabel": "y",
+            "caption": "White: ln x. Yellow: T₁ = x − 1. Green: T₄ = (x − 1) − (x − 1)²/2 + (x − 1)³/3 − (x − 1)⁴/4 (sir's L7 set A1). Near 1 both match; further away the remainder grows, faster for T₁.",
+            "series": [
+              {
+                "fx": "log(x)",
+                "domain": [
+                  0.3,
+                  2.4
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "fx": "x-1",
+                "domain": [
+                  0.3,
+                  2.4
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 1.6
+              },
+              {
+                "fx": "x-1-(x-1)**2/2+(x-1)**3/3-(x-1)**4/4",
+                "domain": [
+                  0.3,
+                  2.4
+                ],
+                "kind": "line",
+                "color": "green",
+                "width": 1.8
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "kind": "dots",
+                "color": "orange",
+                "radius": 5
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "kind": "text",
+                "text": "a = 1",
+                "color": "orange",
+                "dy": 16,
+                "align": "center"
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "color": "green",
+          "text": "★ [L7 set A1: T₄ of ln x about 1](#/sem1/aiml-zc416/ch08/worked/5) · ★ [L7 set A3: √4.2 by linear and quadratic Taylor](#/sem1/aiml-zc416/ch08/worked/7)"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "The remainder uses f⁽ⁿ⁾ at c, not at a. Writing f⁽ⁿ⁾(a) turns it into just the next term of the series."
+        },
+        {
+          "type": "note",
+          "label": "Video, only if stuck",
+          "color": "blue",
+          "text": "[3Blue1Brown · Taylor series](https://www.youtube.com/watch?v=3d6DsjIBzJ4) · [The Lagrange error bound (remainder)](https://www.youtube.com/watch?v=RITyy0lseIs). Picked by title as closest to the slides; not watched."
+        }
+      ]
+    },
+    {
+      "title": "Topic 2: Mean-value theorem and Rolle's theorem (slides 4-6)",
+      "lead": "The n = 1 case of Taylor, and the tool that proves all of it.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "MVT:  f′(c) = (f(b) − f(a)) / (b − a)  for some c ∈ (a, b)"
+        },
+        {
+          "type": "formula",
+          "text": "Rolle:  f(a) = f(b) = 0  ⇒  f′(c) = 0  for some c ∈ (a, b)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**MVT (s. 4):** f continuous on [a, b], differentiable on (a, b) ⇒ some tangent is parallel to the chord.",
+            "**Differentiability is needed (s. 5):** f(x) = ∣x∣ on [−1, 1] has chord slope (1 − 1)/2 = 0, but f′ is −1 or +1 everywhere it exists: no c works, because of the corner at 0.",
+            "**Rolle (s. 6):** the special case of equal end values; the MVT is proved from it, and so is Taylor's theorem."
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "MVT on f(x) = x², [a, b] = [0, 2]",
+            "height": 240,
+            "xlim": [
+              -0.3,
+              2.4
+            ],
+            "ylim": [
+              -1.2,
+              4.6
+            ],
+            "xlabel": "x",
+            "ylabel": "y",
+            "caption": "Chord from (0, 0) to (2, 4) has slope 2. f′(c) = 2c = 2 ⇒ c = 1: the tangent y = 2x − 1 at (1, 1) is parallel to the chord.",
+            "series": [
+              {
+                "fx": "x*x",
+                "domain": [
+                  -0.3,
+                  2.2
+                ],
+                "kind": "line",
+                "color": "white",
+                "width": 2.4
+              },
+              {
+                "fx": "2*x",
+                "domain": [
+                  0,
+                  2
+                ],
+                "kind": "line",
+                "color": "yellow",
+                "width": 1.6
+              },
+              {
+                "fx": "2*x-1",
+                "domain": [
+                  0,
+                  2.2
+                ],
+                "kind": "line",
+                "color": "green",
+                "width": 1.6
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "kind": "dots",
+                "color": "yellow",
+                "radius": 5
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "kind": "dots",
+                "color": "green",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "kind": "text",
+                "text": "c = 1",
+                "color": "green",
+                "dx": 10,
+                "dy": 10
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "Exam use",
+          "color": "blue",
+          "text": "Not asked numerically in the papers so far. Know the statements, the conditions and the ∣x∣ counterexample for a short theory part."
+        },
+        {
+          "type": "note",
+          "label": "Video, only if stuck",
+          "color": "blue",
+          "text": "[Mean value theorem](https://www.youtube.com/watch?v=bGNMXfaNR5Q) · [Introduction to Rolle's theorem](https://www.youtube.com/watch?v=RA3BLUc9pYs). Picked by title as closest to the slides; not watched."
+        }
+      ]
+    },
+    {
+      "title": "Topic 3: Where the Taylor series comes from: Proposition P (slides 7-10)",
+      "lead": "Sir's proof: apply Rolle's theorem n times to f minus a polynomial.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Slide 7: Proposition P"
+        },
+        {
+          "type": "p",
+          "text": "If F(a) = F′(a) = … = F⁽ⁿ⁻¹⁾(a) = 0 and F(b) = 0, then F⁽ⁿ⁾(c) = 0 for some c ∈ (a, b)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "F(a) = F(b) = 0 ⇒ Rolle gives c₁ ∈ (a, b) with F′(c₁) = 0.",
+            "F′(a) = F′(c₁) = 0 ⇒ Rolle gives c₂ ∈ (a, c₁) with F″(c₂) = 0.",
+            "Repeat n times: a < cₙ < … < c₁ < b with F⁽ᵏ⁾(cₖ) = 0. Take c = cₙ."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Slides 8-10: choose the polynomial"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Let P(x) = Σ_{k=0}^{n} aₖ(x − a)ᵏ and F(x) = f(x) − P(x).",
+            "F⁽ᵏ⁾(a) = f⁽ᵏ⁾(a) − k!·aₖ. Setting it to 0 gives **aₖ = f⁽ᵏ⁾(a)/k!** for k = 0, …, n − 1.",
+            "Choose aₙ so that F(b) = 0: aₙ = (1/(b − a)ⁿ)·(f(b) − Σ_{k=0}^{n−1} f⁽ᵏ⁾(a)/k!·(b − a)ᵏ).",
+            "Now F satisfies Proposition P, so F⁽ⁿ⁾(c) = f⁽ⁿ⁾(c) − n!·aₙ = 0.",
+            "Substitute aₙ and rearrange: f(b) = Σ_{k=0}^{n−1} f⁽ᵏ⁾(a)/k!·(b − a)ᵏ + f⁽ⁿ⁾(c)/n!·(b − a)ⁿ. That is Taylor's theorem."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "color": "blue",
+          "text": "The coefficients f⁽ᵏ⁾(a)/k! are forced: they are the only ones that make the polynomial match f and its first n − 1 derivatives at a."
+        },
+        {
+          "type": "note",
+          "label": "Video, only if stuck",
+          "color": "blue",
+          "text": "[Lagrange remainder and Taylor's theorem](https://www.youtube.com/watch?v=yCR1-FL34sw) (closest; no video follows sir's Proposition P proof exactly, so the slides come first). Picked by title as closest to the slides; not watched."
+        }
+      ]
+    },
+    {
+      "title": "Topic 4: Taylor series in two variables (slides 11-13)",
+      "lead": "Walk along the straight line from P(a, b) to S(a + h, b + k) and use the one-variable theorem.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Parametrise PS: x = a + th, y = b + tk, t ∈ [0, 1]. Let F(t) = f(a + th, b + tk).",
+            "Chain rule: F′(t) = f_{x}·h + f_{y}·k.",
+            "Again: F″(t) = h²f_{xx} + 2hk·f_{xy} + k²f_{yy}.",
+            "One-variable Taylor with n = 2: F(1) = F(0) + F′(0) + ½F″(c), c ∈ (0, 1).",
+            "Back in x, y: f(a + h, b + k) = f(a, b) + h·f_{x} + k·f_{y} + ½(h²f_{xx} + 2hk·f_{xy} + k²f_{yy}) at (a + ch, b + ck)."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Vector form:   f(x₀ + h) ≈ f(x₀) + ∇f(x₀)ᵀh + ½ hᵀH(x₀)h"
+        },
+        {
+          "type": "p",
+          "text": "Drop the last term and you get the **linearization** (the tangent plane). Keep it and you get the quadratic approximation; at a critical point ∇f = 0, so only the Hessian term is left."
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "color": "green",
+          "text": "★ [Sir P22: second-order Taylor in two variables](#/sem1/aiml-zc416/ch08/worked/4) · ★ [L7 set A2: eˣ sin y about (0, 0)](#/sem1/aiml-zc416/ch08/worked/6) · [Companion: linearize eˣ cos y](#/sem1/aiml-zc416/ch08/worked/12) · [Companion: linearize √(x² + 9)](#/sem1/aiml-zc416/ch08/worked/11) · [2023 Q3(B)(iv): degree-1 Taylor of a log-loss](#/sem1/aiml-zc416/p-es-reg-2023/worked/3)"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "Inside the ½ the cross term is 2hk·f_{xy}, so after the ½ it is hk·f_{xy}. Forgetting the 2 is the usual slip; ½hᵀHh with f_{xy} in both off-diagonal places gets it right automatically."
+        },
+        {
+          "type": "note",
+          "label": "Video, only if stuck",
+          "color": "blue",
+          "text": "[Vector form of the multivariable quadratic approximation](https://www.youtube.com/watch?v=ClFrIg0PpnM) · [worked example](https://www.youtube.com/watch?v=fW3snxnCPEY). Picked by title as closest to the slides; not watched."
+        }
+      ]
+    },
+    {
+      "title": "Topic 5: Why the Hessian decides: min, max or saddle (slides 13-15)",
+      "lead": "At a critical point the change in f is ½Q, so the sign of Q decides everything.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "f(a + h, b + k) − f(a, b) = ½Q,   Q = h²f_{xx} + 2hk·f_{xy} + k²f_{yy}"
+        },
+        {
+          "type": "h",
+          "text": "Slide 14: complete the square"
+        },
+        {
+          "type": "formula",
+          "text": "f_{xx}·Q = (h·f_{xx} + k·f_{xy})² + (f_{xx}f_{yy} − f_{xy}²)·k²"
+        },
+        {
+          "type": "p",
+          "text": "If D = f_{xx}f_{yy} − f_{xy}² > 0, the right side is positive, so Q has the sign of f_{xx} for every small (h, k). If D < 0, choosing k = 0 or h·f_{xx} + k·f_{xy} = 0 gives opposite signs."
+        },
+        {
+          "type": "table",
+          "head": [
+            "At (a, b) with ∇f = 0",
+            "Q",
+            "Conclusion (slide 15)"
+          ],
+          "rows": [
+            [
+              "f_{xx} > 0 and D > 0",
+              "> 0 for all small (h, k)",
+              "**local minimum**"
+            ],
+            [
+              "f_{xx} < 0 and D > 0",
+              "< 0 for all small (h, k)",
+              "**local maximum**"
+            ],
+            [
+              "D < 0",
+              "both signs",
+              "**saddle point**"
+            ],
+            [
+              "D = 0",
+              "—",
+              "test fails: another test is needed (see L7 B3)"
+            ]
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Level curves: f = x² − y² has a saddle at (0, 0)",
+            "height": 250,
+            "equal": true,
+            "xlim": [
+              -2.2,
+              2.2
+            ],
+            "ylim": [
+              -2.2,
+              2.2
+            ],
+            "xlabel": "x",
+            "ylabel": "y",
+            "caption": "f_{xx} = 2, f_{yy} = −2, f_{xy} = 0 ⇒ D = −4 < 0. Pink curves f = +1 (f rises along x), green curves f = −1 (f falls along y): both signs near the origin, so a saddle.",
+            "series": [
+              {
+                "fx": "sqrt(x*x+1)",
+                "domain": [
+                  -2.2,
+                  2.2
+                ],
+                "kind": "line",
+                "color": "green",
+                "width": 1.8
+              },
+              {
+                "fx": "-sqrt(x*x+1)",
+                "domain": [
+                  -2.2,
+                  2.2
+                ],
+                "kind": "line",
+                "color": "green",
+                "width": 1.8
+              },
+              {
+                "px": "cosh(t/3.2-0.98)",
+                "py": "sinh(t/3.2-0.98)",
+                "kind": "line",
+                "color": "pink",
+                "width": 1.8,
+                "n": 120
+              },
+              {
+                "px": "-cosh(t/3.2-0.98)",
+                "py": "sinh(t/3.2-0.98)",
+                "kind": "line",
+                "color": "pink",
+                "width": 1.8,
+                "n": 120
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "kind": "dots",
+                "color": "orange",
+                "radius": 6
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "kind": "text",
+                "text": "saddle",
+                "color": "orange",
+                "dx": 8,
+                "dy": 14
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "color": "green",
+          "text": "★ [Sir P19: four stationary points](#/sem1/aiml-zc416/ch08/worked/1) · ★ [Sir P20: cubic surface](#/sem1/aiml-zc416/ch08/worked/2) · ★ [L7 set B1: x³ − 3xy + 3y²](#/sem1/aiml-zc416/ch08/worked/8) · [L7 set B3: when the test fails](#/sem1/aiml-zc416/ch08/worked/9) · [★ 2024 makeup Q2 (10 M)](#/sem1/aiml-zc416/p-es-mkp-2024/worked/2) · [L9 set P1](#/sem1/aiml-zc416/ch09/f-gd/10) · [L9 set P5](#/sem1/aiml-zc416/ch09/f-gd/14)"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "Check D first. \"f_{xx} > 0 ⇒ minimum\" is wrong without D > 0: f = x² − 3y² has f_{xx} = 2 > 0 but D = −12 < 0, a saddle."
+        },
+        {
+          "type": "note",
+          "label": "Video, only if stuck",
+          "color": "blue",
+          "text": "[Second partial derivative test intuition](https://www.youtube.com/watch?v=sJo7D74PAak) · [example part 1](https://www.youtube.com/watch?v=shWXeUn5BHk) · [part 2](https://www.youtube.com/watch?v=TqslX-bUTD8). Picked by title as closest to the slides; not watched."
+        }
+      ]
+    },
+    {
+      "title": "Topic 6: The Hessian matrix, Sylvester's criterion and eigenvalues (slides 16-18)",
+      "lead": "Min or max at a critical point = is the Hessian positive or negative definite?",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "H = [[f_{xx}, f_{xy}], [f_{xy}, f_{yy}]] = ∇²f   (symmetric, since f_{xy} = f_{yx})"
+        },
+        {
+          "type": "table",
+          "head": [
+            "H is",
+            "Sylvester (leading minors)",
+            "Eigenvalues",
+            "Point"
+          ],
+          "rows": [
+            [
+              "positive definite",
+              "D₁ > 0, D₂ > 0, D₃ > 0, …",
+              "all > 0",
+              "local minimum"
+            ],
+            [
+              "negative definite",
+              "D₁ < 0, D₂ > 0, D₃ < 0, … (sign of (−1)ᵐ)",
+              "all < 0",
+              "local maximum"
+            ],
+            [
+              "indefinite",
+              "neither pattern (e.g. D₂ < 0 in 2-D)",
+              "mixed signs",
+              "saddle"
+            ],
+            [
+              "semidefinite",
+              "a minor is 0",
+              "some = 0",
+              "test fails"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Slide 17:** Sylvester's criterion: every upper-left m × m determinant > 0 ⇔ positive definite. In 2-D: f_{xx} > 0 and f_{xx}f_{yy} − f_{xy}² > 0, the minimum case of slide 15.",
+            "**Slide 18:** for a maximum the minors alternate: negative for odd m, positive for even m.",
+            "Symmetric H ⇒ real eigenvalues; positive definite ⇔ all eigenvalues positive (the linear-algebra part of the course).",
+            "If H is positive definite **everywhere**, f is convex and the critical point is the global minimum (Lecture 11)."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "color": "green",
+          "text": "★ [L7 set B2: positive definite two ways](#/sem1/aiml-zc416/ch08/worked/10) · ★ [Sir P21: local vs global minimum](#/sem1/aiml-zc416/ch08/worked/3) · [★ Previous batch Q9: quadratic form, extremum and its type](#/sem1/aiml-zc416/p-es-prev-2023/worked/8) · [Practice Paper Q4(c): Hessian test on a loss](#/sem1/aiml-zc416/p-pp/worked/4) · [2022 makeup Q1(a): quartic](#/sem1/aiml-zc416/ch09/f-gd/24)"
+        },
+        {
+          "type": "trap",
+          "label": "Remember",
+          "text": "det H > 0 alone is not enough: [[−1, 0], [0, −1]] has det 1 > 0 and is a maximum. Always state D₁ too."
+        },
+        {
+          "type": "note",
+          "label": "Video, only if stuck",
+          "color": "blue",
+          "text": "[Khan · The Hessian matrix](https://www.youtube.com/watch?v=LbBcuZukCAw) · [Second derivative test with leading minors (3 variables)](https://www.youtube.com/watch?v=ahWMaayl17M). Picked by title as closest to the slides; not watched."
+        }
+      ]
+    },
+    {
+      "title": "Topic 7: Linearization and backpropagation (Lecture 8 Companion)",
+      "lead": "Sir's companion for this lecture: the gradient used twice, to approximate and to train.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "Linearization:  L(x) = f(x₀) + ∇f(x₀)ᵀ(x − x₀)   (degree-1 Taylor, the tangent line / plane)"
+        },
+        {
+          "type": "h",
+          "text": "Backpropagation = chain rule on a computation graph"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Forward pass:** break f into simple nodes (a = x², b = eᵃ, c = a + b, …) and compute each value.",
+            "**Backward pass:** start with f̄ = 1. For each node, ū = Σ over its children v of v̄·∂v/∂u.",
+            "A node that feeds two children **adds** both contributions.",
+            "Neural network: aᵢ = σ(Wᵢaᵢ₋₁ + bᵢ) is the same graph; backprop gives ∂L/∂Wᵢ and ∂L/∂bᵢ for gradient descent."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Shapes in the chain rule"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Derivative",
+            "Shape"
+          ],
+          "rows": [
+            [
+              "scalar by scalar",
+              "1 × 1"
+            ],
+            [
+              "scalar by vector x ∈ ℝᴰ",
+              "1 × D (row)"
+            ],
+            [
+              "vector f ∈ ℝᴱ by vector x ∈ ℝᴰ",
+              "E × D (Jacobian)"
+            ],
+            [
+              "element-wise σ(z)",
+              "diag(σ′(z))"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Solve",
+          "color": "green",
+          "text": "★ [linearize √(x² + 9)](#/sem1/aiml-zc416/ch08/worked/11) · ★ [linearize eˣ cos y](#/sem1/aiml-zc416/ch08/worked/12) · ★ [forward and backward pass at x = 2](#/sem1/aiml-zc416/ch08/worked/13) · [Problem 1: two-path total derivative](#/sem1/aiml-zc416/ch08/worked/14) · [Problem 2a](#/sem1/aiml-zc416/ch08/worked/15) · [Problem 2b](#/sem1/aiml-zc416/ch08/worked/16) · then [Lecture 7 backprop problems](#/sem1/aiml-zc416/ch07/lesson) and [Sep 2024 Q4: computation graph (10 M)](#/sem1/aiml-zc416/p-es-reg-2024/worked/4)"
+        },
+        {
+          "type": "trap",
+          "label": "Watch out",
+          "text": "The companion's printed numbers for the x = 2 example (cos c ≈ 0.83, df/dx ≈ −2.224) are off; the correct values in radians are cos c = −0.4606 and df/dx = −182.87. The method is right."
+        },
+        {
+          "type": "note",
+          "label": "Video, only if stuck",
+          "color": "blue",
+          "text": "[3Blue1Brown · Backpropagation calculus](https://www.youtube.com/watch?v=tIeHLnjs5U8) · [What is backpropagation really doing?](https://www.youtube.com/watch?v=Ilg3gGewQ5U). Picked by title as closest to the slides; not watched."
         }
       ]
     }
@@ -56,27 +949,55 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "Solving ∇f = 0 and the second-derivative (Hessian determinant) test."
+          "text": "Solving ∇f = 0, then the second-derivative (Hessian) test at each point."
         },
         {
           "label": "Plan",
-          "text": "Set both partials to zero and solve them together; then fill a table with f_xx, f_yy, f_xy, D and the verdict at each point."
+          "text": "Partials → set to 0 → list the points → second partials → D at each point → verdict and f."
         },
         {
-          "label": "STEP 1 · (a) Stationary points",
-          "text": "∇f = (3x² − 12, 3y² − 3) = 0 ⇒ x² = 4, y² = 1 ⇒ x = ±2, y = ±1: **four points (±2, ±1)**"
+          "label": "STEP 1 · (a) Partial derivatives",
+          "text": "f_{x} = 3x² − 12\nf_{y} = 3y² − 3\n∇f = (3x² − 12, 3y² − 3)"
         },
         {
-          "label": "STEP 2 · (b) Hessian",
-          "text": "H = [[6x, 0], [0, 6y]]"
+          "label": "STEP 2 · (a) Set ∇f = 0",
+          "text": "3x² − 12 = 0 ⇒ x² = 4 ⇒ x = 2 or x = −2\n3y² − 3 = 0 ⇒ y² = 1 ⇒ y = 1 or y = −1"
         },
         {
-          "label": "STEP 3 · (c) Classify",
-          "text": "| point | f_xx | f_yy | f_xy | D | type | f |\n| (−2, −1) | −12 | −6 | 0 | 72 | **local max** | 18 |\n| (−2, 1) | −12 | 6 | 0 | −72 | **saddle** | 14 |\n| (2, −1) | 12 | −6 | 0 | −72 | **saddle** | −14 |\n| (2, 1) | 12 | 6 | 0 | 72 | **local min** | −18 |"
+          "label": "STEP 3 · (a) Stationary points",
+          "text": "Every x with every y: **(2, 1), (2, −1), (−2, 1), (−2, −1)**"
+        },
+        {
+          "label": "STEP 4 · (b) Second partials and Hessian",
+          "text": "f_{xx} = 6x\nf_{yy} = 6y\nf_{xy} = 0\n**H = [[6x, 0], [0, 6y]]**"
+        },
+        {
+          "label": "STEP 5 · (c) D formula",
+          "text": "D = f_{xx}f_{yy} − f_{xy}² = (6x)(6y) − 0 = 36xy"
+        },
+        {
+          "label": "STEP 6 · (c) Point (2, 1)",
+          "text": "f_{xx} = 12, D = 36(2)(1) = 72 > 0, f_{xx} > 0 ⇒ **local minimum**\nf = 8 − 24 + 1 − 3 = **−18**"
+        },
+        {
+          "label": "STEP 7 · (c) Point (2, −1)",
+          "text": "D = 36(2)(−1) = −72 < 0 ⇒ **saddle**\nf = 8 − 24 − 1 + 3 = **−14**"
+        },
+        {
+          "label": "STEP 8 · (c) Point (−2, 1)",
+          "text": "D = 36(−2)(1) = −72 < 0 ⇒ **saddle**\nf = −8 + 24 + 1 − 3 = **14**"
+        },
+        {
+          "label": "STEP 9 · (c) Point (−2, −1)",
+          "text": "f_{xx} = −12, D = 36(−2)(−1) = 72 > 0, f_{xx} < 0 ⇒ **local maximum**\nf = −8 + 24 − 1 + 3 = **18**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "| point | f_{xx} | D | type | f |\n| (2, 1) | 12 | 72 | **local min** | −18 |\n| (2, −1) | 12 | −72 | **saddle** | −14 |\n| (−2, 1) | −12 | −72 | **saddle** | 14 |\n| (−2, −1) | −12 | 72 | **local max** | 18 |"
         },
         {
           "label": "Where marks are lost",
-          "text": "• Missing the sign combinations (±) of the stationary points.\n• Classifying with f_xx alone when D < 0."
+          "text": "• Missing the ± combinations: there are four points, not two.\n• Classifying with f_{xx} alone when D < 0."
         }
       ],
       "answer": "Points (±2, ±1); H = [[6x, 0], [0, 6y]]; (−2, −1) max 18, (−2, 1) saddle 14, (2, −1) saddle −14, (2, 1) min −18.",
@@ -98,27 +1019,51 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "Solving a coupled ∇f = 0 and the Hessian test."
+          "text": "Solving a coupled ∇f = 0 (both equations contain x and y), then the Hessian test."
         },
         {
           "label": "Plan",
-          "text": "Solve one equation for y, substitute into the other, then classify with D = f_xx f_yy − f_xy²."
+          "text": "Solve one equation for y, substitute into the other, factor, then classify with D."
         },
         {
-          "label": "STEP 1 · (a) Stationary points",
-          "text": "f_x = 3x² − 3y = 0 ⇒ y = x²\nf_y = 3y² − 3x = 0 ⇒ x = y² = x⁴ ⇒ x(x³ − 1) = 0 ⇒ x = 0 or x = 1\nPoints **(0, 0) and (1, 1)**"
+          "label": "STEP 1 · (a) Partial derivatives",
+          "text": "f_{x} = 3x² − 3y\nf_{y} = 3y² − 3x"
         },
         {
-          "label": "STEP 2 · (b) Hessian",
-          "text": "H = [[6x, −3], [−3, 6y]]"
+          "label": "STEP 2 · (a) First equation",
+          "text": "3x² − 3y = 0 ⇒ **y = x²**"
         },
         {
-          "label": "STEP 3 · (c) Classify",
-          "text": "| point | f_xx | f_yy | f_xy | D | type | f |\n| (0, 0) | 0 | 0 | −3 | −9 | **saddle** | 0 |\n| (1, 1) | 6 | 6 | −3 | 27 | **local min** | −1 |"
+          "label": "STEP 3 · (a) Substitute into the second",
+          "text": "3(x²)² − 3x = 0\n3x⁴ − 3x = 0\n3x(x³ − 1) = 0 ⇒ x = 0 or x³ = 1 ⇒ x = 1"
+        },
+        {
+          "label": "STEP 4 · (a) Points",
+          "text": "x = 0 ⇒ y = 0² = 0;   x = 1 ⇒ y = 1² = 1\n**(0, 0) and (1, 1)**"
+        },
+        {
+          "label": "STEP 5 · (b) Second partials and Hessian",
+          "text": "f_{xx} = 6x\nf_{yy} = 6y\nf_{xy} = −3\n**H = [[6x, −3], [−3, 6y]]**"
+        },
+        {
+          "label": "STEP 6 · (c) D formula",
+          "text": "D = (6x)(6y) − (−3)² = 36xy − 9"
+        },
+        {
+          "label": "STEP 7 · (c) Point (0, 0)",
+          "text": "D = 0 − 9 = −9 < 0 ⇒ **saddle**\nf = 0 + 0 − 0 = **0**"
+        },
+        {
+          "label": "STEP 8 · (c) Point (1, 1)",
+          "text": "D = 36 − 9 = 27 > 0, f_{xx} = 6 > 0 ⇒ **local minimum**\nf = 1 + 1 − 3 = **−1**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(0, 0): saddle, f = 0. (1, 1): local min, f = −1. H = [[6x, −3], [−3, 6y]]."
         },
         {
           "label": "Where marks are lost",
-          "text": "• Losing the root x = 0 when dividing by x.\n• Classifying with f_xx alone when D < 0."
+          "text": "• Dividing 3x⁴ − 3x = 0 by x and losing x = 0.\n• Writing f_{xy}² as −9: (−3)² = +9, so D = 36xy − 9."
         }
       ],
       "answer": "Points (0, 0), (1, 1); H = [[6x, −3], [−3, 6y]]; (0, 0) saddle, f = 0; (1, 1) local min, f = −1.",
@@ -140,31 +1085,63 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "Factorising F′, the 1-D second-derivative test, and why gradient descent can stop at a local minimum."
+          "text": "Factorising F′, the 1-D second-derivative test, global vs local, and why GD can stop at a local minimum."
         },
         {
           "label": "Plan",
-          "text": "Factor 12x out of F′; evaluate F″ at each root; the sign of F′ near x₀ tells you the downhill direction."
+          "text": "Factor F′ = 0 → F″ at each root → compare the minima → one GD step from −2."
         },
         {
-          "label": "STEP 1 · (a) Critical points",
-          "text": "F′(x) = 12x³ − 12x² − 24x = 12x(x² − x − 2) = 12x(x − 2)(x + 1) = 0 ⇒ **x = −1, 0, 2**"
+          "label": "STEP 1 · (a) Derivative",
+          "text": "F′(x) = 12x³ − 12x² − 24x"
         },
         {
-          "label": "STEP 2 · (b) Classify",
-          "text": "F″(x) = 36x² − 24x − 24\n| x | F″ | type | F(x) |\n| −1 | 36 | **local min** | 0 |\n| 0 | −24 | **local max** | 5 |\n| 2 | 72 | **local min** | −27 |"
+          "label": "STEP 2 · (a) Factor",
+          "text": "F′(x) = 12x(x² − x − 2) = 12x(x − 2)(x + 1)"
         },
         {
-          "label": "STEP 3 · (c) Global minimum",
-          "text": "**x = 2, F = −27** (F → ∞ as |x| → ∞, so the lower of the two minima is global)."
+          "label": "STEP 3 · (a) Critical points",
+          "text": "F′ = 0 ⇒ **x = 0, x = 2, x = −1**"
         },
         {
-          "label": "STEP 4 · (d) One GD step",
-          "text": "F′(−2) = 12(−2)(−4)(−1) = −96\nx₁ = −2 − 0.01(−96) = **−1.04**\nIt moves right into the valley around x = −1 and is stopped by the hump at x = 0: it converges to the **local minimum x = −1 (F = 0)**, not the global one."
+          "label": "STEP 4 · (b) Second derivative",
+          "text": "F″(x) = 36x² − 24x − 24"
+        },
+        {
+          "label": "STEP 5 · (b) x = −1",
+          "text": "F″(−1) = 36 + 24 − 24 = 36 > 0 ⇒ **local min**\nF(−1) = 3 + 4 − 12 + 5 = **0**"
+        },
+        {
+          "label": "STEP 6 · (b) x = 0",
+          "text": "F″(0) = −24 < 0 ⇒ **local max**\nF(0) = **5**"
+        },
+        {
+          "label": "STEP 7 · (b) x = 2",
+          "text": "F″(2) = 144 − 48 − 24 = 72 > 0 ⇒ **local min**\nF(2) = 48 − 32 − 48 + 5 = **−27**"
+        },
+        {
+          "label": "STEP 8 · (c) Global minimum",
+          "text": "F → +∞ as x → ±∞ (leading term 3x⁴), so the global minimum is the lower local minimum:\n−27 < 0 ⇒ **x = 2, F = −27**"
+        },
+        {
+          "label": "STEP 9 · (d) Gradient at x₀ = −2",
+          "text": "F′(−2) = 12(−2)(−2 − 2)(−2 + 1) = 12(−2)(−4)(−1) = −96"
+        },
+        {
+          "label": "STEP 10 · (d) One GD step",
+          "text": "x₁ = x₀ − ηF′(x₀) = −2 − 0.01(−96) = −2 + 0.96 = **−1.04**"
+        },
+        {
+          "label": "STEP 11 · (d) Which minimum it heads to",
+          "text": "F′(−2) = −96 < 0, so GD moves x to the **right**: −2 → −1.04.\nThe nearest minimum on that side is x = −1, and x₁ = −1.04 is already next to it.\n**GD heads to the local minimum x = −1 (F = 0), not the global minimum x = 2** (the hump at x = 0 is in the way)."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "x = −1 min (0), x = 0 max (5), x = 2 min (−27); global min x = 2; x₁ = −1.04, GD ends at x = −1."
         },
         {
           "label": "Where marks are lost",
-          "text": "• Dropping the root x = 0 after factoring.\n• Adding ηF′ instead of subtracting it."
+          "text": "• Dropping x = 0 after taking out 12x.\n• Adding ηF′ instead of subtracting: −2 − 0.01(−96) is +0.96."
         }
       ],
       "answer": "x = −1 (min, 0), 0 (max, 5), 2 (min, −27); global min at x = 2; x₁ = −1.04, GD ends at the local min x = −1.",
@@ -186,27 +1163,51 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "The matrix form f(x₀) + ∇fᵀh + ½hᵀHh and evaluating it."
+          "text": "Second-order Taylor in two variables: f(x₀) + ∇fᵀh + ½hᵀHh, and using it to estimate."
         },
         {
           "label": "Plan",
-          "text": "Get f, ∇f, H at the point (all numbers), then plug in h = (0.1, 0.1)."
+          "text": "Value, gradient and Hessian at (1, 0) (all numbers) → write T₂ → plug in h = (0.1, 0.1)."
         },
         {
-          "label": "STEP 1 · (a) Gradient and Hessian",
-          "text": "f_x = e^y, f_y = xe^y ⇒ **∇f(1, 0) = (1, 1)**\nf_xx = 0, f_xy = e^y, f_yy = xe^y ⇒ **H(1, 0) = [[0, 1], [1, 1]]**\nf(1, 0) = 1"
+          "label": "STEP 1 · Formula",
+          "text": "T₂(x₀ + h) = f(x₀) + f_{x}h₁ + f_{y}h₂ + ½(f_{xx}h₁² + 2f_{xy}h₁h₂ + f_{yy}h₂²)"
         },
         {
-          "label": "STEP 2 · (b) T₂",
-          "text": "T₂ = 1 + [1 1][[h₁], [h₂]] + ½[h₁ h₂][[0, 1], [1, 1]][[h₁], [h₂]]\n= **1 + h₁ + h₂ + h₁h₂ + ½h₂²**\n(The cross term appears twice in hᵀHh: ½(2h₁h₂) = h₁h₂.)"
+          "label": "STEP 2 · (a) Value",
+          "text": "f(1, 0) = 1·e⁰ = 1"
         },
         {
-          "label": "STEP 3 · (c) Approximate f(1.1, 0.1)",
-          "text": "h = (0.1, 0.1): T₂ = 1 + 0.1 + 0.1 + 0.01 + 0.005 = **1.215**\nExact: 1.1e^{0.1} = 1.21569 ⇒ error ≈ **0.00069**"
+          "label": "STEP 3 · (a) First partials",
+          "text": "f_{x} = e^{y} ⇒ f_{x}(1, 0) = 1\nf_{y} = xe^{y} ⇒ f_{y}(1, 0) = 1\n**∇f(1, 0) = (1, 1)**"
+        },
+        {
+          "label": "STEP 4 · (a) Second partials",
+          "text": "f_{xx} = 0 ⇒ 0\nf_{xy} = e^{y} ⇒ 1\nf_{yy} = xe^{y} ⇒ 1\n**H(1, 0) = [[0, 1], [1, 1]]**"
+        },
+        {
+          "label": "STEP 5 · (b) Matrix form",
+          "text": "T₂ = 1 + [1, 1]·[[h₁], [h₂]] + ½·[h₁, h₂]·[[0, 1], [1, 1]]·[[h₁], [h₂]]"
+        },
+        {
+          "label": "STEP 6 · (b) Expand",
+          "text": "hᵀHh = 0·h₁² + 2·1·h₁h₂ + 1·h₂² = 2h₁h₂ + h₂²\nT₂ = 1 + h₁ + h₂ + ½(2h₁h₂ + h₂²)\n**T₂ = 1 + h₁ + h₂ + h₁h₂ + ½h₂²**"
+        },
+        {
+          "label": "STEP 7 · (c) Plug in h = (0.1, 0.1)",
+          "text": "T₂ = 1 + 0.1 + 0.1 + (0.1)(0.1) + ½(0.1)²\n= 1 + 0.1 + 0.1 + 0.01 + 0.005 = **1.215**"
+        },
+        {
+          "label": "STEP 8 · (c) Error",
+          "text": "Exact: f(1.1, 0.1) = 1.1·e^{0.1} = 1.1 × 1.105171 = 1.215688\nError = 1.215688 − 1.215 ≈ **0.00069**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "∇f = (1, 1), H = [[0, 1], [1, 1]]; T₂ = 1 + h₁ + h₂ + h₁h₂ + ½h₂²; estimate 1.215, error ≈ 0.00069."
         },
         {
           "label": "Where marks are lost",
-          "text": "• Forgetting the ½ in front of the quadratic term.\n• Counting the cross term once instead of twice (2f_xy h₁h₂)."
+          "text": "• Forgetting the ½ in front of hᵀHh.\n• Counting the cross term once: it is 2f_{xy}h₁h₂ inside the bracket."
         }
       ],
       "answer": "∇f = (1, 1), H = [[0, 1], [1, 1]]; T₂ = 1 + h₁ + h₂ + h₁h₂ + ½h₂²; 1.215, error ≈ 0.00069.",
@@ -227,16 +1228,44 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · Derivatives",
-          "text": "f = ln x, f′ = x⁻¹, f″ = −x⁻², f‴ = 2x⁻³, f⁽⁴⁾ = −6x⁻⁴\nAt 1: f = 0, f′ = 1, f″ = −1, f‴ = 2, f⁽⁴⁾ = −6"
+          "label": "What is tested",
+          "text": "Building a Taylor polynomial in one variable from derivatives at a point."
         },
         {
-          "label": "STEP 2 · Assemble",
-          "text": "P₄ = f(1) + f′(1)(x − 1) + f″(1)/2!·(x − 1)² + f‴(1)/3!·(x − 1)³ + f⁽⁴⁾(1)/4!·(x − 1)⁴\n**P₄(x) = (x − 1) − ½(x − 1)² + ⅓(x − 1)³ − ¼(x − 1)⁴**"
+          "label": "Plan",
+          "text": "Formula → derivatives → put x = 1 → divide by k! → substitute."
         },
         {
-          "label": "Quicker",
-          "text": "u = x − 1: ln(1 + u) = u − u²/2 + u³/3 − u⁴/4 + …: truncate at degree 4."
+          "label": "STEP 1 · The general Taylor series about a",
+          "text": "f(x) = f(a) + f′(a)(x − a) + f″(a)/2!·(x − a)² + f‴(a)/3!·(x − a)³ + f⁽⁴⁾(a)/4!·(x − a)⁴ + …\nFourth order: stop after the (x − a)⁴ term. Here a = 1."
+        },
+        {
+          "label": "STEP 2 · Derivatives",
+          "text": "f(x) = ln x\nf′(x) = 1/x = x⁻¹\nf″(x) = −x⁻²\nf‴(x) = 2x⁻³\nf⁽⁴⁾(x) = −6x⁻⁴"
+        },
+        {
+          "label": "STEP 3 · Put x = 1 into f and its derivatives (1 is the point a)",
+          "text": "f(1) = ln 1 = 0\nf′(1) = 1\nf″(1) = −1\nf‴(1) = 2\nf⁽⁴⁾(1) = −6"
+        },
+        {
+          "label": "STEP 4 · Coefficients f⁽ᵏ⁾(1)/k!",
+          "text": "k = 0: 0/1 = 0\nk = 1: 1/1 = 1\nk = 2: −1/2! = −1/2\nk = 3: 2/3! = 2/6 = 1/3\nk = 4: −6/4! = −6/24 = −1/4"
+        },
+        {
+          "label": "STEP 5 · Substitute",
+          "text": "P₄(x) = 0 + 1·(x − 1) + (−1/2)(x − 1)² + (1/3)(x − 1)³ + (−1/4)(x − 1)⁴\n**P₄(x) = (x − 1) − ½(x − 1)² + ⅓(x − 1)³ − ¼(x − 1)⁴**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* with u = x − 1, ln(1 + u) = u − u²/2 + u³/3 − u⁴/4 + …, the same terms."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "Values at 1: 0, 1, −1, 2, −6.  P₄(x) = (x − 1) − ½(x − 1)² + ⅓(x − 1)³ − ¼(x − 1)⁴."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the k! (f‴(1) = 2 gives 2/6 = ⅓, not 2).\n• Sign slips in the derivatives: −x⁻², then +2x⁻³, then −6x⁻⁴."
         }
       ],
       "answer": "P₄(x) = (x − 1) − ½(x − 1)² + ⅓(x − 1)³ − ¼(x − 1)⁴.",
@@ -253,24 +1282,66 @@
         {
           "type": "p",
           "text": "Let f(x, y) = eˣ sin y.\n(a) Compute ∇f and the Hessian H at (0, 0).\n(b) Write the second-order Taylor polynomial Q(x, y) of f about (0, 0).\n(c) Use Q to approximate f(0.1, 0.2), compare with the exact value, and comment on the error.\n\n(Saurabh sir's `Practice_Problems_Lecture7.pdf`)"
+        },
+        {
+          "type": "note",
+          "label": "Calculator: radians",
+          "color": "red",
+          "text": "sin 0.2 here is in **radians** (= 0.198669). In degree mode the calculator gives 0.00349, which is sin 0.2°. Casio fx-82MS: press **MODE** twice until `Deg Rad Gra` shows, then **2** (Rad); an **R** appears at the top. Check: sin 0.2 = 0.198669. Back to degrees: MODE, MODE, **1** (a **D** appears)."
         }
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "f_x = eˣ sin y, f_y = eˣ cos y, f_xx = eˣ sin y, f_xy = eˣ cos y, f_yy = −eˣ sin y\nAt (0, 0): **∇f = (0, 1)**, **H = [[0, 1], [1, 0]]**, f = 0"
+          "label": "What is tested",
+          "text": "Second-order Taylor in two variables about (0, 0), and the size of the error."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "Q = f + ∇fᵀh + ½hᵀHh = 0 + y + ½(2xy) = **y + xy**"
+          "label": "Plan",
+          "text": "Value, gradient, Hessian at (0, 0) → Q(x, y) with h = (x, y) → plug in (0.1, 0.2)."
         },
         {
-          "label": "STEP 3 · (c)",
-          "text": "Q(0.1, 0.2) = 0.2 + 0.02 = **0.22**; exact e^{0.1} sin 0.2 = 1.10517 × 0.19867 = **0.21956** ⇒ error ≈ +4.4 × 10⁻⁴. The first neglected term is third order, so the error is ≈ 0 at the origin and grows like the cube of the distance."
+          "label": "STEP 1 · Formula",
+          "text": "Q(x, y) = f + f_{x}x + f_{y}y + ½(f_{xx}x² + 2f_{xy}xy + f_{yy}y²), all at (0, 0)"
         },
         {
-          "label": "Quicker",
-          "text": "(1 + x + …)(y − y³/6 + …) = y + xy + (degree ≥ 3)."
+          "label": "STEP 2 · (a) Value",
+          "text": "f(0, 0) = e⁰ sin 0 = 0"
+        },
+        {
+          "label": "STEP 3 · (a) First partials",
+          "text": "f_{x} = eˣ sin y ⇒ 0\nf_{y} = eˣ cos y ⇒ 1\n**∇f(0, 0) = (0, 1)**"
+        },
+        {
+          "label": "STEP 4 · (a) Second partials",
+          "text": "f_{xx} = eˣ sin y ⇒ 0\nf_{xy} = eˣ cos y ⇒ 1\nf_{yy} = −eˣ sin y ⇒ 0\n**H(0, 0) = [[0, 1], [1, 0]]**"
+        },
+        {
+          "label": "STEP 5 · (b) Substitute",
+          "text": "Q = 0 + 0·x + 1·y + ½(0·x² + 2·1·xy + 0·y²)\n**Q(x, y) = y + xy**"
+        },
+        {
+          "label": "STEP 6 · (c) Estimate",
+          "text": "Q(0.1, 0.2) = 0.2 + (0.1)(0.2) = 0.2 + 0.02 = **0.22**"
+        },
+        {
+          "label": "STEP 7 · (c) Exact and error",
+          "text": "f(0.1, 0.2) = e^{0.1} sin 0.2   (calculator in RAD) = 1.105171 × 0.198669 = **0.219564**\nError = 0.22 − 0.219564 ≈ **4.4 × 10⁻⁴**"
+        },
+        {
+          "label": "STEP 8 · (c) Comment",
+          "text": "The terms left out are third order, so the error is tiny near (0, 0) and grows like (distance)³."
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* (1 + x + …)(y − y³/6 + …) = y + xy + terms of degree ≥ 3."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "∇f = (0, 1), H = [[0, 1], [1, 0]]; Q = y + xy; Q(0.1, 0.2) = 0.22 vs exact 0.21956."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• d/dy (cos y) = −sin y: f_{yy} = −eˣ sin y.\n• Writing ½xy instead of xy: ½·2f_{xy}xy = xy.\n• Calculator in degree mode: sin 0.2 comes out 0.00349 instead of 0.19867."
         }
       ],
       "answer": "∇f = (0, 1), H = [[0, 1], [1, 0]]; Q = y + xy; Q = 0.22 vs exact 0.21956.",
@@ -291,16 +1362,56 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "f(4) = 2, f′ = ½x^{−1/2} ⇒ f′(4) = ¼, f″ = −¼x^{−3/2} ⇒ f″(4) = −1/32\n**P₁ = 2 + ¼(x − 4)**, **P₂ = 2 + ¼(x − 4) − (1/64)(x − 4)²**"
+          "label": "What is tested",
+          "text": "First- and second-order Taylor in one variable, and using them to estimate a value."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "x − 4 = 0.2: P₁ = **2.05**; P₂ = 2.05 − 0.000625 = **2.049375** (true √4.2 = 2.04939…)"
+          "label": "Plan",
+          "text": "Formula → derivatives → values at a = 4 → coefficients → P₁, P₂ → put x = 4.2."
         },
         {
-          "label": "STEP 3 · (c)",
-          "text": "P₁ is the tangent line: it ignores the downward curvature (f″ < 0) and rides above the curve. P₂ adds the −(1/64)(x − 4)² curvature term and hugs √x much longer."
+          "label": "STEP 1 · Formula",
+          "text": "f(x) ≈ f(a) + f′(a)(x − a) + f″(a)/2!·(x − a)²,   a = 4"
+        },
+        {
+          "label": "STEP 2 · Derivatives",
+          "text": "f(x) = √x = x^{1/2}\nf′(x) = ½x^{−1/2} = 1/(2√x)\nf″(x) = −¼x^{−3/2} = −1/(4x√x)"
+        },
+        {
+          "label": "STEP 3 · Put x = 4 into f and its derivatives",
+          "text": "f(4) = √4 = 2\nf′(4) = 1/(2·2) = ¼\nf″(4) = −1/(4·4·2) = −1/32"
+        },
+        {
+          "label": "STEP 4 · (a) Coefficients",
+          "text": "f″(4)/2! = (−1/32)/2 = −1/64"
+        },
+        {
+          "label": "STEP 5 · (a) Polynomials",
+          "text": "**P₁(x) = 2 + ¼(x − 4)**\n**P₂(x) = 2 + ¼(x − 4) − (1/64)(x − 4)²**"
+        },
+        {
+          "label": "STEP 6 · (b) Which x? Then write the estimate with √",
+          "text": "\"Estimate √4.2\" means \"find f(4.2)\", because f(x) = √x. So **x = 4.2** (not √4.2: the polynomial already does the square root).\n\n√x ≈ √a + (x − a)/(2√a) − (x − a)²/(8a√a)\nPut a = 4, x = 4.2:\n√4.2 ≈ √4 + (4.2 − 4)/(2√4) − (4.2 − 4)²/(8·4·√4)"
+        },
+        {
+          "label": "STEP 7 · (b) Linear estimate (first two terms)",
+          "text": "√4.2 ≈ √4 + (4.2 − 4)/(2√4)\n= 2 + 0.2/(2·2)\n= 2 + 0.2/4\n= 2 + 0.05 = **2.05**"
+        },
+        {
+          "label": "STEP 8 · (b) Quadratic estimate (add the third term)",
+          "text": "√4.2 ≈ 2.05 − (0.2)²/(8·4·√4)\n= 2.05 − 0.04/(8·4·2)\n= 2.05 − 0.04/64\n= 2.05 − 0.000625 = **2.049375**"
+        },
+        {
+          "label": "STEP 9 · (c) Why the quadratic is better",
+          "text": "True √4.2 = 2.049390\nP₁ = 2.05: off by 0.00061\nP₂ = 2.049375: off by 0.000015 (about 40 times closer)\n\nWhy: P₁ uses only the slope at 4, so it treats √x as a straight line. But √x bends: its slope keeps getting smaller as x grows. A straight line does not bend, so it overshoots a little.\nP₂ adds the f″ term, which accounts for that bending, so it lands much closer."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "P₁ = 2 + (x − 4)/4, P₂ = P₁ − (x − 4)²/64; √4.2 ≈ 2.05 (linear), 2.049375 (quadratic), true 2.04939."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting to divide f″ by 2!.\n• Putting x = 4.2 into the derivatives: they are evaluated at a = 4.\n• Plugging x = √4.2 into P₁: that takes the root twice (gives 1.51, less than √4 = 2, impossible)."
         }
       ],
       "answer": "P₁ = 2 + (x − 4)/4, P₂ = P₁ − (x − 4)²/64; 2.05 and 2.049375 (true 2.04939).",
@@ -321,16 +1432,52 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "∇f = (3x² − 3y, −3x + 6y) = 0 ⇒ x = 2y ⇒ 12y² − 3y = 3y(4y − 1) = 0 ⇒ **(0, 0) and (½, ¼)**"
+          "label": "What is tested",
+          "text": "Critical points of a two-variable cubic and the Hessian test."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "H = [[6x, −3], [−3, 6]], D = 36x − 9\n(0, 0): D = −9 < 0 ⇒ **saddle**\n(½, ¼): D = 9 > 0, f_xx = 3 > 0 ⇒ **local minimum**"
+          "label": "Plan",
+          "text": "Partials → solve the simpler equation for x → substitute → classify with D → value at the minimum."
         },
         {
-          "label": "STEP 3 · (c)",
-          "text": "f(½, ¼) = 1/8 − 3/8 + 3/16 = **−1/16**"
+          "label": "STEP 1 · (a) Partial derivatives",
+          "text": "f_{x} = 3x² − 3y\nf_{y} = −3x + 6y"
+        },
+        {
+          "label": "STEP 2 · (a) Second equation",
+          "text": "−3x + 6y = 0 ⇒ **x = 2y**"
+        },
+        {
+          "label": "STEP 3 · (a) Substitute into the first",
+          "text": "3(2y)² − 3y = 0\n12y² − 3y = 0\n3y(4y − 1) = 0 ⇒ y = 0 or y = ¼"
+        },
+        {
+          "label": "STEP 4 · (a) Points",
+          "text": "y = 0 ⇒ x = 0;   y = ¼ ⇒ x = ½\n**(0, 0) and (½, ¼)**"
+        },
+        {
+          "label": "STEP 5 · (b) Hessian",
+          "text": "f_{xx} = 6x,  f_{xy} = −3,  f_{yy} = 6\n**H = [[6x, −3], [−3, 6]]**,   D = 36x − 9"
+        },
+        {
+          "label": "STEP 6 · (b) Point (0, 0)",
+          "text": "D = 0 − 9 = −9 < 0 ⇒ **saddle**"
+        },
+        {
+          "label": "STEP 7 · (b) Point (½, ¼)",
+          "text": "f_{xx} = 3 > 0, D = 18 − 9 = 9 > 0 ⇒ **local minimum**"
+        },
+        {
+          "label": "STEP 8 · (c) Minimum value",
+          "text": "f(½, ¼) = (½)³ − 3(½)(¼) + 3(¼)²\n= 1/8 − 3/8 + 3/16\n= 2/16 − 6/16 + 3/16 = **−1/16**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(0, 0) saddle; (½, ¼) local minimum, f = −1/16."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using the harder first equation to substitute: start from the linear one.\n• Common-denominator slips in f(½, ¼)."
         }
       ],
       "answer": "(0, 0) saddle; (½, ¼) local min with f = −1/16.",
@@ -351,21 +1498,551 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a)",
-          "text": "∇g = (4x³, 4y³) = 0 and H_g = diag(12x², 12y²) = 0 at the origin; likewise ∇h = (4x³, −4y³), H_h = diag(12x², −12y²) = 0 ⇒ D = 0: **inconclusive**."
+          "label": "What is tested",
+          "text": "What to do when D = 0: the Hessian test fails and you argue directly."
         },
         {
-          "label": "STEP 2 · (b)",
-          "text": "g ≥ 0 with equality only at 0 ⇒ **minimum**. h(t, 0) = t⁴ > 0 but h(0, t) = −t⁴ < 0 ⇒ **saddle**."
+          "label": "Plan",
+          "text": "Show ∇ = 0 and H = 0 at the origin, then look at the sign of the function nearby."
         },
         {
-          "label": "STEP 3 · (c)",
-          "text": "The Hessian sees only second-order behaviour; here the leading behaviour is **fourth order**."
+          "label": "STEP 1 · (a) g = x⁴ + y⁴: gradient",
+          "text": "∇g = (4x³, 4y³) ⇒ ∇g(0, 0) = (0, 0): critical point"
+        },
+        {
+          "label": "STEP 2 · (a) g: Hessian",
+          "text": "H_{g} = [[12x², 0], [0, 12y²]] ⇒ H_{g}(0, 0) = [[0, 0], [0, 0]] ⇒ D = 0"
+        },
+        {
+          "label": "STEP 3 · (a) h = x⁴ − y⁴: gradient",
+          "text": "∇h = (4x³, −4y³) ⇒ ∇h(0, 0) = (0, 0): critical point"
+        },
+        {
+          "label": "STEP 4 · (a) h: Hessian",
+          "text": "H_{h} = [[12x², 0], [0, −12y²]] ⇒ H_{h}(0, 0) = zero matrix ⇒ D = 0\nBoth: **test inconclusive**"
+        },
+        {
+          "label": "STEP 5 · (b) g directly",
+          "text": "g(x, y) = x⁴ + y⁴ ≥ 0 = g(0, 0), with equality only at (0, 0) ⇒ **minimum** (global)"
+        },
+        {
+          "label": "STEP 6 · (b) h directly",
+          "text": "Along the x-axis: h(t, 0) = t⁴ > 0\nAlong the y-axis: h(0, t) = −t⁴ < 0\nBoth signs near (0, 0) ⇒ **saddle**"
+        },
+        {
+          "label": "STEP 7 · (c) Why the Hessian cannot tell",
+          "text": "The Hessian only sees second-order terms; here every second-order term is 0 and the behaviour comes from the **fourth-order** terms."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "Both: ∇ = 0 and H = 0 at the origin (inconclusive). g: minimum. h: saddle. Reason: the shape is fourth order."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing \"D = 0 ⇒ saddle\": D = 0 decides nothing.\n• Not giving the two directions that show opposite signs for h."
         }
       ],
       "answer": "Both have zero Hessian at 0; g has a minimum, h a saddle; the difference is fourth-order.",
       "priority": "optional",
       "priorityWhy": "Sir's Lecture 7 set; theory edge case"
+    },
+    {
+      "title": "Extrema · Sourabh Lecture 7 B2: a positive-definite Hessian, two ways (D₁/D₂ and eigenvalues)",
+      "tags": [
+        "Sourabh sir"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A model is trained by minimising f(x, y) = 2x² + 2xy + 3y² − 4x − 2y.\n\n(a) Find the unique critical point.\n(b) Show in two ways, with the leading minors (Sylvester's criterion) and with the eigenvalues, that the Hessian is positive definite, and conclude the point is the global minimum.\n(c) State the minimum value.\n\n(Saurabh sir's `Practice_Problems_Lecture7.pdf`, Problem B2)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Setting ∇f = 0, building the Hessian, and showing it is positive definite **two ways**: leading minors D₁, D₂ and eigenvalues. Positive definite everywhere ⇒ strictly convex ⇒ the critical point is the global minimum."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. ∇f, set it to 0, solve the two equations.\n2. Hessian H (second derivatives).\n3. Way 1: D₁ and D₂.\n4. Way 2: eigenvalues from trace and determinant.\n5. Conclude: strictly convex ⇒ global minimum.\n6. f at the point."
+        },
+        {
+          "label": "Notation",
+          "text": "Saurabh sir's symbols are kept: (x, y) = the two variables, **H** = Hessian, **D₁** = top-left entry of H, **D₂** = det H, **λ** = an eigenvalue of H (here λ is **not** a Lagrange multiplier). \"H ≻ 0\" in his solution just means \"H is positive definite\"."
+        },
+        {
+          "label": "STEP 1 · (a) Gradient",
+          "text": "∂f/∂x = 4x + 2y − 4\n∂f/∂y = 2x + 6y − 2\n∇f = (4x + 2y − 4, 2x + 6y − 2)"
+        },
+        {
+          "label": "STEP 2 · (a) Set ∇f = 0 and solve",
+          "text": "4x + 2y = 4  ⇒  2x + y = 2   … (1)\n2x + 6y = 2  ⇒  x + 3y = 1   … (2)\nFrom (1): y = 2 − 2x\nInto (2): x + 3(2 − 2x) = 1\nx + 6 − 6x = 1\n−5x = −5  ⇒  **x = 1**\ny = 2 − 2(1) = **0**\nCritical point **(1, 0)**"
+        },
+        {
+          "label": "STEP 3 · (b) Hessian",
+          "text": "∂²f/∂x² = 4,  ∂²f/∂x∂y = 2,  ∂²f/∂y² = 6\nH = **[[4, 2], [2, 6]]**\nf is quadratic, so H is the same at every point."
+        },
+        {
+          "label": "STEP 4 · (b) Way 1: leading minors (D₁, D₂)",
+          "text": "D₁ = 4 > 0\nD₂ = det H = 4 × 6 − 2 × 2 = 24 − 4 = 20 > 0\nBoth positive ⇒ **H is positive definite**"
+        },
+        {
+          "label": "STEP 5 · (b) Way 2: eigenvalues",
+          "text": "For a 2 × 2 matrix: λ² − (trace)λ + det = 0\ntrace = 4 + 6 = 10,  det = 20\nλ² − 10λ + 20 = 0\nλ = {{ 10 ± {{sqrt: 100 − 80}} // 2 }} = {{ 10 ± {{sqrt: 20}} // 2 }} = 5 ± {{sqrt: 5}}\nλ₁ = 5 − 2.236 = **2.76**,  λ₂ = 5 + 2.236 = **7.24**\nBoth positive ⇒ **H is positive definite** (same answer as Way 1)"
+        },
+        {
+          "label": "STEP 6 · (b) Conclude",
+          "text": "H is positive definite at every point ⇒ f is **strictly convex** (a bowl).\nA strictly convex function has only one bottom, so the critical point (1, 0) is the **global minimum**."
+        },
+        {
+          "label": "STEP 7 · (c) Minimum value",
+          "text": "f(1, 0) = 2(1)² + 2(1)(0) + 3(0)² − 4(1) − 2(0)\n= 2 + 0 + 0 − 4 − 0\n= **−2**"
+        },
+        {
+          "label": "Optional · Saurabh sir's quicker check (complete the square)",
+          "text": "Shift to the critical point: x = 1 + u, y = v.\nf = −2 + 2u² + 2uv + 3v²\n2u² + 2uv + 3v² = 2(u + v/2)² + (5/2)v² ≥ 0, and = 0 only at u = v = 0\n⇒ f ≥ −2 everywhere, with −2 reached only at (1, 0).\nThis proves the minimum and its value in one go. Optional: the two ways above are what the question asks for."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) (1, 0). (b) H = [[4, 2], [2, 6]]; D₁ = 4 > 0, D₂ = 20 > 0; eigenvalues 5 ± √5 ≈ 2.76, 7.24, both > 0 ⇒ positive definite ⇒ strictly convex ⇒ global minimum. (c) f = −2."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Giving only one way when the question asks for two.\n• Checking only det H = 20 > 0 and skipping D₁ (a dome can also have det > 0).\n• Writing the off-diagonal as 1 instead of 2: d/dy of 2xy is 2x, so ∂²f/∂x∂y = 2.\n• Stopping at \"critical point\" without saying why it is the **global** minimum (strictly convex)."
+        }
+      ],
+      "answer": "(1, 0); H = [[4, 2], [2, 6]], D₁ = 4, D₂ = 20, eigenvalues 5 ± √5 (all > 0) ⇒ strictly convex, global minimum; f(1, 0) = −2.",
+      "marks": 5,
+      "priority": "optional"
+    },
+    {
+      "title": "Linearize · Sourabh Lecture 8 Companion Example 1: √(x² + 9) about x₀ = −4",
+      "tags": [
+        "Sourabh sir",
+        "L8 Companion §3.1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Find the linearization L(x) of f(x) = √(x² + 9) about x₀ = −4, and use it to estimate f(−3.9).\n\n(Saurabh sir's `lecture_8_Companion.pdf`, §3.1, Example 1)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "First-order Taylor: L(x) = f(x₀) + f′(x₀)(x − x₀), the tangent line."
+        },
+        {
+          "label": "Plan",
+          "text": "Value, derivative, derivative at the point, assemble."
+        },
+        {
+          "label": "STEP 1 · Value",
+          "text": "f(−4) = √(16 + 9) = √25 = **5**"
+        },
+        {
+          "label": "STEP 2 · Derivative",
+          "text": "f′(x) = (1 / (2√(x² + 9)))·2x = x / √(x² + 9)"
+        },
+        {
+          "label": "STEP 3 · At the point",
+          "text": "f′(−4) = −4 / 5"
+        },
+        {
+          "label": "STEP 4 · Assemble",
+          "text": "L(x) = 5 − (4/5)(x + 4)"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* L(−3.9) = 5 − 0.8(0.1) = 4.92; true f(−3.9) = √24.21 = 4.9204. Close, because −3.9 is near −4."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "L(x) = 5 − (4/5)(x + 4); f(−3.9) ≈ 4.92."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Writing (x − 4) instead of (x − (−4)) = (x + 4)."
+        }
+      ],
+      "answer": "L(x) = 5 − (4/5)(x + 4); estimate f(−3.9) ≈ 4.92 (true 4.9204).",
+      "priority": "must",
+      "priorityWhy": "Linearization is the degree-1 Taylor polynomial asked in 2023 Q3(B)(iv)"
+    },
+    {
+      "title": "Linearize · Sourabh Lecture 8 Companion Example 2: eˣ cos y about (0, 0)",
+      "tags": [
+        "Sourabh sir",
+        "L8 Companion §3.1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Find the linearization of f(x, y) = eˣ cos y about (0, 0).\n\n(Saurabh sir's `lecture_8_Companion.pdf`, §3.1, Example 2)"
+        },
+        {
+          "type": "note",
+          "label": "Calculator: radians",
+          "color": "red",
+          "text": "Here the angle is 0, so both modes give cos 0 = 1, sin 0 = 0; keep the calculator in **RAD** anyway for calculus. Casio fx-82MS: **MODE** twice → `Deg Rad Gra` → **2** (Rad); an **R** shows at the top. Back to degrees: MODE, MODE, **1**."
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "L(x) = f(x₀) + ∇f(x₀)ᵀ(x − x₀) in two variables: the tangent plane."
+        },
+        {
+          "label": "STEP 1 · Value",
+          "text": "f(0, 0) = e⁰ cos 0 = 1"
+        },
+        {
+          "label": "STEP 2 · Gradient",
+          "text": "∇f = [[eˣ cos y], [−eˣ sin y]]"
+        },
+        {
+          "label": "STEP 3 · At the point",
+          "text": "∇f(0, 0) = [[1], [0]]"
+        },
+        {
+          "label": "STEP 4 · Assemble",
+          "text": "L(x, y) = 1 + [1, 0]·[[x], [y]] = **1 + x**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* the second-order term from A2 is ½(x² − y²), so L = 1 + x is good only very near (0, 0)."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "L(x, y) = 1 + x."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Dropping the minus sign in ∂/∂y (cos y)′ = −sin y. Here it vanishes at y = 0, but not in general."
+        }
+      ],
+      "answer": "∇f(0, 0) = (1, 0), so L(x, y) = 1 + x.",
+      "priority": "must",
+      "priorityWhy": "Same expansion as sir's L7 set A2, first order only"
+    },
+    {
+      "title": "Backprop · Sourabh Lecture 8 Companion §2: forward and backward pass for √(x² + e^{x²}) + cos(x² + e^{x²}) at x = 2",
+      "tags": [
+        "Sourabh sir",
+        "L8 Companion §2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "f(x) = √(x² + exp(x²)) + cos(x² + exp(x²)). Break it into a computation graph a = x², b = exp(a), c = a + b, d = √c, e = cos c, f = d + e.\n(a) Do the forward pass at x = 2.\n(b) Do the backward pass to get df/dx at x = 2.\n\n(Saurabh sir's `lecture_8_Companion.pdf`, §2.1–2.2; angles in radians)"
+        },
+        {
+          "type": "note",
+          "label": "Calculator: radians",
+          "color": "red",
+          "text": "cos 58.598 and sin 58.598 here are in **radians**: cos = −0.4606, sin = 0.8876. In degree mode you get 0.5210 and 0.8535, and every later number is wrong. Casio fx-82MS: **MODE** twice → `Deg Rad Gra` → **2** (Rad); an **R** shows at the top. Back to degrees: MODE, MODE, **1**."
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Backpropagation = the chain rule on a computation graph; a node with two children adds both gradients."
+        },
+        {
+          "label": "Plan",
+          "text": "Forward: compute every node. Backward: start with f̄ = 1, multiply by local derivatives, add where a node feeds two others."
+        },
+        {
+          "label": "Notation",
+          "text": "ū = df/du (the gradient arriving at node u), as in sir's companion."
+        },
+        {
+          "label": "STEP 1 · (a) Forward",
+          "text": "a = 4\nb = e⁴ = 54.598\nc = a + b = 58.598\nd = √c = 7.6549\ne = cos c = −0.4606\nf = d + e = **7.1943**"
+        },
+        {
+          "label": "STEP 2 · (b) Output",
+          "text": "f̄ = 1; f = d + e ⇒ d̄ = 1, ē = 1"
+        },
+        {
+          "label": "STEP 3 · (b) Node c (two children)",
+          "text": "c̄ = d̄·(1/(2√c)) + ē·(−sin c)\n= 0.0653 − 0.8876 = **−0.8223**"
+        },
+        {
+          "label": "STEP 4 · (b) Node b",
+          "text": "c = a + b ⇒ b̄ = c̄·1 = −0.8223"
+        },
+        {
+          "label": "STEP 5 · (b) Node a (two children: b and c)",
+          "text": "ā = b̄·eᵃ + c̄·1 = −0.8223 × 54.598 + (−0.8223)\n= **−45.717**"
+        },
+        {
+          "label": "STEP 6 · (b) Input x",
+          "text": "x̄ = ā·2x = −45.717 × 4 = **−182.87**"
+        },
+        {
+          "label": "Optional check",
+          "text": "*Optional check:* a central difference [f(2 + 10⁻⁶) − f(2 − 10⁻⁶)] / (2·10⁻⁶) gives −182.87 too."
+        },
+        {
+          "label": "Note on the companion's numbers",
+          "text": "The companion prints cos c ≈ 0.83, c̄ ≈ −0.01 and df/dx ≈ −2.224. Those come from evaluating sin and cos of 58.6 incorrectly; in radians, cos(58.598) = −0.4606 and sin(58.598) = 0.8876. The method in the companion is right; the numbers here are the recomputed ones."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "f(2) = 7.1943; c̄ = −0.8223, ā = −45.717, df/dx = −182.87."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Forgetting that a feeds both b and c (and c feeds both d and e): their two gradient contributions must be added."
+        }
+      ],
+      "answer": "Forward: c = 58.598, f = 7.1943. Backward: c̄ = −0.8223, ā = −45.717, df/dx = −182.87.",
+      "priority": "must",
+      "priorityWhy": "Computation-graph backprop was a 10-mark question in Sep 2024 (Q4)"
+    },
+    {
+      "title": "Chain rule · Sourabh Lecture 8 Companion Problem 1: total derivative dg/dν with two paths",
+      "tags": [
+        "Sourabh sir",
+        "L8 Companion §4",
+        "MML book exercise"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Define g(z, ν) := log p(x, z) − log q(z, ν) and z := t(ε, ν) for differentiable p, q, t, with x ∈ ℝᴰ, z ∈ ℝᴱ, ν ∈ ℝᶠ, ε ∈ ℝᴳ. Using the chain rule, compute the total derivative dg/dν.\n\n(Saurabh sir's `lecture_8_Companion.pdf`, Practice Problem 1)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The multivariate chain rule when a variable reaches the output by a direct and an indirect path."
+        },
+        {
+          "label": "Plan",
+          "text": "dg/dν = ∂g/∂ν (direct) + (∂g/∂z)(∂z/∂ν) (through z)."
+        },
+        {
+          "label": "STEP 1 · Direct path",
+          "text": "Hold z fixed: ∂g/∂ν = −∂ log q(z, ν)/∂ν   (1 × F)"
+        },
+        {
+          "label": "STEP 2 · Through z: g to z",
+          "text": "∂g/∂z = ∂ log p(x, z)/∂z − ∂ log q(z, ν)/∂z   (1 × E)"
+        },
+        {
+          "label": "STEP 3 · Through z: z to ν",
+          "text": "∂z/∂ν = ∂t(ε, ν)/∂ν   (E × F)"
+        },
+        {
+          "label": "STEP 4 · Add the paths",
+          "text": "dg/dν = −∂ log q(z, ν)/∂ν + (∂ log p(x, z)/∂z − ∂ log q(z, ν)/∂z)·∂t(ε, ν)/∂ν"
+        },
+        {
+          "label": "STEP 5 · Dimension check",
+          "text": "(1 × F) + (1 × E)(E × F) = 1 × F ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "dg/dν = −∂log q/∂ν + (∂log p/∂z − ∂log q/∂z)·∂t/∂ν, a 1 × F row vector."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Keeping only one path. ν enters g both directly (inside q) and through z."
+        }
+      ],
+      "answer": "dg/dν = −∂log q(z, ν)/∂ν + [∂log p(x, z)/∂z − ∂log q(z, ν)/∂z]·∂t(ε, ν)/∂ν (1 × F).",
+      "priority": "optional",
+      "priorityWhy": "Chain-rule question with dimensions; 2025 Q3 asked a chain rule"
+    },
+    {
+      "title": "Chain rule · Sourabh Lecture 8 Companion Problem 2a: df/dx for f = log(1 + z), z = xᵀx",
+      "tags": [
+        "Sourabh sir",
+        "L8 Companion §4",
+        "MML book exercise"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Compute df/dx for f(z) = log(1 + z), z = xᵀx, x ∈ ℝᴰ. Give the dimension of every partial derivative.\n\n(Saurabh sir's `lecture_8_Companion.pdf`, Practice Problem 2a)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Chain rule x → z → f with shapes: scalar-by-vector derivatives are row vectors."
+        },
+        {
+          "label": "STEP 1 · df/dz",
+          "text": "df/dz = 1 / (1 + z)   (1 × 1)"
+        },
+        {
+          "label": "STEP 2 · ∂z/∂x",
+          "text": "z = Σᵢ xᵢ² ⇒ ∂z/∂xₖ = 2xₖ ⇒ ∂z/∂x = 2xᵀ   (1 × D)"
+        },
+        {
+          "label": "STEP 3 · Multiply",
+          "text": "df/dx = (1 / (1 + z))·2xᵀ = **2xᵀ / (1 + xᵀx)**   (1 × D)"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "df/dx = 2xᵀ/(1 + xᵀx), shapes (1 × 1)(1 × D) = 1 × D."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Writing the answer as a column 2x without saying the convention; the companion uses row gradients."
+        }
+      ],
+      "answer": "df/dx = 2xᵀ / (1 + xᵀx), a 1 × D row vector.",
+      "priority": "optional",
+      "priorityWhy": "Shapes-and-chain-rule drill"
+    },
+    {
+      "title": "Chain rule · Sourabh Lecture 8 Companion Problem 2b: the Jacobian of f = sin(Ax + b)",
+      "tags": [
+        "Sourabh sir",
+        "L8 Companion §4",
+        "MML book exercise"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Compute df/dx for f(z) = sin(z), z = Ax + b, A ∈ ℝ^{E×D}, x ∈ ℝᴰ, b ∈ ℝᴱ, with sin applied element-wise (f ∈ ℝᴱ). Give every dimension.\n\n(Saurabh sir's `lecture_8_Companion.pdf`, Practice Problem 2b)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Chain rule for Jacobians; an element-wise function gives a diagonal Jacobian."
+        },
+        {
+          "label": "STEP 1 · ∂f/∂z",
+          "text": "fᵢ = sin zᵢ depends only on zᵢ ⇒ ∂fᵢ/∂zⱼ = cos zᵢ if i = j, else 0\n∂f/∂z = diag(cos z)   (E × E)"
+        },
+        {
+          "label": "STEP 2 · ∂z/∂x",
+          "text": "z = Ax + b ⇒ ∂z/∂x = A   (E × D)"
+        },
+        {
+          "label": "STEP 3 · Multiply in order",
+          "text": "df/dx = diag(cos(Ax + b))·A   (E × E)(E × D) = **E × D**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "df/dx = diag(cos(Ax + b)) A, an E × D Jacobian."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Reversing the order (A·diag(…) does not even have matching sizes unless E = D)."
+        }
+      ],
+      "answer": "df/dx = diag(cos(Ax + b))·A (E × D).",
+      "priority": "optional",
+      "priorityWhy": "Shapes-and-chain-rule drill"
+    }
+  ],
+  "formulas": [
+    {
+      "group": "Formulas",
+      "name": "Gradient",
+      "formula": "∇f = (∂f/∂x, ∂f/∂y)"
+    },
+    {
+      "group": "Formulas",
+      "name": "Stationary (critical) point",
+      "formula": "∇f = 0"
+    },
+    {
+      "group": "Formulas",
+      "name": "Taylor, one variable",
+      "formula": "f(x) ≈ f(a) + f′(a)(x − a) + f″(a)(x − a)²/2! + f‴(a)(x − a)³/3! + …",
+      "note": "L7 A1, A3"
+    },
+    {
+      "group": "Formulas",
+      "name": "Taylor with remainder",
+      "formula": "f(b) = Σ_{k=0}^{n−1} f⁽ᵏ⁾(a)(b − a)ᵏ/k! + f⁽ⁿ⁾(c)(b − a)ⁿ/n!",
+      "note": "c between a and b (s. 3)"
+    },
+    {
+      "group": "Formulas",
+      "name": "Second-order Taylor",
+      "formula": "f(x₀ + h) ≈ f(x₀) + ∇f(x₀)ᵀh + ½hᵀH(x₀)h",
+      "note": "Cross term: ½·2f_{xy}h₁h₂ · Sir's P22"
+    },
+    {
+      "group": "Formulas",
+      "name": "Linearization (first order)",
+      "formula": "f(x₀ + h) ≈ f(x₀) + ∇f(x₀)ᵀh",
+      "note": "2023 Q3(B)(iv)"
+    },
+    {
+      "group": "Formulas",
+      "name": "Hessian (2 variables)",
+      "formula": "H = [[f_{xx}, f_{xy}], [f_{xy}, f_{yy}]]",
+      "note": "D = f_{xx}f_{yy} − f_{xy}²"
+    },
+    {
+      "group": "Classify a point",
+      "name": "Local minimum",
+      "formula": "1-D: F″(c) > 0    2-D: D > 0 and f_{xx} > 0",
+      "note": "H positive definite: all leading minors > 0, all eigenvalues > 0"
+    },
+    {
+      "group": "Classify a point",
+      "name": "Local maximum",
+      "formula": "1-D: F″(c) < 0    2-D: D > 0 and f_{xx} < 0",
+      "note": "H negative definite: minors alternate −, +, −, …; all eigenvalues < 0"
+    },
+    {
+      "group": "Classify a point",
+      "name": "Saddle point",
+      "formula": "2-D: D < 0",
+      "note": "eigenvalues of mixed sign"
+    },
+    {
+      "group": "Classify a point",
+      "name": "Test fails",
+      "formula": "F″(c) = 0  or  D = 0",
+      "note": "use another test (L7 B3)"
+    },
+    {
+      "group": "Classify a point",
+      "name": "Global, not just local",
+      "formula": "check the ends or ±∞, or H positive definite everywhere",
+      "note": "Sir's P21, L9 P1"
+    },
+    {
+      "group": "In papers",
+      "name": "Sep 2024 makeup Q2(A)",
+      "formula": "cubic: f′ = 0, then the sign of f″",
+      "note": "3 M (+3 zone of attraction) · [open](#/sem1/aiml-zc416/p-es-mkp-2024/worked/2)"
+    },
+    {
+      "group": "In papers",
+      "name": "Previous batch Q9",
+      "formula": "quadratic form: ∇f = 0, then Hessian definiteness",
+      "note": "5 M · [open](#/sem1/aiml-zc416/p-es-prev-2023/worked/8)"
+    },
+    {
+      "group": "In papers",
+      "name": "2022 makeup Q1(a)",
+      "formula": "quartic: f′ = 0, f″ sign, global minimum",
+      "note": "4 M · [open](#/sem1/aiml-zc416/ch09/f-gd/24)"
+    },
+    {
+      "group": "In papers",
+      "name": "Practice Paper Q4(a), (c)",
+      "formula": "H positive definite, then ∇J = 0",
+      "note": "2 + 1 M · [open](#/sem1/aiml-zc416/p-pp/worked/4)"
+    },
+    {
+      "group": "In papers",
+      "name": "2023 regular Q3(B)(iv)",
+      "formula": "degree-1 Taylor polynomial at (0, 0)",
+      "note": "1 M · [open](#/sem1/aiml-zc416/p-es-reg-2023/worked/3)"
     }
   ]
 }

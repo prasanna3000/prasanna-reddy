@@ -23,7 +23,7 @@
         {
           "type": "formula",
           "text": "AI  ⊃  Machine Learning  ⊃  Neural Networks  ⊃  Deep Learning",
-          "caption": "Data science overlaps all of them"
+          "caption": "📄 M1 slides 5–6 · Data science overlaps all of them"
         },
         {
           "type": "table",
@@ -167,7 +167,8 @@
         },
         {
           "type": "formula",
-          "text": "D = {X, t},   N = number of examples,   d = number of features (dimensions)"
+          "text": "D = {X, t},   N = number of examples,   d = number of features (dimensions)",
+          "caption": "📄 M1 slides 23–24"
         },
         {
           "type": "p",
@@ -255,11 +256,13 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "iterations per epoch = ⌈N_train / B⌉        total updates = iterations × epochs"
+          "text": "iterations per epoch = ⌈N_train / B⌉        total updates = iterations × epochs",
+          "caption": "📄 M4 slide 67 (iterations per epoch = N/B, rounded up)"
         },
         {
           "type": "formula",
-          "text": "parameters of a Dense layer = inputs × units + units"
+          "text": "parameters of a Dense layer = inputs × units + units",
+          "caption": "📄 M5 slide 21"
         },
         {
           "type": "p",
@@ -563,24 +566,28 @@
   "formulas": [
     {
       "name": "Dataset",
-      "formula": "D = {X, t},  N examples,  d features"
+      "formula": "D = {X, t},  N examples,  d features",
+      "note": "📄 M1 slide 24"
     },
     {
       "name": "Core components",
-      "formula": "Data · Model · Objective (loss) · Learning algorithm"
+      "formula": "Data · Model · Objective (loss) · Learning algorithm",
+      "note": "📄 M1 slides 22–27"
     },
     {
       "name": "Iterations per epoch",
-      "formula": "⌈N_train / B⌉",
-      "note": "Total updates = iterations × epochs"
+      "formula": "⌈N / B⌉",
+      "note": "📄 M4 slide 67 (eq. 23 and its example) · total updates = iterations × epochs"
     },
     {
       "name": "Dense layer parameters",
-      "formula": "inputs × units + units"
+      "formula": "inputs × units + units",
+      "note": "📄 M5 slide 21"
     },
     {
       "name": "Learning types",
-      "formula": "Supervised (labels) · Unsupervised (no labels) · Reinforcement (agent + environment)"
+      "formula": "Supervised (labels) · Unsupervised (no labels) · Reinforcement (agent + environment)",
+      "note": "📄 M1 slides 32–34"
     }
   ]
 }

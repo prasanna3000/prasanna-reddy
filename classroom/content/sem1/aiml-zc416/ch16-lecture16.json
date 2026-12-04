@@ -56,6 +56,87 @@
       ]
     },
     {
+      "title": "Study order: Lecture 16 (kernel SVM)",
+      "lead": "Lecture 16 was an expert lecture with no slides, so the order follows the SVM Companion's chapter 11. Do Lectures [14](#/sem1/aiml-zc416/ch14/lesson/1) and [15](#/sem1/aiml-zc416/ch15/lesson/1) first.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "**Slides:** open the slide numbers given (**s.** = slide).",
+            "**Read:** the board for that topic on this site.",
+            "**Solve:** ★ problems first, on paper, before revealing the steps. Then the rest: every SVM question from sir's material and the past papers is in one of these rows.",
+            "**Video:** only if a slide is still unclear. I picked them by title and description as the closest to the slides; I haven't watched them."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Order",
+            "Topic",
+            "Slides",
+            "Read",
+            "Solve (★ first)",
+            "Time",
+            "Video (only if stuck)"
+          ],
+          "leftCols": 2,
+          "rows": [
+            [
+              "1",
+              "[Recap: kernels (L14) and the dual (L15)](#/sem1/aiml-zc416/ch16/lesson/2)",
+              "no slides · handout",
+              "[Before this lecture](#/sem1/aiml-zc416/ch16/lesson/2)",
+              "—",
+              "10 min",
+              "—"
+            ],
+            [
+              "2",
+              "[The kernel trick: lifting data that no line separates](#/sem1/aiml-zc416/ch16/lesson/3)",
+              "SVM Companion §11.1–11.4",
+              "[M8 · Kernel SVM](#/sem1/aiml-zc416/ch16/lesson/3)",
+              "[★ Sir P52 (XOR)](#/sem1/aiml-zc416/ch16/worked/6) · [★ Companion Q1 (XNOR)](#/sem1/aiml-zc416/ch16/worked/7) · [2023 DS Q3B (XOR)](#/sem1/aiml-zc416/ch16/worked/2)",
+              "45 min",
+              "[Mahesh Huddar · non-linear SVM, solved example](https://www.youtube.com/watch?v=03IrkMM4E6M)"
+            ],
+            [
+              "3",
+              "[The exam recipe: kernel matrix → dual → b → f(x)](#/sem1/aiml-zc416/ch16/lesson/3)",
+              "SVM Companion §11.7–11.9",
+              "same board",
+              "[★ Practice Paper Q7](#/sem1/aiml-zc416/ch16/worked/3) · [★ 2023 Q2A (1-D)](#/sem1/aiml-zc416/ch16/worked/1) · [★ Sir P50](#/sem1/aiml-zc416/ch16/worked/5) · [★ Companion Q5](#/sem1/aiml-zc416/ch16/worked/11) · [★ Companion Q2](#/sem1/aiml-zc416/ch16/worked/8) · [★ Companion Q4](#/sem1/aiml-zc416/ch16/worked/10) · then [Sir P49](#/sem1/aiml-zc416/ch16/worked/4), [Companion Q3 (b ≠ 0)](#/sem1/aiml-zc416/ch16/worked/9)",
+              "100 min",
+              "[StatQuest · SVM Part 2: polynomial kernel](https://www.youtube.com/watch?v=Toet3EiSFcM)"
+            ],
+            [
+              "4",
+              "[Choosing a kernel, and justifying it](#/sem1/aiml-zc416/ch16/lesson/3)",
+              "SVM Companion §11.5",
+              "same board",
+              "[Companion Q17](#/sem1/aiml-zc416/ch16/worked/12)",
+              "10 min",
+              "—"
+            ],
+            [
+              "",
+              "**Total**",
+              "",
+              "",
+              "**12 problems**",
+              "**≈ 2.8 h**",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Good to know",
+          "color": "blue",
+          "text": "Every kernel-SVM problem from Saurabh sir (P49, P50, P52, Practice Paper Q7, Companion Q1–Q5, Q17) and the past papers (2023 Q2A, 2023 DS Q3B) is in this table."
+        }
+      ]
+    },
+    {
       "title": "Before this lecture",
       "lead": "Lecture 16 is an expert lecture with no slides. It puts the kernel from Lecture 14 into the dual from Lecture 15.",
       "blocks": [
@@ -707,6 +788,12 @@
         {
           "type": "p",
           "text": "Consider the data:\nPositive class: {(7, 0), (9, 0)}\nNegative class: {(8, 0), (10, 0)}\n\nUse the kernel trick in SVM: find a suitable feature transformation φ(x), and find the decision boundary. [5 marks]"
+        },
+        {
+          "type": "note",
+          "label": "Calculator: radians",
+          "color": "red",
+          "text": "cos(πx₁) uses **radians**: cos π = −1, cos 2π = 1. In degree mode cos(3.1416) gives 0.9985. Casio fx-82MS: **MODE** twice → `Deg Rad Gra` → **2** (Rad); an **R** shows at the top. Back to degrees: MODE, MODE, **1**."
         }
       ],
       "steps": [
@@ -1042,7 +1129,7 @@
       "problem": [
         {
           "type": "p",
-          "text": "The four training points below form an XNOR-type pattern (same signs ⇒ class +1):\nx₁ = (1, 2)ᵀ, y₁ = +1;  x₂ = (−1, −2)ᵀ, y₂ = +1;  x₃ = (1, −2)ᵀ, y₃ = −1;  x₄ = (−1, 2)ᵀ, y₄ = −1.\nUse the homogeneous quadratic kernel K(x, z) = (xᵀz)².\n(a) Compute the 4 × 4 kernel matrix K. [2]\n(b) Solve the hard-margin dual to find α₁, …, α₄ and identify the support vectors. [2.5]\n(c) Find the bias b, then classify x_new = (2, 1)ᵀ and x_new = (−1, 3)ᵀ using f(x) = Σᵢ αᵢyᵢK(xᵢ, x) + b. [1.5]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
+          "text": "The four training points below form an XNOR-type pattern (same signs ⇒ class +1):\nx₁ = (1, 2)ᵀ, y₁ = +1;  x₂ = (−1, −2)ᵀ, y₂ = +1;  x₃ = (1, −2)ᵀ, y₃ = −1;  x₄ = (−1, 2)ᵀ, y₄ = −1.\nUse the homogeneous quadratic kernel K(x, z) = (xᵀz)².\n(a) Compute the 4 × 4 kernel matrix K. [2]\n(b) Solve the hard-margin dual to find α₁, …, α₄ and identify the support vectors. [2.5]\n(c) Find the bias b, then classify x_{new} = (2, 1)ᵀ and x_{new} = (−1, 3)ᵀ using f(x) = Σᵢ αᵢyᵢK(xᵢ, x) + b. [1.5]\n\n(Saurabh sir's `Support_Vector_Machines_Companion.pdf`)"
         }
       ],
       "steps": [
@@ -1316,8 +1403,52 @@
   ],
   "formulas": [
     {
+      "group": "SVM Companion (no Lecture 16 slides)",
+      "name": "Kernel trick",
+      "formula": "replace every xᵢ·xⱼ by K(xᵢ, xⱼ) and xᵢ·x by K(xᵢ, x)",
+      "note": "§11.4"
+    },
+    {
+      "group": "SVM Companion (no Lecture 16 slides)",
+      "name": "Kernels you will meet",
+      "formula": "linear: x·z;  homogeneous polynomial: (x·z)ᵈ;  non-homogeneous: (x·z + 1)ᵈ;  RBF: exp(−γ‖x − z‖²)",
+      "note": "§11.5 · Lecture 14 s. 18 writes the polynomial as (1 + xᵢᵀxⱼ)ᵖ"
+    },
+    {
+      "group": "SVM Companion (no Lecture 16 slides)",
+      "name": "Quadratic feature maps (2-D)",
+      "formula": "(x·z)²: φ(x) = (x₁², √2x₁x₂, x₂²);  (x·z + 1)²: φ(x) = (x₁², x₂², √2x₁x₂, √2x₁, √2x₂, 1)",
+      "note": "§11.4–11.5 · the √2 splits the cross term 2x₁z₁x₂z₂ evenly"
+    },
+    {
+      "group": "SVM Companion (no Lecture 16 slides)",
+      "name": "Number of hidden features",
+      "formula": "(x·z)ᵈ on n features: C(n + d − 1, d);  (x·z + 1)ᵈ: C(n + d, d)",
+      "note": "§11.6 · n = 2, d = 2: 3 and 6"
+    },
+    {
+      "group": "SVM Companion (no Lecture 16 slides)",
+      "name": "Kernel dual",
+      "formula": "max Σαᵢ − ½ΣΣ αᵢαⱼyᵢyⱼKᵢⱼ  s.t.  αᵢ ≥ 0, Σαᵢyᵢ = 0",
+      "note": "§11.8"
+    },
+    {
+      "group": "SVM Companion (no Lecture 16 slides)",
+      "name": "Bias from a support vector",
+      "formula": "yₛ(ΣαᵢyᵢKᵢₛ + b) = 1 ⇒ b = yₛ − ΣαᵢyᵢKᵢₛ",
+      "note": "§11.8 · confirm with a second support vector"
+    },
+    {
+      "group": "SVM Companion (no Lecture 16 slides)",
       "name": "Kernel decision function",
-      "formula": "f(x) = Σ αᵢyᵢ k(xᵢ, x) + b"
+      "formula": "f(x) = Σ αᵢyᵢ k(xᵢ, x) + b;  predict sign f(x)",
+      "note": "§11.8"
+    },
+    {
+      "group": "SVM Companion (no Lecture 16 slides)",
+      "name": "Exam recipe",
+      "formula": "① K matrix (dots first, then kernel);  ② equal rows ⇒ equal α;  ③ Σαᵢyᵢ = 0;  ④ dual in one variable, differentiate, solve;  ⑤ check αᵢ ≥ 0;  ⑥ b from a support vector;  ⑦ classify by sign f",
+      "note": "§11.9 · 15–20 min for a 6–8 mark question"
     }
   ],
   "readme": {
