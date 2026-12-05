@@ -996,43 +996,51 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "Codes z = Bᵀx, rebuilds x̃ = Bz, and \"average error = sum of the dropped eigenvalues\"."
+          "text": "Type 3 · Reduce and reconstruct (Lecture 13 key-steps board): eigendecomposition → keep the top M → code → rebuild → what is kept and lost."
         },
         {
           "label": "Plan of attack",
-          "text": "S is block-diagonal: do the 2 × 2 block and the lone 1 separately. Sort by λ. Code, rebuild, subtract."
+          "text": "Data are centred (given), so μ = 0. Eigen of S → sort λ → B = [b₁ b₂] → z = Bᵀx → x̃ = Bz → ‖x − x̃‖ → average error λ₃."
         },
         {
           "label": "Notation",
-          "text": "Saurabh sir's symbols: qᵢ = unit eigenvectors, Q_{k} = [q₁ … q_{k}] (the kept ones as columns), z = code, x̃ = reconstruction.\n**Every vector is a column**, e.g. x = [[2], [0], [1]]."
+          "text": "S = [[3, 1, 0], [1, 3, 0], [0, 0, 1]] (given), x = [[2], [0], [1]] (centred, given), M = 2, B = [b₁ b₂] (3 × 2), b = (p, q, r)."
         },
         {
-          "label": "STEP 1 · (a) Eigen",
-          "text": "**Formula** (Lecture 4, s. 12, 15): det(S − λI) = 0, then (S − λI)v = 0, unit eigenvectors\nFormula: **det(S − λI) = 0**\nS − λI = [[3 − λ, 1, 0], [1, 3 − λ, 0], [0, 0, 1 − λ]]\nExpand along row 3 (it has two zeros): det = (1 − λ)·[(3 − λ)(3 − λ) − 1·1]\n    = (1 − λ)[(3 − λ)² − 1] = 0\n(3 − λ)² = 1 ⇒ 3 − λ = ±1 ⇒ λ = 2 or 4;   1 − λ = 0 ⇒ λ = 1\nSorted: **λ₁ = 4, λ₂ = 2, λ₃ = 1**\n*Optional check:* 4 + 2 + 1 = 7 = tr S ✓;  4·2·1 = 8 = det S = 1·(9 − 1) ✓\n\nFormula: **(S − λI)q = 0**, with q = [[v₁], [v₂], [v₃]]. With 3 features use two rows, not one.\n**λ₁ = 4:** [[−1, 1, 0], [1, −1, 0], [0, 0, −3]] · [[v₁], [v₂], [v₃]] = [[0], [0], [0]] ⇒ −v₁ + v₂ = 0 and −3v₃ = 0 ⇒ v₂ = v₁, v₃ = 0\n    [[1], [1], [0]], length √2 ⇒ **q₁ = (1/√2)·[[1], [1], [0]]**\n**λ₂ = 2:** [[1, 1, 0], [1, 1, 0], [0, 0, −1]] · [[v₁], [v₂], [v₃]] = [[0], [0], [0]] ⇒ v₁ + v₂ = 0 and −v₃ = 0\n    [[1], [−1], [0]], length √2 ⇒ **q₂ = (1/√2)·[[1], [−1], [0]]**\n**λ₃ = 1:** [[2, 1, 0], [1, 2, 0], [0, 0, 0]] · [[v₁], [v₂], [v₃]] = [[0], [0], [0]] ⇒ 2v₁ + v₂ = 0 and v₁ + 2v₂ = 0 ⇒ v₁ = v₂ = 0, v₃ free\n    **q₃ = [[0], [0], [1]]**\n*Optional check:* q₁ᵀq₂ = q₁ᵀq₃ = q₂ᵀq₃ = 0 ✓"
+          "label": "STEP 1 · (a) Eigenvalues",
+          "text": "**Formula** · Lecture 4, s. 12\n$$\\det(S - \\lambda I) = 0$$\nExpand along row 3: (1 − λ)[(3 − λ)² − 1] = 0 ⇒ λ = 1, or 3 − λ = ±1 ⇒ λ = 2, 4\n**λ₁ = 4, λ₂ = 2, λ₃ = 1**"
         },
         {
-          "label": "STEP 2 · (b) Fraction kept",
-          "text": "**Formula** (Lecture 12, s. 22): fraction of variance kept = (λ₁ + λ₂) / Σλⱼ\n(4 + 2)/(4 + 2 + 1) = 6/7 ≈ **85.71%**"
+          "label": "STEP 2 · (a) Unit eigenvectors",
+          "text": "**Formula** · Lecture 4, s. 15\n$$(S - \\lambda I)b = 0, \\text{ then divide by the length }$$\nλ = 4: −p + q = 0, −3r = 0 ⇒ **b₁ = (1/√2)·[[1], [1], [0]]**\nλ = 2: p + q = 0, −r = 0 ⇒ **b₂ = (1/√2)·[[1], [−1], [0]]**\nλ = 1: 2p + q = 0, p + 2q = 0 ⇒ p = q = 0 ⇒ **b₃ = [[0], [0], [1]]**"
         },
         {
-          "label": "STEP 3 · (c) Code",
-          "text": "**Formula** (Lecture 13, s. 22): code z = Bᵀx with B = [q₁ q₂]\nKeep the top two: Q₂ = [q₁  q₂] = (1/√2)·[[1, 1], [1, −1], [0, 0]]   (3 × 2)\nFormula: **z = Q₂ᵀx**   (2 × 3)·(3 × 1) = 2 × 1, two numbers instead of three\nz = (1/√2)·[[1, 1, 0], [1, −1, 0]] · [[2], [0], [1]] = (1/√2)·[[1·2 + 1·0 + 0·1], [1·2 + (−1)·0 + 0·1]] = (1/√2)·[[2], [2]]\n**z = [[√2], [√2]]**   (z₁ = q₁ᵀx = √2, z₂ = q₂ᵀx = √2)"
+          "label": "STEP 3 · (b) Share kept",
+          "text": "**Formula** · Lecture 12, s. 22\n$$\\begin{gathered}\\text{variance along } \\text{PC} m = \\lambda _{m} \\\\ \\Rightarrow \\text{ share kept } = \\frac{\\lambda _{1} + \\lambda _{2}}{\\lambda _{1} + \\lambda _{2} + \\lambda _{3}}\\end{gathered}$$\n(4 + 2)/7 = 6/7 ≈ **85.71%**"
         },
         {
-          "label": "STEP 4 · (c) Rebuild",
-          "text": "**Formula** (Lecture 13, s. 22): reconstruction x̃ = Bz = BBᵀx\nFormula: **x̃ = Q₂z = z₁q₁ + z₂q₂**   (3 × 2)·(2 × 1) = 3 × 1, back to three numbers\nx̃ = √2·(1/√2)·[[1], [1], [0]] + √2·(1/√2)·[[1], [−1], [0]] = [[1], [1], [0]] + [[1], [−1], [0]]\n**x̃ = [[2], [0], [0]]**"
+          "label": "STEP 4 · (c) Code",
+          "text": "**Formula** · Lecture 13, s. 22\n$$z = B^{\\top}x (x \\text{ is centred })$$\n**① The eigenvectors we keep** (Step 2): the unit eigenvectors of S for the two largest eigenvalues (Lecture 12, s. 22)\n$$b_1 = \\tfrac{1}{\\sqrt2}\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix} \\;(\\lambda_1 = 4), \\qquad b_2 = \\tfrac{1}{\\sqrt2}\\begin{bmatrix} 1 \\\\ -1 \\\\ 0 \\end{bmatrix} \\;(\\lambda_2 = 2)$$\nb₃ = (0, 0, 1) (λ₃ = 1, the smallest) is dropped.\n**② B = these two eigenvectors as columns**, x = (2, 0, 1) given\n$$B = \\begin{bmatrix} b_1 & b_2 \\end{bmatrix} = \\begin{bmatrix} \\tfrac{1}{\\sqrt2} & \\tfrac{1}{\\sqrt2} \\\\ \\tfrac{1}{\\sqrt2} & -\\tfrac{1}{\\sqrt2} \\\\ 0 & 0 \\end{bmatrix}$$\n**③ z₁ = b₁ᵀx**\n$$z_1 = b_1^{\\top}x = \\begin{bmatrix} \\tfrac{1}{\\sqrt2} & \\tfrac{1}{\\sqrt2} & 0 \\end{bmatrix}\\begin{bmatrix} 2 \\\\ 0 \\\\ 1 \\end{bmatrix} = \\tfrac{1}{\\sqrt2}(2) + \\tfrac{1}{\\sqrt2}(0) + 0(1) = \\sqrt2$$\n**④ z₂ = b₂ᵀx**\n$$z_2 = b_2^{\\top}x = \\begin{bmatrix} \\tfrac{1}{\\sqrt2} & -\\tfrac{1}{\\sqrt2} & 0 \\end{bmatrix}\\begin{bmatrix} 2 \\\\ 0 \\\\ 1 \\end{bmatrix} = \\tfrac{1}{\\sqrt2}(2) - \\tfrac{1}{\\sqrt2}(0) + 0(1) = \\sqrt2$$\n**⑤ Stack them**\n$$z = \\begin{bmatrix} z_1 \\\\ z_2 \\end{bmatrix} = \\boxed{\\begin{bmatrix} \\sqrt2 \\\\ \\sqrt2 \\end{bmatrix}}$$"
         },
         {
-          "label": "STEP 5 · (d) Error",
-          "text": "**Formula** (Lecture 13, s. 6–8; Lecture 3, s. 9): error = ‖x − x̃‖ (the part along the dropped PC)\nx − x̃ = [[2], [0], [1]] − [[2], [0], [0]] = [[0], [0], [1]] ⇒ ‖x − x̃‖ = √(0² + 0² + 1²) = **1**\n(It is exactly x's part along the dropped q₃: z₃ = q₃ᵀx = 1.)\nAverage squared error over the data = the dropped eigenvalue λ₃ = **1**"
+          "label": "STEP 5 · (c) Rebuild",
+          "text": "**Formula** · Lecture 12, s. 5\n$$\\tilde{x} = Bz$$\n**① Why it is an addition:** B times a vector = each column of B times its number, then added\n$$\\tilde{x} = Bz = \\begin{bmatrix} b_1 & b_2 \\end{bmatrix}\\begin{bmatrix} z_1 \\\\ z_2 \\end{bmatrix} = z_1 b_1 + z_2 b_2$$\n**What x̃ is:** the point in the PC plane you reach by going z₁ along b₁ and z₂ along b₂.\n**② Numbers in** (z₁ = z₂ = √2 from Step 4)\n$$\\tilde{x} = \\sqrt2 \\cdot \\tfrac{1}{\\sqrt2}\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix} + \\sqrt2 \\cdot \\tfrac{1}{\\sqrt2}\\begin{bmatrix} 1 \\\\ -1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix} + \\begin{bmatrix} 1 \\\\ -1 \\\\ 0 \\end{bmatrix} = \\boxed{\\begin{bmatrix} 2 \\\\ 0 \\\\ 0 \\end{bmatrix}}$$"
+        },
+        {
+          "label": "STEP 6 · (d) Reconstruction error",
+          "text": "**Formula** · Lecture 12, s. 23\n$$\\text{error } = \\|x - \\tilde{x}\\|$$\nx − x̃ = [[0], [0], [1]] ⇒ **‖x − x̃‖ = 1**"
+        },
+        {
+          "label": "STEP 7 · (d) Average squared error",
+          "text": "**Formula** · Lecture 12, s. 22\n$$\\begin{gathered}\\text{variance along } \\text{PC} m = \\lambda _{m} \\\\ \\Rightarrow \\text{ average } \\|x - \\tilde{x}\\|^{2} = \\text{ variance along the dropped } \\text{PC} = \\lambda _{3}\\end{gathered}$$\n**= 1**"
         },
         {
           "label": "Answers at a glance",
-          "text": "λ = 4, 2, 1;  share kept 6/7 ≈ 85.71%\nq₁ = (1/√2)·[[1], [1], [0]],  q₂ = (1/√2)·[[1], [−1], [0]],  q₃ = [[0], [0], [1]]\nz = [[√2], [√2]],  x̃ = [[2], [0], [0]],  ‖x − x̃‖ = 1,  average squared error = 1"
+          "text": "(a) λ = 4, 2, 1; b₁ = (1, 1, 0)/√2, b₂ = (1, −1, 0)/√2, b₃ = (0, 0, 1)\n(b) 6/7 ≈ 85.71%\n(c) z = (√2, √2), x̃ = (2, 0, 0)\n(d) error 1; average squared error 1"
         },
         {
           "label": "Where marks are lost",
-          "text": "• Keeping the PCs in the order they appear in S instead of by eigenvalue.\n• Forgetting to multiply back by Q_{k} for the reconstruction."
+          "text": "• Keeping the PCs in the order they appear in S instead of by eigenvalue.\n• Forgetting to multiply back by B for the reconstruction."
         }
       ],
       "answer": "λ = 4, 2, 1; keep 6/7; z = (√2, √2), x̃ = (2, 0, 0), error 1.",
@@ -1196,35 +1204,43 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "XXᵀ and XᵀX share their non-zero eigenvalues (`Lecture_13.pdf` p. 14–16)."
+          "text": "Type 4 · Wide data (Lecture 13 board): use the small N × N matrix instead of the D × D covariance."
         },
         {
           "label": "Plan of attack",
-          "text": "Build the small K → test the given vectors → Xᵀv → normalise → divide λ by N."
+          "text": "μ = 0? → K = XXᵀ → test the given v's on K → u₁ = Xᵀv₁/‖Xᵀv₁‖ → variance = λ(K)/N → rank = number of non-zero eigenvalues."
         },
         {
           "label": "Notation",
-          "text": "Saurabh sir stores points as **rows** here, so K = XXᵀ is N × N (3 × 3) and S = (1/N)XᵀX is D × D (4 × 4)."
+          "text": "Points as rows: r₁ = (1, 1, 0, 2), r₂ = (1, −1, 2, 0), r₃ = (−2, 0, −2, −2); N = 3, D = 4. K = XXᵀ (3 × 3), S = (1/N)XᵀX (4 × 4). v = eigenvector of K (one entry per point); u₁ = principal direction in ℝ⁴."
         },
         {
-          "label": "STEP 1 · (a) Centred, and K = XXᵀ",
-          "text": "**Formula** (Lecture 13, s. 13–14): centred data; Gram matrix K = XXᵀ is N × N (small when N ≪ D)\nRows of X: r₁ = (1, 1, 0, 2), r₂ = (1, −1, 2, 0), r₃ = (−2, 0, −2, −2).\n\n**Centred?** Add each column down:\ncolumn 1: 1 + 1 − 2 = 0\ncolumn 2: 1 − 1 + 0 = 0\ncolumn 3: 0 + 2 − 2 = 0\ncolumn 4: 2 + 0 − 2 = 0 ✓ (every column mean is 0)\n\n**K = XXᵀ:** entry Kᵢⱼ = rᵢ · rⱼ (row dot row).\nK₁₁ = r₁·r₁ = 1 + 1 + 0 + 4 = 6\nK₁₂ = r₁·r₂ = 1 − 1 + 0 + 0 = 0\nK₁₃ = r₁·r₃ = −2 + 0 + 0 − 4 = −6\nK₂₂ = r₂·r₂ = 1 + 1 + 4 + 0 = 6\nK₂₃ = r₂·r₃ = −2 + 0 − 4 + 0 = −6\nK₃₃ = r₃·r₃ = 4 + 0 + 4 + 4 = 12\nK is symmetric, so K₂₁ = K₁₂, K₃₁ = K₁₃, K₃₂ = K₂₃.\nK = **[[6, 0, −6], [0, 6, −6], [−6, −6, 12]]**"
+          "label": "STEP 1 · (a) Check the data are centred",
+          "text": "**Formula** · Lecture 12, s. 7\n$$\\begin{gathered}\\mu = \\frac{1}{N} \\sum x_{n} \\\\ \\text{centred } \\iff \\mu = 0\\end{gathered}$$\nμ₁ = (1 + 1 − 2)/3 = 0 · μ₂ = (1 − 1 + 0)/3 = 0 · μ₃ = (0 + 2 − 2)/3 = 0 · μ₄ = (2 + 0 − 2)/3 = 0 ⇒ **μ = 0, centred ✓**"
         },
         {
-          "label": "STEP 2 · (b) Verify the eigenvectors and read off λ",
-          "text": "**Formula** (Lecture 4, s. 15): v is an eigenvector of K if Kv = λv\nTest: v is an eigenvector if Kv comes out as a number × v. That number is λ.\n\n**v = [[1], [1], [−2]]**\nKv = [[6, 0, −6], [0, 6, −6], [−6, −6, 12]] · [[1], [1], [−2]]\nrow 1: 6(1) + 0(1) + (−6)(−2) = 6 + 0 + 12 = 18\nrow 2: 0(1) + 6(1) + (−6)(−2) = 0 + 6 + 12 = 18\nrow 3: (−6)(1) + (−6)(1) + 12(−2) = −6 − 6 − 24 = −36\nKv = [[18], [18], [−36]] = 18 · [[1], [1], [−2]] ✓ ⇒ **λ₁ = 18**\n\n**v = [[1], [−1], [0]]**\nrow 1: 6(1) + 0(−1) + (−6)(0) = 6\nrow 2: 0(1) + 6(−1) + (−6)(0) = −6\nrow 3: (−6)(1) + (−6)(−1) + 12(0) = −6 + 6 + 0 = 0\nKv = [[6], [−6], [0]] = 6 · [[1], [−1], [0]] ✓ ⇒ **λ₂ = 6**\n\n**v = [[1], [1], [1]]**\nrow 1: 6(1) + 0(1) + (−6)(1) = 0\nrow 2: 0(1) + 6(1) + (−6)(1) = 0\nrow 3: (−6)(1) + (−6)(1) + 12(1) = 0\nKv = [[0], [0], [0]] = 0 · [[1], [1], [1]] ✓ ⇒ **λ₃ = 0**\n\n**λ = 18, 6, 0**\n*Optional check:* 18 + 6 + 0 = 24 = tr K = 6 + 6 + 12 ✓"
+          "label": "STEP 2 · (a) Gram matrix",
+          "text": "**Formula** · given in the question\n$$K = XX^{\\top}$$\n**K = [[6, 0, −6], [0, 6, −6], [−6, −6, 12]]**"
         },
         {
-          "label": "STEP 3 · (c) u₁ = Xᵀv₁ / ‖Xᵀv₁‖",
-          "text": "**Formula** (Lecture 13, s. 15): eigenvector of the D × D problem: u = Xᵀv / ‖Xᵀv‖ (same λ)\nTake v₁ = [[1], [1], [−2]] (the λ = 18 eigenvector). Normalising v₁ first is not needed: the scale cancels when we divide by the length.\nXᵀv₁ = 1·r₁ + 1·r₂ − 2·r₃ (the rows of X become the columns of Xᵀ):\nentry 1: 1 + 1 − 2(−2) = 1 + 1 + 4 = 6\nentry 2: 1 − 1 − 2(0) = 0\nentry 3: 0 + 2 − 2(−2) = 0 + 2 + 4 = 6\nentry 4: 2 + 0 − 2(−2) = 2 + 0 + 4 = 6\nXᵀv₁ = [[6], [0], [6], [6]]\n‖Xᵀv₁‖ = √(36 + 0 + 36 + 36) = √108 = 6√3\n**u₁ = (1/√3)·[[1], [0], [1], [1]]**"
+          "label": "STEP 3 · (b) Eigenvalues of K",
+          "text": "**Formula** · Lecture 4, s. 15\n$$Kv = \\lambda v$$\n**v₁ = (1, 1, −2):**\n$$K\\begin{bmatrix} 1 \\\\ 1 \\\\ -2 \\end{bmatrix} = \\begin{bmatrix} 6 & 0 & -6 \\\\ 0 & 6 & -6 \\\\ -6 & -6 & 12 \\end{bmatrix}\\begin{bmatrix} 1 \\\\ 1 \\\\ -2 \\end{bmatrix} = \\begin{bmatrix} 6 + 0 + 12 \\\\ 0 + 6 + 12 \\\\ -6 - 6 - 24 \\end{bmatrix} = \\begin{bmatrix} 18 \\\\ 18 \\\\ -36 \\end{bmatrix} = 18\\begin{bmatrix} 1 \\\\ 1 \\\\ -2 \\end{bmatrix}$$\n⇒ **λ₁ = 18**\n**v₂ = (1, −1, 0):**\n$$K\\begin{bmatrix} 1 \\\\ -1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 6 & 0 & -6 \\\\ 0 & 6 & -6 \\\\ -6 & -6 & 12 \\end{bmatrix}\\begin{bmatrix} 1 \\\\ -1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 6 + 0 + 0 \\\\ 0 - 6 + 0 \\\\ -6 + 6 + 0 \\end{bmatrix} = \\begin{bmatrix} 6 \\\\ -6 \\\\ 0 \\end{bmatrix} = 6\\begin{bmatrix} 1 \\\\ -1 \\\\ 0 \\end{bmatrix}$$\n⇒ **λ₂ = 6**\n**v₃ = (1, 1, 1):**\n$$K\\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 6 & 0 & -6 \\\\ 0 & 6 & -6 \\\\ -6 & -6 & 12 \\end{bmatrix}\\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 6 + 0 - 6 \\\\ 0 + 6 - 6 \\\\ -6 - 6 + 12 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix} = 0\\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}$$\n⇒ **λ₃ = 0**\n"
         },
         {
-          "label": "STEP 4 · (d) Variance along u₁, and rank S",
-          "text": "**Formula** (Lecture 13, s. 14): S = (1/N)XᵀX ⇒ variance along u = λ/N; rank S ≤ N − 1 after centring\n**Why divide by N here?** λ = 18 is an eigenvalue of **K = XXᵀ**, not of S.\n• XXᵀ and XᵀX share their non-zero eigenvalues (18 and 6).\n• S = (1/N)XᵀX, so S's eigenvalues are those numbers divided by N.\n• The variance along a PC is the eigenvalue **of S** (Var(z₁) = λ₁ of S, as in Lecture 12).\n\nEigenvalues of S: 18/3 = **6**, 6/3 = **2**, and the rest 0.\nVariance along u₁ = λ₁(S) = 18/N = 18/3 = **6**\n\n*Optional check* (straight from the definition, 1/N Σ zₙ²): zₙ = u₁ᵀrₙ\nz₁ = (1/√3)(1 + 0 + 0 + 2) = 3/√3 = √3\nz₂ = (1/√3)(1 + 0 + 2 + 0) = 3/√3 = √3\nz₃ = (1/√3)(−2 + 0 − 2 − 2) = −6/√3 = −2√3\n(1/3)(3 + 3 + 12) = 18/3 = 6 ✓\n\n**Rank of S:** S has 2 non-zero eigenvalues (6 and 2), so **rank S = 2**.\nThis shortcut is safe because S is symmetric: rank = number of non-zero eigenvalues. (For a non-symmetric matrix it can fail.)\nIt also matches rank S = rank X ≤ N − 1 = 2 for 3 centred points."
+          "label": "STEP 4 · (c) First principal direction",
+          "text": "**Formula** · given in the question\n$$u_{1} = \\frac{X^{\\top}v_{1}}{\\|X^{\\top}v_{1}\\|}$$\n**① Xᵀ (rows of X become columns)**\n$$X = \\begin{bmatrix} 1 & 1 & 0 & 2 \\\\ 1 & -1 & 2 & 0 \\\\ -2 & 0 & -2 & -2 \\end{bmatrix} \\;\\Rightarrow\\; X^{\\top} = \\begin{bmatrix} 1 & 1 & -2 \\\\ 1 & -1 & 0 \\\\ 0 & 2 & -2 \\\\ 2 & 0 & -2 \\end{bmatrix}$$\n**② Xᵀv₁** with v₁ = (1, 1, −2) from Step 3\n$$X^{\\top}v_1 = \\begin{bmatrix} 1 & 1 & -2 \\\\ 1 & -1 & 0 \\\\ 0 & 2 & -2 \\\\ 2 & 0 & -2 \\end{bmatrix}\\begin{bmatrix} 1 \\\\ 1 \\\\ -2 \\end{bmatrix} = \\begin{bmatrix} 1 + 1 + 4 \\\\ 1 - 1 + 0 \\\\ 0 + 2 + 4 \\\\ 2 + 0 + 4 \\end{bmatrix} = \\begin{bmatrix} 6 \\\\ 0 \\\\ 6 \\\\ 6 \\end{bmatrix}$$\n**③ Length**\n$$\\|X^{\\top}v_1\\| = \\sqrt{6^2 + 0^2 + 6^2 + 6^2} = \\sqrt{108} = 6\\sqrt3$$\n**④ Divide**\n$$u_1 = \\frac{1}{6\\sqrt3}\\begin{bmatrix} 6 \\\\ 0 \\\\ 6 \\\\ 6 \\end{bmatrix} = \\boxed{\\frac{1}{\\sqrt3}\\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\\\ 1 \\end{bmatrix}}$$"
+        },
+        {
+          "label": "STEP 5 · (d) Variance along u₁",
+          "text": "**Formula** · given in the question; Lecture 13, s. 14\n$$\\begin{gathered}S = \\frac{1}{N}X^{\\top}X \\\\ XX^{\\top} \\text{ and } X^{\\top}X \\text{ have the same non-zero eigenvalues }\\end{gathered}$$\n**① Variance along u₁ = eigenvalue of S for u₁** (Lecture 12, s. 22)\n**② Eigenvalue of S = eigenvalue of K ÷ N** (Lecture 13, s. 14)\n**③ Put the numbers in:** eigenvalue of K for v₁ = 18 (Step 3), N = 3\n$$\\text{variance along } u_1 = \\frac{18}{3} = \\boxed{6}$$"
+        },
+        {
+          "label": "STEP 6 · (d) Rank of S",
+          "text": "**Formula** · Lecture 13, s. 14\n$$\\begin{gathered}XX^{\\top} \\text{ and } X^{\\top}X \\text{ have the same non-zero eigenvalues } \\\\ S = \\frac{1}{N}X^{\\top}X\\end{gathered}$$\n**Rule:** S is symmetric ⇒ rank S = number of non-zero eigenvalues of S\n| # | What we do | Result |\n| 1 | K's eigenvalues (Step 3) | 18, 6, 0 |\n| 2 | Non-zero ones ÷ N = 3 (XXᵀ and XᵀX share non-zero eigenvalues; K's 0 does not carry over) | 18/3 = 6, 6/3 = 2 |\n| 3 | S is 4 × 4 ⇒ 4 eigenvalues; the other 4 − 2 are 0 | 6, 2, 0, 0 |\n| 4 | Count the non-zero ones | 6 and 2 ⇒ two |\n**rank S = 2**"
         },
         {
           "label": "Answers at a glance",
-          "text": "(a) centred ✓; K = [[6, 0, −6], [0, 6, −6], [−6, −6, 12]]\n(b) λ = 18, 6, 0 for [[1], [1], [−2]], [[1], [−1], [0]], [[1], [1], [1]]\n(c) u₁ = (1/√3)·[[1], [0], [1], [1]]\n(d) variance 6; rank S = 2"
+          "text": "(a) μ = 0, centred; K = [[6, 0, −6], [0, 6, −6], [−6, −6, 12]]\n(b) λ = 18, 6, 0\n(c) u₁ = (1, 0, 1, 1)/√3\n(d) variance 6; rank S = 2"
         },
         {
           "label": "Where marks are lost",

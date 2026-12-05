@@ -817,11 +817,21 @@
     let [topSel, subSel] = (topics.length > 1 && !fresh ? (localStorage.getItem(tKey) || 'all|all') : 'all|all').split('|');
     if (topSel !== 'all' && !topics.includes(topSel)) { topSel = 'all'; subSel = 'all'; }
     const topicOK = (i) => { const w = ch.worked[i]; return topSel === 'all' || (w.topic === topSel && (subSel === 'all' || w.subtopic === subSel)); };
-    const subsOf = (t) => [...new Set(idx.filter((i) => ch.worked[i].topic === t).map((i) => ch.worked[i].subtopic).filter(Boolean))];
-    const cnt = (f) => idx.filter(f).length;
+    /* the topic and section chips follow the filters above them: only topics (and sections) that still have problems
+       under the chosen Show / Syllabus setting are offered, and every count is for that setting */
+    let mustSel = !!mustOnly;
+    const baseOK = (i) => (!mustSel || ch.worked[i].priority !== 'optional') && (phaseSel === 'all' || phases[i] === phaseSel || phases[i] === 'mixed');
+    const cnt = (f) => idx.filter((i) => baseOK(i) && f(i)).length;
+    const topicsNow = () => topics.filter((t) => cnt((i) => ch.worked[i].topic === t) > 0);
+    const subsOf = (t) => [...new Set(idx.filter((i) => baseOK(i) && ch.worked[i].topic === t).map((i) => ch.worked[i].subtopic).filter(Boolean))];
+    const fixTopic = () => {
+      if (topSel !== 'all' && !topicsNow().includes(topSel)) { topSel = 'all'; subSel = 'all'; }
+      if (subSel !== 'all' && !subsOf(topSel).includes(subSel)) subSel = 'all';
+    };
+    fixTopic();
     const topicBar = () => topics.length > 1 ? `<div class="fp-row topic-bar"><span class="pb-label">Topic</span>
-        <div class="fp-chips"><button class="btn chip${topSel === 'all' ? ' btn-chalk' : ''}" type="button" data-topic="all">All <i>${idx.length}</i></button>
-        ${topics.map((t) => `<button class="btn chip${topSel === t ? ' btn-chalk' : ''}" type="button" data-topic="${esc(t)}">${md(t)} <i>${cnt((i) => ch.worked[i].topic === t)}</i></button>`).join('')}</div></div>
+        <div class="fp-chips"><button class="btn chip${topSel === 'all' ? ' btn-chalk' : ''}" type="button" data-topic="all">All <i>${cnt(() => true)}</i></button>
+        ${topicsNow().map((t) => `<button class="btn chip${topSel === t ? ' btn-chalk' : ''}" type="button" data-topic="${esc(t)}">${md(t)} <i>${cnt((i) => ch.worked[i].topic === t)}</i></button>`).join('')}</div></div>
         ${topSel !== 'all' && subsOf(topSel).length > 1 ? `<div class="fp-row sub-row"><span class="pb-label">Section</span><div class="fp-chips">
           <button class="btn chip${subSel === 'all' ? ' btn-chalk' : ''}" type="button" data-sub="all">All</button>
           ${subsOf(topSel).map((x) => `<button class="btn chip${subSel === x ? ' btn-chalk' : ''}" type="button" data-sub="${esc(x)}">${md(x)} <i>${cnt((i) => ch.worked[i].topic === topSel && ch.worked[i].subtopic === x)}</i></button>`).join('')}</div></div>` : ''}` : '';
@@ -882,6 +892,7 @@
         }
         if (pb) {
           const on = pb.dataset.prio === 'must';
+          mustSel = on;
           localStorage.setItem('classroom.mustOnly', on ? '1' : '0');
           body.querySelector('.notebooks').classList.toggle('must-only', on);
           body.querySelectorAll('[data-prio]').forEach((b) => b.classList.toggle('btn-chalk', b === pb));
@@ -890,6 +901,11 @@
           phaseSel = ph.dataset.phase;
           localStorage.setItem('classroom.phase', phaseSel);
           body.querySelectorAll('[data-phase]').forEach((b) => { if (b.tagName === 'BUTTON') b.classList.toggle('btn-chalk', b === ph); });
+        }
+        if (pb || ph) { /* topics and sections depend on Show and Syllabus */
+          fixTopic();
+          localStorage.setItem(tKey, `${topSel}|${subSel}`);
+          const slot = body.querySelector('.topic-slot'); if (slot) slot.innerHTML = topicBar();
         }
         const must = body.querySelector('.notebooks').classList.contains('must-only');
         body.querySelectorAll('.notebook').forEach((n) => {

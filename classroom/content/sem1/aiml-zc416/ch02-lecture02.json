@@ -66,31 +66,31 @@
         },
         {
           "label": "STEP 1 · (a) Outer product",
-          "text": "**Formula** (Lecture 1, s. 19): (pqᵀ)ᵢⱼ = pᵢqⱼ: row i = pᵢ × qᵀ\nqᵀ = (1, 3, −2, 1)\nRow 1 = 2qᵀ = (2, 6, −4, 2); row 2 = −1qᵀ = (−1, −3, 2, −1); row 3 = 1qᵀ = (1, 3, −2, 1); row 4 = 3qᵀ = (3, 9, −6, 3)\n**A = [[2, 6, −4, 2], [−1, −3, 2, −1], [1, 3, −2, 1], [3, 9, −6, 3]]**"
+          "text": "**Formula** · Lecture 1, s. 19\n$$(pq^{\\top})_{ij} = p_{i}q_{j}: \\text{ row } i = p_{i} \\times q^{\\top}$$\nqᵀ = (1, 3, −2, 1)\nRow 1 = 2qᵀ = (2, 6, −4, 2); row 2 = −1qᵀ = (−1, −3, 2, −1); row 3 = 1qᵀ = (1, 3, −2, 1); row 4 = 3qᵀ = (3, 9, −6, 3)\n**A = [[2, 6, −4, 2], [−1, −3, 2, −1], [1, 3, −2, 1], [3, 9, −6, 3]]**"
         },
         {
           "label": "STEP 2 · (a) Rank",
-          "text": "**Formula** (not on the slides · sir's formula list): rank = number of pivots = number of independent rows\nEvery row is a multiple of qᵀ ⇒ only one independent row ⇒ **rank(A) = 1**"
+          "text": "**Formula** · not on the slides · sir's formula list\n$$\\operatorname{rank} = \\text{ number of pivots } = \\text{ number of independent rows }$$\nEvery row is a multiple of qᵀ ⇒ only one independent row ⇒ **rank(A) = 1**"
         },
         {
           "label": "STEP 3 · (b) RREF",
-          "text": "**Formula** (Lecture 1, s. 40, 53): scale the pivot row to 1, then clear the column\nR₁ → R₁/2: (1, 3, −2, 1)\nR₂ → R₂ + R₁, R₃ → R₃ − R₁, R₄ → R₄ − 3R₁: all become (0, 0, 0, 0)\n**RREF = [[1, 3, −2, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]**"
+          "text": "**Formula** · Lecture 1, s. 40, 53\n*scale the pivot row to 1, then clear the column*\nR₁ → R₁/2: (1, 3, −2, 1)\nR₂ → R₂ + R₁, R₃ → R₃ − R₁, R₄ → R₄ − 3R₁: all become (0, 0, 0, 0)\n**RREF = [[1, 3, −2, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]**"
         },
         {
           "label": "STEP 4 · Solve Ax = 0",
-          "text": "**Formula** (Lecture 1, s. 57): pivot variable in terms of the free variables\nPivot x₁; free x₂ = r, x₃ = s, x₄ = t\nx₁ + 3x₂ − 2x₃ + x₄ = 0 ⇒ x₁ = −3r + 2s − t"
+          "text": "**Formula** · Lecture 1, s. 57\n*pivot variable in terms of the free variables*\nPivot x₁; free x₂ = r, x₃ = s, x₄ = t\nx₁ + 3x₂ − 2x₃ + x₄ = 0 ⇒ x₁ = −3r + 2s − t"
         },
         {
           "label": "STEP 5 · (c) Null-space basis",
-          "text": "**Formula** (Lecture 1, s. 57; Lecture 2, s. 33): one basis vector per free variable (set it to 1, the others to 0)\nr = 1: (−3, 1, 0, 0) · s = 1: (2, 0, 1, 0) · t = 1: (−1, 0, 0, 1)\n**Basis {(−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1)}, dim Null(A) = 3**\nCheck: rank + nullity = 1 + 3 = 4 columns ✓"
+          "text": "**Formula** · Lecture 1, s. 57; Lecture 2, s. 33\n*one basis vector per free variable (set it to 1, the others to 0)*\nr = 1: (−3, 1, 0, 0) · s = 1: (2, 0, 1, 0) · t = 1: (−1, 0, 0, 1)\n**Basis {(−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1)}, dim Null(A) = 3**\nCheck: rank + nullity = 1 + 3 = 4 columns ✓"
         },
         {
           "label": "STEP 6 · (d) w ∈ Null(A)",
-          "text": "**Formula** (Lecture 1, s. 19): Aw = p(qᵀw)\nqᵀw = 1(−11) + 3(2) + (−2)(−1) + 1(3) = −11 + 6 + 2 + 3 = 0 ⇒ Aw = p·0 = 0 ✓"
+          "text": "**Formula** · Lecture 1, s. 19\n$$Aw = p(q^{\\top}w)$$\nqᵀw = 1(−11) + 3(2) + (−2)(−1) + 1(3) = −11 + 6 + 2 + 3 = 0 ⇒ Aw = p·0 = 0 ✓"
         },
         {
           "label": "STEP 7 · (d) Coordinates of w",
-          "text": "**Formula** (Lecture 2, s. 35): every vector in the space is one combination of the basis vectors\nw = r(−3, 1, 0, 0) + s(2, 0, 1, 0) + t(−1, 0, 0, 1) ⇒ r = w₂ = 2, s = w₃ = −1, t = w₄ = 3\n**Coordinates (2, −1, 3)**\n*Optional check:* x₁ = −3(2) + 2(−1) − 3 = −11 ✓"
+          "text": "**Formula** · Lecture 2, s. 35\n*every vector in the space is one combination of the basis vectors*\nw = r(−3, 1, 0, 0) + s(2, 0, 1, 0) + t(−1, 0, 0, 1) ⇒ r = w₂ = 2, s = w₃ = −1, t = w₄ = 3\n**Coordinates (2, −1, 3)**"
         },
         {
           "label": "Answers at a glance",
@@ -131,31 +131,31 @@
         },
         {
           "label": "STEP 1 · Matrix",
-          "text": "**Formula** (Lecture 2, s. 40): write the spanning vectors as the columns of a matrix\nA = [v₁ v₂ v₃] = [[1, 0, 2], [2, 1, 3], [0, 1, −1], [1, −1, 3]]"
+          "text": "**Formula** · Lecture 2, s. 40\n*write the spanning vectors as the columns of a matrix*\nA = [v₁ v₂ v₃] = [[1, 0, 2], [2, 1, 3], [0, 1, −1], [1, −1, 3]]"
         },
         {
           "label": "STEP 2 · (a) Clear column 1",
-          "text": "**Formula** (Lecture 1, s. 40): Rᵢ → Rᵢ + cRⱼ\nR₂ → R₂ − 2R₁: (0, 1, −1) · R₄ → R₄ − R₁: (0, −1, 1)"
+          "text": "**Formula** · Lecture 1, s. 40\n$$R_{i} \\to R_{i} + cR_{j}$$\nR₂ → R₂ − 2R₁: (0, 1, −1) · R₄ → R₄ − R₁: (0, −1, 1)"
         },
         {
           "label": "STEP 3 · (a) Clear column 2, RREF and rank",
-          "text": "**Formula** (Lecture 1, s. 53): RREF\nR₃ → R₃ − R₂: (0, 0, 0) · R₄ → R₄ + R₂: (0, 0, 0)\n**RREF = [[1, 0, 2], [0, 1, −1], [0, 0, 0], [0, 0, 0]]** ⇒ pivots in columns 1, 2 ⇒ **rank(A) = 2**"
+          "text": "**Formula** · Lecture 1, s. 53\n$$\\text{RREF}$$\nR₃ → R₃ − R₂: (0, 0, 0) · R₄ → R₄ + R₂: (0, 0, 0)\n**RREF = [[1, 0, 2], [0, 1, −1], [0, 0, 0], [0, 0, 0]]** ⇒ pivots in columns 1, 2 ⇒ **rank(A) = 2**"
         },
         {
           "label": "STEP 4 · (b) Basis of W",
-          "text": "**Formula** (Lecture 2, s. 40): the original vectors in the pivot columns form a basis\n**Basis {v₁, v₂}, dim W = 2**"
+          "text": "**Formula** · Lecture 2, s. 40\n*the original vectors in the pivot columns form a basis*\n**Basis {v₁, v₂}, dim W = 2**"
         },
         {
           "label": "STEP 5 · (b) v₃ from the basis",
-          "text": "**Formula** (Lecture 2, s. 18): a non-pivot column of the RREF gives its weights on the pivot columns\nColumn 3 of the RREF = (2, −1) ⇒ **v₃ = 2v₁ − v₂**\n*Optional check:* 2(1, 2, 0, 1) − (0, 1, 1, −1) = (2, 3, −1, 3) = v₃ ✓"
+          "text": "**Formula** · Lecture 2, s. 18\n*a non-pivot column of the RREF gives its weights on the pivot columns*\nColumn 3 of the RREF = (2, −1) ⇒ **v₃ = 2v₁ − v₂**"
         },
         {
           "label": "STEP 6 · (c) Is u in W?",
-          "text": "**Formula** (Lecture 1, s. 48): u ∈ span{v₁, v₂} ⟺ [v₁ v₂ | u] is consistent\n[v₁ v₂ | u] = [[1, 0, 3], [2, 1, 8], [0, 1, 2], [1, −1, 1]]\nSame row operations: R₂ − 2R₁ → (0, 1, 2); R₄ − R₁ → (0, −1, −2); R₃ − R₂ → (0, 0, 0); R₄ + R₂ → (0, 0, 0)\n→ [[1, 0, 3], [0, 1, 2], [0, 0, 0], [0, 0, 0]]: no row [0 0 | c ≠ 0] ⇒ consistent\n**u = 3v₁ + 2v₂ ∈ W, coefficients (3, 2)**"
+          "text": "**Formula** · Lecture 1, s. 48\n$$u \\in \\text{ span }{v_{1}, v_{2}} \\iff [v_{1} v_{2} | u] \\text{ is consistent }$$\n[v₁ v₂ | u] = [[1, 0, 3], [2, 1, 8], [0, 1, 2], [1, −1, 1]]\nSame row operations: R₂ − 2R₁ → (0, 1, 2); R₄ − R₁ → (0, −1, −2); R₃ − R₂ → (0, 0, 0); R₄ + R₂ → (0, 0, 0)\n→ [[1, 0, 3], [0, 1, 2], [0, 0, 0], [0, 0, 0]]: no row [0 0 | c ≠ 0] ⇒ consistent\n**u = 3v₁ + 2v₂ ∈ W, coefficients (3, 2)**"
         },
         {
           "label": "STEP 7 · (d) Is z in W?",
-          "text": "**Formula** (Lecture 1, s. 48): a row [0 0 | c ≠ 0] means no solution\n[v₁ v₂ | z] = [[1, 0, 1], [2, 1, 0], [0, 1, 0], [1, −1, 0]]\nR₂ − 2R₁ → (0, 1, −2); R₄ − R₁ → (0, −1, −1); R₃ − R₂ → (0, 0, 2); R₄ + R₂ → (0, 0, −3)\nRows [0 0 | 2] and [0 0 | −3] ⇒ inconsistent ⇒ **z ∉ W**"
+          "text": "**Formula** · Lecture 1, s. 48\n$$a \\text{ row } [0 0 | c \\ne 0] \\text{ means no solution }$$\n[v₁ v₂ | z] = [[1, 0, 1], [2, 1, 0], [0, 1, 0], [1, −1, 0]]\nR₂ − 2R₁ → (0, 1, −2); R₄ − R₁ → (0, −1, −1); R₃ − R₂ → (0, 0, 2); R₄ + R₂ → (0, 0, −3)\nRows [0 0 | 2] and [0 0 | −3] ⇒ inconsistent ⇒ **z ∉ W**"
         },
         {
           "label": "Answers at a glance",
@@ -196,31 +196,31 @@
         },
         {
           "label": "STEP 1 · Matrix",
-          "text": "**Formula** (Lecture 2, s. 40): spanning vectors as columns\n[v₁ v₂ v₃ v₄] = [[1, 0, 1, 2], [1, 1, 2, 1], [0, 1, 1, −1]]"
+          "text": "**Formula** · Lecture 2, s. 40\n*spanning vectors as columns*\n[v₁ v₂ v₃ v₄] = [[1, 0, 1, 2], [1, 1, 2, 1], [0, 1, 1, −1]]"
         },
         {
           "label": "STEP 2 · RREF",
-          "text": "**Formula** (Lecture 1, s. 40, 53): row operations to RREF\nR₂ → R₂ − R₁: (0, 1, 1, −1)\nR₃ → R₃ − R₂: (0, 1, 1, −1) − (0, 1, 1, −1) = (0, 0, 0, 0)\n**RREF = [[1, 0, 1, 2], [0, 1, 1, −1], [0, 0, 0, 0]]**"
+          "text": "**Formula** · Lecture 1, s. 40, 53\n*row operations to RREF*\nR₂ → R₂ − R₁: (0, 1, 1, −1)\nR₃ → R₃ − R₂: (0, 1, 1, −1) − (0, 1, 1, −1) = (0, 0, 0, 0)\n**RREF = [[1, 0, 1, 2], [0, 1, 1, −1], [0, 0, 0, 0]]**"
         },
         {
           "label": "STEP 3 · (a) Basis and dimension",
-          "text": "**Formula** (Lecture 2, s. 39–40): pivot columns → basis; dimension = number of basis vectors\nPivots in columns 1, 2 ⇒ **basis {v₁, v₂}, dim U = 2**"
+          "text": "**Formula** · Lecture 2, s. 39–40\n*pivot columns → basis*\n*dimension = number of basis vectors*\nPivots in columns 1, 2 ⇒ **basis {v₁, v₂}, dim U = 2**"
         },
         {
           "label": "STEP 4 · (b) The other vectors",
-          "text": "**Formula** (Lecture 2, s. 18): non-pivot RREF column = weights on the pivot columns\nColumn 3 = (1, 1) ⇒ **v₃ = v₁ + v₂**; column 4 = (2, −1) ⇒ **v₄ = 2v₁ − v₂**"
+          "text": "**Formula** · Lecture 2, s. 18\n*non-pivot RREF column = weights on the pivot columns*\nColumn 3 = (1, 1) ⇒ **v₃ = v₁ + v₂**; column 4 = (2, −1) ⇒ **v₄ = 2v₁ − v₂**"
         },
         {
           "label": "STEP 5 · (c) Normal vector",
-          "text": "**Formula** (not on the slides · sir's formula list): n = a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁)\na = v₁ = (1, 1, 0), b = v₂ = (0, 1, 1)\nn = (1·1 − 0·1, 0·0 − 1·1, 1·1 − 1·0) = (1, −1, 1)\nPlane through 0: **x − y + z = 0**"
+          "text": "**Formula** · not on the slides · sir's formula list\n$$n = a \\times b = (a_{2}b_{3} - a_{3}b_{2}, a_{3}b_{1} - a_{1}b_{3}, a_{1}b_{2} - a_{2}b_{1})$$\na = v₁ = (1, 1, 0), b = v₂ = (0, 1, 1)\nn = (1·1 − 0·1, 0·0 − 1·1, 1·1 − 1·0) = (1, −1, 1)\nPlane through 0: **x − y + z = 0**"
         },
         {
           "label": "STEP 6 · (d) (3, 5, 2)",
-          "text": "**Formula** (from STEP 5): in U ⟺ x − y + z = 0\n3 − 5 + 2 = 0 ⇒ in U. Solve a(1, 1, 0) + b(0, 1, 1) = (3, 5, 2): a = 3, b = 2, check a + b = 5 ✓ ⇒ **= 3v₁ + 2v₂**"
+          "text": "**Formula** · from STEP 5\n$$\\text{in } U \\iff x - y + z = 0$$\n3 − 5 + 2 = 0 ⇒ in U. Solve a(1, 1, 0) + b(0, 1, 1) = (3, 5, 2): a = 3, b = 2, check a + b = 5 ✓ ⇒ **= 3v₁ + 2v₂**"
         },
         {
           "label": "STEP 7 · (d) (1, 0, 0)",
-          "text": "**Formula** (from STEP 5): in U ⟺ x − y + z = 0\n1 − 0 + 0 = 1 ≠ 0 ⇒ **not in U**"
+          "text": "**Formula** · from STEP 5\n$$\\text{in } U \\iff x - y + z = 0$$\n1 − 0 + 0 = 1 ≠ 0 ⇒ **not in U**"
         },
         {
           "label": "Answers at a glance",
@@ -261,35 +261,35 @@
         },
         {
           "label": "STEP 1 · Matrix",
-          "text": "**Formula** (Lecture 2, s. 18): put the vectors in the columns, then eliminate\nB = [v₁ v₂ v₃ v₄] = [[1, 2, 0, 1], [2, 5, 1, 0], [0, 1, 3, 2], [1, 0, 2, 4]]"
+          "text": "**Formula** · Lecture 2, s. 18\n*put the vectors in the columns, then eliminate*\nB = [v₁ v₂ v₃ v₄] = [[1, 2, 0, 1], [2, 5, 1, 0], [0, 1, 3, 2], [1, 0, 2, 4]]"
         },
         {
           "label": "STEP 2 · (a) Clear column 1",
-          "text": "**Formula** (Lecture 1, s. 40): Rᵢ → Rᵢ + cRⱼ\nR₂ → R₂ − 2R₁: (0, 1, 1, −2) · R₄ → R₄ − R₁: (0, −2, 2, 3)"
+          "text": "**Formula** · Lecture 1, s. 40\n$$R_{i} \\to R_{i} + cR_{j}$$\nR₂ → R₂ − 2R₁: (0, 1, 1, −2) · R₄ → R₄ − R₁: (0, −2, 2, 3)"
         },
         {
           "label": "STEP 3 · (a) Clear column 2",
-          "text": "**Formula** (Lecture 1, s. 40): Rᵢ → Rᵢ + cRⱼ\nR₃ → R₃ − R₂: (0, 1, 3, 2) − (0, 1, 1, −2) = (0, 0, 2, 4)\nR₄ → R₄ + 2R₂: (0, −2, 2, 3) + 2(0, 1, 1, −2) = (0, 0, 4, −1)"
+          "text": "**Formula** · Lecture 1, s. 40\n$$R_{i} \\to R_{i} + cR_{j}$$\nR₃ → R₃ − R₂: (0, 1, 3, 2) − (0, 1, 1, −2) = (0, 0, 2, 4)\nR₄ → R₄ + 2R₂: (0, −2, 2, 3) + 2(0, 1, 1, −2) = (0, 0, 4, −1)"
         },
         {
           "label": "STEP 4 · (a) Clear column 3, echelon form",
-          "text": "**Formula** (Lecture 1, s. 47, 50): row-echelon form\nR₄ → R₄ − 2R₃: (0, 0, 4, −1) − 2(0, 0, 2, 4) = (0, 0, 0, −9)\n**[[1, 2, 0, 1], [0, 1, 1, −2], [0, 0, 2, 4], [0, 0, 0, −9]]**"
+          "text": "**Formula** · Lecture 1, s. 47, 50\n*row-echelon form*\nR₄ → R₄ − 2R₃: (0, 0, 4, −1) − 2(0, 0, 2, 4) = (0, 0, 0, −9)\n**[[1, 2, 0, 1], [0, 1, 1, −2], [0, 0, 2, 4], [0, 0, 0, −9]]**"
         },
         {
           "label": "STEP 5 · (a) Independent?",
-          "text": "**Formula** (Lecture 2, s. 18): the vectors are independent ⟺ every column is a pivot column\n4 pivots in 4 columns ⇒ **v₁, …, v₄ are linearly independent**"
+          "text": "**Formula** · Lecture 2, s. 18\n*the vectors are independent ⟺ every column is a pivot column*\n4 pivots in 4 columns ⇒ **v₁, …, v₄ are linearly independent**"
         },
         {
           "label": "STEP 6 · (b) det B",
-          "text": "**Formula** (Lecture 4, s. 5, 9): row replacement keeps det, a swap flips its sign; det of a triangular matrix = product of the diagonal\nOnly replacements, no swaps ⇒ det B = 1 × 1 × 2 × (−9) = **−18**"
+          "text": "**Formula** · Lecture 4, s. 5, 9\n*row replacement keeps det, a swap flips its sign*\n*det of a triangular matrix = product of the diagonal*\nOnly replacements, no swaps ⇒ det B = 1 × 1 × 2 × (−9) = **−18**"
         },
         {
           "label": "STEP 7 · (c) Rank and dimension",
-          "text": "**Formula** (Lecture 4, s. 9; Lecture 2, s. 39): det ≠ 0 ⟺ full rank; dimension = size of a basis\ndet B ≠ 0 ⇒ **rank 4, dim span{v₁, …, v₄} = 4** (all of ℝ⁴)"
+          "text": "**Formula** · Lecture 4, s. 9; Lecture 2, s. 39\n$$\\det \\ne 0 \\iff \\text{ full rank }$$\n*dimension = size of a basis*\ndet B ≠ 0 ⇒ **rank 4, dim span{v₁, …, v₄} = 4** (all of ℝ⁴)"
         },
         {
           "label": "STEP 8 · (d) Coordinates of b",
-          "text": "**Formula** (Lecture 2, s. 35; Lecture 1, s. 53): coordinates c solve Bc = b; reduce [B | b] to RREF\n[B | b] = [[1, 2, 0, 1, −1], [2, 5, 1, 0, −1], [0, 1, 3, 2, 5], [1, 0, 2, 4, 5]]\nSame operations as STEPS 2–4, then back-substitution ⇒ RREF last column (1, −1, 2, 0)\n**c = (1, −1, 2, 0)**, i.e. b = v₁ − v₂ + 2v₃\n*Optional check:* (1 − 2 + 0, 2 − 5 + 2, 0 − 1 + 6, 1 − 0 + 4) = (−1, −1, 5, 5) = b ✓"
+          "text": "**Formula** · Lecture 2, s. 35; Lecture 1, s. 53\n*coordinates c solve Bc = b*\n*reduce [B | b] to RREF*\n[B | b] = [[1, 2, 0, 1, −1], [2, 5, 1, 0, −1], [0, 1, 3, 2, 5], [1, 0, 2, 4, 5]]\nSame operations as STEPS 2–4, then back-substitution ⇒ RREF last column (1, −1, 2, 0)\n**c = (1, −1, 2, 0)**, i.e. b = v₁ − v₂ + 2v₃"
         },
         {
           "label": "Answers at a glance",

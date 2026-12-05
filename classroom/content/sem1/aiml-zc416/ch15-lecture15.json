@@ -2214,39 +2214,55 @@
           "text": "Data: x₁ = (0, 0), y₁ = −1; x₂ = (2, 0), y₂ = +1; x₃ = (0, 2), y₃ = +1.\n\n(a) Compute the Gram matrix Gᵢⱼ = xᵢᵀxⱼ.\n(b) Write the dual objective. Using symmetry α₂ = α₃ = a and the equality constraint, reduce it to one variable and maximise.\n(c) Recover w* and b*, and write the decision boundary.\n(d) Check strong duality: dual optimum = ½‖w*‖².\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 47)"
         }
       ],
+      "answer": "G = diag(0, 4, 4); α = (1, ½, ½), W* = 1; w = (1, 1), b = −1, boundary x₁ + x₂ = 1; ½‖w‖² = 1 = W*.",
+      "priority": "optional",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; 3 support vectors, more than sir expects (28 Nov), but a good dual drill",
       "steps": [
         {
           "label": "What is tested",
-          "text": "Setting up and solving a small SVM dual, then returning to the primal."
+          "text": "The SVM dual by hand (Lecture 15 dual slides), solved with sir's three-step method: guess the support vectors → dual in one variable → w, b; then strong duality."
         },
         {
-          "label": "Plan",
-          "text": "Only x₂, x₃ have non-zero dot products, so the quadratic term is short. Σαᵢyᵢ = 0 gives α₁ = 2a."
+          "label": "Plan of attack",
+          "text": "(a) Gram matrix Gᵢⱼ = xᵢᵀxⱼ.\n(b) Balance Σαᵢyᵢ = 0 + the symmetry α₂ = α₃ = a → D(α) in a alone → dD/da = 0.\n(c) w = Σαᵢyᵢxᵢ → b from a support vector → boundary.\n(d) ½‖w‖² must equal the dual optimum."
+        },
+        {
+          "label": "Notation",
+          "text": "x₁ = (0, 0), y₁ = −1; x₂ = (2, 0), y₂ = +1; x₃ = (0, 2), y₃ = +1."
         },
         {
           "label": "STEP 1 · (a) Gram matrix",
-          "text": "**Formula** (Lecture 15, s. 6): Gram matrix Gᵢⱼ = xᵢᵀxⱼ (linear kernel)\nx₁ = 0, so its row and column are 0. x₂·x₂ = 4, x₃·x₃ = 4, x₂·x₃ = 0.\nG = **[[0, 0, 0], [0, 4, 0], [0, 0, 4]]**"
+          "text": "**Formula** · given in the question\n$$G_{ij} = x_{i}^{\\top}x_{j}$$\nx₁ = 0, so row 1 and column 1 are 0\nx₂ᵀx₂ = 4 + 0 = 4, x₃ᵀx₃ = 0 + 4 = 4, x₂ᵀx₃ = 0 + 0 = 0\n**G = [[0, 0, 0], [0, 4, 0], [0, 0, 4]]**"
         },
         {
-          "label": "STEP 2 · (b) Dual in one variable",
-          "text": "**Formula** (Lecture 15, s. 5–6): dual: max Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼxᵢᵀxⱼ s.t. αᵢ ≥ 0, Σαᵢyᵢ = 0\nW(α) = Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼGᵢⱼ = α₁ + α₂ + α₃ − ½(4α₂² + 4α₃²)\nΣαᵢyᵢ = 0: −α₁ + α₂ + α₃ = 0 ⇒ α₁ = 2a (with α₂ = α₃ = a)\nW = 2a + a + a − ½(4a² + 4a²) = **4a − 4a²**\nW′ = 4 − 8a = 0 ⇒ **a = ½** ⇒ α = (1, ½, ½), W* = 2 − 1 = **1**"
+          "label": "STEP 2 · (b) Symmetry",
+          "text": "**Formula** · given in the question\n$$\\alpha _{2} = \\alpha _{3} = a$$\nx₂ and x₃ are mirror images across the line x₁ = x₂, both distance 2 from x₁, so all three are support vectors."
         },
         {
-          "label": "STEP 3 · (c) w and b",
-          "text": "**Formula** (Lecture 15, s. 7–10): w = Σαᵢyᵢxᵢ; b from a support vector: y_s(wᵀx_s + b) = 1\nw = Σαᵢyᵢxᵢ = 1(−1)(0, 0) + ½(+1)(2, 0) + ½(+1)(0, 2) = **(1, 1)**\nFrom x₂ (y = +1): 2 + b = 1 ⇒ **b = −1**. *Check x₁:* (−1)(0 − 1) = 1 ✓\nBoundary: **x₁ + x₂ = 1**"
+          "label": "STEP 3 · (b) Balance condition",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\n−α₁ + a + a = 0 ⇒ **α₁ = 2a**"
         },
         {
-          "label": "STEP 4 · (d) Strong duality",
-          "text": "**Formula** (Lecture 14, s. 9): strong duality: primal ½‖w‖² = dual W*\n½‖w‖² = ½(1 + 1) = **1** = W* ✓"
+          "label": "STEP 4 · (b) Write and maximise the dual",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (expanding L into the dual)’, watermarked PDF p. 475\n$$D(\\alpha ) = \\sum \\alpha _{i} - \\tfrac{1}{2} \\sum _{i}\\sum _{j} \\alpha _{i}\\alpha _{j}y_{i}y_{j}(x_{i}^{\\top}x_{j})$$\nΣαᵢ = 2a + a + a = 4a; only G₂₂ and G₃₃ are non-zero:\n(2, 2): a²(+1)(+1)(4) = 4a² · (3, 3): 4a² · every term with x₁ or G₂₃ is 0D(a) = 4a − ½(8a²) = **4a − 4a²**\ndD/da = 4 − 8a = 0 ⇒ **a = ½** ⇒ **α = (1, ½, ½)**, D* = 2 − 1 = **1**"
+        },
+        {
+          "label": "STEP 5 · (c) w, b and the boundary",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\nw = 1(−1)[[0], [0]] + ½(+1)[[2], [0]] + ½(+1)[[0], [2]] = **[[1], [1]]**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$b = y_{s} - w^{\\top}x_{s} \\text{ for a support vector } x_{s}$$\nb from x₂ (y = +1): 2 + 0 + b = 1 ⇒ **b = −1**\nBoundary **x₁ + x₂ = 1**"
+        },
+        {
+          "label": "STEP 6 · (d) Strong duality",
+          "text": "**Formula** · given in the question\n$$\\text{dual optimum } D* = \\tfrac{1}{2}\\|w*\\|^{2}$$\n½‖w‖² = ½(1 + 1) = **1** = D* ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) G = diag(0, 4, 4)\n(b) D = 4a − 4a², a = ½ ⇒ α = (1, ½, ½), D* = 1\n(c) w = (1, 1), b = −1, boundary x₁ + x₂ = 1\n(d) ½‖w‖² = 1 = D*"
         },
         {
           "label": "Where marks are lost",
           "text": "• Dropping the yᵢyⱼ signs in the quadratic term.\n• Computing b from a point with α = 0."
         }
-      ],
-      "answer": "G = diag(0, 4, 4); α = (1, ½, ½), W* = 1; w = (1, 1), b = −1, boundary x₁ + x₂ = 1; ½‖w‖² = 1 = W*.",
-      "priority": "optional",
-      "priorityWhy": "Saurabh sir's Solved Practice Set; 3 support vectors, more than sir expects (28 Nov), but a good dual drill"
+      ]
     },
     {
       "title": "Soft margin · Sourabh P48: slacks, hinge loss and the effect of C",
@@ -2260,35 +2276,51 @@
           "text": "Data: (3, 1)⁺, (1, 0.5)⁺, (0, 1)⁻, (2, 1.5)⁻, (1, 2)⁻. Soft-margin objective ½‖w‖² + CΣξᵢ with ξᵢ = max(0, 1 − yᵢ(wᵀxᵢ + b)).\n\n(a) For w = (1, −1), b = 0 compute yᵢf(xᵢ) and every slack ξᵢ.\n(b) Classify each point as: outside the margin, inside the margin, or misclassified.\n(c) Compare the objective for (w, b) = ((1, −1), 0) and ((2, −2), 0) when C = 1 and when C = 10.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 48)"
         }
       ],
+      "answer": "ξ = (0, 0.5, 0, 1.5, 0); (1, 0.5) inside the margin, (2, 1.5) misclassified, the rest outside; C = 1: 3 vs 6, C = 10: 21 vs 24, first is better.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 2 (soft-margin cost)",
       "steps": [
         {
           "label": "What is tested",
-          "text": "Reading slack values and how C trades margin width against violations (sir's type 2)."
+          "text": "M4–M5, the soft margin (Lecture 15 slack and hinge slides, as in Mar 2026 Q6 and Sep 2025 Q5): scores, slacks, where each point sits, and the objective for two C values."
         },
         {
-          "label": "Plan",
-          "text": "Table f, yf, ξ for both candidates; then the objective is one line each. ξ = 0: on/outside the margin; 0 < ξ ≤ 1: inside the margin but correct; ξ > 1: misclassified."
+          "label": "Plan of attack",
+          "text": "(a) Score yᵢ(wᵀxᵢ + b) for every point → hinge ξᵢ = max(0, 1 − score).\n(b) Read each point's position from ξ.\n(c) ½‖w‖² + CΣξ for both models and both C."
         },
         {
-          "label": "STEP 1 · (a) Slacks",
-          "text": "**Formula** (Lecture 15, s. 19–22): slack ξᵢ = max(0, 1 − yᵢ f(xᵢ)) (hinge loss, L15 s. 14–15)\nf = wᵀx + b. For w = (1, −1): f = x₁ − x₂. For w = (2, −2): f = 2(x₁ − x₂).\n\n| point | y | f (w = (1, −1)) | yf | ξ | ξ for (2, −2) |\n| (3, 1) | +1 | 2 | 2 | 0 | 0 |\n| (1, 0.5) | +1 | 0.5 | 0.5 | **0.5** | 0 |\n| (0, 1) | −1 | −1 | 1 | 0 | 0 |\n| (2, 1.5) | −1 | 0.5 | −0.5 | **1.5** | 2 |\n| (1, 2) | −1 | −1 | 1 | 0 | 0 |"
+          "label": "Notation",
+          "text": "Points (3, 1)⁺, (1, 0.5)⁺, (0, 1)⁻, (2, 1.5)⁻, (1, 2)⁻. Model A: w = (1, −1), b = 0 ⇒ f = x₁ − x₂. Model B: w = (2, −2), b = 0 ⇒ f = 2(x₁ − x₂)."
         },
         {
-          "label": "STEP 2 · (b) Classify the points",
-          "text": "**Formula** (Lecture 15, s. 20–22): ξ = 0 on/outside the margin; 0 < ξ ≤ 1 inside but correct; ξ > 1 misclassified\n(3, 1), (0, 1), (1, 2): ξ = 0 ⇒ **on or outside the margin**.\n(1, 0.5): ξ = 0.5 ⇒ **inside the margin, still correct**.\n(2, 1.5): ξ = 1.5 > 1 ⇒ **misclassified**."
+          "label": "STEP 1 · (a) Scores for model A",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$\\begin{gathered}f(x) = w^{\\top}x + b \\\\ \\text{score } = y\\cdot f(x)\\end{gathered}$$\n| Point | y | f = x₁ − x₂ | score y·f |\n| (3, 1) | +1 | 2 | 2 |\n| (1, 0.5) | +1 | 0.5 | 0.5 |\n| (0, 1) | −1 | −1 | 1 |\n| (2, 1.5) | −1 | 0.5 | −0.5 |\n| (1, 2) | −1 | −1 | 1 |"
         },
         {
-          "label": "STEP 3 · (c) Objectives",
-          "text": "**Formula** (Lecture 15, s. 18–22): soft margin: min ½‖w‖² + C Σξᵢ; C trades margin width against slack\n(1, −1): ½‖w‖² = ½(1 + 1) = 1, Σξ = 0.5 + 1.5 = 2\n(2, −2): ½‖w‖² = ½(4 + 4) = 4, Σξ = 2\n\n| | ½‖w‖² + C·Σξ, C = 1 | C = 10 |\n| (1, −1) | 1 + 2 = **3** | 1 + 20 = **21** |\n| (2, −2) | 4 + 2 = 6 | 4 + 20 = 24 |\n\nThe first is better for both C: the same slack total, but a smaller ‖w‖ (wider margin)."
+          "label": "STEP 2 · (a) Slacks (hinge losses) for model A",
+          "text": "**Formula** · given in the question\n$$\\text{hinge loss } = \\max(0, 1 - y_{i}(w^{\\top}x_{i} + b)) = \\xi _{i}$$\nmax(0, 1 − 2) = 0 · max(0, 1 − 0.5) = **0.5** · max(0, 1 − 1) = 0 · max(0, 1 + 0.5) = **1.5** · max(0, 1 − 1) = 0**ξ = (0, 0.5, 0, 1.5, 0)**, Σξ = 2"
+        },
+        {
+          "label": "STEP 3 · (b) Where each point sits",
+          "text": "**Formula** · Lecture 15 · slide ‘Soft Margin Classification’, watermarked PDF p. 494\n*ξ = 0: on or outside the margin*\n$$0 < \\xi \\le 1: \\text{ inside, correct side }$$\n*ξ > 1: misclassified*\n(3, 1), (0, 1), (1, 2): ξ = 0 ⇒ **on or outside the margin**\n(1, 0.5): ξ = 0.5 ⇒ **inside the margin, correct side**\n(2, 1.5): ξ = 1.5 > 1 ⇒ **misclassified**"
+        },
+        {
+          "label": "STEP 4 · (c) Slacks for model B",
+          "text": "**Formula** · given in the question\n$$\\text{hinge loss } = \\max(0, 1 - y_{i}(w^{\\top}x_{i} + b)) = \\xi _{i}$$\nscores double: 4, 1, 2, −1, 2 ⇒ ξ = (0, 0, 0, 2, 0), Σξ = 2"
+        },
+        {
+          "label": "STEP 5 · (c) Objectives",
+          "text": "**Formula** · given in the question\n$$\\tfrac{1}{2}\\|w\\|^{2} + C\\sum \\xi _{i}$$\nA: ½‖w‖² = ½(1 + 1) = 1 · B: ½‖w‖² = ½(4 + 4) = 4 · both have Σξ = 2C = 1: A = 1 + 2 = **3**, B = 4 + 2 = **6**\nC = 10: A = 1 + 20 = **21**, B = 4 + 20 = **24**\nA is lower for both C: the same total slack with a smaller ‖w‖ (a wider margin) ⇒ **model A is better**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) scores 2, 0.5, 1, −0.5, 1; ξ = (0, 0.5, 0, 1.5, 0)\n(b) (1, 0.5) inside the margin; (2, 1.5) misclassified; the rest on/outside\n(c) C = 1: 3 vs 6; C = 10: 21 vs 24 ⇒ A better"
         },
         {
           "label": "Where marks are lost",
           "text": "• Using 1 − f instead of 1 − yf for the negative points.\n• Forgetting the ½ on ‖w‖²."
         }
-      ],
-      "answer": "ξ = (0, 0.5, 0, 1.5, 0); (1, 0.5) inside the margin, (2, 1.5) misclassified, the rest outside; C = 1: 3 vs 6, C = 10: 21 vs 24, first is better.",
-      "priority": "must",
-      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 2 (soft-margin cost)"
+      ]
     },
     {
       "title": "Hard margin · Sourabh Companion Q10: three points, and a trap (5 marks)",

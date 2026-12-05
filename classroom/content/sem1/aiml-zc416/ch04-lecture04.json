@@ -64,23 +64,23 @@
         },
         {
           "label": "STEP 1 · (a) Column 1",
-          "text": "**Formula** (Lecture 4, s. 30): A = LLᵀ: l₁₁ = √a₁₁, lᵢ₁ = aᵢ₁ / l₁₁\nl₁₁ = √4 = 2, l₂₁ = 2/2 = 1, l₃₁ = 2/2 = 1"
+          "text": "**Formula** · given in the question; entries Lecture 4, s. 30\n$$\\begin{gathered}A = LL^{\\top} \\\\ L \\text{ lower-triangular with positive diagonal }: l_{11} = \\sqrt{a_{11}} \\\\ l_{i1} = \\frac{a_{i1}}{l_{11}}\\end{gathered}$$\nl₁₁ = √4 = 2, l₂₁ = 2/2 = 1, l₃₁ = 2/2 = 1"
         },
         {
           "label": "STEP 2 · (a) Columns 2 and 3",
-          "text": "**Formula** (Lecture 4, s. 30): lⱼⱼ = √(aⱼⱼ − Σ_{k<j} lⱼₖ²), lᵢⱼ = (aᵢⱼ − Σ_{k<j} lᵢₖlⱼₖ) / lⱼⱼ\nl₂₂ = √(5 − 1²) = 2, l₃₂ = (3 − 1·1)/2 = 1\nl₃₃ = √(6 − 1² − 1²) = 2\n\nL = **[[2, 0, 0], [1, 2, 0], [1, 1, 2]]**   (*check:* LLᵀ = A ✓)"
+          "text": "**Formula** · Lecture 4, s. 30\n$$\\begin{gathered}l_{jj} = \\sqrt{a_{jj} - \\sum _{k<j} l_{jk}^{2}} \\\\ l_{ij} = \\frac{a_{ij} - \\sum _{k<j} l_{ik}l_{jk}}{l_{jj}}\\end{gathered}$$\nl₂₂ = √(5 − 1²) = 2, l₃₂ = (3 − 1·1)/2 = 1\nl₃₃ = √(6 − 1² − 1²) = 2\n\nL = **[[2, 0, 0], [1, 2, 0], [1, 1, 2]]**   (*check:* LLᵀ = A ✓)"
         },
         {
           "label": "STEP 3 · (b) Forward: Ly = b",
-          "text": "**Formula** (Lecture 4, s. 31; substitution: sir's formula list): Ax = b ⇒ L(Lᵀx) = b: first solve Ly = b top-down\ny₁ = 4/2 = 2\ny₂ = (0 − 1·2)/2 = −1\ny₃ = (5 − 1·2 − 1·(−1))/2 = 2\n**y = (2, −1, 2)**"
+          "text": "**Formula** · given in the question\n*forward substitution Ly = b*\ny₁ = 4/2 = 2\ny₂ = (0 − 1·2)/2 = −1\ny₃ = (5 − 1·2 − 1·(−1))/2 = 2\n**y = (2, −1, 2)**"
         },
         {
           "label": "STEP 4 · (b) Back: Lᵀx = y",
-          "text": "**Formula** (Lecture 4, s. 31; substitution: sir's formula list): then solve Lᵀx = y bottom-up\nLᵀ = [[2, 1, 1], [0, 2, 1], [0, 0, 2]]\nx₃ = 2/2 = 1\nx₂ = (−1 − 1·1)/2 = −1\nx₁ = (2 − 1·(−1) − 1·1)/2 = 1\n**x = (1, −1, 1)**   *check:* A(1, −1, 1)ᵀ = (4, 0, 5) ✓"
+          "text": "**Formula** · given in the question\n$$\\text{back substitution } L^{\\top}x = y$$\nLᵀ = [[2, 1, 1], [0, 2, 1], [0, 0, 2]]\nx₃ = 2/2 = 1\nx₂ = (−1 − 1·1)/2 = −1\nx₁ = (2 − 1·(−1) − 1·1)/2 = 1\n**x = (1, −1, 1)**   *check:* A(1, −1, 1)ᵀ = (4, 0, 5) ✓"
         },
         {
           "label": "STEP 5 · (c) Determinant",
-          "text": "**Formula** (Lecture 4, s. 30; det of triangular Lecture 4, s. 9): det A = det L · det Lᵀ = (∏lⱼⱼ)²\ndet(A) = det(L)² = (2·2·2)² = **64**"
+          "text": "**Formula** · Lecture 4, s. 30; det of triangular Lecture 4, s. 9\n$$\\text{det A } = \\det L \\cdot \\det L^{\\top} = (\\prod l_{jj})^{2}$$\ndet(A) = det(L)² = (2·2·2)² = **64**"
         },
         {
           "label": "Where marks are lost",

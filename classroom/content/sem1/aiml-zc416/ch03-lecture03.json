@@ -1366,23 +1366,23 @@
         },
         {
           "label": "STEP 1 · (a) Symmetric and positive definite",
-          "text": "**Formula** (Lecture 3, s. 5; Lecture 8, s. 17): ⟨x, y⟩ = xᵀAy is an inner product ⟺ A symmetric positive definite; PD ⟺ leading minors D₁, D₂, D₃ > 0 (Sylvester)\nAᵀ = A (a₁₂ = a₂₁ = 1, a₂₃ = a₃₂ = 1, a₁₃ = a₃₁ = 0).\nD₁ = 2 > 0\nD₂ = 2·2 − 1·1 = 3 > 0\nD₃ = 2(2·2 − 1·1) − 1(1·2 − 1·0) + 0 = 6 − 2 = 4 > 0\nAll > 0 ⇒ positive definite ⇒ ⟨·,·⟩_{A} is an inner product."
+          "text": "**Formula** · Lecture 3, s. 5; Lecture 8, s. 17\n$$\\begin{gathered}\\langle x, y\\rangle = x^{\\top}Ay \\text{ is an inner product } \\iff A \\text{ symmetric positive definite } \\\\ PD \\iff \\text{ leading minors } D_{1}, D_{2}, D_{3} > 0 (\\text{ Sylvester })\\end{gathered}$$\nAᵀ = A (a₁₂ = a₂₁ = 1, a₂₃ = a₃₂ = 1, a₁₃ = a₃₁ = 0).\nD₁ = 2 > 0\nD₂ = 2·2 − 1·1 = 3 > 0\nD₃ = 2(2·2 − 1·1) − 1(1·2 − 1·0) + 0 = 6 − 2 = 4 > 0\nAll > 0 ⇒ positive definite ⇒ ⟨·,·⟩_{A} is an inner product."
         },
         {
           "label": "STEP 2 · (b) Written out",
-          "text": "**Formula** (Lecture 3, s. 5): ⟨x, y⟩_A = xᵀAy = Σᵢ Σⱼ aᵢⱼ xᵢ yⱼ\n⟨x, y⟩_{A} = Σᵢ Σⱼ aᵢⱼ xᵢ yⱼ\n= 2x₁y₁ + x₁y₂ + x₂y₁ + 2x₂y₂ + x₂y₃ + x₃y₂ + 2x₃y₃"
+          "text": "**Formula** · Lecture 3, s. 5\n$$\\langle x, y\\rangle _A = x^{\\top}Ay = \\sum _{i} \\sum _{j} a_{ij} x_{i} y_{j}$$\n⟨x, y⟩_{A} = Σᵢ Σⱼ aᵢⱼ xᵢ yⱼ\n= 2x₁y₁ + x₁y₂ + x₂y₁ + 2x₂y₂ + x₂y₃ + x₃y₂ + 2x₃y₃"
         },
         {
           "label": "STEP 3 · (c) k for ⟨·,·⟩_{A}",
-          "text": "**Formula** (Lecture 3, s. 14): u ⊥ v ⟺ ⟨u, v⟩ = 0, with ⟨u, v⟩_A = uᵀ(Av)\nAv = [[2 + 1 + 0], [1 + 2 + 1], [0 + 1 + 2]] = [[3], [4], [3]]\n⟨u, v⟩_{A} = uᵀ(Av) = 1·3 + k·4 + 0·3 = 3 + 4k\n3 + 4k = 0 ⇒ **k = −3/4**"
+          "text": "**Formula** · Lecture 3, s. 14\n$$\\begin{gathered}u \\perp v \\iff \\langle u, v\\rangle = 0 \\\\ \\text{with } \\langle u, v\\rangle _A = u^{\\top}(Av)\\end{gathered}$$\nAv = [[3], [4], [3]]\n⟨u, v⟩_{A} = uᵀ(Av) = 1·3 + k·4 + 0·3 = 3 + 4k\n3 + 4k = 0 ⇒ **k = −3/4**"
         },
         {
           "label": "STEP 4 · (c) k for the dot product",
-          "text": "**Formula** (Lecture 3, s. 3, 14): dot product xᵀy = Σ xᵢyᵢ; orthogonal ⟺ xᵀy = 0\nu·v = 1·1 + k·1 + 0·1 = 1 + k = 0 ⇒ **k = −1**\nDifferent k: orthogonality depends on the inner product."
+          "text": "**Formula** · Lecture 3, s. 3, 14\n$$\\begin{gathered}\\text{dot product } x^{\\top}y = \\sum x_{i}y_{i} \\\\ \\text{orthogonal } \\iff x^{\\top}y = 0\\end{gathered}$$\nu·v = 1·1 + k·1 + 0·1 = 1 + k = 0 ⇒ **k = −1**\nDifferent k: orthogonality depends on the inner product."
         },
         {
           "label": "STEP 5 · (d) Lengths",
-          "text": "**Formula** (Lecture 3, s. 7): ‖x‖ = √⟨x, x⟩ (A-length √(xᵀAx), ordinary length √(xᵀx))\n‖v‖²_{A} = vᵀ(Av) = 1·3 + 1·4 + 1·3 = 10 ⇒ **‖v‖_{A} = √10 ≈ 3.162**\n‖v‖² = 1 + 1 + 1 = 3 ⇒ **‖v‖ = √3 ≈ 1.732**"
+          "text": "**Formula** · Lecture 3, s. 7\n$$\\|x\\| = \\sqrt{\\langle x, x\\rangle } (A-\\text{ length } \\sqrt{x^{\\top}Ax}, \\text{ ordinary length } \\sqrt{x^{\\top}x})$$\n‖v‖²_{A} = vᵀ(Av) = 1·3 + 1·4 + 1·3 = 10 ⇒ **‖v‖_{A} = √10 ≈ 3.162**\n‖v‖² = 1 + 1 + 1 = 3 ⇒ **‖v‖ = √3 ≈ 1.732**"
         },
         {
           "label": "Where marks are lost",
@@ -1720,23 +1720,23 @@
         },
         {
           "label": "STEP 1 · (a)",
-          "text": "**Formula** (Lecture 3, s. 5): ⟨x, y⟩ = xᵀAy is an inner product ⟺ A symmetric positive definite; a diagonal A is PD ⟺ every diagonal entry > 0\nA = diag(1, 2, 3): symmetric with positive diagonal (a diagonal matrix is PD exactly when its diagonal is positive)."
+          "text": "**Formula** · Lecture 3, s. 5\n$$\\begin{gathered}\\langle x, y\\rangle = x^{\\top}Ay \\text{ is an inner product } \\iff A \\text{ symmetric positive definite } \\\\ a \\text{ diagonal A is } PD \\iff \\text{ every diagonal entry } > 0\\end{gathered}$$\nA = diag(1, 2, 3): symmetric with positive diagonal (a diagonal matrix is PD exactly when its diagonal is positive)."
         },
         {
           "label": "STEP 2 · (b) Lengths",
-          "text": "**Formula** (Lecture 3, s. 7): ‖x‖ = √⟨x, x⟩ = √(Σ wᵢxᵢ²) for A = diag(w₁, w₂, w₃)\n⟨u, u⟩ = 1·1 + 2·1 + 3·1 = 6 ⇒ ‖u‖ = √6 ≈ 2.449\n⟨v, v⟩ = 1·9 + 2·0 + 3·1 = 12 ⇒ ‖v‖ = √12 ≈ 3.464"
+          "text": "**Formula** · Lecture 3, s. 7\n$$\\|x\\| = \\sqrt{\\langle x, x\\rangle } = \\sqrt{\\sum w_{i}x_{i}^{2}} \\text{ for A } = \\operatorname{diag}(w_{1}, w_{2}, w_{3})$$\n⟨u, u⟩ = 1·1 + 2·1 + 3·1 = 6 ⇒ ‖u‖ = √6 ≈ 2.449\n⟨v, v⟩ = 1·9 + 2·0 + 3·1 = 12 ⇒ ‖v‖ = √12 ≈ 3.464"
         },
         {
           "label": "STEP 3 · (b) Distance",
-          "text": "**Formula** (Lecture 3, s. 9): d(u, v) = ‖u − v‖ = √⟨u − v, u − v⟩\nu − v = [[−2], [1], [2]]\n⟨u − v, u − v⟩ = 1·4 + 2·1 + 3·4 = 18 ⇒ d(u, v) = √18 ≈ 4.243"
+          "text": "**Formula** · Lecture 3, s. 9\n$$d(u, v) = \\|u - v\\| = \\sqrt{\\langle u - v, u - v\\rangle }$$\nu − v = [[−2], [1], [2]]\n⟨u − v, u − v⟩ = 1·4 + 2·1 + 3·4 = 18 ⇒ d(u, v) = √18 ≈ 4.243"
         },
         {
           "label": "STEP 4 · (c) Angles",
-          "text": "**Formula** (Lecture 3, s. 12): cos θ = ⟨u, v⟩ / (‖u‖ ‖v‖)\n⟨u, v⟩ = 1·3 + 2·0 + 3·(−1) = 0 ⇒ cos θ = 0 ⇒ **θ = 90°** in this inner product.\nDot product: u·v = 3 + 0 − 1 = 2, ‖u‖ = √3, ‖v‖ = √10\ncos θ = 2/√30 ≈ 0.3651 ⇒ θ ≈ 68.58°"
+          "text": "**Formula** · Lecture 3, s. 12\n$$\\cos \\theta = \\langle u, \\frac{v\\rangle}{\\|u\\| \\|v\\|}$$\n⟨u, v⟩ = 1·3 + 2·0 + 3·(−1) = 0 ⇒ cos θ = 0 ⇒ **θ = 90°** in this inner product.\nDot product: u·v = 3 + 0 − 1 = 2, ‖u‖ = √3, ‖v‖ = √10\ncos θ = 2/√30 ≈ 0.3651 ⇒ θ ≈ 68.58°"
         },
         {
           "label": "STEP 5 · (d)",
-          "text": "**Formula** (not on the slides · sir's formula list): projection coefficient α = ⟨v, u⟩ / ⟨u, u⟩\nα = ⟨v, u⟩/⟨u, u⟩ = 0/6 = **0**: v is already ⊥ u."
+          "text": "**Formula** · not on the slides · sir's formula list\n$$\\text{projection coefficient } \\alpha = \\langle v, \\frac{u\\rangle}{\\langle u}, u\\rangle$$\nα = ⟨v, u⟩/⟨u, u⟩ = 0/6 = **0**: v is already ⊥ u."
         },
         {
           "label": "Where marks are lost",
@@ -2032,27 +2032,27 @@
         },
         {
           "label": "STEP 1 · (a) Is ⟨v₁, v₂⟩ = 0?",
-          "text": "**Formula** (Lecture 3, s. 5, 14): ⟨x, y⟩ = xᵀAy; orthogonal ⟺ ⟨x, y⟩ = 0\nAv₁ = [[3·1 + 1·0 + 0·1], [1·1 + 2·0 + 0·1], [0 + 0 + 1·1]] = [[3], [1], [1]]   (keep this: it is reused below)\n⟨v₁, v₂⟩ = ⟨v₂, v₁⟩ (A is symmetric, so the order doesn't matter) = v₂ᵀ(Av₁) = 1·3 + 1·1 + 0·1 = **4** ⇒ **not orthogonal under A**.\n*Same number the other way:* Av₂ = [[4], [3], [0]], v₁ᵀ(Av₂) = 1·4 + 0·3 + 1·0 = 4 ✓\nDot product: v₁·v₂ = 1 + 0 + 0 = 1 ⇒ not orthogonal either."
+          "text": "**Formula** · Lecture 3, s. 5, 14\n$$\\begin{gathered}\\langle x, y\\rangle = x^{\\top}Ay \\\\ \\text{orthogonal } \\iff \\langle x, y\\rangle = 0\\end{gathered}$$\nAv₁ = [[3], [1], [1]]   (keep this: it is reused below)\n⟨v₁, v₂⟩ = v₂ᵀ(Av₁) = 1·3 + 1·1 + 0·1 = **4** ⇒ **not orthogonal under A** (A is symmetric, so the order doesn't matter)\nDot product: v₁·v₂ = 1 + 0 + 0 = 1 ⇒ not orthogonal either."
         },
         {
           "label": "STEP 2 · (b) Keep the first vector",
-          "text": "**Formula** (Lecture 3, s. 7): ⟨u, u⟩ = uᵀ(Au) (squared A-length)\nu₁ = v₁ = [[1], [0], [1]]\n⟨u₁, u₁⟩ = u₁ᵀ(Au₁) = 1·3 + 0·1 + 1·1 = **4**"
+          "text": "**Formula** · Lecture 3, s. 7\n$$\\langle u, u\\rangle = u^{\\top}(Au) (\\text{ squared A-length })$$\nu₁ = v₁ = [[1], [0], [1]]\n⟨u₁, u₁⟩ = u₁ᵀ(Au₁) = 1·3 + 0·1 + 1·1 = **4**"
         },
         {
           "label": "STEP 3 · (b) Shadow coefficient",
-          "text": "**Formula** (Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)): α = ⟨v₂, u₁⟩ / ⟨u₁, u₁⟩ with the A inner product\n⟨v₂, u₁⟩ = v₂ᵀ(Au₁) = 1·3 + 1·1 + 0·1 = 4\nα = ⟨v₂, u₁⟩ / ⟨u₁, u₁⟩ = 4/4 = **1**"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$\\alpha = \\langle v_{2}, u_{1}\\frac{\\rangle}{\\langle u_{1}}, u_{1}\\rangle \\text{ with the A inner product }$$\n⟨v₂, u₁⟩ = v₂ᵀ(Au₁) = 1·3 + 1·1 + 0·1 = 4\nα = ⟨v₂, u₁⟩ / ⟨u₁, u₁⟩ = 4/4 = **1**"
         },
         {
           "label": "STEP 4 · (b) Subtract the shadow",
-          "text": "**Formula** (Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)): u₂ = v₂ − α u₁\nu₂ = v₂ − α·u₁ = [[1 − 1], [1 − 0], [0 − 1]] = **[[0], [1], [−1]]**\n*Check:* ⟨u₂, u₁⟩ = u₂ᵀ(Au₁) = 0·3 + 1·1 + (−1)·1 = 0 ✓"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{2} = v_{2} - \\alpha u_{1}$$\nu₂ = v₂ − α·u₁ = [[1 − 1], [1 − 0], [0 − 1]] = **[[0], [1], [−1]]**\n*Check:* ⟨u₂, u₁⟩ = u₂ᵀ(Au₁) = 0·3 + 1·1 + (−1)·1 = 0 ✓"
         },
         {
           "label": "STEP 5 · (b) Normalise with the A-length",
-          "text": "**Formula** (Lecture 3, s. 7, 20–21): eᵢ = uᵢ / ‖uᵢ‖_A = uᵢ / √(uᵢᵀAuᵢ)\ne₁ = u₁/√⟨u₁, u₁⟩ = u₁/√4 = **(1/2)·[[1], [0], [1]]**\nAu₂ = [[3·0 + 1·1 + 0], [1·0 + 2·1 + 0], [0 + 0 + 1·(−1)]] = [[1], [2], [−1]]\n⟨u₂, u₂⟩ = u₂ᵀ(Au₂) = 0·1 + 1·2 + (−1)(−1) = 3 ⇒ e₂ = u₂/√3 = **(1/√3)·[[0], [1], [−1]]**"
+          "text": "**Formula** · Lecture 3, s. 7, 20–21\n$$e_{i} = \\frac{u_{i}}{\\|u_{i}\\|}_A = \\frac{u_{i}}{\\sqrt{u_{i}^{\\top}Au_{i}}}$$\ne₁ = u₁/√⟨u₁, u₁⟩ = u₁/√4 = **(1/2)·[[1], [0], [1]]**\nAu₂ = [[1], [2], [−1]] ⇒ ⟨u₂, u₂⟩ = u₂ᵀ(Au₂) = 0 + 2 + 1 = 3 ⇒ e₂ = u₂/√3 = **(1/√3)·[[0], [1], [−1]]**"
         },
         {
           "label": "STEP 6 · (c) Verify",
-          "text": "**Formula** (Lecture 3, s. 20–21): orthonormal: ⟨eᵢ, eⱼ⟩ = 0 (i ≠ j) and ⟨eᵢ, eᵢ⟩ = 1\n⟨e₁, e₂⟩ = (1/(2√3))·⟨u₁, u₂⟩ = 0 ✓\n⟨e₂, e₂⟩ = ⟨u₂, u₂⟩/3 = 3/3 = 1 ✓"
+          "text": "**Formula** · Lecture 3, s. 20–21\n$$\\text{orthonormal }: \\langle e_{i}, e_{j}\\rangle = 0 (i \\ne j) \\text{ and } \\langle e_{i}, e_{i}\\rangle = 1$$\n⟨e₁, e₂⟩ = (1/(2√3))·⟨u₁, u₂⟩ = 0 ✓\n⟨e₂, e₂⟩ = ⟨u₂, u₂⟩/3 = 3/3 = 1 ✓"
         },
         {
           "label": "Where marks are lost",
@@ -2090,27 +2090,27 @@
         },
         {
           "label": "STEP 1 · (a) u₁",
-          "text": "**Formula** (Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)): u₁ = v₁\nu₁ = v₁ = [[1], [1], [0]], ‖u₁‖² = 2"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{1} = v_{1}$$\nu₁ = v₁ = [[1], [1], [0]], ‖u₁‖² = 2"
         },
         {
           "label": "STEP 2 · (a) u₂",
-          "text": "**Formula** (Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)): u₂ = v₂ − (⟨v₂, u₁⟩ / ⟨u₁, u₁⟩) u₁\nv₂·u₁ = 1 ⇒ u₂ = v₂ − (1/2)u₁ = [[1 − ½], [0 − ½], [1]] = [[½], [−½], [1]], ‖u₂‖² = ¼ + ¼ + 1 = 3/2"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{2} = v_{2} - (\\langle v_{2}, u_{1}\\frac{\\rangle}{\\langle u_{1}}, u_{1}\\rangle ) u_{1}$$\nv₂·u₁ = 1 ⇒ u₂ = v₂ − (1/2)u₁ = [[1 − ½], [0 − ½], [1]] = [[½], [−½], [1]], ‖u₂‖² = ¼ + ¼ + 1 = 3/2"
         },
         {
           "label": "STEP 3 · (a) u₃",
-          "text": "**Formula** (Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)): u₃ = v₃ − (⟨v₃, u₁⟩ / ⟨u₁, u₁⟩) u₁ − (⟨v₃, u₂⟩ / ⟨u₂, u₂⟩) u₂\nv₃·u₁ = 1, v₃·u₂ = 0 − ½ + 1 = ½\nu₃ = v₃ − (1/2)u₁ − (½ ÷ 3/2)u₂ = v₃ − ½u₁ − ⅓u₂\n= [[0 − ½ − ⅙], [1 − ½ + ⅙], [1 − 0 − ⅓]] = [[−⅔], [⅔], [⅔]], ‖u₃‖² = 4/3"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{3} = v_{3} - (\\langle v_{3}, u_{1}\\frac{\\rangle}{\\langle u_{1}}, u_{1}\\rangle ) u_{1} - (\\langle v_{3}, u_{2}\\frac{\\rangle}{\\langle u_{2}}, u_{2}\\rangle ) u_{2}$$\nv₃·u₁ = 1, v₃·u₂ = 0 − ½ + 1 = ½\nu₃ = v₃ − (1/2)u₁ − (½ ÷ 3/2)u₂ = v₃ − ½u₁ − ⅓u₂\n= [[0 − ½ − ⅙], [1 − ½ + ⅙], [1 − 0 − ⅓]] = [[−⅔], [⅔], [⅔]], ‖u₃‖² = 4/3"
         },
         {
           "label": "STEP 4 · (a) Normalise",
-          "text": "**Formula** (Lecture 3, s. 20–21): orthonormal basis: eᵢ = uᵢ / ‖uᵢ‖\ne₁ = (1/√2)·[[1], [1], [0]], e₂ = (1/√6)·[[1], [−1], [2]], e₃ = (1/√3)·[[−1], [1], [1]]"
+          "text": "**Formula** · Lecture 3, s. 20–21\n$$\\text{orthonormal basis }: e_{i} = \\frac{u_{i}}{\\|u_{i}\\|}$$\ne₁ = (1/√2)·[[1], [1], [0]], e₂ = (1/√6)·[[1], [−1], [2]], e₃ = (1/√3)·[[−1], [1], [1]]"
         },
         {
           "label": "STEP 5 · (b)",
-          "text": "**Formula** (Lecture 3, s. 17–18): orthogonal Q: QᵀQ = I = QQᵀ, Qᵀ = Q⁻¹, lengths preserved; det Q = ±1\nColumns orthonormal ⇒ QᵀQ = I₃ and |det Q| = 1."
+          "text": "**Formula** · Lecture 3, s. 17–18\n$$\\begin{gathered}\\text{orthogonal } Q: Q^{\\top}Q = I = QQ^{\\top}, Q^{\\top} = Q^{-1}, \\text{ lengths preserved } \\\\ \\det Q = \\pm 1\\end{gathered}$$\nColumns orthonormal ⇒ QᵀQ = I₃ and |det Q| = 1."
         },
         {
           "label": "STEP 6 · (c) Coordinates",
-          "text": "**Formula** (Lecture 3, s. 21; Lecture 2, s. 35): in an orthonormal basis the coordinates are cᵢ = eᵢ·x, i.e. c = Qᵀx\nc = Qᵀx:\nc₁ = e₁·x = (2 + 3)/√2 = 5/√2\nc₂ = e₂·x = (2 − 3 + 2)/√6 = 1/√6\nc₃ = e₃·x = (−2 + 3 + 1)/√3 = 2/√3\n‖c‖² = 25/2 + 1/6 + 4/3 = 75/6 + 1/6 + 8/6 = 14 = ‖x‖² = 4 + 9 + 1 ✓"
+          "text": "**Formula** · Lecture 3, s. 21; Lecture 2, s. 35\n$$\\begin{gathered}\\text{in an orthonormal basis the coordinates are } c_{i} = e_{i}\\cdot x \\\\ i.e. c = Q^{\\top}x\\end{gathered}$$\nc = Qᵀx:\nc₁ = e₁·x = (2 + 3)/√2 = 5/√2\nc₂ = e₂·x = (2 − 3 + 2)/√6 = 1/√6\nc₃ = e₃·x = (−2 + 3 + 1)/√3 = 2/√3\n‖c‖² = 25/2 + 1/6 + 4/3 = 75/6 + 1/6 + 8/6 = 14 = ‖x‖² = 4 + 9 + 1 ✓"
         },
         {
           "label": "Where marks are lost",
@@ -2281,23 +2281,23 @@
         },
         {
           "label": "STEP 1 · (a) Gram matrix and right-hand side",
-          "text": "**Formula** (not on the slides · sir's formula list): projection onto W = col(A): solve AᵀA c = Aᵀb (normal equations)\nA = [[1, 0], [1, 1], [0, 1]]\n\nAᵀA = [[a₁·a₁, a₁·a₂], [a₂·a₁, a₂·a₂]] = [[1 + 1 + 0, 0 + 1 + 0], [0 + 1 + 0, 0 + 1 + 1]] = **[[2, 1], [1, 2]]**\nAᵀb = [[a₁·b], [a₂·b]] = [[1 + 2 + 0], [0 + 2 + 4]] = **[[3], [6]]**"
+          "text": "**Formula** · given in the question\n$$\\begin{gathered}\\text{normal equations A }^{\\top}Ac = A^{\\top}b \\\\ \\text{with A } = [a_{1} a_{2}]\\end{gathered}$$\nA = [[1, 0], [1, 1], [0, 1]]\n\nAᵀA = [[a₁·a₁, a₁·a₂], [a₂·a₁, a₂·a₂]] = [[1 + 1 + 0, 0 + 1 + 0], [0 + 1 + 0, 0 + 1 + 1]] = **[[2, 1], [1, 2]]**\nAᵀb = [[a₁·b], [a₂·b]] = [[1 + 2 + 0], [0 + 2 + 4]] = **[[3], [6]]**"
         },
         {
           "label": "STEP 2 · (a) Solve AᵀAc = Aᵀb",
-          "text": "**Formula** (not on the slides · sir's formula list): c = (AᵀA)⁻¹Aᵀb, p = Ac\n2c₁ + c₂ = 3 and c₁ + 2c₂ = 6.\nDouble the second and subtract the first: 3c₂ = 9 ⇒ **c₂ = 3**, then c₁ = 6 − 6 = **0**.\n\np = Ac = 0·a₁ + 3·a₂ = **[[0], [3], [3]]**"
+          "text": "**Formula** · given in the question\n$$\\begin{gathered}\\text{solve A }^{\\top}Ac = A^{\\top}b \\text{ for } c \\\\ \\text{then } p = Ac\\end{gathered}$$\n2c₁ + c₂ = 3 and c₁ + 2c₂ = 6.\nDouble the second and subtract the first: 3c₂ = 9 ⇒ **c₂ = 3**, then c₁ = 6 − 6 = **0**.\n\np = Ac = 0·a₁ + 3·a₂ = **[[0], [3], [3]]**"
         },
         {
           "label": "STEP 3 · (b) Error and distance",
-          "text": "**Formula** (Lecture 3, s. 9): e = b − p; distance d(b, W) = ‖e‖\ne = b − p = [[1 − 0], [2 − 3], [4 − 3]] = **[[1], [−1], [1]]**\n\nDistance from b to W = ‖e‖ = √(1 + 1 + 1) = **√3 ≈ 1.7321**"
+          "text": "**Formula** · given in the question; distance Lecture 3, s. 9\n$$\\begin{gathered}e = b - p \\\\ \\text{distance } d(b, W) = \\|e\\|\\end{gathered}$$\ne = b − p = [[1 − 0], [2 − 3], [4 − 3]] = **[[1], [−1], [1]]**\n\nDistance from b to W = ‖e‖ = √(1 + 1 + 1) = **√3 ≈ 1.7321**"
         },
         {
           "label": "STEP 4 · (c) e ⊥ W",
-          "text": "**Formula** (Lecture 3, s. 14): e ⊥ W ⟺ ⟨e, aᵢ⟩ = 0 for every column aᵢ\ne·a₁ = 1 − 1 + 0 = **0** ✓   e·a₂ = 0 − 1 + 1 = **0** ✓\nSo e is perpendicular to the whole plane: p really is the closest point."
+          "text": "**Formula** · Lecture 3, s. 14\n$$e \\perp W \\iff \\langle e, a_{i}\\rangle = 0 \\text{ for every column a }_{i}$$\ne·a₁ = 1 − 1 + 0 = **0** ✓   e·a₂ = 0 − 1 + 1 = **0** ✓\nSo e is perpendicular to the whole plane: p really is the closest point."
         },
         {
           "label": "STEP 5 · (d) Projection matrix",
-          "text": "**Formula** (not on the slides · sir's formula list; 2 × 2 inverse Lecture 1, s. 23): P = A(AᵀA)⁻¹Aᵀ, trace(P) = dim W; [[a, b], [c, d]]⁻¹ = (1/(ad − bc))[[d, −b], [−c, a]]\ndet(AᵀA) = 4 − 1 = 3 ⇒ (AᵀA)⁻¹ = (1/3)[[2, −1], [−1, 2]]\n\nP = A(AᵀA)⁻¹Aᵀ = **(1/3)[[2, 1, −1], [1, 2, 1], [−1, 1, 2]]**\n\ntrace(P) = (2 + 2 + 2)/3 = **2** = dim W ✓\n\n*Optional check:* Pb = (1/3)[[2 + 2 − 4], [1 + 4 + 4], [−1 + 2 + 8]] = [[0], [3], [3]] = p ✓"
+          "text": "**Formula** · given in the question; 2 × 2 inverse Lecture 1, s. 23\n$$\\begin{gathered}P = A(A^{\\top}A)^{-1}A^{\\top} \\text{ and its trace } \\\\ [[a, b], [c, d]]^{-1} = \\frac{1}{ad - bc}[[d, -b], [-c, a]]\\end{gathered}$$\ndet(AᵀA) = 4 − 1 = 3 ⇒ (AᵀA)⁻¹ = (1/3)[[2, −1], [−1, 2]]\n\nP = A(AᵀA)⁻¹Aᵀ = **(1/3)[[2, 1, −1], [1, 2, 1], [−1, 1, 2]]**\n\ntrace(P) = (2 + 2 + 2)/3 = **2** = dim W ✓\n\n*Optional check:* Pb = (1/3)[[2 + 2 − 4], [1 + 4 + 4], [−1 + 2 + 8]] = [[0], [3], [3]] = p ✓"
         },
         {
           "label": "Where marks are lost",

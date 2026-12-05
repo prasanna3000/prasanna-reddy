@@ -1206,23 +1206,23 @@
     },
     {
      "label": "STEP 1 · (a) Eigenvalues",
-     "text": "**Formula** (Lecture 4, s. 12, 15): det(A − λI) = 0 (characteristic polynomial); check: Σλ = trace A (L4 s. 29)\nFormula: **det(A − λI) = 0**\nA − λI = [[2 − λ, 0, 1], [0, 3 − λ, 0], [1, 0, 2 − λ]]\nExpand along row 2: det = (3 − λ)·[(2 − λ)(2 − λ) − 1·1]\n    = (3 − λ)[(2 − λ)² − 1]\n(2 − λ)² = 1 ⇒ 2 − λ = ±1 ⇒ λ = 1 or 3\n**λ = 1, 3, 3**\n*Optional check:* 1 + 3 + 3 = 7 = 2 + 3 + 2 ✓"
+     "text": "**Formula** · Lecture 4, s. 12, 15\n$$\\begin{gathered}\\det(A - \\lambda I) = 0 (\\text{ characteristic polynomial }) \\\\ \\text{check }: \\sum \\lambda = \\text{ trace A } (L4 s. 29)\\end{gathered}$$\nFormula: **det(A − λI) = 0**\nA − λI = [[2 − λ, 0, 1], [0, 3 − λ, 0], [1, 0, 2 − λ]]\nExpand along row 2: det = (3 − λ)·[(2 − λ)(2 − λ) − 1·1]\n    = (3 − λ)[(2 − λ)² − 1]\n(2 − λ)² = 1 ⇒ 2 − λ = ±1 ⇒ λ = 1 or 3\n**λ = 1, 3, 3**\n*Optional check:* 1 + 3 + 3 = 7 = 2 + 3 + 2 ✓"
     },
     {
      "label": "STEP 2 · (a) Eigenvectors",
-     "text": "**Formula** (Lecture 4, s. 15): (A − λI)v = 0, i.e. Av = λv\nFormula: **(A − λI)v = 0**\n**λ = 1:** A − I = [[1, 0, 1], [0, 2, 0], [1, 0, 1]]\n    v₁ + v₃ = 0 and 2v₂ = 0 ⇒ v₃ = −v₁, v₂ = 0 ⇒ **(1, 0, −1)**\n**λ = 3:** A − 3I = [[−1, 0, 1], [0, 0, 0], [1, 0, −1]]\n    −v₁ + v₃ = 0 ⇒ v₃ = v₁;  v₂ is free\n    v₁ = 1, v₂ = 0: **(1, 0, 1)**;   v₁ = 0, v₂ = 1: **(0, 1, 0)**"
+     "text": "**Formula** · Lecture 4, s. 15\n$$\\begin{gathered}(A - \\lambda I)v = 0 \\\\ i.e. Av = \\lambda v\\end{gathered}$$\nFormula: **(A − λI)v = 0**\n**λ = 1:** A − I = [[1, 0, 1], [0, 2, 0], [1, 0, 1]]\n    v₁ + v₃ = 0 and 2v₂ = 0 ⇒ v₃ = −v₁, v₂ = 0 ⇒ **(1, 0, −1)**\n**λ = 3:** A − 3I = [[−1, 0, 1], [0, 0, 0], [1, 0, −1]]\n    −v₁ + v₃ = 0 ⇒ v₃ = v₁;  v₂ is free\n    v₁ = 1, v₂ = 0: **(1, 0, 1)**;   v₁ = 0, v₂ = 1: **(0, 1, 0)**"
     },
     {
      "label": "STEP 3 · (b) P, D and orthogonality",
-     "text": "**Formula** (Lecture 4, s. 21; Lecture 5, s. 6, 10): A = PDP⁻¹; symmetric A ⇒ orthonormal eigenvectors, A = QΛQᵀ (spectral theorem)\nP = [[1, 1, 0], [0, 0, 1], [−1, 1, 0]],   D = diag(1, 3, 3)\nA is symmetric, so **yes**, it is orthogonally diagonalisable. Check the columns are perpendicular:\n(1, 0, −1)·(1, 0, 1) = 1 − 1 = 0;  (1, 0, −1)·(0, 1, 0) = 0;  (1, 0, 1)·(0, 1, 0) = 0 ✓\nDivide each by its length: Q = [[1/√2, 1/√2, 0], [0, 0, 1], [−1/√2, 1/√2, 0]], and **A = QDQᵀ**."
+     "text": "**Formula** · given in the question; orthogonal form Lecture 4, s. 21\n$$\\begin{gathered}AP = PD (P = \\text{ eigenvectors as columns }, D = \\text{ eigenvalues }) \\\\ \\text{symmetric A }\\end{gathered}$$\n*⇒ orthonormal columns,*\n$$A = QDQ^{\\top}$$\nP = [[1, 1, 0], [0, 0, 1], [−1, 1, 0]],   D = diag(1, 3, 3)\nA is symmetric, so **yes**, it is orthogonally diagonalisable. Check the columns are perpendicular:\n(1, 0, −1)·(1, 0, 1) = 1 − 1 = 0;  (1, 0, −1)·(0, 1, 0) = 0;  (1, 0, 1)·(0, 1, 0) = 0 ✓\nDivide each by its length: Q = [[1/√2, 1/√2, 0], [0, 0, 1], [−1/√2, 1/√2, 0]], and **A = QDQᵀ**."
     },
     {
      "label": "STEP 4 · (c) From the eigenvalues only",
-     "text": "**Formula** (Lecture 4, s. 12, 29; p(A) rule: sir's formula list): det A = ∏λᵢ, trace A = Σλᵢ; Av = λv ⇒ p(A)v = p(λ)v\ndet A = product of λ = 1·3·3 = **9**\ntrace A = sum of λ = 1 + 3 + 3 = **7**\nIf Av = λv then (A² − 2A)v = (λ² − 2λ)v, so apply λ² − 2λ to each λ:\nλ = 1: 1 − 2 = **−1**;   λ = 3: 9 − 6 = **3** (twice)"
+     "text": "**Formula** · Lecture 4, s. 12, 29; p(A) rule: sir's formula list\n$$\\begin{gathered}\\text{det A } = \\prod \\lambda _{i} \\\\ \\text{trace A } = \\sum \\lambda _{i} \\\\ Av = \\lambda v \\\\ \\Rightarrow p(A)v = p(\\lambda )v\\end{gathered}$$\ndet A = product of λ = 1·3·3 = **9**\ntrace A = sum of λ = 1 + 3 + 3 = **7**\nIf Av = λv then (A² − 2A)v = (λ² − 2λ)v, so apply λ² − 2λ to each λ:\nλ = 1: 1 − 2 = **−1**;   λ = 3: 9 − 6 = **3** (twice)"
     },
     {
      "label": "STEP 5 · (d) Singular values",
-     "text": "**Formula** (Lecture 5, s. 14): σᵢ = √(eigenvalues of AᵀA); symmetric A ⇒ AᵀA = A² ⇒ σᵢ = |λᵢ|\nA is symmetric ⇒ AᵀA = A², whose eigenvalues are λ²: 1, 9, 9\nσ = √(λ²) = |λ| ⇒ **σ = 3, 3, 1**"
+     "text": "**Formula** · Lecture 5, s. 14\n$$\\begin{gathered}\\sigma _{i} = \\sqrt{eigenvalues \\text{ of A }^{\\top}A} \\\\ \\text{symmetric A } \\\\ \\Rightarrow A^{\\top}A = A^{2} \\\\ \\Rightarrow \\sigma _{i} = |\\lambda _{i}|\\end{gathered}$$\nA is symmetric ⇒ AᵀA = A², whose eigenvalues are λ²: 1, 9, 9\nσ = √(λ²) = |λ| ⇒ **σ = 3, 3, 1**"
     },
     {
      "label": "Answers at a glance",
@@ -1260,23 +1260,23 @@
     },
     {
      "label": "STEP 1 · (a) Eigenvalues",
-     "text": "**Formula** (Lecture 4, s. 12; 2 × 2 form: sir's formula list): λ² − (tr A)λ + det A = 0\nFormula: **det(A − λI) = 0**\ndet [[5 − λ, 2], [2, 2 − λ]] = (5 − λ)(2 − λ) − 2·2\n    = λ² − 7λ + 10 − 4 = λ² − 7λ + 6 = (λ − 6)(λ − 1) = 0\n**λ₁ = 6, λ₂ = 1**"
+     "text": "**Formula** · Lecture 4, s. 12; 2 × 2 form: sir's formula list\n$$\\lambda ^{2} - (\\operatorname{tr} A)\\lambda + \\text{ det A } = 0$$\nFormula: **det(A − λI) = 0**\ndet [[5 − λ, 2], [2, 2 − λ]] = (5 − λ)(2 − λ) − 2·2\n    = λ² − 7λ + 10 − 4 = λ² − 7λ + 6 = (λ − 6)(λ − 1) = 0\n**λ₁ = 6, λ₂ = 1**"
     },
     {
      "label": "STEP 2 · (a) Unit eigenvectors",
-     "text": "**Formula** (Lecture 4, s. 15, 21): (A − λI)v = 0, i.e. Av = λv; symmetric ⇒ take unit, orthogonal qᵢ\nFormula: **(A − λI)v = 0**\n**λ = 6:** A − 6I = [[−1, 2], [2, −4]] ⇒ −v₁ + 2v₂ = 0 ⇒ v₁ = 2v₂ ⇒ (2, 1), length √5 ⇒ **q₁ = (2, 1)/√5**\n**λ = 1:** A − I = [[4, 2], [2, 1]] ⇒ 4v₁ + 2v₂ = 0 ⇒ v₂ = −2v₁ ⇒ (1, −2), length √5 ⇒ **q₂ = (1, −2)/√5**\n*Optional check:* q₁·q₂ = (2 − 2)/5 = 0 ✓"
+     "text": "**Formula** · Lecture 4, s. 15, 21\n$$\\begin{gathered}(A - \\lambda I)v = 0 \\\\ i.e. Av = \\lambda v \\\\ \\text{symmetric }\\end{gathered}$$\n*⇒ take unit, orthogonal qᵢ*\nFormula: **(A − λI)v = 0**\n**λ = 6:** A − 6I = [[−1, 2], [2, −4]] ⇒ −v₁ + 2v₂ = 0 ⇒ v₁ = 2v₂ ⇒ (2, 1), length √5 ⇒ **q₁ = (2, 1)/√5**\n**λ = 1:** A − I = [[4, 2], [2, 1]] ⇒ 4v₁ + 2v₂ = 0 ⇒ v₂ = −2v₁ ⇒ (1, −2), length √5 ⇒ **q₂ = (1, −2)/√5**\n*Optional check:* q₁·q₂ = (2 − 2)/5 = 0 ✓"
     },
     {
      "label": "STEP 3 · (b) The two projections",
-     "text": "**Formula** (Lecture 4, s. 21; Lecture 5, s. 6, 10; projection form: sir's formula list): A = QΛQᵀ = λ₁q₁q₁ᵀ + λ₂q₂q₂ᵀ\n**Rule:** q qᵀ = column × row = a 2 × 2 matrix. Entry (i, j) = (entry i of q) × (entry j of q).\n\n**q₁q₁ᵀ**, with q₁ = (1/√5)·(2, 1):\nq₁q₁ᵀ = (1/√5)(1/√5) · [[2], [1]] · [[2, 1]]\n      = (1/5) · [[2·2, 2·1], [1·2, 1·1]]\n      = **(1/5) · [[4, 2], [2, 1]]**\n\n**q₂q₂ᵀ**, with q₂ = (1/√5)·(1, −2):\nq₂q₂ᵀ = (1/5) · [[1], [−2]] · [[1, −2]]\n      = (1/5) · [[1·1, 1·(−2)], [(−2)·1, (−2)·(−2)]]\n      = **(1/5) · [[1, −2], [−2, 4]]**\n\n**Add them, each times its λ:**\nA = λ₁ · q₁q₁ᵀ + λ₂ · q₂q₂ᵀ\n  = 6 · (1/5)[[4, 2], [2, 1]] + 1 · (1/5)[[1, −2], [−2, 4]]\n  = (1/5)[[24, 12], [12, 6]] + (1/5)[[1, −2], [−2, 4]]\n  = (1/5)[[25, 10], [10, 10]]\n  = [[5, 2], [2, 2]] ✓ (the original A)"
+     "text": "**Formula** · given in the question\n$$A = \\lambda _{1}q_{1}q_{1}^{\\top} + \\lambda _{2}q_{2}q_{2}^{\\top}$$\nq₁q₁ᵀ = (1/5)·[[2], [1]]·[[2, 1]] = **(1/5)·[[4, 2], [2, 1]]**\nq₂q₂ᵀ = (1/5)·[[1], [−2]]·[[1, −2]] = **(1/5)·[[1, −2], [−2, 4]]**\nA = 6·q₁q₁ᵀ + 1·q₂q₂ᵀ = (1/5)[[24 + 1, 12 − 2], [12 − 2, 6 + 4]] = (1/5)[[25, 10], [10, 10]] = [[5, 2], [2, 2]] ✓ (the original A)"
     },
     {
      "label": "STEP 4 · (c) A⁻¹ (k = −1)",
-     "text": "**Formula** (Lecture 4, s. 21; Lecture 5, s. 6, 10; power form: sir's formula list): Aᵏ = Σ λᵢᵏ qᵢqᵢᵀ (k = −1 gives A⁻¹)\n**Rule:** same projections, eigenvalues raised to the power −1 (so 6 → 1/6, 1 → 1).\n\nA⁻¹ = (1/6) · q₁q₁ᵀ + 1 · q₂q₂ᵀ\n    = (1/6) · (1/5)[[4, 2], [2, 1]] + (1/5)[[1, −2], [−2, 4]]\n    = (1/5)[[4/6, 2/6], [2/6, 1/6]] + (1/5)[[1, −2], [−2, 4]]\n    = (1/5)[[4/6 + 1, 2/6 − 2], [2/6 − 2, 1/6 + 4]]\n    = (1/5)[[5/3, −5/3], [−5/3, 25/6]]\n    = **[[1/3, −1/3], [−1/3, 5/6]]**\n\n*Optional check:* row 1 of A·A⁻¹ = (5·(1/3) + 2·(−1/3),  5·(−1/3) + 2·(5/6)) = (1, 0) ✓"
+     "text": "**Formula** · Lecture 4, s. 21; Lecture 5, s. 6, 10; power form: sir's formula list\n$$A^{k} = \\sum \\lambda _{i}^{k} q_{i}q_{i}^{\\top} (k = -1 \\text{ gives A }^{-1})$$\n**Rule:** same projections, eigenvalues raised to the power −1 (so 6 → 1/6, 1 → 1).\n\nA⁻¹ = (1/6) · q₁q₁ᵀ + 1 · q₂q₂ᵀ\n    = (1/6) · (1/5)[[4, 2], [2, 1]] + (1/5)[[1, −2], [−2, 4]]\n    = (1/5)[[4/6, 2/6], [2/6, 1/6]] + (1/5)[[1, −2], [−2, 4]]\n    = (1/5)[[4/6 + 1, 2/6 − 2], [2/6 − 2, 1/6 + 4]]\n    = (1/5)[[5/3, −5/3], [−5/3, 25/6]]\n    = **[[1/3, −1/3], [−1/3, 5/6]]**\n\n*Optional check:* row 1 of A·A⁻¹ = (5·(1/3) + 2·(−1/3),  5·(−1/3) + 2·(5/6)) = (1, 0) ✓"
     },
     {
      "label": "STEP 5 · (c) A³ (k = 3)",
-     "text": "**Formula** (Lecture 4, s. 21; Lecture 5, s. 6, 10; power form: sir's formula list): Aᵏ = Σ λᵢᵏ qᵢqᵢᵀ\n**Rule:** same projections, eigenvalues cubed (6³ = 216, 1³ = 1).\n\nA³ = 216 · q₁q₁ᵀ + 1 · q₂q₂ᵀ\n   = 216 · (1/5)[[4, 2], [2, 1]] + (1/5)[[1, −2], [−2, 4]]\n   = (1/5)[[864, 432], [432, 216]] + (1/5)[[1, −2], [−2, 4]]\n   = (1/5)[[865, 430], [430, 220]]\n   = **[[173, 86], [86, 44]]**"
+     "text": "**Formula** · Lecture 4, s. 21; Lecture 5, s. 6, 10; power form: sir's formula list\n$$A^{k} = \\sum \\lambda _{i}^{k} q_{i}q_{i}^{\\top}$$\n**Rule:** same projections, eigenvalues cubed (6³ = 216, 1³ = 1).\n\nA³ = 216 · q₁q₁ᵀ + 1 · q₂q₂ᵀ\n   = 216 · (1/5)[[4, 2], [2, 1]] + (1/5)[[1, −2], [−2, 4]]\n   = (1/5)[[864, 432], [432, 216]] + (1/5)[[1, −2], [−2, 4]]\n   = (1/5)[[865, 430], [430, 220]]\n   = **[[173, 86], [86, 44]]**"
     },
     {
      "label": "Answers at a glance",
@@ -1394,19 +1394,19 @@
     },
     {
      "label": "STEP 1 · (a) Eigenvalues",
-     "text": "**Formula** (Lecture 4, s. 2, 12): triangular ⇒ det(A − λI) = ∏(aᵢᵢ − λ) ⇒ eigenvalues = diagonal entries\nA is upper-triangular ⇒ eigenvalues are the diagonal entries: **λ = 2 (twice), 3 (once)**"
+     "text": "**Formula** · Lecture 4, s. 2, 12\n$$\\begin{gathered}\\text{triangular } \\\\ \\Rightarrow \\det(A - \\lambda I) = \\prod (a_{ii} - \\lambda )\\end{gathered}$$\n*⇒ eigenvalues = diagonal entries*\nA is upper-triangular ⇒ eigenvalues are the diagonal entries: **λ = 2 (twice), 3 (once)**"
     },
     {
      "label": "STEP 2 · (b) Eigenspaces",
-     "text": "**Formula** (Lecture 4, s. 15, 18): eigenspace of λ = null space of A − λI; its dimension = number of free variables\n**λ = 2:** A − 2I = [[0, 1, 0], [0, 0, 0], [0, 0, 1]] ⇒ v₂ = 0, v₃ = 0, v₁ free ⇒ basis {(1, 0, 0)}, **dimension 1**\n**λ = 3:** A − 3I = [[−1, 1, 0], [0, −1, 0], [0, 0, 0]] ⇒ v₂ = 0, then v₁ = 0, v₃ free ⇒ basis {(0, 0, 1)}, **dimension 1**"
+     "text": "**Formula** · Lecture 4, s. 15, 18\n$$\\text{eigenspace of } \\lambda = \\text{ null space of A } - \\lambda I$$\n*its dimension = number of free variables*\n**λ = 2:** A − 2I = [[0, 1, 0], [0, 0, 0], [0, 0, 1]] ⇒ v₂ = 0, v₃ = 0, v₁ free ⇒ basis {(1, 0, 0)}, **dimension 1**\n**λ = 3:** A − 3I = [[−1, 1, 0], [0, −1, 0], [0, 0, 0]] ⇒ v₂ = 0, then v₁ = 0, v₃ free ⇒ basis {(0, 0, 1)}, **dimension 1**"
     },
     {
      "label": "STEP 3 · (c) Diagonalisable?",
-     "text": "**Formula** (Lecture 5, s. 4–6): A = PDP⁻¹ needs n independent eigenvectors (P invertible)\n**No.** λ = 2 repeats twice but has only one eigenvector (1 < 2), so there are only 1 + 1 = 2 < 3 independent eigenvectors: P cannot be built."
+     "text": "**Formula** · Lecture 5, s. 4–6\n$$A = PDP^{-1} \\text{ needs } n \\text{ independent eigenvectors } (P \\text{ invertible })$$\n**No.** λ = 2 repeats twice but has only one eigenvector (1 < 2), so there are only 1 + 1 = 2 < 3 independent eigenvectors: P cannot be built."
     },
     {
      "label": "STEP 4 · (d) Invertible anyway",
-     "text": "**Formula** (Lecture 4, s. 9, 12; 1/λ rule: sir's formula list): det A = ∏λᵢ ≠ 0 ⟺ invertible; eigenvalues of A⁻¹ are 1/λᵢ\ndet A = 2·2·3 = **12** ≠ 0 ⇒ the columns are independent.\nEigenvalues of A⁻¹ are 1/λ: **1/2, 1/2, 1/3**"
+     "text": "**Formula** · Lecture 4, s. 9, 12; 1/λ rule: sir's formula list\n$$\\begin{gathered}\\text{det A } = \\prod \\lambda _{i} \\ne 0 \\iff \\text{ invertible } \\\\ \\text{eigenvalues of A }^{-1} \\text{ are } \\frac{1}{\\lambda _{i}}\\end{gathered}$$\ndet A = 2·2·3 = **12** ≠ 0 ⇒ the columns are independent.\nEigenvalues of A⁻¹ are 1/λ: **1/2, 1/2, 1/3**"
     },
     {
      "label": "Where marks are lost",
@@ -1573,27 +1573,27 @@
     },
     {
      "label": "STEP 1 · (a) AᵀA (row × column)",
-     "text": "**Formula** (Lecture 5, s. 14): build AᵀA = VΣᵀΣVᵀ\nAᵀ = [[3, 4], [0, 5]]\n(1, 1): 3·3 + 4·4 = 25\n(1, 2): 3·0 + 4·5 = 20\n(2, 2): 0·0 + 5·5 = 25\n**AᵀA = [[25, 20], [20, 25]]**"
+     "text": "**Formula** · Lecture 5, s. 14\n$$\\text{build A }^{\\top}A = V\\Sigma ^{\\top}\\Sigma V^{\\top}$$\nAᵀ = [[3, 4], [0, 5]] ⇒ **AᵀA = [[25, 20], [20, 25]]**"
     },
     {
      "label": "STEP 2 · (a) Eigenvalues and σ",
-     "text": "**Formula** (Lecture 5, s. 14; Lecture 4, s. 12): eigenvalues of AᵀA = σᵢ², from det(AᵀA − λI) = 0\nFormula: **det(AᵀA − λI) = 0**\n(25 − λ)² − 20² = 0 ⇒ 25 − λ = ±20 ⇒ λ = 45 or 5\nσ₁ = √45 = **3√5 ≈ 6.708**,  σ₂ = **√5 ≈ 2.236**"
+     "text": "**Formula** · Lecture 5, s. 14; Lecture 4, s. 12\n$$\\begin{gathered}\\text{eigenvalues of A }^{\\top}A = \\sigma _{i}^{2} \\\\ \\text{from } \\det(A^{\\top}A - \\lambda I) = 0\\end{gathered}$$\nFormula: **det(AᵀA − λI) = 0**\n(25 − λ)² − 20² = 0 ⇒ 25 − λ = ±20 ⇒ λ = 45 or 5\nσ₁ = √45 = **3√5 ≈ 6.708**,  σ₂ = **√5 ≈ 2.236**"
     },
     {
      "label": "STEP 3 · (b) V",
-     "text": "**Formula** (Lecture 5, s. 14): right-singular vectors vᵢ = unit eigenvectors of AᵀA: (AᵀA − λI)v = 0\nFormula: **(AᵀA − λI)v = 0**, with v = [[x], [y]]\n**λ = 45:** [[−20, 20], [20, −20]] · [[x], [y]] = [[0], [0]] ⇒ −20x + 20y = 0 ⇒ x = y ⇒ [[1], [1]], length √2 ⇒ **v₁ = (1/√2)·[[1], [1]]**\n**λ = 5:** [[20, 20], [20, 20]] · [[x], [y]] = [[0], [0]] ⇒ 20x + 20y = 0 ⇒ x = −y ⇒ [[1], [−1]] ⇒ **v₂ = (1/√2)·[[1], [−1]]**"
+     "text": "**Formula** · Lecture 5, s. 14\n$$\\text{right-singular vectors } v_{i} = \\text{ unit eigenvectors of A }^{\\top}A: (A^{\\top}A - \\lambda I)v = 0$$\nFormula: **(AᵀA − λI)v = 0**, with v = [[x], [y]]\n**λ = 45:** [[−20, 20], [20, −20]] · [[x], [y]] = [[0], [0]] ⇒ −20x + 20y = 0 ⇒ x = y ⇒ [[1], [1]], length √2 ⇒ **v₁ = (1/√2)·[[1], [1]]**\n**λ = 5:** [[20, 20], [20, 20]] · [[x], [y]] = [[0], [0]] ⇒ 20x + 20y = 0 ⇒ x = −y ⇒ [[1], [−1]] ⇒ **v₂ = (1/√2)·[[1], [−1]]**"
     },
     {
      "label": "STEP 4 · (b) U from uᵢ = Avᵢ/σᵢ",
-     "text": "**Formula** (Lecture 5, s. 16): uᵢ = Avᵢ / σᵢ\n**u₁:** Av₁ = (1/√2)·[[3, 0], [4, 5]]·[[1], [1]] = (1/√2)·[[3·1 + 0·1], [4·1 + 5·1]] = (1/√2)·[[3], [9]]\nu₁ = Av₁ / σ₁ = (1/(√2·3√5))·[[3], [9]] = (1/√10)·[[1], [3]] ⇒ **u₁ = (1/√10)·[[1], [3]]**\n**u₂:** Av₂ = (1/√2)·[[3, 0], [4, 5]]·[[1], [−1]] = (1/√2)·[[3·1 + 0·(−1)], [4·1 + 5·(−1)]] = (1/√2)·[[3], [−1]]\nu₂ = Av₂ / σ₂ = (1/(√2·√5))·[[3], [−1]] ⇒ **u₂ = (1/√10)·[[3], [−1]]**\n*Optional check:* u₁ᵀu₂ = (1/10)(1·3 + 3·(−1)) = 0 ✓"
+     "text": "**Formula** · Lecture 5, s. 16\n$$u_{i} = \\frac{Av_{i}}{\\sigma _{i}}$$\n**u₁:** Av₁ = (1/√2)·[[3], [9]] ⇒ u₁ = Av₁/σ₁ = (1/(√2·3√5))·[[3], [9]] ⇒ **u₁ = (1/√10)·[[1], [3]]**\n**u₂:** Av₂ = (1/√2)·[[3], [−1]] ⇒ u₂ = Av₂/σ₂ = (1/(√2·√5))·[[3], [−1]] ⇒ **u₂ = (1/√10)·[[3], [−1]]**"
     },
     {
      "label": "STEP 5 · (b) Assemble",
-     "text": "**Formula** (Lecture 5, s. 12, 21): A = UΣVᵀ, Σ the same shape as A\nStand the vectors side by side as columns:\nU = [u₁  u₂] = [[1/√10, 3/√10], [3/√10, −1/√10]],  Σ = [[3√5, 0], [0, √5]],  V = [v₁  v₂] = [[1/√2, 1/√2], [1/√2, −1/√2]]  (all 2 × 2)"
+     "text": "**Formula** · given in the question\n$$A = U\\Sigma V^{\\top} (\\text{ state the shapes })$$\nStand the vectors side by side as columns:\nU = [u₁  u₂] = [[1/√10, 3/√10], [3/√10, −1/√10]],  Σ = [[3√5, 0], [0, √5]],  V = [v₁  v₂] = [[1/√2, 1/√2], [1/√2, −1/√2]]  (all 2 × 2)"
     },
     {
      "label": "STEP 6 · (c) Frobenius check and rank",
-     "text": "**Formula** (Frobenius identity: sir's formula list; Lecture 5, s. 26): ‖A‖²_F = Σaᵢⱼ² = Σσᵢ²; rank = number of non-zero σ\n‖A‖²_{F} = 3² + 0² + 4² + 5² = 50;  σ₁² + σ₂² = 45 + 5 = 50 ✓\nTwo non-zero σ ⇒ **rank 2**"
+     "text": "**Formula** · given in the question\n$$\\begin{gathered}\\|A\\|^{2}_F = \\sigma _{1}^{2} + \\sigma _{2}^{2} \\\\ \\operatorname{rank} = \\text{ number of non-zero } \\sigma\\end{gathered}$$\n‖A‖²_{F} = 3² + 0² + 4² + 5² = 50;  σ₁² + σ₂² = 45 + 5 = 50 ✓\nTwo non-zero σ ⇒ **rank 2**"
     },
     {
      "label": "Answers at a glance",
@@ -1632,31 +1632,31 @@
     },
     {
      "label": "STEP 1 · (a) AAᵀ (row × row of A)",
-     "text": "**Formula** (Lecture 5, s. 15): use the smaller Gram matrix AAᵀ = UΣΣᵀUᵀ\n(1, 1): row 1·row 1 = 1 + 1 + 0 = 2\n(1, 2): row 1·row 2 = 0 + 1 + 0 = 1\n(2, 2): row 2·row 2 = 0 + 1 + 1 = 2\n**AAᵀ = [[2, 1], [1, 2]]**"
+     "text": "**Formula** · Lecture 5, s. 15\n$$\\text{use the smaller Gram matrix } AA^{\\top} = U\\Sigma \\Sigma ^{\\top}U^{\\top}$$\n**AAᵀ = [[2, 1], [1, 2]]**"
     },
     {
      "label": "STEP 2 · (a) Eigenvalues and σ",
-     "text": "**Formula** (Lecture 5, s. 15; Lecture 4, s. 12): eigenvalues of AAᵀ = σᵢ², from det(AAᵀ − λI) = 0\nFormula: **det(AAᵀ − λI) = 0**\n(2 − λ)² − 1 = 0 ⇒ 2 − λ = ±1 ⇒ λ = 3, 1\n**σ₁ = √3, σ₂ = 1**"
+     "text": "**Formula** · Lecture 5, s. 15; Lecture 4, s. 12\n$$\\begin{gathered}\\text{eigenvalues of } AA^{\\top} = \\sigma _{i}^{2} \\\\ \\text{from } \\det(AA^{\\top} - \\lambda I) = 0\\end{gathered}$$\nFormula: **det(AAᵀ − λI) = 0**\n(2 − λ)² − 1 = 0 ⇒ 2 − λ = ±1 ⇒ λ = 3, 1\n**σ₁ = √3, σ₂ = 1**"
     },
     {
      "label": "STEP 3 · (b) U",
-     "text": "**Formula** (Lecture 5, s. 15): left-singular vectors uᵢ = unit eigenvectors of AAᵀ\nFormula: **(AAᵀ − λI)u = 0**, with u = [[x], [y]]\n**λ = 3:** [[−1, 1], [1, −1]] · [[x], [y]] = [[0], [0]] ⇒ x = y ⇒ **u₁ = (1/√2)·[[1], [1]]**\n**λ = 1:** [[1, 1], [1, 1]] · [[x], [y]] = [[0], [0]] ⇒ x = −y ⇒ **u₂ = (1/√2)·[[1], [−1]]**"
+     "text": "**Formula** · Lecture 5, s. 15\n$$\\text{left-singular vectors } u_{i} = \\text{ unit eigenvectors of } AA^{\\top}$$\nFormula: **(AAᵀ − λI)u = 0**, with u = [[x], [y]]\n**λ = 3:** [[−1, 1], [1, −1]] · [[x], [y]] = [[0], [0]] ⇒ x = y ⇒ **u₁ = (1/√2)·[[1], [1]]**\n**λ = 1:** [[1, 1], [1, 1]] · [[x], [y]] = [[0], [0]] ⇒ x = −y ⇒ **u₂ = (1/√2)·[[1], [−1]]**"
     },
     {
      "label": "STEP 4 · (b) V from vᵢ = Aᵀuᵢ/σᵢ",
-     "text": "**Formula** (Lecture 5, s. 16 (transposed)): vᵢ = Aᵀuᵢ / σᵢ\nWhy: A = UΣVᵀ ⇒ Aᵀ = VΣᵀUᵀ ⇒ AᵀU = VΣᵀ ⇒ Aᵀuᵢ = σᵢvᵢ\nAᵀ = [[1, 0], [1, 1], [0, 1]] (3 × 2), so a column with 2 entries gives a column with 3\n**v₁:** Aᵀu₁ = (1/√2)·[[1, 0], [1, 1], [0, 1]]·[[1], [1]] = (1/√2)·[[1·1 + 0·1], [1·1 + 1·1], [0·1 + 1·1]] = (1/√2)·[[1], [2], [1]]\n÷ σ₁ = √3 ⇒ **v₁ = (1/√6)·[[1], [2], [1]]**\n**v₂:** Aᵀu₂ = (1/√2)·[[1, 0], [1, 1], [0, 1]]·[[1], [−1]] = (1/√2)·[[1·1 + 0·(−1)], [1·1 + 1·(−1)], [0·1 + 1·(−1)]] = (1/√2)·[[1], [0], [−1]]\n÷ σ₂ = 1 ⇒ **v₂ = (1/√2)·[[1], [0], [−1]]**"
+     "text": "**Formula** · Lecture 5, s. 16 (transposed)\n$$v_{i} = A^{\\top}\\frac{u_{i}}{\\sigma _{i}}$$\nWhy: A = UΣVᵀ ⇒ AᵀU = VΣᵀ ⇒ Aᵀuᵢ = σᵢvᵢ\n**v₁:** Aᵀu₁ = (1/√2)·[[1], [2], [1]] ÷ σ₁ = √3 ⇒ **v₁ = (1/√6)·[[1], [2], [1]]**\n**v₂:** Aᵀu₂ = (1/√2)·[[1], [0], [−1]] ÷ σ₂ = 1 ⇒ **v₂ = (1/√2)·[[1], [0], [−1]]**"
     },
     {
      "label": "STEP 5 · (b) v₃ from the null space",
-     "text": "**Formula** (Lecture 5, s. 13–14): remaining columns of V: orthonormal basis of the null space, Av = 0\nV is 3 × 3 and only two v came from σ. The third solves Av = 0, with v = [[x], [y], [z]]:\n[[1, 1, 0], [0, 1, 1]] · [[x], [y], [z]] = [[0], [0]] ⇒ x + y = 0 and y + z = 0\nTake y = −1: x = 1, z = 1 ⇒ [[1], [−1], [1]], length √3 ⇒ **v₃ = (1/√3)·[[1], [−1], [1]]**\n(Cross product gives the same: [[1], [2], [1]] × [[1], [0], [−1]] = [[2·(−1) − 1·0], [1·1 − 1·(−1)], [1·0 − 2·1]] = [[−2], [2], [−2]] = −2·[[1], [−1], [1]].)\n*Optional check:* v₃ᵀv₁ ∝ 1 − 2 + 1 = 0 ✓;  v₃ᵀv₂ ∝ 1 + 0 − 1 = 0 ✓"
+     "text": "**Formula** · Lecture 5, s. 13–14\n*remaining columns of V: orthonormal basis of the null space, Av = 0*\nV is 3 × 3 and only two v came from σ. The third solves Av = 0, with v = [[x], [y], [z]]:\n[[1, 1, 0], [0, 1, 1]] · [[x], [y], [z]] = [[0], [0]] ⇒ x + y = 0 and y + z = 0\nTake y = −1: x = 1, z = 1 ⇒ [[1], [−1], [1]], length √3 ⇒ **v₃ = (1/√3)·[[1], [−1], [1]]**\n(Cross product gives the same: [[1], [2], [1]] × [[1], [0], [−1]] = [[2·(−1) − 1·0], [1·1 − 1·(−1)], [1·0 − 2·1]] = [[−2], [2], [−2]] = −2·[[1], [−1], [1]].)\n*Optional check:* v₃ᵀv₁ ∝ 1 − 2 + 1 = 0 ✓;  v₃ᵀv₂ ∝ 1 + 0 − 1 = 0 ✓"
     },
     {
      "label": "STEP 6 · (b) Assemble",
-     "text": "**Formula** (Lecture 5, s. 12, 21): A = UΣVᵀ with U 2 × 2, Σ 2 × 3, V 3 × 3\nU = [u₁  u₂] = [[1/√2, 1/√2], [1/√2, −1/√2]] (2 × 2)\nΣ = [[√3, 0, 0], [0, 1, 0]] (2 × 3, same shape as A)\nV = [v₁  v₂  v₃] = [[1/√6, 1/√2, 1/√3], [2/√6, 0, −1/√3], [1/√6, −1/√2, 1/√3]] (3 × 3)"
+     "text": "**Formula** · given in the question\n$$A = U\\Sigma V^{\\top} (\\text{ state the shapes })$$\nU = [u₁  u₂] = [[1/√2, 1/√2], [1/√2, −1/√2]] (2 × 2)\nΣ = [[√3, 0, 0], [0, 1, 0]] (2 × 3, same shape as A)\nV = [v₁  v₂  v₃] = [[1/√6, 1/√2, 1/√3], [2/√6, 0, −1/√3], [1/√6, −1/√2, 1/√3]] (3 × 3)"
     },
     {
      "label": "STEP 7 · (c) Check and rank",
-     "text": "**Formula** (Frobenius identity: sir's formula list; Lecture 5, s. 26): ‖A‖²_F = Σσᵢ²; rank = number of non-zero σ\n‖A‖²_{F} = 1 + 1 + 0 + 0 + 1 + 1 = 4;  σ₁² + σ₂² = 3 + 1 = 4 ✓\n**rank 2**"
+     "text": "**Formula** · given in the question\n$$\\begin{gathered}\\|A\\|^{2}_F = \\sigma _{1}^{2} + \\sigma _{2}^{2} \\\\ \\operatorname{rank} = \\text{ number of non-zero } \\sigma\\end{gathered}$$\n‖A‖²_{F} = 1 + 1 + 0 + 0 + 1 + 1 = 4;  σ₁² + σ₂² = 3 + 1 = 4 ✓\n**rank 2**"
     },
     {
      "label": "Answers at a glance",
@@ -1866,23 +1866,23 @@
     },
     {
      "label": "STEP 1 · (a) AᵀA",
-     "text": "**Formula** (Lecture 5, s. 14): AᵀA\nAᵀ = [[1, 1, 1], [1, 1, −1]]\n(1, 1): 1 + 1 + 1 = 3;  (1, 2): 1 + 1 − 1 = 1;  (2, 2): 1 + 1 + 1 = 3 ⇒ **AᵀA = [[3, 1], [1, 3]]**"
+     "text": "**Formula** · Lecture 5, s. 14\n$$A^{\\top}A$$\nAᵀ = [[1, 1, 1], [1, 1, −1]]\n(1, 1): 1 + 1 + 1 = 3;  (1, 2): 1 + 1 − 1 = 1;  (2, 2): 1 + 1 + 1 = 3 ⇒ **AᵀA = [[3, 1], [1, 3]]**"
     },
     {
      "label": "STEP 2 · (a) σ and V",
-     "text": "**Formula** (Lecture 5, s. 14; Lecture 4, s. 12): σᵢ = √λᵢ(AᵀA); vᵢ from (AᵀA − λI)v = 0\ndet: (3 − λ)² − 1 = 0 ⇒ λ = 4, 2 ⇒ **σ₁ = 2, σ₂ = √2**\nλ = 4: [[−1, 1], [1, −1]]v = 0 ⇒ **v₁ = (1, 1)/√2**\nλ = 2: [[1, 1], [1, 1]]v = 0 ⇒ **v₂ = (1, −1)/√2**"
+     "text": "**Formula** · Lecture 5, s. 14; Lecture 4, s. 12\n$$\\begin{gathered}\\sigma _{i} = \\sqrt{\\lambda _{i}(A^{\\top}A)} \\\\ v_{i} \\text{ from } (A^{\\top}A - \\lambda I)v = 0\\end{gathered}$$\ndet: (3 − λ)² − 1 = 0 ⇒ λ = 4, 2 ⇒ **σ₁ = 2, σ₂ = √2**\nλ = 4: [[−1, 1], [1, −1]]v = 0 ⇒ **v₁ = (1, 1)/√2**\nλ = 2: [[1, 1], [1, 1]]v = 0 ⇒ **v₂ = (1, −1)/√2**"
     },
     {
      "label": "STEP 3 · (b) u₁",
-     "text": "**Formula** (Lecture 5, s. 16): u₁ = Av₁ / σ₁\nAv₁ = (1/√2)(1 + 1, 1 + 1, 1 − 1) = (2, 2, 0)/√2\nu₁ = Av₁/σ₁ = (2, 2, 0)/(2√2) = **(1, 1, 0)/√2**"
+     "text": "**Formula** · Lecture 5, s. 16\n$$u_{1} = \\frac{Av_{1}}{\\sigma _{1}}$$\nAv₁ = (1/√2)(1 + 1, 1 + 1, 1 − 1) = (2, 2, 0)/√2\nu₁ = Av₁/σ₁ = (2, 2, 0)/(2√2) = **(1, 1, 0)/√2**"
     },
     {
      "label": "STEP 4 · (b) A₁ = σ₁u₁v₁ᵀ",
-     "text": "**Formula** (Lecture 5, s. 26–27): best rank-1 approximation A₁ = σ₁u₁v₁ᵀ\nu₁v₁ᵀ = (1/√2)(1, 1, 0)ᵀ·(1/√2)(1, 1) = (1/2)[[1, 1], [1, 1], [0, 0]]\nA₁ = 2·(1/2)[[1, 1], [1, 1], [0, 0]] = **[[1, 1], [1, 1], [0, 0]]**"
+     "text": "**Formula** · given in the question\n$$A_{1} = \\sigma _{1}u_{1}v_{1}^{\\top}$$\nu₁v₁ᵀ = (1/√2)(1, 1, 0)ᵀ·(1/√2)(1, 1) = (1/2)[[1, 1], [1, 1], [0, 0]]\nA₁ = 2·(1/2)[[1, 1], [1, 1], [0, 0]] = **[[1, 1], [1, 1], [0, 0]]**"
     },
     {
      "label": "STEP 5 · (c) Error and energy",
-     "text": "**Formula** (Lecture 5, s. 27 (Eckart–Young); energy: sir's formula list): ‖A − A₁‖_F = σ₂; energy kept = σ₁² / Σσᵢ²\nA − A₁ = [[0, 0], [0, 0], [1, −1]] ⇒ ‖A − A₁‖_{F} = √(1 + 1) = **√2 ≈ 1.414** = σ₂ ✓\n‖A‖²_{F} = 6 = σ₁² + σ₂² = 4 + 2 ✓\nEnergy kept = σ₁²/(σ₁² + σ₂²) = 4/6 = **66.67%**"
+     "text": "**Formula** · Lecture 5, s. 27 (Eckart–Young); energy: sir's formula list\n$$\\begin{gathered}\\|A - A_{1}\\|_F = \\sigma _{2} \\\\ \\text{energy kept } = \\frac{\\sigma _{1}^{2}}{\\sum \\sigma _{i}^{2}}\\end{gathered}$$\nA − A₁ = [[0, 0], [0, 0], [1, −1]] ⇒ ‖A − A₁‖_{F} = √(1 + 1) = **√2 ≈ 1.414** = σ₂ ✓\n‖A‖²_{F} = 6 = σ₁² + σ₂² = 4 + 2 ✓\nEnergy kept = σ₁²/(σ₁² + σ₂²) = 4/6 = **66.67%**"
     },
     {
      "label": "Answers at a glance",

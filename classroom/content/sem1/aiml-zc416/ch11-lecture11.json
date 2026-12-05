@@ -3068,55 +3068,55 @@
         },
         {
           "label": "STEP 1 · Gradient",
-          "text": "**Formula** (Lecture 6, s. 13–14): ∇J = (∂J/∂w₁, ∂J/∂w₂)\n∂/∂w₁ (w₁ − 1)² = 2(w₁ − 1); ∂/∂w₂ 2(w₂ + 1)² = 2 × 2(w₂ + 1) = 4(w₂ + 1).\n∇J = (2(w₁ − 1), 4(w₂ + 1)). Minimum at (1, −1)."
+          "text": "**Formula** · Lecture 6, s. 13–14\n$$\\nabla J = (\\frac{\\partial J}{\\partial w_{1}}, \\frac{\\partial J}{\\partial w_{2}})$$\n∂/∂w₁ (w₁ − 1)² = 2(w₁ − 1); ∂/∂w₂ 2(w₂ + 1)² = 2 × 2(w₂ + 1) = 4(w₂ + 1).\n∇J = (2(w₁ − 1), 4(w₂ + 1)). Minimum at (1, −1)."
         },
         {
           "label": "STEP 2 · Start",
-          "text": "**Formula** (Lecture 11, s. 9): start: v₀ = 0\nw₀ = (0, 0), v₀ = (0, 0), J(w₀) = (0 − 1)² + 2(0 + 1)² = 1 + 2 = 3."
+          "text": "**Formula** · Lecture 11, s. 9\n$$\\text{start }: v_{0} = 0$$\nw₀ = (0, 0), v₀ = (0, 0), J(w₀) = (0 − 1)² + 2(0 + 1)² = 1 + 2 = 3."
         },
         {
           "label": "STEP 3 · (a) Iteration 1: gradient",
-          "text": "**Formula** (Lecture 6, s. 13–14): gradient at the current point\n∇J(0, 0) = (2(0 − 1), 4(0 + 1)) = **(−2, 4)**."
+          "text": "**Formula** · Lecture 6, s. 13–14\n*gradient at the current point*\n∇J(0, 0) = (2(0 − 1), 4(0 + 1)) = **(−2, 4)**."
         },
         {
           "label": "STEP 4 · (a) Iteration 1: velocity",
-          "text": "**Formula** (Lecture 11, s. 9): v_{t+1} = β v_t − η ∇J(w_t), w_{t+1} = w_t + v_{t+1}\nv₁ = 0.9 × (0, 0) − 0.1 × (−2, 4) = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
+          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nv₁ = 0.9 × (0, 0) − 0.1 × (−2, 4) = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
         },
         {
           "label": "STEP 5 · (a) Iteration 1: weights",
-          "text": "**Formula** (Lecture 11, s. 9): v_{t+1} = β v_t − η ∇J(w_t), w_{t+1} = w_t + v_{t+1}\nw₁ = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
+          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nw₁ = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
         },
         {
           "label": "STEP 6 · (a) Iteration 2: gradient",
-          "text": "**Formula** (Lecture 6, s. 13–14): gradient at the new point\n∇J(0.2, −0.4) = (2(0.2 − 1), 4(−0.4 + 1)) = (2 × (−0.8), 4 × 0.6) = **(−1.6, 2.4)**."
+          "text": "**Formula** · Lecture 6, s. 13–14\n*gradient at the new point*\n∇J(0.2, −0.4) = (2(0.2 − 1), 4(−0.4 + 1)) = (2 × (−0.8), 4 × 0.6) = **(−1.6, 2.4)**."
         },
         {
           "label": "STEP 7 · (a) Iteration 2: velocity",
-          "text": "**Formula** (Lecture 11, s. 9): v_{t+1} = β v_t − η ∇J(w_t), w_{t+1} = w_t + v_{t+1}\nv₂ = 0.9 × (0.2, −0.4) − 0.1 × (−1.6, 2.4)\n= (0.18, −0.36) + (0.16, −0.24)\n= **(0.34, −0.6)**."
+          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nv₂ = 0.9 × (0.2, −0.4) − 0.1 × (−1.6, 2.4)\n= (0.18, −0.36) + (0.16, −0.24)\n= **(0.34, −0.6)**."
         },
         {
           "label": "STEP 8 · (a) Iteration 2: weights",
-          "text": "**Formula** (Lecture 11, s. 9): v_{t+1} = β v_t − η ∇J(w_t), w_{t+1} = w_t + v_{t+1}\nw₂ = (0.2, −0.4) + (0.34, −0.6) = (0.2 + 0.34, −0.4 − 0.6) = **(0.54, −1.0)**."
+          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nw₂ = (0.2, −0.4) + (0.34, −0.6) = (0.2 + 0.34, −0.4 − 0.6) = **(0.54, −1.0)**."
         },
         {
           "label": "STEP 9 · (b) Plain GD 1",
-          "text": "**Formula** (Lecture 9, s. 9): w_{t+1} = w_t − η ∇f(w_t)\nw₁ = (0, 0) − 0.1 × (−2, 4) = (0.2, −0.4)."
+          "text": "**Formula** · Lecture 9, s. 9\n$$w_{t+1} = w_t - \\eta \\nabla f(w_t)$$\nw₁ = (0, 0) − 0.1 × (−2, 4) = (0.2, −0.4)."
         },
         {
           "label": "STEP 10 · (b) Plain GD 2",
-          "text": "**Formula** (Lecture 9, s. 9): w_{t+1} = w_t − η ∇f(w_t)\n∇J(0.2, −0.4) = (−1.6, 2.4) ⇒ w₂ = (0.2, −0.4) − 0.1 × (−1.6, 2.4) = (0.2 + 0.16, −0.4 − 0.24) = **(0.36, −0.64)**."
+          "text": "**Formula** · Lecture 9, s. 9\n$$w_{t+1} = w_t - \\eta \\nabla f(w_t)$$\n∇J(0.2, −0.4) = (−1.6, 2.4) ⇒ w₂ = (0.2, −0.4) − 0.1 × (−1.6, 2.4) = (0.2 + 0.16, −0.4 − 0.24) = **(0.36, −0.64)**."
         },
         {
           "label": "STEP 11 · (c) J after momentum",
-          "text": "**Formula** (given loss): J(w) = (w₁ − 1)² + 2(w₂ + 1)²\nJ(0.54, −1) = (0.54 − 1)² + 2(−1 + 1)² = (−0.46)² + 0 = **0.2116**."
+          "text": "**Formula** · given loss\n$$J(w) = (w_{1} - 1)^{2} + 2(w_{2} + 1)^{2}$$\nJ(0.54, −1) = (0.54 − 1)² + 2(−1 + 1)² = (−0.46)² + 0 = **0.2116**."
         },
         {
           "label": "STEP 12 · (c) J after plain GD",
-          "text": "**Formula** (given loss): J(w) = (w₁ − 1)² + 2(w₂ + 1)²\nJ(0.36, −0.64) = (0.36 − 1)² + 2(−0.64 + 1)² = (−0.64)² + 2(0.36)² = 0.4096 + 2 × 0.1296 = 0.4096 + 0.2592 = **0.6688**."
+          "text": "**Formula** · given loss\n$$J(w) = (w_{1} - 1)^{2} + 2(w_{2} + 1)^{2}$$\nJ(0.36, −0.64) = (0.36 − 1)² + 2(−0.64 + 1)² = (−0.64)² + 2(0.36)² = 0.4096 + 2 × 0.1296 = 0.4096 + 0.2592 = **0.6688**."
         },
         {
           "label": "STEP 13 · (c) Compare",
-          "text": "**Formula** (Lecture 11, s. 8, 11): momentum keeps a running sum of past steps ⇒ faster in a consistent direction\nBoth start at J = 3. Momentum ends at 0.2116, plain GD at 0.6688: momentum is lower because step 2 added 0.9 × the first step. (w₂ = −1 is exactly the minimum in the second coordinate.)"
+          "text": "**Formula** · Lecture 11, s. 8, 11\n*momentum keeps a running sum of past steps*\n*⇒ faster in a consistent direction*\nBoth start at J = 3. Momentum ends at 0.2116, plain GD at 0.6688: momentum is lower because step 2 added 0.9 × the first step. (w₂ = −1 is exactly the minimum in the second coordinate.)"
         },
         {
           "label": "Answers at a glance",
@@ -3474,7 +3474,7 @@
         },
         {
           "label": "STEP 1.1 · (a) Read the data",
-          "text": "**Formula** (Lecture 9, s. 4): MSE L(w) = (1/n) Σ (ŷᵢ − yᵢ)², ŷᵢ = wxᵢ\nEach data point is a pair (x, y):\n• point 1: x₁ = 1, y₁ = 2\n• point 2: x₂ = 2, y₂ = 5\nThere are **n = 2** points.\nThe model is ŷ = wx: one weight w, no bias."
+          "text": "**Formula** · given in the question\n$$L(w) = \\frac{1}{n} \\sum (wx_{i} - y_{i})^{2}$$\nEach data point is a pair (x, y):\n• point 1: x₁ = 1, y₁ = 2\n• point 2: x₂ = 2, y₂ = 5\nThere are **n = 2** points.\nThe model is ŷ = wx: one weight w, no bias."
         },
         {
           "label": "STEP 1.2 · (a) Prediction at each point",
@@ -3498,35 +3498,35 @@
         },
         {
           "label": "STEP 2 · (a) dL/dw",
-          "text": "**Formula** (Lecture 6, s. 11–12 (chain rule)): d/dw (axw − y)² = 2(xw − y)·x\ndL/dw = ½[2(w − 2) × 1 + 2(2w − 5) × 2] = (w − 2) + 2(2w − 5) = w − 2 + 4w − 10 = **5w − 12**."
+          "text": "**Formula** · Lecture 6, s. 11–12 (chain rule)\n$$\\frac{d}{dw} (\\text{ axw } - y)^{2} = 2(xw - y)\\cdot x$$\ndL/dw = ½[2(w − 2) × 1 + 2(2w − 5) × 2] = (w − 2) + 2(2w − 5) = w − 2 + 4w − 10 = **5w − 12**."
         },
         {
           "label": "STEP 3 · (b) Step 1: gradient",
-          "text": "**Formula** (Lecture 6, s. 4–5): g = dL/dw at the current w\nw₀ = 0 ⇒ g = 5 × 0 − 12 = −12; g² = 144."
+          "text": "**Formula** · Lecture 6, s. 4–5\n$$g = \\frac{dL}{dw} \\text{ at the current } w$$\nw₀ = 0 ⇒ g = 5 × 0 − 12 = −12; g² = 144."
         },
         {
           "label": "STEP 4 · (b) Step 1: A",
-          "text": "**Formula** (Lecture 11, s. 15): A ← ρA + (1 − ρ)g², w ← w − η g / √A\nA₁ = ρA₀ + (1 − ρ)g² = 0.9 × 0 + 0.1 × 144 = **14.4**; √A₁ = 3.7947."
+          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nA₁ = ρA₀ + (1 − ρ)g² = 0.9 × 0 + 0.1 × 144 = **14.4**; √A₁ = 3.7947."
         },
         {
           "label": "STEP 5 · (b) Step 1: w",
-          "text": "**Formula** (Lecture 11, s. 15): A ← ρA + (1 − ρ)g², w ← w − η g / √A\nw₁ = 0 − 0.1 × (−12)/3.7947 = 1.2/3.7947 = **0.3162**.\n(Step 1 always moves by η/√(1 − ρ) = 0.1/√0.1 = 0.3162, whatever the size of g.)"
+          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nw₁ = 0 − 0.1 × (−12)/3.7947 = 1.2/3.7947 = **0.3162**.\n(Step 1 always moves by η/√(1 − ρ) = 0.1/√0.1 = 0.3162, whatever the size of g.)"
         },
         {
           "label": "STEP 6 · (b) Step 2: gradient",
-          "text": "**Formula** (Lecture 6, s. 4–5): g = dL/dw at the current w\ng = 5 × 0.3162 − 12 = 1.5811 − 12 = −10.4189; g² = 108.5535."
+          "text": "**Formula** · Lecture 6, s. 4–5\n$$g = \\frac{dL}{dw} \\text{ at the current } w$$\ng = 5 × 0.3162 − 12 = 1.5811 − 12 = −10.4189; g² = 108.5535."
         },
         {
           "label": "STEP 7 · (b) Step 2: A",
-          "text": "**Formula** (Lecture 11, s. 15): A ← ρA + (1 − ρ)g², w ← w − η g / √A\nA₂ = 0.9 × 14.4 + 0.1 × 108.5535 = 12.96 + 10.8554 = **23.8154**; √A₂ = 4.8801."
+          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nA₂ = 0.9 × 14.4 + 0.1 × 108.5535 = 12.96 + 10.8554 = **23.8154**; √A₂ = 4.8801."
         },
         {
           "label": "STEP 8 · (b) Step 2: w",
-          "text": "**Formula** (Lecture 11, s. 15): A ← ρA + (1 − ρ)g², w ← w − η g / √A\nw₂ = 0.3162 − 0.1 × (−10.4189)/4.8801 = 0.3162 + 1.04189/4.8801 = 0.3162 + 0.2135 = **0.5297**."
+          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nw₂ = 0.3162 − 0.1 × (−10.4189)/4.8801 = 0.3162 + 1.04189/4.8801 = 0.3162 + 0.2135 = **0.5297**."
         },
         {
           "label": "STEP 9 · (c) Minimiser",
-          "text": "**Formula** (Lecture 9, s. 5): minimiser: dL/dw = 0\ndL/dw = 0 ⇒ 5w = 12 ⇒ w* = 2.4. Gap after two steps: 2.4 − 0.5297 = **1.8703**."
+          "text": "**Formula** · Lecture 9, s. 5\n$$\\text{minimiser }: \\frac{dL}{dw} = 0$$\ndL/dw = 0 ⇒ 5w = 12 ⇒ w* = 2.4. Gap after two steps: 2.4 − 0.5297 = **1.8703**."
         },
         {
           "label": "Answers at a glance",
@@ -3573,51 +3573,51 @@
         },
         {
           "label": "STEP 1 · Slope for each weight",
-          "text": "**Formula** (Lecture 6, s. 13–14): ∂f/∂wᵢ, one weight at a time\nDifferentiate one weight at a time (treat the other as a constant):\n∂f/∂w₁ = 2w₁   (from w₁²: bring the 2 down)\n∂f/∂w₂ = 2 × 10w₂ = 20w₂   (from 10w₂²)\nSo **g = (2w₁, 20w₂)**.\nThe numbers in front, **2 and 20**, are the steepness (curvature λ) in each direction."
+          "text": "**Formula** · Lecture 6, s. 13–14\n$$\\frac{\\partial f}{\\partial w_{i}}, \\text{ one weight at a time }$$\nDifferentiate one weight at a time (treat the other as a constant):\n∂f/∂w₁ = 2w₁   (from w₁²: bring the 2 down)\n∂f/∂w₂ = 2 × 10w₂ = 20w₂   (from 10w₂²)\nSo **g = (2w₁, 20w₂)**.\nThe numbers in front, **2 and 20**, are the steepness (curvature λ) in each direction."
         },
         {
           "label": "STEP 2 · (a) One plain-GD step on w₁",
-          "text": "**Formula** (Lecture 9, s. 9): w_{t+1} = w_t − η ∇f(w_t)\nGD rule (one weight at a time): new value = old value − η × slope at the old value.\nw₁(new) = w₁(old) − η × 2w₁(old)\n= w₁(old) − 0.5 × 2w₁(old)\n= w₁(old) − w₁(old)\n= **0**\nThe magic number is r₁ = 1 − 0.5 × 2 = 0: w₁ lands on the bottom in one step. ✓"
+          "text": "**Formula** · Lecture 9, s. 9\n$$w_{t+1} = w_t - \\eta \\nabla f(w_t)$$\nGD rule (one weight at a time): new value = old value − η × slope at the old value.\nw₁(new) = w₁(old) − η × 2w₁(old)\n= w₁(old) − 0.5 × 2w₁(old)\n= w₁(old) − w₁(old)\n= **0**\nThe magic number is r₁ = 1 − 0.5 × 2 = 0: w₁ lands on the bottom in one step. ✓"
         },
         {
           "label": "STEP 3 · (a) One plain-GD step on w₂",
-          "text": "**Formula** (Lecture 9, s. 9): w_{t+1} = w_t − η ∇f(w_t)\nw₂(new) = w₂(old) − η × 20w₂(old)\n= w₂(old) − 0.5 × 20w₂(old)\n= w₂(old) − 10w₂(old)\n= **−9 × w₂(old)**\nEvery step multiplies w₂ by **r₂ = −9**."
+          "text": "**Formula** · Lecture 9, s. 9\n$$w_{t+1} = w_t - \\eta \\nabla f(w_t)$$\nw₂(new) = w₂(old) − η × 20w₂(old)\n= w₂(old) − 0.5 × 20w₂(old)\n= w₂(old) − 10w₂(old)\n= **−9 × w₂(old)**\nEvery step multiplies w₂ by **r₂ = −9**."
         },
         {
           "label": "STEP 4 · (a) Why that means divergence",
-          "text": "**Formula** (Lecture 9, s. 11): |factor| > 1 each step ⇒ overshoot and diverge\nFollow w₂ from 1:\n1 → −9 → 81 → −729 → …\nThe size grows 9 times every step, and the sign flips. It never reaches 0, so plain GD **diverges** in w₂.\n**Rule:** multiplying by r again and again shrinks only if −1 < r < 1. Here r = −9."
+          "text": "**Formula** · Lecture 9, s. 11\n*|factor| > 1 each step*\n*⇒ overshoot and diverge*\nFollow w₂ from 1:\n1 → −9 → 81 → −729 → …\nThe size grows 9 times every step, and the sign flips. It never reaches 0, so plain GD **diverges** in w₂.\n**Rule:** multiplying by r again and again shrinks only if −1 < r < 1. Here r = −9."
         },
         {
           "label": "STEP 5 · (a) Which η would have been safe?",
-          "text": "**Formula** (Lecture 9, s. 11; bound: sir's formula list): on a quadratic, GD converges ⟺ 0 < η < 2/λ_max(H)\nFor w₂: r = 1 − 20η must satisfy −1 < 1 − 20η.\n⇒ 20η < 2\n⇒ **η < 2/20 = 0.1**\n(2 comes from the −1 edge: 1 − (−1) = 2; 20 is the steepness.)\nη = 0.5 is 5 times too big for w₂, but perfect for w₁ (safe up to 2/2 = 1). One η cannot suit both."
+          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda _{}\\text{max}}(H)$$\nFor w₂: r = 1 − 20η must satisfy −1 < 1 − 20η.\n⇒ 20η < 2\n⇒ **η < 2/20 = 0.1**\n(2 comes from the −1 edge: 1 − (−1) = 2; 20 is the steepness.)\nη = 0.5 is 5 times too big for w₂, but perfect for w₁ (safe up to 2/2 = 1). One η cannot suit both."
         },
         {
           "label": "STEP 6 · (b) How AdaGrad helps (picture)",
-          "text": "**Formula** (Lecture 11, s. 13–14): Gᵢ ← Gᵢ + gᵢ², wᵢ ← wᵢ − η gᵢ / √Gᵢ (per weight)\nGive each weight its **own odometer G** that adds up the squares of every slope that weight has felt. Before stepping, divide that weight's step by √G.\n• A weight with big slopes (w₂) gets a big G, so its step is shrunk.\n• A weight with small slopes (w₁) keeps a small G, so its step stays large.\nSteep and gentle even out on their own."
+          "text": "**Formula** · Lecture 11, s. 13–14\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nGive each weight its **own odometer G** that adds up the squares of every slope that weight has felt. Before stepping, divide that weight's step by √G.\n• A weight with big slopes (w₂) gets a big G, so its step is shrunk.\n• A weight with small slopes (w₁) keeps a small G, so its step stays large.\nSteep and gentle even out on their own."
         },
         {
           "label": "STEP 7 · (b) AdaGrad step 1: slopes",
-          "text": "**Formula** (Lecture 6, s. 13–14): g = ∇f at the current point\nAt (1, 1):\ng₁ = 2 × 1 = **2**\ng₂ = 20 × 1 = **20**\nSquares: g₁² = 4, g₂² = 400"
+          "text": "**Formula** · Lecture 6, s. 13–14\n$$g = \\nabla f \\text{ at the current point }$$\nAt (1, 1):\ng₁ = 2 × 1 = **2**\ng₂ = 20 × 1 = **20**\nSquares: g₁² = 4, g₂² = 400"
         },
         {
           "label": "STEP 8 · (b) AdaGrad step 1: odometers G",
-          "text": "**Formula** (Lecture 11, s. 13): Gᵢ ← Gᵢ + gᵢ², wᵢ ← wᵢ − η gᵢ / √Gᵢ (per weight)\nG starts at 0 for each weight.\nG₁ = 0 + 4 = **4**,  √G₁ = **2**\nG₂ = 0 + 400 = **400**,  √G₂ = **20**"
+          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nG starts at 0 for each weight.\nG₁ = 0 + 4 = **4**,  √G₁ = **2**\nG₂ = 0 + 400 = **400**,  √G₂ = **20**"
         },
         {
           "label": "STEP 9 · (b) AdaGrad step 1: move",
-          "text": "**Formula** (Lecture 11, s. 13): Gᵢ ← Gᵢ + gᵢ², wᵢ ← wᵢ − η gᵢ / √Gᵢ (per weight)\nw₁ ← 1 − 0.5 × 2/2 = 1 − 0.5 × 1 = **0.5**\nw₂ ← 1 − 0.5 × 20/20 = 1 − 0.5 × 1 = **0.5**\nNew point **(0.5, 0.5)**.\nBoth moved by exactly η = 0.5: on the first step g/√G = g/|g| = ±1, so **only the sign of the slope matters**. The steep w₂ no longer takes a giant leap."
+          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nw₁ ← 1 − 0.5 × 2/2 = 1 − 0.5 × 1 = **0.5**\nw₂ ← 1 − 0.5 × 20/20 = 1 − 0.5 × 1 = **0.5**\nNew point **(0.5, 0.5)**.\nBoth moved by exactly η = 0.5: on the first step g/√G = g/|g| = ±1, so **only the sign of the slope matters**. The steep w₂ no longer takes a giant leap."
         },
         {
           "label": "STEP 10 · (b) AdaGrad step 2: slopes",
-          "text": "**Formula** (Lecture 6, s. 13–14): g = ∇f at the current point\nAt (0.5, 0.5):\ng₁ = 2 × 0.5 = **1**\ng₂ = 20 × 0.5 = **10**\nSquares: 1 and 100"
+          "text": "**Formula** · Lecture 6, s. 13–14\n$$g = \\nabla f \\text{ at the current point }$$\nAt (0.5, 0.5):\ng₁ = 2 × 0.5 = **1**\ng₂ = 20 × 0.5 = **10**\nSquares: 1 and 100"
         },
         {
           "label": "STEP 11 · (b) AdaGrad step 2: odometers G",
-          "text": "**Formula** (Lecture 11, s. 13): Gᵢ ← Gᵢ + gᵢ², wᵢ ← wᵢ − η gᵢ / √Gᵢ (per weight)\nG **keeps adding**; it never resets:\nG₁ = 4 + 1 = **5**,  √5 = **2.2361**\nG₂ = 400 + 100 = **500**,  √500 = **22.3607**"
+          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nG **keeps adding**; it never resets:\nG₁ = 4 + 1 = **5**,  √5 = **2.2361**\nG₂ = 400 + 100 = **500**,  √500 = **22.3607**"
         },
         {
           "label": "STEP 12 · (b) AdaGrad step 2: move",
-          "text": "**Formula** (Lecture 11, s. 13): Gᵢ ← Gᵢ + gᵢ², wᵢ ← wᵢ − η gᵢ / √Gᵢ (per weight)\nw₁ ← 0.5 − 0.5 × 1/2.2361\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nw₂ ← 0.5 − 0.5 × 10/22.3607\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nNew point **(0.2764, 0.2764)**. The step shrank from 0.5 to 0.2236 because G only grows."
+          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nw₁ ← 0.5 − 0.5 × 1/2.2361\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nw₂ ← 0.5 − 0.5 × 10/22.3607\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nNew point **(0.2764, 0.2764)**. The step shrank from 0.5 to 0.2236 because G only grows."
         },
         {
           "label": "STEP 13 · (b) Table",
@@ -3625,7 +3625,7 @@
         },
         {
           "label": "STEP 14 · (c) f after two steps",
-          "text": "**Formula** (given loss): f = w₁² + 10w₂²\nf = w₁² + 10w₂²\n= 0.2764² + 10 × 0.2764²\n= 11 × 0.2764²\n= 11 × 0.07640\n= **0.8403**\nIt started at 11, so f fell to under a tenth, while plain GD with the same η blew up."
+          "text": "**Formula** · given loss\n$$f = w_{1}^{2} + 10w_{2}^{2}$$\nf = w₁² + 10w₂²\n= 0.2764² + 10 × 0.2764²\n= 11 × 0.2764²\n= 11 × 0.07640\n= **0.8403**\nIt started at 11, so f fell to under a tenth, while plain GD with the same η blew up."
         },
         {
           "label": "Answers at a glance",
@@ -3668,39 +3668,39 @@
         },
         {
           "label": "STEP 1 · Gradient",
-          "text": "**Formula** (Lecture 6, s. 13–14): g = ∇f = (2w₁, 8w₂)\nf = w₁² + 4w₂² ⇒ g = (2w₁, 8w₂)."
+          "text": "**Formula** · Lecture 6, s. 13–14\n$$g = \\nabla f = (2w_{1}, 8w_{2})$$\nf = w₁² + 4w₂² ⇒ g = (2w₁, 8w₂)."
         },
         {
           "label": "STEP 2 · Corrections",
-          "text": "**Formula** (Lecture 11, s. 17–18): bias corrections 1 − β₁ᵗ and 1 − β₂ᵗ\nt = 1: 1 − 0.9 = 0.1 and 1 − 0.999 = 0.001. t = 2: 1 − 0.81 = 0.19 and 1 − 0.998001 = 0.001999."
+          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\text{bias corrections } 1 - \\beta _{1}^{t} \\text{ and } 1 - \\beta _{2}^{t}$$\nt = 1: 1 − 0.9 = 0.1 and 1 − 0.999 = 0.001. t = 2: 1 − 0.81 = 0.19 and 1 − 0.998001 = 0.001999."
         },
         {
           "label": "STEP 3 · Step 1: g, m, v",
-          "text": "**Formula** (Lecture 11, s. 16–17): m ← β₁m + (1 − β₁)g, v ← β₂v + (1 − β₂)g²\ng(1, 1) = (2, 8).\nm = 0.9 × 0 + 0.1 × (2, 8) = (0.2, 0.8).\nv = 0.999 × 0 + 0.001 × (4, 64) = (0.004, 0.064)."
+          "text": "**Formula** · Lecture 11, s. 16–17\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2}\\end{gathered}$$\ng(1, 1) = (2, 8).\nm = 0.9 × 0 + 0.1 × (2, 8) = (0.2, 0.8).\nv = 0.999 × 0 + 0.001 × (4, 64) = (0.004, 0.064)."
         },
         {
           "label": "STEP 4 · Step 1: corrected",
-          "text": "**Formula** (Lecture 11, s. 17–18): m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ)\nm̂ = (0.2, 0.8)/0.1 = (2, 8); v̂ = (0.004, 0.064)/0.001 = (4, 64); √v̂ = (2, 8)."
+          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}}\\end{gathered}$$\nm̂ = (0.2, 0.8)/0.1 = (2, 8); v̂ = (0.004, 0.064)/0.001 = (4, 64); √v̂ = (2, 8)."
         },
         {
           "label": "STEP 5 · Step 1: w",
-          "text": "**Formula** (Lecture 11, s. 16–18): m ← β₁m + (1 − β₁)g, v ← β₂v + (1 − β₂)g², m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ), w ← w − η m̂/(√v̂ + ε)\nm̂/√v̂ = (2/2, 8/8) = (1, 1) ⇒ w = (1, 1) − 0.1 × (1, 1) = **(0.9, 0.9)**."
+          "text": "**Formula** · Lecture 11, s. 16–18\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2} \\\\ \\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}} \\\\ w \\leftarrow w - \\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\epsilon}\\end{gathered}$$\nm̂/√v̂ = (2/2, 8/8) = (1, 1) ⇒ w = (1, 1) − 0.1 × (1, 1) = **(0.9, 0.9)**."
         },
         {
           "label": "STEP 6 · Step 2: g, m, v",
-          "text": "**Formula** (Lecture 11, s. 16–17): m ← β₁m + (1 − β₁)g, v ← β₂v + (1 − β₂)g²\ng(0.9, 0.9) = (1.8, 7.2); g² = (3.24, 51.84).\nm = 0.9 × (0.2, 0.8) + 0.1 × (1.8, 7.2) = (0.18 + 0.18, 0.72 + 0.72) = (0.36, 1.44).\nv = 0.999 × (0.004, 0.064) + 0.001 × (3.24, 51.84) = (0.003996 + 0.00324, 0.063936 + 0.05184) = (0.007236, 0.115776)."
+          "text": "**Formula** · Lecture 11, s. 16–17\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2}\\end{gathered}$$\ng(0.9, 0.9) = (1.8, 7.2); g² = (3.24, 51.84).\nm = 0.9 × (0.2, 0.8) + 0.1 × (1.8, 7.2) = (0.18 + 0.18, 0.72 + 0.72) = (0.36, 1.44).\nv = 0.999 × (0.004, 0.064) + 0.001 × (3.24, 51.84) = (0.003996 + 0.00324, 0.063936 + 0.05184) = (0.007236, 0.115776)."
         },
         {
           "label": "STEP 7 · Step 2: corrected",
-          "text": "**Formula** (Lecture 11, s. 17–18): m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ)\nm̂ = (0.36, 1.44)/0.19 = (1.8947, 7.5789); v̂ = (0.007236, 0.115776)/0.001999 = (3.6198, 57.917); √v̂ = (1.9026, 7.6103)."
+          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}}\\end{gathered}$$\nm̂ = (0.36, 1.44)/0.19 = (1.8947, 7.5789); v̂ = (0.007236, 0.115776)/0.001999 = (3.6198, 57.917); √v̂ = (1.9026, 7.6103)."
         },
         {
           "label": "STEP 8 · Step 2: w",
-          "text": "**Formula** (Lecture 11, s. 16–18): m ← β₁m + (1 − β₁)g, v ← β₂v + (1 − β₂)g², m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ), w ← w − η m̂/(√v̂ + ε)\nm̂/√v̂ = (1.8947/1.9026, 7.5789/7.6103) = (0.9959, 0.9959) ⇒ step 0.1 × 0.9959 = 0.0996 ⇒ w = **(0.8004, 0.8004)**."
+          "text": "**Formula** · Lecture 11, s. 16–18\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2} \\\\ \\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}} \\\\ w \\leftarrow w - \\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\epsilon}\\end{gathered}$$\nm̂/√v̂ = (1.8947/1.9026, 7.5789/7.6103) = (0.9959, 0.9959) ⇒ step 0.1 × 0.9959 = 0.0996 ⇒ w = **(0.8004, 0.8004)**."
         },
         {
           "label": "STEP 9 · Why equal steps",
-          "text": "**Formula** (Lecture 11, s. 17–18): at t = 1: m̂ = g, v̂ = g² ⇒ m̂/√v̂ = g/|g| = ±1\nIn step 1, m̂ = g and v̂ = g², so m̂/√v̂ = g/|g| = 1 for both coordinates: each moves by exactly η, even though their gradients differ by 4×."
+          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\text{at } t = 1: \\hat{m} = g \\\\ \\hat{v} = g^{2} \\\\ \\Rightarrow \\frac{\\hat{m}}{\\sqrt{\\hat{v}}} = \\frac{g}{|g|} = \\pm 1\\end{gathered}$$\nIn step 1, m̂ = g and v̂ = g², so m̂/√v̂ = g/|g| = 1 for both coordinates: each moves by exactly η, even though their gradients differ by 4×."
         },
         {
           "label": "Answers at a glance",
@@ -4144,27 +4144,27 @@
         },
         {
           "label": "STEP 1 · (a) Lagrangian",
-          "text": "**Formula** (Lecture 11, s. 19–20, 25): L(x, λ) = f(x) − λ h(x) for an equality constraint h(x) = 0 (λ has no sign limit)\nL = x² + 2y² − λ(x + y − c)."
+          "text": "**Formula** · given in the question\n$$L(x, y, \\lambda ) = f - \\lambda (x + y - c)$$\nL = x² + 2y² − λ(x + y − c)."
         },
         {
           "label": "STEP 2 · Stationarity",
-          "text": "**Formula** (Lecture 11, s. 33): stationarity ∂L/∂x = 0, ∂L/∂y = 0\n∂L/∂x = 2x − λ = 0 ⇒ x = λ/2; ∂L/∂y = 4y − λ = 0 ⇒ y = λ/4. So x = 2y."
+          "text": "**Formula** · Lecture 11, s. 33\n$$\\begin{gathered}\\text{stationarity } \\frac{\\partial L}{\\partial x} = 0 \\\\ \\frac{\\partial L}{\\partial y} = 0\\end{gathered}$$\n∂L/∂x = 2x − λ = 0 ⇒ x = λ/2; ∂L/∂y = 4y − λ = 0 ⇒ y = λ/4. So x = 2y."
         },
         {
           "label": "STEP 3 · (b) Use the constraint (c = 3)",
-          "text": "**Formula** (Lecture 11, s. 25): the constraint h(x) = 0 must hold\nλ/2 + λ/4 = 3 ⇒ 3λ/4 = 3 ⇒ **λ = 4** ⇒ x = 2, y = 1, f* = 2² + 2 × 1² = 6."
+          "text": "**Formula** · Lecture 11, s. 25\n*the constraint h(x) = 0 must hold*\nλ/2 + λ/4 = 3 ⇒ 3λ/4 = 3 ⇒ **λ = 4** ⇒ x = 2, y = 1, f* = 2² + 2 × 1² = 6."
         },
         {
           "label": "STEP 4 · (c) General c",
-          "text": "**Formula** (Lecture 11, s. 33): solve stationarity + constraint for general c\n3λ/4 = c ⇒ λ = 4c/3, x = 2c/3, y = c/3.\nf* = (2c/3)² + 2(c/3)² = 4c²/9 + 2c²/9 = 6c²/9 = **2c²/3**."
+          "text": "**Formula** · Lecture 11, s. 33\n*solve stationarity + constraint for general c*\n3λ/4 = c ⇒ λ = 4c/3, x = 2c/3, y = c/3.\nf* = (2c/3)² + 2(c/3)² = 4c²/9 + 2c²/9 = 6c²/9 = **2c²/3**."
         },
         {
           "label": "STEP 5 · (c) df*/dc",
-          "text": "**Formula** (not on the slides · sir's formula list): λ* = df*/dc (sensitivity)\ndf*/dc = 4c/3 = λ ✓ (at c = 3: 4)."
+          "text": "**Formula** · given in the question\n$$\\text{show } df*/dc = \\lambda *$$\ndf*/dc = 4c/3 = λ ✓ (at c = 3: 4)."
         },
         {
           "label": "STEP 6 · (d) Estimate",
-          "text": "**Formula** (not on the slides · sir's formula list): f*(c + Δc) ≈ f*(c) + λ* Δc\nf*(3.1) ≈ f*(3) + λ × 0.1 = 6 + 0.4 = 6.4. Exact: 2 × 3.1²/3 = 2 × 9.61/3 = 6.4067. λ is the price of loosening the constraint."
+          "text": "**Formula** · given in the question\n$$\\text{estimate } f*(3.1) \\text{ using } \\lambda *: f*(c + Δc) \\approx f*(c) + \\lambda *Δc$$\nf*(3.1) ≈ f*(3) + λ × 0.1 = 6 + 0.4 = 6.4. Exact: 2 × 3.1²/3 = 2 × 9.61/3 = 6.4067. λ is the price of loosening the constraint."
         },
         {
           "label": "Answers at a glance",
@@ -4207,27 +4207,27 @@
         },
         {
           "label": "STEP 1 · (a) Lagrangian",
-          "text": "**Formula** (Lecture 11, s. 19–21): write each constraint as g(x) ≤ 0; L = f + λg, λ ≥ 0\nx + 2y ≥ 5 ⇒ g = 5 − x − 2y ≤ 0. L = ½(x² + y²) + λ(5 − x − 2y), λ ≥ 0."
+          "text": "**Formula** · Lecture 11, s. 19–21\n*write each constraint as g(x) ≤ 0*\n$$\\begin{gathered}L = f + \\lambda g \\\\ \\lambda \\ge 0\\end{gathered}$$\nx + 2y ≥ 5 ⇒ g = 5 − x − 2y ≤ 0. L = ½(x² + y²) + λ(5 − x − 2y), λ ≥ 0."
         },
         {
           "label": "STEP 2 · (b) Minimise over x, y",
-          "text": "**Formula** (Lecture 11, s. 33): D(λ) = min_x L(x, λ): set ∂L/∂x = ∂L/∂y = 0\n∂L/∂x = x − λ = 0 ⇒ x = λ; ∂L/∂y = y − 2λ = 0 ⇒ y = 2λ."
+          "text": "**Formula** · Lecture 11, s. 33\n$$D(\\lambda ) = \\min _x L(x, \\lambda ): \\text{ set } \\frac{\\partial L}{\\partial x} = \\frac{\\partial L}{\\partial y} = 0$$\n∂L/∂x = x − λ = 0 ⇒ x = λ; ∂L/∂y = y − 2λ = 0 ⇒ y = 2λ."
         },
         {
           "label": "STEP 3 · (b) D(λ)",
-          "text": "**Formula** (Lecture 11, s. 21, 33): dual function D(λ) = L at the minimising x, y\nD = ½(λ² + 4λ²) + λ(5 − λ − 4λ) = 2.5λ² + 5λ − 5λ² = **5λ − 2.5λ²**."
+          "text": "**Formula** · Lecture 11, s. 21, 33\n$$\\text{dual function } D(\\lambda ) = L \\text{ at the minimising } x, y$$\nD = ½(λ² + 4λ²) + λ(5 − λ − 4λ) = 2.5λ² + 5λ − 5λ² = **5λ − 2.5λ²**."
         },
         {
           "label": "STEP 4 · (c) Maximise D",
-          "text": "**Formula** (Lecture 11, s. 21): dual problem: max_{λ ≥ 0} D(λ)\nD′ = 5 − 5λ = 0 ⇒ λ* = 1 (≥ 0 ✓); D* = 5 − 2.5 = 2.5."
+          "text": "**Formula** · Lecture 11, s. 21\n$$\\text{dual problem }: \\max _{\\lambda \\ge 0} D(\\lambda )$$\nD′ = 5 − 5λ = 0 ⇒ λ* = 1 (≥ 0 ✓); D* = 5 − 2.5 = 2.5."
         },
         {
           "label": "STEP 5 · (c) Back to the primal",
-          "text": "**Formula** (Lecture 14, s. 9–10): strong duality (convex + Slater): f* = D*\nx = λ* = 1, y = 2λ* = 2; f = ½(1 + 4) = 2.5 = D* ✓ (strong duality)."
+          "text": "**Formula** · Lecture 14 · slide ‘Strong duality’ / ‘Slater's condition’, watermarked PDF p. 434–435\n*strong duality (convex + Slater): f* = D**\nx = λ* = 1, y = 2λ* = 2; f = ½(1 + 4) = 2.5 = D* ✓ (strong duality)."
         },
         {
           "label": "STEP 6 · (d) Active?",
-          "text": "**Formula** (Lecture 14, s. 11): λ* > 0 ⟺ constraint active (complementary slackness)\n1 + 2 × 2 = 5: the constraint holds with equality ⇒ active, matching λ* = 1 > 0. Raising the bound 5 by δ raises f* by about λ*δ = δ."
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\lambda * > 0 \\iff \\text{ constraint active } (\\text{ complementary slackness })$$\n1 + 2 × 2 = 5: the constraint holds with equality ⇒ active, matching λ* = 1 > 0. Raising the bound 5 by δ raises f* by about λ*δ = δ."
         },
         {
           "label": "Answers at a glance",
@@ -4270,31 +4270,31 @@
         },
         {
           "label": "STEP 1 · (a) Standard form",
-          "text": "**Formula** (Lecture 11, s. 28): LP standard form: min cᵀx s.t. Ax ≤ b\nx₁ + x₂ ≥ 4 ⇒ −x₁ − x₂ ≤ −4; x₁ + 3x₂ ≥ 6 ⇒ −x₁ − 3x₂ ≤ −6; x₁ ≥ 0 ⇒ −x₁ ≤ 0; x₂ ≥ 0 ⇒ −x₂ ≤ 0.\nA = [[−1, −1], [−1, −3], [−1, 0], [0, −1]], b = (−4, −6, 0, 0), c = (3, 2)."
+          "text": "**Formula** · given in the question\n$$\\begin{gathered}\\text{write the } \\text{LP} \\text{ as min } c^{\\top}x \\text{ subject to } Ax \\le b \\\\ \\text{give A } (4 \\times 2), b, c\\end{gathered}$$\nx₁ + x₂ ≥ 4 ⇒ −x₁ − x₂ ≤ −4; x₁ + 3x₂ ≥ 6 ⇒ −x₁ − 3x₂ ≤ −6; x₁ ≥ 0 ⇒ −x₁ ≤ 0; x₂ ≥ 0 ⇒ −x₂ ≤ 0.\nA = [[−1, −1], [−1, −3], [−1, 0], [0, −1]], b = (−4, −6, 0, 0), c = (3, 2)."
         },
         {
           "label": "STEP 2 · (b) Lagrangian",
-          "text": "**Formula** (Lecture 11, s. 28–29): L = cᵀx + λᵀ(Ax − b) = (c + Aᵀλ)ᵀx − bᵀλ\nL = cᵀx + λᵀ(Ax − b) = (c + Aᵀλ)ᵀx − bᵀλ.\nc + Aᵀλ = (3 − λ₁ − λ₂ − λ₃, 2 − λ₁ − 3λ₂ − λ₄)."
+          "text": "**Formula** · Lecture 11, s. 28–29\n$$L = c^{\\top}x + \\lambda ^{\\top}(Ax - b) = (c + A^{\\top}\\lambda )^{\\top}x - b^{\\top}\\lambda$$\nL = cᵀx + λᵀ(Ax − b) = (c + Aᵀλ)ᵀx − bᵀλ.\nc + Aᵀλ = (3 − λ₁ − λ₂ − λ₃, 2 − λ₁ − 3λ₂ − λ₄)."
         },
         {
           "label": "STEP 3 · (b) D(λ)",
-          "text": "**Formula** (Lecture 11, s. 29): D(λ) = −bᵀλ if c + Aᵀλ = 0, else −∞\nA linear function of x has minimum −∞ unless its coefficients are 0 (`Lecture_11.pdf` s. 28–29). So D(λ) = −bᵀλ = 4λ₁ + 6λ₂ when 3 − λ₁ − λ₂ − λ₃ = 0 and 2 − λ₁ − 3λ₂ − λ₄ = 0; otherwise −∞."
+          "text": "**Formula** · Lecture 11, s. 29\n$$D(\\lambda ) = -b^{\\top}\\lambda \\text{ if } c + A^{\\top}\\lambda = 0, \\text{ else } -\\infty$$\nA linear function of x has minimum −∞ unless its coefficients are 0 (`Lecture_11.pdf` s. 28–29). So D(λ) = −bᵀλ = 4λ₁ + 6λ₂ when 3 − λ₁ − λ₂ − λ₃ = 0 and 2 − λ₁ − 3λ₂ − λ₄ = 0; otherwise −∞."
         },
         {
           "label": "STEP 4 · (c) Dual",
-          "text": "**Formula** (Lecture 11, s. 29–30): dual: max −bᵀλ s.t. c + Aᵀλ = 0, λ ≥ 0\nλ₃ = 3 − λ₁ − λ₂ ≥ 0 and λ₄ = 2 − λ₁ − 3λ₂ ≥ 0 ⇒ **max 4λ₁ + 6λ₂ s.t. λ₁ + λ₂ ≤ 3, λ₁ + 3λ₂ ≤ 2, λ₁, λ₂ ≥ 0**."
+          "text": "**Formula** · Lecture 11, s. 29–30\n$$\\begin{gathered}\\text{dual }: \\max -b^{\\top}\\lambda \\text{ subject to } c + A^{\\top}\\lambda = 0 \\\\ \\lambda \\ge 0\\end{gathered}$$\nλ₃ = 3 − λ₁ − λ₂ ≥ 0 and λ₄ = 2 − λ₁ − 3λ₂ ≥ 0 ⇒ **max 4λ₁ + 6λ₂ s.t. λ₁ + λ₂ ≤ 3, λ₁ + 3λ₂ ≤ 2, λ₁, λ₂ ≥ 0**."
         },
         {
           "label": "STEP 5 · (d) Primal corners",
-          "text": "**Formula** (Lecture 11, s. 28): an LP optimum sits at a corner of the feasible region\n(0, 4): 3 × 0 + 2 × 4 = 8. Intersection of x₁ + x₂ = 4 and x₁ + 3x₂ = 6: x₂ = 1, x₁ = 3 ⇒ 9 + 2 = 11. (6, 0): 18. ⇒ **p* = 8** at (0, 4)."
+          "text": "**Formula** · Lecture 11, s. 28\n*an LP optimum sits at a corner of the feasible region*\n(0, 4): 3 × 0 + 2 × 4 = 8. Intersection of x₁ + x₂ = 4 and x₁ + 3x₂ = 6: x₂ = 1, x₁ = 3 ⇒ 9 + 2 = 11. (6, 0): 18. ⇒ **p* = 8** at (0, 4)."
         },
         {
           "label": "STEP 6 · (d) Dual corners",
-          "text": "**Formula** (Lecture 11, s. 30): same for the dual's feasible region\n(0, 0): 0. On the λ₁-axis the binding limit is λ₁ ≤ 2 ⇒ (2, 0): 8. On the λ₂-axis 3λ₂ ≤ 2 ⇒ (0, 2/3): 4. (The two lines meet at λ₂ = −0.5: infeasible.) ⇒ **d* = 8**."
+          "text": "**Formula** · Lecture 11, s. 30\n*same for the dual's feasible region*\n(0, 0): 0. On the λ₁-axis the binding limit is λ₁ ≤ 2 ⇒ (2, 0): 8. On the λ₂-axis 3λ₂ ≤ 2 ⇒ (0, 2/3): 4. (The two lines meet at λ₂ = −0.5: infeasible.) ⇒ **d* = 8**."
         },
         {
           "label": "STEP 7 · Strong duality",
-          "text": "**Formula** (Lecture 14, s. 9): strong duality: p* = d*\np* = d* = 8 ✓"
+          "text": "**Formula** · Lecture 14 · slide ‘Strong duality’, watermarked PDF p. 434\n*strong duality: p* = d**\np* = d* = 8 ✓"
         },
         {
           "label": "Answers at a glance",
@@ -6112,31 +6112,31 @@
         },
         {
           "label": "STEP 1 · (a) Constraints and L",
-          "text": "**Formula** (Lecture 11, s. 19–20): constraints as gᵢ ≤ 0; L = f + Σλᵢgᵢ\ng₁ = x + y − 2 ≤ 0\nx ≥ 0 ⇒ **g₂ = −x ≤ 0**\nL = (x − 3)² + (y − 2)² + λ₁(x + y − 2) + λ₂(−x)"
+          "text": "**Formula** · Lecture 11, s. 19–20\n$$\\begin{gathered}\\text{constraints as } g_{i} \\le 0 \\\\ L = f + \\sum \\lambda _{i}g_{i}\\end{gathered}$$\ng₁ = x + y − 2 ≤ 0\nx ≥ 0 ⇒ **g₂ = −x ≤ 0**\nL = (x − 3)² + (y − 2)² + λ₁(x + y − 2) + λ₂(−x)"
         },
         {
           "label": "STEP 2 · (b) The four KKT conditions",
-          "text": "**Formula** (Lecture 14, s. 11): KKT: (1) gᵢ ≤ 0, (2) λᵢ ≥ 0, (3) λᵢgᵢ = 0, (4) ∇f + Σλᵢ∇gᵢ = 0\n(1) g₁ ≤ 0, g₂ ≤ 0\n(2) λ₁ ≥ 0, λ₂ ≥ 0\n(3) λ₁g₁ = 0, λ₂g₂ = 0\n(4) x: 2(x − 3) + λ₁ − λ₂ = 0\n    y: 2(y − 2) + λ₁ = 0"
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\begin{gathered}\\text{KKT}: (1) g_{i} \\le 0 \\\\ (2)\\quad \\lambda _{i} \\ge 0 \\\\ (3)\\quad \\lambda _{i}g_{i} = 0 \\\\ (4)\\quad \\nabla f + \\sum \\lambda _{i}\\nabla g_{i} = 0\\end{gathered}$$\n(1) g₁ ≤ 0, g₂ ≤ 0\n(2) λ₁ ≥ 0, λ₂ ≥ 0\n(3) λ₁g₁ = 0, λ₂g₂ = 0\n(4) x: 2(x − 3) + λ₁ − λ₂ = 0\n    y: 2(y − 2) + λ₁ = 0"
         },
         {
           "label": "STEP 3 · (c) Feasibility at (1.5, 0.5)",
-          "text": "**Formula** (Lecture 14, s. 11): (1) primal feasibility gᵢ ≤ 0\ng₁ = 1.5 + 0.5 − 2 = 0 (active) ✓\ng₂ = −1.5 < 0 (inactive) ✓"
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$(1)\\quad \\text{ primal feasibility } g_{i} \\le 0$$\ng₁ = 1.5 + 0.5 − 2 = 0 (active) ✓\ng₂ = −1.5 < 0 (inactive) ✓"
         },
         {
           "label": "STEP 4 · (c) Multipliers and slackness",
-          "text": "**Formula** (Lecture 14, s. 11): (2) λᵢ ≥ 0 and (3) λᵢgᵢ = 0\nλ₁ = 3 ≥ 0, λ₂ = 0 ≥ 0 ✓\nλ₁g₁ = 3 × 0 = 0 ✓; λ₂g₂ = 0 × (−1.5) = 0 ✓"
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$(2)\\quad \\lambda _{i} \\ge 0 \\text{ and } (3) \\lambda _{i}g_{i} = 0$$\nλ₁ = 3 ≥ 0, λ₂ = 0 ≥ 0 ✓\nλ₁g₁ = 3 × 0 = 0 ✓; λ₂g₂ = 0 × (−1.5) = 0 ✓"
         },
         {
           "label": "STEP 5 · (c) Stationarity",
-          "text": "**Formula** (Lecture 14, s. 11; Lecture 11, s. 26): (4) ∇f + Σλᵢ∇gᵢ = 0; convex problem ⇒ KKT point is the global minimum\nx: 2(1.5 − 3) + 3 − 0 = −3 + 3 = 0 ✓\ny: 2(0.5 − 2) + 3 = −3 + 3 = 0 ✓\nAll four hold, and the problem is convex ⇒ **global minimum**."
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438; Lecture 11, s. 26\n$$(4)\\quad \\nabla f + \\sum \\lambda _{i}\\nabla g_{i} = 0$$\n*convex problem*\n*⇒ KKT point is the global minimum*\nx: 2(1.5 − 3) + 3 − 0 = −3 + 3 = 0 ✓\ny: 2(0.5 − 2) + 3 = −3 + 3 = 0 ✓\nAll four hold, and the problem is convex ⇒ **global minimum**."
         },
         {
           "label": "STEP 6 · (c) Minimum distance",
-          "text": "**Formula** (Lecture 3, s. 9): distance = √f at the optimum\nf = (−1.5)² + (−1.5)² = 2.25 + 2.25 = 4.5\nDistance = √4.5 = **1.5√2 ≈ 2.1213**"
+          "text": "**Formula** · Lecture 3, s. 9\n$$\\text{distance } = \\sqrt{f} \\text{ at the optimum }$$\nf = (−1.5)² + (−1.5)² = 2.25 + 2.25 = 4.5\nDistance = √4.5 = **1.5√2 ≈ 2.1213**"
         },
         {
           "label": "STEP 7 · (d) Why (2, 0) fails",
-          "text": "**Formula** (Lecture 14, s. 11): KKT: (1) gᵢ ≤ 0, (2) λᵢ ≥ 0, (3) λᵢgᵢ = 0, (4) ∇f + Σλᵢ∇gᵢ = 0\ng₁ = 2 + 0 − 2 = 0 (active); g₂ = −2 < 0 (inactive) ⇒ λ₂ = 0\nStationarity x: 2(2 − 3) + λ₁ = 0 ⇒ λ₁ = 2\nStationarity y: 2(0 − 2) + λ₁ = 0 ⇒ λ₁ = 4\nλ₁ cannot be 2 and 4 at once ⇒ **not a KKT point**."
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\begin{gathered}\\text{KKT}: (1) g_{i} \\le 0 \\\\ (2)\\quad \\lambda _{i} \\ge 0 \\\\ (3)\\quad \\lambda _{i}g_{i} = 0 \\\\ (4)\\quad \\nabla f + \\sum \\lambda _{i}\\nabla g_{i} = 0\\end{gathered}$$\ng₁ = 2 + 0 − 2 = 0 (active); g₂ = −2 < 0 (inactive) ⇒ λ₂ = 0\nStationarity x: 2(2 − 3) + λ₁ = 0 ⇒ λ₁ = 2\nStationarity y: 2(0 − 2) + λ₁ = 0 ⇒ λ₁ = 4\nλ₁ cannot be 2 and 4 at once ⇒ **not a KKT point**."
         },
         {
           "label": "Answers at a glance",
@@ -6177,27 +6177,27 @@
         },
         {
           "label": "STEP 1 · (a) Unconstrained minimum",
-          "text": "**Formula** (Lecture 9, s. 5; Lecture 14, s. 11): unconstrained minimum, then check feasibility gᵢ ≤ 0\nf is smallest at (2, 1).\ng₁ = 2 + 1 − 2 = 1 > 0 ✗; g₂ = 2 − 1 = 1 > 0 ✗ ⇒ **infeasible**, so at least one constraint must be active."
+          "text": "**Formula** · given in the question; KKT Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\begin{gathered}g_{1} = x + y - 2 \\le 0 \\\\ g_{2} = x - y \\le 0 \\\\ \\text{unconstrained minimum first, then check } g_{i} \\le 0\\end{gathered}$$\nf is smallest at (2, 1).\ng₁ = 2 + 1 − 2 = 1 > 0 ✗; g₂ = 2 − 1 = 1 > 0 ✗ ⇒ **infeasible**, so at least one constraint must be active."
         },
         {
           "label": "STEP 2 · Stationarity",
-          "text": "**Formula** (Lecture 14, s. 11): stationarity ∇f + λ₁∇g₁ + λ₂∇g₂ = 0\n∇g₁ = (1, 1), ∇g₂ = (1, −1)\nx: 2(x − 2) + λ₁ + λ₂ = 0\ny: 2(y − 1) + λ₁ − λ₂ = 0"
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\text{stationarity } \\nabla f + \\lambda _{1}\\nabla g_{1} + \\lambda _{2}\\nabla g_{2} = 0$$\n∇g₁ = (1, 1), ∇g₂ = (1, −1)\nx: 2(x − 2) + λ₁ + λ₂ = 0\ny: 2(y − 1) + λ₁ − λ₂ = 0"
         },
         {
           "label": "STEP 3 · (b) Only g₁ active (λ₂ = 0)",
-          "text": "**Formula** (Lecture 14, s. 11): case: λ₂ = 0, g₁ = 0; must end with λ₁ ≥ 0 and g₂ ≤ 0\n2(x − 2) + λ₁ = 0 and 2(y − 1) + λ₁ = 0 ⇒ x − 2 = y − 1 ⇒ y = x − 1\nx + y = 2 ⇒ 2x − 1 = 2 ⇒ x = 1.5, y = 0.5\nλ₁ = −2(1.5 − 2) = 1\nCheck g₂ = 1.5 − 0.5 = 1 > 0 ✗ ⇒ **reject**"
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\begin{gathered}\\text{case }: \\lambda _{2} = 0 \\\\ g_{1} = 0 \\\\ \\text{must end with } \\lambda _{1} \\ge 0 \\text{ and } g_{2} \\le 0\\end{gathered}$$\n2(x − 2) + λ₁ = 0 and 2(y − 1) + λ₁ = 0 ⇒ x − 2 = y − 1 ⇒ y = x − 1\nx + y = 2 ⇒ 2x − 1 = 2 ⇒ x = 1.5, y = 0.5\nλ₁ = −2(1.5 − 2) = 1\nCheck g₂ = 1.5 − 0.5 = 1 > 0 ✗ ⇒ **reject**"
         },
         {
           "label": "STEP 4 · (b) Only g₂ active (λ₁ = 0)",
-          "text": "**Formula** (Lecture 14, s. 11): case: λ₁ = 0, g₂ = 0; must end with λ₂ ≥ 0 and g₁ ≤ 0\n2(x − 2) + λ₂ = 0 and 2(y − 1) − λ₂ = 0 ⇒ add: 2(x − 2) + 2(y − 1) = 0 ⇒ x + y = 3\nx = y ⇒ x = y = 1.5\nλ₂ = −2(1.5 − 2) = 1\nCheck g₁ = 3 − 2 = 1 > 0 ✗ ⇒ **reject**"
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\begin{gathered}\\text{case }: \\lambda _{1} = 0 \\\\ g_{2} = 0 \\\\ \\text{must end with } \\lambda _{2} \\ge 0 \\text{ and } g_{1} \\le 0\\end{gathered}$$\n2(x − 2) + λ₂ = 0 and 2(y − 1) − λ₂ = 0 ⇒ add: 2(x − 2) + 2(y − 1) = 0 ⇒ x + y = 3\nx = y ⇒ x = y = 1.5\nλ₂ = −2(1.5 − 2) = 1\nCheck g₁ = 3 − 2 = 1 > 0 ✗ ⇒ **reject**"
         },
         {
           "label": "STEP 5 · (b) Both active",
-          "text": "**Formula** (Lecture 14, s. 11): case: g₁ = g₂ = 0; must end with λ₁, λ₂ ≥ 0\nx + y = 2 and x = y ⇒ **(1, 1)**\nx: 2(1 − 2) + λ₁ + λ₂ = 0 ⇒ λ₁ + λ₂ = 2\ny: 2(1 − 1) + λ₁ − λ₂ = 0 ⇒ λ₁ = λ₂\n⇒ **λ₁ = λ₂ = 1**, both ≥ 0 ✓"
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\begin{gathered}\\text{case }: g_{1} = g_{2} = 0 \\\\ \\text{must end with } \\lambda _{1}, \\lambda _{2} \\ge 0\\end{gathered}$$\nx + y = 2 and x = y ⇒ **(1, 1)**\nx: 2(1 − 2) + λ₁ + λ₂ = 0 ⇒ λ₁ + λ₂ = 2\ny: 2(1 − 1) + λ₁ − λ₂ = 0 ⇒ λ₁ = λ₂\n⇒ **λ₁ = λ₂ = 1**, both ≥ 0 ✓"
         },
         {
           "label": "STEP 6 · (c) Optimum",
-          "text": "**Formula** (Lecture 14, s. 11; Lecture 11, s. 26): the case meeting all four KKT conditions is the optimum (convex problem)\n(x*, y*) = (1, 1), λ = (1, 1)\nf* = (1 − 2)² + (1 − 1)² = 1 + 0 = **1**"
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438; Lecture 11, s. 26\n*the case meeting all four KKT conditions is the optimum (convex problem)*\n(x*, y*) = (1, 1), λ = (1, 1)\nf* = (1 − 2)² + (1 − 1)² = 1 + 0 = **1**"
         },
         {
           "label": "Answers at a glance",
@@ -6239,31 +6239,31 @@
         },
         {
           "label": "STEP 1 · (a) Write J",
-          "text": "**Formula** (Lecture 9, s. 4): least squares J = ½ Σ (ŷᵢ − yᵢ)², ŷᵢ = w₀ + w₁xᵢ\nResidual for point (x, y): w₀ + w₁x − y\n(1, 2): w₀ + w₁ − 2\n(2, 3): w₀ + 2w₁ − 3\n(3, 5): w₀ + 3w₁ − 5\nJ = ½[(w₀ + w₁ − 2)² + (w₀ + 2w₁ − 3)² + (w₀ + 3w₁ − 5)²]"
+          "text": "**Formula** · given in the question\n$$J(w_{0}, w_{1}) = \\tfrac{1}{2}\\sum _{i}(w_{0} + w_{1}x_{i} - y_{i})^{2}$$\nResidual for point (x, y): w₀ + w₁x − y\n(1, 2): w₀ + w₁ − 2\n(2, 3): w₀ + 2w₁ − 3\n(3, 5): w₀ + 3w₁ − 5\nJ = ½[(w₀ + w₁ − 2)² + (w₀ + 2w₁ − 3)² + (w₀ + 3w₁ − 5)²]"
         },
         {
           "label": "STEP 2 · (b) ∂J/∂w₀",
-          "text": "**Formula** (Lecture 6, s. 18; Lecture 9, s. 4): chain rule: ∂J/∂w₀ = Σ rᵢ · ∂rᵢ/∂w₀ = Σ rᵢ\nDifferentiate each bracket of J: the ½ cancels the 2 from the square, and the inside derivative w.r.t. w₀ is **1** in every bracket:\n∂J/∂w₀ = (w₀ + w₁ − 2) + (w₀ + 2w₁ − 3) + (w₀ + 3w₁ − 5)\n= **3w₀ + 6w₁ − 10**"
+          "text": "**Formula** · Lecture 6, s. 18; Lecture 9, s. 4\n$$\\text{chain rule }: \\frac{\\partial J}{\\partial w_{0}} = \\sum r_{i} \\frac{\\cdot \\partial r_{i}}{\\partial w_{0}} = \\sum r_{i}$$\nDifferentiate each bracket of J: the ½ cancels the 2 from the square, and the inside derivative w.r.t. w₀ is **1** in every bracket:\n∂J/∂w₀ = (w₀ + w₁ − 2) + (w₀ + 2w₁ − 3) + (w₀ + 3w₁ − 5)\n= **3w₀ + 6w₁ − 10**"
         },
         {
           "label": "STEP 3 · (b) ∂J/∂w₁",
-          "text": "**Formula** (Lecture 6, s. 18): ∂J/∂w₁ = Σ rᵢ · xᵢ\nSame, but the inside derivative w.r.t. w₁ is the **x of that point** (1, 2, 3):\n∂J/∂w₁ = 1(w₀ + w₁ − 2) + 2(w₀ + 2w₁ − 3) + 3(w₀ + 3w₁ − 5)\n= (w₀ + w₁ − 2) + (2w₀ + 4w₁ − 6) + (3w₀ + 9w₁ − 15)\n= **6w₀ + 14w₁ − 23**"
+          "text": "**Formula** · Lecture 6, s. 18\n$$\\frac{\\partial J}{\\partial w_{1}} = \\sum r_{i} \\cdot x_{i}$$\nSame, but the inside derivative w.r.t. w₁ is the **x of that point** (1, 2, 3):\n∂J/∂w₁ = 1(w₀ + w₁ − 2) + 2(w₀ + 2w₁ − 3) + 3(w₀ + 3w₁ − 5)\n= (w₀ + w₁ − 2) + (2w₀ + 4w₁ − 6) + (3w₀ + 9w₁ − 15)\n= **6w₀ + 14w₁ − 23**"
         },
         {
           "label": "STEP 4 · (c) Hessian",
-          "text": "**Formula** (Lecture 8, s. 16): H = [[∂²J/∂w₀², ∂²J/∂w₀∂w₁], [∂²J/∂w₁∂w₀, ∂²J/∂w₁²]] = [[n, Σxᵢ], [Σxᵢ, Σxᵢ²]]\n∂²J/∂w₀² = 3 · ∂²J/∂w₀∂w₁ = 6 · ∂²J/∂w₁² = 14\nH = [[3, 6], [6, 14]] (no w in it: the same at every point)"
+          "text": "**Formula** · Lecture 8, s. 16\n$$H = [[\\partial ^{2}\\frac{J}{\\partial w_{0}^{2}}, \\partial ^{2}\\frac{J}{\\partial w_{0}}\\partial w_{1}], [\\partial ^{2}\\frac{J}{\\partial w_{1}}\\partial w_{0}, \\partial ^{2}\\frac{J}{\\partial w_{1}^{2}}]] = [[n, \\sum x_{i}], [\\sum x_{i}, \\sum x_{i}^{2}]]$$\n∂²J/∂w₀² = 3 · ∂²J/∂w₀∂w₁ = 6 · ∂²J/∂w₁² = 14\nH = [[3, 6], [6, 14]] (no w in it: the same at every point)"
         },
         {
           "label": "STEP 5 · (c) Leading minors",
-          "text": "**Formula** (Lecture 8, s. 17; Lecture 11, s. 26–27): PD ⟺ D₁ > 0, D₂ > 0 (Sylvester); H PD everywhere ⇒ J strictly convex\nD₁ = 3 > 0\nD₂ = 3 × 14 − 6 × 6 = 42 − 36 = 6 > 0\n⇒ H positive definite **for all (w₀, w₁)** ⇒ **J is (strictly) convex**."
+          "text": "**Formula** · Lecture 8, s. 17; Lecture 11, s. 26–27\n$$\\begin{gathered}PD \\iff D_{1} > 0 \\\\ D_{2} > 0 (\\text{ Sylvester }) \\\\ H PD \\text{ everywhere }\\end{gathered}$$\n*⇒ J strictly convex*\nD₁ = 3 > 0\nD₂ = 3 × 14 − 6 × 6 = 42 − 36 = 6 > 0\n⇒ H positive definite **for all (w₀, w₁)** ⇒ **J is (strictly) convex**."
         },
         {
           "label": "STEP 6 · (d) Set ∇J = 0",
-          "text": "**Formula** (Lecture 9, s. 5): minimum: ∇J = 0\n3w₀ + 6w₁ = 10   … (1)\n6w₀ + 14w₁ = 23   … (2)\nDouble (1): 6w₀ + 12w₁ = 20\n(2) − that: 2w₁ = 3 ⇒ **w₁ = 1.5**\nFrom (1): 3w₀ = 10 − 9 = 1 ⇒ **w₀ = 1/3 ≈ 0.3333**"
+          "text": "**Formula** · given in the question\n$$\\text{minimiser }: \\text{ set } \\nabla J = 0$$\n3w₀ + 6w₁ = 10   … (1)\n6w₀ + 14w₁ = 23   … (2)\nDouble (1): 6w₀ + 12w₁ = 20\n(2) − that: 2w₁ = 3 ⇒ **w₁ = 1.5**\nFrom (1): 3w₀ = 10 − 9 = 1 ⇒ **w₀ = 1/3 ≈ 0.3333**"
         },
         {
           "label": "STEP 7 · Why this is the global minimum",
-          "text": "**Formula** (Lecture 11, s. 26): convex ⇒ every local minimum is global\nJ is convex, so the single point where ∇J = 0 is the global minimum (s. 26)."
+          "text": "**Formula** · Lecture 11, s. 26\n$$\\text{convex }$$\n*⇒ every local minimum is global*\nJ is convex, so the single point where ∇J = 0 is the global minimum (s. 26)."
         },
         {
           "label": "Answers at a glance",
@@ -6305,27 +6305,27 @@
         },
         {
           "label": "STEP 1 · (a) A + Aᵀ",
-          "text": "**Formula** (Lecture 1, s. 22): transpose: (Aᵀ)ᵢⱼ = aⱼᵢ\nAᵀ = [[2, 3], [1, 4]]\nA + Aᵀ = [[2 + 2, 1 + 3], [3 + 1, 4 + 4]] = **[[4, 4], [4, 8]]**"
+          "text": "**Formula** · Lecture 1, s. 22\n$$\\text{transpose }: (A^{\\top})_{ij} = a_{ji}$$\nAᵀ = [[2, 3], [1, 4]]\nA + Aᵀ = [[2 + 2, 1 + 3], [3 + 1, 4 + 4]] = **[[4, 4], [4, 8]]**"
         },
         {
           "label": "STEP 2 · (a) Gradient and Hessian",
-          "text": "**Formula** (Lecture 7, s. 3): ∂(xᵀBx)/∂x = xᵀ(B + Bᵀ), ∂(aᵀx)/∂x = aᵀ ⇒ ∇f = (A + Aᵀ)x + b, Hessian = A + Aᵀ\n∇(xᵀAx) = (A + Aᵀ)x, ∇(bᵀx) = b, ∇(1) = 0\n∇f = (A + Aᵀ)x + b = (4x₁ + 4x₂ + 4, 4x₁ + 8x₂ − 4)\nHessian = A + Aᵀ = **[[4, 4], [4, 8]]**"
+          "text": "**Formula** · Lecture 7, s. 3\n$$\\begin{gathered}\\partial \\frac{x^{\\top}Bx}{\\partial x} = x^{\\top}(B + B^{\\top}) \\\\ \\partial \\frac{a^{\\top}x}{\\partial x} = a^{\\top} \\\\ \\Rightarrow \\nabla f = (A + A^{\\top})x + b \\\\ \\text{Hessian } = A + A^{\\top}\\end{gathered}$$\n∇(xᵀAx) = (A + Aᵀ)x, ∇(bᵀx) = b, ∇(1) = 0\n∇f = (A + Aᵀ)x + b = (4x₁ + 4x₂ + 4, 4x₁ + 8x₂ − 4)\nHessian = A + Aᵀ = **[[4, 4], [4, 8]]**"
         },
         {
           "label": "STEP 3 · (b) Strictly convex",
-          "text": "**Formula** (Lecture 8, s. 17; Lecture 11, s. 26–27): H PD (D₁, D₂ > 0) everywhere ⇒ strictly convex\nD₁ = 4 > 0\nD₂ = 4 × 8 − 4 × 4 = 32 − 16 = 16 > 0\n⇒ positive definite ⇒ **strictly convex** (everywhere: H is constant)"
+          "text": "**Formula** · Lecture 8, s. 17; Lecture 11, s. 26–27\n$$H PD (D_{1}, D_{2} > 0) \\text{ everywhere }$$\n*⇒ strictly convex*\nD₁ = 4 > 0\nD₂ = 4 × 8 − 4 × 4 = 32 − 16 = 16 > 0\n⇒ positive definite ⇒ **strictly convex** (everywhere: H is constant)"
         },
         {
           "label": "STEP 4 · (b) Minimiser",
-          "text": "**Formula** (Lecture 9, s. 5): minimiser: ∇f = 0\n∇f = 0:\n4x₁ + 4x₂ = −4   … (1)\n4x₁ + 8x₂ = 4   … (2)\n(2) − (1): 4x₂ = 8 ⇒ **x₂ = 2**\n(1): 4x₁ = −4 − 8 = −12 ⇒ **x₁ = −3**\nx* = (−3, 2)"
+          "text": "**Formula** · Lecture 9, s. 5\n$$\\text{minimiser }: \\nabla f = 0$$\n∇f = 0:\n4x₁ + 4x₂ = −4   … (1)\n4x₁ + 8x₂ = 4   … (2)\n(2) − (1): 4x₂ = 8 ⇒ **x₂ = 2**\n(1): 4x₁ = −4 − 8 = −12 ⇒ **x₁ = −3**\nx* = (−3, 2)"
         },
         {
           "label": "STEP 5 · (b) f(x*)",
-          "text": "**Formula** (given function): f(x*) = x*ᵀAx* + bᵀx* + 1\nxᵀAx = 2x₁² + (1 + 3)x₁x₂ + 4x₂² = 2(9) + 4(−3)(2) + 4(4) = 18 − 24 + 16 = 10\nbᵀx = 4(−3) + (−4)(2) = −12 − 8 = −20\nf(x*) = 10 − 20 + 1 = **−9**"
+          "text": "**Formula** · given function\n$$f(x*) = x*^{\\top}Ax* + b^{\\top}x* + 1$$\nxᵀAx = 2x₁² + (1 + 3)x₁x₂ + 4x₂² = 2(9) + 4(−3)(2) + 4(4) = 18 − 24 + 16 = 10\nbᵀx = 4(−3) + (−4)(2) = −12 − 8 = −20\nf(x*) = 10 − 20 + 1 = **−9**"
         },
         {
           "label": "STEP 6 · (c) Directional derivative",
-          "text": "**Formula** (not on the slides · sir's formula list): D_u f = ∇f · u with ‖u‖ = 1, u = d / ‖d‖\n∇f(1, 0) = (4 + 0 + 4, 4 + 0 − 4) = (8, 0)\n(3, 4) is a **direction** (an arrow), not a second point.\nThe directional derivative is the slope **per 1 unit walked**, so the arrow must have length 1.\nLength of (3, 4): ‖(3, 4)‖ = {{sqrt: 3² + 4²}} = {{sqrt: 25}} = 5\nUnit direction: u = (3, 4)/5 = (3/5, 4/5)   (length 1, same way)\nD_{u} f = ∇f · u = (8)(3/5) + (0)(4/5) = 24/5 = **4.8**\nWithout dividing by 5: (8)(3) + (0)(4) = 24, which is 5 times too big (that is the slope for walking 5 units)."
+          "text": "**Formula** · not on the slides · sir's formula list\n$$\\begin{gathered}D_u f = \\nabla f \\cdot u \\text{ with } \\|u\\| = 1 \\\\ u = \\frac{d}{\\|d\\|}\\end{gathered}$$\n∇f(1, 0) = (4 + 0 + 4, 4 + 0 − 4) = (8, 0)\n(3, 4) is a **direction** (an arrow), not a second point.\nThe directional derivative is the slope **per 1 unit walked**, so the arrow must have length 1.\nLength of (3, 4): ‖(3, 4)‖ = {{sqrt: 3² + 4²}} = {{sqrt: 25}} = 5\nUnit direction: u = (3, 4)/5 = (3/5, 4/5)   (length 1, same way)\nD_{u} f = ∇f · u = (8)(3/5) + (0)(4/5) = 24/5 = **4.8**\nWithout dividing by 5: (8)(3) + (0)(4) = 24, which is 5 times too big (that is the slope for walking 5 units)."
         },
         {
           "label": "Recipe · Any directional-derivative question",

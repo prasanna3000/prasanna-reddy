@@ -63,19 +63,19 @@
         },
         {
           "label": "STEP 1 · (a) Forward",
-          "text": "**Formula** (Lecture 7, s. 16): forward: z = wᵀx + b, ŷ = σ(z), L = ½(ŷ − t)²\nz = 0.5(1) − 0.25(2) + 0 = **0**\nŷ = σ(0) = **0.5**\nL = ½(0.5 − 1)² = **0.125**"
+          "text": "**Formula** · given in the question\n$$\\begin{gathered}z = w_{1}x_{1} + w_{2}x_{2} + b \\\\ \\hat{y} = \\sigma (z) \\\\ L = \\tfrac{1}{2}(\\hat{y} - t)^{2}\\end{gathered}$$\nz = 0.5(1) − 0.25(2) + 0 = **0**\nŷ = σ(0) = **0.5**\nL = ½(0.5 − 1)² = **0.125**"
         },
         {
           "label": "STEP 2 · (b) Backward",
-          "text": "**Formula** (Lecture 7, s. 17; Lecture 6, s. 18): σ′(z) = σ(z)(1 − σ(z)); chain rule ∂L/∂wᵢ = (∂L/∂ŷ) σ′(z) xᵢ, ∂L/∂b = (∂L/∂ŷ) σ′(z)\n∂L/∂ŷ = ŷ − t = **−0.5**\nσ′(0) = 0.5(1 − 0.5) = 0.25 ⇒ ∂L/∂z = −0.5 × 0.25 = **−0.125**\n∂L/∂w₁ = −0.125 × x₁ = −0.125(1) = **−0.125**\n∂L/∂w₂ = −0.125 × x₂ = −0.125(2) = **−0.25**\n∂L/∂b = **−0.125**"
+          "text": "**Formula** · Lecture 7, s. 17; Lecture 6, s. 18\n$$\\begin{gathered}\\sigma '(z) = \\sigma (z)(1 - \\sigma (z)) \\\\ \\text{chain rule } \\frac{\\partial L}{\\partial w_{i}} = (\\frac{\\partial L}{\\partial \\hat{y}}) \\sigma '(z) x_{i} \\\\ \\frac{\\partial L}{\\partial b} = (\\frac{\\partial L}{\\partial \\hat{y}}) \\sigma '(z)\\end{gathered}$$\n∂L/∂ŷ = ŷ − t = **−0.5**\nσ′(0) = 0.5(1 − 0.5) = 0.25 ⇒ ∂L/∂z = −0.5 × 0.25 = **−0.125**\n∂L/∂w₁ = −0.125 × x₁ = −0.125(1) = **−0.125**\n∂L/∂w₂ = −0.125 × x₂ = −0.125(2) = **−0.25**\n∂L/∂b = **−0.125**"
         },
         {
           "label": "STEP 3 · (c) Update",
-          "text": "**Formula** (Lecture 9, s. 8–9): GD update w ← w − η ∂L/∂w\nw ← w − η∇:\nw₁ = 0.5 − 0.4(−0.125) = **0.55**\nw₂ = −0.25 − 0.4(−0.25) = **−0.15**\nb = 0 − 0.4(−0.125) = **0.05**"
+          "text": "**Formula** · Lecture 9, s. 8–9\n$$\\text{GD} \\text{ update } w \\leftarrow w - \\frac{\\eta \\partial L}{\\partial w}$$\nw ← w − η∇:\nw₁ = 0.5 − 0.4(−0.125) = **0.55**\nw₂ = −0.25 − 0.4(−0.25) = **−0.15**\nb = 0 − 0.4(−0.125) = **0.05**"
         },
         {
           "label": "STEP 4 · (d) New prediction",
-          "text": "**Formula** (Lecture 7, s. 16): forward pass again with the new weights\nz = 0.55 + 2(−0.15) + 0.05 = 0.3 ⇒ ŷ = σ(0.3) = **0.5744**\nL = ½(0.5744 − 1)² = 0.0905 < 0.125 ⇒ **yes, the loss went down** ✓"
+          "text": "**Formula** · Lecture 7, s. 16\n*forward pass again with the new weights*\nz = 0.55 + 2(−0.15) + 0.05 = 0.3 ⇒ ŷ = σ(0.3) = **0.5744**\nL = ½(0.5744 − 1)² = 0.0905 < 0.125 ⇒ **yes, the loss went down** ✓"
         },
         {
           "label": "Where marks are lost",

@@ -1392,3 +1392,9 @@ a.need-chip:hover { background: #e9efec; border-style: solid; }
   .filter-panel .fp-key { margin-left: 0; flex-basis: 100%; }
 }
 .filter-panel .chip.btn-chalk, .filter-panel .chip.btn-chalk:hover { background: var(--brand); color: #fff; border-color: var(--brand); box-shadow: none; }
+
+/* long display formulas inside solution steps scroll sideways instead of spilling over */
+.nb-step .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .25em 0; }
+/* a grid item must be allowed to shrink, or one wide formula widens the whole step on a phone */
+.nb-step > div { min-width: 0; }
+@media (max-width: 640px) { .nb-step .katex-display { font-size: .8em; } }

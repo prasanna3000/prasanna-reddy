@@ -1628,39 +1628,67 @@
           "text": "Training data: x₁ = (1, 3), y = +1; x₂ = (3, 3), y = +1; x₃ = (1, 1), y = −1; x₄ = (3, 1), y = −1.\n\n(a) Write the hard-margin SVM primal with all four constraints written out.\n(b) Show that L₁: x₂ − 2 = 0 and L₂: x₁ + 4x₂ − 9 = 0 both separate the data.\n(c) For each line find the distance to the nearest training point; which line is better?\n(d) Show that w = (0, 1), b = −2 satisfies all primal constraints and give ½‖w‖².\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 44)"
         }
       ],
+      "answer": "(a) the four constraints above; (b) both separate; (c) distances 1 and 2/√17 ≈ 0.4851, L₁ better; (d) all yᵢf = 1, ½‖w‖² = 0.5.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 1 (boundary and margin)",
       "steps": [
         {
           "label": "What is tested",
-          "text": "Writing the primal for concrete data and comparing geometric margins of candidate hyperplanes (sir's type 1, same as Feb 2026 Q5)."
+          "text": "M1, the hard-margin SVM (Lecture 14 linear-classifier slides, Lecture 15 primal):\n• (a) the primal with every constraint substituted;\n• (b) checking that a line separates the data (sign test);\n• (c) distance to the nearest point, and which line is better;\n• (d) whether a given (w, b) satisfies the primal."
         },
         {
-          "label": "Plan",
-          "text": "Evaluate f(x) = wᵀx + b at every point: correct signs ⇒ separates. Geometric distance = |f(x)|/‖w‖; the margin of a line is the minimum over the points."
+          "label": "Plan of attack",
+          "text": "(a) ½‖w‖² + one constraint yᵢ(wᵀxᵢ + b) ≥ 1 per point, numbers put in.\n(b) Rewrite each line as wᵀx + b = 0 → read off w and b → put every point into f(x) = wᵀx + b → the sign must match the label.\n(c) Distance = |f(x)|/‖w‖; the smallest is the margin; bigger wins.\n(d) Score yᵢf(xᵢ) ≥ 1 for all four, then ½‖w‖²."
         },
         {
-          "label": "STEP 1 · (a) Primal  ",
-          "text": "**Formula** (Lecture 14, s. 19–24): hard margin: min ½‖w‖² s.t. yᵢ(wᵀxᵢ + b) ≥ 1\nmin ½(w₁² + w₂²) subject to yᵢ(wᵀxᵢ + b) ≥ 1:\n(1, 3), +1: **w₁ + 3w₂ + b ≥ 1**\n(3, 3), +1: **3w₁ + 3w₂ + b ≥ 1**\n(1, 1), −1: **−(w₁ + w₂ + b) ≥ 1**\n(3, 1), −1: **−(3w₁ + w₂ + b) ≥ 1**"
+          "label": "Notation",
+          "text": "Points x₁ = (1, 3), x₂ = (3, 3) with y = +1; x₃ = (1, 1), x₄ = (3, 1) with y = −1.\nDecision function f(x) = wᵀx + b = w₁x₁ + w₂x₂ + b. The line is f(x) = 0."
         },
         {
-          "label": "STEP 2 · (b) Sign test",
-          "text": "**Formula** (Lecture 14, s. 12–13): f(x) = wᵀx + b; correct side ⟺ yᵢ f(xᵢ) > 0\nL₁: f = x₂ − 2 (w = (0, 1), b = −2). L₂: f = x₁ + 4x₂ − 9 (w = (1, 4), b = −9).\n\n| point | y | f on L₁ | f on L₂ |\n| (1, 3) | +1 | 1 | 4 |\n| (3, 3) | +1 | 1 | 6 |\n| (1, 1) | −1 | −1 | −4 |\n| (3, 1) | −1 | −1 | −2 |\n\nEvery sign matches its label ⇒ **both lines separate the data**."
+          "label": "STEP 1 · (a) The objective",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472\n$$\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2} \\text{ subject to } y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\text{ for every point }$$\nMake ‖w‖ as small as possible (that makes the margin 1/‖w‖ as big as possible):\nmin ½‖w‖² = ½(w₁² + w₂²)"
         },
         {
-          "label": "STEP 3 · (c) Distances",
-          "text": "**Formula** (Lecture 14, s. 13; Lecture 3, s. 7): distance of x from wᵀx + b = 0 is |wᵀx + b| / ‖w‖\nL₁: ‖w‖ = 1, |f| = 1, 1, 1, 1 ⇒ nearest distance **1**.\nL₂: ‖w‖ = √(1 + 16) = √17, smallest |f| = 2 at (3, 1) ⇒ distance 2/√17 ≈ **0.4851**.\n\n**L₁ is better** (larger margin). Note L₂ is not in canonical form (its closest point scores 2, not 1), so use |f|/‖w‖, not 1/‖w‖."
+          "label": "STEP 2 · (a) One constraint per point",
+          "text": "Rule yᵢ(wᵀxᵢ + b) ≥ 1, each point put in:\nx₁ = (1, 3), y = +1: +1·(w₁ + 3w₂ + b) ≥ 1 ⇒ **w₁ + 3w₂ + b ≥ 1**\nx₂ = (3, 3), y = +1: +1·(3w₁ + 3w₂ + b) ≥ 1 ⇒ **3w₁ + 3w₂ + b ≥ 1**\nx₃ = (1, 1), y = −1: −1·(w₁ + w₂ + b) ≥ 1 ⇒ **−(w₁ + w₂ + b) ≥ 1**\nx₄ = (3, 1), y = −1: −1·(3w₁ + w₂ + b) ≥ 1 ⇒ **−(3w₁ + w₂ + b) ≥ 1**"
         },
         {
-          "label": "STEP 4 · (d) Feasible point of the primal",
-          "text": "**Formula** (Lecture 14, s. 19–24): feasible ⟺ every yᵢ(wᵀxᵢ + b) ≥ 1; margin 1/‖w‖\nWith w = (0, 1), b = −2: yᵢf(xᵢ) = 1, 1, 1, 1 ≥ 1 ✓ (all four points sit on the margin lines).\n½‖w‖² = ½(0 + 1) = **0.5**"
+          "label": "STEP 3 · (b) Read off w and b for L₁: x₂ − 2 = 0",
+          "text": "Compare with w₁x₁ + w₂x₂ + b = 0: there is no x₁ term.\n**w = [[0], [1]], b = −2**, so f(x) = x₂ − 2"
+        },
+        {
+          "label": "STEP 4 · (b) Sign test for L₁",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$\\begin{gathered}f(x) = w^{\\top}x + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nx₁ = (1, 3): f = 3 − 2 = 1 > 0, label +1 ✓\nx₂ = (3, 3): f = 3 − 2 = 1 > 0, label +1 ✓\nx₃ = (1, 1): f = 1 − 2 = −1 < 0, label −1 ✓\nx₄ = (3, 1): f = 1 − 2 = −1 < 0, label −1 ✓\nEvery sign matches its label ⇒ **L₁ separates the data**"
+        },
+        {
+          "label": "STEP 5 · (b) Read off w and b for L₂: x₁ + 4x₂ − 9 = 0",
+          "text": "**w = [[1], [4]], b = −9**, so f(x) = x₁ + 4x₂ − 9"
+        },
+        {
+          "label": "STEP 6 · (b) Sign test for L₂",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$\\begin{gathered}f(x) = w^{\\top}x + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nx₁ = (1, 3): f = 1 + 12 − 9 = 4 > 0, label +1 ✓\nx₂ = (3, 3): f = 3 + 12 − 9 = 6 > 0, label +1 ✓\nx₃ = (1, 1): f = 1 + 4 − 9 = −4 < 0, label −1 ✓\nx₄ = (3, 1): f = 3 + 4 − 9 = −2 < 0, label −1 ✓\nEvery sign matches ⇒ **L₂ separates the data**"
+        },
+        {
+          "label": "STEP 7 · (c) Distance to the nearest point",
+          "text": "**Formula** · Lecture 14 watermarked deck · slides 'Setting Primal SVM Problem' and 'How max r is turned into min ½‖w‖²', watermarked PDF p. 453–454, 456\n$$\\text{distance of } x \\text{ from the line } = \\frac{|w^{\\top}x + b|}{\\|w\\|}$$\nL₁: ‖w‖ = √(0² + 1²) = 1; |f| = 1, 1, 1, 1 (Step 4) ⇒ distances 1, 1, 1, 1 ⇒ nearest **1**\nL₂: ‖w‖ = √(1² + 4²) = √17 ≈ 4.123; |f| = 4, 6, 4, 2 (Step 6) ⇒ nearest 2/√17 ≈ **0.4851** (at (3, 1))"
+        },
+        {
+          "label": "STEP 8 · (c) Which line is better",
+          "text": "1 > 0.4851 ⇒ **L₁ is the better separator**: the SVM picks the line farthest from the closest points.\nL₂ is not in canonical form (its closest point gives |f| = 2, not 1), which is why the distance formula |f|/‖w‖ is used instead of 1/‖w‖."
+        },
+        {
+          "label": "STEP 9 · (d) Is w = (0, 1), b = −2 feasible?",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472\n$$\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2} \\text{ subject to } y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\text{ for every point }$$\nScores yᵢf(xᵢ) from Step 4: (+1)(1) = 1, (+1)(1) = 1, (−1)(−1) = 1, (−1)(−1) = 1 ⇒ all ≥ 1 ✓ (all four sit on the margin lines)½‖w‖² = ½(0² + 1²) = **0.5**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) min ½(w₁² + w₂²) s.t. w₁ + 3w₂ + b ≥ 1, 3w₁ + 3w₂ + b ≥ 1, −(w₁ + w₂ + b) ≥ 1, −(3w₁ + w₂ + b) ≥ 1\n(b) L₁: f = 1, 1, −1, −1; L₂: f = 4, 6, −4, −2 ⇒ both separate\n(c) nearest distances 1 and 2/√17 ≈ 0.4851 ⇒ L₁ better\n(d) all scores 1 ≥ 1; ½‖w‖² = 0.5"
         },
         {
           "label": "Where marks are lost",
           "text": "• Comparing raw |f| values without dividing by ‖w‖.\n• Forgetting the yᵢ factor on the negative constraints."
         }
-      ],
-      "answer": "(a) the four constraints above; (b) both separate; (c) distances 1 and 2/√17 ≈ 0.4851, L₁ better; (d) all yᵢf = 1, ½‖w‖² = 0.5.",
-      "priority": "must",
-      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 1 (boundary and margin)"
+      ]
     },
     {
       "title": "Hard margin · Sourabh P45: one-dimensional hard margin via KKT",
@@ -1674,43 +1702,63 @@
           "text": "A hard-margin SVM min ½w² s.t. yᵢ(wxᵢ + b) ≥ 1 is trained on x = 4, 6 (class +1) and x = 1, −1 (class −1).\n\n(a) Identify the support vectors by inspection.\n(b) Solve the KKT conditions for w*, b* and the multipliers.\n(c) Give the decision threshold and the margin 1/|w*|.\n(d) A new training point x = 2.5 with y = +1 is added. Does (w*, b*) remain optimal? If not, find the new solution.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 45)"
         }
       ],
+      "answer": "SVs 4 and 1; w* = 2/3, b* = −5/3, α = 2/9 each; threshold 2.5, margin 1.5; adding 2.5 breaks it: w = 4/3, b = −7/3, threshold 1.75, margin 0.75.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; guess-the-support-vectors type sir expects",
       "steps": [
         {
           "label": "What is tested",
-          "text": "KKT stationarity, complementary slackness, and how a margin violator changes the solution."
+          "text": "The hard-margin SVM in one dimension, solved with sir's three-step method (class of 28 Nov): guess the support vectors → write and maximise the dual for them → w, b and the margin. Then the effect of adding a point."
         },
         {
-          "label": "Plan",
-          "text": "The closest opposite-class pair are the support vectors; their active constraints give two linear equations in w, b. Then w = Σαᵢyᵢxᵢ and Σαᵢyᵢ = 0 give α."
+          "label": "Plan of attack",
+          "text": "(a) On a number line the support vectors are the closest pair across the gap.\n(b) Balance Σαᵢyᵢ = 0 → dot products → dual D(α) in one variable → dD/dα = 0 → w = Σαᵢyᵢxᵢ → b from a support vector → confirm with the scores.\n(c) Threshold where wx + b = 0; margin 1/|w|.\n(d) Score the new point; if it breaks the constraint, repeat (a)–(c) with the new closest pair."
         },
         {
-          "label": "STEP 1 · (a) Support vectors",
-          "text": "**Formula** (Lecture 15, s. 7–10): support vectors = the closest points across the gap (αᵢ > 0)\nOn the line: −1, 1 (−) … 4, 6 (+). The closest pair across the gap is **x = 4 (+1) and x = 1 (−1)**."
+          "label": "Notation",
+          "text": "Points on the line: x = 4, 6 (y = +1) and x = 1, −1 (y = −1). One weight w (a number), bias b, f(x) = wx + b."
         },
         {
-          "label": "STEP 2 · (b) w and b from the active constraints",
-          "text": "**Formula** (Lecture 15, s. 7–10; Lecture 14, s. 11): active constraints yᵢ(wxᵢ + b) = 1 for the support vectors\nx = 4, y = +1: 4w + b = 1\nx = 1, y = −1: w + b = −1\nSubtract: 3w = 2 ⇒ **w* = 2/3**, then **b* = −1 − 2/3 = −5/3**"
+          "label": "STEP 1 · (a) Guess the support vectors",
+          "text": "Sorted: −1, 1 (class −1) | 4, 6 (class +1). The gap is between 1 and 4.\n**Support vectors: x = 1 (−1) and x = 4 (+1)**; x = −1 and x = 6 are farther out ⇒ **α = 0** for them (checked in Step 6)."
         },
         {
-          "label": "STEP 3 · (b) Multipliers",
-          "text": "**Formula** (Lecture 15, s. 5–6): ∂L/∂w = 0 ⇒ w = Σαᵢyᵢxᵢ; ∂L/∂b = 0 ⇒ Σαᵢyᵢ = 0\nNon-support vectors (6 and −1) get α = 0.\nΣαᵢyᵢ = 0 ⇒ α₄ − α₁ = 0 ⇒ both = α.\nw = Σαᵢyᵢxᵢ = α(+1)(4) + α(−1)(1) = 3α = 2/3 ⇒ **α = 2/9** for each support vector.\n\nCheck the others: y(wx + b) at x = 6: 4 − 5/3 = 7/3 > 1 ✓; at x = −1: −(−2/3 − 5/3) = 7/3 > 1 ✓"
+          "label": "STEP 2 · (b) Balance condition",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\nα(x=1)·(−1) + α(x=4)·(+1) = 0 ⇒ **both α's are equal: call them α**"
         },
         {
-          "label": "STEP 4 · (c) Threshold and margin",
-          "text": "**Formula** (Lecture 14, s. 12–13): boundary wx + b = 0; margin 1/|w|\nwx + b = 0 ⇒ x = (5/3)/(2/3) = **2.5** (midway between 1 and 4)\nMargin 1/|w| = 1/(2/3) = **1.5** (full street width 2/|w| = 3 = the gap from 1 to 4)"
+          "label": "STEP 3 · (b) Dot products",
+          "text": "1·1 = 1, 4·4 = 16, 1·4 = 4"
         },
         {
-          "label": "STEP 5 · (d) Add x = 2.5, y = +1",
-          "text": "**Formula** (Lecture 14, s. 19–24): a new point must satisfy y(wx + b) ≥ 1, else the solution changes\ny(wx + b) = (2/3)(2.5) − 5/3 = 0 < 1 ⇒ the constraint is **violated**: the old solution is no longer feasible, so not optimal.\nNew closest pair: 2.5 (+1) and 1 (−1):\n2.5w + b = 1 and w + b = −1 ⇒ 1.5w = 2 ⇒ **w = 4/3, b = −7/3**.\nThreshold 7/4 = **1.75**, margin 1/(4/3) = **0.75**. (New α = 8/9 for each support vector.)"
+          "label": "STEP 4 · (b) Write and maximise the dual",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (expanding L into the dual)’, watermarked PDF p. 475\n$$D(\\alpha ) = \\sum \\alpha _{i} - \\tfrac{1}{2} \\sum _{i}\\sum _{j} \\alpha _{i}\\alpha _{j}y_{i}y_{j}(x_{i}^{\\top}x_{j})$$\nthe four (i, j) terms with α each:\n(1, 1): α²(−1)(−1)(1) = α² · (4, 4): α²(+1)(+1)(16) = 16α² · (1, 4) and (4, 1): α²(−1)(+1)(4) each = −8α² togetherD(α) = 2α − ½(1 + 16 − 8)α² = **2α − 4.5α²**\ndD/dα = 2 − 9α = 0 ⇒ **α = 2/9** for both support vectors"
+        },
+        {
+          "label": "STEP 5 · (b) w and b",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\nw = (2/9)(+1)(4) + (2/9)(−1)(1) = 8/9 − 2/9 = **2/3**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$b = y_{s} - w^{\\top}x_{s} \\text{ for a support vector } x_{s}$$\nb from x = 4 (y = +1): (2/3)(4) + b = 1 ⇒ **b = −5/3**"
+        },
+        {
+          "label": "STEP 6 · (a) Confirm the guess",
+          "text": "**Formula** · Lecture 15 · slide ‘Support Vectors’, watermarked PDF p. 476\n$$\\alpha _{i}[y_{i}(w^{\\top}x_{i} + b) - 1] = 0$$\nscores y(wx + b): x = 1 → 1, x = 4 → 1 (tight, α > 0)\nx = 6: 4 − 5/3 = 7/3 > 1 · x = −1: −(−2/3 − 5/3) = 7/3 > 1 (slack ⇒ α = 0) ✓"
+        },
+        {
+          "label": "STEP 7 · (c) Threshold and margin",
+          "text": "wx + b = 0 ⇒ (2/3)x = 5/3 ⇒ **x = 2.5** (midway between 1 and 4)\n\n**Formula** · Lecture 15 watermarked deck · slide 'Solution: Geometric View', watermarked PDF p. 511\n$$\\begin{gathered}\\text{margin } \\frac{1}{\\|w\\|} (\\text{ each side }) \\\\ \\text{street width } \\frac{2}{\\|w\\|}\\end{gathered}$$\n1/|w| = 1/(2/3) = **1.5**; street width 2/|w| = 3 = the gap from 1 to 4 ✓"
+        },
+        {
+          "label": "STEP 8 · (d) Add x = 2.5 with y = +1",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472\n$$\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2} \\text{ subject to } y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\text{ for every point }$$\ny(wx + b) = (2/3)(2.5) − 5/3 = 0 < 1 ⇒ **constraint broken: (w*, b*) is no longer feasible**New closest pair: 1 (−1) and 2.5 (+1). Dot products 1, 6.25, 2.5:\nD(α) = 2α − ½(1 + 6.25 − 5)α² = 2α − 1.125α² ⇒ α = 2/2.25 = **8/9**\nw = (8/9)(2.5 − 1) = **4/3**; b from 2.5: (4/3)(2.5) + b = 1 ⇒ **b = −7/3**\nThreshold 7/3 ÷ 4/3 = **1.75**; margin 1/|w| = **0.75**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) support vectors x = 1, x = 4\n(b) α = 2/9 each (0 for −1 and 6); w* = 2/3, b* = −5/3\n(c) threshold 2.5, margin 1.5\n(d) not feasible any more; new w = 4/3, b = −7/3, α = 8/9, threshold 1.75, margin 0.75"
         },
         {
           "label": "Where marks are lost",
           "text": "• Giving the margin as 2/|w| when the question defines it as 1/|w|: state your convention.\n• Assuming the old solution survives because the new point is correctly classified (f = 0 is not ≥ 1)."
         }
-      ],
-      "answer": "SVs 4 and 1; w* = 2/3, b* = −5/3, α = 2/9 each; threshold 2.5, margin 1.5; adding 2.5 breaks it: w = 4/3, b = −7/3, threshold 1.75, margin 0.75.",
-      "priority": "must",
-      "priorityWhy": "Saurabh sir's Solved Practice Set; guess-the-support-vectors type sir expects"
+      ]
     },
     {
       "title": "Hard margin · Sourabh P46: verify a claimed SVM solution",
@@ -1724,39 +1772,55 @@
           "text": "Data: x₁ = (2, 1), y₁ = +1; x₂ = (4, 3), y₂ = +1; x₃ = (0, −1), y₃ = −1. A solver reports w* = (½, ½), b* = −½.\n\n(a) Compute yᵢ(w*ᵀxᵢ + b*) for each point and name the support vectors.\n(b) Find α₁, α₂, α₃ from the KKT conditions and confirm the claim is optimal.\n(c) Compute the margin 1/‖w*‖.\n(d) If x₂ is removed from the data, does the solution change?\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 46)"
         }
       ],
+      "answer": "Scores 1, 3, 1; SVs x₁, x₃; α = (¼, 0, ¼), optimal; margin √2; removing x₂ changes nothing.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as his Practice Paper Q6",
       "steps": [
         {
           "label": "What is tested",
-          "text": "Checking optimality with KKT rather than re-solving (same type as Practice Paper Q6)."
+          "text": "M1 read **backwards** (as in Practice Paper Q6): a (w, b) is given and you must prove it is optimal with the KKT conditions."
         },
         {
-          "label": "Plan",
-          "text": "Active constraints (score exactly 1) are the support vectors; the others get α = 0 (complementary slackness). Solve w = Σαᵢyᵢxᵢ with Σαᵢyᵢ = 0; all α ≥ 0 ⇒ optimal (the problem is convex)."
+          "label": "Plan of attack",
+          "text": "Score every point → all ≥ 1? → the ones scoring exactly 1 are the support vectors → complementary slackness gives α = 0 for the rest → Σαᵢyᵢ = 0 and w = Σαᵢyᵢxᵢ give the other α's → all four KKT conditions → margin → what removing x₂ does."
         },
         {
-          "label": "STEP 1 · (a) Scores",
-          "text": "**Formula** (Lecture 14, s. 19–24): feasibility: yᵢ(wᵀxᵢ + b) ≥ 1 for every point\nx₁: (+1)(1 + 0.5 − 0.5) = **1**\nx₂: (+1)(2 + 1.5 − 0.5) = **3**\nx₃: (−1)(0 − 0.5 − 0.5) = **1**\nAll ≥ 1 (feasible). Support vectors: **x₁ and x₃** (score exactly 1)."
+          "label": "Notation",
+          "text": "x₁ = (2, 1), y₁ = +1; x₂ = (4, 3), y₂ = +1; x₃ = (0, −1), y₃ = −1.\nGiven w = (½, ½), b = −½, so f(x) = ½x₁ + ½x₂ − ½. Score of a point: yᵢf(xᵢ)."
         },
         {
-          "label": "STEP 2 · (b) α's",
-          "text": "**Formula** (Lecture 15, s. 5–10; Lecture 14, s. 11): αᵢ[yᵢ(wᵀxᵢ + b) − 1] = 0 (score > 1 ⇒ αᵢ = 0); w = Σαᵢyᵢxᵢ, Σαᵢyᵢ = 0\nx₂ scores 3 > 1 ⇒ **α₂ = 0**.\nΣαᵢyᵢ = 0 ⇒ α₁ − α₃ = 0 ⇒ α₁ = α₃ = α.\nw = α(+1)(2, 1) + α(−1)(0, −1) = α(2, 2) = (½, ½) ⇒ **α = ¼**.\nα = (¼, 0, ¼): all ≥ 0, every KKT condition holds ⇒ **the claim is optimal**."
+          "label": "STEP 1 · (a) Score every point",
+          "text": "**Formula** · given in the question\n$$\\begin{gathered}w* = (\\tfrac{1}{2}, \\tfrac{1}{2}) \\\\ b* = -\\tfrac{1}{2} \\\\ \\Rightarrow f(x) = \\tfrac{1}{2}x_{1} + \\tfrac{1}{2}x_{2} - \\tfrac{1}{2}\\end{gathered}$$\n\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$\\begin{gathered}f(x) = w^{\\top}x + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\n| Point | y | f(x) = ½x₁ + ½x₂ − ½ | y·f(x) |\n| (2, 1) | +1 | 1 + 0.5 − 0.5 = 1 | **1** |\n| (4, 3) | +1 | 2 + 1.5 − 0.5 = 3 | **3** |\n| (0, −1) | −1 | 0 − 0.5 − 0.5 = −1 | **1** |Every score ≥ 1 ⇒ **feasible**. Score exactly 1 ⇒ **support vectors x₁ and x₃**."
         },
         {
-          "label": "STEP 3 · (c) Margin",
-          "text": "**Formula** (Lecture 14, s. 13): margin = 1/‖w‖ (full street 2/‖w‖)\n‖w*‖ = √(¼ + ¼) = 1/√2 ⇒ margin 1/‖w*‖ = **√2 ≈ 1.4142** (full width 2√2)."
+          "label": "STEP 2 · (b) Complementary slackness",
+          "text": "**Formula** · Lecture 15 · slide ‘Support Vectors’, watermarked PDF p. 476\n$$\\alpha _{i}[y_{i}(w^{\\top}x_{i} + b) - 1] = 0$$\nthe bracket is (score − 1):\nx₁: 1 − 1 = 0 ⇒ α₁ not fixed yet · x₂: 3 − 1 = 2 ⇒ α₂ × 2 = 0 ⇒ **α₂ = 0** · x₃: 0 ⇒ α₃ not fixed yet"
         },
         {
-          "label": "STEP 4 · (d) Remove x₂",
-          "text": "**Formula** (Lecture 15, s. 7–10): w depends only on points with αᵢ > 0 (support vectors)\n**No change.** α₂ = 0, so x₂ does not enter w = Σαᵢyᵢxᵢ; removing a non-support vector leaves the solution unchanged."
+          "label": "STEP 3 · (b) α's from KKT",
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\nα₁(+1) + 0 + α₃(−1) = 0 ⇒ **α₁ = α₃ = α**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\nw = α(+1)[[2], [1]] + α(−1)[[0], [−1]] = [[2α], [α + α]] = [[2α], [2α]]\nMatch the given w = [[½], [½]]: 2α = ½ ⇒ **α = ¼** ⇒ **α = (¼, 0, ¼)**"
+        },
+        {
+          "label": "STEP 4 · (b) Conclusion",
+          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\begin{gathered}(1)\\quad y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\\\ (2)\\quad \\alpha _{i} \\ge 0 \\\\ (3)\\quad \\alpha _{i}[y_{i}(w^{\\top}x_{i} + b) - 1] = 0 \\\\ (4)\\quad w = \\sum \\alpha _{i}y_{i}x_{i} \\text{ and } \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\n(1) all scores ≥ 1 ✓ · (2) α = (¼, 0, ¼) ≥ 0 ✓ · (3) α > 0 only where the score is 1 ✓ · (4) w reproduced, Σαᵢyᵢ = ¼ − ¼ = 0 ✓\nThe problem is convex, so KKT is enough: **the claimed (w, b) is optimal**."
+        },
+        {
+          "label": "STEP 5 · (c) Margin",
+          "text": "**Formula** · Lecture 15 watermarked deck · slide 'Solution: Geometric View', watermarked PDF p. 511\n$$\\begin{gathered}\\text{margin } \\frac{1}{\\|w\\|} (\\text{ each side }) \\\\ \\text{street width } \\frac{2}{\\|w\\|}\\end{gathered}$$\n‖w‖ = √(¼ + ¼) = 1/√2 ⇒ 1/‖w‖ = **√2 ≈ 1.4142** (full width 2/‖w‖ = 2√2 ≈ 2.83)"
+        },
+        {
+          "label": "STEP 6 · (d) Remove x₂",
+          "text": "α₂ = 0, so x₂ adds nothing to w = Σαᵢyᵢxᵢ, and x₁, x₃ still satisfy every KKT condition ⇒ **the solution does not change**."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) scores 1, 3, 1; support vectors x₁, x₃\n(b) α = (¼, 0, ¼); all KKT conditions hold ⇒ optimal\n(c) margin √2 ≈ 1.4142\n(d) no change"
         },
         {
           "label": "Where marks are lost",
           "text": "• Giving α₂ > 0 to a point with score 3.\n• Forgetting Σαᵢyᵢ = 0."
         }
-      ],
-      "answer": "Scores 1, 3, 1; SVs x₁, x₃; α = (¼, 0, ¼), optimal; margin √2; removing x₂ changes nothing.",
-      "priority": "must",
-      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as his Practice Paper Q6"
+      ]
     },
     {
       "title": "Kernels · Sourabh P51: feature map behind a polynomial kernel",
@@ -1770,35 +1834,51 @@
           "text": "Let K(x, z) = (xᵀz + 2)² on ℝ².\n\n(a) Find an explicit feature map φ: ℝ² → ℝ⁶ with K = φ(x)ᵀφ(z).\n(b) For x = (1, 2), z = (3, −1) compute K directly and through φ.\n(c) How many features does (xᵀz + 1)³ use on ℝ⁵?\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 51)"
         }
       ],
+      "answer": "φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2); K = 9 both ways; 56 features.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 3 (feature map and dot products)",
       "steps": [
         {
           "label": "What is tested",
-          "text": "Expanding a polynomial kernel into its feature map: why the kernel is a shortcut (sir's type 3)."
+          "text": "M7, kernel ↔ feature map (as in Sep 2025 Q6 and 2022 makeup Q4): expand the kernel and split every term into an x-part times the same z-part; then count features."
         },
         {
-          "label": "Plan",
-          "text": "Expand (s + 2)² = s² + 4s + 4 with s = x₁z₁ + x₂z₂; split each term into (an x-part) × (the same z-part)."
+          "label": "Plan of attack",
+          "text": "(a) Write u = xᵀz, expand (u + 2)², write each term as (something in x)(the same thing in z).\n(b) K directly from u, then φ(x)ᵀφ(z) term by term; they must agree.\n(c) Number of monomials of degree ≤ d in n variables."
         },
         {
-          "label": "STEP 1 · (a) Expand",
-          "text": "**Formula** (Lecture 14, s. 15, 17–18): K(x, z) = φ(x)ᵀφ(z): expand the kernel and read off φ\n(xᵀz)² = (x₁z₁ + x₂z₂)² = x₁²z₁² + 2x₁x₂z₁z₂ + x₂²z₂²\n4xᵀz = 4x₁z₁ + 4x₂z₂ = (2x₁)(2z₁) + (2x₂)(2z₂)\n4 = 2 · 2\n\nSo **φ(x) = (x₁², x₂², √2·x₁x₂, 2x₁, 2x₂, 2)**: six features.\n(The √2 makes the cross term 2x₁x₂z₁z₂; the 2's make the linear terms 4xᵢzᵢ.)"
+          "label": "Notation",
+          "text": "x = (x₁, x₂), z = (z₁, z₂), u = xᵀz = x₁z₁ + x₂z₂. Kernel K(x, z) = (xᵀz + 2)²."
         },
         {
-          "label": "STEP 2 · (b) Both ways",
-          "text": "**Formula** (Lecture 14, s. 15): K computed directly = φ(x)ᵀφ(z) computed through the map\nDirect: xᵀz = 3 − 2 = 1 ⇒ K = (1 + 2)² = **9**\nThrough φ: φ(x) = (1, 4, 2√2, 2, 4, 2), φ(z) = (9, 1, −3√2, 6, −2, 2)\nφ(x)ᵀφ(z) = 9 + 4 − 12 + 12 − 8 + 4 = **9** ✓"
+          "label": "STEP 1 · (a) Expand the square",
+          "text": "(u + 2)² = u² + 4u + 4\nu² = (x₁z₁ + x₂z₂)² = x₁²z₁² + 2x₁x₂z₁z₂ + x₂²z₂²\n4u = 4x₁z₁ + 4x₂z₂"
         },
         {
-          "label": "STEP 3 · (c) Count for (xᵀz + 1)³ on ℝ⁵",
-          "text": "**Formula** (not on the slides · sir's formula list): monomials of degree ≤ d in n variables: C(n + d, d)\nEvery monomial of degree ≤ 3 in 5 variables appears: C(5 + 3, 3) = C(8, 3) = **56** features."
+          "label": "STEP 2 · (a) Split each term into x-part × z-part",
+          "text": "**Formula** · given in the question; Lecture 14 · slide ‘Kernel Functions (K = φᵀφ)’, watermarked PDF p. 522\n$$K(x, z) = (x^{\\top}z + 2)^{2} = \\phi (x)^{\\top}\\phi (z)$$\neach term must be (part of φ(x)) × (the same part of φ(z))x₁²z₁² = (x₁²)(z₁²) · 2x₁x₂z₁z₂ = (√2x₁x₂)(√2z₁z₂) · x₂²z₂² = (x₂²)(z₂²)\n4x₁z₁ = (2x₁)(2z₁) · 4x₂z₂ = (2x₂)(2z₂) · 4 = (2)(2)\n**φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2)**: six features"
+        },
+        {
+          "label": "STEP 3 · (b) Directly",
+          "text": "u = 1·3 + 2·(−1) = 1 ⇒ K = (1 + 2)² = **9**"
+        },
+        {
+          "label": "STEP 4 · (b) Through φ",
+          "text": "**Formula** · Lecture 14 · slide ‘Kernel Functions (K = φᵀφ)’, watermarked PDF p. 522\n$$K(x, z) = \\phi (x)^{\\top}\\phi (z)$$\nφ(x) = (1, 4, 2√2, 2, 4, 2), φ(z) = (9, 1, −3√2, 6, −2, 2)φ(x)ᵀφ(z) = 9 + 4 − 12 + 12 − 8 + 4 = **9** ✓ (same as Step 3)"
+        },
+        {
+          "label": "STEP 5 · (c) Features of (xᵀz + 1)³ on ℝ⁵",
+          "text": "**Formula** · not on the slides · sir's formula list\n$$\\text{monomials of degree } \\le d \\text{ in } n \\text{ variables }: C(n + d, d)$$\nn = 5, d = 3: C(8, 3) = (8 × 7 × 6)/(3 × 2 × 1) = **56**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2)\n(b) K = 9 both ways\n(c) 56 features"
         },
         {
           "label": "Where marks are lost",
           "text": "• Forgetting the √2 on the cross term.\n• Using 4xᵢ as the linear feature: it must square to 4, so the feature is 2xᵢ."
         }
-      ],
-      "answer": "φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2); K = 9 both ways; 56 features.",
-      "priority": "must",
-      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 3 (feature map and dot products)"
+      ]
     },
     {
       "title": "Hard margin · Sourabh Companion Q6: 1-D hard margin via KKT, adding a point (5 marks)",
