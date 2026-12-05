@@ -1,0 +1,3585 @@
+{
+  "id": "p-sps",
+  "showAllByDefault": true,
+  "title": "Solved Practice Set · Sourabh sir",
+  "subtitle": "AIMLC ZC416 comprehensive (EC-3) · 52 problems in 9 topics · fully solved",
+  "lesson": [
+    {
+      "title": "How to use this set · where the marks are",
+      "lead": "Sourabh sir's 52 solved problems, in his order: 9 topics, each opening with the formulas you need.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open a topic board below, read its formulas, then try each problem before revealing the steps.",
+            "Every solution follows sir's layout: what it tests, how to attempt it, step by step, answers at a glance, where marks are lost (red).",
+            "Spend time in proportion to the marks: the chart shows where the last three papers put them."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Marks by topic"
+        },
+        {
+          "type": "chart",
+          "chart": {
+            "type": "bars",
+            "unit": "marks",
+            "series": [
+              {
+                "name": "Last 3 papers (Feb 2026, Mar 2026, Sep 2025 · 120 marks)",
+                "color": "#e0a526"
+              },
+              {
+                "name": "Sir's Practice Paper (40 marks)",
+                "color": "#4aa3a2"
+              }
+            ],
+            "rows": [
+              {
+                "label": "Gradient descent, line search and optimisers",
+                "note": "9 problems · L9, L11",
+                "values": [
+                  22,
+                  6
+                ]
+              },
+              {
+                "label": "Support vector machines",
+                "note": "5 problems · L14, L15",
+                "values": [
+                  22,
+                  5
+                ]
+              },
+              {
+                "label": "Linear systems and vector spaces",
+                "note": "6 problems · L1, L2",
+                "values": [
+                  17,
+                  6
+                ]
+              },
+              {
+                "label": "Eigenvalues, SVD and Cholesky",
+                "note": "7 problems · L4, L5",
+                "values": [
+                  17,
+                  6
+                ]
+              },
+              {
+                "label": "Inner products and orthogonality",
+                "note": "5 problems · L3",
+                "values": [
+                  10,
+                  6
+                ]
+              },
+              {
+                "label": "Principal component analysis",
+                "note": "4 problems · L12, L13",
+                "values": [
+                  10,
+                  6
+                ]
+              },
+              {
+                "label": "Constrained optimisation: Lagrange, KKT and duality",
+                "note": "5 problems · L11",
+                "values": [
+                  9,
+                  0
+                ]
+              },
+              {
+                "label": "Gradients, Hessians, Taylor series and backpropagation",
+                "note": "7 problems · L7, L8, L11",
+                "values": [
+                  7,
+                  0
+                ]
+              },
+              {
+                "label": "Kernel methods",
+                "note": "4 problems · L14, L16",
+                "values": [
+                  6,
+                  5
+                ]
+              }
+            ]
+          },
+          "caption": "Sorted by marks in the last three papers. **GD & optimisers** and **SVM** lead with 22 of 120 each (≈ 7 per paper); kernels are lightest (6). Each paper has 40 marks."
+        },
+        {
+          "type": "h",
+          "text": "Topic table"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Topic",
+            "Qs",
+            "Lec.",
+            "/120",
+            "PP /40"
+          ],
+          "rows": [
+            [
+              "[1 · Linear systems and vector spaces](#/sem1/aiml-zc416/p-sps/lesson/1)",
+              "6",
+              "L1, L2",
+              "17",
+              "6"
+            ],
+            [
+              "[2 · Inner products and orthogonality](#/sem1/aiml-zc416/p-sps/lesson/2)",
+              "5",
+              "L3",
+              "10",
+              "6"
+            ],
+            [
+              "[3 · Eigenvalues, SVD and Cholesky](#/sem1/aiml-zc416/p-sps/lesson/3)",
+              "7",
+              "L4, L5",
+              "17",
+              "6"
+            ],
+            [
+              "[4 · Gradients, Hessians, Taylor series and backpropagation](#/sem1/aiml-zc416/p-sps/lesson/4)",
+              "7",
+              "L7, L8, L11",
+              "7",
+              "–"
+            ],
+            [
+              "[5 · Gradient descent, line search and optimisers](#/sem1/aiml-zc416/p-sps/lesson/5)",
+              "9",
+              "L9, L11",
+              "22",
+              "6"
+            ],
+            [
+              "[6 · Constrained optimisation: Lagrange, KKT and duality](#/sem1/aiml-zc416/p-sps/lesson/6)",
+              "5",
+              "L11",
+              "9",
+              "–"
+            ],
+            [
+              "[7 · Principal component analysis](#/sem1/aiml-zc416/p-sps/lesson/7)",
+              "4",
+              "L12, L13",
+              "10",
+              "6"
+            ],
+            [
+              "[8 · Support vector machines](#/sem1/aiml-zc416/p-sps/lesson/8)",
+              "5",
+              "L14, L15",
+              "22",
+              "5"
+            ],
+            [
+              "[9 · Kernel methods](#/sem1/aiml-zc416/p-sps/lesson/9)",
+              "4",
+              "L14, L16",
+              "6",
+              "5"
+            ],
+            [
+              "**Total**",
+              "**52**",
+              "",
+              "**120**",
+              "**40**"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "How the marks were counted",
+          "text": "Each question part of the three latest papers is credited to one topic by its marks (e.g. Feb 2026 Q3: (a) inner product 2, (b)–(d) KKT 6). In the table: Qs = problems in this set, /120 = marks in the last 3 papers, PP = Practice Paper. Sources: **Linear systems and vector spaces**: Feb 26 Q2 (8) · Mar 26 Q1(b) (2) · Sep 25 Q1 (7) · **Inner products and orthogonality**: Feb 26 Q3(a) (2) · Mar 26 Q2 (8) · **Eigenvalues, SVD and Cholesky**: Feb 26 Q1 (8) · Mar 26 Q1(a) (5) · Sep 25 Q2(a) (4) · **Gradients, Hessians, Taylor series and backpropagation**: Feb 26 Q4(a, b) (4) · Sep 25 Q3(a) (3) · **Gradient descent, line search and optimisers**: Feb 26 Q4(c) (4) · Mar 26 Q3 (7), Q4 (4) · Sep 25 Q4 (7) · **Constrained optimisation**: Feb 26 Q3(b–d) (6) · Sep 25 Q3(b) (3) · **Principal component analysis**: Mar 26 Q5 (7) · Sep 25 Q2(b) (3) · **Support vector machines**: Feb 26 Q5 (8) · Mar 26 Q6 (7) · Sep 25 Q5 (7) · **Kernel methods**: Sep 25 Q6 (6)."
+        },
+        {
+          "type": "note",
+          "label": "Source",
+          "text": "`Prof. Saurabh/Endsem Practice materials/MFML_ZC416_Solved_Practice_Set.pdf` (52 problems, 54 pages). The solutions are the same ones on the lecture cards; each problem is tagged with its lecture."
+        }
+      ]
+    },
+    {
+      "title": "1 · Linear systems and vector spaces",
+      "lead": "6 problems · L1, L2 · 17 of 120 marks in the last 3 papers · Practice Paper 6 marks",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "rank = number of pivots; nullity = number of free variables; rank + nullity = number of columns.",
+            "Ax = b: no solution if rank(A) < rank([A ∣ b]); unique if both equal n; infinitely many if both equal r < n.",
+            "General solution = particular solution + null-space solution.",
+            "Row operations Rᵢ ↔ Rⱼ, Rᵢ → cRᵢ (c ≠ 0), Rᵢ → Rᵢ + cRⱼ never change the solution set or the row space.",
+            "Pivot columns of A (**original** columns!) form a basis of the column space.",
+            "u ∈ span ⟺ [B ∣ u] is consistent.",
+            "n = a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁)",
+            "Row replacement keeps det; a swap flips the sign; det of a triangular matrix = product of the diagonal."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Problems"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "[P1 · General solution of a 3 × 4 system](#/sem1/aiml-zc416/p-sps/worked/1)",
+            "[P2 · A system whose consistency depends on k](#/sem1/aiml-zc416/p-sps/worked/2)",
+            "[P3 · Null space of a rank-one matrix](#/sem1/aiml-zc416/p-sps/worked/3)",
+            "[P4 · Column space: rank, basis and membership](#/sem1/aiml-zc416/p-sps/worked/4)",
+            "[P5 · Basis of a span and the plane it fills](#/sem1/aiml-zc416/p-sps/worked/5)",
+            "[P6 · Independence, determinant and coordinates in R4](#/sem1/aiml-zc416/p-sps/worked/6)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2 · Inner products and orthogonality",
+      "lead": "5 problems · L3 · 10 of 120 marks in the last 3 papers · Practice Paper 6 marks",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "⟨x, y⟩_A = xᵀAy is an inner product ⟺ A is symmetric positive definite.",
+            "Leading minors D₁, D₂, … > 0 ⟺ PD (for symmetric A).",
+            "‖x‖_A = √(xᵀAx), d(u, v) = ‖u − v‖, cos θ = ⟨u, v⟩ / (‖u‖‖v‖), coordinate α = ⟨v, u⟩ / ⟨u, u⟩.",
+            "Gram–Schmidt: u₂ = v₂ − (⟨v₂, u₁⟩ / ⟨u₁, u₁⟩) u₁, then eᵢ = uᵢ / √⟨uᵢ, uᵢ⟩.",
+            "Orthogonal Q: QᵀQ = I, ‖Qᵀx‖ = ‖x‖, det Q = ±1.",
+            "Projection p = A(AᵀA)⁻¹Aᵀb; the error e ⊥ every column of A; trace(P) = dim W."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Problems"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "[P7 · An inner product from a matrix](#/sem1/aiml-zc416/p-sps/worked/7)",
+            "[P8 · Length, distance and angle under a weighted inner product](#/sem1/aiml-zc416/p-sps/worked/8)",
+            "[P9 · Orthonormal basis and coordinates in R3](#/sem1/aiml-zc416/p-sps/worked/9)",
+            "[P10 · Gram–Schmidt under a weighted inner product](#/sem1/aiml-zc416/p-sps/worked/10)",
+            "[P11 · Projection onto a plane and distance to it](#/sem1/aiml-zc416/p-sps/worked/11)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3 · Eigenvalues, SVD and Cholesky",
+      "lead": "7 problems · L4, L5 · 17 of 120 marks in the last 3 papers · Practice Paper 6 marks",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "det(A − λI) = 0; det A = ∏λᵢ; tr A = ∑λᵢ. For 2 × 2: λ² − (tr A)λ + det A = 0.",
+            "If Av = λv then p(A)v = p(λ)v; eigenvalues of A⁻¹ are 1/λᵢ.",
+            "Triangular A: eigenvalues = diagonal entries. Diagonalisable ⟺ eigenspace dimensions add up to n.",
+            "Symmetric A: A = QΛQᵀ; Aᵏ = ∑ λᵢᵏ qᵢqᵢᵀ (also k = −1); singular values = |λᵢ|.",
+            "SVD: σᵢ = √λᵢ(AᵀA); uᵢ = Avᵢ/σᵢ; vᵢ = Aᵀuᵢ/σᵢ; ‖A‖²_F = ∑aᵢⱼ² = ∑σᵢ².",
+            "Best rank-k: Aₖ = ∑_{i≤k} σᵢuᵢvᵢᵀ; ‖A − Aₖ‖_F = √(σ²ₖ₊₁ + ⋯).",
+            "Cholesky: lⱼⱼ = √(aⱼⱼ − ∑_{k<j} l²ⱼₖ), lᵢⱼ = (aᵢⱼ − ∑_{k<j} lᵢₖlⱼₖ)/lⱼⱼ; det A = (∏lⱼⱼ)²."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Problems"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "[P12 · Repeated eigenvalue and diagonalisation](#/sem1/aiml-zc416/p-sps/worked/12)",
+            "[P13 · Triangular matrix: multiplicities and diagonalisability](#/sem1/aiml-zc416/p-sps/worked/13)",
+            "[P14 · Spectral decomposition and matrix powers](#/sem1/aiml-zc416/p-sps/worked/14)",
+            "[P15 · SVD of a 2 × 2 matrix](#/sem1/aiml-zc416/p-sps/worked/15)",
+            "[P16 · SVD of a 2 × 3 matrix](#/sem1/aiml-zc416/p-sps/worked/16)",
+            "[P17 · Best rank-one approximation](#/sem1/aiml-zc416/p-sps/worked/17)",
+            "[P18 · Cholesky factorisation and solving with it](#/sem1/aiml-zc416/p-sps/worked/18)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4 · Gradients, Hessians, Taylor series and backpropagation",
+      "lead": "7 problems · L7, L8, L11 · 7 of 120 marks in the last 3 papers",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "∇f = (∂f/∂x, ∂f/∂y); stationary point: ∇f = 0.",
+            "Hessian test: D = f_xx f_yy − f²_xy. D > 0, f_xx > 0 → min; D > 0, f_xx < 0 → max; D < 0 → saddle; D = 0 → inconclusive.",
+            "1-D: F′(c) = 0 and F″(c) > 0 → local min; F″(c) < 0 → local max. GD: x_{t+1} = x_t − ηF′(x_t).",
+            "Taylor: T₂(x₀ + h) = f(x₀) + ∇f(x₀)ᵀh + ½ hᵀH(x₀)h.",
+            "Least squares: ∂J/∂w₀ = ∑rᵢ, ∂J/∂w₁ = ∑xᵢrᵢ with rᵢ = w₀ + w₁xᵢ − yᵢ; H = [[n, ∑xᵢ], [∑xᵢ, ∑xᵢ²]].",
+            "∇(xᵀAx) = (A + Aᵀ)x, ∇(bᵀx) = b; directional derivative D_u f = ∇f · u with ‖u‖ = 1.",
+            "σ′(z) = σ(z)(1 − σ(z)); ∂L/∂wᵢ = (∂L/∂ŷ) σ′(z) xᵢ."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Problems"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "[P19 · Four stationary points](#/sem1/aiml-zc416/p-sps/worked/19)",
+            "[P20 · Stationary points of a cubic surface](#/sem1/aiml-zc416/p-sps/worked/20)",
+            "[P21 · Local versus global minimum and where gradient descent lands](#/sem1/aiml-zc416/p-sps/worked/21)",
+            "[P22 · Second-order Taylor approximation in two variables](#/sem1/aiml-zc416/p-sps/worked/22)",
+            "[P23 · Least-squares loss: gradient, Hessian and convexity](#/sem1/aiml-zc416/p-sps/worked/23)",
+            "[P24 · Vector calculus: gradient of a quadratic form](#/sem1/aiml-zc416/p-sps/worked/24)",
+            "[P25 · Chain rule through a sigmoid neuron](#/sem1/aiml-zc416/p-sps/worked/25)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5 · Gradient descent, line search and optimisers",
+      "lead": "9 problems · L9, L11 · 22 of 120 marks in the last 3 papers · Practice Paper 6 marks",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "GD: w_{t+1} = w_t − η∇f(w_t); on a quadratic with Hessian H it converges iff 0 < η < 2/λ_max(H).",
+            "Exact line search: h(α) = f(w + αd), solve h′(α) = 0; with d = −∇f the new gradient is ⊥ d.",
+            "Binary search: m = (a + b)/2; if φ′(m) > 0 keep [a, m], else keep [m, b].",
+            "Inverse decay: ηₜ = η₀ / (1 + kt). Least squares: ∂J/∂w₀ = ∑rᵢ, ∂J/∂w₁ = ∑xᵢrᵢ.",
+            "Momentum: v_{t+1} = βv_t − η∇f(w_t), w_{t+1} = w_t + v_{t+1}.",
+            "RMSProp: A_{t+1} = ρA_t + (1 − ρ)g², w ← w − η g / √(A_{t+1} + ε).",
+            "AdaGrad: G_{t+1} = G_t + g², w ← w − η g / √(G_{t+1} + ε) (per coordinate).",
+            "Adam: m = β₁m + (1 − β₁)g, v = β₂v + (1 − β₂)g², m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ), w ← w − η m̂/(√v̂ + ε)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Problems"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "[P26 · One step, two learning rates](#/sem1/aiml-zc416/p-sps/worked/26)",
+            "[P27 · Recover the learning rate from one step](#/sem1/aiml-zc416/p-sps/worked/27)",
+            "[P28 · Exact line search on a quadratic](#/sem1/aiml-zc416/p-sps/worked/28)",
+            "[P29 · Binary-search line search](#/sem1/aiml-zc416/p-sps/worked/29)",
+            "[P30 · Regression by GD with an inverse-decay schedule](#/sem1/aiml-zc416/p-sps/worked/30)",
+            "[P31 · Momentum versus plain gradient descent](#/sem1/aiml-zc416/p-sps/worked/31)",
+            "[P32 · Two RMSProp updates on a mean-squared-error loss](#/sem1/aiml-zc416/p-sps/worked/32)",
+            "[P33 · AdaGrad on a badly scaled bowl](#/sem1/aiml-zc416/p-sps/worked/33)",
+            "[P34 · Two Adam steps](#/sem1/aiml-zc416/p-sps/worked/34)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6 · Constrained optimisation: Lagrange, KKT and duality",
+      "lead": "5 problems · L11 · 9 of 120 marks in the last 3 papers",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Equality: ∇f = λ∇h, h(x) = 0; λ* = df*/dc (how the optimum moves with the constraint level).",
+            "Lagrangian L = f + ∑λᵢgᵢ for constraints gᵢ(x) ≤ 0, λᵢ ≥ 0.",
+            "Dual function D(λ) = min_x L; dual problem max_{λ≥0} D; weak duality D ≤ f*; strong duality for convex problems (Slater).",
+            "KKT: (1) primal feasibility gᵢ ≤ 0; (2) dual feasibility λᵢ ≥ 0; (3) complementary slackness λᵢgᵢ = 0; (4) stationarity ∇f + ∑λᵢ∇gᵢ = 0.",
+            "LP: D(λ) = −bᵀλ if c + Aᵀλ = 0, else −∞."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Problems"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "[P35 · Equality constraint and the meaning of λ](#/sem1/aiml-zc416/p-sps/worked/35)",
+            "[P36 · Solve a constrained problem through its dual](#/sem1/aiml-zc416/p-sps/worked/36)",
+            "[P37 · Closest point in a half-plane: verify KKT](#/sem1/aiml-zc416/p-sps/worked/37)",
+            "[P38 · KKT with two inequality constraints: case analysis](#/sem1/aiml-zc416/p-sps/worked/38)",
+            "[P39 · Dual of a linear program](#/sem1/aiml-zc416/p-sps/worked/39)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "7 · Principal component analysis",
+      "lead": "4 problems · L12, L13 · 10 of 120 marks in the last 3 papers · Practice Paper 6 marks",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Centre: x̄ = (1/N)∑xₙ, X_c = X − 1x̄ᵀ; covariance S = (1/N) X_cᵀX_c (1/(N − 1) only if 'sample' is asked).",
+            "PCs = eigenvectors of S by decreasing eigenvalue; variance along PC i = λᵢ; explained ratio = λᵢ / ∑λⱼ.",
+            "Score of a point: zᵢ = qᵢᵀ(x − x̄); reconstruction error of a k-dim projection = ∑_{j>k} λⱼ.",
+            "First PC: max αᵀΣα s.t. αᵀα = 1; L = αᵀΣα − λ(αᵀα − 1) ⇒ Σα = λα.",
+            "Wide data: XXᵀv = λv ⇒ (XᵀX)(Xᵀv) = λ(Xᵀv); ‖Xᵀv‖ = √λ for unit v; variance = λ/N."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Problems"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "[P40 · PCA by hand on four points](#/sem1/aiml-zc416/p-sps/worked/40)",
+            "[P41 · First principal component through a Lagrangian](#/sem1/aiml-zc416/p-sps/worked/41)",
+            "[P42 · Keeping two of three components](#/sem1/aiml-zc416/p-sps/worked/42)",
+            "[P43 · High-dimensional PCA through the N × N Gram matrix](#/sem1/aiml-zc416/p-sps/worked/43)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "8 · Support vector machines",
+      "lead": "5 problems · L14, L15 · 22 of 120 marks in the last 3 papers · Practice Paper 5 marks",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hard margin: min ½‖w‖² s.t. yᵢ(wᵀxᵢ + b) ≥ 1.",
+            "Distance from the hyperplane to the nearest point = 1/‖w‖; street width = 2/‖w‖; distance of x = |wᵀx + b| / ‖w‖.",
+            "KKT: w = ∑αᵢyᵢxᵢ, ∑αᵢyᵢ = 0, αᵢ ≥ 0, αᵢ[yᵢ(wᵀxᵢ + b) − 1] = 0 (only support vectors have αᵢ > 0).",
+            "Dual: max ∑αᵢ − ½∑ᵢ∑ⱼ αᵢαⱼyᵢyⱼxᵢᵀxⱼ s.t. αᵢ ≥ 0, ∑αᵢyᵢ = 0.",
+            "Slack: ξᵢ = 0 on/outside the margin; 0 < ξᵢ ≤ 1 inside the margin but correct; ξᵢ > 1 misclassified."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Problems"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "[P44 · Which separating line has the bigger margin?](#/sem1/aiml-zc416/p-sps/worked/44)",
+            "[P45 · One-dimensional hard margin via KKT](#/sem1/aiml-zc416/p-sps/worked/45)",
+            "[P46 · Verify a claimed SVM solution](#/sem1/aiml-zc416/p-sps/worked/46)",
+            "[P47 · Solve the SVM dual for three points](#/sem1/aiml-zc416/p-sps/worked/47)",
+            "[P48 · Soft margin: slacks, hinge loss and the effect of C](#/sem1/aiml-zc416/p-sps/worked/48)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "9 · Kernel methods",
+      "lead": "4 problems · L14, L16 · 6 of 120 marks in the last 3 papers · Practice Paper 5 marks",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Formulas you need"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Polynomial kernel K(x, z) = (xᵀz + c)ᵈ; homogeneous if c = 0.",
+            "Kernel SVM decision: f(x) = ∑αᵢyᵢK(xᵢ, x) + b; b from any support vector: y_s f(x_s) = 1.",
+            "Number of monomials in n variables: degree ≤ d: C(n + d, d); degree exactly d: C(n + d − 1, d)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Problems"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "[P49 · Axis-pattern data with the homogeneous quadratic kernel](#/sem1/aiml-zc416/p-sps/worked/49)",
+            "[P50 · Bias and boundary of a non-homogeneous kernel SVM](#/sem1/aiml-zc416/p-sps/worked/50)",
+            "[P51 · Feature map behind a polynomial kernel](#/sem1/aiml-zc416/p-sps/worked/51)",
+            "[P52 · XOR solved by a quadratic kernel](#/sem1/aiml-zc416/p-sps/worked/52)"
+          ]
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "P1 · General solution of a 3 × 4 system",
+      "tags": [
+        "Topic 1: Linear systems and vector spaces",
+        "Lecture 1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Solve\nx₁ + 2x₂ + 3x₄ = 4,   2x₁ + 4x₂ + x₃ + 8x₄ = 11,   x₁ + 2x₂ + x₃ + 5x₄ = 7.\n\n(a) Find the RREF of the augmented matrix and identify pivot and free variables.\n(b) State rank(A), rank([A|b]) and the nullity of A.\n(c) Write the general solution as x_{p} + s n₁ + t n₂.\n(d) Give the solution with x₂ = 1, x₄ = −1.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 1)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · Augmented matrix",
+          "text": "[A | b] = [[1, 2, 0, 3, 4], [2, 4, 1, 8, 11], [1, 2, 1, 5, 7]]"
+        },
+        {
+          "label": "STEP 2 · Clear column 1",
+          "text": "R₂ → R₂ − 2R₁, R₃ → R₃ − R₁: [[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 1, 2, 3]]"
+        },
+        {
+          "label": "STEP 3 · (a) Answer: RREF, pivot and free variables",
+          "text": "R₃ → R₃ − R₂: **[[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 0, 0, 0]]** (RREF)\n**Pivot: x₁, x₃;  free: x₂, x₄**"
+        },
+        {
+          "label": "STEP 4 · (b) Answer: ranks and nullity",
+          "text": "**rank(A) = rank([A | b]) = 2**, **nullity = 4 − 2 = 2**"
+        },
+        {
+          "label": "STEP 5 · (c) Answer: general solution",
+          "text": "x₂ = s, x₄ = t ⇒ x₁ = 4 − 2s − 3t, x₃ = 3 − 2t\n**x = (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1)**"
+        },
+        {
+          "label": "STEP 6 · (d) Answer: x₂ = 1, x₄ = −1",
+          "text": "s = 1, t = −1 ⇒ **x = (5, 1, 5, −1)**"
+        }
+      ],
+      "answer": "Pivots x₁, x₃, free x₂, x₄; ranks 2, 2, nullity 2; x = (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1); (5, 1, 5, −1).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir listed rank and echelon form for the pre-mid questions",
+      "topic": "Linear systems",
+      "subtopic": "Lecture 1"
+    },
+    {
+      "title": "P2 · A system whose consistency depends on k",
+      "tags": [
+        "Topic 1: Linear systems and vector spaces",
+        "Lecture 1"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider the system\nx + y + z = 1,   x + 2y + 4z = k,   x + 4y + 10z = k².\n\n(a) Show that the coefficient matrix is singular for every k.\n(b) Reduce the augmented matrix to echelon form and find all k for which the system is consistent.\n(c) For which k (if any) is the solution unique?\n(d) For the largest such k, write the general solution as particular + null-space part.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 2)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) Answer: singular for every k",
+          "text": "det A = 1(20 − 16) − 1(10 − 4) + 1(4 − 2) = 4 − 6 + 2 = **0** (k appears only in b) ⇒ singular"
+        },
+        {
+          "label": "STEP 2 · Augmented matrix",
+          "text": "[A | b] = [[1, 1, 1, 1], [1, 2, 4, k], [1, 4, 10, k²]]"
+        },
+        {
+          "label": "STEP 3 · (b) Echelon form",
+          "text": "R₂ → R₂ − R₁, R₃ → R₃ − R₁: [[1, 1, 1, 1], [0, 1, 3, k − 1], [0, 3, 9, k² − 1]]\nR₃ → R₃ − 3R₂: **[[1, 1, 1, 1], [0, 1, 3, k − 1], [0, 0, 0, k² − 3k + 2]]**"
+        },
+        {
+          "label": "STEP 4 · (b) Answer: consistent when",
+          "text": "k² − 3k + 2 = (k − 1)(k − 2) = 0 ⇒ **k = 1 or k = 2**"
+        },
+        {
+          "label": "STEP 5 · (c) Answer: unique?",
+          "text": "rank(A) = 2 < 3 for every k ⇒ **never unique**"
+        },
+        {
+          "label": "STEP 6 · (d) Answer: k = 2",
+          "text": "y + 3z = 1, x + y + z = 1; z = t ⇒ y = 1 − 3t, x = 2t\n**x = (0, 1, 0) + t(2, −3, 1)**"
+        }
+      ],
+      "answer": "det = 0; consistent iff k = 1 or 2; never unique; k = 2: (0, 1, 0) + t(2, −3, 1).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as his Practice Paper Q2",
+      "topic": "Linear systems",
+      "subtopic": "Lecture 1"
+    },
+    {
+      "title": "P3 · Null space of a rank-one matrix",
+      "tags": [
+        "Topic 1: Linear systems and vector spaces",
+        "Lecture 2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let p = [[2], [−1], [1], [3]] and q = [[1], [3], [−2], [1]] in ℝ⁴, and let A = pqᵀ.\n\n(a) Write the matrix A and state its rank.\n(b) Find the reduced row echelon form (RREF) of A.\n(c) Find a basis of Null(A) and its dimension.\n(d) Show that w = [[−11], [2], [−1], [3]] lies in Null(A) and find its coordinates with respect to the basis in (c).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 3)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · (a) Answer: A and its rank",
+          "text": "A = pqᵀ = [[2, 6, −4, 2], [−1, −3, 2, −1], [1, 3, −2, 1], [3, 9, −6, 3]]\nEvery row is a multiple of qᵀ ⇒ **rank(A) = 1**"
+        },
+        {
+          "label": "STEP 2 · (b) Answer: RREF",
+          "text": "R₁ → R₁/2, R₂ + R₁, R₃ − R₁, R₄ − 3R₁: **[[1, 3, −2, 1], 0, 0, 0]**"
+        },
+        {
+          "label": "STEP 3 · Solve Ax = 0",
+          "text": "Pivot x₁; free x₂ = r, x₃ = s, x₄ = t ⇒ x₁ = −3r + 2s − t"
+        },
+        {
+          "label": "STEP 4 · (c) Answer: null-space basis",
+          "text": "**{(−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1)}, dim Null(A) = 3** (1 + 3 = 4 ✓)"
+        },
+        {
+          "label": "STEP 5 · (d) Answer: w and its coordinates",
+          "text": "qᵀw = −11 + 6 + 2 + 3 = 0 ⇒ Aw = p(qᵀw) = 0 ✓\nCoordinates = free entries (x₂, x₃, x₄) of w: **(2, −1, 3)**"
+        }
+      ],
+      "answer": "rank 1; RREF [1, 3, −2, 1]; basis (−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1), dim 3; w has coordinates (2, −1, 3).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; rank and null space come in every recent paper",
+      "topic": "Linear systems",
+      "subtopic": "Lecture 2"
+    },
+    {
+      "title": "P4 · Column space: rank, basis and membership",
+      "tags": [
+        "Topic 1: Linear systems and vector spaces",
+        "Lecture 2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let v₁ = [[1], [2], [0], [1]], v₂ = [[0], [1], [1], [−1]], v₃ = [[2], [3], [−1], [3]] and A = [v₁ v₂ v₃] ∈ ℝ^{4×3}.\n\n(a) Find the RREF of A and the rank of A.\n(b) Find a basis for W = span{v₁, v₂, v₃} and write v₃ in terms of it.\n(c) Does u = [[3], [8], [2], [1]] lie in W? If yes, give its coefficients in the basis of (b).\n(d) Does z = [[1], [0], [0], [0]] lie in W?\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 4)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · Matrix",
+          "text": "A = [v₁ v₂ v₃] = [[1, 0, 2], [2, 1, 3], [0, 1, −1], [1, −1, 3]]"
+        },
+        {
+          "label": "STEP 2 · (a) Answer: RREF and rank",
+          "text": "R₂ − 2R₁, R₄ − R₁, then R₃ − R₂, R₄ + R₂: **[[1, 0, 2], [0, 1, −1], 0, 0]** ⇒ **rank(A) = 2**"
+        },
+        {
+          "label": "STEP 3 · (b) Answer: basis and v₃",
+          "text": "Pivot columns 1, 2 ⇒ **basis {v₁, v₂}**; column 3 of RREF (2, −1) ⇒ **v₃ = 2v₁ − v₂**"
+        },
+        {
+          "label": "STEP 4 · (c) Answer: u",
+          "text": "[v₁ v₂ | u] → [[1, 0, 3], [0, 1, 2], 0, 0]: consistent ⇒ **u = 3v₁ + 2v₂ ∈ W**, coefficients (3, 2)"
+        },
+        {
+          "label": "STEP 5 · (d) Answer: z",
+          "text": "[v₁ v₂ | z] → rows [0 0 | 2], [0 0 | −3] ⇒ inconsistent ⇒ **z ∉ W**"
+        }
+      ],
+      "answer": "rank 2; basis {v₁, v₂}, v₃ = 2v₁ − v₂; u = 3v₁ + 2v₂; z ∉ W.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; column space came in Sep 2025 Q1",
+      "topic": "Linear systems",
+      "subtopic": "Lecture 2"
+    },
+    {
+      "title": "P5 · Basis of a span and the plane it fills",
+      "tags": [
+        "Topic 1: Linear systems and vector spaces",
+        "Lecture 2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let v₁ = [[1], [1], [0]], v₂ = [[0], [1], [1]], v₃ = [[1], [2], [1]], v₄ = [[2], [1], [−1]] and U = span{v₁, v₂, v₃, v₄} ⊆ ℝ³.\n\n(a) Find a basis and the dimension of U.\n(b) Express each non-basis vector as a combination of the basis.\n(c) Find the equation ax + by + cz = 0 of U.\n(d) Decide whether (3, 5, 2)ᵀ and (1, 0, 0)ᵀ lie in U; give coefficients where possible.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 5)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · Matrix",
+          "text": "[v₁ v₂ v₃ v₄] = [[1, 0, 1, 2], [1, 1, 2, 1], [0, 1, 1, −1]]"
+        },
+        {
+          "label": "STEP 2 · RREF",
+          "text": "R₂ − R₁, then R₃ − R₂: [[1, 0, 1, 2], [0, 1, 1, −1], [0, 0, 0, 0]]"
+        },
+        {
+          "label": "STEP 3 · (a) Answer: basis and dimension",
+          "text": "Pivot columns 1, 2 ⇒ **basis {v₁, v₂}, dim U = 2**"
+        },
+        {
+          "label": "STEP 4 · (b) Answer: the others",
+          "text": "Columns 3, 4 of RREF ⇒ **v₃ = v₁ + v₂, v₄ = 2v₁ − v₂**"
+        },
+        {
+          "label": "STEP 5 · (c) Answer: plane equation",
+          "text": "n = v₁ × v₂ = (1, −1, 1) ⇒ **x − y + z = 0**"
+        },
+        {
+          "label": "STEP 6 · (d) Answer: membership",
+          "text": "(3, 5, 2): 3 − 5 + 2 = 0 ⇒ in U, **= 3v₁ + 2v₂**\n(1, 0, 0): 1 ≠ 0 ⇒ **not in U**"
+        }
+      ],
+      "answer": "Basis {v₁, v₂}, dim 2; v₃ = v₁ + v₂, v₄ = 2v₁ − v₂; x − y + z = 0; (3, 5, 2) = 3v₁ + 2v₂; (1, 0, 0) ∉ U.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; basis and span come in every recent paper",
+      "topic": "Linear systems",
+      "subtopic": "Lecture 2"
+    },
+    {
+      "title": "P6 · Independence, determinant and coordinates in R4",
+      "tags": [
+        "Topic 1: Linear systems and vector spaces",
+        "Lecture 2"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider v₁ = [[1], [2], [0], [1]], v₂ = [[2], [5], [1], [0]], v₃ = [[0], [1], [3], [2]], v₄ = [[1], [0], [2], [4]] and B = [v₁ v₂ v₃ v₄].\n\n(a) Reduce B to echelon form and decide whether v₁, …, v₄ are linearly independent.\n(b) Find det(B) from the echelon form.\n(c) State the rank of B and the dimension of span{v₁, …, v₄}.\n(d) Find the coordinates of b = [[−1], [−1], [5], [5]] with respect to the basis {v₁, …, v₄}.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 6)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "STEP 1 · Matrix",
+          "text": "B = [v₁ v₂ v₃ v₄] = [[1, 2, 0, 1], [2, 5, 1, 0], [0, 1, 3, 2], [1, 0, 2, 4]]"
+        },
+        {
+          "label": "STEP 2 · REF",
+          "text": "R₂ − 2R₁, R₄ − R₁; R₃ − R₂, R₄ + 2R₂; R₄ − 2R₃:\n**[[1, 2, 0, 1], [0, 1, 1, −2], [0, 0, 2, 4], [0, 0, 0, −9]]**"
+        },
+        {
+          "label": "STEP 3 · (a) Answer: independent?",
+          "text": "4 pivots ⇒ **linearly independent**"
+        },
+        {
+          "label": "STEP 4 · (b) Answer: det",
+          "text": "No swaps ⇒ det B = 1·1·2·(−9) = **−18**"
+        },
+        {
+          "label": "STEP 5 · (c) Answer: rank and dim",
+          "text": "**rank 4, dim span = 4** (all of ℝ⁴)"
+        },
+        {
+          "label": "STEP 6 · (d) Answer: coordinates of b",
+          "text": "Solve Bc = b by reducing [B | b] to RREF ⇒ **c = (1, −1, 2, 0)**, i.e. b = v₁ − v₂ + 2v₃"
+        }
+      ],
+      "answer": "Independent; det −18; rank 4, dim 4; coordinates (1, −1, 2, 0).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as Feb 2026 Q2 (8 marks)",
+      "topic": "Linear systems",
+      "subtopic": "Lecture 2"
+    },
+    {
+      "title": "P7 · An inner product from a matrix",
+      "tags": [
+        "Topic 2: Inner products and orthogonality",
+        "Lecture 3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let\nA = [[2, 1, 0], [1, 2, 1], [0, 1, 2]]\nand define ⟨x, y⟩_{A} = xᵀAy on ℝ³.\n\n(a) Show that A is symmetric positive definite, so ⟨·, ·⟩_{A} is an inner product.\n(b) Write ⟨x, y⟩_{A} explicitly in terms of xᵢ, yᵢ.\n(c) For u = [[1], [k], [0]] and v = [[1], [1], [1]], find k so that u ⊥ v under ⟨·, ·⟩_{A}, and the k for the ordinary dot product.\n(d) Compute ‖v‖_{A} and the ordinary ‖v‖.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 7)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Positive definiteness by leading minors, expanding xᵀAy, and how orthogonality depends on the inner product."
+        },
+        {
+          "label": "Plan",
+          "text": "(a) A = Aᵀ, then D₁, D₂, D₃ → (b) multiply out xᵀAy, nine terms, zeros dropped → (c) compute Av once, dot with u → (d) vᵀ(Av)."
+        },
+        {
+          "label": "STEP 1 · (a) Symmetric and positive definite",
+          "text": "Aᵀ = A (a₁₂ = a₂₁ = 1, a₂₃ = a₃₂ = 1, a₁₃ = a₃₁ = 0).\nD₁ = 2 > 0\nD₂ = 2·2 − 1·1 = 3 > 0\nD₃ = 2(2·2 − 1·1) − 1(1·2 − 1·0) + 0 = 6 − 2 = 4 > 0\nAll > 0 ⇒ positive definite ⇒ ⟨·,·⟩_{A} is an inner product."
+        },
+        {
+          "label": "STEP 2 · (b) Written out",
+          "text": "⟨x, y⟩_{A} = Σᵢ Σⱼ aᵢⱼ xᵢ yⱼ\n= 2x₁y₁ + x₁y₂ + x₂y₁ + 2x₂y₂ + x₂y₃ + x₃y₂ + 2x₃y₃"
+        },
+        {
+          "label": "STEP 3 · (c) k for ⟨·,·⟩_{A}",
+          "text": "Av = [[2 + 1 + 0], [1 + 2 + 1], [0 + 1 + 2]] = [[3], [4], [3]]\n⟨u, v⟩_{A} = uᵀ(Av) = 1·3 + k·4 + 0·3 = 3 + 4k\n3 + 4k = 0 ⇒ **k = −3/4**"
+        },
+        {
+          "label": "STEP 4 · (c) k for the dot product",
+          "text": "u·v = 1·1 + k·1 + 0·1 = 1 + k = 0 ⇒ **k = −1**\nDifferent k: orthogonality depends on the inner product."
+        },
+        {
+          "label": "STEP 5 · (d) Lengths",
+          "text": "‖v‖²_{A} = vᵀ(Av) = 1·3 + 1·4 + 1·3 = 10 ⇒ **‖v‖_{A} = √10 ≈ 3.162**\n‖v‖² = 1 + 1 + 1 = 3 ⇒ **‖v‖ = √3 ≈ 1.732**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Checking only the diagonal for PD.\n• Forgetting the cross terms x₁y₂ + x₂y₁ in (b)."
+        },
+        {
+          "label": "Answer",
+          "text": "(a) D = 2, 3, 4 > 0. (c) k = −3/4 (A), k = −1 (dot). (d) √10 and √3."
+        }
+      ],
+      "answer": "(a) D₁, D₂, D₃ = 2, 3, 4 > 0; (c) k = −3/4 under A, −1 for the dot product; (d) √10, √3.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's own problem, the full Type 2 + Type 3 chain",
+      "topic": "Inner products",
+      "subtopic": "Lecture 3"
+    },
+    {
+      "title": "P8 · Length, distance and angle under a weighted inner product",
+      "tags": [
+        "Topic 2: Inner products and orthogonality",
+        "Lecture 3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "On ℝ³ define ⟨x, y⟩ = x₁y₁ + 2x₂y₂ + 3x₃y₃. Let u = [[1], [1], [1]], v = [[3], [0], [−1]].\n\n(a) Write the matrix A with ⟨x, y⟩ = xᵀAy.\n(b) Compute ‖u‖, ‖v‖ and the distance d(u, v) in this inner product.\n(c) Find the angle between u and v in this inner product, and under the dot product.\n(d) Find α such that v − αu ⊥ u (projection coefficient).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 8)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Norms, distances and angles from a weighted inner product, and the projection coefficient."
+        },
+        {
+          "label": "STEP 1 · (a)",
+          "text": "A = diag(1, 2, 3): symmetric with positive diagonal (a diagonal matrix is PD exactly when its diagonal is positive)."
+        },
+        {
+          "label": "STEP 2 · (b) Lengths",
+          "text": "⟨u, u⟩ = 1·1 + 2·1 + 3·1 = 6 ⇒ ‖u‖ = √6 ≈ 2.449\n⟨v, v⟩ = 1·9 + 2·0 + 3·1 = 12 ⇒ ‖v‖ = √12 ≈ 3.464"
+        },
+        {
+          "label": "STEP 3 · (b) Distance",
+          "text": "u − v = [[−2], [1], [2]]\n⟨u − v, u − v⟩ = 1·4 + 2·1 + 3·4 = 18 ⇒ d(u, v) = √18 ≈ 4.243"
+        },
+        {
+          "label": "STEP 4 · (c) Angles",
+          "text": "⟨u, v⟩ = 1·3 + 2·0 + 3·(−1) = 0 ⇒ cos θ = 0 ⇒ **θ = 90°** in this inner product.\nDot product: u·v = 3 + 0 − 1 = 2, ‖u‖ = √3, ‖v‖ = √10\ncos θ = 2/√30 ≈ 0.3651 ⇒ θ ≈ 68.58°"
+        },
+        {
+          "label": "STEP 5 · (d)",
+          "text": "α = ⟨v, u⟩/⟨u, u⟩ = 0/6 = **0**: v is already ⊥ u."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Squaring the weights (wᵢ²) instead of using wᵢ.\n• Giving the dot-product angle when the question fixed another inner product."
+        },
+        {
+          "label": "Answer",
+          "text": "(a) diag(1, 2, 3). (b) √6, √12, √18. (c) 90° here, 68.58° under the dot product. (d) α = 0."
+        }
+      ],
+      "answer": "√6, √12, d = √18; 90° (here) vs 68.58° (dot); α = 0.",
+      "priority": "optional",
+      "priorityWhy": "Saurabh sir's lengths-and-angles drill",
+      "topic": "Inner products",
+      "subtopic": "Lecture 3"
+    },
+    {
+      "title": "P9 · Orthonormal basis and coordinates in R3",
+      "tags": [
+        "Topic 2: Inner products and orthogonality",
+        "Lecture 3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let v₁ = [[1], [1], [0]], v₂ = [[1], [0], [1]], v₃ = [[0], [1], [1]], with the dot product.\n\n(a) Use Gram–Schmidt to produce an orthonormal basis e₁, e₂, e₃.\n(b) Form Q = [e₁ e₂ e₃] and state QᵀQ and |det Q|.\n(c) Find the coordinates of x = [[2], [3], [1]] in the new basis and check ‖x‖ is preserved.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 9)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Three-vector Gram–Schmidt, orthogonal matrices, and coordinates via Qᵀx."
+        },
+        {
+          "label": "Plan",
+          "text": "Subtract projections one vector at a time; keep the u's unnormalised until the end (fewer roots)."
+        },
+        {
+          "label": "STEP 1 · (a) u₁",
+          "text": "u₁ = v₁ = [[1], [1], [0]], ‖u₁‖² = 2"
+        },
+        {
+          "label": "STEP 2 · (a) u₂",
+          "text": "v₂·u₁ = 1 ⇒ u₂ = v₂ − (1/2)u₁ = [[1 − ½], [0 − ½], [1]] = [[½], [−½], [1]], ‖u₂‖² = ¼ + ¼ + 1 = 3/2"
+        },
+        {
+          "label": "STEP 3 · (a) u₃",
+          "text": "v₃·u₁ = 1, v₃·u₂ = 0 − ½ + 1 = ½\nu₃ = v₃ − (1/2)u₁ − (½ ÷ 3/2)u₂ = v₃ − ½u₁ − ⅓u₂\n= [[0 − ½ − ⅙], [1 − ½ + ⅙], [1 − 0 − ⅓]] = [[−⅔], [⅔], [⅔]], ‖u₃‖² = 4/3"
+        },
+        {
+          "label": "STEP 4 · (a) Normalise",
+          "text": "e₁ = (1/√2)·[[1], [1], [0]], e₂ = (1/√6)·[[1], [−1], [2]], e₃ = (1/√3)·[[−1], [1], [1]]"
+        },
+        {
+          "label": "STEP 5 · (b)",
+          "text": "Columns orthonormal ⇒ QᵀQ = I₃ and |det Q| = 1."
+        },
+        {
+          "label": "STEP 6 · (c) Coordinates",
+          "text": "c = Qᵀx:\nc₁ = e₁·x = (2 + 3)/√2 = 5/√2\nc₂ = e₂·x = (2 − 3 + 2)/√6 = 1/√6\nc₃ = e₃·x = (−2 + 3 + 1)/√3 = 2/√3\n‖c‖² = 25/2 + 1/6 + 4/3 = 75/6 + 1/6 + 8/6 = 14 = ‖x‖² = 4 + 9 + 1 ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Projecting v₃ onto v₂ instead of u₂.\n• Normalising too early and carrying messy roots."
+        },
+        {
+          "label": "Answer",
+          "text": "e₁ = (1, 1, 0)/√2, e₂ = (1, −1, 2)/√6, e₃ = (−1, 1, 1)/√3; QᵀQ = I; c = (5/√2, 1/√6, 2/√3)."
+        }
+      ],
+      "answer": "e₁ = (1, 1, 0)/√2, e₂ = (1, −1, 2)/√6, e₃ = (−1, 1, 1)/√3; c = (5/√2, 1/√6, 2/√3).",
+      "priority": "optional",
+      "priorityWhy": "Three vectors: longer than any paper has asked",
+      "topic": "Inner products",
+      "subtopic": "Lecture 3"
+    },
+    {
+      "title": "P10 · Gram–Schmidt under a weighted inner product",
+      "tags": [
+        "Topic 2: Inner products and orthogonality",
+        "Lecture 3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "On ℝ³ use ⟨x, y⟩ = xᵀAy with A = [[3, 1, 0], [1, 2, 0], [0, 0, 1]] (symmetric positive definite). Let v₁ = [[1], [0], [1]], v₂ = [[1], [1], [0]].\n\n(a) Compute ⟨v₁, v₂⟩ and decide whether the vectors are orthogonal in this inner product and in the dot product.\n(b) Apply Gram–Schmidt (in this inner product) to obtain an orthonormal pair e₁, e₂.\n(c) Verify ⟨e₁, e₂⟩ = 0 and ⟨e₂, e₂⟩ = 1.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 10)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Gram–Schmidt where every dot product is replaced by xᵀAy."
+        },
+        {
+          "label": "Plan",
+          "text": "Rule zero: the ruler is ⟨x, y⟩ = xᵀAy, so compute A·(vector) once, then dot.\n1 keep u₁ = v₁ → 2 shadow coefficient α = ⟨v₂, u₁⟩/⟨u₁, u₁⟩ → 3 u₂ = v₂ − αu₁ → 4 normalise each with √⟨u, u⟩ (same ruler) → check ⟨u₂, u₁⟩ = 0."
+        },
+        {
+          "label": "STEP 1 · (a) Is ⟨v₁, v₂⟩ = 0?",
+          "text": "Av₁ = [[3·1 + 1·0 + 0·1], [1·1 + 2·0 + 0·1], [0 + 0 + 1·1]] = [[3], [1], [1]]   (keep this: it is reused below)\n⟨v₁, v₂⟩ = ⟨v₂, v₁⟩ (A is symmetric, so the order doesn't matter) = v₂ᵀ(Av₁) = 1·3 + 1·1 + 0·1 = **4** ⇒ **not orthogonal under A**.\n*Same number the other way:* Av₂ = [[4], [3], [0]], v₁ᵀ(Av₂) = 1·4 + 0·3 + 1·0 = 4 ✓\nDot product: v₁·v₂ = 1 + 0 + 0 = 1 ⇒ not orthogonal either."
+        },
+        {
+          "label": "STEP 2 · (b) Keep the first vector",
+          "text": "u₁ = v₁ = [[1], [0], [1]]\n⟨u₁, u₁⟩ = u₁ᵀ(Au₁) = 1·3 + 0·1 + 1·1 = **4**"
+        },
+        {
+          "label": "STEP 3 · (b) Shadow coefficient",
+          "text": "⟨v₂, u₁⟩ = v₂ᵀ(Au₁) = 1·3 + 1·1 + 0·1 = 4\nα = ⟨v₂, u₁⟩ / ⟨u₁, u₁⟩ = 4/4 = **1**"
+        },
+        {
+          "label": "STEP 4 · (b) Subtract the shadow",
+          "text": "u₂ = v₂ − α·u₁ = [[1 − 1], [1 − 0], [0 − 1]] = **[[0], [1], [−1]]**\n*Check:* ⟨u₂, u₁⟩ = u₂ᵀ(Au₁) = 0·3 + 1·1 + (−1)·1 = 0 ✓"
+        },
+        {
+          "label": "STEP 5 · (b) Normalise with the A-length",
+          "text": "e₁ = u₁/√⟨u₁, u₁⟩ = u₁/√4 = **(1/2)·[[1], [0], [1]]**\nAu₂ = [[3·0 + 1·1 + 0], [1·0 + 2·1 + 0], [0 + 0 + 1·(−1)]] = [[1], [2], [−1]]\n⟨u₂, u₂⟩ = u₂ᵀ(Au₂) = 0·1 + 1·2 + (−1)(−1) = 3 ⇒ e₂ = u₂/√3 = **(1/√3)·[[0], [1], [−1]]**"
+        },
+        {
+          "label": "STEP 6 · (c) Verify",
+          "text": "⟨e₁, e₂⟩ = (1/(2√3))·⟨u₁, u₂⟩ = 0 ✓\n⟨e₂, e₂⟩ = ⟨u₂, u₂⟩/3 = 3/3 = 1 ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using the dot product (v₂·u₁ = 1) in the shadow instead of v₂ᵀ(Au₁) = 4.\n• Normalising with the ordinary length (√2) instead of the A-length (√4 = 2 and √3).\n• Dividing by ‖u₁‖ instead of ⟨u₁, u₁⟩ in the shadow coefficient.\n• Forgetting to normalise: the question asks for an orthonormal pair."
+        },
+        {
+          "label": "Answer",
+          "text": "(a) ⟨v₁, v₂⟩_{A} = 4, dot = 1: orthogonal in neither. (b) e₁ = (1, 0, 1)/2, e₂ = (0, 1, −1)/√3. (c) ⟨e₁, e₂⟩ = 0, ⟨e₂, e₂⟩ = 1."
+        }
+      ],
+      "answer": "e₁ = (½, 0, ½), e₂ = (0, 1, −1)/√3.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's weighted Gram–Schmidt, the exact skill in Mar 2026 Q2(d)",
+      "topic": "Inner products",
+      "subtopic": "Lecture 3"
+    },
+    {
+      "title": "P11 · Projection onto a plane and distance to it",
+      "tags": [
+        "Topic 2: Inner products and orthogonality",
+        "Lecture 3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let W = span{a₁, a₂} with a₁ = [[1], [1], [0]], a₂ = [[0], [1], [1]], and b = [[1], [2], [4]].\n\n(a) Using the normal equations AᵀAc = Aᵀb, find the projection p of b onto W.\n(b) Find the error e = b − p and the distance from b to W.\n(c) Verify that e is orthogonal to a₁ and a₂.\n(d) Find the projection matrix P = A(AᵀA)⁻¹Aᵀ and its trace.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 11)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Orthogonal projection onto a subspace through the normal equations (the same maths as least squares)."
+        },
+        {
+          "label": "Plan",
+          "text": "Form A = [a₁ a₂] (3 × 2), compute the 2 × 2 Gram matrix AᵀA and the vector Aᵀb, solve for c, then p = Ac. The error is what is left over and must be ⊥ to every column of A."
+        },
+        {
+          "label": "STEP 1 · (a) Gram matrix and right-hand side",
+          "text": "A = [[1, 0], [1, 1], [0, 1]]\n\nAᵀA = [[a₁·a₁, a₁·a₂], [a₂·a₁, a₂·a₂]] = [[1 + 1 + 0, 0 + 1 + 0], [0 + 1 + 0, 0 + 1 + 1]] = **[[2, 1], [1, 2]]**\nAᵀb = [[a₁·b], [a₂·b]] = [[1 + 2 + 0], [0 + 2 + 4]] = **[[3], [6]]**"
+        },
+        {
+          "label": "STEP 2 · (a) Solve AᵀAc = Aᵀb",
+          "text": "2c₁ + c₂ = 3 and c₁ + 2c₂ = 6.\nDouble the second and subtract the first: 3c₂ = 9 ⇒ **c₂ = 3**, then c₁ = 6 − 6 = **0**.\n\np = Ac = 0·a₁ + 3·a₂ = **[[0], [3], [3]]**"
+        },
+        {
+          "label": "STEP 3 · (b) Error and distance",
+          "text": "e = b − p = [[1 − 0], [2 − 3], [4 − 3]] = **[[1], [−1], [1]]**\n\nDistance from b to W = ‖e‖ = √(1 + 1 + 1) = **√3 ≈ 1.7321**"
+        },
+        {
+          "label": "STEP 4 · (c) e ⊥ W",
+          "text": "e·a₁ = 1 − 1 + 0 = **0** ✓   e·a₂ = 0 − 1 + 1 = **0** ✓\nSo e is perpendicular to the whole plane: p really is the closest point."
+        },
+        {
+          "label": "STEP 5 · (d) Projection matrix",
+          "text": "det(AᵀA) = 4 − 1 = 3 ⇒ (AᵀA)⁻¹ = (1/3)[[2, −1], [−1, 2]]\n\nP = A(AᵀA)⁻¹Aᵀ = **(1/3)[[2, 1, −1], [1, 2, 1], [−1, 1, 2]]**\n\ntrace(P) = (2 + 2 + 2)/3 = **2** = dim W ✓\n\n*Optional check:* Pb = (1/3)[[2 + 2 − 4], [1 + 4 + 4], [−1 + 2 + 8]] = [[0], [3], [3]] = p ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Projecting onto a₁ and a₂ separately and adding: only valid if a₁ ⊥ a₂ (here a₁·a₂ = 1, so it is wrong).\n• Inverting AᵀA with a sign error in the off-diagonal."
+        },
+        {
+          "label": "Answer",
+          "text": "p = (0, 3, 3); e = (1, −1, 1), distance √3; e·a₁ = e·a₂ = 0; P = (1/3)[[2, 1, −1], [1, 2, 1], [−1, 1, 2]], trace 2."
+        }
+      ],
+      "answer": "p = (0, 3, 3); e = (1, −1, 1), distance √3; e·a₁ = e·a₂ = 0; P = (1/3)[[2, 1, −1], [1, 2, 1], [−1, 1, 2]], trace 2.",
+      "priority": "optional",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; projection has not been asked in the recent end-sems",
+      "topic": "Inner products",
+      "subtopic": "Lecture 3"
+    },
+    {
+      "title": "P12 · Repeated eigenvalue and diagonalisation",
+      "tags": [
+        "Topic 3: Eigenvalues, SVD and Cholesky",
+        "Lecture 5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A = [[2, 0, 1], [0, 3, 0], [1, 0, 2]]\n\n(a) Find all eigenvalues and a basis of each eigenspace.\n(b) Find an invertible P and diagonal D with AP = PD. Is A orthogonally diagonalisable?\n(c) Using the eigenvalues only, find det(A), trace(A) and the eigenvalues of A² − 2A.\n(d) Find the singular values of A.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 12)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Expanding along a sparse row, a repeated eigenvalue, eigenvalues of a polynomial in A, and σ = |λ| for a symmetric matrix."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Row 2 has one non-zero entry: expand along it. Then (A − λI)v = 0 for λ = 1 and λ = 3."
+        },
+        {
+          "label": "STEP 1 · (a) Eigenvalues",
+          "text": "Formula: **det(A − λI) = 0**\nA − λI = [[2 − λ, 0, 1], [0, 3 − λ, 0], [1, 0, 2 − λ]]\nExpand along row 2: det = (3 − λ)·[(2 − λ)(2 − λ) − 1·1]\n    = (3 − λ)[(2 − λ)² − 1]\n(2 − λ)² = 1 ⇒ 2 − λ = ±1 ⇒ λ = 1 or 3\n**λ = 1, 3, 3**\n*Optional check:* 1 + 3 + 3 = 7 = 2 + 3 + 2 ✓"
+        },
+        {
+          "label": "STEP 2 · (a) Eigenvectors",
+          "text": "Formula: **(A − λI)v = 0**\n**λ = 1:** A − I = [[1, 0, 1], [0, 2, 0], [1, 0, 1]]\n    v₁ + v₃ = 0 and 2v₂ = 0 ⇒ v₃ = −v₁, v₂ = 0 ⇒ **(1, 0, −1)**\n**λ = 3:** A − 3I = [[−1, 0, 1], [0, 0, 0], [1, 0, −1]]\n    −v₁ + v₃ = 0 ⇒ v₃ = v₁;  v₂ is free\n    v₁ = 1, v₂ = 0: **(1, 0, 1)**;   v₁ = 0, v₂ = 1: **(0, 1, 0)**"
+        },
+        {
+          "label": "STEP 3 · (b) P, D and orthogonality",
+          "text": "P = [[1, 1, 0], [0, 0, 1], [−1, 1, 0]],   D = diag(1, 3, 3)\nA is symmetric, so **yes**, it is orthogonally diagonalisable. Check the columns are perpendicular:\n(1, 0, −1)·(1, 0, 1) = 1 − 1 = 0;  (1, 0, −1)·(0, 1, 0) = 0;  (1, 0, 1)·(0, 1, 0) = 0 ✓\nDivide each by its length: Q = [[1/√2, 1/√2, 0], [0, 0, 1], [−1/√2, 1/√2, 0]], and **A = QDQᵀ**."
+        },
+        {
+          "label": "STEP 4 · (c) From the eigenvalues only",
+          "text": "det A = product of λ = 1·3·3 = **9**\ntrace A = sum of λ = 1 + 3 + 3 = **7**\nIf Av = λv then (A² − 2A)v = (λ² − 2λ)v, so apply λ² − 2λ to each λ:\nλ = 1: 1 − 2 = **−1**;   λ = 3: 9 − 6 = **3** (twice)"
+        },
+        {
+          "label": "STEP 5 · (d) Singular values",
+          "text": "A is symmetric ⇒ AᵀA = A², whose eigenvalues are λ²: 1, 9, 9\nσ = √(λ²) = |λ| ⇒ **σ = 3, 3, 1**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) λ = 1: (1, 0, −1); λ = 3: (1, 0, 1), (0, 1, 0). (b) D = diag(1, 3, 3); yes (A = QDQᵀ). (c) 9, 7; −1, 3, 3. (d) 3, 3, 1."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Only one eigenvector for the repeated λ = 3.\n• Saying \"orthogonally diagonalisable\" without giving the reason: A is symmetric."
+        }
+      ],
+      "answer": "λ = 1, 3, 3; A = QDQᵀ; det 9, trace 7; A² − 2A: −1, 3, 3; σ = 3, 3, 1.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's own problem, same shape as Feb 2026 Q1",
+      "topic": "Eigen · SVD · Cholesky",
+      "subtopic": "Lecture 5"
+    },
+    {
+      "title": "P13 · Triangular matrix: multiplicities and diagonalisability",
+      "tags": [
+        "Topic 3: Eigenvalues, SVD and Cholesky",
+        "Lecture 5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A = [[2, 1, 0], [0, 2, 0], [0, 0, 3]]\n\n(a) Write the eigenvalues with their algebraic multiplicities.\n(b) Find each eigenspace, its basis and its dimension (geometric multiplicity).\n(c) Is A diagonalisable? Give the reason in one line.\n(d) Are the columns of A independent? Find det(A) and the eigenvalues of A⁻¹.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 13)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The diagonalisability test: **for every λ, the number of independent eigenvectors (geometric) must equal how often λ repeats (algebraic).**"
+        },
+        {
+          "label": "STEP 1 · (a) Eigenvalues",
+          "text": "A is upper-triangular ⇒ eigenvalues are the diagonal entries: **λ = 2 (twice), 3 (once)**"
+        },
+        {
+          "label": "STEP 2 · (b) Eigenspaces",
+          "text": "**λ = 2:** A − 2I = [[0, 1, 0], [0, 0, 0], [0, 0, 1]] ⇒ v₂ = 0, v₃ = 0, v₁ free ⇒ basis {(1, 0, 0)}, **dimension 1**\n**λ = 3:** A − 3I = [[−1, 1, 0], [0, −1, 0], [0, 0, 0]] ⇒ v₂ = 0, then v₁ = 0, v₃ free ⇒ basis {(0, 0, 1)}, **dimension 1**"
+        },
+        {
+          "label": "STEP 3 · (c) Diagonalisable?",
+          "text": "**No.** λ = 2 repeats twice but has only one eigenvector (1 < 2), so there are only 1 + 1 = 2 < 3 independent eigenvectors: P cannot be built."
+        },
+        {
+          "label": "STEP 4 · (d) Invertible anyway",
+          "text": "det A = 2·2·3 = **12** ≠ 0 ⇒ the columns are independent.\nEigenvalues of A⁻¹ are 1/λ: **1/2, 1/2, 1/3**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• \"Distinct-looking diagonal ⇒ diagonalisable\": the repeated 2 is the trap.\n• Saying a non-diagonalisable matrix must be singular: this one is invertible."
+        }
+      ],
+      "answer": "λ = 2 (×2), 3; each eigenspace has dimension 1 ⇒ not diagonalisable; det 12; A⁻¹: 1/2, 1/2, 1/3.",
+      "priority": "optional",
+      "priorityWhy": "Theory check for diagonalisability; a 1-mark reason in papers",
+      "topic": "Eigen · SVD · Cholesky",
+      "subtopic": "Lecture 5"
+    },
+    {
+      "title": "P14 · Spectral decomposition and matrix powers",
+      "tags": [
+        "Topic 3: Eigenvalues, SVD and Cholesky",
+        "Lecture 5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A = [[5, 2], [2, 2]]\n\n(a) Find the eigenvalues and orthonormal eigenvectors of A.\n(b) Write the spectral decomposition A = λ₁q₁q₁ᵀ + λ₂q₂q₂ᵀ with both rank-one matrices written out.\n(c) Use it to compute A⁻¹ and A³.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 14)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The spectral theorem A = QΛQᵀ written as a sum of projections, and using it for powers."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Get λ and **unit** q. Build qqᵀ for each. For any power k: Aᵏ = λ₁ᵏq₁q₁ᵀ + λ₂ᵏq₂q₂ᵀ (k = −1 gives the inverse)."
+        },
+        {
+          "label": "STEP 1 · (a) Eigenvalues",
+          "text": "Formula: **det(A − λI) = 0**\ndet [[5 − λ, 2], [2, 2 − λ]] = (5 − λ)(2 − λ) − 2·2\n    = λ² − 7λ + 10 − 4 = λ² − 7λ + 6 = (λ − 6)(λ − 1) = 0\n**λ₁ = 6, λ₂ = 1**"
+        },
+        {
+          "label": "STEP 2 · (a) Unit eigenvectors",
+          "text": "Formula: **(A − λI)v = 0**\n**λ = 6:** A − 6I = [[−1, 2], [2, −4]] ⇒ −v₁ + 2v₂ = 0 ⇒ v₁ = 2v₂ ⇒ (2, 1), length √5 ⇒ **q₁ = (2, 1)/√5**\n**λ = 1:** A − I = [[4, 2], [2, 1]] ⇒ 4v₁ + 2v₂ = 0 ⇒ v₂ = −2v₁ ⇒ (1, −2), length √5 ⇒ **q₂ = (1, −2)/√5**\n*Optional check:* q₁·q₂ = (2 − 2)/5 = 0 ✓"
+        },
+        {
+          "label": "STEP 3 · (b) The two projections",
+          "text": "**Rule:** q qᵀ = column × row = a 2 × 2 matrix. Entry (i, j) = (entry i of q) × (entry j of q).\n\n**q₁q₁ᵀ**, with q₁ = (1/√5)·(2, 1):\nq₁q₁ᵀ = (1/√5)(1/√5) · [[2], [1]] · [[2, 1]]\n      = (1/5) · [[2·2, 2·1], [1·2, 1·1]]\n      = **(1/5) · [[4, 2], [2, 1]]**\n\n**q₂q₂ᵀ**, with q₂ = (1/√5)·(1, −2):\nq₂q₂ᵀ = (1/5) · [[1], [−2]] · [[1, −2]]\n      = (1/5) · [[1·1, 1·(−2)], [(−2)·1, (−2)·(−2)]]\n      = **(1/5) · [[1, −2], [−2, 4]]**\n\n**Add them, each times its λ:**\nA = λ₁ · q₁q₁ᵀ + λ₂ · q₂q₂ᵀ\n  = 6 · (1/5)[[4, 2], [2, 1]] + 1 · (1/5)[[1, −2], [−2, 4]]\n  = (1/5)[[24, 12], [12, 6]] + (1/5)[[1, −2], [−2, 4]]\n  = (1/5)[[25, 10], [10, 10]]\n  = [[5, 2], [2, 2]] ✓ (the original A)"
+        },
+        {
+          "label": "STEP 4 · (c) A⁻¹ (k = −1)",
+          "text": "**Rule:** same projections, eigenvalues raised to the power −1 (so 6 → 1/6, 1 → 1).\n\nA⁻¹ = (1/6) · q₁q₁ᵀ + 1 · q₂q₂ᵀ\n    = (1/6) · (1/5)[[4, 2], [2, 1]] + (1/5)[[1, −2], [−2, 4]]\n    = (1/5)[[4/6, 2/6], [2/6, 1/6]] + (1/5)[[1, −2], [−2, 4]]\n    = (1/5)[[4/6 + 1, 2/6 − 2], [2/6 − 2, 1/6 + 4]]\n    = (1/5)[[5/3, −5/3], [−5/3, 25/6]]\n    = **[[1/3, −1/3], [−1/3, 5/6]]**\n\n*Optional check:* row 1 of A·A⁻¹ = (5·(1/3) + 2·(−1/3),  5·(−1/3) + 2·(5/6)) = (1, 0) ✓"
+        },
+        {
+          "label": "STEP 5 · (c) A³ (k = 3)",
+          "text": "**Rule:** same projections, eigenvalues cubed (6³ = 216, 1³ = 1).\n\nA³ = 216 · q₁q₁ᵀ + 1 · q₂q₂ᵀ\n   = 216 · (1/5)[[4, 2], [2, 1]] + (1/5)[[1, −2], [−2, 4]]\n   = (1/5)[[864, 432], [432, 216]] + (1/5)[[1, −2], [−2, 4]]\n   = (1/5)[[865, 430], [430, 220]]\n   = **[[173, 86], [86, 44]]**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "λ = 6, 1; q₁ = (2, 1)/√5, q₂ = (1, −2)/√5; A⁻¹ = [[1/3, −1/3], [−1/3, 5/6]]; A³ = [[173, 86], [86, 44]]."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using (2, 1) instead of (2, 1)/√5 in qqᵀ: everything comes out 5 times too big.\n• Raising the projections to the power instead of the eigenvalues."
+        }
+      ],
+      "answer": "λ = 6, 1; A = 6q₁q₁ᵀ + q₂q₂ᵀ; A⁻¹ = [[1/3, −1/3], [−1/3, 5/6]]; A³ = [[173, 86], [86, 44]].",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's spectral-decomposition problem: powers and inverse in one go",
+      "topic": "Eigen · SVD · Cholesky",
+      "subtopic": "Lecture 5"
+    },
+    {
+      "title": "P15 · SVD of a 2 × 2 matrix",
+      "tags": [
+        "Topic 3: Eigenvalues, SVD and Cholesky",
+        "Lecture 5",
+        "Companion Part 3"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A = [[3, 0], [4, 5]]\n\n(a) Compute AᵀA and its eigenvalues; hence the singular values of A.\n(b) Find the singular vectors and write the SVD A = UΣVᵀ (state the shapes).\n(c) Verify ‖A‖²_{F} = σ₁² + σ₂² and state rank(A).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 15)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The full recipe on a square but **non-symmetric** matrix, where σ ≠ λ."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "AᵀA → λ → σ = √λ → V → uᵢ = Avᵢ/σᵢ. Both matrices are 2 × 2, so no completion is needed."
+        },
+        {
+          "label": "STEP 1 · (a) AᵀA (row × column)",
+          "text": "Aᵀ = [[3, 4], [0, 5]]\n(1, 1): 3·3 + 4·4 = 25\n(1, 2): 3·0 + 4·5 = 20\n(2, 2): 0·0 + 5·5 = 25\n**AᵀA = [[25, 20], [20, 25]]**"
+        },
+        {
+          "label": "STEP 2 · (a) Eigenvalues and σ",
+          "text": "Formula: **det(AᵀA − λI) = 0**\n(25 − λ)² − 20² = 0 ⇒ 25 − λ = ±20 ⇒ λ = 45 or 5\nσ₁ = √45 = **3√5 ≈ 6.708**,  σ₂ = **√5 ≈ 2.236**"
+        },
+        {
+          "label": "STEP 3 · (b) V",
+          "text": "Formula: **(AᵀA − λI)v = 0**, with v = [[x], [y]]\n**λ = 45:** [[−20, 20], [20, −20]] · [[x], [y]] = [[0], [0]] ⇒ −20x + 20y = 0 ⇒ x = y ⇒ [[1], [1]], length √2 ⇒ **v₁ = (1/√2)·[[1], [1]]**\n**λ = 5:** [[20, 20], [20, 20]] · [[x], [y]] = [[0], [0]] ⇒ 20x + 20y = 0 ⇒ x = −y ⇒ [[1], [−1]] ⇒ **v₂ = (1/√2)·[[1], [−1]]**"
+        },
+        {
+          "label": "STEP 4 · (b) U from uᵢ = Avᵢ/σᵢ",
+          "text": "**u₁:** Av₁ = (1/√2)·[[3, 0], [4, 5]]·[[1], [1]] = (1/√2)·[[3·1 + 0·1], [4·1 + 5·1]] = (1/√2)·[[3], [9]]\nu₁ = Av₁ / σ₁ = (1/(√2·3√5))·[[3], [9]] = (1/√10)·[[1], [3]] ⇒ **u₁ = (1/√10)·[[1], [3]]**\n**u₂:** Av₂ = (1/√2)·[[3, 0], [4, 5]]·[[1], [−1]] = (1/√2)·[[3·1 + 0·(−1)], [4·1 + 5·(−1)]] = (1/√2)·[[3], [−1]]\nu₂ = Av₂ / σ₂ = (1/(√2·√5))·[[3], [−1]] ⇒ **u₂ = (1/√10)·[[3], [−1]]**\n*Optional check:* u₁ᵀu₂ = (1/10)(1·3 + 3·(−1)) = 0 ✓"
+        },
+        {
+          "label": "STEP 5 · (b) Assemble",
+          "text": "Stand the vectors side by side as columns:\nU = [u₁  u₂] = [[1/√10, 3/√10], [3/√10, −1/√10]],  Σ = [[3√5, 0], [0, √5]],  V = [v₁  v₂] = [[1/√2, 1/√2], [1/√2, −1/√2]]  (all 2 × 2)"
+        },
+        {
+          "label": "STEP 6 · (c) Frobenius check and rank",
+          "text": "‖A‖²_{F} = 3² + 0² + 4² + 5² = 50;  σ₁² + σ₂² = 45 + 5 = 50 ✓\nTwo non-zero σ ⇒ **rank 2**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "σ = 3√5, √5;  ‖A‖²_{F} = 50;  rank 2\nu₁ = (1/√10)·[[1], [3]],  u₂ = (1/√10)·[[3], [−1]]\nv₁ = (1/√2)·[[1], [1]],  v₂ = (1/√2)·[[1], [−1]]"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using A's own eigenvalues (3 and 5) as σ: they are different for a non-symmetric matrix.\n• Picking uᵢ separately from AAᵀ: the signs may not match. Always use uᵢ = Avᵢ/σᵢ."
+        }
+      ],
+      "answer": "σ = 3√5, √5; U = [(1, 3)/√10, (3, −1)/√10], Σ = diag(3√5, √5), V = [(1, 1)/√2, (1, −1)/√2].",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's 2 × 2 SVD: the core recipe",
+      "topic": "Eigen · SVD · Cholesky",
+      "subtopic": "Lecture 5"
+    },
+    {
+      "title": "P16 · SVD of a 2 × 3 matrix",
+      "tags": [
+        "Topic 3: Eigenvalues, SVD and Cholesky",
+        "Lecture 5",
+        "Decompositions sheet P12"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A = [[1, 1, 0], [0, 1, 1]]\n\n(a) Compute AAᵀ and its eigenvalues; hence the singular values of A.\n(b) Find the singular vectors and write the SVD A = UΣVᵀ (state the shapes).\n(c) Verify ‖A‖²_{F} = σ₁² + σ₂² and state rank(A).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 16); also Problem 12 of Saurabh sir's `Practice_Problems_Lectur1_4_and_5.pdf`"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "A **wide** matrix: use the smaller AAᵀ, then get V from vᵢ = Aᵀuᵢ/σᵢ, and the last v from the null space."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "A is 2 × 3 ⇒ AAᵀ is 2 × 2 (AᵀA would be 3 × 3). AAᵀ → σ and U → vᵢ = Aᵀuᵢ/σᵢ → v₃ from Av = 0."
+        },
+        {
+          "label": "STEP 1 · (a) AAᵀ (row × row of A)",
+          "text": "(1, 1): row 1·row 1 = 1 + 1 + 0 = 2\n(1, 2): row 1·row 2 = 0 + 1 + 0 = 1\n(2, 2): row 2·row 2 = 0 + 1 + 1 = 2\n**AAᵀ = [[2, 1], [1, 2]]**"
+        },
+        {
+          "label": "STEP 2 · (a) Eigenvalues and σ",
+          "text": "Formula: **det(AAᵀ − λI) = 0**\n(2 − λ)² − 1 = 0 ⇒ 2 − λ = ±1 ⇒ λ = 3, 1\n**σ₁ = √3, σ₂ = 1**"
+        },
+        {
+          "label": "STEP 3 · (b) U",
+          "text": "Formula: **(AAᵀ − λI)u = 0**, with u = [[x], [y]]\n**λ = 3:** [[−1, 1], [1, −1]] · [[x], [y]] = [[0], [0]] ⇒ x = y ⇒ **u₁ = (1/√2)·[[1], [1]]**\n**λ = 1:** [[1, 1], [1, 1]] · [[x], [y]] = [[0], [0]] ⇒ x = −y ⇒ **u₂ = (1/√2)·[[1], [−1]]**"
+        },
+        {
+          "label": "STEP 4 · (b) V from vᵢ = Aᵀuᵢ/σᵢ",
+          "text": "Why: A = UΣVᵀ ⇒ Aᵀ = VΣᵀUᵀ ⇒ AᵀU = VΣᵀ ⇒ Aᵀuᵢ = σᵢvᵢ\nAᵀ = [[1, 0], [1, 1], [0, 1]] (3 × 2), so a column with 2 entries gives a column with 3\n**v₁:** Aᵀu₁ = (1/√2)·[[1, 0], [1, 1], [0, 1]]·[[1], [1]] = (1/√2)·[[1·1 + 0·1], [1·1 + 1·1], [0·1 + 1·1]] = (1/√2)·[[1], [2], [1]]\n÷ σ₁ = √3 ⇒ **v₁ = (1/√6)·[[1], [2], [1]]**\n**v₂:** Aᵀu₂ = (1/√2)·[[1, 0], [1, 1], [0, 1]]·[[1], [−1]] = (1/√2)·[[1·1 + 0·(−1)], [1·1 + 1·(−1)], [0·1 + 1·(−1)]] = (1/√2)·[[1], [0], [−1]]\n÷ σ₂ = 1 ⇒ **v₂ = (1/√2)·[[1], [0], [−1]]**"
+        },
+        {
+          "label": "STEP 5 · (b) v₃ from the null space",
+          "text": "V is 3 × 3 and only two v came from σ. The third solves Av = 0, with v = [[x], [y], [z]]:\n[[1, 1, 0], [0, 1, 1]] · [[x], [y], [z]] = [[0], [0]] ⇒ x + y = 0 and y + z = 0\nTake y = −1: x = 1, z = 1 ⇒ [[1], [−1], [1]], length √3 ⇒ **v₃ = (1/√3)·[[1], [−1], [1]]**\n(Cross product gives the same: [[1], [2], [1]] × [[1], [0], [−1]] = [[2·(−1) − 1·0], [1·1 − 1·(−1)], [1·0 − 2·1]] = [[−2], [2], [−2]] = −2·[[1], [−1], [1]].)\n*Optional check:* v₃ᵀv₁ ∝ 1 − 2 + 1 = 0 ✓;  v₃ᵀv₂ ∝ 1 + 0 − 1 = 0 ✓"
+        },
+        {
+          "label": "STEP 6 · (b) Assemble",
+          "text": "U = [u₁  u₂] = [[1/√2, 1/√2], [1/√2, −1/√2]] (2 × 2)\nΣ = [[√3, 0, 0], [0, 1, 0]] (2 × 3, same shape as A)\nV = [v₁  v₂  v₃] = [[1/√6, 1/√2, 1/√3], [2/√6, 0, −1/√3], [1/√6, −1/√2, 1/√3]] (3 × 3)"
+        },
+        {
+          "label": "STEP 7 · (c) Check and rank",
+          "text": "‖A‖²_{F} = 1 + 1 + 0 + 0 + 1 + 1 = 4;  σ₁² + σ₂² = 3 + 1 = 4 ✓\n**rank 2**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "σ = √3, 1;  Σ = [[√3, 0, 0], [0, 1, 0]];  rank 2\nu₁ = (1/√2)·[[1], [1]],  u₂ = (1/√2)·[[1], [−1]]\nv₁ = (1/√6)·[[1], [2], [1]],  v₂ = (1/√2)·[[1], [0], [−1]],  v₃ = (1/√3)·[[1], [−1], [1]]"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using vᵢ = Aᵀuᵢ without dividing by σᵢ.\n• Forgetting v₃: V must be 3 × 3.\n• Σ written as 2 × 2."
+        }
+      ],
+      "answer": "σ = √3, 1; U = [(1, 1)/√2, (1, −1)/√2]; V = [(1, 2, 1)/√6, (1, 0, −1)/√2, (1, −1, 1)/√3]; Σ = [[√3, 0, 0], [0, 1, 0]].",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's wide-matrix SVD; appears in both of his sets",
+      "topic": "Eigen · SVD · Cholesky",
+      "subtopic": "Lecture 5"
+    },
+    {
+      "title": "P17 · Best rank-one approximation",
+      "tags": [
+        "Topic 3: Eigenvalues, SVD and Cholesky",
+        "Lecture 5"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A = [[1, 1], [1, 1], [1, −1]]\n\n(a) Find the singular values of A and the right singular vectors.\n(b) Compute the best rank-one approximation A₁ = σ₁u₁v₁ᵀ.\n(c) Find ‖A − A₁‖_{F} and the fraction of ‖A‖²_{F} ('energy') kept by A₁.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 17)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Eckart–Young: keeping the largest σ gives the best rank-1 matrix, and the error is the dropped σ."
+        },
+        {
+          "label": "STEP 1 · (a) AᵀA",
+          "text": "Aᵀ = [[1, 1, 1], [1, 1, −1]]\n(1, 1): 1 + 1 + 1 = 3;  (1, 2): 1 + 1 − 1 = 1;  (2, 2): 1 + 1 + 1 = 3 ⇒ **AᵀA = [[3, 1], [1, 3]]**"
+        },
+        {
+          "label": "STEP 2 · (a) σ and V",
+          "text": "det: (3 − λ)² − 1 = 0 ⇒ λ = 4, 2 ⇒ **σ₁ = 2, σ₂ = √2**\nλ = 4: [[−1, 1], [1, −1]]v = 0 ⇒ **v₁ = (1, 1)/√2**\nλ = 2: [[1, 1], [1, 1]]v = 0 ⇒ **v₂ = (1, −1)/√2**"
+        },
+        {
+          "label": "STEP 3 · (b) u₁",
+          "text": "Av₁ = (1/√2)(1 + 1, 1 + 1, 1 − 1) = (2, 2, 0)/√2\nu₁ = Av₁/σ₁ = (2, 2, 0)/(2√2) = **(1, 1, 0)/√2**"
+        },
+        {
+          "label": "STEP 4 · (b) A₁ = σ₁u₁v₁ᵀ",
+          "text": "u₁v₁ᵀ = (1/√2)(1, 1, 0)ᵀ·(1/√2)(1, 1) = (1/2)[[1, 1], [1, 1], [0, 0]]\nA₁ = 2·(1/2)[[1, 1], [1, 1], [0, 0]] = **[[1, 1], [1, 1], [0, 0]]**"
+        },
+        {
+          "label": "STEP 5 · (c) Error and energy",
+          "text": "A − A₁ = [[0, 0], [0, 0], [1, −1]] ⇒ ‖A − A₁‖_{F} = √(1 + 1) = **√2 ≈ 1.414** = σ₂ ✓\n‖A‖²_{F} = 6 = σ₁² + σ₂² = 4 + 2 ✓\nEnergy kept = σ₁²/(σ₁² + σ₂²) = 4/6 = **66.67%**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "σ = 2, √2; v₁ = (1, 1)/√2, v₂ = (1, −1)/√2; A₁ = [[1, 1], [1, 1], [0, 0]]; error √2; 66.67%."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing the error as σ₂² (= 2) instead of σ₂ (= √2).\n• Using σ₁² in A₁ instead of σ₁."
+        }
+      ],
+      "answer": "σ = 2, √2; A₁ = [[1, 1], [1, 1], [0, 0]]; ‖A − A₁‖_{F} = √2; energy kept 2/3.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's rank-1 problem; also the PCA reconstruction idea",
+      "topic": "Eigen · SVD · Cholesky",
+      "subtopic": "Lecture 5"
+    },
+    {
+      "title": "P18 · Cholesky factorisation and solving with it",
+      "tags": [
+        "Topic 3: Eigenvalues, SVD and Cholesky",
+        "Lecture 4"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let A = [[4, 2, 2], [2, 5, 3], [2, 3, 6]] and b = [[4], [0], [5]].\n\n(a) Find the lower-triangular L with positive diagonal such that A = LLᵀ.\n(b) Solve Ax = b by forward substitution Ly = b and back substitution Lᵀx = y.\n(c) Find det(A) from L.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 18)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Entry-by-entry Cholesky recurrence and using a triangular factorisation to solve a system."
+        },
+        {
+          "label": "Plan",
+          "text": "Fill L column by column: diagonal l_{jj} = √(a_{jj} − Σ l_{jk}²), below it l_{ij} = (a_{ij} − Σ l_{ik} l_{jk})/l_jj."
+        },
+        {
+          "label": "STEP 1 · (a) Column 1",
+          "text": "l₁₁ = √4 = 2, l₂₁ = 2/2 = 1, l₃₁ = 2/2 = 1"
+        },
+        {
+          "label": "STEP 2 · (a) Columns 2 and 3",
+          "text": "l₂₂ = √(5 − 1²) = 2, l₃₂ = (3 − 1·1)/2 = 1\nl₃₃ = √(6 − 1² − 1²) = 2\n\nL = **[[2, 0, 0], [1, 2, 0], [1, 1, 2]]**   (*check:* LLᵀ = A ✓)"
+        },
+        {
+          "label": "STEP 3 · (b) Forward: Ly = b",
+          "text": "y₁ = 4/2 = 2\ny₂ = (0 − 1·2)/2 = −1\ny₃ = (5 − 1·2 − 1·(−1))/2 = 2\n**y = (2, −1, 2)**"
+        },
+        {
+          "label": "STEP 4 · (b) Back: Lᵀx = y",
+          "text": "Lᵀ = [[2, 1, 1], [0, 2, 1], [0, 0, 2]]\nx₃ = 2/2 = 1\nx₂ = (−1 − 1·1)/2 = −1\nx₁ = (2 − 1·(−1) − 1·1)/2 = 1\n**x = (1, −1, 1)**   *check:* A(1, −1, 1)ᵀ = (4, 0, 5) ✓"
+        },
+        {
+          "label": "STEP 5 · (c) Determinant",
+          "text": "det(A) = det(L)² = (2·2·2)² = **64**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting to subtract the earlier squares in l₃₃.\n• Using L instead of Lᵀ in the back-substitution."
+        }
+      ],
+      "answer": "L = [[2, 0, 0], [1, 2, 0], [1, 1, 2]]; y = (2, −1, 2), x = (1, −1, 1); det A = 64.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; Cholesky is in the Lecture 4 title and the handout",
+      "topic": "Eigen · SVD · Cholesky",
+      "subtopic": "Lecture 4"
+    },
+    {
+      "title": "P19 · Four stationary points",
+      "tags": [
+        "Topic 4: Gradients, Hessians, Taylor series and backpropagation",
+        "Lecture 8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x³ − 12x + y³ − 3y.\n\n(a) Find the gradient and all stationary points of f.\n(b) Find the Hessian matrix H(x, y).\n(c) Classify every stationary point and give the value of f there.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 19)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Solving ∇f = 0, then the second-derivative (Hessian) test at each point."
+        },
+        {
+          "label": "Plan",
+          "text": "Partials → set to 0 → list the points → second partials → D at each point → verdict and f."
+        },
+        {
+          "label": "STEP 1 · (a) Partial derivatives",
+          "text": "f_{x} = 3x² − 12\nf_{y} = 3y² − 3\n∇f = (3x² − 12, 3y² − 3)"
+        },
+        {
+          "label": "STEP 2 · (a) Set ∇f = 0",
+          "text": "3x² − 12 = 0 ⇒ x² = 4 ⇒ x = 2 or x = −2\n3y² − 3 = 0 ⇒ y² = 1 ⇒ y = 1 or y = −1"
+        },
+        {
+          "label": "STEP 3 · (a) Stationary points",
+          "text": "Every x with every y: **(2, 1), (2, −1), (−2, 1), (−2, −1)**"
+        },
+        {
+          "label": "STEP 4 · (b) Second partials and Hessian",
+          "text": "f_{xx} = 6x\nf_{yy} = 6y\nf_{xy} = 0\n**H = [[6x, 0], [0, 6y]]**"
+        },
+        {
+          "label": "STEP 5 · (c) D formula",
+          "text": "D = f_{xx}f_{yy} − f_{xy}² = (6x)(6y) − 0 = 36xy"
+        },
+        {
+          "label": "STEP 6 · (c) Point (2, 1)",
+          "text": "f_{xx} = 12, D = 36(2)(1) = 72 > 0, f_{xx} > 0 ⇒ **local minimum**\nf = 8 − 24 + 1 − 3 = **−18**"
+        },
+        {
+          "label": "STEP 7 · (c) Point (2, −1)",
+          "text": "D = 36(2)(−1) = −72 < 0 ⇒ **saddle**\nf = 8 − 24 − 1 + 3 = **−14**"
+        },
+        {
+          "label": "STEP 8 · (c) Point (−2, 1)",
+          "text": "D = 36(−2)(1) = −72 < 0 ⇒ **saddle**\nf = −8 + 24 + 1 − 3 = **14**"
+        },
+        {
+          "label": "STEP 9 · (c) Point (−2, −1)",
+          "text": "f_{xx} = −12, D = 36(−2)(−1) = 72 > 0, f_{xx} < 0 ⇒ **local maximum**\nf = −8 + 24 − 1 + 3 = **18**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "| point | f_{xx} | D | type | f |\n| (2, 1) | 12 | 72 | **local min** | −18 |\n| (2, −1) | 12 | −72 | **saddle** | −14 |\n| (−2, 1) | −12 | −72 | **saddle** | 14 |\n| (−2, −1) | −12 | 72 | **local max** | 18 |"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Missing the ± combinations: there are four points, not two.\n• Classifying with f_{xx} alone when D < 0."
+        }
+      ],
+      "answer": "Points (±2, ±1); H = [[6x, 0], [0, 6y]]; (−2, −1) max 18, (−2, 1) saddle 14, (2, −1) saddle −14, (2, 1) min −18.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir listed maxima–minima for the pre-mid questions",
+      "topic": "Gradients · Hessian · Taylor",
+      "subtopic": "Lecture 8"
+    },
+    {
+      "title": "P20 · Stationary points of a cubic surface",
+      "tags": [
+        "Topic 4: Gradients, Hessians, Taylor series and backpropagation",
+        "Lecture 8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x³ + y³ − 3xy.\n\n(a) Find the gradient and all stationary points of f.\n(b) Find the Hessian matrix H(x, y).\n(c) Classify every stationary point and give the value of f there.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 20)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Solving a coupled ∇f = 0 (both equations contain x and y), then the Hessian test."
+        },
+        {
+          "label": "Plan",
+          "text": "Solve one equation for y, substitute into the other, factor, then classify with D."
+        },
+        {
+          "label": "STEP 1 · (a) Partial derivatives",
+          "text": "f_{x} = 3x² − 3y\nf_{y} = 3y² − 3x"
+        },
+        {
+          "label": "STEP 2 · (a) First equation",
+          "text": "3x² − 3y = 0 ⇒ **y = x²**"
+        },
+        {
+          "label": "STEP 3 · (a) Substitute into the second",
+          "text": "3(x²)² − 3x = 0\n3x⁴ − 3x = 0\n3x(x³ − 1) = 0 ⇒ x = 0 or x³ = 1 ⇒ x = 1"
+        },
+        {
+          "label": "STEP 4 · (a) Points",
+          "text": "x = 0 ⇒ y = 0² = 0;   x = 1 ⇒ y = 1² = 1\n**(0, 0) and (1, 1)**"
+        },
+        {
+          "label": "STEP 5 · (b) Second partials and Hessian",
+          "text": "f_{xx} = 6x\nf_{yy} = 6y\nf_{xy} = −3\n**H = [[6x, −3], [−3, 6y]]**"
+        },
+        {
+          "label": "STEP 6 · (c) D formula",
+          "text": "D = (6x)(6y) − (−3)² = 36xy − 9"
+        },
+        {
+          "label": "STEP 7 · (c) Point (0, 0)",
+          "text": "D = 0 − 9 = −9 < 0 ⇒ **saddle**\nf = 0 + 0 − 0 = **0**"
+        },
+        {
+          "label": "STEP 8 · (c) Point (1, 1)",
+          "text": "D = 36 − 9 = 27 > 0, f_{xx} = 6 > 0 ⇒ **local minimum**\nf = 1 + 1 − 3 = **−1**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(0, 0): saddle, f = 0. (1, 1): local min, f = −1. H = [[6x, −3], [−3, 6y]]."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Dividing 3x⁴ − 3x = 0 by x and losing x = 0.\n• Writing f_{xy}² as −9: (−3)² = +9, so D = 36xy − 9."
+        }
+      ],
+      "answer": "Points (0, 0), (1, 1); H = [[6x, −3], [−3, 6y]]; (0, 0) saddle, f = 0; (1, 1) local min, f = −1.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; maxima–minima",
+      "topic": "Gradients · Hessian · Taylor",
+      "subtopic": "Lecture 8"
+    },
+    {
+      "title": "P21 · Local versus global minimum and where gradient descent lands",
+      "tags": [
+        "Topic 4: Gradients, Hessians, Taylor series and backpropagation",
+        "Lecture 8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let F(x) = 3x⁴ − 4x³ − 12x² + 5.\n\n(a) Find all critical points of F.\n(b) Classify them with F″ and give the value of F at each.\n(c) Which is the global minimum?\n(d) Gradient descent starts at x₀ = −2 with η = 0.01. Compute x₁ and state which minimum it heads to.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 21)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Factorising F′, the 1-D second-derivative test, global vs local, and why GD can stop at a local minimum."
+        },
+        {
+          "label": "Plan",
+          "text": "Factor F′ = 0 → F″ at each root → compare the minima → one GD step from −2."
+        },
+        {
+          "label": "STEP 1 · (a) Derivative",
+          "text": "F′(x) = 12x³ − 12x² − 24x"
+        },
+        {
+          "label": "STEP 2 · (a) Factor",
+          "text": "F′(x) = 12x(x² − x − 2) = 12x(x − 2)(x + 1)"
+        },
+        {
+          "label": "STEP 3 · (a) Critical points",
+          "text": "F′ = 0 ⇒ **x = 0, x = 2, x = −1**"
+        },
+        {
+          "label": "STEP 4 · (b) Second derivative",
+          "text": "F″(x) = 36x² − 24x − 24"
+        },
+        {
+          "label": "STEP 5 · (b) x = −1",
+          "text": "F″(−1) = 36 + 24 − 24 = 36 > 0 ⇒ **local min**\nF(−1) = 3 + 4 − 12 + 5 = **0**"
+        },
+        {
+          "label": "STEP 6 · (b) x = 0",
+          "text": "F″(0) = −24 < 0 ⇒ **local max**\nF(0) = **5**"
+        },
+        {
+          "label": "STEP 7 · (b) x = 2",
+          "text": "F″(2) = 144 − 48 − 24 = 72 > 0 ⇒ **local min**\nF(2) = 48 − 32 − 48 + 5 = **−27**"
+        },
+        {
+          "label": "STEP 8 · (c) Global minimum",
+          "text": "F → +∞ as x → ±∞ (leading term 3x⁴), so the global minimum is the lower local minimum:\n−27 < 0 ⇒ **x = 2, F = −27**"
+        },
+        {
+          "label": "STEP 9 · (d) Gradient at x₀ = −2",
+          "text": "F′(−2) = 12(−2)(−2 − 2)(−2 + 1) = 12(−2)(−4)(−1) = −96"
+        },
+        {
+          "label": "STEP 10 · (d) One GD step",
+          "text": "x₁ = x₀ − ηF′(x₀) = −2 − 0.01(−96) = −2 + 0.96 = **−1.04**"
+        },
+        {
+          "label": "STEP 11 · (d) Which minimum it heads to",
+          "text": "F′(−2) = −96 < 0, so GD moves x to the **right**: −2 → −1.04.\nThe nearest minimum on that side is x = −1, and x₁ = −1.04 is already next to it.\n**GD heads to the local minimum x = −1 (F = 0), not the global minimum x = 2** (the hump at x = 0 is in the way)."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "x = −1 min (0), x = 0 max (5), x = 2 min (−27); global min x = 2; x₁ = −1.04, GD ends at x = −1."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Dropping x = 0 after taking out 12x.\n• Adding ηF′ instead of subtracting: −2 − 0.01(−96) is +0.96."
+        }
+      ],
+      "answer": "x = −1 (min, 0), 0 (max, 5), 2 (min, −27); global min at x = 2; x₁ = −1.04, GD ends at the local min x = −1.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as Sep 2024 makeup Q2",
+      "topic": "Gradients · Hessian · Taylor",
+      "subtopic": "Lecture 8"
+    },
+    {
+      "title": "P22 · Second-order Taylor approximation in two variables",
+      "tags": [
+        "Topic 4: Gradients, Hessians, Taylor series and backpropagation",
+        "Lecture 8"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x e^y and x₀ = (1, 0).\n\n(a) Find ∇f(x₀) and the Hessian H(x₀).\n(b) Write the second-order Taylor polynomial T₂(x₀ + h) in matrix form and expanded in h₁, h₂.\n(c) Use it to approximate f(1.1, 0.1), and give the absolute error.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 22)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Second-order Taylor in two variables: f(x₀) + ∇fᵀh + ½hᵀHh, and using it to estimate."
+        },
+        {
+          "label": "Plan",
+          "text": "Value, gradient and Hessian at (1, 0) (all numbers) → write T₂ → plug in h = (0.1, 0.1)."
+        },
+        {
+          "label": "STEP 1 · Formula",
+          "text": "T₂(x₀ + h) = f(x₀) + f_{x}h₁ + f_{y}h₂ + ½(f_{xx}h₁² + 2f_{xy}h₁h₂ + f_{yy}h₂²)"
+        },
+        {
+          "label": "STEP 2 · (a) Value",
+          "text": "f(1, 0) = 1·e⁰ = 1"
+        },
+        {
+          "label": "STEP 3 · (a) First partials",
+          "text": "f_{x} = e^{y} ⇒ f_{x}(1, 0) = 1\nf_{y} = xe^{y} ⇒ f_{y}(1, 0) = 1\n**∇f(1, 0) = (1, 1)**"
+        },
+        {
+          "label": "STEP 4 · (a) Second partials",
+          "text": "f_{xx} = 0 ⇒ 0\nf_{xy} = e^{y} ⇒ 1\nf_{yy} = xe^{y} ⇒ 1\n**H(1, 0) = [[0, 1], [1, 1]]**"
+        },
+        {
+          "label": "STEP 5 · (b) Matrix form",
+          "text": "T₂ = 1 + [1, 1]·[[h₁], [h₂]] + ½·[h₁, h₂]·[[0, 1], [1, 1]]·[[h₁], [h₂]]"
+        },
+        {
+          "label": "STEP 6 · (b) Expand",
+          "text": "hᵀHh = 0·h₁² + 2·1·h₁h₂ + 1·h₂² = 2h₁h₂ + h₂²\nT₂ = 1 + h₁ + h₂ + ½(2h₁h₂ + h₂²)\n**T₂ = 1 + h₁ + h₂ + h₁h₂ + ½h₂²**"
+        },
+        {
+          "label": "STEP 7 · (c) Plug in h = (0.1, 0.1)",
+          "text": "T₂ = 1 + 0.1 + 0.1 + (0.1)(0.1) + ½(0.1)²\n= 1 + 0.1 + 0.1 + 0.01 + 0.005 = **1.215**"
+        },
+        {
+          "label": "STEP 8 · (c) Error",
+          "text": "Exact: f(1.1, 0.1) = 1.1·e^{0.1} = 1.1 × 1.105171 = 1.215688\nError = 1.215688 − 1.215 ≈ **0.00069**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "∇f = (1, 1), H = [[0, 1], [1, 1]]; T₂ = 1 + h₁ + h₂ + h₁h₂ + ½h₂²; estimate 1.215, error ≈ 0.00069."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the ½ in front of hᵀHh.\n• Counting the cross term once: it is 2f_{xy}h₁h₂ inside the bracket."
+        }
+      ],
+      "answer": "∇f = (1, 1), H = [[0, 1], [1, 1]]; T₂ = 1 + h₁ + h₂ + h₁h₂ + ½h₂²; 1.215, error ≈ 0.00069.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir listed Taylor series for the pre-mid questions",
+      "topic": "Gradients · Hessian · Taylor",
+      "subtopic": "Lecture 8"
+    },
+    {
+      "title": "P23 · Least-squares loss: gradient, Hessian and convexity",
+      "tags": [
+        "Topic 4: Gradients, Hessians, Taylor series and backpropagation",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A linear model ŷ = w₀ + w₁x is fitted to (1, 2), (2, 3), (3, 5) by minimising J(w₀, w₁) = ½Σᵢ(w₀ + w₁xᵢ − yᵢ)².\n\n(a) Write J explicitly.\n(b) Find ∇J as linear expressions in w₀, w₁.\n(c) Find the Hessian and show J is convex.\n(d) Find the minimiser by setting ∇J = 0.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 23)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Gradient of a sum of squares, a constant Hessian, and convexity by leading minors: the exact shape of Feb 2026 Q4(a)."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. One squared bracket per point.\n2. Differentiate J from STEP 1 bracket by bracket (chain rule).\n3. Second derivatives ⇒ H; D₁, D₂.\n4. ∇J = 0, solve the 2 × 2 system."
+        },
+        {
+          "label": "Notation",
+          "text": "Saurabh sir's symbols are kept: J = loss, w₀ = intercept, w₁ = slope, H = Hessian, D₁, D₂ = leading minors (D₁ = top-left entry, D₂ = det H)."
+        },
+        {
+          "label": "STEP 1 · (a) Write J",
+          "text": "Residual for point (x, y): w₀ + w₁x − y\n(1, 2): w₀ + w₁ − 2\n(2, 3): w₀ + 2w₁ − 3\n(3, 5): w₀ + 3w₁ − 5\nJ = ½[(w₀ + w₁ − 2)² + (w₀ + 2w₁ − 3)² + (w₀ + 3w₁ − 5)²]"
+        },
+        {
+          "label": "STEP 2 · (b) ∂J/∂w₀",
+          "text": "Differentiate each bracket of J: the ½ cancels the 2 from the square, and the inside derivative w.r.t. w₀ is **1** in every bracket:\n∂J/∂w₀ = (w₀ + w₁ − 2) + (w₀ + 2w₁ − 3) + (w₀ + 3w₁ − 5)\n= **3w₀ + 6w₁ − 10**"
+        },
+        {
+          "label": "STEP 3 · (b) ∂J/∂w₁",
+          "text": "Same, but the inside derivative w.r.t. w₁ is the **x of that point** (1, 2, 3):\n∂J/∂w₁ = 1(w₀ + w₁ − 2) + 2(w₀ + 2w₁ − 3) + 3(w₀ + 3w₁ − 5)\n= (w₀ + w₁ − 2) + (2w₀ + 4w₁ − 6) + (3w₀ + 9w₁ − 15)\n= **6w₀ + 14w₁ − 23**"
+        },
+        {
+          "label": "STEP 4 · (c) Hessian",
+          "text": "∂²J/∂w₀² = 3 · ∂²J/∂w₀∂w₁ = 6 · ∂²J/∂w₁² = 14\nH = [[3, 6], [6, 14]] (no w in it: the same at every point)"
+        },
+        {
+          "label": "STEP 5 · (c) Leading minors",
+          "text": "D₁ = 3 > 0\nD₂ = 3 × 14 − 6 × 6 = 42 − 36 = 6 > 0\n⇒ H positive definite **for all (w₀, w₁)** ⇒ **J is (strictly) convex**."
+        },
+        {
+          "label": "STEP 6 · (d) Set ∇J = 0",
+          "text": "3w₀ + 6w₁ = 10   … (1)\n6w₀ + 14w₁ = 23   … (2)\nDouble (1): 6w₀ + 12w₁ = 20\n(2) − that: 2w₁ = 3 ⇒ **w₁ = 1.5**\nFrom (1): 3w₀ = 10 − 9 = 1 ⇒ **w₀ = 1/3 ≈ 0.3333**"
+        },
+        {
+          "label": "STEP 7 · Why this is the global minimum",
+          "text": "J is convex, so the single point where ∇J = 0 is the global minimum (s. 26)."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) J as in STEP 1. (b) ∇J = (3w₀ + 6w₁ − 10, 6w₀ + 14w₁ − 23). (c) H = [[3, 6], [6, 14]], D₁ = 3, D₂ = 6 ⇒ convex. (d) w₀ = 1/3, w₁ = 1.5."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting to multiply each bracket by its x (1, 2, 3) in ∂J/∂w₁.\n• Testing convexity with the determinant only (D₁ > 0 is needed too).\n• Not saying \"for all w\" when H is constant."
+        }
+      ],
+      "answer": "∇J = (3w₀ + 6w₁ − 10, 6w₀ + 14w₁ − 23); H = [[3, 6], [6, 14]], D₁ = 3, D₂ = 6 ⇒ convex; w₀ = 1/3, w₁ = 1.5.",
+      "marks": 6,
+      "priority": "must",
+      "priorityWhy": "Hessian convexity: the current exam style",
+      "topic": "Gradients · Hessian · Taylor",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P24 · Vector calculus: gradient of a quadratic form",
+      "tags": [
+        "Topic 4: Gradients, Hessians, Taylor series and backpropagation",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "f(x) = xᵀAx + bᵀx + 1\nwith A = [[2, 1], [3, 4]] (not symmetric) and b = [[4], [−4]].\n\n(a) Find ∇f(x) and the Hessian.\n(b) Show f is strictly convex and find the minimiser x* and f(x*).\n(c) Find the directional derivative of f at (1, 0) in the direction of (3, 4).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 24)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The matrix rule ∇(xᵀAx) = (A + Aᵀ)x for a non-symmetric A, strict convexity by leading minors, and a directional derivative."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. A + Aᵀ.\n2. ∇f = (A + Aᵀ)x + b; Hessian = A + Aᵀ.\n3. D₁, D₂ ⇒ strictly convex.\n4. ∇f = 0 ⇒ x*; then f(x*).\n5. Unit direction, dot product."
+        },
+        {
+          "label": "Notation",
+          "text": "Saurabh sir's symbols are kept: x = (x₁, x₂), A, b as given, x* = minimiser, D_{u} f = directional derivative along the unit vector u."
+        },
+        {
+          "label": "STEP 1 · (a) A + Aᵀ",
+          "text": "Aᵀ = [[2, 3], [1, 4]]\nA + Aᵀ = [[2 + 2, 1 + 3], [3 + 1, 4 + 4]] = **[[4, 4], [4, 8]]**"
+        },
+        {
+          "label": "STEP 2 · (a) Gradient and Hessian",
+          "text": "∇(xᵀAx) = (A + Aᵀ)x, ∇(bᵀx) = b, ∇(1) = 0\n∇f = (A + Aᵀ)x + b = (4x₁ + 4x₂ + 4, 4x₁ + 8x₂ − 4)\nHessian = A + Aᵀ = **[[4, 4], [4, 8]]**"
+        },
+        {
+          "label": "STEP 3 · (b) Strictly convex",
+          "text": "D₁ = 4 > 0\nD₂ = 4 × 8 − 4 × 4 = 32 − 16 = 16 > 0\n⇒ positive definite ⇒ **strictly convex** (everywhere: H is constant)"
+        },
+        {
+          "label": "STEP 4 · (b) Minimiser",
+          "text": "∇f = 0:\n4x₁ + 4x₂ = −4   … (1)\n4x₁ + 8x₂ = 4   … (2)\n(2) − (1): 4x₂ = 8 ⇒ **x₂ = 2**\n(1): 4x₁ = −4 − 8 = −12 ⇒ **x₁ = −3**\nx* = (−3, 2)"
+        },
+        {
+          "label": "STEP 5 · (b) f(x*)",
+          "text": "xᵀAx = 2x₁² + (1 + 3)x₁x₂ + 4x₂² = 2(9) + 4(−3)(2) + 4(4) = 18 − 24 + 16 = 10\nbᵀx = 4(−3) + (−4)(2) = −12 − 8 = −20\nf(x*) = 10 − 20 + 1 = **−9**"
+        },
+        {
+          "label": "STEP 6 · (c) Directional derivative",
+          "text": "∇f(1, 0) = (4 + 0 + 4, 4 + 0 − 4) = (8, 0)\n(3, 4) is a **direction** (an arrow), not a second point.\nThe directional derivative is the slope **per 1 unit walked**, so the arrow must have length 1.\nLength of (3, 4): ‖(3, 4)‖ = {{sqrt: 3² + 4²}} = {{sqrt: 25}} = 5\nUnit direction: u = (3, 4)/5 = (3/5, 4/5)   (length 1, same way)\nD_{u} f = ∇f · u = (8)(3/5) + (0)(4/5) = 24/5 = **4.8**\nWithout dividing by 5: (8)(3) + (0)(4) = 24, which is 5 times too big (that is the slope for walking 5 units)."
+        },
+        {
+          "label": "Recipe · Any directional-derivative question",
+          "text": "Picture: \"go north-east\" is a direction. Pointing with a short finger or a long stick gives the same direction, so we remove the size of the pointer and keep only the way it points.\n1. Find ∇f at the point.\n2. Length of the direction: ‖d‖ = {{sqrt: sum of squares}}\n3. Unit vector: u = d/‖d‖\n4. D_{u} f = ∇f · u\nShortcut: if the direction already has length 1, e.g. (0.6, 0.8) or (1/√2, 1/√2), skip step 3."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) ∇f = (4x₁ + 4x₂ + 4, 4x₁ + 8x₂ − 4), H = [[4, 4], [4, 8]]. (b) Strictly convex; x* = (−3, 2), f(x*) = −9. (c) 4.8."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing 2Ax for a non-symmetric A (correct is (A + Aᵀ)x).\n• Forgetting to make the direction a unit vector (24 instead of 4.8).\n• Checking det only for strict convexity."
+        }
+      ],
+      "answer": "H = [[4, 4], [4, 8]] (D₁ = 4, D₂ = 16 ⇒ strictly convex); x* = (−3, 2), f = −9; D_{u} f = 4.8.",
+      "marks": 5,
+      "priority": "must",
+      "priorityWhy": "Hessian + strict convexity + directional derivative",
+      "topic": "Gradients · Hessian · Taylor",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P25 · Chain rule through a sigmoid neuron",
+      "tags": [
+        "Topic 4: Gradients, Hessians, Taylor series and backpropagation",
+        "Lecture 7"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A single neuron computes z = w₁x₁ + w₂x₂ + b, ŷ = σ(z) and the loss L = ½(ŷ − t)². Take x = (1, 2), t = 1, w₁ = 0.5, w₂ = −0.25, b = 0.\n\n(a) Forward pass: compute z, ŷ and L.\n(b) Backward pass: compute ∂L/∂ŷ, ∂L/∂z, ∂L/∂w₁, ∂L/∂w₂, ∂L/∂b.\n(c) Do one gradient-descent update with η = 0.4.\n(d) Compute the new prediction ŷ and say whether the loss went down.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 25)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Reverse-mode chain rule: local derivatives multiplied backwards along the graph."
+        },
+        {
+          "label": "Plan",
+          "text": "Store z and ŷ in the forward pass; in the backward pass compute δ = ∂L/∂ŷ · σ′(z) once, then reuse it for every weight: ∂L/∂wᵢ = δ·xᵢ, ∂L/∂b = δ."
+        },
+        {
+          "label": "STEP 1 · (a) Forward",
+          "text": "z = 0.5(1) − 0.25(2) + 0 = **0**\nŷ = σ(0) = **0.5**\nL = ½(0.5 − 1)² = **0.125**"
+        },
+        {
+          "label": "STEP 2 · (b) Backward",
+          "text": "∂L/∂ŷ = ŷ − t = **−0.5**\nσ′(0) = 0.5(1 − 0.5) = 0.25 ⇒ ∂L/∂z = −0.5 × 0.25 = **−0.125**\n∂L/∂w₁ = −0.125 × x₁ = −0.125(1) = **−0.125**\n∂L/∂w₂ = −0.125 × x₂ = −0.125(2) = **−0.25**\n∂L/∂b = **−0.125**"
+        },
+        {
+          "label": "STEP 3 · (c) Update",
+          "text": "w ← w − η∇:\nw₁ = 0.5 − 0.4(−0.125) = **0.55**\nw₂ = −0.25 − 0.4(−0.25) = **−0.15**\nb = 0 − 0.4(−0.125) = **0.05**"
+        },
+        {
+          "label": "STEP 4 · (d) New prediction",
+          "text": "z = 0.55 + 2(−0.15) + 0.05 = 0.3 ⇒ ŷ = σ(0.3) = **0.5744**\nL = ½(0.5744 − 1)² = 0.0905 < 0.125 ⇒ **yes, the loss went down** ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the factor σ′(z).\n• Using t − ŷ (wrong sign) for ∂L/∂ŷ."
+        }
+      ],
+      "answer": "z = 0, ŷ = 0.5, L = 0.125; gradients −0.5, −0.125, −0.125, −0.25, −0.125; w = (0.55, −0.15), b = 0.05; new ŷ = 0.5744, L = 0.0905 (down).",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; chain rule came in Sep 2025 Q3",
+      "topic": "Gradients · Hessian · Taylor",
+      "subtopic": "Lecture 7"
+    },
+    {
+      "title": "P26 · One step, two learning rates",
+      "tags": [
+        "Topic 5: Gradient descent, line search and optimisers",
+        "Lecture 9",
+        "Plain GD",
+        "Hessian"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise\nf(x, y) = x² + y² + xy − 3x\nby gradient descent from (0, 0).\n\n(a) Write the update equations for x and y.\n(b) Do one step with η = 0.1 and, separately, one step with η = 1.\n(c) Compute f at the start and after each step.\n(d) Find the true minimiser and the largest stable learning rate.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 26)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Formulas",
+          "text": "Slide 9: wₜ₊₁ = wₜ − η∇f(wₜ). Hessian: slide 16 of Lecture 8. Eigenvalues: det(H − λI) = 0. Stable step: 0 < η < 2/λmax (add-on)."
+        },
+        {
+          "label": "(a) Update equations",
+          "text": "∂f/∂x = 2x + y − 3 and ∂f/∂y = 2y + x. So x(new) = x − η(2x + y − 3) and y(new) = y − η(2y + x)."
+        },
+        {
+          "label": "(b) One step from (0, 0)",
+          "text": "The gradient at (0, 0) is [−3, 0] for both rates. η = 0.1: (0 + 0.3, 0) = **(0.3, 0)**. η = 1: (0 + 3, 0) = **(3, 0)**."
+        },
+        {
+          "label": "(c) f at each point",
+          "text": "f(0, 0) = 0. f(0.3, 0) = 0.09 − 0.9 = **−0.81**. f(3, 0) = 9 − 9 = **0**. The big step went far but ended at the same height: it overshot. Judge a step by f, not by distance."
+        },
+        {
+          "label": "(d) Minimiser",
+          "text": "Set the gradient to zero: 2x + y = 3 and x + 2y = 0. Then x = −2y, so −4y + y = 3, y = −1, x = 2. **Minimiser (2, −1), f = −3.**"
+        },
+        {
+          "label": "(d) Hessian and eigenvalues",
+          "text": "fxx = 2, fxy = 1, fyy = 2, so H = [[2, 1], [1, 2]]. det(H − λI) = (2 − λ)² − 1 = 0, so λ = 1 or 3. Check: sum 4 = trace, product 3 = determinant."
+        },
+        {
+          "label": "(d) Stable step",
+          "text": "**0 < η < 2/λmax = 2/3.** So η = 0.1 is fine and η = 1 is too big, which is why it overshot."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Dropping the −3 in ∂f/∂x; judging a step only by how far it moved."
+        }
+      ],
+      "answer": "(0.3, 0) and (3, 0); f = 0, −0.81, 0; minimiser (2, −1), stable for η < 2/3.",
+      "marks": 2,
+      "priority": "must",
+      "priorityWhy": "Sourabh sir's one-step GD with two learning rates",
+      "topic": "GD & optimisers",
+      "subtopic": "Lecture 9"
+    },
+    {
+      "title": "P27 · Recover the learning rate from one step",
+      "tags": [
+        "Topic 5: Gradient descent, line search and optimisers",
+        "Lecture 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Gradient descent on f(x, y) = x² + 2y² starts at (2, 1) and after one step is at (1.2, 0.2).\n\n(a) Find ∇f and its value at (2, 1).\n(b) Find the learning rate η that was used.\n(c) Do one more step with the same η and give f at all three points.\n(d) Using the Hessian, find the range of η for which GD converges on this f.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 27)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The GD update read backwards, and the step-size limit 2/λ_{max}."
+        },
+        {
+          "label": "Plan",
+          "text": "Write the update w_{t+1} = w_{t} − η∇f(w_{t}) coordinate by coordinate and solve for η. For (d): the Hessian of a quadratic is constant; its largest eigenvalue sets the limit 0 < η < 2/λ_{max}."
+        },
+        {
+          "label": "STEP 1 · (a) Gradient",
+          "text": "∇f = [[2x], [4y]] ⇒ ∇f(2, 1) = **[[4], [4]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Learning rate",
+          "text": "x: 2 − η·4 = 1.2 ⇒ 4η = 0.8 ⇒ **η = 0.2**\n*Check with y:* 1 − 0.2·4 = 0.2 ✓"
+        },
+        {
+          "label": "STEP 3 · (c) One more step",
+          "text": "At (1.2, 0.2): ∇f = (2.4, 0.8).\nw₂ = (1.2 − 0.2·2.4, 0.2 − 0.2·0.8) = **(0.72, 0.04)**\n\n| point | ∇f | f = x² + 2y² |\n| (2, 1) | (4, 4) | 4 + 2 = **6** |\n| (1.2, 0.2) | (2.4, 0.8) | 1.44 + 0.08 = **1.52** |\n| (0.72, 0.04) | (1.44, 0.16) | 0.5184 + 0.0032 = **0.5216** |"
+        },
+        {
+          "label": "STEP 4 · (d) Convergence range",
+          "text": "H = [[2, 0], [0, 4]] (constant), eigenvalues 2 and 4, λ_{max} = 4.\nConverges for **0 < η < 2/4 = 0.5**.\n\n(At η = 0.5 the y-update is y − 0.5·4y = −y: it flips sign forever and never shrinks.)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using λ_{min} for the stability limit (it must be the largest eigenvalue).\n• Taking the gradient at the new point instead of the old one in the update."
+        }
+      ],
+      "answer": "∇f(2, 1) = (4, 4); η = 0.2; next point (0.72, 0.04); f = 6, 1.52, 0.5216; converges for 0 < η < 0.5.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir expects one simple GD question",
+      "topic": "GD & optimisers",
+      "subtopic": "Lecture 9"
+    },
+    {
+      "title": "P28 · Exact line search on a quadratic",
+      "tags": [
+        "Topic 5: Gradient descent, line search and optimisers",
+        "Lecture 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise f(x, y) = x² + 3y² by steepest descent with exact line search, starting at w₀ = (3, 1).\n\n(a) Find the search direction d = −∇f(w₀).\n(b) Write h(α) = f(w₀ + αd) and find the optimal α*.\n(c) Find w₁ and f(w₁).\n(d) Verify that ∇f(w₁) ⊥ d.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 28)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Turning a 2-D problem into a 1-D problem along a ray and minimising it exactly."
+        },
+        {
+          "label": "Plan",
+          "text": "Write each coordinate of w₀ + αd as a function of α, substitute into f, differentiate once, set h′(α) = 0."
+        },
+        {
+          "label": "STEP 1 · (a) Direction",
+          "text": "∇f = (2x, 6y) ⇒ ∇f(3, 1) = (6, 6) ⇒ **d = (−6, −6)**"
+        },
+        {
+          "label": "STEP 2 · (b) Line function",
+          "text": "w₀ + αd = (3 − 6α, 1 − 6α)\nh(α) = (3 − 6α)² + 3(1 − 6α)²\nh′(α) = 2(3 − 6α)(−6) + 3·2(1 − 6α)(−6) = −12(3 − 6α) − 36(1 − 6α) = −36 + 72α − 36 + 216α = 288α − 72\nh′ = 0 ⇒ **α* = 72/288 = 0.25** (h″ = 288 > 0, so a minimum)"
+        },
+        {
+          "label": "STEP 3 · (c) New point",
+          "text": "w₁ = (3 − 6·0.25, 1 − 6·0.25) = **(1.5, −0.5)**\nf(w₁) = 2.25 + 3(0.25) = **3** (down from f(w₀) = 9 + 3 = 12)"
+        },
+        {
+          "label": "STEP 4 · (d) Orthogonality",
+          "text": "∇f(w₁) = (2·1.5, 6·(−0.5)) = (3, −3)\n(3, −3)·(−6, −6) = −18 + 18 = **0** ✓\nWith exact line search each new gradient is ⊥ to the previous direction (the zig-zag)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the chain-rule factor −6 inside h′.\n• Using ∇f instead of −∇f as the direction."
+        }
+      ],
+      "answer": "d = (−6, −6); α* = 0.25; w₁ = (1.5, −0.5), f = 3; ∇f(w₁)·d = 0.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; line search came in Mar 2026 (7 marks)",
+      "topic": "GD & optimisers",
+      "subtopic": "Lecture 9"
+    },
+    {
+      "title": "P29 · Binary-search line search",
+      "tags": [
+        "Topic 5: Gradient descent, line search and optimisers",
+        "Lecture 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let f(x, y) = x⁴ + 2y², current point (1, 1), direction d = −∇f(1, 1), and φ(α) = f((1, 1) + αd).\n\n(a) Find d and show that φ(α) = s⁴ + 2s² with s = 1 − 4α; find φ′(α).\n(b) Run three iterations of binary search for the minimiser of φ on [0, 0.6] using the sign of φ′ at the midpoint.\n(c) Find the exact minimiser α* and check that it lies in the final interval.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 29)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Bisection on the derivative of the line-search function."
+        },
+        {
+          "label": "Plan",
+          "text": "Binary search: m = (a + b)/2. If φ′(m) > 0 the function is increasing at m, so the minimum is to the left: keep [a, m]. If φ′(m) < 0 keep [m, b]. Tabulate."
+        },
+        {
+          "label": "STEP 1 · (a) Direction and φ",
+          "text": "∇f = (4x³, 4y) ⇒ ∇f(1, 1) = (4, 4) ⇒ **d = (−4, −4)**\nPoint on the ray: (1 − 4α, 1 − 4α) = (s, s) with s = 1 − 4α\nφ(α) = s⁴ + 2s² ✓\nφ′(α) = (4s³ + 4s)·(ds/dα) = (4s³ + 4s)(−4) = **−16s(s² + 1)**"
+        },
+        {
+          "label": "STEP 2 · (b) Three iterations",
+          "text": "| iter | interval | mid m | s = 1 − 4m | φ′(m) | keep |\n| 1 | [0, 0.6] | 0.3 | −0.2 | +3.328 | [0, 0.3] |\n| 2 | [0, 0.3] | 0.15 | 0.4 | −7.424 | [0.15, 0.3] |\n| 3 | [0.15, 0.3] | 0.225 | 0.1 | −1.616 | **[0.225, 0.3]** |\n\nExample: m = 0.3 ⇒ s = −0.2 ⇒ φ′ = −16(−0.2)(0.04 + 1) = 3.328 > 0 ⇒ minimum to the left."
+        },
+        {
+          "label": "STEP 3 · (c) Exact minimiser",
+          "text": "φ′ = 0 ⇔ s(s² + 1) = 0 ⇔ s = 0 (s² + 1 > 0 always) ⇔ **α* = 0.25**\n0.25 ∈ [0.225, 0.3] ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Dropping the inner factor −4 from the chain rule: the sign of φ′ flips and you keep the wrong half.\n• Keeping the wrong half of the interval."
+        }
+      ],
+      "answer": "d = (−4, −4); φ′ = −16s(s² + 1); intervals [0, 0.3] → [0.15, 0.3] → [0.225, 0.3]; α* = 0.25.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; Mar 2026 Q3 was exactly this (7 marks)",
+      "topic": "GD & optimisers",
+      "subtopic": "Lecture 9"
+    },
+    {
+      "title": "P30 · Regression by GD with an inverse-decay schedule",
+      "tags": [
+        "Topic 5: Gradient descent, line search and optimisers",
+        "Lecture 9"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Fit ŷ = w₀ + w₁x to the points (1, 2) and (2, 3) with J = ½ Σ(ŷᵢ − yᵢ)², starting from w₀ = w₁ = 0. The learning rate is η_{t} = 0.1/(1 + 0.5t) for iteration t = 1, 2, …\n\n(a) Write ∇J in terms of w₀, w₁.\n(b) Perform two iterations and report (w₀, w₁) after each.\n(c) Find η₁₀ and the percentage drop from η₁.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 30)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Gradient of a squared-error loss and a decaying learning rate inside the update (same type as Feb 2026 Q4)."
+        },
+        {
+          "label": "Plan",
+          "text": "Residuals rᵢ = ŷᵢ − yᵢ at the current weights; ∂J/∂w₀ = Σrᵢ, ∂J/∂w₁ = Σxᵢrᵢ; use the η_{t} of **that** iteration (the schedule starts at t = 1)."
+        },
+        {
+          "label": "STEP 1 · (a) Gradient",
+          "text": "r₁ = w₀ + w₁ − 2, r₂ = w₀ + 2w₁ − 3\n∂J/∂w₀ = r₁ + r₂ = **2w₀ + 3w₁ − 5**\n∂J/∂w₁ = 1·r₁ + 2·r₂ = **3w₀ + 5w₁ − 8**"
+        },
+        {
+          "label": "STEP 2 · (b) Iteration 1",
+          "text": "η₁ = 0.1/1.5 = 0.0667\n∇J(0, 0) = (−5, −8)\nw = (0, 0) − 0.0667(−5, −8) = **(0.3333, 0.5333)**"
+        },
+        {
+          "label": "STEP 3 · (b) Iteration 2",
+          "text": "η₂ = 0.1/2 = 0.05\n∇J = (2(0.3333) + 3(0.5333) − 5, 3(0.3333) + 5(0.5333) − 8) = (−2.7333, −4.3333)\nw = (0.3333 + 0.05·2.7333, 0.5333 + 0.05·4.3333) = **(0.47, 0.75)**\n\n| t | η_{t} | w before | ∇J | w after |\n| 1 | 0.0667 | (0, 0) | (−5, −8) | (0.3333, 0.5333) |\n| 2 | 0.05 | (0.3333, 0.5333) | (−2.7333, −4.3333) | (0.47, 0.75) |"
+        },
+        {
+          "label": "STEP 4 · (c) Decay",
+          "text": "η₁₀ = 0.1/(1 + 5) = **0.0167**\nDrop from η₁: (1 − 0.0167/0.0667) × 100 = **75%**"
+        },
+        {
+          "label": "Optional check · exact minimiser",
+          "text": "∇J = 0 ⇒ 2w₀ + 3w₁ = 5, 3w₀ + 5w₁ = 8 ⇒ (w₀, w₁) = (1, 1): the line y = 1 + x passes through both points. GD is moving towards it."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using η₀ = 0.1 in the first iteration (the schedule starts at t = 1).\n• Re-using the old gradient in iteration 2."
+        }
+      ],
+      "answer": "∇J = (2w₀ + 3w₁ − 5, 3w₀ + 5w₁ − 8); (0.3333, 0.5333) then (0.47, 0.75); η₁₀ = 0.0167, a 75% drop.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as Feb 2026 Q4 (8 marks)",
+      "topic": "GD & optimisers",
+      "subtopic": "Lecture 9"
+    },
+    {
+      "title": "P31 · Momentum versus plain gradient descent",
+      "tags": [
+        "Topic 5: Gradient descent, line search and optimisers",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise\nJ(w₁, w₂) = (w₁ − 1)² + 2(w₂ + 1)²\nfrom w₀ = (0, 0) with η = 0.1.\n\n(a) Run two iterations of momentum with β = 0.9 and v₀ = 0, using vₜ₊₁ = βvₜ − η∇J, wₜ₊₁ = wₜ + vₜ₊₁.\n(b) Run two iterations of plain GD with the same η.\n(c) Compare J after two iterations of each method.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 31)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The momentum recursion and its effect over two steps, compared with plain GD."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Gradient formula. 2. Momentum table: gradient → velocity → weights (iteration 1 equals plain GD). 3. Plain GD two steps. 4. J after each method."
+        },
+        {
+          "label": "Notation",
+          "text": "Sourabh sir's symbols (η, β, v) are the same as the board's. vₜ₊₁ = βvₜ − η∇J(wₜ), wₜ₊₁ = wₜ + vₜ₊₁, v₀ = 0."
+        },
+        {
+          "label": "STEP 1 · Gradient",
+          "text": "∂/∂w₁ (w₁ − 1)² = 2(w₁ − 1); ∂/∂w₂ 2(w₂ + 1)² = 2 × 2(w₂ + 1) = 4(w₂ + 1).\n∇J = (2(w₁ − 1), 4(w₂ + 1)). Minimum at (1, −1)."
+        },
+        {
+          "label": "STEP 2 · Start",
+          "text": "w₀ = (0, 0), v₀ = (0, 0), J(w₀) = (0 − 1)² + 2(0 + 1)² = 1 + 2 = 3."
+        },
+        {
+          "label": "STEP 3 · (a) Iteration 1: gradient",
+          "text": "∇J(0, 0) = (2(0 − 1), 4(0 + 1)) = **(−2, 4)**."
+        },
+        {
+          "label": "STEP 4 · (a) Iteration 1: velocity",
+          "text": "v₁ = 0.9 × (0, 0) − 0.1 × (−2, 4) = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
+        },
+        {
+          "label": "STEP 5 · (a) Iteration 1: weights",
+          "text": "w₁ = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
+        },
+        {
+          "label": "STEP 6 · (a) Iteration 2: gradient",
+          "text": "∇J(0.2, −0.4) = (2(0.2 − 1), 4(−0.4 + 1)) = (2 × (−0.8), 4 × 0.6) = **(−1.6, 2.4)**."
+        },
+        {
+          "label": "STEP 7 · (a) Iteration 2: velocity",
+          "text": "v₂ = 0.9 × (0.2, −0.4) − 0.1 × (−1.6, 2.4)\n= (0.18, −0.36) + (0.16, −0.24)\n= **(0.34, −0.6)**."
+        },
+        {
+          "label": "STEP 8 · (a) Iteration 2: weights",
+          "text": "w₂ = (0.2, −0.4) + (0.34, −0.6) = (0.2 + 0.34, −0.4 − 0.6) = **(0.54, −1.0)**."
+        },
+        {
+          "label": "STEP 9 · (b) Plain GD 1",
+          "text": "w₁ = (0, 0) − 0.1 × (−2, 4) = (0.2, −0.4)."
+        },
+        {
+          "label": "STEP 10 · (b) Plain GD 2",
+          "text": "∇J(0.2, −0.4) = (−1.6, 2.4) ⇒ w₂ = (0.2, −0.4) − 0.1 × (−1.6, 2.4) = (0.2 + 0.16, −0.4 − 0.24) = **(0.36, −0.64)**."
+        },
+        {
+          "label": "STEP 11 · (c) J after momentum",
+          "text": "J(0.54, −1) = (0.54 − 1)² + 2(−1 + 1)² = (−0.46)² + 0 = **0.2116**."
+        },
+        {
+          "label": "STEP 12 · (c) J after plain GD",
+          "text": "J(0.36, −0.64) = (0.36 − 1)² + 2(−0.64 + 1)² = (−0.64)² + 2(0.36)² = 0.4096 + 2 × 0.1296 = 0.4096 + 0.2592 = **0.6688**."
+        },
+        {
+          "label": "STEP 13 · (c) Compare",
+          "text": "Both start at J = 3. Momentum ends at 0.2116, plain GD at 0.6688: momentum is lower because step 2 added 0.9 × the first step. (w₂ = −1 is exactly the minimum in the second coordinate.)"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) (0.54, −1). (b) (0.36, −0.64). (c) 0.2116 vs 0.6688."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing v = βv + η∇J and then subtracting it again (the gradient is subtracted once).\n• Forgetting βv₁ in iteration 2."
+        }
+      ],
+      "answer": "Momentum (0.54, −1), J = 0.2116; plain GD (0.36, −0.64), J = 0.6688.",
+      "marks": 7,
+      "priority": "optional",
+      "topic": "GD & optimisers",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P32 · Two RMSProp updates on a mean-squared-error loss",
+      "tags": [
+        "Topic 5: Gradient descent, line search and optimisers",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Fit ŷ = wx (no bias) to the data (1, 2) and (2, 5) with the mean squared error\nL(w) = (1/n) Σ(wxᵢ − yᵢ)²\n\n(a) Write L(w) and dL/dw for this data.\n(b) Do two RMSProp updates from w₀ = 0, A₀ = 0 with ρ = 0.9, η = 0.1, ε = 10⁻⁸.\n(c) Find the exact minimiser and say how far w₂ still is from it.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 32)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "RMSProp's running average of squared gradients and its normalised step."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Write L(w) and get dL/dw as a straight line in w. 2. For each step, in this order: g → g² → A → √A → new w. 3. Find the exact minimiser and the gap left."
+        },
+        {
+          "label": "Notation",
+          "text": "Sourabh sir's symbols are kept: **g** = dL/dw (∇L on the lecture boards), A = running average of g², η = step size. RMSProp (`Lecture_11.pdf` s. 15): A ← ρA + (1 − ρ)g², w ← w − ηg/√A. ε ≈ 10⁻⁸ is ignored."
+        },
+        {
+          "label": "STEP 1.1 · (a) Read the data",
+          "text": "Each data point is a pair (x, y):\n• point 1: x₁ = 1, y₁ = 2\n• point 2: x₂ = 2, y₂ = 5\nThere are **n = 2** points.\nThe model is ŷ = wx: one weight w, no bias."
+        },
+        {
+          "label": "STEP 1.2 · (a) Prediction at each point",
+          "text": "Put each x into ŷ = wx:\n• point 1: ŷ₁ = w × 1 = **w**\n• point 2: ŷ₂ = w × 2 = **2w**"
+        },
+        {
+          "label": "STEP 1.3 · (a) Residual = prediction − actual",
+          "text": "A residual is how far the prediction is from the true y: rᵢ = ŷᵢ − yᵢ = wxᵢ − yᵢ.\n• point 1: r₁ = w − 2\n• point 2: r₂ = 2w − 5\n(Check at w = 2: r₁ = 0, so point 1 is fitted exactly, and r₂ = −1.)"
+        },
+        {
+          "label": "STEP 1.4 · (a) Square each residual",
+          "text": "Squaring removes the sign, so being too high and too low both count as error:\n• r₁² = (w − 2)²\n• r₂² = (2w − 5)²"
+        },
+        {
+          "label": "STEP 1.5 · (a) Average them: L(w)",
+          "text": "Mean squared error = (1/n) × sum of the squares, with n = 2:\nL(w) = (1/2)[(w − 2)² + (2w − 5)²]\nSo the ½ in front is **1/n with n = 2**, not a convenience factor.\n*Optional check:* at w = 0: L = ½[4 + 25] = **14.5**."
+        },
+        {
+          "label": "STEP 1.6 · (a) Optional: expand",
+          "text": "(w − 2)² = w² − 4w + 4\n(2w − 5)² = 4w² − 20w + 25\nSum = 5w² − 24w + 29\nL(w) = **½(5w² − 24w + 29) = 2.5w² − 12w + 14.5**\nThis is a bowl in w, and differentiating it gives the same dL/dw as STEP 2: 5w − 12."
+        },
+        {
+          "label": "STEP 2 · (a) dL/dw",
+          "text": "dL/dw = ½[2(w − 2) × 1 + 2(2w − 5) × 2] = (w − 2) + 2(2w − 5) = w − 2 + 4w − 10 = **5w − 12**."
+        },
+        {
+          "label": "STEP 3 · (b) Step 1: gradient",
+          "text": "w₀ = 0 ⇒ g = 5 × 0 − 12 = −12; g² = 144."
+        },
+        {
+          "label": "STEP 4 · (b) Step 1: A",
+          "text": "A₁ = ρA₀ + (1 − ρ)g² = 0.9 × 0 + 0.1 × 144 = **14.4**; √A₁ = 3.7947."
+        },
+        {
+          "label": "STEP 5 · (b) Step 1: w",
+          "text": "w₁ = 0 − 0.1 × (−12)/3.7947 = 1.2/3.7947 = **0.3162**.\n(Step 1 always moves by η/√(1 − ρ) = 0.1/√0.1 = 0.3162, whatever the size of g.)"
+        },
+        {
+          "label": "STEP 6 · (b) Step 2: gradient",
+          "text": "g = 5 × 0.3162 − 12 = 1.5811 − 12 = −10.4189; g² = 108.5535."
+        },
+        {
+          "label": "STEP 7 · (b) Step 2: A",
+          "text": "A₂ = 0.9 × 14.4 + 0.1 × 108.5535 = 12.96 + 10.8554 = **23.8154**; √A₂ = 4.8801."
+        },
+        {
+          "label": "STEP 8 · (b) Step 2: w",
+          "text": "w₂ = 0.3162 − 0.1 × (−10.4189)/4.8801 = 0.3162 + 1.04189/4.8801 = 0.3162 + 0.2135 = **0.5297**."
+        },
+        {
+          "label": "STEP 9 · (c) Minimiser",
+          "text": "dL/dw = 0 ⇒ 5w = 12 ⇒ w* = 2.4. Gap after two steps: 2.4 − 0.5297 = **1.8703**."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) dL/dw = 5w − 12. (b) w₁ = 0.3162, w₂ = 0.5297. (c) w* = 2.4, gap 1.8703."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the (1 − ρ) factor on g².\n• Dividing by A instead of √A."
+        }
+      ],
+      "answer": "w₁ = 0.3162, w₂ = 0.5297; w* = 2.4.",
+      "marks": 4,
+      "priority": "must",
+      "priorityWhy": "The RMSProp problem to do",
+      "topic": "GD & optimisers",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P33 · AdaGrad on a badly scaled bowl",
+      "tags": [
+        "Topic 5: Gradient descent, line search and optimisers",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise\nf(w₁, w₂) = w₁² + 10w₂²\nfrom (1, 1).\n\n(a) Show that plain GD with η = 0.5 diverges in w₂.\n(b) Do two AdaGrad steps with η = 0.5, G₀ = 0, ignoring ε.\n(c) Give f after the two AdaGrad steps.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 33)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Why one step size η cannot suit a bowl that is gentle one way and steep the other, and how AdaGrad fixes it by giving **each weight its own step size**."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Find the slope for each weight.\n2. (a) Write one plain-GD step as \"w × (magic number r)\" and show |r| > 1 for w₂.\n3. (b) AdaGrad, one weight at a time: g → g² → add to G → √G → new w. Do it twice.\n4. (c) Put the final point into f."
+        },
+        {
+          "label": "Notation",
+          "text": "Sourabh sir's symbols are kept: **g** = slope (gradient), **G** = running total of g² (A on the slides and lecture boards), **η** = step size. AdaGrad (`Lecture_11.pdf` s. 13): Gᵢ ← Gᵢ + gᵢ², then wᵢ ← wᵢ − η·gᵢ/√Gᵢ, done **separately for each weight**.\n**Careful with the small numbers:** here w₁ and w₂ are the **two weights** (the two coordinates of the point), not step numbers. The step number is written as \"old\" and \"new\" (or w⁽⁰⁾, w⁽¹⁾, … for the whole point)."
+        },
+        {
+          "label": "Big idea first",
+          "text": "f = w₁² + 10w₂² is a bowl that is **gentle along w₁** and **10 times steeper along w₂**. The bottom is at (0, 0), where f = 0. At the start (1, 1), f = 1 + 10 = 11.\nA step size that is fine for the gentle direction is far too big for the steep one: that is what \"badly scaled\" means."
+        },
+        {
+          "label": "STEP 1 · Slope for each weight",
+          "text": "Differentiate one weight at a time (treat the other as a constant):\n∂f/∂w₁ = 2w₁   (from w₁²: bring the 2 down)\n∂f/∂w₂ = 2 × 10w₂ = 20w₂   (from 10w₂²)\nSo **g = (2w₁, 20w₂)**.\nThe numbers in front, **2 and 20**, are the steepness (curvature λ) in each direction."
+        },
+        {
+          "label": "STEP 2 · (a) One plain-GD step on w₁",
+          "text": "GD rule (one weight at a time): new value = old value − η × slope at the old value.\nw₁(new) = w₁(old) − η × 2w₁(old)\n= w₁(old) − 0.5 × 2w₁(old)\n= w₁(old) − w₁(old)\n= **0**\nThe magic number is r₁ = 1 − 0.5 × 2 = 0: w₁ lands on the bottom in one step. ✓"
+        },
+        {
+          "label": "STEP 3 · (a) One plain-GD step on w₂",
+          "text": "w₂(new) = w₂(old) − η × 20w₂(old)\n= w₂(old) − 0.5 × 20w₂(old)\n= w₂(old) − 10w₂(old)\n= **−9 × w₂(old)**\nEvery step multiplies w₂ by **r₂ = −9**."
+        },
+        {
+          "label": "STEP 4 · (a) Why that means divergence",
+          "text": "Follow w₂ from 1:\n1 → −9 → 81 → −729 → …\nThe size grows 9 times every step, and the sign flips. It never reaches 0, so plain GD **diverges** in w₂.\n**Rule:** multiplying by r again and again shrinks only if −1 < r < 1. Here r = −9."
+        },
+        {
+          "label": "STEP 5 · (a) Which η would have been safe?",
+          "text": "For w₂: r = 1 − 20η must satisfy −1 < 1 − 20η.\n⇒ 20η < 2\n⇒ **η < 2/20 = 0.1**\n(2 comes from the −1 edge: 1 − (−1) = 2; 20 is the steepness.)\nη = 0.5 is 5 times too big for w₂, but perfect for w₁ (safe up to 2/2 = 1). One η cannot suit both."
+        },
+        {
+          "label": "STEP 6 · (b) How AdaGrad helps (picture)",
+          "text": "Give each weight its **own odometer G** that adds up the squares of every slope that weight has felt. Before stepping, divide that weight's step by √G.\n• A weight with big slopes (w₂) gets a big G, so its step is shrunk.\n• A weight with small slopes (w₁) keeps a small G, so its step stays large.\nSteep and gentle even out on their own."
+        },
+        {
+          "label": "STEP 7 · (b) AdaGrad step 1: slopes",
+          "text": "At (1, 1):\ng₁ = 2 × 1 = **2**\ng₂ = 20 × 1 = **20**\nSquares: g₁² = 4, g₂² = 400"
+        },
+        {
+          "label": "STEP 8 · (b) AdaGrad step 1: odometers G",
+          "text": "G starts at 0 for each weight.\nG₁ = 0 + 4 = **4**,  √G₁ = **2**\nG₂ = 0 + 400 = **400**,  √G₂ = **20**"
+        },
+        {
+          "label": "STEP 9 · (b) AdaGrad step 1: move",
+          "text": "w₁ ← 1 − 0.5 × 2/2 = 1 − 0.5 × 1 = **0.5**\nw₂ ← 1 − 0.5 × 20/20 = 1 − 0.5 × 1 = **0.5**\nNew point **(0.5, 0.5)**.\nBoth moved by exactly η = 0.5: on the first step g/√G = g/|g| = ±1, so **only the sign of the slope matters**. The steep w₂ no longer takes a giant leap."
+        },
+        {
+          "label": "STEP 10 · (b) AdaGrad step 2: slopes",
+          "text": "At (0.5, 0.5):\ng₁ = 2 × 0.5 = **1**\ng₂ = 20 × 0.5 = **10**\nSquares: 1 and 100"
+        },
+        {
+          "label": "STEP 11 · (b) AdaGrad step 2: odometers G",
+          "text": "G **keeps adding**; it never resets:\nG₁ = 4 + 1 = **5**,  √5 = **2.2361**\nG₂ = 400 + 100 = **500**,  √500 = **22.3607**"
+        },
+        {
+          "label": "STEP 12 · (b) AdaGrad step 2: move",
+          "text": "w₁ ← 0.5 − 0.5 × 1/2.2361\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nw₂ ← 0.5 − 0.5 × 10/22.3607\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nNew point **(0.2764, 0.2764)**. The step shrank from 0.5 to 0.2236 because G only grows."
+        },
+        {
+          "label": "STEP 13 · (b) Table",
+          "text": "Step 1: g = (2, 20), G = (4, 400), √G = (2, 20), w = (0.5, 0.5)\nStep 2: g = (1, 10), G = (5, 500), √G = (2.2361, 22.3607), w = (0.2764, 0.2764)"
+        },
+        {
+          "label": "STEP 14 · (c) f after two steps",
+          "text": "f = w₁² + 10w₂²\n= 0.2764² + 10 × 0.2764²\n= 11 × 0.2764²\n= 11 × 0.07640\n= **0.8403**\nIt started at 11, so f fell to under a tenth, while plain GD with the same η blew up."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) w₂ → −9w₂ every step (1, −9, 81, …), so plain GD diverges; safe only for η < 0.1. (b) (0.5, 0.5), then (0.2764, 0.2764). (c) f = 0.8403 (from 11)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using one shared G for both weights: each weight has its own.\n• Resetting G each step: it keeps adding (G₂ = 4 + 1 = 5, not 1).\n• Dividing by G instead of √G.\n• Saying \"diverges\" without showing the multiplier −9 (or the growing values 1, −9, 81)."
+        }
+      ],
+      "answer": "Plain GD multiplies w₂ by −9 each step (diverges; needs η < 0.1). AdaGrad: (0.5, 0.5) → (0.2764, 0.2764), f = 0.8403.",
+      "marks": 4,
+      "priority": "must",
+      "priorityWhy": "The AdaGrad problem to do",
+      "topic": "GD & optimisers",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P34 · Two Adam steps",
+      "tags": [
+        "Topic 5: Gradient descent, line search and optimisers",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise\nf(w₁, w₂) = w₁² + 4w₂²\nfrom (1, 1) with Adam: η = 0.1, β₁ = 0.9, β₂ = 0.999, ε ≈ 0, m₀ = v₀ = 0.\n\n(a) Find ∇f.\n(b) Perform two Adam updates, showing m, v, the bias-corrected m̂, v̂ and w.\n(c) Explain numerically why both coordinates moved by the same amount in step 1.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 34)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The Adam recursion with bias correction."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Gradient. 2. Precompute 1 − β₁ᵗ and 1 − β₂ᵗ for t = 1, 2. 3. Each step, per coordinate: m → v → m̂ → v̂ → √v̂ → m̂/√v̂ → step. Keep six decimals for v."
+        },
+        {
+          "label": "Notation",
+          "text": "Sourabh sir's symbols are kept: **m, v, β₁, β₂** (F, A, ρ_{f}, ρ on the slides and boards), **g** = gradient. m ← β₁m + (1 − β₁)g; v ← β₂v + (1 − β₂)g²; m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ); w ← w − ηm̂/√v̂ (`Lecture_11.pdf` s. 16–17)."
+        },
+        {
+          "label": "STEP 1 · Gradient",
+          "text": "f = w₁² + 4w₂² ⇒ g = (2w₁, 8w₂)."
+        },
+        {
+          "label": "STEP 2 · Corrections",
+          "text": "t = 1: 1 − 0.9 = 0.1 and 1 − 0.999 = 0.001. t = 2: 1 − 0.81 = 0.19 and 1 − 0.998001 = 0.001999."
+        },
+        {
+          "label": "STEP 3 · Step 1: g, m, v",
+          "text": "g(1, 1) = (2, 8).\nm = 0.9 × 0 + 0.1 × (2, 8) = (0.2, 0.8).\nv = 0.999 × 0 + 0.001 × (4, 64) = (0.004, 0.064)."
+        },
+        {
+          "label": "STEP 4 · Step 1: corrected",
+          "text": "m̂ = (0.2, 0.8)/0.1 = (2, 8); v̂ = (0.004, 0.064)/0.001 = (4, 64); √v̂ = (2, 8)."
+        },
+        {
+          "label": "STEP 5 · Step 1: w",
+          "text": "m̂/√v̂ = (2/2, 8/8) = (1, 1) ⇒ w = (1, 1) − 0.1 × (1, 1) = **(0.9, 0.9)**."
+        },
+        {
+          "label": "STEP 6 · Step 2: g, m, v",
+          "text": "g(0.9, 0.9) = (1.8, 7.2); g² = (3.24, 51.84).\nm = 0.9 × (0.2, 0.8) + 0.1 × (1.8, 7.2) = (0.18 + 0.18, 0.72 + 0.72) = (0.36, 1.44).\nv = 0.999 × (0.004, 0.064) + 0.001 × (3.24, 51.84) = (0.003996 + 0.00324, 0.063936 + 0.05184) = (0.007236, 0.115776)."
+        },
+        {
+          "label": "STEP 7 · Step 2: corrected",
+          "text": "m̂ = (0.36, 1.44)/0.19 = (1.8947, 7.5789); v̂ = (0.007236, 0.115776)/0.001999 = (3.6198, 57.917); √v̂ = (1.9026, 7.6103)."
+        },
+        {
+          "label": "STEP 8 · Step 2: w",
+          "text": "m̂/√v̂ = (1.8947/1.9026, 7.5789/7.6103) = (0.9959, 0.9959) ⇒ step 0.1 × 0.9959 = 0.0996 ⇒ w = **(0.8004, 0.8004)**."
+        },
+        {
+          "label": "STEP 9 · Why equal steps",
+          "text": "In step 1, m̂ = g and v̂ = g², so m̂/√v̂ = g/|g| = 1 for both coordinates: each moves by exactly η, even though their gradients differ by 4×."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(1, 1) → (0.9, 0.9) → (0.8004, 0.8004)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Skipping bias correction (step 1 would be 10× too small).\n• Using β₁ in the v update.\n• Rounding v early: it is tiny because 1 − β₂ = 0.001."
+        }
+      ],
+      "answer": "(1, 1) → (0.9, 0.9) → (0.8004, 0.8004).",
+      "marks": 5,
+      "priority": "must",
+      "priorityWhy": "The Adam problem to do",
+      "topic": "GD & optimisers",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P35 · Equality constraint and the meaning of λ",
+      "tags": [
+        "Topic 6: Constrained optimisation: Lagrange, KKT and duality",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise\nf(x, y) = x² + 2y²  subject to  x + y = c\n\n(a) Write the Lagrangian L(x, y, λ) = f − λ(x + y − c).\n(b) For c = 3 find x*, y*, λ* and f*.\n(c) Find f* as a function of c and show df*/dc = λ*.\n(d) Estimate f* for c = 3.1 using λ* and compare with the exact value.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 35)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Lagrange conditions for one equality constraint, and what the multiplier means."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Lagrangian. 2. Each partial derivative = 0 gives x, y in terms of λ. 3. Use the constraint. 4. f* as a function of c, then df*/dc."
+        },
+        {
+          "label": "Notation",
+          "text": "Sourabh sir's symbol is kept: **λ** is the multiplier of the equality constraint (μ on the lecture boards)."
+        },
+        {
+          "label": "STEP 1 · (a) Lagrangian",
+          "text": "L = x² + 2y² − λ(x + y − c)."
+        },
+        {
+          "label": "STEP 2 · Stationarity",
+          "text": "∂L/∂x = 2x − λ = 0 ⇒ x = λ/2; ∂L/∂y = 4y − λ = 0 ⇒ y = λ/4. So x = 2y."
+        },
+        {
+          "label": "STEP 3 · (b) Use the constraint (c = 3)",
+          "text": "λ/2 + λ/4 = 3 ⇒ 3λ/4 = 3 ⇒ **λ = 4** ⇒ x = 2, y = 1, f* = 2² + 2 × 1² = 6."
+        },
+        {
+          "label": "STEP 4 · (c) General c",
+          "text": "3λ/4 = c ⇒ λ = 4c/3, x = 2c/3, y = c/3.\nf* = (2c/3)² + 2(c/3)² = 4c²/9 + 2c²/9 = 6c²/9 = **2c²/3**."
+        },
+        {
+          "label": "STEP 5 · (c) df*/dc",
+          "text": "df*/dc = 4c/3 = λ ✓ (at c = 3: 4)."
+        },
+        {
+          "label": "STEP 6 · (d) Estimate",
+          "text": "f*(3.1) ≈ f*(3) + λ × 0.1 = 6 + 0.4 = 6.4. Exact: 2 × 3.1²/3 = 2 × 9.61/3 = 6.4067. λ is the price of loosening the constraint."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(2, 1), λ = 4, f* = 6; f* = 2c²/3, df*/dc = λ; 6.4 vs 6.4067."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Solving 2x = 4y as y = 2x.\n• Not checking f* against the constraint."
+        }
+      ],
+      "answer": "(2, 1), λ = 4, f* = 6; df*/dc = λ*.",
+      "marks": 5,
+      "priority": "must",
+      "priorityWhy": "The equality-constraint problem to do",
+      "topic": "Lagrange · KKT · duality",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P36 · Solve a constrained problem through its dual",
+      "tags": [
+        "Topic 6: Constrained optimisation: Lagrange, KKT and duality",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise\nf(x, y) = ½(x² + y²)  subject to  x + 2y ≥ 5\n\n(a) Write the Lagrangian with λ ≥ 0.\n(b) Minimise L over (x, y) and find D(λ).\n(c) Maximise D(λ), recover (x*, y*) and check strong duality.\n(d) Is the constraint active? Interpret λ*.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 36)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The full route primal → Lagrangian → dual → back to the primal (the route the SVM uses)."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Constraint in g ≤ 0 form. 2. Minimise L over x, y. 3. Substitute to get D(λ). 4. Maximise D, recover x, y, check D* = f*."
+        },
+        {
+          "label": "Notation",
+          "text": "Sourabh sir's symbols are the board's: λ ≥ 0."
+        },
+        {
+          "label": "STEP 1 · (a) Lagrangian",
+          "text": "x + 2y ≥ 5 ⇒ g = 5 − x − 2y ≤ 0. L = ½(x² + y²) + λ(5 − x − 2y), λ ≥ 0."
+        },
+        {
+          "label": "STEP 2 · (b) Minimise over x, y",
+          "text": "∂L/∂x = x − λ = 0 ⇒ x = λ; ∂L/∂y = y − 2λ = 0 ⇒ y = 2λ."
+        },
+        {
+          "label": "STEP 3 · (b) D(λ)",
+          "text": "D = ½(λ² + 4λ²) + λ(5 − λ − 4λ) = 2.5λ² + 5λ − 5λ² = **5λ − 2.5λ²**."
+        },
+        {
+          "label": "STEP 4 · (c) Maximise D",
+          "text": "D′ = 5 − 5λ = 0 ⇒ λ* = 1 (≥ 0 ✓); D* = 5 − 2.5 = 2.5."
+        },
+        {
+          "label": "STEP 5 · (c) Back to the primal",
+          "text": "x = λ* = 1, y = 2λ* = 2; f = ½(1 + 4) = 2.5 = D* ✓ (strong duality)."
+        },
+        {
+          "label": "STEP 6 · (d) Active?",
+          "text": "1 + 2 × 2 = 5: the constraint holds with equality ⇒ active, matching λ* = 1 > 0. Raising the bound 5 by δ raises f* by about λ*δ = δ."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "D = 5λ − 2.5λ²; λ* = 1; (1, 2); p* = d* = 2.5; active."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• The wrong sign on the constraint term (gives a convex, unbounded \"dual\").\n• Maximising D without λ ≥ 0."
+        }
+      ],
+      "answer": "λ* = 1, (1, 2), p* = d* = 2.5.",
+      "marks": 6,
+      "priority": "must",
+      "priorityWhy": "The dual problem to do",
+      "topic": "Lagrange · KKT · duality",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P37 · Closest point in a half-plane: verify KKT",
+      "tags": [
+        "Topic 6: Constrained optimisation: Lagrange, KKT and duality",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A sensor must be placed in R = {(x, y) : x + y ≤ 2, x ≥ 0} as close as possible to the target (3, 2), i.e. minimise f = (x − 3)² + (y − 2)² over R.\n\n(a) Write the constraints as g₁ ≤ 0, g₂ ≤ 0 and the Lagrangian with λ₁, λ₂ ≥ 0.\n(b) Write the four KKT conditions.\n(c) Verify (x, y, λ₁, λ₂) = (1.5, 0.5, 3, 0) satisfies KKT, and give the minimum distance.\n(d) Show that (2, 0) cannot satisfy KKT.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 37)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Writing KKT for inequality constraints and checking a claimed answer, including rejecting a wrong one."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Standard form (x ≥ 0 becomes −x ≤ 0).\n2. Gradients once; write the four conditions.\n3. At a candidate: which constraints are active? Inactive ⇒ λ = 0. Then stationarity."
+        },
+        {
+          "label": "Notation",
+          "text": "Saurabh sir's symbols are kept: **λ₁, λ₂** = inequality multipliers (≥ 0), the same letters as the lecture boards. KKT: (1) primal feasibility gᵢ ≤ 0 · (2) dual feasibility λᵢ ≥ 0 · (3) complementary slackness λᵢgᵢ = 0 · (4) stationarity ∇f + Σλᵢ∇gᵢ = 0."
+        },
+        {
+          "label": "STEP 1 · (a) Constraints and L",
+          "text": "g₁ = x + y − 2 ≤ 0\nx ≥ 0 ⇒ **g₂ = −x ≤ 0**\nL = (x − 3)² + (y − 2)² + λ₁(x + y − 2) + λ₂(−x)"
+        },
+        {
+          "label": "STEP 2 · (b) The four KKT conditions",
+          "text": "(1) g₁ ≤ 0, g₂ ≤ 0\n(2) λ₁ ≥ 0, λ₂ ≥ 0\n(3) λ₁g₁ = 0, λ₂g₂ = 0\n(4) x: 2(x − 3) + λ₁ − λ₂ = 0\n    y: 2(y − 2) + λ₁ = 0"
+        },
+        {
+          "label": "STEP 3 · (c) Feasibility at (1.5, 0.5)",
+          "text": "g₁ = 1.5 + 0.5 − 2 = 0 (active) ✓\ng₂ = −1.5 < 0 (inactive) ✓"
+        },
+        {
+          "label": "STEP 4 · (c) Multipliers and slackness",
+          "text": "λ₁ = 3 ≥ 0, λ₂ = 0 ≥ 0 ✓\nλ₁g₁ = 3 × 0 = 0 ✓; λ₂g₂ = 0 × (−1.5) = 0 ✓"
+        },
+        {
+          "label": "STEP 5 · (c) Stationarity",
+          "text": "x: 2(1.5 − 3) + 3 − 0 = −3 + 3 = 0 ✓\ny: 2(0.5 − 2) + 3 = −3 + 3 = 0 ✓\nAll four hold, and the problem is convex ⇒ **global minimum**."
+        },
+        {
+          "label": "STEP 6 · (c) Minimum distance",
+          "text": "f = (−1.5)² + (−1.5)² = 2.25 + 2.25 = 4.5\nDistance = √4.5 = **1.5√2 ≈ 2.1213**"
+        },
+        {
+          "label": "STEP 7 · (d) Why (2, 0) fails",
+          "text": "g₁ = 2 + 0 − 2 = 0 (active); g₂ = −2 < 0 (inactive) ⇒ λ₂ = 0\nStationarity x: 2(2 − 3) + λ₁ = 0 ⇒ λ₁ = 2\nStationarity y: 2(0 − 2) + λ₁ = 0 ⇒ λ₁ = 4\nλ₁ cannot be 2 and 4 at once ⇒ **not a KKT point**."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) g₁ = x + y − 2, g₂ = −x. (c) KKT holds; distance 1.5√2 ≈ 2.1213. (d) Needs λ₁ = 2 and λ₁ = 4: contradiction."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing x ≥ 0 as g₂ = x ≤ 0.\n• Giving an inactive constraint a non-zero multiplier.\n• Reporting f = 4.5 as the distance (distance = √4.5)."
+        }
+      ],
+      "answer": "KKT holds at (1.5, 0.5) with λ = (3, 0); distance 1.5√2 ≈ 2.1213; (2, 0) would need λ₁ = 2 and 4.",
+      "marks": 5,
+      "priority": "optional",
+      "topic": "Lagrange · KKT · duality",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P38 · KKT with two inequality constraints: case analysis",
+      "tags": [
+        "Topic 6: Constrained optimisation: Lagrange, KKT and duality",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Minimise f = (x − 2)² + (y − 1)² subject to g₁ = x + y − 2 ≤ 0 and g₂ = x − y ≤ 0.\n\n(a) Show the unconstrained minimiser is infeasible.\n(b) Examine the cases 'only g₁ active', 'only g₂ active' and 'both active'.\n(c) State the optimum, its multipliers and f*.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 38)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Systematic case analysis using complementary slackness."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Check the unconstrained minimum.\n2. Write stationarity once.\n3. Each case: active constraints = 0, other multipliers = 0; solve; reject if a multiplier is negative or an inactive constraint is broken."
+        },
+        {
+          "label": "Notation",
+          "text": "Saurabh sir's symbols are kept: **λ₁, λ₂** = inequality multipliers (≥ 0), the same letters as the lecture boards. KKT: (1) primal feasibility gᵢ ≤ 0 · (2) dual feasibility λᵢ ≥ 0 · (3) complementary slackness λᵢgᵢ = 0 · (4) stationarity ∇f + Σλᵢ∇gᵢ = 0."
+        },
+        {
+          "label": "STEP 1 · (a) Unconstrained minimum",
+          "text": "f is smallest at (2, 1).\ng₁ = 2 + 1 − 2 = 1 > 0 ✗; g₂ = 2 − 1 = 1 > 0 ✗ ⇒ **infeasible**, so at least one constraint must be active."
+        },
+        {
+          "label": "STEP 2 · Stationarity",
+          "text": "∇g₁ = (1, 1), ∇g₂ = (1, −1)\nx: 2(x − 2) + λ₁ + λ₂ = 0\ny: 2(y − 1) + λ₁ − λ₂ = 0"
+        },
+        {
+          "label": "STEP 3 · (b) Only g₁ active (λ₂ = 0)",
+          "text": "2(x − 2) + λ₁ = 0 and 2(y − 1) + λ₁ = 0 ⇒ x − 2 = y − 1 ⇒ y = x − 1\nx + y = 2 ⇒ 2x − 1 = 2 ⇒ x = 1.5, y = 0.5\nλ₁ = −2(1.5 − 2) = 1\nCheck g₂ = 1.5 − 0.5 = 1 > 0 ✗ ⇒ **reject**"
+        },
+        {
+          "label": "STEP 4 · (b) Only g₂ active (λ₁ = 0)",
+          "text": "2(x − 2) + λ₂ = 0 and 2(y − 1) − λ₂ = 0 ⇒ add: 2(x − 2) + 2(y − 1) = 0 ⇒ x + y = 3\nx = y ⇒ x = y = 1.5\nλ₂ = −2(1.5 − 2) = 1\nCheck g₁ = 3 − 2 = 1 > 0 ✗ ⇒ **reject**"
+        },
+        {
+          "label": "STEP 5 · (b) Both active",
+          "text": "x + y = 2 and x = y ⇒ **(1, 1)**\nx: 2(1 − 2) + λ₁ + λ₂ = 0 ⇒ λ₁ + λ₂ = 2\ny: 2(1 − 1) + λ₁ − λ₂ = 0 ⇒ λ₁ = λ₂\n⇒ **λ₁ = λ₂ = 1**, both ≥ 0 ✓"
+        },
+        {
+          "label": "STEP 6 · (c) Optimum",
+          "text": "(x*, y*) = (1, 1), λ = (1, 1)\nf* = (1 − 2)² + (1 − 1)² = 1 + 0 = **1**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) (2, 1) breaks both. (b) Only 'both active' survives. (c) (1, 1), λ₁ = λ₂ = 1, f* = 1."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Accepting a case without re-checking the inactive constraint.\n• Sign error in ∇g₂ = (1, −1)."
+        }
+      ],
+      "answer": "(1, 1), λ₁ = λ₂ = 1, f* = 1 (only the both-active case survives).",
+      "marks": 5,
+      "priority": "must",
+      "priorityWhy": "Two-constraint KKT case analysis (Solved Set)",
+      "topic": "Lagrange · KKT · duality",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P39 · Dual of a linear program",
+      "tags": [
+        "Topic 6: Constrained optimisation: Lagrange, KKT and duality",
+        "Lecture 11"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Consider\nmin_{x₁,x₂} 3x₁ + 2x₂\nsubject to x₁ + x₂ ≥ 4, x₁ + 3x₂ ≥ 6, x₁, x₂ ≥ 0.\n\n(a) Write the problem as min cᵀx s.t. Ax ≤ b; give A (4 × 2), b, c.\n(b) Write the Lagrangian and derive the dual function D(λ).\n(c) Write the dual problem in its simplest form.\n(d) Solve primal and dual by checking corner points, and confirm strong duality.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 39)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Lagrangian duality for a linear program, and checking strong duality at the corners."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "1. Flip every ≥ into ≤ to get Ax ≤ b. 2. L is linear in x, so its minimum is −∞ unless the coefficient of x is zero. 3. That condition becomes the dual's constraints. 4. Check corners of both."
+        },
+        {
+          "label": "Notation",
+          "text": "Sourabh sir's symbols are the board's: λ ≥ 0, one per constraint."
+        },
+        {
+          "label": "STEP 1 · (a) Standard form",
+          "text": "x₁ + x₂ ≥ 4 ⇒ −x₁ − x₂ ≤ −4; x₁ + 3x₂ ≥ 6 ⇒ −x₁ − 3x₂ ≤ −6; x₁ ≥ 0 ⇒ −x₁ ≤ 0; x₂ ≥ 0 ⇒ −x₂ ≤ 0.\nA = [[−1, −1], [−1, −3], [−1, 0], [0, −1]], b = (−4, −6, 0, 0), c = (3, 2)."
+        },
+        {
+          "label": "STEP 2 · (b) Lagrangian",
+          "text": "L = cᵀx + λᵀ(Ax − b) = (c + Aᵀλ)ᵀx − bᵀλ.\nc + Aᵀλ = (3 − λ₁ − λ₂ − λ₃, 2 − λ₁ − 3λ₂ − λ₄)."
+        },
+        {
+          "label": "STEP 3 · (b) D(λ)",
+          "text": "A linear function of x has minimum −∞ unless its coefficients are 0 (`Lecture_11.pdf` s. 28–29). So D(λ) = −bᵀλ = 4λ₁ + 6λ₂ when 3 − λ₁ − λ₂ − λ₃ = 0 and 2 − λ₁ − 3λ₂ − λ₄ = 0; otherwise −∞."
+        },
+        {
+          "label": "STEP 4 · (c) Dual",
+          "text": "λ₃ = 3 − λ₁ − λ₂ ≥ 0 and λ₄ = 2 − λ₁ − 3λ₂ ≥ 0 ⇒ **max 4λ₁ + 6λ₂ s.t. λ₁ + λ₂ ≤ 3, λ₁ + 3λ₂ ≤ 2, λ₁, λ₂ ≥ 0**."
+        },
+        {
+          "label": "STEP 5 · (d) Primal corners",
+          "text": "(0, 4): 3 × 0 + 2 × 4 = 8. Intersection of x₁ + x₂ = 4 and x₁ + 3x₂ = 6: x₂ = 1, x₁ = 3 ⇒ 9 + 2 = 11. (6, 0): 18. ⇒ **p* = 8** at (0, 4)."
+        },
+        {
+          "label": "STEP 6 · (d) Dual corners",
+          "text": "(0, 0): 0. On the λ₁-axis the binding limit is λ₁ ≤ 2 ⇒ (2, 0): 8. On the λ₂-axis 3λ₂ ≤ 2 ⇒ (0, 2/3): 4. (The two lines meet at λ₂ = −0.5: infeasible.) ⇒ **d* = 8**."
+        },
+        {
+          "label": "STEP 7 · Strong duality",
+          "text": "p* = d* = 8 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "Dual: max 4λ₁ + 6λ₂, λ₁ + λ₂ ≤ 3, λ₁ + 3λ₂ ≤ 2, λ ≥ 0; p* = d* = 8."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the non-negativity constraints when writing A.\n• Keeping the −∞ cases in the dual."
+        }
+      ],
+      "answer": "Dual: max 4λ₁ + 6λ₂, λ₁ + λ₂ ≤ 3, λ₁ + 3λ₂ ≤ 2; p* = d* = 8.",
+      "marks": 4,
+      "priority": "optional",
+      "topic": "Lagrange · KKT · duality",
+      "subtopic": "Lecture 11"
+    },
+    {
+      "title": "P40 · PCA by hand on four points",
+      "tags": [
+        "Topic 7: Principal component analysis",
+        "Lecture 12"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Four observations of two features are\n(1, 1), (2, 3), (3, 2), (4, 4).\nUse S = (1/N) X_{c}ᵀX_{c}.\n\n(a) Find the mean vector and the centred data matrix X_{c}.\n(b) Compute the covariance matrix S.\n(c) Find the eigenvalues and unit eigenvectors of S.\n(d) Give the first principal component, the 1-D scores zₙ of all points, and the fraction of variance it explains.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 40)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "The full pipeline: centre → covariance → eigen → project."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Same five moves every time. For a 2 × 2 symmetric S, use trace and determinant for λ."
+        },
+        {
+          "label": "Notation",
+          "text": "Saurabh sir's symbols: x̄ = mean, X_{c} = centred data, qᵢ = unit eigenvectors, zₙ = scores."
+        },
+        {
+          "label": "STEP 1 · (a)",
+          "text": "x̄ = ((1 + 2 + 3 + 4)/4, (1 + 3 + 2 + 4)/4) = (5/2, 5/2)\nX_{c} rows: (−3/2, −3/2), (−1/2, 1/2), (1/2, −1/2), (3/2, 3/2)"
+        },
+        {
+          "label": "STEP 2 · (b)",
+          "text": "Saurabh sir's method: **S = (1/N) X̂ᵀX̂**, N = 4\nX̂ = [[−3/2, −3/2], [−1/2, 1/2], [1/2, −1/2], [3/2, 3/2]]   (4 × 2, one centred point per row)\nX̂ᵀ = [[−3/2, −1/2, 1/2, 3/2], [−3/2, 1/2, −1/2, 3/2]]   (2 × 4: row 1 = feature 1, row 2 = feature 2)\nX̂ᵀX̂: each entry = a row of X̂ᵀ times a column of X̂, multiply in pairs and add\ntop-left (feature 1 · feature 1) = (−3/2)(−3/2) + (−1/2)(−1/2) + (1/2)(1/2) + (3/2)(3/2) = 9/4 + 1/4 + 1/4 + 9/4 = 5\ntop-right (feature 1 · feature 2) = (−3/2)(−3/2) + (−1/2)(1/2) + (1/2)(−1/2) + (3/2)(3/2) = 9/4 − 1/4 − 1/4 + 9/4 = 4\nbottom-left = top-right = 4 (symmetric)\nbottom-right (feature 2 · feature 2) = (−3/2)(−3/2) + (1/2)(1/2) + (−1/2)(−1/2) + (3/2)(3/2) = 9/4 + 1/4 + 1/4 + 9/4 = 5\nX̂ᵀX̂ = [[5, 4], [4, 5]]\nS = (1/4)·[[5, 4], [4, 5]] = **[[5/4, 1], [1, 5/4]]**\nDivide by N, not N − 1 (this course)."
+        },
+        {
+          "label": "STEP 3 · (c)",
+          "text": "Formula: **det(S − λI) = 0**\nS − λI = [[5/4 − λ, 1], [1, 5/4 − λ]]\ndet = (5/4 − λ)(5/4 − λ) − (1)²\n    = λ² − (5/4 + 5/4)λ + 25/16 − 1\n    = λ² − (5/2)λ + 9/16 = 0\n    = (λ − 9/4)(λ − 1/4) = 0\n⇒ **λ₁ = 9/4, λ₂ = 1/4**\n*Optional check:* λ₁ + λ₂ = 5/2 = tr S ✓, λ₁λ₂ = 9/16 = det S ✓\nFormula: **(S − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 9/4:**\nS − (9/4)I = [[−1, 1], [1, −1]]\nrow 1: −v₁ + v₂ = 0 ⇒ v₂ = v₁\nrow 2: v₁ − v₂ = 0 ⇒ the same line ✓\n⇒ (1, 1); length √(1² + 1²) = √2 ⇒ **q₁ = (1, 1)/√2**\n**λ₂ = 1/4:**\nS − (1/4)I = [[1, 1], [1, 1]]\nrow 1: v₁ + v₂ = 0 ⇒ v₂ = −v₁\nrow 2: v₁ + v₂ = 0 ⇒ the same line ✓\n⇒ (1, −1); length √(1² + (−1)²) = √2 ⇒ **q₂ = (1, −1)/√2**\n*Optional check:* q₁ · q₂ = 0, perpendicular ✓"
+        },
+        {
+          "label": "STEP 4 · (d)",
+          "text": "**First PC:** q₁ = (1/√2, 1/√2), the unit eigenvector of the largest eigenvalue λ₁ = 9/4 (STEP 3).\n**Scores.** Formula: **zₙ = q₁ᵀ(xₙ − μ)**   (μ = x̄ = (5/2, 5/2))\nPoint 1: x₁ − μ = (1, 1) − (5/2, 5/2) = (−3/2, −3/2)\nz₁ = (1/√2)(−3/2) + (1/√2)(−3/2) = −3/(2√2) − 3/(2√2) = −3/√2 = **−3√2/2**\nPoint 2: x₂ − μ = (2, 3) − (5/2, 5/2) = (−1/2, 1/2)\nz₂ = (1/√2)(−1/2) + (1/√2)(1/2) = −1/(2√2) + 1/(2√2) = **0**\nPoint 3: x₃ − μ = (3, 2) − (5/2, 5/2) = (1/2, −1/2)\nz₃ = (1/√2)(1/2) + (1/√2)(−1/2) = 1/(2√2) − 1/(2√2) = **0**\nPoint 4: x₄ − μ = (4, 4) − (5/2, 5/2) = (3/2, 3/2)\nz₄ = (1/√2)(3/2) + (1/√2)(3/2) = 3/(2√2) + 3/(2√2) = 3/√2 = **3√2/2**\n**z = (−3√2/2, 0, 0, 3√2/2)** ≈ (−2.12, 0, 0, 2.12)\n*Optional check:* (1/N) Σ zₙ² = (9/2 + 0 + 0 + 9/2)/4 = 9/4 = λ₁ ✓\n**Fraction of variance.** Formula: **λ₁ / (λ₁ + λ₂)**\n= (9/4) / (9/4 + 1/4) = (9/4) / (10/4) = 9/10 = **0.9 = 90%**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "x̄ = (5/2, 5/2); S = [[5/4, 1], [1, 5/4]]; λ = 9/4, 1/4; PC1 (1, 1)/√2; 90%."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Building S from un-centred data.\n• Mixing 1/N and 1/(N − 1) (state which).\n• An eigenvector that is not unit length."
+        }
+      ],
+      "answer": "λ = 9/4, 1/4; PC1 (1, 1)/√2; scores ∓3√2/2, 0, 0; 90%.",
+      "priority": "must",
+      "priorityWhy": "The one Saurabh sir problem for the full recipe",
+      "topic": "PCA",
+      "subtopic": "Lecture 12"
+    },
+    {
+      "title": "P41 · First principal component through a Lagrangian",
+      "tags": [
+        "Topic 7: Principal component analysis",
+        "Lecture 12"
+      ],
+      "problem": [
+        {
+          "type": "note",
+          "color": "blue",
+          "label": "Notation for this solution",
+          "text": "**Our notation (Saurabh sir's class), used in the whole solution:** Σ → **C** (covariance), α → **w** (unit direction), Y = αᵀX → **z = wᵀX** (the projection / score), λ stays **λ**. X is the random vector."
+        },
+        {
+          "type": "p",
+          "text": "A 2-D random vector X has covariance **Σ = [[5, 2], [2, 2]]**. The first PC is Y₁ = αᵀX with αᵀα = 1."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**(a)** Write the constrained problem and its Lagrangian.",
+            "**(b)** Show the stationarity condition is Σα = λα and that Var(Y₁) = λ there.",
+            "**(c)** Find α for PC1 and PC2 and their variances.",
+            "**(d)** The correlation between Y₁ and Y₂ and the share of variance of Y₁."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "PCA as a constrained maximum (Lagrange, Lecture 11), then solving it on numbers."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "max wᵀCw s.t. wᵀw = 1 → Lagrangian → ∂L/∂w = 0 → Cw = λw → put it back to get Var = λ → pick the largest λ → numbers."
+        },
+        {
+          "label": "Notation",
+          "text": "Question's letters → ours:\nΣ → **C** = [[5, 2], [2, 2]] (given, so nothing to compute)\nα → **w** (unit direction), Y₁ = α₁ᵀX → **z₁ = w₁ᵀX**\nλ → **λ** (the Lagrange multiplier, which turns out to be the eigenvalue)\nWrite this mapping as the first line of your answer in the exam."
+        },
+        {
+          "label": "STEP 1 · (a) Problem and Lagrangian",
+          "text": "Variance of the projection: Var(z) = wᵀCw\n**max wᵀCw   s.t.   wᵀw − 1 = 0**\n**L(w, λ) = wᵀCw − λ(wᵀw − 1)**"
+        },
+        {
+          "label": "STEP 2 · (b) Stationarity",
+          "text": "∂(wᵀCw)/∂w = 2Cw (C symmetric),   ∂(wᵀw)/∂w = 2w\n∂L/∂w = 2Cw − 2λw = 0 ⇒ **Cw = λw**: w must be an eigenvector of C.\n∂L/∂λ = 0 ⇒ wᵀw = 1 (the constraint)."
+        },
+        {
+          "label": "STEP 3 · (b) Var(z) = λ",
+          "text": "Var(z) = wᵀCw = wᵀ(λw) = λ(wᵀw) = λ · 1 = **λ**\nSo to maximise the variance, take the **largest** λ."
+        },
+        {
+          "label": "STEP 4 · (c) Eigenvalues",
+          "text": "Formula: **det(C − λI) = 0**\nC − λI = [[5 − λ, 2], [2, 2 − λ]]\ndet = (5 − λ)(2 − λ) − (2)²\n    = λ² − (5 + 2)λ + 10 − 4\n    = λ² − 7λ + 6 = 0\n    = (λ − 6)(λ − 1) = 0\n⇒ **λ₁ = 6, λ₂ = 1**\n*Optional check:* λ₁ + λ₂ = 7 = tr C ✓, λ₁λ₂ = 6 = det C ✓"
+        },
+        {
+          "label": "STEP 5 · (c) Directions and variances",
+          "text": "Formula: **(C − λI)v = 0** for each λ, with v = (v₁, v₂). Solving row 1 is enough: when λ is right, row 2 gives the same line.\n**λ₁ = 6:**\nC − 6I = [[−1, 2], [2, −4]]\nrow 1: −v₁ + 2v₂ = 0 ⇒ v₁ = 2v₂\nrow 2: 2v₁ − 4v₂ = 0 ⇒ the same line ✓\n⇒ (2, 1); length √(2² + 1²) = √5 ⇒ **w₁ = (2, 1)/√5**\n**λ₂ = 1:**\nC − I = [[4, 2], [2, 1]]\nrow 1: 4v₁ + 2v₂ = 0 ⇒ v₂ = −2v₁\nrow 2: 2v₁ + v₂ = 0 ⇒ the same line ✓\n⇒ (1, −2); length √(1² + (−2)²) = √5 ⇒ **w₂ = (1, −2)/√5**\n*Optional check:* w₁ · w₂ = 0, perpendicular ✓\n**Variances.** Formula: **Var(z) = wᵀCw**. Do it in two moves: first C times w, then w dotted with that.\n| Line | Working | Why |\n|---|---|---|\n| ① | Cw₁ = [[5, 2], [2, 2]] · (2, 1)/√5 | w₁ = (2, 1)/√5 |\n| ② | = (5·2 + 2·1, 2·2 + 2·1)/√5 = (12, 6)/√5 | row 1 · (2, 1), row 2 · (2, 1) |\n| ③ | w₁ᵀ(Cw₁) = (2, 1)/√5 · (12, 6)/√5 | dot w₁ with the result |\n| ④ | = (2·12 + 1·6)/5 = 30/5 = **6** | √5 · √5 = 5 |\n| ⑤ | Var(z₁) = 6 = **λ₁** ✓ | matches the eigenvalue |\n| ⑥ | Cw₂ = (5·1 + 2·(−2), 2·1 + 2·(−2))/√5 = (1, −2)/√5 | w₂ = (1, −2)/√5 |\n| ⑦ | w₂ᵀ(Cw₂) = (1·1 + (−2)(−2))/5 = 5/5 = **1** = **λ₂** ✓ | same two moves |"
+        },
+        {
+          "label": "STEP 6 · (d) Correlation and share",
+          "text": "**Part 1 · Correlation.** Idea: correlation is 0 exactly when the covariance is 0, so find the covariance first.\nFormula: **Corr(z₁, z₂) = Cov(z₁, z₂) / √(Var(z₁)·Var(z₂))**\n| Line | Working | Why |\n|---|---|---|\n| ① | Cov(z₁, z₂) = w₁ᵀCw₂ | covariance of two projections |\n| ② | = w₁ᵀ(λ₂w₂) | w₂ is an eigenvector: Cw₂ = λ₂w₂ |\n| ③ | = λ₂ (w₁ᵀw₂) | λ₂ = 1 is a number, take it out |\n| ④ | w₁ᵀw₂ = (1/5)(2·1 + 1·(−2)) = 0 | w₁ = (2, 1)/√5, w₂ = (1, −2)/√5 |\n| ⑤ | Cov(z₁, z₂) = 1 · 0 = **0** | from ③ and ④ |\n| ⑥ | Corr(z₁, z₂) = 0 / √(6 · 1) = **0** | formula above |\nIn words: w₁ and w₂ are perpendicular, so the covariance is 0, so the correlation is 0. This is true for **any** two principal components.\n**Part 2 · Share of z₁.** Formula: **λ₁ / (λ₁ + λ₂)** = 6 / (6 + 1) = 6/7 ≈ **85.71%**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "L = wᵀCw − λ(wᵀw − 1); Cw = λw; Var(z) = λ\nw₁ = (2, 1)/√5 with Var 6; w₂ = (1, −2)/√5 with Var 1\nCorrelation 0; share 85.71%\nIn the question's letters: α₁ = w₁, Y₁ = z₁."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Dropping the 2 on one term only (then the eigen-equation comes out wrong).\n• Stopping at Cw = λw without showing Var = λ.\n• Choosing the smallest eigenvalue.\n• Not writing the notation mapping first."
+        },
+        {
+          "label": "More",
+          "text": "Same Lagrange method: [Lecture 11, Lagrangian tab](#/sem1/aiml-zc416/ch11/f-lagrange/16). The full proof with data: [Type 2 board](#/sem1/aiml-zc416/ch12/lesson/5)."
+        }
+      ],
+      "answer": "Cw = λw; w₁ (= α₁) = (2, 1)/√5 with variance 6; correlation 0; 85.71%.",
+      "priority": "must",
+      "priorityWhy": "The one problem for the derivation (slides p. 11–13)",
+      "topic": "PCA",
+      "subtopic": "Lecture 12"
+    },
+    {
+      "title": "P42 · Keeping two of three components",
+      "tags": [
+        "Topic 7: Principal component analysis",
+        "Lecture 13"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Centred 3-feature data have covariance\nS = [[3, 1, 0], [1, 3, 0], [0, 0, 1]]\nA centred point is x = [[2], [0], [1]].\n\n(a) Find the eigenvalues and unit eigenvectors of S.\n(b) What fraction of the total variance do the top two PCs keep?\n(c) Project x onto the top-two PC plane: give the 2-D code z and the reconstruction x̃.\n(d) Find the reconstruction error ‖x − x̃‖ and the average squared error over the data.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 42)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Codes z = Bᵀx, rebuilds x̃ = Bz, and \"average error = sum of the dropped eigenvalues\"."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "S is block-diagonal: do the 2 × 2 block and the lone 1 separately. Sort by λ. Code, rebuild, subtract."
+        },
+        {
+          "label": "Notation",
+          "text": "Saurabh sir's symbols: qᵢ = unit eigenvectors, Q_{k} = [q₁ … q_{k}] (the kept ones as columns), z = code, x̃ = reconstruction.\n**Every vector is a column**, e.g. x = [[2], [0], [1]]."
+        },
+        {
+          "label": "STEP 1 · (a) Eigen",
+          "text": "Formula: **det(S − λI) = 0**\nS − λI = [[3 − λ, 1, 0], [1, 3 − λ, 0], [0, 0, 1 − λ]]\nExpand along row 3 (it has two zeros): det = (1 − λ)·[(3 − λ)(3 − λ) − 1·1]\n    = (1 − λ)[(3 − λ)² − 1] = 0\n(3 − λ)² = 1 ⇒ 3 − λ = ±1 ⇒ λ = 2 or 4;   1 − λ = 0 ⇒ λ = 1\nSorted: **λ₁ = 4, λ₂ = 2, λ₃ = 1**\n*Optional check:* 4 + 2 + 1 = 7 = tr S ✓;  4·2·1 = 8 = det S = 1·(9 − 1) ✓\n\nFormula: **(S − λI)q = 0**, with q = [[v₁], [v₂], [v₃]]. With 3 features use two rows, not one.\n**λ₁ = 4:** [[−1, 1, 0], [1, −1, 0], [0, 0, −3]] · [[v₁], [v₂], [v₃]] = [[0], [0], [0]] ⇒ −v₁ + v₂ = 0 and −3v₃ = 0 ⇒ v₂ = v₁, v₃ = 0\n    [[1], [1], [0]], length √2 ⇒ **q₁ = (1/√2)·[[1], [1], [0]]**\n**λ₂ = 2:** [[1, 1, 0], [1, 1, 0], [0, 0, −1]] · [[v₁], [v₂], [v₃]] = [[0], [0], [0]] ⇒ v₁ + v₂ = 0 and −v₃ = 0\n    [[1], [−1], [0]], length √2 ⇒ **q₂ = (1/√2)·[[1], [−1], [0]]**\n**λ₃ = 1:** [[2, 1, 0], [1, 2, 0], [0, 0, 0]] · [[v₁], [v₂], [v₃]] = [[0], [0], [0]] ⇒ 2v₁ + v₂ = 0 and v₁ + 2v₂ = 0 ⇒ v₁ = v₂ = 0, v₃ free\n    **q₃ = [[0], [0], [1]]**\n*Optional check:* q₁ᵀq₂ = q₁ᵀq₃ = q₂ᵀq₃ = 0 ✓"
+        },
+        {
+          "label": "STEP 2 · (b) Fraction kept",
+          "text": "(4 + 2)/(4 + 2 + 1) = 6/7 ≈ **85.71%**"
+        },
+        {
+          "label": "STEP 3 · (c) Code",
+          "text": "Keep the top two: Q₂ = [q₁  q₂] = (1/√2)·[[1, 1], [1, −1], [0, 0]]   (3 × 2)\nFormula: **z = Q₂ᵀx**   (2 × 3)·(3 × 1) = 2 × 1, two numbers instead of three\nz = (1/√2)·[[1, 1, 0], [1, −1, 0]] · [[2], [0], [1]] = (1/√2)·[[1·2 + 1·0 + 0·1], [1·2 + (−1)·0 + 0·1]] = (1/√2)·[[2], [2]]\n**z = [[√2], [√2]]**   (z₁ = q₁ᵀx = √2, z₂ = q₂ᵀx = √2)"
+        },
+        {
+          "label": "STEP 4 · (c) Rebuild",
+          "text": "Formula: **x̃ = Q₂z = z₁q₁ + z₂q₂**   (3 × 2)·(2 × 1) = 3 × 1, back to three numbers\nx̃ = √2·(1/√2)·[[1], [1], [0]] + √2·(1/√2)·[[1], [−1], [0]] = [[1], [1], [0]] + [[1], [−1], [0]]\n**x̃ = [[2], [0], [0]]**"
+        },
+        {
+          "label": "STEP 5 · (d) Error",
+          "text": "x − x̃ = [[2], [0], [1]] − [[2], [0], [0]] = [[0], [0], [1]] ⇒ ‖x − x̃‖ = √(0² + 0² + 1²) = **1**\n(It is exactly x's part along the dropped q₃: z₃ = q₃ᵀx = 1.)\nAverage squared error over the data = the dropped eigenvalue λ₃ = **1**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "λ = 4, 2, 1;  share kept 6/7 ≈ 85.71%\nq₁ = (1/√2)·[[1], [1], [0]],  q₂ = (1/√2)·[[1], [−1], [0]],  q₃ = [[0], [0], [1]]\nz = [[√2], [√2]],  x̃ = [[2], [0], [0]],  ‖x − x̃‖ = 1,  average squared error = 1"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Keeping the PCs in the order they appear in S instead of by eigenvalue.\n• Forgetting to multiply back by Q_{k} for the reconstruction."
+        }
+      ],
+      "answer": "λ = 4, 2, 1; keep 6/7; z = (√2, √2), x̃ = (2, 0, 0), error 1.",
+      "priority": "must",
+      "priorityWhy": "The one Saurabh sir problem for codes and reconstruction",
+      "topic": "PCA",
+      "subtopic": "Lecture 13"
+    },
+    {
+      "title": "P43 · High-dimensional PCA through the N × N Gram matrix",
+      "tags": [
+        "Topic 7: Principal component analysis",
+        "Lecture 13"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Three centred observations in ℝ⁴ form the rows of\nX = [[1, 1, 0, 2], [1, −1, 2, 0], [−2, 0, −2, −2]]\nForming the 4 × 4 covariance is to be avoided.\n\n(a) Check that the data are centred and compute the Gram matrix K = XXᵀ.\n(b) Verify that [[1], [1], [−2]], [[1], [−1], [0]], [[1], [1], [1]] are eigenvectors of K and give the eigenvalues.\n(c) Recover the first principal direction u₁ = Xᵀv₁ / ‖Xᵀv₁‖.\n(d) Give the variance along u₁ (with S = (1/N)XᵀX) and the rank of S.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 43)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "XXᵀ and XᵀX share their non-zero eigenvalues (`Lecture_13.pdf` p. 14–16)."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Build the small K → test the given vectors → Xᵀv → normalise → divide λ by N."
+        },
+        {
+          "label": "Notation",
+          "text": "Saurabh sir stores points as **rows** here, so K = XXᵀ is N × N (3 × 3) and S = (1/N)XᵀX is D × D (4 × 4)."
+        },
+        {
+          "label": "STEP 1 · (a) Centred, and K = XXᵀ",
+          "text": "Rows of X: r₁ = (1, 1, 0, 2), r₂ = (1, −1, 2, 0), r₃ = (−2, 0, −2, −2).\n\n**Centred?** Add each column down:\ncolumn 1: 1 + 1 − 2 = 0\ncolumn 2: 1 − 1 + 0 = 0\ncolumn 3: 0 + 2 − 2 = 0\ncolumn 4: 2 + 0 − 2 = 0 ✓ (every column mean is 0)\n\n**K = XXᵀ:** entry Kᵢⱼ = rᵢ · rⱼ (row dot row).\nK₁₁ = r₁·r₁ = 1 + 1 + 0 + 4 = 6\nK₁₂ = r₁·r₂ = 1 − 1 + 0 + 0 = 0\nK₁₃ = r₁·r₃ = −2 + 0 + 0 − 4 = −6\nK₂₂ = r₂·r₂ = 1 + 1 + 4 + 0 = 6\nK₂₃ = r₂·r₃ = −2 + 0 − 4 + 0 = −6\nK₃₃ = r₃·r₃ = 4 + 0 + 4 + 4 = 12\nK is symmetric, so K₂₁ = K₁₂, K₃₁ = K₁₃, K₃₂ = K₂₃.\nK = **[[6, 0, −6], [0, 6, −6], [−6, −6, 12]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Verify the eigenvectors and read off λ",
+          "text": "Test: v is an eigenvector if Kv comes out as a number × v. That number is λ.\n\n**v = [[1], [1], [−2]]**\nKv = [[6, 0, −6], [0, 6, −6], [−6, −6, 12]] · [[1], [1], [−2]]\nrow 1: 6(1) + 0(1) + (−6)(−2) = 6 + 0 + 12 = 18\nrow 2: 0(1) + 6(1) + (−6)(−2) = 0 + 6 + 12 = 18\nrow 3: (−6)(1) + (−6)(1) + 12(−2) = −6 − 6 − 24 = −36\nKv = [[18], [18], [−36]] = 18 · [[1], [1], [−2]] ✓ ⇒ **λ₁ = 18**\n\n**v = [[1], [−1], [0]]**\nrow 1: 6(1) + 0(−1) + (−6)(0) = 6\nrow 2: 0(1) + 6(−1) + (−6)(0) = −6\nrow 3: (−6)(1) + (−6)(−1) + 12(0) = −6 + 6 + 0 = 0\nKv = [[6], [−6], [0]] = 6 · [[1], [−1], [0]] ✓ ⇒ **λ₂ = 6**\n\n**v = [[1], [1], [1]]**\nrow 1: 6(1) + 0(1) + (−6)(1) = 0\nrow 2: 0(1) + 6(1) + (−6)(1) = 0\nrow 3: (−6)(1) + (−6)(1) + 12(1) = 0\nKv = [[0], [0], [0]] = 0 · [[1], [1], [1]] ✓ ⇒ **λ₃ = 0**\n\n**λ = 18, 6, 0**\n*Optional check:* 18 + 6 + 0 = 24 = tr K = 6 + 6 + 12 ✓"
+        },
+        {
+          "label": "STEP 3 · (c) u₁ = Xᵀv₁ / ‖Xᵀv₁‖",
+          "text": "Take v₁ = [[1], [1], [−2]] (the λ = 18 eigenvector). Normalising v₁ first is not needed: the scale cancels when we divide by the length.\nXᵀv₁ = 1·r₁ + 1·r₂ − 2·r₃ (the rows of X become the columns of Xᵀ):\nentry 1: 1 + 1 − 2(−2) = 1 + 1 + 4 = 6\nentry 2: 1 − 1 − 2(0) = 0\nentry 3: 0 + 2 − 2(−2) = 0 + 2 + 4 = 6\nentry 4: 2 + 0 − 2(−2) = 2 + 0 + 4 = 6\nXᵀv₁ = [[6], [0], [6], [6]]\n‖Xᵀv₁‖ = √(36 + 0 + 36 + 36) = √108 = 6√3\n**u₁ = (1/√3)·[[1], [0], [1], [1]]**"
+        },
+        {
+          "label": "STEP 4 · (d) Variance along u₁, and rank S",
+          "text": "**Why divide by N here?** λ = 18 is an eigenvalue of **K = XXᵀ**, not of S.\n• XXᵀ and XᵀX share their non-zero eigenvalues (18 and 6).\n• S = (1/N)XᵀX, so S's eigenvalues are those numbers divided by N.\n• The variance along a PC is the eigenvalue **of S** (Var(z₁) = λ₁ of S, as in Lecture 12).\n\nEigenvalues of S: 18/3 = **6**, 6/3 = **2**, and the rest 0.\nVariance along u₁ = λ₁(S) = 18/N = 18/3 = **6**\n\n*Optional check* (straight from the definition, 1/N Σ zₙ²): zₙ = u₁ᵀrₙ\nz₁ = (1/√3)(1 + 0 + 0 + 2) = 3/√3 = √3\nz₂ = (1/√3)(1 + 0 + 2 + 0) = 3/√3 = √3\nz₃ = (1/√3)(−2 + 0 − 2 − 2) = −6/√3 = −2√3\n(1/3)(3 + 3 + 12) = 18/3 = 6 ✓\n\n**Rank of S:** S has 2 non-zero eigenvalues (6 and 2), so **rank S = 2**.\nThis shortcut is safe because S is symmetric: rank = number of non-zero eigenvalues. (For a non-symmetric matrix it can fail.)\nIt also matches rank S = rank X ≤ N − 1 = 2 for 3 centred points."
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) centred ✓; K = [[6, 0, −6], [0, 6, −6], [−6, −6, 12]]\n(b) λ = 18, 6, 0 for [[1], [1], [−2]], [[1], [−1], [0]], [[1], [1], [1]]\n(c) u₁ = (1/√3)·[[1], [0], [1], [1]]\n(d) variance 6; rank S = 2"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using Xᵀv without normalising.\n• Forgetting to divide by N to turn an eigenvalue of K into a variance."
+        }
+      ],
+      "answer": "λ(K) = 18, 6, 0; u₁ = (1, 0, 1, 1)/√3; variance 6; rank 2.",
+      "priority": "must",
+      "priorityWhy": "The one Saurabh sir problem for wide data",
+      "topic": "PCA",
+      "subtopic": "Lecture 13"
+    },
+    {
+      "title": "P44 · Which separating line has the bigger margin?",
+      "tags": [
+        "Topic 8: Support vector machines",
+        "Lecture 14"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Training data: x₁ = (1, 3), y = +1; x₂ = (3, 3), y = +1; x₃ = (1, 1), y = −1; x₄ = (3, 1), y = −1.\n\n(a) Write the hard-margin SVM primal with all four constraints written out.\n(b) Show that L₁: x₂ − 2 = 0 and L₂: x₁ + 4x₂ − 9 = 0 both separate the data.\n(c) For each line find the distance to the nearest training point; which line is better?\n(d) Show that w = (0, 1), b = −2 satisfies all primal constraints and give ½‖w‖².\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 44)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Writing the primal for concrete data and comparing geometric margins of candidate hyperplanes (sir's type 1, same as Feb 2026 Q5)."
+        },
+        {
+          "label": "Plan",
+          "text": "Evaluate f(x) = wᵀx + b at every point: correct signs ⇒ separates. Geometric distance = |f(x)|/‖w‖; the margin of a line is the minimum over the points."
+        },
+        {
+          "label": "STEP 1 · (a) Primal  ",
+          "text": "min ½(w₁² + w₂²) subject to yᵢ(wᵀxᵢ + b) ≥ 1:\n(1, 3), +1: **w₁ + 3w₂ + b ≥ 1**\n(3, 3), +1: **3w₁ + 3w₂ + b ≥ 1**\n(1, 1), −1: **−(w₁ + w₂ + b) ≥ 1**\n(3, 1), −1: **−(3w₁ + w₂ + b) ≥ 1**"
+        },
+        {
+          "label": "STEP 2 · (b) Sign test",
+          "text": "L₁: f = x₂ − 2 (w = (0, 1), b = −2). L₂: f = x₁ + 4x₂ − 9 (w = (1, 4), b = −9).\n\n| point | y | f on L₁ | f on L₂ |\n| (1, 3) | +1 | 1 | 4 |\n| (3, 3) | +1 | 1 | 6 |\n| (1, 1) | −1 | −1 | −4 |\n| (3, 1) | −1 | −1 | −2 |\n\nEvery sign matches its label ⇒ **both lines separate the data**."
+        },
+        {
+          "label": "STEP 3 · (c) Distances",
+          "text": "L₁: ‖w‖ = 1, |f| = 1, 1, 1, 1 ⇒ nearest distance **1**.\nL₂: ‖w‖ = √(1 + 16) = √17, smallest |f| = 2 at (3, 1) ⇒ distance 2/√17 ≈ **0.4851**.\n\n**L₁ is better** (larger margin). Note L₂ is not in canonical form (its closest point scores 2, not 1), so use |f|/‖w‖, not 1/‖w‖."
+        },
+        {
+          "label": "STEP 4 · (d) Feasible point of the primal",
+          "text": "With w = (0, 1), b = −2: yᵢf(xᵢ) = 1, 1, 1, 1 ≥ 1 ✓ (all four points sit on the margin lines).\n½‖w‖² = ½(0 + 1) = **0.5**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Comparing raw |f| values without dividing by ‖w‖.\n• Forgetting the yᵢ factor on the negative constraints."
+        }
+      ],
+      "answer": "(a) the four constraints above; (b) both separate; (c) distances 1 and 2/√17 ≈ 0.4851, L₁ better; (d) all yᵢf = 1, ½‖w‖² = 0.5.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 1 (boundary and margin)",
+      "topic": "SVM",
+      "subtopic": "Lecture 14"
+    },
+    {
+      "title": "P45 · One-dimensional hard margin via KKT",
+      "tags": [
+        "Topic 8: Support vector machines",
+        "Lecture 14"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A hard-margin SVM min ½w² s.t. yᵢ(wxᵢ + b) ≥ 1 is trained on x = 4, 6 (class +1) and x = 1, −1 (class −1).\n\n(a) Identify the support vectors by inspection.\n(b) Solve the KKT conditions for w*, b* and the multipliers.\n(c) Give the decision threshold and the margin 1/|w*|.\n(d) A new training point x = 2.5 with y = +1 is added. Does (w*, b*) remain optimal? If not, find the new solution.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 45)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "KKT stationarity, complementary slackness, and how a margin violator changes the solution."
+        },
+        {
+          "label": "Plan",
+          "text": "The closest opposite-class pair are the support vectors; their active constraints give two linear equations in w, b. Then w = Σαᵢyᵢxᵢ and Σαᵢyᵢ = 0 give α."
+        },
+        {
+          "label": "STEP 1 · (a) Support vectors",
+          "text": "On the line: −1, 1 (−) … 4, 6 (+). The closest pair across the gap is **x = 4 (+1) and x = 1 (−1)**."
+        },
+        {
+          "label": "STEP 2 · (b) w and b from the active constraints",
+          "text": "x = 4, y = +1: 4w + b = 1\nx = 1, y = −1: w + b = −1\nSubtract: 3w = 2 ⇒ **w* = 2/3**, then **b* = −1 − 2/3 = −5/3**"
+        },
+        {
+          "label": "STEP 3 · (b) Multipliers",
+          "text": "Non-support vectors (6 and −1) get α = 0.\nΣαᵢyᵢ = 0 ⇒ α₄ − α₁ = 0 ⇒ both = α.\nw = Σαᵢyᵢxᵢ = α(+1)(4) + α(−1)(1) = 3α = 2/3 ⇒ **α = 2/9** for each support vector.\n\nCheck the others: y(wx + b) at x = 6: 4 − 5/3 = 7/3 > 1 ✓; at x = −1: −(−2/3 − 5/3) = 7/3 > 1 ✓"
+        },
+        {
+          "label": "STEP 4 · (c) Threshold and margin",
+          "text": "wx + b = 0 ⇒ x = (5/3)/(2/3) = **2.5** (midway between 1 and 4)\nMargin 1/|w| = 1/(2/3) = **1.5** (full street width 2/|w| = 3 = the gap from 1 to 4)"
+        },
+        {
+          "label": "STEP 5 · (d) Add x = 2.5, y = +1",
+          "text": "y(wx + b) = (2/3)(2.5) − 5/3 = 0 < 1 ⇒ the constraint is **violated**: the old solution is no longer feasible, so not optimal.\nNew closest pair: 2.5 (+1) and 1 (−1):\n2.5w + b = 1 and w + b = −1 ⇒ 1.5w = 2 ⇒ **w = 4/3, b = −7/3**.\nThreshold 7/4 = **1.75**, margin 1/(4/3) = **0.75**. (New α = 8/9 for each support vector.)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Giving the margin as 2/|w| when the question defines it as 1/|w|: state your convention.\n• Assuming the old solution survives because the new point is correctly classified (f = 0 is not ≥ 1)."
+        }
+      ],
+      "answer": "SVs 4 and 1; w* = 2/3, b* = −5/3, α = 2/9 each; threshold 2.5, margin 1.5; adding 2.5 breaks it: w = 4/3, b = −7/3, threshold 1.75, margin 0.75.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; guess-the-support-vectors type sir expects",
+      "topic": "SVM",
+      "subtopic": "Lecture 14"
+    },
+    {
+      "title": "P46 · Verify a claimed SVM solution",
+      "tags": [
+        "Topic 8: Support vector machines",
+        "Lecture 14"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data: x₁ = (2, 1), y₁ = +1; x₂ = (4, 3), y₂ = +1; x₃ = (0, −1), y₃ = −1. A solver reports w* = (½, ½), b* = −½.\n\n(a) Compute yᵢ(w*ᵀxᵢ + b*) for each point and name the support vectors.\n(b) Find α₁, α₂, α₃ from the KKT conditions and confirm the claim is optimal.\n(c) Compute the margin 1/‖w*‖.\n(d) If x₂ is removed from the data, does the solution change?\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 46)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Checking optimality with KKT rather than re-solving (same type as Practice Paper Q6)."
+        },
+        {
+          "label": "Plan",
+          "text": "Active constraints (score exactly 1) are the support vectors; the others get α = 0 (complementary slackness). Solve w = Σαᵢyᵢxᵢ with Σαᵢyᵢ = 0; all α ≥ 0 ⇒ optimal (the problem is convex)."
+        },
+        {
+          "label": "STEP 1 · (a) Scores",
+          "text": "x₁: (+1)(1 + 0.5 − 0.5) = **1**\nx₂: (+1)(2 + 1.5 − 0.5) = **3**\nx₃: (−1)(0 − 0.5 − 0.5) = **1**\nAll ≥ 1 (feasible). Support vectors: **x₁ and x₃** (score exactly 1)."
+        },
+        {
+          "label": "STEP 2 · (b) α's",
+          "text": "x₂ scores 3 > 1 ⇒ **α₂ = 0**.\nΣαᵢyᵢ = 0 ⇒ α₁ − α₃ = 0 ⇒ α₁ = α₃ = α.\nw = α(+1)(2, 1) + α(−1)(0, −1) = α(2, 2) = (½, ½) ⇒ **α = ¼**.\nα = (¼, 0, ¼): all ≥ 0, every KKT condition holds ⇒ **the claim is optimal**."
+        },
+        {
+          "label": "STEP 3 · (c) Margin",
+          "text": "‖w*‖ = √(¼ + ¼) = 1/√2 ⇒ margin 1/‖w*‖ = **√2 ≈ 1.4142** (full width 2√2)."
+        },
+        {
+          "label": "STEP 4 · (d) Remove x₂",
+          "text": "**No change.** α₂ = 0, so x₂ does not enter w = Σαᵢyᵢxᵢ; removing a non-support vector leaves the solution unchanged."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Giving α₂ > 0 to a point with score 3.\n• Forgetting Σαᵢyᵢ = 0."
+        }
+      ],
+      "answer": "Scores 1, 3, 1; SVs x₁, x₃; α = (¼, 0, ¼), optimal; margin √2; removing x₂ changes nothing.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; same type as his Practice Paper Q6",
+      "topic": "SVM",
+      "subtopic": "Lecture 14"
+    },
+    {
+      "title": "P47 · Solve the SVM dual for three points",
+      "tags": [
+        "Topic 8: Support vector machines",
+        "Lecture 15"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data: x₁ = (0, 0), y₁ = −1; x₂ = (2, 0), y₂ = +1; x₃ = (0, 2), y₃ = +1.\n\n(a) Compute the Gram matrix Gᵢⱼ = xᵢᵀxⱼ.\n(b) Write the dual objective. Using symmetry α₂ = α₃ = a and the equality constraint, reduce it to one variable and maximise.\n(c) Recover w* and b*, and write the decision boundary.\n(d) Check strong duality: dual optimum = ½‖w*‖².\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 47)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Setting up and solving a small SVM dual, then returning to the primal."
+        },
+        {
+          "label": "Plan",
+          "text": "Only x₂, x₃ have non-zero dot products, so the quadratic term is short. Σαᵢyᵢ = 0 gives α₁ = 2a."
+        },
+        {
+          "label": "STEP 1 · (a) Gram matrix",
+          "text": "x₁ = 0, so its row and column are 0. x₂·x₂ = 4, x₃·x₃ = 4, x₂·x₃ = 0.\nG = **[[0, 0, 0], [0, 4, 0], [0, 0, 4]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Dual in one variable",
+          "text": "W(α) = Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼGᵢⱼ = α₁ + α₂ + α₃ − ½(4α₂² + 4α₃²)\nΣαᵢyᵢ = 0: −α₁ + α₂ + α₃ = 0 ⇒ α₁ = 2a (with α₂ = α₃ = a)\nW = 2a + a + a − ½(4a² + 4a²) = **4a − 4a²**\nW′ = 4 − 8a = 0 ⇒ **a = ½** ⇒ α = (1, ½, ½), W* = 2 − 1 = **1**"
+        },
+        {
+          "label": "STEP 3 · (c) w and b",
+          "text": "w = Σαᵢyᵢxᵢ = 1(−1)(0, 0) + ½(+1)(2, 0) + ½(+1)(0, 2) = **(1, 1)**\nFrom x₂ (y = +1): 2 + b = 1 ⇒ **b = −1**. *Check x₁:* (−1)(0 − 1) = 1 ✓\nBoundary: **x₁ + x₂ = 1**"
+        },
+        {
+          "label": "STEP 4 · (d) Strong duality",
+          "text": "½‖w‖² = ½(1 + 1) = **1** = W* ✓"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Dropping the yᵢyⱼ signs in the quadratic term.\n• Computing b from a point with α = 0."
+        }
+      ],
+      "answer": "G = diag(0, 4, 4); α = (1, ½, ½), W* = 1; w = (1, 1), b = −1, boundary x₁ + x₂ = 1; ½‖w‖² = 1 = W*.",
+      "priority": "optional",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; 3 support vectors, more than sir expects (28 Nov), but a good dual drill",
+      "topic": "SVM",
+      "subtopic": "Lecture 15"
+    },
+    {
+      "title": "P48 · Soft margin: slacks, hinge loss and the effect of C",
+      "tags": [
+        "Topic 8: Support vector machines",
+        "Lecture 15"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data: (3, 1)⁺, (1, 0.5)⁺, (0, 1)⁻, (2, 1.5)⁻, (1, 2)⁻. Soft-margin objective ½‖w‖² + CΣξᵢ with ξᵢ = max(0, 1 − yᵢ(wᵀxᵢ + b)).\n\n(a) For w = (1, −1), b = 0 compute yᵢf(xᵢ) and every slack ξᵢ.\n(b) Classify each point as: outside the margin, inside the margin, or misclassified.\n(c) Compare the objective for (w, b) = ((1, −1), 0) and ((2, −2), 0) when C = 1 and when C = 10.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 48)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Reading slack values and how C trades margin width against violations (sir's type 2)."
+        },
+        {
+          "label": "Plan",
+          "text": "Table f, yf, ξ for both candidates; then the objective is one line each. ξ = 0: on/outside the margin; 0 < ξ ≤ 1: inside the margin but correct; ξ > 1: misclassified."
+        },
+        {
+          "label": "STEP 1 · (a) Slacks",
+          "text": "f = wᵀx + b. For w = (1, −1): f = x₁ − x₂. For w = (2, −2): f = 2(x₁ − x₂).\n\n| point | y | f (w = (1, −1)) | yf | ξ | ξ for (2, −2) |\n| (3, 1) | +1 | 2 | 2 | 0 | 0 |\n| (1, 0.5) | +1 | 0.5 | 0.5 | **0.5** | 0 |\n| (0, 1) | −1 | −1 | 1 | 0 | 0 |\n| (2, 1.5) | −1 | 0.5 | −0.5 | **1.5** | 2 |\n| (1, 2) | −1 | −1 | 1 | 0 | 0 |"
+        },
+        {
+          "label": "STEP 2 · (b) Classify the points",
+          "text": "(3, 1), (0, 1), (1, 2): ξ = 0 ⇒ **on or outside the margin**.\n(1, 0.5): ξ = 0.5 ⇒ **inside the margin, still correct**.\n(2, 1.5): ξ = 1.5 > 1 ⇒ **misclassified**."
+        },
+        {
+          "label": "STEP 3 · (c) Objectives",
+          "text": "(1, −1): ½‖w‖² = ½(1 + 1) = 1, Σξ = 0.5 + 1.5 = 2\n(2, −2): ½‖w‖² = ½(4 + 4) = 4, Σξ = 2\n\n| | ½‖w‖² + C·Σξ, C = 1 | C = 10 |\n| (1, −1) | 1 + 2 = **3** | 1 + 20 = **21** |\n| (2, −2) | 4 + 2 = 6 | 4 + 20 = 24 |\n\nThe first is better for both C: the same slack total, but a smaller ‖w‖ (wider margin)."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Using 1 − f instead of 1 − yf for the negative points.\n• Forgetting the ½ on ‖w‖²."
+        }
+      ],
+      "answer": "ξ = (0, 0.5, 0, 1.5, 0); (1, 0.5) inside the margin, (2, 1.5) misclassified, the rest outside; C = 1: 3 vs 6, C = 10: 21 vs 24, first is better.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 2 (soft-margin cost)",
+      "topic": "SVM",
+      "subtopic": "Lecture 15"
+    },
+    {
+      "title": "P49 · Axis-pattern data with the homogeneous quadratic kernel",
+      "tags": [
+        "Topic 9: Kernel methods",
+        "Lecture 16"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data: (1, 0)⁺, (−1, 0)⁺, (0, 1)⁻, (0, −1)⁻ with kernel K(x, z) = (xᵀz)².\n\n(a) Compute the 4 × 4 kernel matrix.\n(b) By symmetry take αᵢ = a for all i and b = 0. Find a from yᵢf(xᵢ) = 1 and check Σαᵢyᵢ = 0.\n(c) Show that the decision function simplifies to f(x) = x₁² − x₂².\n(d) Classify (2, 1) and (0.5, −1).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 49)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Kernel matrix, solving a symmetric kernel SVM, and reading the boundary in input space."
+        },
+        {
+          "label": "Plan",
+          "text": "Each row of K has two 1's (same axis) and two 0's, so f(xᵢ) is short. Then expand the kernel sum for a general x. Kernel SVM: f(x) = Σαᵢyᵢ K(xᵢ, x) + b."
+        },
+        {
+          "label": "STEP 1 · (a) Kernel matrix",
+          "text": "Same-axis pairs: xᵀz = ±1 ⇒ K = 1. Different axes: xᵀz = 0 ⇒ K = 0.\nK = **[[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Find a",
+          "text": "f(x₁) = a(1)(1) + a(1)(1) − a(0) − a(0) = 2a = 1 ⇒ **a = ½**\nΣαᵢyᵢ = a + a − a − a = 0 ✓"
+        },
+        {
+          "label": "STEP 3 · (c) Closed form",
+          "text": "For x = (x₁, x₂): K((±1, 0), x) = x₁², K((0, ±1), x) = x₂².\nf(x) = ½[x₁² + x₁² − x₂² − x₂²] = **x₁² − x₂²**\nBoundary f = 0 ⇔ |x₁| = |x₂|: the two diagonal lines."
+        },
+        {
+          "label": "STEP 4 · (d) Classify",
+          "text": "(2, 1): 4 − 1 = 3 > 0 ⇒ **+1**\n(0.5, −1): 0.25 − 1 = −0.75 < 0 ⇒ **−1**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Squaring before taking the dot product: the kernel is (dot product)², not the dot of squares.\n• Forgetting the yⱼ signs in f."
+        }
+      ],
+      "answer": "K has 1's on same-axis pairs, 0 elsewhere; a = ½; f(x) = x₁² − x₂²; (2, 1) → +1, (0.5, −1) → −1.",
+      "priority": "optional",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; a full kernel-SVM solve, which sir did not expect on 28 Nov",
+      "topic": "Kernels",
+      "subtopic": "Lecture 16"
+    },
+    {
+      "title": "P50 · Bias and boundary of a non-homogeneous kernel SVM",
+      "tags": [
+        "Topic 9: Kernel methods",
+        "Lecture 16"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data: x₁ = (0, 0)⁻, x₂ = (1, 0)⁺, x₃ = (−1, 0)⁺, kernel K(x, z) = (xᵀz + 1)². The dual solution is α = (2, 1, 1).\n\n(a) Compute the kernel matrix and check Σαᵢyᵢ = 0.\n(b) Find b using a support vector, and confirm with another.\n(c) Classify (0.5, 0) and (0, 1).\n(d) Write f(x) in closed form and describe the decision boundary.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 50)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Using given multipliers to get b and predictions in a kernel SVM (same type as Practice Paper Q7)."
+        },
+        {
+          "label": "Plan",
+          "text": "f(x) = Σαᵢyᵢ K(xᵢ, x) + b. Every point here has α > 0, so each is a support vector and gives yᵢf(xᵢ) = 1."
+        },
+        {
+          "label": "STEP 1 · (a) Kernel matrix",
+          "text": "K(x₁, ·) = (0 + 1)² = 1 for every point. K(x₂, x₂) = (1 + 1)² = 4, K(x₂, x₃) = (−1 + 1)² = 0, K(x₃, x₃) = 4.\nK = **[[1, 1, 1], [1, 4, 0], [1, 0, 4]]**\nΣαᵢyᵢ = 2(−1) + 1(+1) + 1(+1) = **0** ✓"
+        },
+        {
+          "label": "STEP 2 · (b) Bias",
+          "text": "f(x₁) = 2(−1)(1) + 1(+1)(1) + 1(+1)(1) + b = b. y₁ = −1 ⇒ f = −1 ⇒ **b = −1**.\n*Check with x₂:* f(x₂) = −2(1) + 1(4) + 1(0) − 1 = 1 ✓"
+        },
+        {
+          "label": "STEP 3 · (c) Classify",
+          "text": "(0.5, 0): K values with x₁, x₂, x₃: 1, (0.5 + 1)² = 2.25, (−0.5 + 1)² = 0.25\nf = −2 + 2.25 + 0.25 − 1 = **−0.5 ⇒ −1**\n(0, 1): K values 1, 1, 1 ⇒ f = −2 + 1 + 1 − 1 = **−1 ⇒ −1**"
+        },
+        {
+          "label": "STEP 4 · (d) Closed form",
+          "text": "f(x) = −2(1) + (x₁ + 1)² + (1 − x₁)² − 1 = −2 + 2 + 2x₁² − 1 = **2x₁² − 1**\nBoundary 2x₁² = 1 ⇒ **x₁ = ±1/√2 ≈ ±0.7071**: two vertical lines; positive when |x₁| > 0.7071."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Computing b as 1 − f without the label (works only for y = +1).\n• Using xᵀz without the +1."
+        }
+      ],
+      "answer": "K = [[1, 1, 1], [1, 4, 0], [1, 0, 4]], Σαᵢyᵢ = 0; b = −1; (0.5, 0) → −1, (0, 1) → −1; f = 2x₁² − 1, boundary |x₁| = 0.7071.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; kernel matrix + given α, like his Practice Paper Q7",
+      "topic": "Kernels",
+      "subtopic": "Lecture 16"
+    },
+    {
+      "title": "P51 · Feature map behind a polynomial kernel",
+      "tags": [
+        "Topic 9: Kernel methods",
+        "Lecture 14"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Let K(x, z) = (xᵀz + 2)² on ℝ².\n\n(a) Find an explicit feature map φ: ℝ² → ℝ⁶ with K = φ(x)ᵀφ(z).\n(b) For x = (1, 2), z = (3, −1) compute K directly and through φ.\n(c) How many features does (xᵀz + 1)³ use on ℝ⁵?\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 51)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "Expanding a polynomial kernel into its feature map: why the kernel is a shortcut (sir's type 3)."
+        },
+        {
+          "label": "Plan",
+          "text": "Expand (s + 2)² = s² + 4s + 4 with s = x₁z₁ + x₂z₂; split each term into (an x-part) × (the same z-part)."
+        },
+        {
+          "label": "STEP 1 · (a) Expand",
+          "text": "(xᵀz)² = (x₁z₁ + x₂z₂)² = x₁²z₁² + 2x₁x₂z₁z₂ + x₂²z₂²\n4xᵀz = 4x₁z₁ + 4x₂z₂ = (2x₁)(2z₁) + (2x₂)(2z₂)\n4 = 2 · 2\n\nSo **φ(x) = (x₁², x₂², √2·x₁x₂, 2x₁, 2x₂, 2)**: six features.\n(The √2 makes the cross term 2x₁x₂z₁z₂; the 2's make the linear terms 4xᵢzᵢ.)"
+        },
+        {
+          "label": "STEP 2 · (b) Both ways",
+          "text": "Direct: xᵀz = 3 − 2 = 1 ⇒ K = (1 + 2)² = **9**\nThrough φ: φ(x) = (1, 4, 2√2, 2, 4, 2), φ(z) = (9, 1, −3√2, 6, −2, 2)\nφ(x)ᵀφ(z) = 9 + 4 − 12 + 12 − 8 + 4 = **9** ✓"
+        },
+        {
+          "label": "STEP 3 · (c) Count for (xᵀz + 1)³ on ℝ⁵",
+          "text": "Every monomial of degree ≤ 3 in 5 variables appears: C(5 + 3, 3) = C(8, 3) = **56** features."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Forgetting the √2 on the cross term.\n• Using 4xᵢ as the linear feature: it must square to 4, so the feature is 2xᵢ."
+        }
+      ],
+      "answer": "φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2); K = 9 both ways; 56 features.",
+      "priority": "must",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir's type 3 (feature map and dot products)",
+      "topic": "Kernels",
+      "subtopic": "Lecture 14"
+    },
+    {
+      "title": "P52 · XOR solved by a quadratic kernel",
+      "tags": [
+        "Topic 9: Kernel methods",
+        "Lecture 16"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "XOR data: (1, 1)⁺, (−1, −1)⁺, (1, −1)⁻, (−1, 1)⁻ with K(x, z) = (xᵀz + 1)².\n\n(a) Compute the kernel matrix.\n(b) With all αᵢ = a and b = 0 (by symmetry), find a.\n(c) Show that f(x) = x₁x₂.\n(d) Classify (2, −0.5) and (−3, −1).\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 52)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is tested",
+          "text": "A non-linearly-separable problem becoming separable through a kernel."
+        },
+        {
+          "label": "Plan",
+          "text": "Diagonal entries are (2 + 1)² = 9; off-diagonal (0 + 1)² = 1 or (−2 + 1)² = 1. Expand the four kernel terms for a general point."
+        },
+        {
+          "label": "STEP 1 · (a) Kernel matrix",
+          "text": "K = **[[9, 1, 1, 1], [1, 9, 1, 1], [1, 1, 9, 1], [1, 1, 1, 9]]**"
+        },
+        {
+          "label": "STEP 2 · (b) Find a",
+          "text": "f(x₁) = a(9 + 1 − 1 − 1) = 8a = 1 ⇒ **a = 1/8**"
+        },
+        {
+          "label": "STEP 3 · (c) Closed form",
+          "text": "f = (1/8)[(x₁ + x₂ + 1)² + (1 − x₁ − x₂)² − (x₁ − x₂ + 1)² − (1 − x₁ + x₂)²]\n= (1/8)[2(x₁ + x₂)² + 2 − 2(x₁ − x₂)² − 2]\n= (1/8)(2 · 4x₁x₂) = **x₁x₂**"
+        },
+        {
+          "label": "STEP 4 · (d) Classify",
+          "text": "(2, −0.5): −1 < 0 ⇒ **−1**\n(−3, −1): 3 > 0 ⇒ **+1**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Writing (−2 + 1)² as −1.\n• Losing a sign when expanding the last two squares."
+        }
+      ],
+      "answer": "K: 9 on the diagonal, 1 elsewhere; a = 1/8; f = x₁x₂; (2, −0.5) → −1, (−3, −1) → +1.",
+      "priority": "optional",
+      "priorityWhy": "Saurabh sir's Solved Practice Set; sir said the XOR solve is not expected (28 Nov)",
+      "topic": "Kernels",
+      "subtopic": "Lecture 16"
+    }
+  ],
+  "readme": {
+    "summary": "**PN** = Problem N of sir's Solved Practice Set. **LN** = Lecture N (`Lecture_N.pdf`).",
+    "sections": [
+      {
+        "title": "Short names",
+        "items": [
+          "**PN** = Problem N in sir's numbering (1–52), the same number in the PDF.",
+          "**LN** = Lecture N; each problem is tagged with the lecture card that teaches it.",
+          "**Topic N** = sir's topic order (1 linear systems … 9 kernel methods).",
+          "**/120** = marks in the last 3 papers (Feb 2026, Mar 2026, Sep 2025); **PP /40** = sir's Practice Paper.",
+          "**Notation:** each problem keeps sir's own symbols; where they differ from the lecture boards, the solution starts with a **Notation** line mapping them."
+        ]
+      }
+    ]
+  }
+}

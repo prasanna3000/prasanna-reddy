@@ -51,6 +51,312 @@
       ]
     },
     {
+      "title": "Attention in 9 stops (intuition first)",
+      "lead": "The whole chapter in slide order, one idea per stop. Read this before solving Sham sir's §16. **One line for every attention numerical: score → softmax → weighted sum of values.**",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "1 · The problem: one small box for the whole sentence"
+        },
+        {
+          "type": "p",
+          "text": "📄 M8 slides 10–12"
+        },
+        {
+          "type": "p",
+          "text": "A plain encoder–decoder squeezes the whole input into **one fixed vector c** (e.g. 512 numbers) and the decoder sees only c. Early words get overwritten (information loss), every word is mixed in equally (no selectivity), and quality drops sharply past about 30 tokens."
+        },
+        {
+          "type": "note",
+          "label": "Intuition",
+          "color": "blue",
+          "text": "Translating a paragraph after reading it once and keeping only a one-line summary."
+        },
+        {
+          "type": "h",
+          "text": "2 · The fix: look back at every input, with weights"
+        },
+        {
+          "type": "p",
+          "text": "📄 M8 slide 19"
+        },
+        {
+          "type": "p",
+          "text": "$$\\text{without: } f\\Big(\\sum_i x_i\\Big)\\qquad \\text{with attention: } f\\Big(\\sum_i \\alpha_i x_i\\Big),\\quad \\sum_i \\alpha_i = 1$$The decoder keeps **all** encoder states and decides at every step how much to look at each one. The weights α form a probability distribution."
+        },
+        {
+          "type": "note",
+          "label": "Intuition",
+          "color": "blue",
+          "text": "For each word you translate, you glance back at the source sentence and focus on the words that matter for this word."
+        },
+        {
+          "type": "h",
+          "text": "3 · Query, key, value: attention is a search"
+        },
+        {
+          "type": "p",
+          "text": "📄 M8 slides 25–27, 29"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Part",
+            "Question it answers",
+            "In translation"
+          ],
+          "rows": [
+            [
+              "**Query q**",
+              "What am I looking for?",
+              "decoder's current state"
+            ],
+            [
+              "**Keys kᵢ**",
+              "What does each item offer?",
+              "encoder states"
+            ],
+            [
+              "**Values vᵢ**",
+              "What do I actually take?",
+              "encoder states (often = keys)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The three steps of every attention numerical:$$\\text{① score: } e_i = \\text{score}(q, k_i)\\qquad \\text{② softmax: } \\alpha_i = \\frac{e^{e_i}}{\\sum_j e^{e_j}}\\qquad \\text{③ context: } c = \\sum_i \\alpha_i v_i$$"
+        },
+        {
+          "type": "note",
+          "label": "Intuition",
+          "color": "blue",
+          "text": "A library search: the query is your search text, keys are book titles, values are the contents. You get a blend of contents weighted by how well each title matched. It is also **soft pooling**: max pooling picks one item, average pooling weights all equally, attention learns the weights from the query (slide 29)."
+        },
+        {
+          "type": "h",
+          "text": "4 · One worked example: dot-product scores"
+        },
+        {
+          "type": "p",
+          "text": "📄 M8 slides 31–32"
+        },
+        {
+          "type": "p",
+          "text": "q = [0.8, 0.6], k₁ = [0.5, 0.3], k₂ = [0.9, 0.7], k₃ = [0.4, 0.2]$$e_1 = 0.8(0.5) + 0.6(0.3) = 0.58,\\quad e_2 = 1.14,\\quad e_3 = 0.44$$$$e^{0.58} = 1.786,\\quad e^{1.14} = 3.127,\\quad e^{0.44} = 1.553,\\quad \\text{sum} = 6.466$$$$\\alpha = \\left[\\tfrac{1.786}{6.466},\\ \\tfrac{3.127}{6.466},\\ \\tfrac{1.553}{6.466}\\right] = [0.276,\\ 0.484,\\ 0.240]$$k₂ points most in the same direction as q, so it gets the most attention."
+        },
+        {
+          "type": "trap",
+          "label": "Slide check",
+          "text": "The slide prints 0.21, 0.62, 0.17; the softmax of these scores is **0.276, 0.484, 0.240**."
+        },
+        {
+          "type": "h",
+          "text": "5 · Three ways to score"
+        },
+        {
+          "type": "p",
+          "text": "📄 M8 slides 33–36"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Score",
+            "Formula",
+            "Remember"
+          ],
+          "rows": [
+            [
+              "**Dot product** (Luong)",
+              "\\(q^\\top k\\)",
+              "no parameters; q and k same size"
+            ],
+            [
+              "**Scaled dot product**",
+              "\\(q^\\top k / \\sqrt{d_k}\\)",
+              "Transformer default"
+            ],
+            [
+              "**Additive** (Bahdanau)",
+              "\\(v^\\top \\tanh(W_q q + W_k k)\\)",
+              "tiny network (W_q, W_k, v); sizes may differ"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Why divide by √dₖ:** with large d the dot products are large, softmax becomes one-hot and its gradient ≈ 0. Scaling keeps scores moderate, so gradients stay healthy (slide 34).$$\\text{Attention}(Q, K, V) = \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V$$"
+        },
+        {
+          "type": "h",
+          "text": "6 · Bahdanau attention inside a translator"
+        },
+        {
+          "type": "p",
+          "text": "📄 M8 slide 41"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Score each encoder state: \\(e_{t,i} = v^\\top \\tanh(W_s s_{t-1} + W_h h_i)\\)",
+            "Softmax → \\(\\alpha_{t,i}\\)",
+            "Context: \\(c_t = \\sum_i \\alpha_{t,i} h_i\\)",
+            "New decoder state: \\(s_t = \\text{RNN}([y_{t-1}; c_t], s_{t-1})\\)",
+            "Output: softmax of \\(W_o[s_t; c_t]\\)"
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Intuition",
+          "color": "blue",
+          "text": "A **fresh context vector for every output word** instead of one c for the whole sentence: the bottleneck of stop 1 is gone."
+        },
+        {
+          "type": "h",
+          "text": "7 · Four kinds of attention"
+        },
+        {
+          "type": "p",
+          "text": "📄 M8 slides 47–56"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "Q from",
+            "K, V from",
+            "Example"
+          ],
+          "rows": [
+            [
+              "**Self**",
+              "the sequence",
+              "same sequence",
+              "\"he\" → \"student\""
+            ],
+            [
+              "**Cross**",
+              "decoder",
+              "encoder",
+              "writing \"book\" → looks at \"kitaab\""
+            ],
+            [
+              "**Masked (causal)**",
+              "the sequence",
+              "past positions only",
+              "GPT: word 5 sees words 1–4"
+            ],
+            [
+              "**Multi-head**",
+              "h copies in parallel",
+              "–",
+              "syntax / meaning / neighbour heads"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Mask** (slide 53): add 0 where j ≤ i, **−∞** where j > i. Since \\(e^{-\\infty} = 0\\), future words get weight exactly 0. A **padding mask** does the same for padded positions.$$\\text{MultiHead} = \\text{Concat}(\\text{head}_1, \\dots, \\text{head}_h)\\,W^O\\qquad h = 8,\\ d_{model} = 512,\\ 64 \\text{ per head (slide 56)}$$"
+        },
+        {
+          "type": "h",
+          "text": "8 · Self-attention vs RNN vs CNN"
+        },
+        {
+          "type": "p",
+          "text": "📄 M8 slides 59–61"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "CNN",
+            "RNN",
+            "Self-attention"
+          ],
+          "rows": [
+            [
+              "Path between far words",
+              "O(log n)",
+              "**O(n)**",
+              "**O(1)**"
+            ],
+            [
+              "Parallel?",
+              "yes",
+              "**no**",
+              "**yes**"
+            ],
+            [
+              "Cost",
+              "O(k·n·d²)",
+              "O(n·d²)",
+              "**O(n²·d)**"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Intuition",
+          "color": "blue",
+          "text": "In an RNN, word 1 reaches word 50 through 49 hand-offs and the gradient fades. In self-attention every word talks to every other word directly; the price is n² memory."
+        },
+        {
+          "type": "h",
+          "text": "9 · Position: attention ignores word order"
+        },
+        {
+          "type": "p",
+          "text": "📄 M8 slides 62–65"
+        },
+        {
+          "type": "p",
+          "text": "Shuffle the words and self-attention gives the same result (\\\"dog bites man\\\" = \\\"man bites dog\\\"). Fix: add a position vector, \\(\\tilde x_i = x_i + p_i\\).$$PE(pos, 2i) = \\sin\\frac{pos}{10000^{2i/d}},\\qquad PE(pos, 2i+1) = \\cos\\frac{pos}{10000^{2i/d}}$$Each position gets a unique pattern; low dimensions change slowly, high ones fast, like clock hands. The sin/cos addition formulas make \\\"k steps back\\\" a linear shift, so relative position can be learned."
+        },
+        {
+          "type": "h",
+          "text": "Which stop feeds which bank problem"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Problem",
+            "Stops"
+          ],
+          "rows": [
+            [
+              "[Q16.1](#/sem1/aiml-zg511/qb-concluding/worked/53) Luong attention, context vector",
+              "3, 4"
+            ],
+            [
+              "[Q16.2](#/sem1/aiml-zg511/qb-concluding/worked/54) Bahdanau",
+              "5, 6"
+            ],
+            [
+              "[Q16.3](#/sem1/aiml-zg511/qb-concluding/worked/55) Attention pooling",
+              "3"
+            ],
+            [
+              "[Q16.4](#/sem1/aiml-zg511/qb-concluding/worked/56) Padding and causal masks",
+              "7"
+            ],
+            [
+              "[Q16.5](#/sem1/aiml-zg511/qb-concluding/worked/57) Self-attention vs recurrence",
+              "8"
+            ],
+            [
+              "[Q16.6](#/sem1/aiml-zg511/qb-concluding/worked/58) Heads and entropy",
+              "7"
+            ],
+            [
+              "[Q16.7](#/sem1/aiml-zg511/qb-concluding/worked/59) The bottleneck",
+              "1, 2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "title": "Encoder–decoder and its bottleneck",
       "lead": "Seq2seq splits **reading** (encoder) from **writing** (decoder), but squeezes the whole input into **one fixed vector c**.",
       "blocks": [

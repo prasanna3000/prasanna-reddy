@@ -1097,6 +1097,7 @@ a.need-chip:hover { background: #e9efec; border-style: solid; }
 
 /* Revisit flag (red) and the Pending list at the top of a tab */
 .notebook.nb-revisit { outline: 2px solid #c0222d; outline-offset: 2px; }
+.tag.tag-premid { background: #c0222d; color: #fff; border-color: #c0222d; font-weight: 700; }
 .tag.tag-revisit { background: #c0222d; color: #fff; border-color: #c0222d; }
 .revisit-note { color: #a3141d; background: #fdecec; border-left: 4px solid #c0222d; padding: 6px 10px; border-radius: 6px; margin: 6px 0 10px; }
 .pending-box { background: #fdecec; border: 1.5px solid #c0222d; border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; color: #a3141d; }
@@ -1225,6 +1226,8 @@ a.need-chip:hover { background: #e9efec; border-style: solid; }
 .wt-panel { background: #F7F8FD; border-radius: 12px; padding: 12px 16px 10px; margin: 12px 0; }
 .wt-panel .wt-sub { margin-top: 2px; }
 .wt-panel .wc { gap: 12px; }
+.block-chart { color: var(--ink); }
+.block-chart .wt-note { color: var(--ink-soft); opacity: 1; margin-top: 8px; }
 .wt-panel .wc-fill { height: 16px; border-radius: 0 6px 6px 0; }
 .wt-panel .wc-track { height: 28px; }
 .wt-panel .wc-seg:first-child { border-radius: 6px 0 0 6px; }

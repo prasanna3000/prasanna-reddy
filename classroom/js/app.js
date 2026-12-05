@@ -146,6 +146,8 @@
           const node = (n) => `<li class="tn${n.kind ? ' ' + n.kind : ''}"><div class="tn-box"><span class="tn-label">${md(n.label)}</span>${n.count != null ? `<span class="tn-count">×${n.count}</span>` : ''}${n.note ? `<span class="tn-note">${md(n.note)}</span>` : ''}</div>${n.children && n.children.length ? `<ul>${n.children.map(node).join('')}</ul>` : ''}</li>`;
           return `<div class="tree-wrap"><ul class="tree">${node(b.root)}</ul>${b.caption ? `<div class="formula-cap">${md(b.caption)}</div>` : ''}</div>`;
         }
+        /* { type: 'chart', chart: { type: 'bars' | 'split' | ..., series, rows }, caption } (same shapes as course.weightage charts) */
+        case 'chart': return `<div class="wt-panel block-chart">${chartHTML(b.chart)}${b.caption ? `<p class="wt-note">${md(b.caption)}</p>` : ''}</div>`;
         case 'widget': { widgets.push(b); return `<div class="widget-slot" data-wi="${widgets.length - 1}"></div>`; }
         /* small tabs inside a board: { type: 'tabs', tabs: [{ label, blocks: [...] }] } */
         case 'tabs': return `<div class="btabs"><div class="nb-mtabs" role="tablist">${b.tabs.map((t, k) => `<button class="nb-mtab${k ? '' : ' on'}" role="tab" aria-selected="${!k}" data-btab="${k}" type="button">${md(t.label)}</button>`).join('')}</div>${b.tabs.map((t, k) => `<div class="btab-pane" data-k="${k}"${k ? ' hidden' : ''}>${renderBlocks(t.blocks, widgets)}</div>`).join('')}</div>`;
@@ -801,16 +803,18 @@
     solutionHTML.readme = ch.readme;
     const nMust = idx.filter((i) => ch.worked[i].priority === 'must').length;
     const nOpt = idx.filter((i) => ch.worked[i].priority === 'optional').length;
-    const mustOnly = nMust && localStorage.getItem('classroom.mustOnly') === '1';
+    /* ch.showAllByDefault: open with every problem shown, ignoring filters saved on other pages */
+    const fresh = !!ch.showAllByDefault;
+    const mustOnly = nMust && !fresh && localStorage.getItem('classroom.mustOnly') === '1';
     const phases = Object.fromEntries(idx.map((i) => [i, phaseOf(ch.worked[i], ctx.meta?.phase)]));
     const nPre = idx.filter((i) => phases[i] === 'pre' || phases[i] === 'mixed').length;
     const nPost = idx.filter((i) => phases[i] === 'post' || phases[i] === 'mixed').length;
     const showPhase = idx.some((i) => phases[i] === 'pre' || phases[i] === 'mixed') && idx.some((i) => phases[i] === 'post' || phases[i] === 'mixed') && idx.some((i) => phases[i] !== 'mixed');
-    let phaseSel = showPhase ? (localStorage.getItem('classroom.phase') || 'all') : 'all';
+    let phaseSel = showPhase && !fresh ? (localStorage.getItem('classroom.phase') || 'all') : 'all';
     /* topic filter: problems with `topic` (and optional `subtopic`) get a row of topic buttons, then a row of its sections */
     const topics = [...new Set(idx.map((i) => ch.worked[i].topic).filter(Boolean))];
     const tKey = `classroom.topic.${key}`;
-    let [topSel, subSel] = (topics.length > 1 ? (localStorage.getItem(tKey) || 'all|all') : 'all|all').split('|');
+    let [topSel, subSel] = (topics.length > 1 && !fresh ? (localStorage.getItem(tKey) || 'all|all') : 'all|all').split('|');
     if (topSel !== 'all' && !topics.includes(topSel)) { topSel = 'all'; subSel = 'all'; }
     const topicOK = (i) => { const w = ch.worked[i]; return topSel === 'all' || (w.topic === topSel && (subSel === 'all' || w.subtopic === subSel)); };
     const subsOf = (t) => [...new Set(idx.filter((i) => ch.worked[i].topic === t).map((i) => ch.worked[i].subtopic).filter(Boolean))];
@@ -836,7 +840,7 @@
       ${idx.map((i) => [ch.worked[i], i]).map(([w, i]) => `
         <article class="notebook${w.revisit ? ' nb-revisit' : ''}${w.sirPick ? ' nb-sirpick' : ''}${w.priority === 'optional' ? ' nb-optional' : ''}" data-i="${i}" data-phase="${phases[i]}"${visible(i) ? '' : ' hidden'}>
           <header><span class="nb-num">Problem ${i + 1}</span>${prioHTML(w)}${phases[i] ? `<span class="tag tag-phase ph-${phases[i]}" title="${PHASE_TAG[phases[i]][1]}">${PHASE_TAG[phases[i]][0]}</span>` : ''}${timeHTML(w, ctx.course)}${w.revisit ? '<span class="tag tag-revisit">↻ Revisit</span>' : ''}${w.sirPick ? '<span class="tag tag-sirpick" title="Saurabh sir asked the class to solve this">👨‍🏫 Sir\'s pick</span>' : ''}${done.includes(i) ? '<span class="tick">✓ done</span>' : ''}
-            ${(w.tags || []).filter((t) => !isPhaseTag(t)).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</header>
+            ${(w.tags || []).filter((t) => !isPhaseTag(t)).map((t) => `<span class="tag${/^uses pre-mid/i.test(t) ? ' tag-premid' : ''}">${esc(t)}</span>`).join('')}</header>
           <h3>${md(w.title)}</h3>
           ${w.sirPick ? `<p class="sirpick-note"><b>Sir's pick:</b> ${md(typeof w.sirPick === 'string' ? w.sirPick : 'Saurabh sir asked the class to solve this one.')}</p>` : ''}
           ${w.revisit?.note ? `<p class="revisit-note"><b>Revisit:</b> ${md(w.revisit.note)}</p>` : ''}
