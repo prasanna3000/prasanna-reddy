@@ -1370,3 +1370,25 @@ a.need-chip:hover { background: #e9efec; border-style: solid; }
 .rnn-u-tbl th { background: #eef1fb; }
 .rnn-u-explain .rx-rule { color: #5a6380; }
 .rnn-u-explain .rx-calc { font-family: 'JetBrains Mono', monospace; font-size: .88rem; }
+
+/* ---- worked-problem filters: one card, one labelled row per filter ---- */
+.filter-panel { background: #fff; border: 1px solid #e3e7f3; border-radius: 14px; padding: 4px 16px; margin: .4rem 0 1.2rem; box-shadow: 0 1px 3px rgba(20, 30, 70, .05); }
+.filter-panel .fp-row { display: grid; grid-template-columns: 92px 1fr; align-items: start; gap: 6px 12px; padding: 12px 0; margin: 0; font-size: .92rem; }
+.filter-panel .fp-row + .fp-row, .filter-panel .topic-slot:not(:empty) { border-top: 1px solid #edf0f7; }
+.filter-panel .topic-slot .fp-row + .fp-row { border-top: 1px dashed #e3e7f3; }
+.filter-panel .pb-label { font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8a93ad; padding-top: 7px; }
+.filter-panel .fp-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.filter-panel .chip { padding: 5px 12px; font-size: .85rem; border-radius: 999px; }
+.filter-panel .chip i { font-style: normal; font-size: .74rem; font-weight: 700; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: rgba(90, 99, 128, .12); }
+.filter-panel .chip.btn-chalk i { background: rgba(255, 255, 255, .22); }
+.filter-panel .fp-key { margin-left: auto; font-size: .82rem; color: #5a6380; }
+.filter-panel .pb-note, .filter-panel .fp-help { grid-column: 2; margin: 0; font-size: .8rem; color: #8a93ad; }
+.filter-panel .fp-help summary { cursor: pointer; width: max-content; }
+.filter-panel .prio-def { margin: 6px 0 0; font-size: .84rem; color: #5a6380; line-height: 1.45; }
+@media (max-width: 640px) {
+  .filter-panel .fp-row { grid-template-columns: 1fr; gap: 6px; }
+  .filter-panel .pb-label { padding-top: 0; }
+  .filter-panel .pb-note, .filter-panel .fp-help { grid-column: 1; }
+  .filter-panel .fp-key { margin-left: 0; flex-basis: 100%; }
+}
+.filter-panel .chip.btn-chalk, .filter-panel .chip.btn-chalk:hover { background: var(--brand); color: #fff; border-color: var(--brand); box-shadow: none; }

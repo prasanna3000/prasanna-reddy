@@ -55,28 +55,52 @@
       ],
       "steps": [
         {
+          "label": "What is tested",
+          "text": "Plain RREF of an augmented matrix and the particular + null-space form of the answer."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Write [A | b], reduce to RREF (L1 s. 40, 53). Free variables = 0 gives the particular solution; switching on one free variable at a time with b = 0 gives the null-space vectors (L1 s. 37)."
+        },
+        {
           "label": "STEP 1 · Augmented matrix",
-          "text": "[A | b] = [[1, 2, 0, 3, 4], [2, 4, 1, 8, 11], [1, 2, 1, 5, 7]]"
+          "text": "**Formula** (Lecture 1, s. 42): write the coefficients and the right-hand side side by side, [A | b]\n[A | b] = [[1, 2, 0, 3, 4], [2, 4, 1, 8, 11], [1, 2, 1, 5, 7]]"
         },
         {
           "label": "STEP 2 · Clear column 1",
-          "text": "R₂ → R₂ − 2R₁, R₃ → R₃ − R₁: [[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 1, 2, 3]]"
+          "text": "**Formula** (Lecture 1, s. 40): Rᵢ → Rᵢ + cRⱼ does not change the solution set\nR₂ → R₂ − 2R₁: (2, 4, 1, 8, 11) − 2(1, 2, 0, 3, 4) = (0, 0, 1, 2, 3)\nR₃ → R₃ − R₁: (1, 2, 1, 5, 7) − (1, 2, 0, 3, 4) = (0, 0, 1, 2, 3)\n⇒ [[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 1, 2, 3]]"
         },
         {
-          "label": "STEP 3 · (a) Answer: RREF, pivot and free variables",
-          "text": "R₃ → R₃ − R₂: **[[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 0, 0, 0]]** (RREF)\n**Pivot: x₁, x₃;  free: x₂, x₄**"
+          "label": "STEP 3 · (a) RREF, pivot and free variables",
+          "text": "**Formula** (Lecture 1, s. 50, 53): pivot = first non-zero entry of a row; RREF has pivots 1 with zeros above and below\nR₃ → R₃ − R₂: (0, 0, 1, 2, 3) − (0, 0, 1, 2, 3) = (0, 0, 0, 0, 0)\n**RREF = [[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 0, 0, 0]]**\nPivots in columns 1 and 3 ⇒ **pivot variables x₁, x₃; free variables x₂, x₄**"
         },
         {
-          "label": "STEP 4 · (b) Answer: ranks and nullity",
-          "text": "**rank(A) = rank([A | b]) = 2**, **nullity = 4 − 2 = 2**"
+          "label": "STEP 4 · (b) Ranks and nullity",
+          "text": "**Formula** (not on the slides · sir's formula list): rank = number of pivots; nullity = number of columns − rank\nrank(A) = 2 (two pivots); [A | b] has no row [0 0 0 0 | c ≠ 0] ⇒ **rank([A | b]) = 2**\nnullity = 4 − 2 = **2** (= number of free variables)"
         },
         {
-          "label": "STEP 5 · (c) Answer: general solution",
-          "text": "x₂ = s, x₄ = t ⇒ x₁ = 4 − 2s − 3t, x₃ = 3 − 2t\n**x = (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1)**"
+          "label": "STEP 5 · Particular solution",
+          "text": "**Formula** (Lecture 1, s. 48, 51): set the free variables to 0 and read the pivot variables from the RREF\nx₂ = x₄ = 0 ⇒ row 1: x₁ = 4; row 2: x₃ = 3 ⇒ **x_p = (4, 0, 3, 0)**"
         },
         {
-          "label": "STEP 6 · (d) Answer: x₂ = 1, x₄ = −1",
-          "text": "s = 1, t = −1 ⇒ **x = (5, 1, 5, −1)**"
+          "label": "STEP 6 · Null-space vectors",
+          "text": "**Formula** (Lecture 1, s. 33–36, 57): solve Ax = 0, one free variable = 1 at a time, others = 0\nFrom the RREF with b = 0: x₁ = −2x₂ − 3x₄, x₃ = −2x₄\nx₂ = 1, x₄ = 0 ⇒ n₁ = (−2, 1, 0, 0)\nx₂ = 0, x₄ = 1 ⇒ n₂ = (−3, 0, −2, 1)"
+        },
+        {
+          "label": "STEP 7 · (c) General solution",
+          "text": "**Formula** (Lecture 1, s. 37, 49): general solution = particular solution + λ₁n₁ + λ₂n₂\n**x = (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1)**, s, t ∈ ℝ"
+        },
+        {
+          "label": "STEP 8 · (d) x₂ = 1, x₄ = −1",
+          "text": "**Formula** (from STEP 7): x₂ = s, x₄ = t\ns = 1, t = −1: x = (4 − 2 + 3, 1, 3 + 2, −1) = **(5, 1, 5, −1)**\n*Optional check:* row 2: 2(5) + 4(1) + 5 + 8(−1) = 11 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) pivots x₁, x₃; free x₂, x₄ · (b) 2, 2, nullity 2 · (c) (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1) · (d) (5, 1, 5, −1)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Putting b entries into the null-space vectors.\n• Mixing up which variable is free when columns 1 and 2 are proportional."
         }
       ],
       "answer": "Pivots x₁, x₃, free x₂, x₄; ranks 2, 2, nullity 2; x = (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1); (5, 1, 5, −1).",
@@ -97,28 +121,52 @@
       ],
       "steps": [
         {
-          "label": "STEP 1 · (a) Answer: singular for every k",
-          "text": "det A = 1(20 − 16) − 1(10 − 4) + 1(4 − 2) = 4 − 6 + 2 = **0** (k appears only in b) ⇒ singular"
+          "label": "What is tested",
+          "text": "Rank conditions for a parametric system and the structure of the general solution."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "(a) det by cofactors (L4 s. 2–3). (b) Eliminate once keeping k in the last column; the last row becomes [0 0 0 | g(k)], consistent only where g(k) = 0 (L1 s. 47–48). Then back-substitute with z free."
+        },
+        {
+          "label": "STEP 1 · (a) det A by cofactors",
+          "text": "**Formula** (Lecture 4, s. 2–3): det A = a₁₁C₁₁ + a₁₂C₁₂ + a₁₃C₁₃, Cⱼₖ = (−1)ʲ⁺ᵏMⱼₖ\nA = [[1, 1, 1], [1, 2, 4], [1, 4, 10]]\ndet A = 1(2·10 − 4·4) − 1(1·10 − 4·1) + 1(1·4 − 2·1) = 1(4) − 1(6) + 1(2) = **0**\nk appears only in b, so A is singular for every k."
         },
         {
           "label": "STEP 2 · Augmented matrix",
-          "text": "[A | b] = [[1, 1, 1, 1], [1, 2, 4, k], [1, 4, 10, k²]]"
+          "text": "**Formula** (Lecture 1, s. 42): [A | b]\n[[1, 1, 1, 1], [1, 2, 4, k], [1, 4, 10, k²]]"
         },
         {
-          "label": "STEP 3 · (b) Echelon form",
-          "text": "R₂ → R₂ − R₁, R₃ → R₃ − R₁: [[1, 1, 1, 1], [0, 1, 3, k − 1], [0, 3, 9, k² − 1]]\nR₃ → R₃ − 3R₂: **[[1, 1, 1, 1], [0, 1, 3, k − 1], [0, 0, 0, k² − 3k + 2]]**"
+          "label": "STEP 3 · (b) Clear column 1",
+          "text": "**Formula** (Lecture 1, s. 40): Rᵢ → Rᵢ + cRⱼ\nR₂ → R₂ − R₁: (0, 1, 3, k − 1)\nR₃ → R₃ − R₁: (0, 3, 9, k² − 1)"
         },
         {
-          "label": "STEP 4 · (b) Answer: consistent when",
-          "text": "k² − 3k + 2 = (k − 1)(k − 2) = 0 ⇒ **k = 1 or k = 2**"
+          "label": "STEP 4 · (b) Echelon form",
+          "text": "**Formula** (Lecture 1, s. 47, 50): row-echelon form: zero rows at the bottom, each pivot to the right of the one above\nR₃ → R₃ − 3R₂: (0, 3, 9, k² − 1) − 3(0, 1, 3, k − 1) = (0, 0, 0, k² − 3k + 2)\n**[[1, 1, 1, 1], [0, 1, 3, k − 1], [0, 0, 0, k² − 3k + 2]]**"
         },
         {
-          "label": "STEP 5 · (c) Answer: unique?",
-          "text": "rank(A) = 2 < 3 for every k ⇒ **never unique**"
+          "label": "STEP 5 · (b) When consistent",
+          "text": "**Formula** (Lecture 1, s. 48): a row [0 0 0 | c] is solvable only if c = 0\nk² − 3k + 2 = (k − 1)(k − 2) = 0 ⇒ **k = 1 or k = 2**"
         },
         {
-          "label": "STEP 6 · (d) Answer: k = 2",
-          "text": "y + 3z = 1, x + y + z = 1; z = t ⇒ y = 1 − 3t, x = 2t\n**x = (0, 1, 0) + t(2, −3, 1)**"
+          "label": "STEP 6 · (c) Unique?",
+          "text": "**Formula** (not on the slides · sir's formula list): unique ⟺ rank(A) = rank([A | b]) = n\nrank(A) = 2 < 3 for every k ⇒ a free variable always remains ⇒ **never unique**"
+        },
+        {
+          "label": "STEP 7 · (d) k = 2: back-substitute",
+          "text": "**Formula** (Lecture 1, s. 48, 51): free variable z = t; solve the pivot rows from the bottom up\nRow 2: y + 3z = k − 1 = 1 ⇒ y = 1 − 3t\nRow 1: x + y + z = 1 ⇒ x = 1 − (1 − 3t) − t = 2t"
+        },
+        {
+          "label": "STEP 8 · (d) Particular + null-space form",
+          "text": "**Formula** (Lecture 1, s. 37, 49): x = x_p + t·n\n**x = (0, 1, 0) + t(2, −3, 1)**\n*Optional check:* A(2, −3, 1)ᵀ = (2 − 3 + 1, 2 − 6 + 4, 2 − 12 + 10) = (0, 0, 0) ✓; A(0, 1, 0)ᵀ = (1, 2, 4) = b at k = 2 ✓"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) det = 0 · (b) k = 1 or k = 2 · (c) never unique · (d) (0, 1, 0) + t(2, −3, 1)"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "• Concluding 'unique' just because the system is consistent.\n• Dropping the k² when doing R₃ − 3R₂."
         }
       ],
       "answer": "det = 0; consistent iff k = 1 or 2; never unique; k = 2: (0, 1, 0) + t(2, −3, 1).",

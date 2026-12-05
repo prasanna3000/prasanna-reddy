@@ -819,23 +819,26 @@
     const topicOK = (i) => { const w = ch.worked[i]; return topSel === 'all' || (w.topic === topSel && (subSel === 'all' || w.subtopic === subSel)); };
     const subsOf = (t) => [...new Set(idx.filter((i) => ch.worked[i].topic === t).map((i) => ch.worked[i].subtopic).filter(Boolean))];
     const cnt = (f) => idx.filter(f).length;
-    const topicBar = () => topics.length > 1 ? `<div class="phase-bar topic-bar"><span class="pb-label">Topic:</span>
-        <button class="btn${topSel === 'all' ? ' btn-chalk' : ''}" type="button" data-topic="all">All · ${idx.length}</button>
-        ${topics.map((t) => `<button class="btn${topSel === t ? ' btn-chalk' : ''}" type="button" data-topic="${esc(t)}">${md(t)} · ${cnt((i) => ch.worked[i].topic === t)}</button>`).join('')}
-        ${topSel !== 'all' && subsOf(topSel).length > 1 ? `<div class="sub-row"><span class="pb-label">Section:</span>
-          <button class="btn${subSel === 'all' ? ' btn-chalk' : ''}" type="button" data-sub="all">All</button>
-          ${subsOf(topSel).map((s) => `<button class="btn${subSel === s ? ' btn-chalk' : ''}" type="button" data-sub="${esc(s)}">${md(s)} · ${cnt((i) => ch.worked[i].topic === topSel && ch.worked[i].subtopic === s)}</button>`).join('')}</div>` : ''}</div>` : '';
+    const topicBar = () => topics.length > 1 ? `<div class="fp-row topic-bar"><span class="pb-label">Topic</span>
+        <div class="fp-chips"><button class="btn chip${topSel === 'all' ? ' btn-chalk' : ''}" type="button" data-topic="all">All <i>${idx.length}</i></button>
+        ${topics.map((t) => `<button class="btn chip${topSel === t ? ' btn-chalk' : ''}" type="button" data-topic="${esc(t)}">${md(t)} <i>${cnt((i) => ch.worked[i].topic === t)}</i></button>`).join('')}</div></div>
+        ${topSel !== 'all' && subsOf(topSel).length > 1 ? `<div class="fp-row sub-row"><span class="pb-label">Section</span><div class="fp-chips">
+          <button class="btn chip${subSel === 'all' ? ' btn-chalk' : ''}" type="button" data-sub="all">All</button>
+          ${subsOf(topSel).map((x) => `<button class="btn chip${subSel === x ? ' btn-chalk' : ''}" type="button" data-sub="${esc(x)}">${md(x)} <i>${cnt((i) => ch.worked[i].topic === topSel && ch.worked[i].subtopic === x)}</i></button>`).join('')}</div></div>` : ''}` : '';
     const visible = (i) => (!mustOnly || ch.worked[i].priority !== 'optional') && (phaseSel === 'all' || phases[i] === phaseSel || phases[i] === 'mixed') && topicOK(i);
     body.innerHTML = `<p class="tab-intro">Try each step on paper first, then reveal it. A problem counts as done once every step is revealed.</p>
-      ${nMust ? `<div class="prio-bar"><span class="tag tag-must">★ Must do</span> ${nMust} &nbsp;·&nbsp; <span class="tag tag-optional">If time</span> ${nOpt}
-        <span class="prio-btns"><button class="btn${mustOnly ? '' : ' btn-chalk'}" type="button" data-prio="all">Show all</button><button class="btn${mustOnly ? ' btn-chalk' : ''}" type="button" data-prio="must">Must do only</button></span>
-        <p class="prio-def"><b>★ Must do</b> = a question from a recent paper (2025–2026) or Saurabh sir's Practice Paper, a question asked more than once, or the one problem picked to cover a question type. <b>If time</b> = extra practice of a type a must-do problem already covers, an older one-off question, or a sister-course paper. Hover a badge to see why that problem got it.</p></div>` : ''}
-      ${showPhase ? `<div class="phase-bar"><span class="pb-label">Syllabus:</span>
-        <button class="btn${phaseSel === 'all' ? ' btn-chalk' : ''}" type="button" data-phase="all">All</button>
-        <button class="btn${phaseSel === 'pre' ? ' btn-chalk' : ''}" type="button" data-phase="pre">Pre-mid (L1–8) · ${nPre}</button>
-        <button class="btn${phaseSel === 'post' ? ' btn-chalk' : ''}" type="button" data-phase="post">Post-mid (L9–16) · ${nPost}</button>
-        <span class="pb-note">A question with parts from both halves shows under both.</span></div>` : ''}
+      ${nMust || showPhase || topics.length > 1 ? `<section class="filter-panel" aria-label="Filter the problems">
+      ${nMust ? `<div class="fp-row prio-bar"><span class="pb-label">Show</span>
+        <div class="fp-chips"><button class="btn chip${mustOnly ? '' : ' btn-chalk'}" type="button" data-prio="all">All <i>${idx.length}</i></button><button class="btn chip${mustOnly ? ' btn-chalk' : ''}" type="button" data-prio="must">★ Must do only <i>${nMust}</i></button>
+        <span class="fp-key"><span class="tag tag-must">★ Must do</span> ${nMust} · <span class="tag tag-optional">If time</span> ${nOpt}</span></div>
+        <details class="fp-help"><summary>What do the badges mean?</summary><p class="prio-def"><b>★ Must do</b> = a question from a recent paper (2025–2026) or Saurabh sir's Practice Paper, a question asked more than once, or the one problem picked to cover a question type. <b>If time</b> = extra practice of a type a must-do problem already covers, an older one-off question, or a sister-course paper. Hover a badge to see why that problem got it.</p></details></div>` : ''}
+      ${showPhase ? `<div class="fp-row phase-bar"><span class="pb-label">Syllabus</span>
+        <div class="fp-chips"><button class="btn chip${phaseSel === 'all' ? ' btn-chalk' : ''}" type="button" data-phase="all">All</button>
+        <button class="btn chip${phaseSel === 'pre' ? ' btn-chalk' : ''}" type="button" data-phase="pre">Pre-mid (L1–8) <i>${nPre}</i></button>
+        <button class="btn chip${phaseSel === 'post' ? ' btn-chalk' : ''}" type="button" data-phase="post">Post-mid (L9–16) <i>${nPost}</i></button></div>
+        <p class="pb-note">A question with parts from both halves shows under both.</p></div>` : ''}
       <div class="topic-slot">${topicBar()}</div>
+      </section>` : ''}
       <div class="notebooks${mustOnly ? ' must-only' : ''}">
       ${idx.map((i) => [ch.worked[i], i]).map(([w, i]) => `
         <article class="notebook${w.revisit ? ' nb-revisit' : ''}${w.sirPick ? ' nb-sirpick' : ''}${w.priority === 'optional' ? ' nb-optional' : ''}" data-i="${i}" data-phase="${phases[i]}"${visible(i) ? '' : ' hidden'}>

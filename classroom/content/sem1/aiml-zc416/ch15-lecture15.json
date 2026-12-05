@@ -2225,19 +2225,19 @@
         },
         {
           "label": "STEP 1 · (a) Gram matrix",
-          "text": "x₁ = 0, so its row and column are 0. x₂·x₂ = 4, x₃·x₃ = 4, x₂·x₃ = 0.\nG = **[[0, 0, 0], [0, 4, 0], [0, 0, 4]]**"
+          "text": "**Formula** (Lecture 15, s. 6): Gram matrix Gᵢⱼ = xᵢᵀxⱼ (linear kernel)\nx₁ = 0, so its row and column are 0. x₂·x₂ = 4, x₃·x₃ = 4, x₂·x₃ = 0.\nG = **[[0, 0, 0], [0, 4, 0], [0, 0, 4]]**"
         },
         {
           "label": "STEP 2 · (b) Dual in one variable",
-          "text": "W(α) = Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼGᵢⱼ = α₁ + α₂ + α₃ − ½(4α₂² + 4α₃²)\nΣαᵢyᵢ = 0: −α₁ + α₂ + α₃ = 0 ⇒ α₁ = 2a (with α₂ = α₃ = a)\nW = 2a + a + a − ½(4a² + 4a²) = **4a − 4a²**\nW′ = 4 − 8a = 0 ⇒ **a = ½** ⇒ α = (1, ½, ½), W* = 2 − 1 = **1**"
+          "text": "**Formula** (Lecture 15, s. 5–6): dual: max Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼxᵢᵀxⱼ s.t. αᵢ ≥ 0, Σαᵢyᵢ = 0\nW(α) = Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼGᵢⱼ = α₁ + α₂ + α₃ − ½(4α₂² + 4α₃²)\nΣαᵢyᵢ = 0: −α₁ + α₂ + α₃ = 0 ⇒ α₁ = 2a (with α₂ = α₃ = a)\nW = 2a + a + a − ½(4a² + 4a²) = **4a − 4a²**\nW′ = 4 − 8a = 0 ⇒ **a = ½** ⇒ α = (1, ½, ½), W* = 2 − 1 = **1**"
         },
         {
           "label": "STEP 3 · (c) w and b",
-          "text": "w = Σαᵢyᵢxᵢ = 1(−1)(0, 0) + ½(+1)(2, 0) + ½(+1)(0, 2) = **(1, 1)**\nFrom x₂ (y = +1): 2 + b = 1 ⇒ **b = −1**. *Check x₁:* (−1)(0 − 1) = 1 ✓\nBoundary: **x₁ + x₂ = 1**"
+          "text": "**Formula** (Lecture 15, s. 7–10): w = Σαᵢyᵢxᵢ; b from a support vector: y_s(wᵀx_s + b) = 1\nw = Σαᵢyᵢxᵢ = 1(−1)(0, 0) + ½(+1)(2, 0) + ½(+1)(0, 2) = **(1, 1)**\nFrom x₂ (y = +1): 2 + b = 1 ⇒ **b = −1**. *Check x₁:* (−1)(0 − 1) = 1 ✓\nBoundary: **x₁ + x₂ = 1**"
         },
         {
           "label": "STEP 4 · (d) Strong duality",
-          "text": "½‖w‖² = ½(1 + 1) = **1** = W* ✓"
+          "text": "**Formula** (Lecture 14, s. 9): strong duality: primal ½‖w‖² = dual W*\n½‖w‖² = ½(1 + 1) = **1** = W* ✓"
         },
         {
           "label": "Where marks are lost",
@@ -2271,15 +2271,15 @@
         },
         {
           "label": "STEP 1 · (a) Slacks",
-          "text": "f = wᵀx + b. For w = (1, −1): f = x₁ − x₂. For w = (2, −2): f = 2(x₁ − x₂).\n\n| point | y | f (w = (1, −1)) | yf | ξ | ξ for (2, −2) |\n| (3, 1) | +1 | 2 | 2 | 0 | 0 |\n| (1, 0.5) | +1 | 0.5 | 0.5 | **0.5** | 0 |\n| (0, 1) | −1 | −1 | 1 | 0 | 0 |\n| (2, 1.5) | −1 | 0.5 | −0.5 | **1.5** | 2 |\n| (1, 2) | −1 | −1 | 1 | 0 | 0 |"
+          "text": "**Formula** (Lecture 15, s. 19–22): slack ξᵢ = max(0, 1 − yᵢ f(xᵢ)) (hinge loss, L15 s. 14–15)\nf = wᵀx + b. For w = (1, −1): f = x₁ − x₂. For w = (2, −2): f = 2(x₁ − x₂).\n\n| point | y | f (w = (1, −1)) | yf | ξ | ξ for (2, −2) |\n| (3, 1) | +1 | 2 | 2 | 0 | 0 |\n| (1, 0.5) | +1 | 0.5 | 0.5 | **0.5** | 0 |\n| (0, 1) | −1 | −1 | 1 | 0 | 0 |\n| (2, 1.5) | −1 | 0.5 | −0.5 | **1.5** | 2 |\n| (1, 2) | −1 | −1 | 1 | 0 | 0 |"
         },
         {
           "label": "STEP 2 · (b) Classify the points",
-          "text": "(3, 1), (0, 1), (1, 2): ξ = 0 ⇒ **on or outside the margin**.\n(1, 0.5): ξ = 0.5 ⇒ **inside the margin, still correct**.\n(2, 1.5): ξ = 1.5 > 1 ⇒ **misclassified**."
+          "text": "**Formula** (Lecture 15, s. 20–22): ξ = 0 on/outside the margin; 0 < ξ ≤ 1 inside but correct; ξ > 1 misclassified\n(3, 1), (0, 1), (1, 2): ξ = 0 ⇒ **on or outside the margin**.\n(1, 0.5): ξ = 0.5 ⇒ **inside the margin, still correct**.\n(2, 1.5): ξ = 1.5 > 1 ⇒ **misclassified**."
         },
         {
           "label": "STEP 3 · (c) Objectives",
-          "text": "(1, −1): ½‖w‖² = ½(1 + 1) = 1, Σξ = 0.5 + 1.5 = 2\n(2, −2): ½‖w‖² = ½(4 + 4) = 4, Σξ = 2\n\n| | ½‖w‖² + C·Σξ, C = 1 | C = 10 |\n| (1, −1) | 1 + 2 = **3** | 1 + 20 = **21** |\n| (2, −2) | 4 + 2 = 6 | 4 + 20 = 24 |\n\nThe first is better for both C: the same slack total, but a smaller ‖w‖ (wider margin)."
+          "text": "**Formula** (Lecture 15, s. 18–22): soft margin: min ½‖w‖² + C Σξᵢ; C trades margin width against slack\n(1, −1): ½‖w‖² = ½(1 + 1) = 1, Σξ = 0.5 + 1.5 = 2\n(2, −2): ½‖w‖² = ½(4 + 4) = 4, Σξ = 2\n\n| | ½‖w‖² + C·Σξ, C = 1 | C = 10 |\n| (1, −1) | 1 + 2 = **3** | 1 + 20 = **21** |\n| (2, −2) | 4 + 2 = 6 | 4 + 20 = 24 |\n\nThe first is better for both C: the same slack total, but a smaller ‖w‖ (wider margin)."
         },
         {
           "label": "Where marks are lost",

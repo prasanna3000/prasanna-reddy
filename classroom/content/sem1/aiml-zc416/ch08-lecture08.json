@@ -957,39 +957,39 @@
         },
         {
           "label": "STEP 1 · (a) Partial derivatives",
-          "text": "f_{x} = 3x² − 12\nf_{y} = 3y² − 3\n∇f = (3x² − 12, 3y² − 3)"
+          "text": "**Formula** (Lecture 6, s. 13–14): partial derivative: differentiate in one variable, hold the other constant; ∇f = (f_x, f_y)\nf_{x} = 3x² − 12\nf_{y} = 3y² − 3\n∇f = (3x² − 12, 3y² − 3)"
         },
         {
           "label": "STEP 2 · (a) Set ∇f = 0",
-          "text": "3x² − 12 = 0 ⇒ x² = 4 ⇒ x = 2 or x = −2\n3y² − 3 = 0 ⇒ y² = 1 ⇒ y = 1 or y = −1"
+          "text": "**Formula** (Lecture 6, s. 15; Lecture 8, s. 13): stationary point: ∇f = 0 (f_x = f_y = 0)\n3x² − 12 = 0 ⇒ x² = 4 ⇒ x = 2 or x = −2\n3y² − 3 = 0 ⇒ y² = 1 ⇒ y = 1 or y = −1"
         },
         {
           "label": "STEP 3 · (a) Stationary points",
-          "text": "Every x with every y: **(2, 1), (2, −1), (−2, 1), (−2, −1)**"
+          "text": "**Formula** (Lecture 8, s. 13): stationary points = all solutions of f_x = 0 and f_y = 0 together\nEvery x with every y: **(2, 1), (2, −1), (−2, 1), (−2, −1)**"
         },
         {
           "label": "STEP 4 · (b) Second partials and Hessian",
-          "text": "f_{xx} = 6x\nf_{yy} = 6y\nf_{xy} = 0\n**H = [[6x, 0], [0, 6y]]**"
+          "text": "**Formula** (Lecture 8, s. 16): Hessian H = [[f_xx, f_xy], [f_xy, f_yy]]\nf_{xx} = 6x\nf_{yy} = 6y\nf_{xy} = 0\n**H = [[6x, 0], [0, 6y]]**"
         },
         {
           "label": "STEP 5 · (c) D formula",
-          "text": "D = f_{xx}f_{yy} − f_{xy}² = (6x)(6y) − 0 = 36xy"
+          "text": "**Formula** (Lecture 8, s. 14–15): D = f_xx f_yy − f_xy²: D > 0, f_xx > 0 → local min; D > 0, f_xx < 0 → local max; D < 0 → saddle\nD = f_{xx}f_{yy} − f_{xy}² = (6x)(6y) − 0 = 36xy"
         },
         {
           "label": "STEP 6 · (c) Point (2, 1)",
-          "text": "f_{xx} = 12, D = 36(2)(1) = 72 > 0, f_{xx} > 0 ⇒ **local minimum**\nf = 8 − 24 + 1 − 3 = **−18**"
+          "text": "**Formula** (Lecture 8, s. 15): D = f_xx f_yy − f_xy²: D > 0, f_xx > 0 → local min; D > 0, f_xx < 0 → local max; D < 0 → saddle\nf_{xx} = 12, D = 36(2)(1) = 72 > 0, f_{xx} > 0 ⇒ **local minimum**\nf = 8 − 24 + 1 − 3 = **−18**"
         },
         {
           "label": "STEP 7 · (c) Point (2, −1)",
-          "text": "D = 36(2)(−1) = −72 < 0 ⇒ **saddle**\nf = 8 − 24 − 1 + 3 = **−14**"
+          "text": "**Formula** (Lecture 8, s. 14–15): D = f_xx f_yy − f_xy²: D > 0, f_xx > 0 → local min; D > 0, f_xx < 0 → local max; D < 0 → saddle\nD = 36(2)(−1) = −72 < 0 ⇒ **saddle**\nf = 8 − 24 − 1 + 3 = **−14**"
         },
         {
           "label": "STEP 8 · (c) Point (−2, 1)",
-          "text": "D = 36(−2)(1) = −72 < 0 ⇒ **saddle**\nf = −8 + 24 + 1 − 3 = **14**"
+          "text": "**Formula** (Lecture 8, s. 14–15): D = f_xx f_yy − f_xy²: D > 0, f_xx > 0 → local min; D > 0, f_xx < 0 → local max; D < 0 → saddle\nD = 36(−2)(1) = −72 < 0 ⇒ **saddle**\nf = −8 + 24 + 1 − 3 = **14**"
         },
         {
           "label": "STEP 9 · (c) Point (−2, −1)",
-          "text": "f_{xx} = −12, D = 36(−2)(−1) = 72 > 0, f_{xx} < 0 ⇒ **local maximum**\nf = −8 + 24 − 1 + 3 = **18**"
+          "text": "**Formula** (Lecture 8, s. 15): D = f_xx f_yy − f_xy²: D > 0, f_xx > 0 → local min; D > 0, f_xx < 0 → local max; D < 0 → saddle\nf_{xx} = −12, D = 36(−2)(−1) = 72 > 0, f_{xx} < 0 ⇒ **local maximum**\nf = −8 + 24 − 1 + 3 = **18**"
         },
         {
           "label": "Answers at a glance",
@@ -1027,35 +1027,35 @@
         },
         {
           "label": "STEP 1 · (a) Partial derivatives",
-          "text": "f_{x} = 3x² − 3y\nf_{y} = 3y² − 3x"
+          "text": "**Formula** (Lecture 6, s. 13–14): f_x, f_y (one variable at a time)\nf_{x} = 3x² − 3y\nf_{y} = 3y² − 3x"
         },
         {
           "label": "STEP 2 · (a) First equation",
-          "text": "3x² − 3y = 0 ⇒ **y = x²**"
+          "text": "**Formula** (Lecture 8, s. 13): stationary: f_x = 0\n3x² − 3y = 0 ⇒ **y = x²**"
         },
         {
           "label": "STEP 3 · (a) Substitute into the second",
-          "text": "3(x²)² − 3x = 0\n3x⁴ − 3x = 0\n3x(x³ − 1) = 0 ⇒ x = 0 or x³ = 1 ⇒ x = 1"
+          "text": "**Formula** (Lecture 8, s. 13): and f_y = 0 at the same point\n3(x²)² − 3x = 0\n3x⁴ − 3x = 0\n3x(x³ − 1) = 0 ⇒ x = 0 or x³ = 1 ⇒ x = 1"
         },
         {
           "label": "STEP 4 · (a) Points",
-          "text": "x = 0 ⇒ y = 0² = 0;   x = 1 ⇒ y = 1² = 1\n**(0, 0) and (1, 1)**"
+          "text": "**Formula** (Lecture 8, s. 13): stationary points\nx = 0 ⇒ y = 0² = 0;   x = 1 ⇒ y = 1² = 1\n**(0, 0) and (1, 1)**"
         },
         {
           "label": "STEP 5 · (b) Second partials and Hessian",
-          "text": "f_{xx} = 6x\nf_{yy} = 6y\nf_{xy} = −3\n**H = [[6x, −3], [−3, 6y]]**"
+          "text": "**Formula** (Lecture 8, s. 16): H = [[f_xx, f_xy], [f_xy, f_yy]]\nf_{xx} = 6x\nf_{yy} = 6y\nf_{xy} = −3\n**H = [[6x, −3], [−3, 6y]]**"
         },
         {
           "label": "STEP 6 · (c) D formula",
-          "text": "D = (6x)(6y) − (−3)² = 36xy − 9"
+          "text": "**Formula** (Lecture 8, s. 14–15): D = f_xx f_yy − f_xy²: D > 0, f_xx > 0 → local min; D > 0, f_xx < 0 → local max; D < 0 → saddle\nD = (6x)(6y) − (−3)² = 36xy − 9"
         },
         {
           "label": "STEP 7 · (c) Point (0, 0)",
-          "text": "D = 0 − 9 = −9 < 0 ⇒ **saddle**\nf = 0 + 0 − 0 = **0**"
+          "text": "**Formula** (Lecture 8, s. 14–15): D = f_xx f_yy − f_xy²: D > 0, f_xx > 0 → local min; D > 0, f_xx < 0 → local max; D < 0 → saddle\nD = 0 − 9 = −9 < 0 ⇒ **saddle**\nf = 0 + 0 − 0 = **0**"
         },
         {
           "label": "STEP 8 · (c) Point (1, 1)",
-          "text": "D = 36 − 9 = 27 > 0, f_{xx} = 6 > 0 ⇒ **local minimum**\nf = 1 + 1 − 3 = **−1**"
+          "text": "**Formula** (Lecture 8, s. 15): D = f_xx f_yy − f_xy²: D > 0, f_xx > 0 → local min; D > 0, f_xx < 0 → local max; D < 0 → saddle\nD = 36 − 9 = 27 > 0, f_{xx} = 6 > 0 ⇒ **local minimum**\nf = 1 + 1 − 3 = **−1**"
         },
         {
           "label": "Answers at a glance",
@@ -1093,47 +1093,47 @@
         },
         {
           "label": "STEP 1 · (a) Derivative",
-          "text": "F′(x) = 12x³ − 12x² − 24x"
+          "text": "**Formula** (Lecture 6, s. 4–5): d/dx xⁿ = n xⁿ⁻¹\nF′(x) = 12x³ − 12x² − 24x"
         },
         {
           "label": "STEP 2 · (a) Factor",
-          "text": "F′(x) = 12x(x² − x − 2) = 12x(x − 2)(x + 1)"
+          "text": "**Formula** (Lecture 6, s. 4–5): factor F′ to find its roots\nF′(x) = 12x(x² − x − 2) = 12x(x − 2)(x + 1)"
         },
         {
           "label": "STEP 3 · (a) Critical points",
-          "text": "F′ = 0 ⇒ **x = 0, x = 2, x = −1**"
+          "text": "**Formula** (Lecture 8, s. 13 (1-D case)): critical points: F′(x) = 0\nF′ = 0 ⇒ **x = 0, x = 2, x = −1**"
         },
         {
           "label": "STEP 4 · (b) Second derivative",
-          "text": "F″(x) = 36x² − 24x − 24"
+          "text": "**Formula** (Lecture 6, s. 4–5): F″ = derivative of F′\nF″(x) = 36x² − 24x − 24"
         },
         {
           "label": "STEP 5 · (b) x = −1",
-          "text": "F″(−1) = 36 + 24 − 24 = 36 > 0 ⇒ **local min**\nF(−1) = 3 + 4 − 12 + 5 = **0**"
+          "text": "**Formula** (1-D second-derivative test: sir's formula list): F′(c) = 0, F″(c) > 0 ⇒ local min; F″(c) < 0 ⇒ local max\nF″(−1) = 36 + 24 − 24 = 36 > 0 ⇒ **local min**\nF(−1) = 3 + 4 − 12 + 5 = **0**"
         },
         {
           "label": "STEP 6 · (b) x = 0",
-          "text": "F″(0) = −24 < 0 ⇒ **local max**\nF(0) = **5**"
+          "text": "**Formula** (1-D second-derivative test: sir's formula list): F″(c) < 0 ⇒ local max\nF″(0) = −24 < 0 ⇒ **local max**\nF(0) = **5**"
         },
         {
           "label": "STEP 7 · (b) x = 2",
-          "text": "F″(2) = 144 − 48 − 24 = 72 > 0 ⇒ **local min**\nF(2) = 48 − 32 − 48 + 5 = **−27**"
+          "text": "**Formula** (1-D second-derivative test: sir's formula list): F″(c) > 0 ⇒ local min\nF″(2) = 144 − 48 − 24 = 72 > 0 ⇒ **local min**\nF(2) = 48 − 32 − 48 + 5 = **−27**"
         },
         {
           "label": "STEP 8 · (c) Global minimum",
-          "text": "F → +∞ as x → ±∞ (leading term 3x⁴), so the global minimum is the lower local minimum:\n−27 < 0 ⇒ **x = 2, F = −27**"
+          "text": "**Formula** (Lecture 10, s. 11–12): global min = lowest of the local minima when F → +∞ at both ends\nF → +∞ as x → ±∞ (leading term 3x⁴), so the global minimum is the lower local minimum:\n−27 < 0 ⇒ **x = 2, F = −27**"
         },
         {
           "label": "STEP 9 · (d) Gradient at x₀ = −2",
-          "text": "F′(−2) = 12(−2)(−2 − 2)(−2 + 1) = 12(−2)(−4)(−1) = −96"
+          "text": "**Formula** (Lecture 6, s. 4–5): evaluate F′ at x₀\nF′(−2) = 12(−2)(−2 − 2)(−2 + 1) = 12(−2)(−4)(−1) = −96"
         },
         {
           "label": "STEP 10 · (d) One GD step",
-          "text": "x₁ = x₀ − ηF′(x₀) = −2 − 0.01(−96) = −2 + 0.96 = **−1.04**"
+          "text": "**Formula** (Lecture 9, s. 8–9): GD: x₁ = x₀ − η F′(x₀)\nx₁ = x₀ − ηF′(x₀) = −2 − 0.01(−96) = −2 + 0.96 = **−1.04**"
         },
         {
           "label": "STEP 11 · (d) Which minimum it heads to",
-          "text": "F′(−2) = −96 < 0, so GD moves x to the **right**: −2 → −1.04.\nThe nearest minimum on that side is x = −1, and x₁ = −1.04 is already next to it.\n**GD heads to the local minimum x = −1 (F = 0), not the global minimum x = 2** (the hump at x = 0 is in the way)."
+          "text": "**Formula** (Lecture 10, s. 11–13): GD follows the downhill side and stops in the nearest local minimum\nF′(−2) = −96 < 0, so GD moves x to the **right**: −2 → −1.04.\nThe nearest minimum on that side is x = −1, and x₁ = −1.04 is already next to it.\n**GD heads to the local minimum x = −1 (F = 0), not the global minimum x = 2** (the hump at x = 0 is in the way)."
         },
         {
           "label": "Answers at a glance",
@@ -1171,35 +1171,35 @@
         },
         {
           "label": "STEP 1 · Formula",
-          "text": "T₂(x₀ + h) = f(x₀) + f_{x}h₁ + f_{y}h₂ + ½(f_{xx}h₁² + 2f_{xy}h₁h₂ + f_{yy}h₂²)"
+          "text": "**Formula** (Lecture 8, s. 11–13): T₂(x₀ + h) = f(x₀) + ∇f(x₀)ᵀh + ½ hᵀH(x₀)h\nT₂(x₀ + h) = f(x₀) + f_{x}h₁ + f_{y}h₂ + ½(f_{xx}h₁² + 2f_{xy}h₁h₂ + f_{yy}h₂²)"
         },
         {
           "label": "STEP 2 · (a) Value",
-          "text": "f(1, 0) = 1·e⁰ = 1"
+          "text": "**Formula** (Lecture 8, s. 11): zeroth-order term f(x₀)\nf(1, 0) = 1·e⁰ = 1"
         },
         {
           "label": "STEP 3 · (a) First partials",
-          "text": "f_{x} = e^{y} ⇒ f_{x}(1, 0) = 1\nf_{y} = xe^{y} ⇒ f_{y}(1, 0) = 1\n**∇f(1, 0) = (1, 1)**"
+          "text": "**Formula** (Lecture 6, s. 13–14): ∇f = (f_x, f_y) at x₀\nf_{x} = e^{y} ⇒ f_{x}(1, 0) = 1\nf_{y} = xe^{y} ⇒ f_{y}(1, 0) = 1\n**∇f(1, 0) = (1, 1)**"
         },
         {
           "label": "STEP 4 · (a) Second partials",
-          "text": "f_{xx} = 0 ⇒ 0\nf_{xy} = e^{y} ⇒ 1\nf_{yy} = xe^{y} ⇒ 1\n**H(1, 0) = [[0, 1], [1, 1]]**"
+          "text": "**Formula** (Lecture 8, s. 16): H = [[f_xx, f_xy], [f_xy, f_yy]] at x₀\nf_{xx} = 0 ⇒ 0\nf_{xy} = e^{y} ⇒ 1\nf_{yy} = xe^{y} ⇒ 1\n**H(1, 0) = [[0, 1], [1, 1]]**"
         },
         {
           "label": "STEP 5 · (b) Matrix form",
-          "text": "T₂ = 1 + [1, 1]·[[h₁], [h₂]] + ½·[h₁, h₂]·[[0, 1], [1, 1]]·[[h₁], [h₂]]"
+          "text": "**Formula** (Lecture 8, s. 11–13): T₂ = f + ∇fᵀh + ½ hᵀHh\nT₂ = 1 + [1, 1]·[[h₁], [h₂]] + ½·[h₁, h₂]·[[0, 1], [1, 1]]·[[h₁], [h₂]]"
         },
         {
           "label": "STEP 6 · (b) Expand",
-          "text": "hᵀHh = 0·h₁² + 2·1·h₁h₂ + 1·h₂² = 2h₁h₂ + h₂²\nT₂ = 1 + h₁ + h₂ + ½(2h₁h₂ + h₂²)\n**T₂ = 1 + h₁ + h₂ + h₁h₂ + ½h₂²**"
+          "text": "**Formula** (Lecture 8, s. 12–13): hᵀHh = f_xx h₁² + 2f_xy h₁h₂ + f_yy h₂²\nhᵀHh = 0·h₁² + 2·1·h₁h₂ + 1·h₂² = 2h₁h₂ + h₂²\nT₂ = 1 + h₁ + h₂ + ½(2h₁h₂ + h₂²)\n**T₂ = 1 + h₁ + h₂ + h₁h₂ + ½h₂²**"
         },
         {
           "label": "STEP 7 · (c) Plug in h = (0.1, 0.1)",
-          "text": "T₂ = 1 + 0.1 + 0.1 + (0.1)(0.1) + ½(0.1)²\n= 1 + 0.1 + 0.1 + 0.01 + 0.005 = **1.215**"
+          "text": "**Formula** (Lecture 8, s. 11–13): substitute h\nT₂ = 1 + 0.1 + 0.1 + (0.1)(0.1) + ½(0.1)²\n= 1 + 0.1 + 0.1 + 0.01 + 0.005 = **1.215**"
         },
         {
           "label": "STEP 8 · (c) Error",
-          "text": "Exact: f(1.1, 0.1) = 1.1·e^{0.1} = 1.1 × 1.105171 = 1.215688\nError = 1.215688 − 1.215 ≈ **0.00069**"
+          "text": "**Formula** (not on the slides · sir's formula list): error = exact f(x₀ + h) − T₂\nExact: f(1.1, 0.1) = 1.1·e^{0.1} = 1.1 × 1.105171 = 1.215688\nError = 1.215688 − 1.215 ≈ **0.00069**"
         },
         {
           "label": "Answers at a glance",
