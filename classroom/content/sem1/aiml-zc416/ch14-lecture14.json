@@ -1641,48 +1641,32 @@
           "text": "(a) ½‖w‖² + one constraint yᵢ(wᵀxᵢ + b) ≥ 1 per point, numbers put in.\n(b) Rewrite each line as wᵀx + b = 0 → read off w and b → put every point into f(x) = wᵀx + b → the sign must match the label.\n(c) Distance = |f(x)|/‖w‖; the smallest is the margin; bigger wins.\n(d) Score yᵢf(xᵢ) ≥ 1 for all four, then ½‖w‖²."
         },
         {
-          "label": "Notation",
-          "text": "Points x₁ = (1, 3), x₂ = (3, 3) with y = +1; x₃ = (1, 1), x₄ = (3, 1) with y = −1.\nDecision function f(x) = wᵀx + b = w₁x₁ + w₂x₂ + b. The line is f(x) = 0."
+          "label": "Given",
+          "text": "Training data:\n$$\\begin{aligned} x_1 &= (1, 3), & y_1 &= +1 \\\\ x_2 &= (3, 3), & y_2 &= +1 \\\\ x_3 &= (1, 1), & y_3 &= -1 \\\\ x_4 &= (3, 1), & y_4 &= -1 \\end{aligned}$$\nTwo candidate separating lines are\n$$L_1: x_2 - 2 = 0$$\n$$L_2: x_1 + 4x_2 - 9 = 0$$\nWe need to compare their margins."
         },
         {
-          "label": "STEP 1 · (a) The objective",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472\n$$\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2} \\text{ subject to } y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\text{ for every point }$$\nMake ‖w‖ as small as possible (that makes the margin 1/‖w‖ as big as possible):\nmin ½‖w‖² = ½(w₁² + w₂²)"
+          "label": "(a) Hard-margin SVM primal with all four constraints",
+          "text": "The hard-margin SVM primal problem is (Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472)\n$$\\boxed{\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2}}$$\nsubject to\n$$y_i(w^{T}x_i + b) \\geq 1$$\nLet\n$$w = \\begin{bmatrix} w_1 \\\\ w_2 \\end{bmatrix}$$\nThen,\n$$w^{T}x_i = w_1x_{i1} + w_2x_{i2}$$\n**For the first point:** x₁ = (1, 3), y₁ = +1\n$$w_1 + 3w_2 + b \\geq 1$$\n**For the second point:** x₂ = (3, 3), y₂ = +1\n$$3w_1 + 3w_2 + b \\geq 1$$\n**For the third point:** x₃ = (1, 1), y₃ = −1\n$$-(w_1 + w_2 + b) \\geq 1$$\n**For the fourth point:** x₄ = (3, 1), y₄ = −1\n$$-(3w_1 + w_2 + b) \\geq 1$$\nTherefore, the complete primal problem is\n$$\\boxed{\\begin{aligned} \\min_{w_1, w_2, b} \\quad & \\tfrac{1}{2}(w_1^{2} + w_2^{2}) \\\\ \\text{subject to} \\quad & w_1 + 3w_2 + b \\geq 1 \\\\ & 3w_1 + 3w_2 + b \\geq 1 \\\\ & -(w_1 + w_2 + b) \\geq 1 \\\\ & -(3w_1 + w_2 + b) \\geq 1 \\end{aligned}}$$"
         },
         {
-          "label": "STEP 2 · (a) One constraint per point",
-          "text": "Rule yᵢ(wᵀxᵢ + b) ≥ 1, each point put in:\nx₁ = (1, 3), y = +1: +1·(w₁ + 3w₂ + b) ≥ 1 ⇒ **w₁ + 3w₂ + b ≥ 1**\nx₂ = (3, 3), y = +1: +1·(3w₁ + 3w₂ + b) ≥ 1 ⇒ **3w₁ + 3w₂ + b ≥ 1**\nx₃ = (1, 1), y = −1: −1·(w₁ + w₂ + b) ≥ 1 ⇒ **−(w₁ + w₂ + b) ≥ 1**\nx₄ = (3, 1), y = −1: −1·(3w₁ + w₂ + b) ≥ 1 ⇒ **−(3w₁ + w₂ + b) ≥ 1**"
+          "label": "(b) Both L₁ and L₂ separate the data",
+          "text": "A line separates the data correctly if the predicted signs match the class labels. For a line (Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478)\n$$f(x) = w^{T}x + b$$\nwe need:\n• f(x) > 0 for positive-class points.\n• f(x) < 0 for negative-class points.\n**Line L₁**\nGiven\n$$L_1: x_2 - 2 = 0$$\nTherefore,\n$$f_1(x) = x_2 - 2$$\nSubstitute all four training points:\n| Point | Class y | f₁(x) = x₂ − 2 |\n| (1, 3) | +1 | 3 − 2 = 1 |\n| (3, 3) | +1 | 3 − 2 = 1 |\n| (1, 1) | −1 | 1 − 2 = −1 |\n| (3, 1) | −1 | 1 − 2 = −1 |\nThe positive points produce positive values and the negative points produce negative values. Therefore,\n$$\\boxed{L_1 \\text{ separates the data correctly}}$$\n**Line L₂**\nGiven\n$$L_2: x_1 + 4x_2 - 9 = 0$$\nTherefore,\n$$f_2(x) = x_1 + 4x_2 - 9$$\nSubstitute all four training points:\n| Point | Class y | f₂(x) = x₁ + 4x₂ − 9 |\n| (1, 3) | +1 | 1 + 12 − 9 = 4 |\n| (3, 3) | +1 | 3 + 12 − 9 = 6 |\n| (1, 1) | −1 | 1 + 4 − 9 = −4 |\n| (3, 1) | −1 | 3 + 4 − 9 = −2 |\nAgain, the positive points produce positive values and the negative points produce negative values. Therefore,\n$$\\boxed{L_2 \\text{ also separates the data correctly}}$$\nHence, both lines are valid separating lines."
         },
         {
-          "label": "STEP 3 · (b) Read off w and b for L₁: x₂ − 2 = 0",
-          "text": "Compare with w₁x₁ + w₂x₂ + b = 0: there is no x₁ term.\n**w = [[0], [1]], b = −2**, so f(x) = x₂ − 2"
+          "label": "(c) Distance to the nearest point; which line is better?",
+          "text": "**Important formula:** the perpendicular distance of a point x from the hyperplane wᵀx + b = 0 is (Lecture 14 watermarked deck · slides ‘Setting Primal SVM Problem’ and ‘How max r is turned into min ½‖w‖²’, watermarked PDF p. 453–454, 456)\n$$\\boxed{d(x, L) = \\frac{|w^{T}x + b|}{\\|w\\|}}$$\nThe margin (distance from the separating line to the nearest training point) is the minimum of these distances.\n**For L₁**\nGiven\n$$x_2 - 2 = 0$$\nComparing with\n$$w^{T}x + b = 0$$\nwe get\n$$w = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}, \\qquad b = -2$$\nCalculate the norm:\n$$\\|w\\| = \\sqrt{0^{2} + 1^{2}} = 1$$\nFrom part (b), the absolute function values are\n$$|f_1(x_i)| = 1, 1, 1, 1$$\nTherefore, the distances are\n$$d_i = \\frac{|f_1(x_i)|}{\\|w\\|}$$\n$$d_i = \\frac{1}{1} = 1$$\nfor all four points. Hence, the minimum distance is\n$$\\boxed{d_{\\min}(L_1) = 1}$$\n**For L₂**\nGiven\n$$x_1 + 4x_2 - 9 = 0$$\nwe get\n$$w = \\begin{bmatrix} 1 \\\\ 4 \\end{bmatrix}, \\qquad b = -9$$\nCalculate the norm:\n$$\\|w\\| = \\sqrt{1^{2} + 4^{2}}$$\n$$= \\sqrt{1 + 16}$$\n$$\\|w\\| = \\sqrt{17}$$\nFrom part (b), the absolute function values are\n$$|f_2(x_i)| = 4, 6, 4, 2$$\nTherefore, the distances are\n$$d_i = \\frac{|f_2(x_i)|}{\\sqrt{17}}$$\nThe four distances are\n$$\\frac{4}{\\sqrt{17}}, \\quad \\frac{6}{\\sqrt{17}}, \\quad \\frac{4}{\\sqrt{17}}, \\quad \\frac{2}{\\sqrt{17}}$$\nThe minimum distance is\n$$d_{\\min}(L_2) = \\frac{2}{\\sqrt{17}}$$\n$$\\boxed{d_{\\min}(L_2) \\approx 0.4851}$$\n**Compare the margins**\n$$\\begin{aligned} L_1 &: 1 \\\\ L_2 &: 0.4851 \\end{aligned}$$\nSince\n$$1 > 0.4851$$\nwe conclude that\n$$\\boxed{L_1 \\text{ has the bigger margin}}$$\nTherefore, L₁ is the better separating line."
         },
         {
-          "label": "STEP 4 · (b) Sign test for L₁",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$\\begin{gathered}f(x) = w^{\\top}x + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nx₁ = (1, 3): f = 3 − 2 = 1 > 0, label +1 ✓\nx₂ = (3, 3): f = 3 − 2 = 1 > 0, label +1 ✓\nx₃ = (1, 1): f = 1 − 2 = −1 < 0, label −1 ✓\nx₄ = (3, 1): f = 1 − 2 = −1 < 0, label −1 ✓\nEvery sign matches its label ⇒ **L₁ separates the data**"
+          "label": "(d) w = (0, 1), b = −2 satisfies all primal constraints; ½‖w‖²",
+          "text": "Given\n$$w = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}, \\qquad b = -2$$\nThe primal constraints are\n$$y_i(w^{T}x_i + b) \\geq 1$$\nCheck each training point.\n**For x₁ = (1, 3), y₁ = +1:**\n$$y_1(w^{T}x_1 + b) = +1(0(1) + 1(3) - 2)$$\n$$= 1$$\n**For x₂ = (3, 3), y₂ = +1:**\n$$y_2(w^{T}x_2 + b) = +1(0(3) + 1(3) - 2)$$\n$$= 1$$\n**For x₃ = (1, 1), y₃ = −1:**\n$$y_3(w^{T}x_3 + b) = -1(0(1) + 1(1) - 2)$$\n$$= -1(-1) = 1$$\n**For x₄ = (3, 1), y₄ = −1:**\n$$y_4(w^{T}x_4 + b) = -1(0(3) + 1(1) - 2)$$\n$$= -1(-1) = 1$$\nAll four constraints are satisfied:\n$$\\boxed{1, 1, 1, 1 \\geq 1}$$\nAll four points lie exactly on the margin boundaries.\nNow calculate the objective function:\n$$\\tfrac{1}{2}\\|w\\|^{2} = \\tfrac{1}{2}(w_1^{2} + w_2^{2})$$\n$$= \\tfrac{1}{2}(0^{2} + 1^{2})$$\n$$\\boxed{\\tfrac{1}{2}\\|w\\|^{2} = 0.5}$$"
         },
         {
-          "label": "STEP 5 · (b) Read off w and b for L₂: x₁ + 4x₂ − 9 = 0",
-          "text": "**w = [[1], [4]], b = −9**, so f(x) = x₁ + 4x₂ − 9"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | Primal: minimise ½(w₁² + w₂²) subject to the four constraints derived above |\n| (b) | Both L₁ and L₂ separate the data |\n| (c) | L₁: margin = 1; L₂: margin = 2/√17 ≈ 0.4851. **L₁ is better.** |\n| (d) | All constraints give 1 ≥ 1; objective value = 0.5 |"
         },
         {
-          "label": "STEP 6 · (b) Sign test for L₂",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$\\begin{gathered}f(x) = w^{\\top}x + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nx₁ = (1, 3): f = 1 + 12 − 9 = 4 > 0, label +1 ✓\nx₂ = (3, 3): f = 3 + 12 − 9 = 6 > 0, label +1 ✓\nx₃ = (1, 1): f = 1 + 4 − 9 = −4 < 0, label −1 ✓\nx₄ = (3, 1): f = 3 + 4 − 9 = −2 < 0, label −1 ✓\nEvery sign matches ⇒ **L₂ separates the data**"
-        },
-        {
-          "label": "STEP 7 · (c) Distance to the nearest point",
-          "text": "**Formula** · Lecture 14 watermarked deck · slides 'Setting Primal SVM Problem' and 'How max r is turned into min ½‖w‖²', watermarked PDF p. 453–454, 456\n$$\\text{distance of } x \\text{ from the line } = \\frac{|w^{\\top}x + b|}{\\|w\\|}$$\nL₁: ‖w‖ = √(0² + 1²) = 1; |f| = 1, 1, 1, 1 (Step 4) ⇒ distances 1, 1, 1, 1 ⇒ nearest **1**\nL₂: ‖w‖ = √(1² + 4²) = √17 ≈ 4.123; |f| = 4, 6, 4, 2 (Step 6) ⇒ nearest 2/√17 ≈ **0.4851** (at (3, 1))"
-        },
-        {
-          "label": "STEP 8 · (c) Which line is better",
-          "text": "1 > 0.4851 ⇒ **L₁ is the better separator**: the SVM picks the line farthest from the closest points.\nL₂ is not in canonical form (its closest point gives |f| = 2, not 1), which is why the distance formula |f|/‖w‖ is used instead of 1/‖w‖."
-        },
-        {
-          "label": "STEP 9 · (d) Is w = (0, 1), b = −2 feasible?",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472\n$$\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2} \\text{ subject to } y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\text{ for every point }$$\nScores yᵢf(xᵢ) from Step 4: (+1)(1) = 1, (+1)(1) = 1, (−1)(−1) = 1, (−1)(−1) = 1 ⇒ all ≥ 1 ✓ (all four sit on the margin lines)½‖w‖² = ½(0² + 1²) = **0.5**"
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) min ½(w₁² + w₂²) s.t. w₁ + 3w₂ + b ≥ 1, 3w₁ + 3w₂ + b ≥ 1, −(w₁ + w₂ + b) ≥ 1, −(3w₁ + w₂ + b) ≥ 1\n(b) L₁: f = 1, 1, −1, −1; L₂: f = 4, 6, −4, −2 ⇒ both separate\n(c) nearest distances 1 and 2/√17 ≈ 0.4851 ⇒ L₁ better\n(d) all scores 1 ≥ 1; ½‖w‖² = 0.5"
+          "label": "Key concepts to remember for the exam",
+          "text": "1. **Primal SVM:** always include the class label yᵢ in the constraint yᵢ(wᵀxᵢ + b) ≥ 1. This is especially important for negative-class points.\n2. **Separation:** check the sign of f(x) = wᵀx + b, not just its magnitude.\n3. **Geometric distance:** always divide |f(x)| by ‖w‖. Comparing raw function values can give the wrong answer.\n4. **Margin:** the distance from the line to the nearest point is 1/‖w‖ for a canonical hard-margin SVM. The full margin width is 2/‖w‖.\n5. **Objective:** the SVM minimises ½‖w‖², which maximises the margin width."
         },
         {
           "label": "Where marks are lost",
@@ -1702,7 +1686,7 @@
           "text": "A hard-margin SVM min ½w² s.t. yᵢ(wxᵢ + b) ≥ 1 is trained on x = 4, 6 (class +1) and x = 1, −1 (class −1).\n\n(a) Identify the support vectors by inspection.\n(b) Solve the KKT conditions for w*, b* and the multipliers.\n(c) Give the decision threshold and the margin 1/|w*|.\n(d) A new training point x = 2.5 with y = +1 is added. Does (w*, b*) remain optimal? If not, find the new solution.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 45)"
         }
       ],
-      "answer": "SVs 4 and 1; w* = 2/3, b* = −5/3, α = 2/9 each; threshold 2.5, margin 1.5; adding 2.5 breaks it: w = 4/3, b = −7/3, threshold 1.75, margin 0.75.",
+      "answer": "SVs x = 4 and x = 1; w* = 2/3, b* = −5/3, α = 2/9 each; threshold 2.5, margin 1.5; adding 2.5 breaks it: w = 4/3, b = −7/3, threshold 1.75, margin 0.75.",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Solved Practice Set; guess-the-support-vectors type sir expects",
       "steps": [
@@ -1715,44 +1699,32 @@
           "text": "(a) On a number line the support vectors are the closest pair across the gap.\n(b) Balance Σαᵢyᵢ = 0 → dot products → dual D(α) in one variable → dD/dα = 0 → w = Σαᵢyᵢxᵢ → b from a support vector → confirm with the scores.\n(c) Threshold where wx + b = 0; margin 1/|w|.\n(d) Score the new point; if it breaks the constraint, repeat (a)–(c) with the new closest pair."
         },
         {
-          "label": "Notation",
-          "text": "Points on the line: x = 4, 6 (y = +1) and x = 1, −1 (y = −1). One weight w (a number), bias b, f(x) = wx + b."
+          "label": "Given",
+          "text": "A hard-margin SVM is trained on:\n• x = 4, 6, class +1\n• x = 1, −1, class −1\nThe optimisation problem is (Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472)\n$$\\min_{w,b} \\tfrac{1}{2}w^{2}$$\nsubject to\n$$y_i(wx_i + b) \\geq 1$$"
         },
         {
-          "label": "STEP 1 · (a) Guess the support vectors",
-          "text": "Sorted: −1, 1 (class −1) | 4, 6 (class +1). The gap is between 1 and 4.\n**Support vectors: x = 1 (−1) and x = 4 (+1)**; x = −1 and x = 6 are farther out ⇒ **α = 0** for them (checked in Step 6)."
+          "label": "(a) Support vectors by inspection",
+          "text": "The support vectors are the closest points belonging to opposite classes.\nPositive-class points:\n$$4,\\ 6$$\nNegative-class points:\n$$1,\\ -1$$\nThe closest opposite-class pair is 4 and 1. Therefore,\n$$\\boxed{x = 4 \\text{ and } x = 1 \\text{ are the support vectors}}$$"
         },
         {
-          "label": "STEP 2 · (b) Balance condition",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\nα(x=1)·(−1) + α(x=4)·(+1) = 0 ⇒ **both α's are equal: call them α**"
+          "label": "(b) KKT conditions: w*, b* and the multipliers",
+          "text": "**Step 1: Apply the active constraints.**\nSupport vectors lie exactly on the margin, so (Lecture 15 · slide ‘Support Vectors’, watermarked PDF p. 476)\n$$y_i(wx_i + b) = 1$$\nFor x = 4, y = +1:\n$$4w + b = 1 \\qquad \\ldots(1)$$\nFor x = 1, y = −1:\n$$-(w + b) = 1$$\n$$w + b = -1 \\qquad \\ldots(2)$$\n**Step 2: Solve for w and b.**\nSubtract equation (2) from equation (1):\n$$(4w + b) - (w + b) = 1 - (-1)$$\n$$3w = 2$$\n$$\\boxed{w^{*} = \\tfrac{2}{3}}$$\nSubstitute into equation (2):\n$$\\tfrac{2}{3} + b = -1$$\n$$b = -1 - \\tfrac{2}{3}$$\n$$\\boxed{b^{*} = -\\tfrac{5}{3}}$$\n**Step 3: Calculate the Lagrange multipliers using KKT stationarity.**\nThe KKT conditions include (Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474)\n$$w = \\sum_i \\alpha_i y_i x_i$$\nand\n$$\\sum_i \\alpha_i y_i = 0$$\nOnly support vectors have non-zero multipliers. Let\n$$\\alpha_4 = \\alpha_1 = \\alpha$$\nwhere the subscripts refer to the data points at x = 4 and x = 1, respectively.\nUsing the equality constraint:\n$$\\alpha_4(+1) + \\alpha_1(-1) = 0$$\n$$\\alpha - \\alpha = 0$$\nUsing stationarity:\n$$w = \\alpha(4) - \\alpha(1)$$\n$$\\tfrac{2}{3} = 4\\alpha - \\alpha$$\n$$3\\alpha = \\tfrac{2}{3}$$\n$$\\boxed{\\alpha = \\tfrac{2}{9}}$$\nTherefore,\n$$\\boxed{\\alpha_4 = \\alpha_1 = \\tfrac{2}{9}}$$\nThe remaining points x = 6 and x = −1 are not support vectors, so their multipliers are zero.\n$$\\boxed{\\alpha_{x=4} = \\tfrac{2}{9}, \\quad \\alpha_{x=1} = \\tfrac{2}{9}, \\quad \\alpha_{x=6} = \\alpha_{x=-1} = 0}$$\n**Step 4: Verify the non-support-vector constraints.**\nFor x = 6, y = +1:\n$$y(wx + b) = \\tfrac{2}{3}(6) - \\tfrac{5}{3}$$\n$$= 4 - \\tfrac{5}{3} = \\tfrac{7}{3} > 1$$\nFor x = −1, y = −1:\n$$y(wx + b) = -1\\left(-\\tfrac{2}{3} - \\tfrac{5}{3}\\right)$$\n$$= \\tfrac{7}{3} > 1$$\nBoth constraints are satisfied strictly. Thus, the KKT conditions hold."
         },
         {
-          "label": "STEP 3 · (b) Dot products",
-          "text": "1·1 = 1, 4·4 = 16, 1·4 = 4"
+          "label": "(c) Decision threshold and margin 1/|w*|",
+          "text": "The decision boundary occurs when\n$$wx + b = 0$$\nSubstitute the optimal values:\n$$\\tfrac{2}{3}x - \\tfrac{5}{3} = 0$$\nMultiply by 3:\n$$2x - 5 = 0$$\n$$\\boxed{x = 2.5}$$\nThe margin (distance from the decision boundary to the nearest training point) is (Lecture 15 watermarked deck · slide ‘Solution: Geometric View’, watermarked PDF p. 511)\n$$\\text{Margin} = \\frac{1}{|w^{*}|}$$\n$$= \\frac{1}{2/3}$$\n$$\\boxed{\\text{Margin} = 1.5}$$\nThe full margin width is 2/|w*| = 3."
         },
         {
-          "label": "STEP 4 · (b) Write and maximise the dual",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (expanding L into the dual)’, watermarked PDF p. 475\n$$D(\\alpha ) = \\sum \\alpha _{i} - \\tfrac{1}{2} \\sum _{i}\\sum _{j} \\alpha _{i}\\alpha _{j}y_{i}y_{j}(x_{i}^{\\top}x_{j})$$\nthe four (i, j) terms with α each:\n(1, 1): α²(−1)(−1)(1) = α² · (4, 4): α²(+1)(+1)(16) = 16α² · (1, 4) and (4, 1): α²(−1)(+1)(4) each = −8α² togetherD(α) = 2α − ½(1 + 16 − 8)α² = **2α − 4.5α²**\ndD/dα = 2 − 9α = 0 ⇒ **α = 2/9** for both support vectors"
+          "label": "(d) New point x = 2.5, y = +1: is the old solution still optimal?",
+          "text": "The old solution is\n$$w^{*} = \\tfrac{2}{3}, \\qquad b^{*} = -\\tfrac{5}{3}$$\nSubstitute the new point into the constraint:\n$$y(wx + b) \\geq 1$$\n$$(+1)\\left(\\tfrac{2}{3}(2.5) - \\tfrac{5}{3}\\right) = \\tfrac{5}{3} - \\tfrac{5}{3} = 0$$\nBut the required condition is\n$$0 \\geq 1$$\nwhich is false. Therefore,\n$$\\boxed{\\text{The old solution is not optimal.}}$$\n**Step 1: Identify the new support vectors.**\nThe new positive point x = 2.5 is now the closest positive point to the negative point x = 1. Therefore, the new support vectors are x = 2.5 (y = +1) and x = 1 (y = −1).\n**Step 2: Write the active constraints.**\nFor x = 2.5, y = +1:\n$$2.5w + b = 1 \\qquad \\ldots(1)$$\nFor x = 1, y = −1:\n$$-(w + b) = 1$$\n$$w + b = -1 \\qquad \\ldots(2)$$\n**Step 3: Solve for w and b.**\nSubtract equation (2) from equation (1):\n$$2.5w + b - (w + b) = 1 - (-1)$$\n$$1.5w = 2$$\n$$w = \\frac{2}{1.5}$$\n$$\\boxed{w^{*} = \\tfrac{4}{3}}$$\nSubstitute into equation (2):\n$$\\tfrac{4}{3} + b = -1$$\n$$b = -1 - \\tfrac{4}{3}$$\n$$\\boxed{b^{*} = -\\tfrac{7}{3}}$$\nThe new decision boundary is\n$$\\tfrac{4}{3}x - \\tfrac{7}{3} = 0$$\n$$4x - 7 = 0$$\n$$\\boxed{x = 1.75}$$\nThe new margin is\n$$\\frac{1}{|w^{*}|} = \\frac{1}{4/3}$$\n$$\\boxed{\\text{New margin} = 0.75}$$"
         },
         {
-          "label": "STEP 5 · (b) w and b",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\nw = (2/9)(+1)(4) + (2/9)(−1)(1) = 8/9 − 2/9 = **2/3**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$b = y_{s} - w^{\\top}x_{s} \\text{ for a support vector } x_{s}$$\nb from x = 4 (y = +1): (2/3)(4) + b = 1 ⇒ **b = −5/3**"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | Support vectors: x = 4 and x = 1 |\n| (b) | w* = 2/3, b* = −5/3; each support vector has α = 2/9 |\n| (c) | Decision threshold x = 2.5; margin = 1.5 |\n| (d) | Old solution is not optimal; new w* = 4/3, b* = −7/3; new margin = 0.75 |"
         },
         {
-          "label": "STEP 6 · (a) Confirm the guess",
-          "text": "**Formula** · Lecture 15 · slide ‘Support Vectors’, watermarked PDF p. 476\n$$\\alpha _{i}[y_{i}(w^{\\top}x_{i} + b) - 1] = 0$$\nscores y(wx + b): x = 1 → 1, x = 4 → 1 (tight, α > 0)\nx = 6: 4 − 5/3 = 7/3 > 1 · x = −1: −(−2/3 − 5/3) = 7/3 > 1 (slack ⇒ α = 0) ✓"
-        },
-        {
-          "label": "STEP 7 · (c) Threshold and margin",
-          "text": "wx + b = 0 ⇒ (2/3)x = 5/3 ⇒ **x = 2.5** (midway between 1 and 4)\n\n**Formula** · Lecture 15 watermarked deck · slide 'Solution: Geometric View', watermarked PDF p. 511\n$$\\begin{gathered}\\text{margin } \\frac{1}{\\|w\\|} (\\text{ each side }) \\\\ \\text{street width } \\frac{2}{\\|w\\|}\\end{gathered}$$\n1/|w| = 1/(2/3) = **1.5**; street width 2/|w| = 3 = the gap from 1 to 4 ✓"
-        },
-        {
-          "label": "STEP 8 · (d) Add x = 2.5 with y = +1",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472\n$$\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2} \\text{ subject to } y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\text{ for every point }$$\ny(wx + b) = (2/3)(2.5) − 5/3 = 0 < 1 ⇒ **constraint broken: (w*, b*) is no longer feasible**New closest pair: 1 (−1) and 2.5 (+1). Dot products 1, 6.25, 2.5:\nD(α) = 2α − ½(1 + 6.25 − 5)α² = 2α − 1.125α² ⇒ α = 2/2.25 = **8/9**\nw = (8/9)(2.5 − 1) = **4/3**; b from 2.5: (4/3)(2.5) + b = 1 ⇒ **b = −7/3**\nThreshold 7/3 ÷ 4/3 = **1.75**; margin 1/|w| = **0.75**"
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) support vectors x = 1, x = 4\n(b) α = 2/9 each (0 for −1 and 6); w* = 2/3, b* = −5/3\n(c) threshold 2.5, margin 1.5\n(d) not feasible any more; new w = 4/3, b = −7/3, α = 8/9, threshold 1.75, margin 0.75"
+          "label": "Important KKT concepts",
+          "text": "1. **Support vectors:** points lying exactly on the margin have active constraints and can have non-zero multipliers.\n2. **Stationarity:** w = Σαᵢyᵢxᵢ.\n3. **Equality constraint:** Σαᵢyᵢ = 0.\n4. **Complementary slackness:** αᵢ[yᵢ(wxᵢ + b) − 1] = 0.\n5. A point can be correctly classified but still violate the hard-margin constraint. Correct classification requires the correct sign; hard-margin feasibility requires the signed value to be at least 1."
         },
         {
           "label": "Where marks are lost",
@@ -1778,47 +1750,43 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "M1 read **backwards** (as in Practice Paper Q6): a (w, b) is given and you must prove it is optimal with the KKT conditions."
+          "text": "A (w, b) is **given**; prove it is the optimal SVM with the KKT conditions (same type as Practice Paper Q6)."
         },
         {
           "label": "Plan of attack",
-          "text": "Score every point → all ≥ 1? → the ones scoring exactly 1 are the support vectors → complementary slackness gives α = 0 for the rest → Σαᵢyᵢ = 0 and w = Σαᵢyᵢxᵢ give the other α's → all four KKT conditions → margin → what removing x₂ does."
+          "text": "Score each point → support vectors (score = 1) → α = 0 for the others → Σαᵢyᵢ = 0 → w = Σαᵢyᵢxᵢ gives α → check all 4 KKT conditions → margin → remove x₂."
         },
         {
-          "label": "Notation",
-          "text": "x₁ = (2, 1), y₁ = +1; x₂ = (4, 3), y₂ = +1; x₃ = (0, −1), y₃ = −1.\nGiven w = (½, ½), b = −½, so f(x) = ½x₁ + ½x₂ − ½. Score of a point: yᵢf(xᵢ)."
+          "label": "Given",
+          "text": "Training data:\n$$x_1 = (2, 1), \\quad y_1 = +1$$\n$$x_2 = (4, 3), \\quad y_2 = +1$$\n$$x_3 = (0, -1), \\quad y_3 = -1$$\nA solver reports\n$$w^{*} = \\begin{bmatrix} \\tfrac{1}{2} \\\\ \\tfrac{1}{2} \\end{bmatrix}, \\qquad b^{*} = -\\tfrac{1}{2}$$\nWe need to verify whether this is an optimal hard-margin SVM solution using the KKT conditions."
         },
         {
-          "label": "STEP 1 · (a) Score every point",
-          "text": "**Formula** · given in the question\n$$\\begin{gathered}w* = (\\tfrac{1}{2}, \\tfrac{1}{2}) \\\\ b* = -\\tfrac{1}{2} \\\\ \\Rightarrow f(x) = \\tfrac{1}{2}x_{1} + \\tfrac{1}{2}x_{2} - \\tfrac{1}{2}\\end{gathered}$$\n\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$\\begin{gathered}f(x) = w^{\\top}x + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\n| Point | y | f(x) = ½x₁ + ½x₂ − ½ | y·f(x) |\n| (2, 1) | +1 | 1 + 0.5 − 0.5 = 1 | **1** |\n| (4, 3) | +1 | 2 + 1.5 − 0.5 = 3 | **3** |\n| (0, −1) | −1 | 0 − 0.5 − 0.5 = −1 | **1** |Every score ≥ 1 ⇒ **feasible**. Score exactly 1 ⇒ **support vectors x₁ and x₃**."
+          "label": "(a) Signed margins and support vectors",
+          "text": "The signed margin for each point is\n$$y_i(w^{*T}x_i + b^{*})$$\nFirst calculate the decision function (Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478):\n$$f(x) = w^{*T}x + b^{*} = \\tfrac{1}{2}x_1 + \\tfrac{1}{2}x_2 - \\tfrac{1}{2}$$\n**For point 1:** x₁ = (2, 1), y₁ = +1\n$$w^{*T}x_1 + b^{*} = \\tfrac{1}{2}(2) + \\tfrac{1}{2}(1) - \\tfrac{1}{2} = 1 + \\tfrac{1}{2} - \\tfrac{1}{2} = 1$$\nTherefore,\n$$y_1f(x_1) = (+1)(1) = \\boxed{1}$$\n**For point 2:** x₂ = (4, 3), y₂ = +1\n$$w^{*T}x_2 + b^{*} = \\tfrac{1}{2}(4) + \\tfrac{1}{2}(3) - \\tfrac{1}{2} = 2 + \\tfrac{3}{2} - \\tfrac{1}{2} = 3$$\nTherefore,\n$$y_2f(x_2) = (+1)(3) = \\boxed{3}$$\n**For point 3:** x₃ = (0, −1), y₃ = −1\n$$w^{*T}x_3 + b^{*} = \\tfrac{1}{2}(0) + \\tfrac{1}{2}(-1) - \\tfrac{1}{2} = 0 - \\tfrac{1}{2} - \\tfrac{1}{2} = -1$$\nTherefore,\n$$y_3f(x_3) = (-1)(-1) = \\boxed{1}$$\nSummary:\n| Point | Signed margin yᵢf(xᵢ) | Status |\n| x₁ = (2, 1) | 1 | On margin |\n| x₂ = (4, 3) | 3 | Outside margin |\n| x₃ = (0, −1) | 1 | On margin |\nFor a hard-margin SVM, support vectors satisfy (Lecture 15 · slide ‘Support Vectors’, watermarked PDF p. 476)\n$$y_i(w^{T}x_i + b) = 1$$\nHence,\n$$\\boxed{x_1 \\text{ and } x_3 \\text{ are the support vectors}}$$\nPoint x₂ is not a support vector."
         },
         {
-          "label": "STEP 2 · (b) Complementary slackness",
-          "text": "**Formula** · Lecture 15 · slide ‘Support Vectors’, watermarked PDF p. 476\n$$\\alpha _{i}[y_{i}(w^{\\top}x_{i} + b) - 1] = 0$$\nthe bracket is (score − 1):\nx₁: 1 − 1 = 0 ⇒ α₁ not fixed yet · x₂: 3 − 1 = 2 ⇒ α₂ × 2 = 0 ⇒ **α₂ = 0** · x₃: 0 ⇒ α₃ not fixed yet"
+          "label": "(b) α₁, α₂, α₃ from KKT; is the claim optimal?",
+          "text": "The KKT conditions are (Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438; Lecture 15, p. 474, 476):\n**1. Stationarity**\n$$w = \\sum_{i=1}^{3} \\alpha_i y_i x_i$$\n**2. Equality constraint**\n$$\\sum_{i=1}^{3} \\alpha_i y_i = 0$$\n**3. Non-negativity**\n$$\\alpha_i \\geq 0$$\n**4. Complementary slackness**\n$$\\alpha_i[y_i(w^{T}x_i + b) - 1] = 0$$\n**Step 1: Apply complementary slackness.**\nFrom part (a),\n$$y_1f(x_1) = 1, \\qquad y_2f(x_2) = 3, \\qquad y_3f(x_3) = 1$$\nFor point 2:\n$$\\alpha_2(3 - 1) = 0$$\n$$2\\alpha_2 = 0$$\nTherefore,\n$$\\boxed{\\alpha_2 = 0}$$\nPoints 1 and 3 are on the margin, so their multipliers may be positive.\n**Step 2: Apply the equality constraint.**\n*(Why it holds: the only b-terms in L are −b·Σαᵢyᵢ; b is free, so ∂L/∂b = −Σαᵢyᵢ = 0.)*\n$$\\sum_i \\alpha_i y_i = 0$$\nSubstitute the class labels:\n$$\\alpha_1(+1) + \\alpha_2(+1) + \\alpha_3(-1) = 0$$\n$$\\alpha_1 + \\alpha_2 - \\alpha_3 = 0$$\nSince α₂ = 0,\n$$\\alpha_1 - \\alpha_3 = 0$$\nTherefore,\n$$\\boxed{\\alpha_1 = \\alpha_3 = \\alpha}$$\n**Step 3: Apply stationarity.**\n$$w = \\sum_i \\alpha_i y_i x_i$$\nSubstitute the points and labels:\n$$w = \\alpha_1(2, 1) + \\alpha_2(4, 3) - \\alpha_3(0, -1)$$\nUsing α₂ = 0 and α₁ = α₃ = α,\n$$w = \\alpha(2, 1) - \\alpha(0, -1)$$\n$$w = \\alpha(2, 1) + \\alpha(0, 1)$$\n$$w = \\alpha(2, 2)$$\nBut the claimed solution is\n$$w^{*} = \\left(\\tfrac{1}{2}, \\tfrac{1}{2}\\right)$$\nTherefore,\n$$2\\alpha = \\tfrac{1}{2}$$\n$$\\boxed{\\alpha = \\tfrac{1}{4}}$$\nHence,\n$$\\boxed{\\alpha_1 = \\tfrac{1}{4}, \\quad \\alpha_2 = 0, \\quad \\alpha_3 = \\tfrac{1}{4}}$$\n**Step 4: Verify all KKT conditions.**\n| KKT condition | Verification |\n| Stationarity | w = ¼(2, 1) − ¼(0, −1) = (½, ½) ✓ |\n| Equality | ¼ + 0 − ¼ = 0 ✓ |\n| Non-negativity | all αᵢ ≥ 0 ✓ |\n| Complementary slackness | ¼(1 − 1) = 0, 0(3 − 1) = 0, ¼(1 − 1) = 0 ✓ |\nAll KKT conditions are satisfied.\nSince the hard-margin SVM primal is a convex optimisation problem, satisfying the KKT conditions establishes optimality.\n$$\\boxed{\\text{The solver's claimed solution is optimal.}}$$"
         },
         {
-          "label": "STEP 3 · (b) α's from KKT",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\nα₁(+1) + 0 + α₃(−1) = 0 ⇒ **α₁ = α₃ = α**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\nw = α(+1)[[2], [1]] + α(−1)[[0], [−1]] = [[2α], [α + α]] = [[2α], [2α]]\nMatch the given w = [[½], [½]]: 2α = ½ ⇒ **α = ¼** ⇒ **α = (¼, 0, ¼)**"
+          "label": "(c) Margin 1/‖w*‖",
+          "text": "Given\n$$w^{*} = \\begin{bmatrix} \\tfrac{1}{2} \\\\ \\tfrac{1}{2} \\end{bmatrix}$$\nCalculate its norm:\n$$\\|w^{*}\\| = \\sqrt{\\left(\\tfrac{1}{2}\\right)^{2} + \\left(\\tfrac{1}{2}\\right)^{2}}$$\n$$= \\sqrt{\\tfrac{1}{4} + \\tfrac{1}{4}}$$\n$$= \\sqrt{\\tfrac{1}{2}}$$\n$$= \\frac{1}{\\sqrt{2}}$$\nThe margin is (Lecture 15 watermarked deck · slide ‘Solution: Geometric View’, watermarked PDF p. 511)\n$$\\text{Margin} = \\frac{1}{\\|w^{*}\\|} = \\frac{1}{1/\\sqrt{2}}$$\nTherefore,\n$$\\boxed{\\text{Margin} = \\sqrt{2} \\approx 1.4142}$$\nThe full margin width is\n$$2\\sqrt{2} \\approx 2.8284$$"
         },
         {
-          "label": "STEP 4 · (b) Conclusion",
-          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\begin{gathered}(1)\\quad y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\\\ (2)\\quad \\alpha _{i} \\ge 0 \\\\ (3)\\quad \\alpha _{i}[y_{i}(w^{\\top}x_{i} + b) - 1] = 0 \\\\ (4)\\quad w = \\sum \\alpha _{i}y_{i}x_{i} \\text{ and } \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\n(1) all scores ≥ 1 ✓ · (2) α = (¼, 0, ¼) ≥ 0 ✓ · (3) α > 0 only where the score is 1 ✓ · (4) w reproduced, Σαᵢyᵢ = ¼ − ¼ = 0 ✓\nThe problem is convex, so KKT is enough: **the claimed (w, b) is optimal**."
+          "label": "(d) Remove x₂: does the solution change?",
+          "text": "From part (b), we obtained\n$$\\alpha_2 = 0$$\nThis means x₂ = (4, 3) is not a support vector.\nRecall the stationarity equation:\n$$w = \\sum_i \\alpha_i y_i x_i$$\nThe contribution from x₂ is\n$$\\alpha_2 y_2 x_2 = 0$$\nTherefore, removing x₂ does not change the value of w.\nThe remaining support vectors are still\n$$x_1 = (2, 1), \\qquad x_3 = (0, -1)$$\nTheir multipliers remain\n$$\\alpha_1 = \\alpha_3 = \\tfrac{1}{4}$$\nThe decision boundary remains\n$$\\tfrac{1}{2}x_1 + \\tfrac{1}{2}x_2 - \\tfrac{1}{2} = 0$$\nor\n$$\\boxed{x_1 + x_2 = 1}$$\nTherefore,\n$$\\boxed{\\text{Removing } x_2 \\text{ does not change the optimal solution.}}$$"
         },
         {
-          "label": "STEP 5 · (c) Margin",
-          "text": "**Formula** · Lecture 15 watermarked deck · slide 'Solution: Geometric View', watermarked PDF p. 511\n$$\\begin{gathered}\\text{margin } \\frac{1}{\\|w\\|} (\\text{ each side }) \\\\ \\text{street width } \\frac{2}{\\|w\\|}\\end{gathered}$$\n‖w‖ = √(¼ + ¼) = 1/√2 ⇒ 1/‖w‖ = **√2 ≈ 1.4142** (full width 2/‖w‖ = 2√2 ≈ 2.83)"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | Signed margins: 1, 3, 1; support vectors: x₁, x₃ |\n| (b) | α₁ = 1/4, α₂ = 0, α₃ = 1/4; claimed solution is optimal |\n| (c) | Margin = √2 ≈ 1.4142 |\n| (d) | No change; x₂ is not a support vector |"
         },
         {
-          "label": "STEP 6 · (d) Remove x₂",
-          "text": "α₂ = 0, so x₂ adds nothing to w = Σαᵢyᵢxᵢ, and x₁, x₃ still satisfy every KKT condition ⇒ **the solution does not change**."
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) scores 1, 3, 1; support vectors x₁, x₃\n(b) α = (¼, 0, ¼); all KKT conditions hold ⇒ optimal\n(c) margin √2 ≈ 1.4142\n(d) no change"
+          "label": "Important exam concepts",
+          "text": "1. A point is a support vector when its signed margin equals 1.\n2. By complementary slackness, a point strictly outside the margin has αᵢ = 0.\n3. Use both KKT stationarity and the equality constraint to calculate the multipliers.\n4. All multipliers must be non-negative.\n5. Removing a non-support vector does not change the solution if the remaining constraints and support vectors are unchanged."
         },
         {
           "label": "Where marks are lost",
-          "text": "• Giving α₂ > 0 to a point with score 3.\n• Forgetting Σαᵢyᵢ = 0."
+          "text": "• Giving α₂ > 0 to a point with score 3.\n• Forgetting Σαᵢyᵢ = 0 (it is what makes α₁ = α₃).\n• Saying 'optimal' without checking all four KKT conditions."
         }
       ]
     },
@@ -1856,7 +1824,7 @@
         },
         {
           "label": "STEP 2 · (a) Split each term into x-part × z-part",
-          "text": "**Formula** · given in the question; Lecture 14 · slide ‘Kernel Functions (K = φᵀφ)’, watermarked PDF p. 522\n$$K(x, z) = (x^{\\top}z + 2)^{2} = \\phi (x)^{\\top}\\phi (z)$$\neach term must be (part of φ(x)) × (the same part of φ(z))x₁²z₁² = (x₁²)(z₁²) · 2x₁x₂z₁z₂ = (√2x₁x₂)(√2z₁z₂) · x₂²z₂² = (x₂²)(z₂²)\n4x₁z₁ = (2x₁)(2z₁) · 4x₂z₂ = (2x₂)(2z₂) · 4 = (2)(2)\n**φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2)**: six features"
+          "text": "**Formula** · given in the question; Lecture 14 · slide ‘Kernel Functions (K = φᵀφ)’, watermarked PDF p. 522\n$$K(x, z) = (x^{\\top}z + 2)^{2} = \\phi (x)^{\\top}\\phi (z)$$\neach term must be (part of φ(x)) × (the same part of φ(z))\nx₁²z₁² = (x₁²)(z₁²) · 2x₁x₂z₁z₂ = (√2x₁x₂)(√2z₁z₂) · x₂²z₂² = (x₂²)(z₂²)\n4x₁z₁ = (2x₁)(2z₁) · 4x₂z₂ = (2x₂)(2z₂) · 4 = (2)(2)\n**φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2)**: six features"
         },
         {
           "label": "STEP 3 · (b) Directly",
@@ -1864,7 +1832,7 @@
         },
         {
           "label": "STEP 4 · (b) Through φ",
-          "text": "**Formula** · Lecture 14 · slide ‘Kernel Functions (K = φᵀφ)’, watermarked PDF p. 522\n$$K(x, z) = \\phi (x)^{\\top}\\phi (z)$$\nφ(x) = (1, 4, 2√2, 2, 4, 2), φ(z) = (9, 1, −3√2, 6, −2, 2)φ(x)ᵀφ(z) = 9 + 4 − 12 + 12 − 8 + 4 = **9** ✓ (same as Step 3)"
+          "text": "**Formula** · Lecture 14 · slide ‘Kernel Functions (K = φᵀφ)’, watermarked PDF p. 522\n$$K(x, z) = \\phi (x)^{\\top}\\phi (z)$$\nφ(x) = (1, 4, 2√2, 2, 4, 2), φ(z) = (9, 1, −3√2, 6, −2, 2)\nφ(x)ᵀφ(z) = 9 + 4 − 12 + 12 − 8 + 4 = **9** ✓ (same as Step 3)"
         },
         {
           "label": "STEP 5 · (c) Features of (xᵀz + 1)³ on ℝ⁵",

@@ -2400,32 +2400,44 @@
       ],
       "steps": [
         {
+          "label": "What is tested",
+          "text": "One GD step by hand, how the step size changes the result, and the stability limit 0 < η < 2/λ_{max}."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Gradient → update equations → one step for each η → f before and after → ∇f = 0 for the minimiser → Hessian eigenvalues → largest stable η."
+        },
+        {
           "label": "Formulas",
           "text": "Slide 9: wₜ₊₁ = wₜ − η∇f(wₜ). Hessian: slide 16 of Lecture 8. Eigenvalues: det(H − λI) = 0. Stable step: 0 < η < 2/λmax (add-on)."
         },
         {
           "label": "(a) Update equations",
-          "text": "**Formula** · Lecture 9, s. 9\n$$\\begin{gathered}w_{t+1} = w_t - \\eta \\nabla f(w_t) \\\\ \\text{partials } L6 s. 13-14\\end{gathered}$$\n∂f/∂x = 2x + y − 3 and ∂f/∂y = 2y + x. So x(new) = x − η(2x + y − 3) and y(new) = y − η(2y + x)."
+          "text": "**Formula** · Lecture 9, s. 9\n$$w_{t+1} = w_t - \\eta \\nabla f(w_t)$$\n∂f/∂x = 2x + y − 3\n∂f/∂y = 2y + x\n**x(new) = x − η(2x + y − 3)**\n**y(new) = y − η(2y + x)**"
         },
         {
           "label": "(b) One step from (0, 0)",
-          "text": "**Formula** · Lecture 9, s. 9\n$$w_{t+1} = w_t - \\eta \\nabla f(w_t)$$\nThe gradient at (0, 0) is [−3, 0] for both rates. η = 0.1: (0 + 0.3, 0) = **(0.3, 0)**. η = 1: (0 + 3, 0) = **(3, 0)**."
+          "text": "**Formula** · Lecture 9, s. 9\n$$w_{t+1} = w_t - \\eta \\nabla f(w_t)$$\nThe gradient at (0, 0) is [−3, 0] for both rates. \nη = 0.1: x = 0 − 0.1(−3) = 0.3, y = 0 − 0.1(0) = 0 ⇒ **(0.3, 0)**\nη = 1: x = 0 − 1(−3) = 3, y = 0 − 1(0) = 0 ⇒ **(3, 0)**"
         },
         {
           "label": "(c) f at each point",
-          "text": "**Formula** · Lecture 9, s. 11\n*too large a step overshoots: compare f before and after*\nf(0, 0) = 0. f(0.3, 0) = 0.09 − 0.9 = **−0.81**. f(3, 0) = 9 − 9 = **0**. The big step went far but ended at the same height: it overshot. Judge a step by f, not by distance."
+          "text": "**Formula** · Lecture 9, s. 11\n*too large a step overshoots: compare f before and after*\nf(0, 0) = 0\nf(0.3, 0) = 0.3² + 0 + 0 − 3(0.3) = 0.09 − 0.9 = **−0.81**\nf(3, 0) = 3² + 0 + 0 − 3(3) = 9 − 9 = **0**"
         },
         {
           "label": "(d) Minimiser",
-          "text": "**Formula** · Lecture 9, s. 5\n$$\\text{minimum }: \\nabla f = 0$$\nSet the gradient to zero: 2x + y = 3 and x + 2y = 0. Then x = −2y, so −4y + y = 3, y = −1, x = 2. **Minimiser (2, −1), f = −3.**"
+          "text": "**Formula** · Lecture 9, s. 5\n$$\\text{minimum }: \\nabla f = 0$$\n2x + y − 3 = 0 … (1)\n2y + x = 0 ⇒ x = −2y … (2)\nPut (2) in (1): −4y + y = 3 ⇒ −3y = 3 ⇒ y = −1, x = 2\nf(2, −1) = 4 + 1 − 2 − 6 = −3\n**Minimiser (2, −1), f = −3**"
         },
         {
           "label": "(d) Hessian and eigenvalues",
-          "text": "**Formula** · Lecture 8, s. 16; Lecture 4, s. 12\n$$\\begin{gathered}H = [[f_{xx}, f_{xy}], [f_{xy}, f_{yy}]] \\\\ \\text{eigenvalues from } \\det(H - \\lambda I) = 0\\end{gathered}$$\nfxx = 2, fxy = 1, fyy = 2, so H = [[2, 1], [1, 2]]. det(H − λI) = (2 − λ)² − 1 = 0, so λ = 1 or 3. Check: sum 4 = trace, product 3 = determinant."
+          "text": "**Formula** · Lecture 8, s. 16; Lecture 4, s. 12\n$$\\begin{gathered}H = [[f_{xx}, f_{xy}], [f_{xy}, f_{yy}]] \\\\ \\text{eigenvalues from } \\det(H - \\lambda I) = 0\\end{gathered}$$\nf_{xx} = 2, f_{xy} = 1, f_{yy} = 2 ⇒ H = [[2, 1], [1, 2]]\ndet(H − λI) = (2 − λ)² − 1 = 0\n2 − λ = ±1 ⇒ **λ = 1 or 3**"
         },
         {
           "label": "(d) Stable step",
-          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda _{}\\text{max}}(H)$$\n**0 < η < 2/λmax = 2/3.** So η = 0.1 is fine and η = 1 is too big, which is why it overshot."
+          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda_{\\max}(H)}$$\nλ_{max} = 3\n**0 < η < 2/3**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) x ← x − η(2x + y − 3), y ← y − η(2y + x) · (b) η = 0.1: (0.3, 0); η = 1: (3, 0) · (c) f = 0 → −0.81 (η = 0.1), 0 → 0 (η = 1) · (d) minimiser (2, −1), f = −3; stable for 0 < η < 2/3"
         },
         {
           "label": "Where marks are lost",
@@ -2704,7 +2716,7 @@
         },
         {
           "label": "STEP 4 · (d) Convergence range",
-          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda _{}\\text{max}}(H)$$\nH = [[2, 0], [0, 4]] (constant), eigenvalues 2 and 4, λ_{max} = 4.\nConverges for **0 < η < 2/4 = 0.5**.\n\n(At η = 0.5 the y-update is y − 0.5·4y = −y: it flips sign forever and never shrinks.)"
+          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda_{\\max}(H)}$$\nH = [[2, 0], [0, 4]] (constant), eigenvalues 2 and 4, λ_{max} = 4.\nConverges for **0 < η < 2/4 = 0.5**.\n\n(At η = 0.5 the y-update is y − 0.5·4y = −y: it flips sign forever and never shrinks.)"
         },
         {
           "label": "Where marks are lost",
@@ -2742,7 +2754,7 @@
         },
         {
           "label": "STEP 2 · (b) Line function",
-          "text": "**Formula** · given in the question; h′(α) = 0 Lecture 9, s. 19\n$$\\begin{gathered}h(\\alpha ) = f(w_{0} + \\alpha d) \\\\ \\text{optimal } \\alpha * \\text{ from } h'(\\alpha ) = 0\\end{gathered}$$\nw₀ + αd = (3 − 6α, 1 − 6α)\nh(α) = (3 − 6α)² + 3(1 − 6α)²\nh′(α) = 2(3 − 6α)(−6) + 3·2(1 − 6α)(−6) = −12(3 − 6α) − 36(1 − 6α) = −36 + 72α − 36 + 216α = 288α − 72\nh′ = 0 ⇒ **α* = 72/288 = 0.25** (h″ = 288 > 0, so a minimum)"
+          "text": "**Formula** · given in the question; h′(α) = 0 Lecture 9, s. 19\n$$\\begin{gathered}h(\\alpha ) = f(w_{0} + \\alpha d) \\\\ \\text{optimal } \\alpha^{*} \\text{ from } h'(\\alpha ) = 0\\end{gathered}$$\n**① Point on the ray:** w₀ + αd = (3 − 6α, 1 − 6α)\n**② h(α) = f at that point:** h(α) = (3 − 6α)² + 3(1 − 6α)²\n**③ Differentiate** (chain rule, inner derivative −6):\nh′(α) = 2(3 − 6α)(−6) + 3·2(1 − 6α)(−6)\n= −12(3 − 6α) − 36(1 − 6α)\n= −36 + 72α − 36 + 216α\n= 288α − 72\n**④ Solve h′ = 0:** 288α = 72 ⇒ **α* = 0.25**"
         },
         {
           "label": "STEP 3 · (c) New point",
@@ -2826,15 +2838,15 @@
         },
         {
           "label": "STEP 1 · (a) Gradient",
-          "text": "**Formula** · given in the question; chain rule Lecture 6, s. 18\n$$\\begin{gathered}J = \\tfrac{1}{2}\\sum (\\hat{y}_{i} - y_{i})^{2} \\\\ r_{i} = w_{0} + w_{1}x_{i} - y_{i} \\\\ \\frac{\\Rightarrow \\partial J}{\\partial w_{0}} = \\sum r_{i} \\\\ \\frac{\\partial J}{\\partial w_{1}} = \\sum x_{i}r_{i}\\end{gathered}$$\nr₁ = w₀ + w₁ − 2, r₂ = w₀ + 2w₁ − 3\n∂J/∂w₀ = r₁ + r₂ = **2w₀ + 3w₁ − 5**\n∂J/∂w₁ = 1·r₁ + 2·r₂ = **3w₀ + 5w₁ − 8**"
+          "text": "**Formula** · given in the question; chain rule Lecture 6, s. 18\n$$\\begin{gathered}J = \\tfrac{1}{2}\\sum (\\hat{y}_{i} - y_{i})^{2} \\\\ r_{i} = w_{0} + w_{1}x_{i} - y_{i} \\\\ \\Rightarrow \\frac{\\partial J}{\\partial w_{0}} = \\sum r_{i} \\\\ \\frac{\\partial J}{\\partial w_{1}} = \\sum x_{i}r_{i}\\end{gathered}$$\nr₁ = w₀ + w₁ − 2, r₂ = w₀ + 2w₁ − 3\n∂J/∂w₀ = r₁ + r₂ = **2w₀ + 3w₁ − 5**\n∂J/∂w₁ = 1·r₁ + 2·r₂ = **3w₀ + 5w₁ − 8**"
         },
         {
           "label": "STEP 2 · (b) Iteration 1",
-          "text": "**Formula** · given in the question; GD Lecture 9, s. 9\n$$\\begin{gathered}\\eta _t = \\frac{0.1}{1 + 0.5t} \\\\ w_{t+1} = w_t - \\eta \\nabla f(w_t)\\end{gathered}$$\nη₁ = 0.1/1.5 = 0.0667\n∇J(0, 0) = (−5, −8)\nw = (0, 0) − 0.0667(−5, −8) = **(0.3333, 0.5333)**"
+          "text": "**Formula** · given in the question; GD Lecture 9, s. 9\n$$\\begin{gathered}\\eta _t = \\frac{0.1}{1 + 0.5t} \\\\ w_{t+1} = w_t - \\eta \\nabla f(w_t)\\end{gathered}$$\nη₁ = 0.1/(1 + 0.5·1) = 0.1/1.5 = **0.0667**\n∇J(0, 0) = (2·0 + 3·0 − 5, 3·0 + 5·0 − 8) = (−5, −8)\nw₀ = 0 − 0.0667(−5) = **0.3333**\nw₁ = 0 − 0.0667(−8) = **0.5333**"
         },
         {
           "label": "STEP 3 · (b) Iteration 2",
-          "text": "**Formula** · given in the question; GD Lecture 9, s. 9\n$$\\begin{gathered}\\eta _t = \\frac{0.1}{1 + 0.5t} \\\\ w_{t+1} = w_t - \\eta \\nabla f(w_t)\\end{gathered}$$\nη₂ = 0.1/2 = 0.05\n∇J = (2(0.3333) + 3(0.5333) − 5, 3(0.3333) + 5(0.5333) − 8) = (−2.7333, −4.3333)\nw = (0.3333 + 0.05·2.7333, 0.5333 + 0.05·4.3333) = **(0.47, 0.75)**\n\n| t | η_{t} | w before | ∇J | w after |\n| 1 | 0.0667 | (0, 0) | (−5, −8) | (0.3333, 0.5333) |\n| 2 | 0.05 | (0.3333, 0.5333) | (−2.7333, −4.3333) | (0.47, 0.75) |"
+          "text": "**Formula** · given in the question; GD Lecture 9, s. 9\n$$\\begin{gathered}\\eta _t = \\frac{0.1}{1 + 0.5t} \\\\ w_{t+1} = w_t - \\eta \\nabla f(w_t)\\end{gathered}$$\nη₂ = 0.1/(1 + 0.5·2) = 0.1/2 = **0.05**\n∂J/∂w₀ = 2(0.3333) + 3(0.5333) − 5 = 0.6667 + 1.6 − 5 = −2.7333\n∂J/∂w₁ = 3(0.3333) + 5(0.5333) − 8 = 1 + 2.6667 − 8 = −4.3333\nw₀ = 0.3333 − 0.05(−2.7333) = 0.3333 + 0.1367 = **0.47**\nw₁ = 0.5333 − 0.05(−4.3333) = 0.5333 + 0.2167 = **0.75**\n\n| t | η_{t} | w before | ∇J | w after |\n| 1 | 0.0667 | (0, 0) | (−5, −8) | (0.3333, 0.5333) |\n| 2 | 0.05 | (0.3333, 0.5333) | (−2.7333, −4.3333) | (0.47, 0.75) |"
         },
         {
           "label": "STEP 4 · (c) Decay",

@@ -1016,7 +1016,7 @@
         },
         {
           "label": "STEP 2 · (a) Kernel matrix",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nsquare each dot product: (±1)² = 1, 0² = 0**K = [[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]]**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nsquare each dot product: (±1)² = 1, 0² = 0\n**K = [[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]]**"
         },
         {
           "label": "STEP 3 · (b) Find a from y₁f(x₁) = 1",
@@ -1028,7 +1028,7 @@
         },
         {
           "label": "STEP 5 · (c) The decision function",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nK((±1, 0), x) = (±x₁)² = x₁²; K((0, ±1), x) = (±x₂)² = x₂²f(x) = ½x₁² + ½x₁² − ½x₂² − ½x₂² + 0 (b = 0, given) = **x₁² − x₂²**\nBoundary f = 0 ⇔ |x₁| = |x₂|: the two diagonal lines."
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nK((±1, 0), x) = (±x₁)² = x₁²; K((0, ±1), x) = (±x₂)² = x₂²\nf(x) = ½x₁² + ½x₁² − ½x₂² − ½x₂² + 0 (b = 0, given) = **x₁² − x₂²**\nBoundary f = 0 ⇔ |x₁| = |x₂|: the two diagonal lines."
         },
         {
           "label": "STEP 6 · (d) Classify",
@@ -1078,7 +1078,7 @@
         },
         {
           "label": "STEP 2 · (a) Kernel matrix",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nu = 0 ⇒ (0 + 1)² = 1 · u = 1 ⇒ (1 + 1)² = 4 · u = −1 ⇒ (−1 + 1)² = 0**K = [[1, 1, 1], [1, 4, 0], [1, 0, 4]]**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nu = 0 ⇒ (0 + 1)² = 1 · u = 1 ⇒ (1 + 1)² = 4 · u = −1 ⇒ (−1 + 1)² = 0\n**K = [[1, 1, 1], [1, 4, 0], [1, 0, 4]]**"
         },
         {
           "label": "STEP 3 · (a) Check Σαᵢyᵢ = 0",
@@ -1086,19 +1086,19 @@
         },
         {
           "label": "STEP 4 · (b) b from x₁",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing b', watermarked PDF p. 540\n$$\\text{for a support vector } x_{s}: \\sum \\alpha _{i}y_{i} K(x_{i}, x_{s}) + b = y_{s}$$\nrow 1 of K: 2(−1)(1) + 1(+1)(1) + 1(+1)(1) + b = −1−2 + 1 + 1 + b = −1 ⇒ **b = −1**\n*Check with x₂* (row 2 of K): 2(−1)(1) + 1(+1)(4) + 1(+1)(0) − 1 = −2 + 4 − 1 = 1 = y₂ ✓"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing b', watermarked PDF p. 540\n$$\\text{for a support vector } x_{s}: \\sum \\alpha _{i}y_{i} K(x_{i}, x_{s}) + b = y_{s}$$\nrow 1 of K: 2(−1)(1) + 1(+1)(1) + 1(+1)(1) + b = −2 + 1 + 1 + b = −1 ⇒ **b = −1**\n*Check with x₂* (row 2 of K): 2(−1)(1) + 1(+1)(4) + 1(+1)(0) − 1 = −2 + 4 − 1 = 1 = y₂ ✓"
         },
         {
           "label": "STEP 5 · (c) Classify (0.5, 0)",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\ndot products with x₁, x₂, x₃: 0, 0.5, −0.5 ⇒ K = 1, 2.25, 0.25f = −2(1) + 1(2.25) + 1(0.25) − 1 = **−0.5 < 0 ⇒ −1**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\ndot products with x₁, x₂, x₃: 0, 0.5, −0.5 ⇒ K = 1, 2.25, 0.25\nf = −2(1) + 1(2.25) + 1(0.25) − 1 = **−0.5 < 0 ⇒ −1**"
         },
         {
           "label": "STEP 6 · (c) Classify (0, 1)",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\ndot products 0, 0, 0 ⇒ K = 1, 1, 1f = −2 + 1 + 1 − 1 = **−1 < 0 ⇒ −1**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\ndot products 0, 0, 0 ⇒ K = 1, 1, 1\nf = −2 + 1 + 1 − 1 = **−1 < 0 ⇒ −1**"
         },
         {
           "label": "STEP 7 · (d) f(x) in closed form",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nK(x₁, x) = 1, K(x₂, x) = (x₁ + 1)², K(x₃, x) = (−x₁ + 1)²f(x) = −2 + (x₁ + 1)² + (1 − x₁)² − 1 = −2 + (2 + 2x₁²) − 1 = **2x₁² − 1**\nBoundary 2x₁² = 1 ⇒ **x₁ = ±1/√2 ≈ ±0.7071** (two vertical lines); +1 when |x₁| > 0.7071"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nK(x₁, x) = 1, K(x₂, x) = (x₁ + 1)², K(x₃, x) = (−x₁ + 1)²\nf(x) = −2 + (x₁ + 1)² + (1 − x₁)² − 1 = −2 + (2 + 2x₁²) − 1 = **2x₁² − 1**\nBoundary 2x₁² = 1 ⇒ **x₁ = ±1/√2 ≈ ±0.7071** (two vertical lines); +1 when |x₁| > 0.7071"
         },
         {
           "label": "Answers at a glance",
@@ -1144,7 +1144,7 @@
         },
         {
           "label": "STEP 2 · (a) Kernel matrix",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nu = 2 ⇒ (2 + 1)² = 9 · u = −2 ⇒ (−2 + 1)² = 1 · u = 0 ⇒ (0 + 1)² = 1**K = [[9, 1, 1, 1], [1, 9, 1, 1], [1, 1, 9, 1], [1, 1, 1, 9]]**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nu = 2 ⇒ (2 + 1)² = 9 · u = −2 ⇒ (−2 + 1)² = 1 · u = 0 ⇒ (0 + 1)² = 1\n**K = [[9, 1, 1, 1], [1, 9, 1, 1], [1, 1, 9, 1], [1, 1, 1, 9]]**"
         },
         {
           "label": "STEP 3 · (b) Find a from y₁f(x₁) = 1",
@@ -1152,7 +1152,7 @@
         },
         {
           "label": "STEP 4 · (c) Expand f(x)",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nwith uᵢ = xᵢᵀx: (1 + uᵢ)² = 1 + 2uᵢ + uᵢ²the 1's: ⅛(1 + 1 − 1 − 1) = 0 · the 2uᵢ's: Σαᵢyᵢxᵢ = ⅛[(1, 1) + (−1, −1) − (1, −1) − (−1, 1)] = (0, 0) ⇒ 0\nthe squares: u₁ = x₁ + x₂, u₂ = −(x₁ + x₂), u₃ = x₁ − x₂, u₄ = −(x₁ − x₂)\n⅛[(x₁ + x₂)² + (x₁ + x₂)² − (x₁ − x₂)² − (x₁ − x₂)²] = ⅛ · 2 · 4x₁x₂ = **x₁x₂**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nwith uᵢ = xᵢᵀx: (1 + uᵢ)² = 1 + 2uᵢ + uᵢ²\nthe 1's: ⅛(1 + 1 − 1 − 1) = 0 · the 2uᵢ's: Σαᵢyᵢxᵢ = ⅛[(1, 1) + (−1, −1) − (1, −1) − (−1, 1)] = (0, 0) ⇒ 0\nthe squares: u₁ = x₁ + x₂, u₂ = −(x₁ + x₂), u₃ = x₁ − x₂, u₄ = −(x₁ − x₂)\n⅛[(x₁ + x₂)² + (x₁ + x₂)² − (x₁ − x₂)² − (x₁ − x₂)²] = ⅛ · 2 · 4x₁x₂ = **x₁x₂**"
         },
         {
           "label": "STEP 5 · (c) The decision function",

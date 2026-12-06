@@ -2214,7 +2214,7 @@
           "text": "Data: x₁ = (0, 0), y₁ = −1; x₂ = (2, 0), y₂ = +1; x₃ = (0, 2), y₃ = +1.\n\n(a) Compute the Gram matrix Gᵢⱼ = xᵢᵀxⱼ.\n(b) Write the dual objective. Using symmetry α₂ = α₃ = a and the equality constraint, reduce it to one variable and maximise.\n(c) Recover w* and b*, and write the decision boundary.\n(d) Check strong duality: dual optimum = ½‖w*‖².\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 47)"
         }
       ],
-      "answer": "G = diag(0, 4, 4); α = (1, ½, ½), W* = 1; w = (1, 1), b = −1, boundary x₁ + x₂ = 1; ½‖w‖² = 1 = W*.",
+      "answer": "G = diag(0, 4, 4); α = (1, ½, ½), D* = 1; w = (1, 1), b = −1, boundary x₁ + x₂ = 1; ½‖w‖² = 1 = D*.",
       "priority": "optional",
       "priorityWhy": "Saurabh sir's Solved Practice Set; 3 support vectors, more than sir expects (28 Nov), but a good dual drill",
       "steps": [
@@ -2240,19 +2240,19 @@
         },
         {
           "label": "STEP 3 · (b) Balance condition",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\n−α₁ + a + a = 0 ⇒ **α₁ = 2a**"
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\n*Why Σαᵢyᵢ = 0 (not an assumption):* in L = ½‖w‖² − Σαᵢ[yᵢ(wᵀxᵢ + b) − 1] the only b-terms are −b·Σαᵢyᵢ. b is a free number, so at the optimum ∂L/∂b = −Σαᵢyᵢ = 0: the + side and the − side pull equally.\n−α₁ + a + a = 0 ⇒ **α₁ = 2a**"
         },
         {
           "label": "STEP 4 · (b) Write and maximise the dual",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (expanding L into the dual)’, watermarked PDF p. 475\n$$D(\\alpha ) = \\sum \\alpha _{i} - \\tfrac{1}{2} \\sum _{i}\\sum _{j} \\alpha _{i}\\alpha _{j}y_{i}y_{j}(x_{i}^{\\top}x_{j})$$\nΣαᵢ = 2a + a + a = 4a; only G₂₂ and G₃₃ are non-zero:\n(2, 2): a²(+1)(+1)(4) = 4a² · (3, 3): 4a² · every term with x₁ or G₂₃ is 0D(a) = 4a − ½(8a²) = **4a − 4a²**\ndD/da = 4 − 8a = 0 ⇒ **a = ½** ⇒ **α = (1, ½, ½)**, D* = 2 − 1 = **1**"
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (expanding L into the dual)’, watermarked PDF p. 475\n$$D(\\alpha ) = \\sum \\alpha _{i} - \\tfrac{1}{2} \\sum _{i}\\sum _{j} \\alpha _{i}\\alpha _{j}y_{i}y_{j}(x_{i}^{\\top}x_{j})$$\n**① Linear part**\nΣαᵢ = α₁ + α₂ + α₃ = 2a + a + a = **4a**\n**② Quadratic part:** only pairs with Gᵢⱼ ≠ 0 count (row and column 1 are 0 because x₁ = (0, 0); G₂₃ = 0)\n(2, 2): α₂α₂·y₂y₂·G₂₂ = a·a·(+1)(+1)·4 = 4a²\n(3, 3): α₃α₃·y₃y₃·G₃₃ = a·a·(+1)(+1)·4 = 4a²\nΣᵢΣⱼ αᵢαⱼyᵢyⱼGᵢⱼ = 4a² + 4a² = **8a²**\n**③ Put together**\nD(a) = 4a − ½(8a²) = **4a − 4a²**\n**④ Maximise:** dD/da = 4 − 8a = 0 ⇒ **a = ½**\nα₁ = 2a = 1 ⇒ **α = (1, ½, ½)** (all ≥ 0 ✓)\nD* = 4(½) − 4(½)² = 2 − 1 = **1**"
         },
         {
           "label": "STEP 5 · (c) w, b and the boundary",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\nw = 1(−1)[[0], [0]] + ½(+1)[[2], [0]] + ½(+1)[[0], [2]] = **[[1], [1]]**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$b = y_{s} - w^{\\top}x_{s} \\text{ for a support vector } x_{s}$$\nb from x₂ (y = +1): 2 + 0 + b = 1 ⇒ **b = −1**\nBoundary **x₁ + x₂ = 1**"
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\n**① w, one term per point** (α = (1, ½, ½) from Step 4)\nα₁y₁x₁ = 1·(−1)·[[0], [0]] = [[0], [0]]\nα₂y₂x₂ = ½·(+1)·[[2], [0]] = [[1], [0]]\nα₃y₃x₃ = ½·(+1)·[[0], [2]] = [[0], [1]]\nw = [[0], [0]] + [[1], [0]] + [[0], [1]] = **[[1], [1]]**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$b = y_{s} - w^{\\top}x_{s} \\text{ for a support vector } x_{s}$$\n**② b from a support vector:** x₂ = (2, 0), y₂ = +1 (α₂ = ½ > 0)\nwᵀx₂ = 1·2 + 1·0 = 2\ny₂(wᵀx₂ + b) = 1 ⇒ 2 + b = 1 ⇒ **b = −1**\n**③ Boundary:** wᵀx + b = 0\nx₁ + x₂ − 1 = 0 ⇒ **x₁ + x₂ = 1**"
         },
         {
           "label": "STEP 6 · (d) Strong duality",
-          "text": "**Formula** · given in the question\n$$\\text{dual optimum } D* = \\tfrac{1}{2}\\|w*\\|^{2}$$\n½‖w‖² = ½(1 + 1) = **1** = D* ✓"
+          "text": "**Formula** · given in the question\n$$\\text{dual optimum } D* = \\tfrac{1}{2}\\|w*\\|^{2}$$\n**① Primal optimum** with w = (1, 1) from Step 5\n‖w‖² = 1² + 1² = 2 ⇒ p* = ½‖w‖² = ½ × 2 = **1**\n**② Dual optimum** from Step 4: D* = **1**\n**③ Compare:** p* = D* = 1 (gap 0) ⇒ **strong duality holds ✓**"
         },
         {
           "label": "Answers at a glance",
@@ -2298,7 +2298,7 @@
         },
         {
           "label": "STEP 2 · (a) Slacks (hinge losses) for model A",
-          "text": "**Formula** · given in the question\n$$\\text{hinge loss } = \\max(0, 1 - y_{i}(w^{\\top}x_{i} + b)) = \\xi _{i}$$\nmax(0, 1 − 2) = 0 · max(0, 1 − 0.5) = **0.5** · max(0, 1 − 1) = 0 · max(0, 1 + 0.5) = **1.5** · max(0, 1 − 1) = 0**ξ = (0, 0.5, 0, 1.5, 0)**, Σξ = 2"
+          "text": "**Formula** · given in the question\n$$\\text{hinge loss } = \\max(0, 1 - y_{i}(w^{\\top}x_{i} + b)) = \\xi _{i}$$\nmax(0, 1 − 2) = 0 · max(0, 1 − 0.5) = **0.5** · max(0, 1 − 1) = 0 · max(0, 1 + 0.5) = **1.5** · max(0, 1 − 1) = 0\n**ξ = (0, 0.5, 0, 1.5, 0)**, Σξ = 2"
         },
         {
           "label": "STEP 3 · (b) Where each point sits",
@@ -2310,7 +2310,7 @@
         },
         {
           "label": "STEP 5 · (c) Objectives",
-          "text": "**Formula** · given in the question\n$$\\tfrac{1}{2}\\|w\\|^{2} + C\\sum \\xi _{i}$$\nA: ½‖w‖² = ½(1 + 1) = 1 · B: ½‖w‖² = ½(4 + 4) = 4 · both have Σξ = 2C = 1: A = 1 + 2 = **3**, B = 4 + 2 = **6**\nC = 10: A = 1 + 20 = **21**, B = 4 + 20 = **24**\nA is lower for both C: the same total slack with a smaller ‖w‖ (a wider margin) ⇒ **model A is better**"
+          "text": "**Formula** · given in the question\n$$\\tfrac{1}{2}\\|w\\|^{2} + C\\sum \\xi _{i}$$\nA: ½‖w‖² = ½(1 + 1) = 1 · B: ½‖w‖² = ½(4 + 4) = 4 · both have Σξ = 2\nC = 1: A = 1 + 2 = **3**, B = 4 + 2 = **6**\nC = 10: A = 1 + 20 = **21**, B = 4 + 20 = **24**\nA is lower for both C: the same total slack with a smaller ‖w‖ (a wider margin) ⇒ **model A is better**"
         },
         {
           "label": "Answers at a glance",

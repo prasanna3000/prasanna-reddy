@@ -1732,11 +1732,11 @@
         },
         {
           "label": "STEP 4 · (c) Angles",
-          "text": "**Formula** · Lecture 3, s. 12\n$$\\cos \\theta = \\langle u, \\frac{v\\rangle}{\\|u\\| \\|v\\|}$$\n⟨u, v⟩ = 1·3 + 2·0 + 3·(−1) = 0 ⇒ cos θ = 0 ⇒ **θ = 90°** in this inner product.\nDot product: u·v = 3 + 0 − 1 = 2, ‖u‖ = √3, ‖v‖ = √10\ncos θ = 2/√30 ≈ 0.3651 ⇒ θ ≈ 68.58°"
+          "text": "**Formula** · Lecture 3, s. 12\n$$\\cos \\theta = \\frac{\\langle u, v\\rangle}{\\|u\\| \\|v\\|}$$\n⟨u, v⟩ = 1·3 + 2·0 + 3·(−1) = 0 ⇒ cos θ = 0 ⇒ **θ = 90°** in this inner product.\nDot product: u·v = 3 + 0 − 1 = 2, ‖u‖ = √3, ‖v‖ = √10\ncos θ = 2/√30 ≈ 0.3651 ⇒ θ ≈ 68.58°"
         },
         {
           "label": "STEP 5 · (d)",
-          "text": "**Formula** · not on the slides · sir's formula list\n$$\\text{projection coefficient } \\alpha = \\langle v, \\frac{u\\rangle}{\\langle u}, u\\rangle$$\nα = ⟨v, u⟩/⟨u, u⟩ = 0/6 = **0**: v is already ⊥ u."
+          "text": "**Formula** · not on the slides · sir's formula list\n$$\\text{projection coefficient } \\alpha = \\frac{\\langle v, u\\rangle}{\\langle u, u\\rangle}$$\nα = ⟨v, u⟩/⟨u, u⟩ = 0/6 = **0**: v is already ⊥ u."
         },
         {
           "label": "Where marks are lost",
@@ -2040,7 +2040,7 @@
         },
         {
           "label": "STEP 3 · (b) Shadow coefficient",
-          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$\\alpha = \\langle v_{2}, u_{1}\\frac{\\rangle}{\\langle u_{1}}, u_{1}\\rangle \\text{ with the A inner product }$$\n⟨v₂, u₁⟩ = v₂ᵀ(Au₁) = 1·3 + 1·1 + 0·1 = 4\nα = ⟨v₂, u₁⟩ / ⟨u₁, u₁⟩ = 4/4 = **1**"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$\\alpha = \\frac{\\langle v_{2}, u_{1}\\rangle}{\\langle u_{1}, u_{1}\\rangle} \\text{ with the A inner product }$$\n⟨v₂, u₁⟩ = v₂ᵀ(Au₁) = 1·3 + 1·1 + 0·1 = 4\nα = ⟨v₂, u₁⟩ / ⟨u₁, u₁⟩ = 4/4 = **1**"
         },
         {
           "label": "STEP 4 · (b) Subtract the shadow",
@@ -2094,11 +2094,11 @@
         },
         {
           "label": "STEP 2 · (a) u₂",
-          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{2} = v_{2} - (\\langle v_{2}, u_{1}\\frac{\\rangle}{\\langle u_{1}}, u_{1}\\rangle ) u_{1}$$\nv₂·u₁ = 1 ⇒ u₂ = v₂ − (1/2)u₁ = [[1 − ½], [0 − ½], [1]] = [[½], [−½], [1]], ‖u₂‖² = ¼ + ¼ + 1 = 3/2"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{2} = v_{2} - (\\frac{\\langle v_{2}, u_{1}\\rangle}{\\langle u_{1}, u_{1}\\rangle} ) u_{1}$$\nv₂·u₁ = 1 ⇒ u₂ = v₂ − (1/2)u₁ = [[1 − ½], [0 − ½], [1]] = [[½], [−½], [1]], ‖u₂‖² = ¼ + ¼ + 1 = 3/2"
         },
         {
           "label": "STEP 3 · (a) u₃",
-          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{3} = v_{3} - (\\langle v_{3}, u_{1}\\frac{\\rangle}{\\langle u_{1}}, u_{1}\\rangle ) u_{1} - (\\langle v_{3}, u_{2}\\frac{\\rangle}{\\langle u_{2}}, u_{2}\\rangle ) u_{2}$$\nv₃·u₁ = 1, v₃·u₂ = 0 − ½ + 1 = ½\nu₃ = v₃ − (1/2)u₁ − (½ ÷ 3/2)u₂ = v₃ − ½u₁ − ⅓u₂\n= [[0 − ½ − ⅙], [1 − ½ + ⅙], [1 − 0 − ⅓]] = [[−⅔], [⅔], [⅔]], ‖u₃‖² = 4/3"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{3} = v_{3} - (\\frac{\\langle v_{3}, u_{1}\\rangle}{\\langle u_{1}, u_{1}\\rangle} ) u_{1} - (\\frac{\\langle v_{3}, u_{2}\\rangle}{\\langle u_{2}, u_{2}\\rangle} ) u_{2}$$\nv₃·u₁ = 1, v₃·u₂ = 0 − ½ + 1 = ½\nu₃ = v₃ − (1/2)u₁ − (½ ÷ 3/2)u₂ = v₃ − ½u₁ − ⅓u₂\n= [[0 − ½ − ⅙], [1 − ½ + ⅙], [1 − 0 − ⅓]] = [[−⅔], [⅔], [⅔]], ‖u₃‖² = 4/3"
         },
         {
           "label": "STEP 4 · (a) Normalise",
@@ -2297,7 +2297,7 @@
         },
         {
           "label": "STEP 5 · (d) Projection matrix",
-          "text": "**Formula** · given in the question; 2 × 2 inverse Lecture 1, s. 23\n$$\\begin{gathered}P = A(A^{\\top}A)^{-1}A^{\\top} \\text{ and its trace } \\\\ [[a, b], [c, d]]^{-1} = \\frac{1}{ad - bc}[[d, -b], [-c, a]]\\end{gathered}$$\ndet(AᵀA) = 4 − 1 = 3 ⇒ (AᵀA)⁻¹ = (1/3)[[2, −1], [−1, 2]]\n\nP = A(AᵀA)⁻¹Aᵀ = **(1/3)[[2, 1, −1], [1, 2, 1], [−1, 1, 2]]**\n\ntrace(P) = (2 + 2 + 2)/3 = **2** = dim W ✓\n\n*Optional check:* Pb = (1/3)[[2 + 2 − 4], [1 + 4 + 4], [−1 + 2 + 8]] = [[0], [3], [3]] = p ✓"
+          "text": "**Formula** · given in the question; 2 × 2 inverse Lecture 1, s. 23\n$$\\begin{gathered}P = A(A^{\\top}A)^{-1}A^{\\top} \\text{ and its trace } \\\\ [[a, b], [c, d]]^{-1} = \\frac{1}{ad - bc}[[d, -b], [-c, a]]\\end{gathered}$$\ndet(AᵀA) = 4 − 1 = 3 ⇒ (AᵀA)⁻¹ = (1/3)[[2, −1], [−1, 2]]\n\n(AᵀA)⁻¹Aᵀ = (1/3)[[2, −1], [−1, 2]]·[[1, 1, 0], [0, 1, 1]] = (1/3)[[2, 1, −1], [−1, 1, 2]]\nP = A·(AᵀA)⁻¹Aᵀ = [[1, 0], [1, 1], [0, 1]]·(1/3)[[2, 1, −1], [−1, 1, 2]] = **(1/3)[[2, 1, −1], [1, 2, 1], [−1, 1, 2]]**\n\ntrace(P) = (2 + 2 + 2)/3 = **2** = dim W ✓\n\n*Optional check:* Pb = (1/3)[[2 + 2 − 4], [1 + 4 + 4], [−1 + 2 + 8]] = [[0], [3], [3]] = p ✓"
         },
         {
           "label": "Where marks are lost",

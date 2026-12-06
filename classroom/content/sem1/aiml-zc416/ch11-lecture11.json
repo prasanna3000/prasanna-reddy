@@ -3080,11 +3080,11 @@
         },
         {
           "label": "STEP 4 · (a) Iteration 1: velocity",
-          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nv₁ = 0.9 × (0, 0) − 0.1 × (−2, 4) = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
+          "text": "**Formula** · given in the question\n$$v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t)$$\nv₁ = 0.9 × (0, 0) − 0.1 × (−2, 4) = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
         },
         {
           "label": "STEP 5 · (a) Iteration 1: weights",
-          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nw₁ = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
+          "text": "**Formula** · given in the question\n$$w_{t+1} = w_t + v_{t+1}$$\nw₁ = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
         },
         {
           "label": "STEP 6 · (a) Iteration 2: gradient",
@@ -3092,11 +3092,11 @@
         },
         {
           "label": "STEP 7 · (a) Iteration 2: velocity",
-          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nv₂ = 0.9 × (0.2, −0.4) − 0.1 × (−1.6, 2.4)\n= (0.18, −0.36) + (0.16, −0.24)\n= **(0.34, −0.6)**."
+          "text": "**Formula** · given in the question\n$$v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t)$$\nv₂ = 0.9 × (0.2, −0.4) − 0.1 × (−1.6, 2.4)\n= (0.18, −0.36) + (0.16, −0.24)\n= **(0.34, −0.6)**."
         },
         {
           "label": "STEP 8 · (a) Iteration 2: weights",
-          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nw₂ = (0.2, −0.4) + (0.34, −0.6) = (0.2 + 0.34, −0.4 − 0.6) = **(0.54, −1.0)**."
+          "text": "**Formula** · given in the question\n$$w_{t+1} = w_t + v_{t+1}$$\nw₂ = (0.2, −0.4) + (0.34, −0.6) = (0.2 + 0.34, −0.4 − 0.6) = **(0.54, −1.0)**."
         },
         {
           "label": "STEP 9 · (b) Plain GD 1",
@@ -3498,7 +3498,7 @@
         },
         {
           "label": "STEP 2 · (a) dL/dw",
-          "text": "**Formula** · Lecture 6, s. 11–12 (chain rule)\n$$\\frac{d}{dw} (\\text{ axw } - y)^{2} = 2(xw - y)\\cdot x$$\ndL/dw = ½[2(w − 2) × 1 + 2(2w − 5) × 2] = (w − 2) + 2(2w − 5) = w − 2 + 4w − 10 = **5w − 12**."
+          "text": "**Formula** · Lecture 6, s. 11–12 (chain rule)\n$$\\frac{d}{dw}(xw - y)^{2} = 2(xw - y)\\cdot x$$\ndL/dw = ½[2(w − 2)·1 + 2(2w − 5)·2]\n= (w − 2) + 2(2w − 5)\n= w − 2 + 4w − 10\n= **5w − 12**"
         },
         {
           "label": "STEP 3 · (b) Step 1: gradient",
@@ -3506,11 +3506,11 @@
         },
         {
           "label": "STEP 4 · (b) Step 1: A",
-          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nA₁ = ρA₀ + (1 − ρ)g² = 0.9 × 0 + 0.1 × 144 = **14.4**; √A₁ = 3.7947."
+          "text": "**Formula** · Lecture 11, s. 15\n$$A \\leftarrow \\rho A + (1 - \\rho)g^{2}$$\nA₁ = ρA₀ + (1 − ρ)g² = 0.9 × 0 + 0.1 × 144 = **14.4**; √A₁ = 3.7947."
         },
         {
           "label": "STEP 5 · (b) Step 1: w",
-          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nw₁ = 0 − 0.1 × (−12)/3.7947 = 1.2/3.7947 = **0.3162**.\n(Step 1 always moves by η/√(1 − ρ) = 0.1/√0.1 = 0.3162, whatever the size of g.)"
+          "text": "**Formula** · Lecture 11, s. 15\n$$w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}$$\nw₁ = 0 − 0.1 × (−12)/3.7947 = 1.2/3.7947 = **0.3162**.\n(Step 1 always moves by η/√(1 − ρ) = 0.1/√0.1 = 0.3162, whatever the size of g.)"
         },
         {
           "label": "STEP 6 · (b) Step 2: gradient",
@@ -3518,11 +3518,11 @@
         },
         {
           "label": "STEP 7 · (b) Step 2: A",
-          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nA₂ = 0.9 × 14.4 + 0.1 × 108.5535 = 12.96 + 10.8554 = **23.8154**; √A₂ = 4.8801."
+          "text": "**Formula** · Lecture 11, s. 15\n$$A \\leftarrow \\rho A + (1 - \\rho)g^{2}$$\nA₂ = 0.9 × 14.4 + 0.1 × 108.5535 = 12.96 + 10.8554 = **23.8154**; √A₂ = 4.8801."
         },
         {
           "label": "STEP 8 · (b) Step 2: w",
-          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nw₂ = 0.3162 − 0.1 × (−10.4189)/4.8801 = 0.3162 + 1.04189/4.8801 = 0.3162 + 0.2135 = **0.5297**."
+          "text": "**Formula** · Lecture 11, s. 15\n$$w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}$$\nw₂ = 0.3162 − 0.1 × (−10.4189)/4.8801 = 0.3162 + 1.04189/4.8801 = 0.3162 + 0.2135 = **0.5297**."
         },
         {
           "label": "STEP 9 · (c) Minimiser",
@@ -3589,7 +3589,7 @@
         },
         {
           "label": "STEP 5 · (a) Which η would have been safe?",
-          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda _{}\\text{max}}(H)$$\nFor w₂: r = 1 − 20η must satisfy −1 < 1 − 20η.\n⇒ 20η < 2\n⇒ **η < 2/20 = 0.1**\n(2 comes from the −1 edge: 1 − (−1) = 2; 20 is the steepness.)\nη = 0.5 is 5 times too big for w₂, but perfect for w₁ (safe up to 2/2 = 1). One η cannot suit both."
+          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda_{\\max}(H)}$$\nFor w₂: r = 1 − 20η must satisfy −1 < 1 − 20η.\n⇒ 20η < 2\n⇒ **η < 2/20 = 0.1**\n(2 comes from the −1 edge: 1 − (−1) = 2; 20 is the steepness.)\nη = 0.5 is 5 times too big for w₂, but perfect for w₁ (safe up to 2/2 = 1). One η cannot suit both."
         },
         {
           "label": "STEP 6 · (b) How AdaGrad helps (picture)",
@@ -3601,11 +3601,11 @@
         },
         {
           "label": "STEP 8 · (b) AdaGrad step 1: odometers G",
-          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nG starts at 0 for each weight.\nG₁ = 0 + 4 = **4**,  √G₁ = **2**\nG₂ = 0 + 400 = **400**,  √G₂ = **20**"
+          "text": "**Formula** · Lecture 11, s. 13\n$$G_{i} \\leftarrow G_{i} + g_{i}^{2} \\quad (\\text{per weight})$$\nG starts at 0 for each weight.\nG₁ = 0 + 4 = **4**,  √G₁ = **2**\nG₂ = 0 + 400 = **400**,  √G₂ = **20**"
         },
         {
           "label": "STEP 9 · (b) AdaGrad step 1: move",
-          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nw₁ ← 1 − 0.5 × 2/2 = 1 − 0.5 × 1 = **0.5**\nw₂ ← 1 − 0.5 × 20/20 = 1 − 0.5 × 1 = **0.5**\nNew point **(0.5, 0.5)**.\nBoth moved by exactly η = 0.5: on the first step g/√G = g/|g| = ±1, so **only the sign of the slope matters**. The steep w₂ no longer takes a giant leap."
+          "text": "**Formula** · Lecture 11, s. 13\n$$w_{i} \\leftarrow w_{i} - \\frac{\\eta\\, g_{i}}{\\sqrt{G_{i}}} \\quad (\\text{per weight})$$\nw₁ ← 1 − 0.5 × 2/2 = 1 − 0.5 × 1 = **0.5**\nw₂ ← 1 − 0.5 × 20/20 = 1 − 0.5 × 1 = **0.5**\nNew point **(0.5, 0.5)**.\nBoth moved by exactly η = 0.5: on the first step g/√G = g/|g| = ±1, so **only the sign of the slope matters**. The steep w₂ no longer takes a giant leap."
         },
         {
           "label": "STEP 10 · (b) AdaGrad step 2: slopes",
@@ -3613,11 +3613,11 @@
         },
         {
           "label": "STEP 11 · (b) AdaGrad step 2: odometers G",
-          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nG **keeps adding**; it never resets:\nG₁ = 4 + 1 = **5**,  √5 = **2.2361**\nG₂ = 400 + 100 = **500**,  √500 = **22.3607**"
+          "text": "**Formula** · Lecture 11, s. 13\n$$G_{i} \\leftarrow G_{i} + g_{i}^{2} \\quad (\\text{per weight})$$\nG **keeps adding**; it never resets:\nG₁ = 4 + 1 = **5**,  √5 = **2.2361**\nG₂ = 400 + 100 = **500**,  √500 = **22.3607**"
         },
         {
           "label": "STEP 12 · (b) AdaGrad step 2: move",
-          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nw₁ ← 0.5 − 0.5 × 1/2.2361\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nw₂ ← 0.5 − 0.5 × 10/22.3607\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nNew point **(0.2764, 0.2764)**. The step shrank from 0.5 to 0.2236 because G only grows."
+          "text": "**Formula** · Lecture 11, s. 13\n$$w_{i} \\leftarrow w_{i} - \\frac{\\eta\\, g_{i}}{\\sqrt{G_{i}}} \\quad (\\text{per weight})$$\nw₁ ← 0.5 − 0.5 × 1/2.2361\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nw₂ ← 0.5 − 0.5 × 10/22.3607\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nNew point **(0.2764, 0.2764)**. The step shrank from 0.5 to 0.2236 because G only grows."
         },
         {
           "label": "STEP 13 · (b) Table",
@@ -3672,31 +3672,31 @@
         },
         {
           "label": "STEP 2 · Corrections",
-          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\text{bias corrections } 1 - \\beta _{1}^{t} \\text{ and } 1 - \\beta _{2}^{t}$$\nt = 1: 1 − 0.9 = 0.1 and 1 − 0.999 = 0.001. t = 2: 1 − 0.81 = 0.19 and 1 − 0.998001 = 0.001999."
+          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\text{bias corrections } 1 - \\beta _{1}^{t} \\text{ and } 1 - \\beta _{2}^{t}$$\n| t | 1 − β₁ᵗ | 1 − β₂ᵗ |\n| 1 | 1 − 0.9 = 0.1 | 1 − 0.999 = 0.001 |\n| 2 | 1 − 0.81 = 0.19 | 1 − 0.998001 = 0.001999 |"
         },
         {
           "label": "STEP 3 · Step 1: g, m, v",
-          "text": "**Formula** · Lecture 11, s. 16–17\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2}\\end{gathered}$$\ng(1, 1) = (2, 8).\nm = 0.9 × 0 + 0.1 × (2, 8) = (0.2, 0.8).\nv = 0.999 × 0 + 0.001 × (4, 64) = (0.004, 0.064)."
+          "text": "**Formula** · Lecture 11, s. 16–17\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2}\\end{gathered}$$\ng(1, 1) = (2·1, 8·1) = (2, 8); g² = (4, 64)\nm = 0.9 × (0, 0) + 0.1 × (2, 8) = **(0.2, 0.8)**\nv = 0.999 × (0, 0) + 0.001 × (4, 64) = **(0.004, 0.064)**"
         },
         {
           "label": "STEP 4 · Step 1: corrected",
-          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}}\\end{gathered}$$\nm̂ = (0.2, 0.8)/0.1 = (2, 8); v̂ = (0.004, 0.064)/0.001 = (4, 64); √v̂ = (2, 8)."
+          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}}\\end{gathered}$$\nm̂ = (0.2, 0.8) / 0.1 = **(2, 8)**\nv̂ = (0.004, 0.064) / 0.001 = **(4, 64)**\n√v̂ = **(2, 8)**"
         },
         {
           "label": "STEP 5 · Step 1: w",
-          "text": "**Formula** · Lecture 11, s. 16–18\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2} \\\\ \\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}} \\\\ w \\leftarrow w - \\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\epsilon}\\end{gathered}$$\nm̂/√v̂ = (2/2, 8/8) = (1, 1) ⇒ w = (1, 1) − 0.1 × (1, 1) = **(0.9, 0.9)**."
+          "text": "**Formula** · Lecture 11, s. 16–18\n$$w \\leftarrow w - \\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\epsilon}$$\nm̂/√v̂ = (2/2, 8/8) = (1, 1)\nw = (1, 1) − 0.1 × (1, 1) = **(0.9, 0.9)**"
         },
         {
           "label": "STEP 6 · Step 2: g, m, v",
-          "text": "**Formula** · Lecture 11, s. 16–17\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2}\\end{gathered}$$\ng(0.9, 0.9) = (1.8, 7.2); g² = (3.24, 51.84).\nm = 0.9 × (0.2, 0.8) + 0.1 × (1.8, 7.2) = (0.18 + 0.18, 0.72 + 0.72) = (0.36, 1.44).\nv = 0.999 × (0.004, 0.064) + 0.001 × (3.24, 51.84) = (0.003996 + 0.00324, 0.063936 + 0.05184) = (0.007236, 0.115776)."
+          "text": "**Formula** · Lecture 11, s. 16–17\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2}\\end{gathered}$$\ng(0.9, 0.9) = (2·0.9, 8·0.9) = (1.8, 7.2); g² = (3.24, 51.84)\nm = 0.9 × (0.2, 0.8) + 0.1 × (1.8, 7.2)\n= (0.18 + 0.18, 0.72 + 0.72) = **(0.36, 1.44)**\nv = 0.999 × (0.004, 0.064) + 0.001 × (3.24, 51.84)\n= (0.003996 + 0.00324, 0.063936 + 0.05184) = **(0.007236, 0.115776)**"
         },
         {
           "label": "STEP 7 · Step 2: corrected",
-          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}}\\end{gathered}$$\nm̂ = (0.36, 1.44)/0.19 = (1.8947, 7.5789); v̂ = (0.007236, 0.115776)/0.001999 = (3.6198, 57.917); √v̂ = (1.9026, 7.6103)."
+          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}}\\end{gathered}$$\nm̂ = (0.36, 1.44) / 0.19 = **(1.8947, 7.5789)**\nv̂ = (0.007236, 0.115776) / 0.001999 = **(3.6198, 57.917)**\n√v̂ = **(1.9026, 7.6103)**"
         },
         {
           "label": "STEP 8 · Step 2: w",
-          "text": "**Formula** · Lecture 11, s. 16–18\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2} \\\\ \\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}} \\\\ w \\leftarrow w - \\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\epsilon}\\end{gathered}$$\nm̂/√v̂ = (1.8947/1.9026, 7.5789/7.6103) = (0.9959, 0.9959) ⇒ step 0.1 × 0.9959 = 0.0996 ⇒ w = **(0.8004, 0.8004)**."
+          "text": "**Formula** · Lecture 11, s. 16–18\n$$w \\leftarrow w - \\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\epsilon}$$\nm̂/√v̂ = (1.8947/1.9026, 7.5789/7.6103) = (0.9959, 0.9959)\nstep = 0.1 × 0.9959 = 0.0996\nw = (0.9, 0.9) − (0.0996, 0.0996) = **(0.8004, 0.8004)**"
         },
         {
           "label": "STEP 9 · Why equal steps",

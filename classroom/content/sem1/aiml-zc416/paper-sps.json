@@ -373,7 +373,8 @@
             "GD: w_{t+1} = w_t − η∇f(w_t); on a quadratic with Hessian H it converges iff 0 < η < 2/λ_max(H).",
             "Exact line search: h(α) = f(w + αd), solve h′(α) = 0; with d = −∇f the new gradient is ⊥ d.",
             "Binary search: m = (a + b)/2; if φ′(m) > 0 keep [a, m], else keep [m, b].",
-            "Inverse decay: ηₜ = η₀ / (1 + kt). Least squares: ∂J/∂w₀ = ∑rᵢ, ∂J/∂w₁ = ∑xᵢrᵢ.",
+            "Inverse decay: ηₜ = η₀ / (1 + kt).",
+            "Least squares: ∂J/∂w₀ = ∑rᵢ, ∂J/∂w₁ = ∑xᵢrᵢ, with rᵢ = w₀ + w₁xᵢ − yᵢ.",
             "Momentum: v_{t+1} = βv_t − η∇f(w_t), w_{t+1} = w_t + v_{t+1}.",
             "RMSProp: A_{t+1} = ρA_t + (1 − ρ)g², w ← w − η g / √(A_{t+1} + ε).",
             "AdaGrad: G_{t+1} = G_t + g², w ← w − η g / √(G_{t+1} + ε) (per coordinate).",
@@ -487,6 +488,28 @@
         },
         {
           "type": "h",
+          "text": "Where these formulas come from (derivation)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Primal** (Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472): min ½‖w‖² subject to yᵢ(wᵀxᵢ + b) ≥ 1 for every point.",
+            "**Lagrangian** (one αᵢ ≥ 0 per constraint): L(w, b, α) = ½‖w‖² − Σαᵢ[yᵢ(wᵀxᵢ + b) − 1].",
+            "**∂L/∂w = 0** (Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, p. 474): w − Σαᵢyᵢxᵢ = 0 ⇒ **w = Σαᵢyᵢxᵢ**.",
+            "**∂L/∂b = 0** (same slide, p. 474): multiply out the bracket; the only b-terms are −b·Σαᵢyᵢ. b is a free number, so ∂L/∂b = −Σαᵢyᵢ = 0 ⇒ **Σαᵢyᵢ = 0**. It is not an assumption: the + side and the − side pull equally. (A model with no b has no such condition.)",
+            "**Dual** (Lecture 15 · slide ‘Solving the Optimization Problem (expanding L into the dual)’, p. 475): put w = Σαᵢyᵢxᵢ back into L. ½wᵀw − Σαᵢyᵢwᵀxᵢ = ½wᵀw − wᵀw = −½ΣᵢΣⱼαᵢαⱼyᵢyⱼxᵢᵀxⱼ, and the b-term is 0 ⇒ **D(α) = Σαᵢ − ½ΣᵢΣⱼαᵢαⱼyᵢyⱼxᵢᵀxⱼ**, with αᵢ ≥ 0 and Σαᵢyᵢ = 0.",
+            "**Complementary slackness** (Lecture 15 · slide ‘Support Vectors’, p. 476): αᵢ[yᵢ(wᵀxᵢ + b) − 1] = 0. A point scoring more than 1 has a non-zero bracket ⇒ **αᵢ = 0**; only support vectors (score exactly 1) have αᵢ > 0.",
+            "**b** (Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, p. 478): at a support vector yₛ(wᵀxₛ + b) = 1 ⇒ **b = yₛ − wᵀxₛ**; classify with sign(wᵀx + b).",
+            "**Kernels** (next topic): replace every xᵢᵀxⱼ by K(xᵢ, xⱼ), so D(α) and f(x) = ΣαᵢyᵢK(xᵢ, x) + b keep the same shape."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Used in",
+          "text": "P45, P46 and P47 use every line: guess the support vectors → Σαᵢyᵢ = 0 → D(α) in one variable → w = Σαᵢyᵢxᵢ → b from a support vector → complementary-slackness check. P49, P50 and P52 use the kernel line."
+        },
+        {
+          "type": "h",
           "text": "Problems"
         },
         {
@@ -556,36 +579,32 @@
           "text": "Augmented matrix → REF (L1 s. 47) → ranks decide the number of solutions → RREF (L1 s. 53) → free variables = n − r → parametric form → vector form = particular + null-space part (L1 s. 37)."
         },
         {
-          "label": "STEP 1 · Augmented matrix",
-          "text": "**Formula** · Lecture 1, s. 42\n*[A | b]: coefficients, then the right-hand side*\n[A | b] = [[1, 2, 0, 3, 4], [2, 4, 1, 8, 11], [1, 2, 1, 5, 7]]"
+          "label": "Given",
+          "text": "Consider the system:\n$$\\begin{aligned} x_1 + 2x_2 + 3x_4 &= 4 \\\\ 2x_1 + 4x_2 + x_3 + 8x_4 &= 11 \\\\ x_1 + 2x_2 + x_3 + 5x_4 &= 7 \\end{aligned}$$"
         },
         {
-          "label": "STEP 2 · REF",
-          "text": "**Formula** · Lecture 1, s. 40, 47\n$$\\text{row operations } R_{i} \\to R_{i} + cR_{j} \\text{ until each pivot is to the right of the one above }$$\nR₂ → R₂ − 2R₁: (0, 0, 1, 2, 3) · R₃ → R₃ − R₁: (0, 0, 1, 2, 3)\nR₃ → R₃ − R₂: (0, 0, 0, 0, 0)\n**REF = [[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 0, 0, 0]]**"
+          "label": "(a) RREF, pivot and free variables",
+          "text": "**Step 1: Write the augmented matrix.** (Lecture 1, s. 42)\n$$[A|b] = \\left[\\begin{array}{cccc|c} 1&2&0&3&4 \\\\ 2&4&1&8&11 \\\\ 1&2&1&5&7 \\end{array}\\right]$$\n**Step 2: Apply row operations.** (Lecture 1, s. 40)\nApply:\n$$R_2 \\rightarrow R_2 - 2R_1$$\n$$R_3 \\rightarrow R_3 - R_1$$\nWe get:\n$$\\left[\\begin{array}{cccc|c} 1&2&0&3&4 \\\\ 0&0&1&2&3 \\\\ 0&0&1&2&3 \\end{array}\\right]$$\n**Step 3: Eliminate the duplicate row.**\nApply:\n$$R_3 \\rightarrow R_3 - R_2$$\nTherefore,\n$$\\boxed{\\operatorname{RREF}[A|b] = \\left[\\begin{array}{cccc|c} 1&2&0&3&4 \\\\ 0&0&1&2&3 \\\\ 0&0&0&0&0 \\end{array}\\right]}$$\nThe pivot columns are 1 and 3.\n• Pivot variables: x₁, x₃\n• Free variables: x₂, x₄"
         },
         {
-          "label": "STEP 3 · (b) Ranks and the number of solutions",
-          "text": "**Formula** · Lecture 1, s. 48; ranks: sir's formula list\n$$\\text{consistent } \\iff \\operatorname{rank}(A) = \\operatorname{rank}([A | b])$$\n*unique ⟺ that rank = n*\nPivots in columns 1 and 3 ⇒ **rank(A) = 2**; no row [0 0 0 0 | c ≠ 0] ⇒ **rank([A | b]) = 2**\n2 = 2 < n = 4 ⇒ consistent with **infinitely many solutions**; **nullity = 4 − 2 = 2**"
+          "label": "(b) Rank and nullity",
+          "text": "There are two pivot columns. Therefore,\n$$\\operatorname{rank}(A) = 2$$\nSince the augmented matrix also has two non-zero rows,\n$$\\operatorname{rank}([A|b]) = 2$$\nBy the rank–nullity theorem,\n$$\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n$$\nHere, n = 4.\n$$2 + \\operatorname{nullity}(A) = 4$$\n$$\\boxed{\\operatorname{nullity}(A) = 2}$$\nSince rank(A) = rank([A|b]), the system is consistent (Lecture 1, s. 48).\nThere are two free variables, so the system has **infinitely many solutions**."
         },
         {
-          "label": "STEP 4 · (a) RREF, pivot and free variables",
-          "text": "**Formula** · Lecture 1, s. 53\n*RREF: every pivot is 1 and the only non-zero entry in its column*\nThe REF of Step 2 already has pivots 1 with zeros above them ⇒ **RREF = [[1, 2, 0, 3, 4], [0, 0, 1, 2, 3], [0, 0, 0, 0, 0]]**\nPivot columns 1, 3 ⇒ **pivot variables x₁, x₃; free variables x₂, x₄** (n − r = 4 − 2 = 2 free)"
+          "label": "(c) General solution: particular + null space",
+          "text": "From the RREF:\n$$x_1 + 2x_2 + 3x_4 = 4$$\n$$x_3 + 2x_4 = 3$$\nLet the free variables be:\n$$x_2 = s, \\qquad x_4 = t$$\nSubstituting:\n$$x_1 = 4 - 2s - 3t$$\n$$x_3 = 3 - 2t$$\nHence,\n$$\\mathbf{x} = \\begin{bmatrix} 4 - 2s - 3t \\\\ s \\\\ 3 - 2t \\\\ t \\end{bmatrix}$$\nSeparating the constant and parameter terms (Lecture 1, s. 37):\n$$\\boxed{\\mathbf{x} = \\begin{bmatrix} 4 \\\\ 0 \\\\ 3 \\\\ 0 \\end{bmatrix} + s\\begin{bmatrix} -2 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix} + t\\begin{bmatrix} -3 \\\\ 0 \\\\ -2 \\\\ 1 \\end{bmatrix}}$$\nwhere s, t ∈ ℝ.\nThe particular solution is:\n$$\\mathbf{x}_p = \\begin{bmatrix} 4 \\\\ 0 \\\\ 3 \\\\ 0 \\end{bmatrix}$$\nThe null-space component is:\n$$\\mathbf{x}_n = s\\begin{bmatrix} -2 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix} + t\\begin{bmatrix} -3 \\\\ 0 \\\\ -2 \\\\ 1 \\end{bmatrix}$$"
         },
         {
-          "label": "STEP 5 · (c) Parametric form",
-          "text": "**Formula** · Lecture 1, s. 51\n*free variables = parameters*\n*read each pivot variable from its RREF row*\nPut x₂ = s, x₄ = t:\nrow 1: x₁ + 2s + 3t = 4 ⇒ **x₁ = 4 − 2s − 3t**\nrow 2: x₃ + 2t = 3 ⇒ **x₃ = 3 − 2t**"
+          "label": "(d) Solution with x₂ = 1, x₄ = −1",
+          "text": "From the general solution:\n$$x_1 = 4 - 2x_2 - 3x_4$$\nSubstituting:\n$$x_1 = 4 - 2(1) - 3(-1)$$\n$$x_1 = 4 - 2 + 3 = 5$$\nSimilarly,\n$$x_3 = 3 - 2x_4$$\n$$x_3 = 3 - 2(-1) = 5$$\nTherefore,\n$$\\boxed{\\mathbf{x} = \\begin{bmatrix} 5 \\\\ 1 \\\\ 5 \\\\ -1 \\end{bmatrix}}$$"
         },
         {
-          "label": "STEP 6 · (c) Vector form",
-          "text": "**Formula** · Lecture 1, s. 37, 49\n$$x = \\text{ particular solution } + s\\cdot n_{1} + t\\cdot n_{2}$$\n**x = (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1)**, s, t ∈ ℝ\n(s = t = 0 gives the particular solution; the s- and t-columns solve Ax = 0)"
+          "label": "Verification",
+          "text": "First equation:\n$$5 + 2(1) + 3(-1) = 5 + 2 - 3 = 4$$\nSecond equation:\n$$2(5) + 4(1) + 5 + 8(-1) = 10 + 4 + 5 - 8 = 11$$\nThird equation:\n$$5 + 2(1) + 5 + 5(-1) = 5 + 2 + 5 - 5 = 7$$\nAll three equations are satisfied."
         },
         {
-          "label": "STEP 7 · (d) x₂ = 1, x₄ = −1",
-          "text": "s = 1, t = −1: x = (4 − 2 + 3, 1, 3 + 2, −1) = **(5, 1, 5, −1)**"
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) pivots x₁, x₃; free x₂, x₄ · (b) rank(A) = rank([A | b]) = 2, nullity 2 · (c) (4, 0, 3, 0) + s(−2, 1, 0, 0) + t(−3, 0, −2, 1) · (d) (5, 1, 5, −1)"
+          "label": "Final answers",
+          "text": "• RREF has two pivot columns: 1 and 3.\n• Pivot variables: x₁, x₃.\n• Free variables: x₂, x₄.\n• Rank = 2.\n• Nullity = 2.\n• The system has infinitely many solutions.\n• For x₂ = 1, x₄ = −1, the solution is (5, 1, 5, −1)ᵀ."
         },
         {
           "label": "Where marks are lost",
@@ -620,36 +639,32 @@
           "text": "(a) det by cofactors (L4 s. 2–3). (b) Augmented matrix → REF keeping k in the last column (L1 s. 47); the last row [0 0 0 | g(k)] is consistent only where g(k) = 0 (L1 s. 48). (c) Ranks. (d) RREF → free variable → parametric → vector form."
         },
         {
-          "label": "STEP 1 · (a) det A by cofactors",
-          "text": "**Formula** · Lecture 4, s. 2–3\n$$\\begin{gathered}\\text{det A } = a_{11}C_{11} + a_{12}C_{12} + a_{13}C_{13} \\\\ C_{jk} = (-1)^{j+k}M_{jk}\\end{gathered}$$\nA = [[1, 1, 1], [1, 2, 4], [1, 4, 10]]\ndet A = 1(20 − 16) − 1(10 − 4) + 1(4 − 2) = 4 − 6 + 2 = **0**; k is only in b ⇒ **singular for every k**"
+          "label": "Given",
+          "text": "Consider the system:\n$$\\begin{aligned} x + y + z &= 1 \\\\ x + 2y + 4z &= k \\\\ x + 4y + 10z &= k^2 \\end{aligned}$$"
         },
         {
-          "label": "STEP 2 · Augmented matrix",
-          "text": "**Formula** · Lecture 1, s. 42\n$$[A | b]$$\n[[1, 1, 1, 1], [1, 2, 4, k], [1, 4, 10, k²]]"
+          "label": "(a) The coefficient matrix is singular for every k",
+          "text": "The coefficient matrix is:\n$$A = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 4 \\\\ 1 & 4 & 10 \\end{bmatrix}$$\nA matrix is singular if its determinant is zero (Lecture 4, s. 2–3).\nCalculate the determinant:\n$$\\begin{aligned} |A| &= 1\\begin{vmatrix} 2 & 4 \\\\ 4 & 10 \\end{vmatrix} - 1\\begin{vmatrix} 1 & 4 \\\\ 1 & 10 \\end{vmatrix} + 1\\begin{vmatrix} 1 & 2 \\\\ 1 & 4 \\end{vmatrix} \\\\ &= 1(20 - 16) - 1(10 - 4) + 1(4 - 2) \\\\ &= 4 - 6 + 2 \\\\ &= 0 \\end{aligned}$$\nTherefore,\n$$\\boxed{\\det(A) = 0}$$\nHence, the coefficient matrix is singular for every value of k."
         },
         {
-          "label": "STEP 3 · (b) REF",
-          "text": "**Formula** · Lecture 1, s. 40, 47\n*row operations to row-echelon form*\nR₂ → R₂ − R₁: (0, 1, 3, k − 1) · R₃ → R₃ − R₁: (0, 3, 9, k² − 1)\nR₃ → R₃ − 3R₂: (0, 0, 0, k² − 1 − 3k + 3) = (0, 0, 0, k² − 3k + 2)\n**REF = [[1, 1, 1, 1], [0, 1, 3, k − 1], [0, 0, 0, k² − 3k + 2]]**"
+          "label": "(b) Echelon form and the values of k for consistency",
+          "text": "**Step 1: Form the augmented matrix.** (Lecture 1, s. 42)\n$$[A|b] = \\left[\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 1 & 2 & 4 & k \\\\ 1 & 4 & 10 & k^2 \\end{array}\\right]$$\n**Step 2: Apply row operations.** (Lecture 1, s. 40)\nApply:\n$$R_2 \\rightarrow R_2 - R_1$$\n$$R_3 \\rightarrow R_3 - R_1$$\nWe get:\n$$\\left[\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 1 & 3 & k - 1 \\\\ 0 & 3 & 9 & k^2 - 1 \\end{array}\\right]$$\n**Step 3: Eliminate the second entry in the third row.**\nApply:\n$$R_3 \\rightarrow R_3 - 3R_2$$\nThe third row becomes:\n$$\\begin{aligned} R_3 &= [0,\\ 3,\\ 9 \\mid k^2 - 1] \\\\ &\\quad - 3[0,\\ 1,\\ 3 \\mid k - 1] \\\\ &= [0,\\ 0,\\ 0 \\mid k^2 - 1 - 3(k - 1)] \\\\ &= [0,\\ 0,\\ 0 \\mid k^2 - 3k + 2] \\end{aligned}$$\nTherefore, the echelon form is:\n$$\\boxed{\\left[\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 1 & 3 & k - 1 \\\\ 0 & 0 & 0 & k^2 - 3k + 2 \\end{array}\\right]}$$\n**Step 4: Apply the consistency condition.** (Lecture 1, s. 48)\nFor the system to be consistent, the last row must not produce a contradiction.\nA row of the form\n$$[0 \\quad 0 \\quad 0 \\mid c]$$\nis consistent only when c = 0. Therefore,\n$$k^2 - 3k + 2 = 0$$\nFactorising:\n$$(k - 1)(k - 2) = 0$$\nHence,\n$$\\boxed{k = 1 \\quad \\text{or} \\quad k = 2}$$\nThese are the only values of k for which the system is consistent."
         },
         {
-          "label": "STEP 4 · (b) When is it consistent?",
-          "text": "**Formula** · Lecture 1, s. 48\n$$a \\text{ row } [0 0 0 | c] \\text{ is solvable only if } c = 0$$\nk² − 3k + 2 = (k − 1)(k − 2) = 0 ⇒ **k = 1 or k = 2**"
+          "label": "(c) Is the solution ever unique?",
+          "text": "From the row reduction, there are two pivot columns. Therefore,\n$$\\operatorname{rank}(A) = 2$$\nThere are three unknowns, so:\n$$n = 3$$\nFor a unique solution, the condition is:\n$$\\operatorname{rank}(A) = \\operatorname{rank}([A|b]) = n$$\nBut here,\n$$\\operatorname{rank}(A) = 2 < 3$$\nWhenever the system is consistent (k = 1 or k = 2), there is one free variable.\nTherefore, the system has infinitely many solutions for both consistent values of k.\n$$\\boxed{\\text{There is no value of } k \\text{ for which the solution is unique.}}$$"
         },
         {
-          "label": "STEP 5 · (c) Ranks: unique?",
-          "text": "**Formula** · not on the slides · sir's formula list\n$$\\text{unique } \\iff \\operatorname{rank}(A) = \\operatorname{rank}([A | b]) = n$$\nrank(A) = 2 < n = 3 for every k ⇒ a free variable always remains ⇒ **never unique**"
+          "label": "(d) Largest consistent k: particular + null-space part",
+          "text": "From part (b), the consistent values are:\n$$k = 1, \\quad k = 2$$\nThe largest consistent value is:\n$$k = 2$$\nSubstitute k = 2 into the echelon form:\n$$\\left[\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right]$$\nThis gives:\n$$x + y + z = 1$$\n$$y + 3z = 1$$\n**Step 1: Express the pivot variables in terms of the free variable.**\nFrom the second equation:\n$$y + 3z = 1$$\n$$y = 1 - 3z$$\nSubstitute into the first equation:\n$$x + y + z = 1$$\n$$x + (1 - 3z) + z = 1$$\n$$x - 2z = 0$$\n$$x = 2z$$\n**Step 2: Assign the free variable.**\nLet:\n$$z = t$$\nThen:\n$$x = 2t, \\qquad y = 1 - 3t, \\qquad z = t$$\nTherefore,\n$$\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} 2t \\\\ 1 - 3t \\\\ t \\end{bmatrix}$$\nSeparating the constant and parameter terms (Lecture 1, s. 37):\n$$\\boxed{\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix} + t\\begin{bmatrix} 2 \\\\ -3 \\\\ 1 \\end{bmatrix}, \\quad t \\in \\mathbb{R}}$$\nHere,\n$$\\mathbf{x}_p = \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix}$$\nis the particular solution, and\n$$\\mathbf{x}_n = t\\begin{bmatrix} 2 \\\\ -3 \\\\ 1 \\end{bmatrix}$$\nis the null-space part."
         },
         {
-          "label": "STEP 6 · (d) k = 2: RREF",
-          "text": "**Formula** · Lecture 1, s. 53\n$$\\text{RREF}$$\nk = 2: REF = [[1, 1, 1, 1], [0, 1, 3, 1], [0, 0, 0, 0]]\nR₁ → R₁ − R₂: **RREF = [[1, 0, −2, 0], [0, 1, 3, 1], [0, 0, 0, 0]]** ⇒ pivots x, y; **z free**"
+          "label": "Verification",
+          "text": "For the particular solution:\n$$A\\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 4 \\end{bmatrix}$$\nThis matches the right-hand side (1, 2, 4)ᵀ when k = 2.\nFor the null-space vector:\n$$A\\begin{bmatrix} 2 \\\\ -3 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 2 - 3 + 1 \\\\ 2 - 6 + 4 \\\\ 2 - 12 + 10 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix}$$\nHence, the general solution is verified."
         },
         {
-          "label": "STEP 7 · (d) Parametric and vector form",
-          "text": "**Formula** · Lecture 1, s. 37, 51\n*z = t, pivot variables from the RREF rows*\n$$x = \\text{ particular } + t\\cdot (\\text{ null-space vector })$$\nrow 1: x − 2t = 0 ⇒ x = 2t · row 2: y + 3t = 1 ⇒ y = 1 − 3t\n**x = (0, 1, 0) + t(2, −3, 1)**, t ∈ ℝ"
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) det = 0 · (b) k = 1 or k = 2 · (c) never unique · (d) (0, 1, 0) + t(2, −3, 1)"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | det(A) = 0; the matrix is singular for every k |\n| (b) | consistent when k = 1 or k = 2 |\n| (c) | no value of k gives a unique solution |\n| (d) | (x, y, z)ᵀ = (0, 1, 0)ᵀ + t(2, −3, 1)ᵀ, for k = 2 |"
         },
         {
           "label": "Where marks are lost",
@@ -684,36 +699,32 @@
           "text": "Every row of pqᵀ is a multiple of qᵀ, so there is one pivot. Divide row 1 by p₁ and clear the rest (L1 s. 40, 53). Each free variable gives one null-space basis vector (L1 s. 57); the coordinates of w are its free-variable entries."
         },
         {
-          "label": "STEP 1 · (a) Outer product",
-          "text": "**Formula** · Lecture 1, s. 19\n$$(pq^{\\top})_{ij} = p_{i}q_{j}: \\text{ row } i = p_{i} \\times q^{\\top}$$\nqᵀ = (1, 3, −2, 1)\nRow 1 = 2qᵀ = (2, 6, −4, 2); row 2 = −1qᵀ = (−1, −3, 2, −1); row 3 = 1qᵀ = (1, 3, −2, 1); row 4 = 3qᵀ = (3, 9, −6, 3)\n**A = [[2, 6, −4, 2], [−1, −3, 2, −1], [1, 3, −2, 1], [3, 9, −6, 3]]**"
+          "label": "Given",
+          "text": "$$p = \\begin{bmatrix} 2 \\\\ -1 \\\\ 1 \\\\ 3 \\end{bmatrix}, \\qquad q = \\begin{bmatrix} 1 \\\\ 3 \\\\ -2 \\\\ 1 \\end{bmatrix}, \\qquad A = pq^{T}$$"
         },
         {
-          "label": "STEP 2 · (a) Rank",
-          "text": "**Formula** · not on the slides · sir's formula list\n$$\\operatorname{rank} = \\text{ number of pivots } = \\text{ number of independent rows }$$\nEvery row is a multiple of qᵀ ⇒ only one independent row ⇒ **rank(A) = 1**"
+          "label": "(a) The matrix A and its rank",
+          "text": "First, calculate the transpose of q:\n$$q^{T} = \\begin{bmatrix} 1 & 3 & -2 & 1 \\end{bmatrix}$$\nUsing the outer product (Lecture 1, s. 19):\n$$A = pq^{T} = \\begin{bmatrix} 2 \\\\ -1 \\\\ 1 \\\\ 3 \\end{bmatrix}\\begin{bmatrix} 1 & 3 & -2 & 1 \\end{bmatrix}$$\nMultiplying (row i = pᵢ × qᵀ):\n$$\\boxed{A = \\begin{bmatrix} 2 & 6 & -4 & 2 \\\\ -1 & -3 & 2 & -1 \\\\ 1 & 3 & -2 & 1 \\\\ 3 & 9 & -6 & 3 \\end{bmatrix}}$$\nObserve that every row is a scalar multiple of\n$$q^{T} = \\begin{bmatrix} 1 & 3 & -2 & 1 \\end{bmatrix}$$\nTherefore, there is only one linearly independent row. Hence,\n$$\\boxed{\\operatorname{rank}(A) = 1}$$"
         },
         {
-          "label": "STEP 3 · (b) RREF",
-          "text": "**Formula** · Lecture 1, s. 40, 53\n*scale the pivot row to 1, then clear the column*\nR₁ → R₁/2: (1, 3, −2, 1)\nR₂ → R₂ + R₁, R₃ → R₃ − R₁, R₄ → R₄ − 3R₁: all become (0, 0, 0, 0)\n**RREF = [[1, 3, −2, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]**"
+          "label": "(b) RREF of A",
+          "text": "Start with:\n$$A = \\begin{bmatrix} 2 & 6 & -4 & 2 \\\\ -1 & -3 & 2 & -1 \\\\ 1 & 3 & -2 & 1 \\\\ 3 & 9 & -6 & 3 \\end{bmatrix}$$\n**Step 1: Make the first pivot equal to 1.** (Lecture 1, s. 40)\nApply:\n$$R_1 \\rightarrow \\tfrac{1}{2}R_1$$\nWe get:\n$$\\begin{bmatrix} 1 & 3 & -2 & 1 \\\\ -1 & -3 & 2 & -1 \\\\ 1 & 3 & -2 & 1 \\\\ 3 & 9 & -6 & 3 \\end{bmatrix}$$\n**Step 2: Make all other entries in the first column zero.**\nApply:\n$$R_2 \\rightarrow R_2 + R_1$$\n$$R_3 \\rightarrow R_3 - R_1$$\n$$R_4 \\rightarrow R_4 - 3R_1$$\nThe resulting matrix is (Lecture 1, s. 53):\n$$\\boxed{\\operatorname{RREF}(A) = \\begin{bmatrix} 1 & 3 & -2 & 1 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}}$$\nThere is only one pivot, in column 1."
         },
         {
-          "label": "STEP 4 · Solve Ax = 0",
-          "text": "**Formula** · Lecture 1, s. 57\n*pivot variable in terms of the free variables*\nPivot x₁; free x₂ = r, x₃ = s, x₄ = t\nx₁ + 3x₂ − 2x₃ + x₄ = 0 ⇒ x₁ = −3r + 2s − t"
+          "label": "(c) Basis of Null(A) and its dimension",
+          "text": "By definition (Lecture 1, s. 57):\n$$\\operatorname{Null}(A) = \\{\\mathbf{x} : A\\mathbf{x} = 0\\}$$\nSince A = pqᵀ,\n$$A\\mathbf{x} = pq^{T}\\mathbf{x} = 0$$\nBecause p ≠ 0, this implies:\n$$q^{T}\\mathbf{x} = 0$$\nTherefore:\n$$\\begin{bmatrix} 1 & 3 & -2 & 1 \\end{bmatrix}\\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\\\ x_4 \\end{bmatrix} = 0$$\nExpanding:\n$$x_1 + 3x_2 - 2x_3 + x_4 = 0$$\n**Step 1: Identify pivot and free variables.**\nFrom the RREF:\n• Pivot variable: x₁\n• Free variables: x₂, x₃, x₄\nRearranging:\n$$x_1 = -3x_2 + 2x_3 - x_4$$\n**Step 2: Express the general solution.**\n$$\\mathbf{x} = \\begin{bmatrix} -3x_2 + 2x_3 - x_4 \\\\ x_2 \\\\ x_3 \\\\ x_4 \\end{bmatrix}$$\nSeparating the free variables:\n$$\\mathbf{x} = x_2\\begin{bmatrix} -3 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix} + x_3\\begin{bmatrix} 2 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix} + x_4\\begin{bmatrix} -1 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix}$$\nTherefore, a basis for the null space is (Lecture 2, s. 33):\n$$\\boxed{B_{\\operatorname{Null}(A)} = \\left\\{\\begin{bmatrix} -3 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} -1 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}}$$\nThere are three free variables. Hence,\n$$\\boxed{\\dim(\\operatorname{Null}(A)) = 3}$$\n**Verification using the rank–nullity theorem:**\n$$\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n$$\n$$1 + 3 = 4$$\nThe result is verified."
         },
         {
-          "label": "STEP 5 · (c) Null-space basis",
-          "text": "**Formula** · Lecture 1, s. 57; Lecture 2, s. 33\n*one basis vector per free variable (set it to 1, the others to 0)*\nr = 1: (−3, 1, 0, 0) · s = 1: (2, 0, 1, 0) · t = 1: (−1, 0, 0, 1)\n**Basis {(−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1)}, dim Null(A) = 3**"
+          "label": "(d) w ∈ Null(A) and its coordinates",
+          "text": "Given:\n$$w = \\begin{bmatrix} -11 \\\\ 2 \\\\ -1 \\\\ 3 \\end{bmatrix}$$\n**Step 1: Check whether w belongs to Null(A).**\nA vector belongs to the null space if:\n$$Aw = 0$$\nSince A = pqᵀ, we can calculate:\n$$Aw = p(q^{T}w)$$\nFirst calculate:\n$$q^{T}w = \\begin{bmatrix} 1 & 3 & -2 & 1 \\end{bmatrix}\\begin{bmatrix} -11 \\\\ 2 \\\\ -1 \\\\ 3 \\end{bmatrix}$$\n$$= (-11) + 3(2) - 2(-1) + 3$$\n$$= -11 + 6 + 2 + 3$$\n$$= 0$$\nTherefore,\n$$Aw = p(0) = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}$$\nHence,\n$$\\boxed{w \\in \\operatorname{Null}(A)}$$\n**Step 2: Find the coordinates of w with respect to the null-space basis.** (Lecture 2, s. 35)\nFrom part (c), the basis vectors are:\n$$b_1 = \\begin{bmatrix} -3 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\quad b_2 = \\begin{bmatrix} 2 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\quad b_3 = \\begin{bmatrix} -1 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix}$$\nWe need to find scalars c₁, c₂, c₃ such that:\n$$w = c_1b_1 + c_2b_2 + c_3b_3$$\nSubstituting:\n$$\\begin{bmatrix} -11 \\\\ 2 \\\\ -1 \\\\ 3 \\end{bmatrix} = c_1\\begin{bmatrix} -3 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix} + c_2\\begin{bmatrix} 2 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix} + c_3\\begin{bmatrix} -1 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix}$$\nComparing components:\n$$\\begin{aligned} -3c_1 + 2c_2 - c_3 &= -11 \\\\ c_1 &= 2 \\\\ c_2 &= -1 \\\\ c_3 &= 3 \\end{aligned}$$\nTherefore:\n$$\\boxed{c_1 = 2, \\quad c_2 = -1, \\quad c_3 = 3}$$\nThe coordinate vector of w with respect to the given basis is:\n$$\\boxed{[w]_B = \\begin{bmatrix} 2 \\\\ -1 \\\\ 3 \\end{bmatrix}}$$"
         },
         {
-          "label": "STEP 6 · (d) w ∈ Null(A)",
-          "text": "**Formula** · Lecture 1, s. 19\n$$Aw = p(q^{\\top}w)$$\nqᵀw = 1(−11) + 3(2) + (−2)(−1) + 1(3) = −11 + 6 + 2 + 3 = 0 ⇒ Aw = p·0 = 0 ✓"
+          "label": "Verification",
+          "text": "$$2b_1 - b_2 + 3b_3$$\n$$= 2\\begin{bmatrix} -3 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix} - \\begin{bmatrix} 2 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix} + 3\\begin{bmatrix} -1 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix}$$\n$$= \\begin{bmatrix} -6 \\\\ 2 \\\\ 0 \\\\ 0 \\end{bmatrix} + \\begin{bmatrix} -2 \\\\ 0 \\\\ -1 \\\\ 0 \\end{bmatrix} + \\begin{bmatrix} -3 \\\\ 0 \\\\ 0 \\\\ 3 \\end{bmatrix}$$\n$$= \\begin{bmatrix} -11 \\\\ 2 \\\\ -1 \\\\ 3 \\end{bmatrix} = w$$\nVerified."
         },
         {
-          "label": "STEP 7 · (d) Coordinates of w",
-          "text": "**Formula** · Lecture 2, s. 35\n*every vector in the space is one combination of the basis vectors*\nw = r(−3, 1, 0, 0) + s(2, 0, 1, 0) + t(−1, 0, 0, 1) ⇒ r = w₂ = 2, s = w₃ = −1, t = w₄ = 3\n**Coordinates (2, −1, 3)**"
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) rank 1 · (b) [[1, 3, −2, 1], 0, 0, 0] · (c) {(−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1)}, dim 3 · (d) (2, −1, 3)"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | rank(A) = 1 |\n| (b) | RREF has first row [1, 3, −2, 1], remaining rows zero |\n| (c) | Null-space basis: {(−3, 1, 0, 0), (2, 0, 1, 0), (−1, 0, 0, 1)}; dimension = 3 |\n| (d) | w ∈ Null(A), and [w]_B = (2, −1, 3)ᵀ |"
         },
         {
           "label": "Where marks are lost",
@@ -748,36 +759,28 @@
           "text": "Pivot columns of the RREF tell you which original columns form a basis (L2 s. 40); the non-pivot column of the RREF holds the weights that build v₃. For membership, augment the basis with the vector and check consistency (L1 s. 48)."
         },
         {
-          "label": "STEP 1 · Matrix",
-          "text": "**Formula** · Lecture 2, s. 40\n*write the spanning vectors as the columns of a matrix*\nA = [v₁ v₂ v₃] = [[1, 0, 2], [2, 1, 3], [0, 1, −1], [1, −1, 3]]"
+          "label": "Given",
+          "text": "$$v_1 = \\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\quad v_2 = \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ -1 \\end{bmatrix}, \\quad v_3 = \\begin{bmatrix} 2 \\\\ 3 \\\\ -1 \\\\ 3 \\end{bmatrix}$$\nand\n$$A = [v_1\\ v_2\\ v_3] \\in \\mathbb{R}^{4\\times 3}$$"
         },
         {
-          "label": "STEP 2 · (a) Clear column 1",
-          "text": "**Formula** · Lecture 1, s. 40\n$$R_{i} \\to R_{i} + cR_{j}$$\nR₂ → R₂ − 2R₁: (0, 1, −1) · R₄ → R₄ − R₁: (0, −1, 1)"
+          "label": "(a) RREF and rank of A",
+          "text": "**Step 1: Construct the matrix A.** (Lecture 2, s. 40)\n$$A = \\begin{bmatrix} 1 & 0 & 2 \\\\ 2 & 1 & 3 \\\\ 0 & 1 & -1 \\\\ 1 & -1 & 3 \\end{bmatrix}$$\n**Step 2: Apply row operations.** (Lecture 1, s. 40)\nApply:\n$$R_2 \\rightarrow R_2 - 2R_1$$\n$$R_4 \\rightarrow R_4 - R_1$$\nWe get:\n$$\\begin{bmatrix} 1 & 0 & 2 \\\\ 0 & 1 & -1 \\\\ 0 & 1 & -1 \\\\ 0 & -1 & 1 \\end{bmatrix}$$\n**Step 3: Eliminate the remaining entries in column 2.**\nApply:\n$$R_3 \\rightarrow R_3 - R_2$$\n$$R_4 \\rightarrow R_4 + R_2$$\nTherefore (Lecture 1, s. 53),\n$$\\boxed{\\operatorname{RREF}(A) = \\begin{bmatrix} 1 & 0 & 2 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}}$$\nThere are two pivot columns: columns 1 and 2. Hence,\n$$\\boxed{\\operatorname{rank}(A) = 2}$$"
         },
         {
-          "label": "STEP 3 · (a) Clear column 2, RREF and rank",
-          "text": "**Formula** · Lecture 1, s. 53\n$$\\text{RREF}$$\nR₃ → R₃ − R₂: (0, 0, 0) · R₄ → R₄ + R₂: (0, 0, 0)\n**RREF = [[1, 0, 2], [0, 1, −1], [0, 0, 0], [0, 0, 0]]** ⇒ pivots in columns 1, 2 ⇒ **rank(A) = 2**"
+          "label": "(b) Basis of W and v₃ in terms of it",
+          "text": "From part (a), the pivot columns are columns 1 and 2.\n**Important:** the pivot columns of the **original** matrix A form a basis for its column space (Lecture 2, s. 40).\nTherefore,\n$$\\boxed{B_W = \\left\\{\\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ -1 \\end{bmatrix}\\right\\}}$$\nNow express v₃ as a linear combination of v₁ and v₂. Let:\n$$v_3 = c_1v_1 + c_2v_2$$\nSubstituting:\n$$\\begin{bmatrix} 2 \\\\ 3 \\\\ -1 \\\\ 3 \\end{bmatrix} = c_1\\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\\\ 1 \\end{bmatrix} + c_2\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ -1 \\end{bmatrix}$$\nComparing the first component:\n$$c_1 = 2$$\nComparing the third component:\n$$c_2 = -1$$\nThus,\n$$\\boxed{v_3 = 2v_1 - v_2}$$\n**Verification:**\n$$2v_1 - v_2 = \\begin{bmatrix} 2 \\\\ 4 \\\\ 0 \\\\ 2 \\end{bmatrix} - \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 3 \\\\ -1 \\\\ 3 \\end{bmatrix} = v_3$$\nVerified."
         },
         {
-          "label": "STEP 4 · (b) Basis of W",
-          "text": "**Formula** · Lecture 2, s. 40\n*the original vectors in the pivot columns form a basis*\n**Basis {v₁, v₂}, dim W = 2**"
+          "label": "(c) Is u in W?",
+          "text": "Given:\n$$u = \\begin{bmatrix} 3 \\\\ 8 \\\\ 2 \\\\ 1 \\end{bmatrix}$$\nWe need to check whether (Lecture 1, s. 48):\n$$u \\in W = \\operatorname{span}\\{v_1, v_2\\}$$\nAssume:\n$$u = c_1v_1 + c_2v_2$$\nSubstituting:\n$$\\begin{bmatrix} 3 \\\\ 8 \\\\ 2 \\\\ 1 \\end{bmatrix} = c_1\\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\\\ 1 \\end{bmatrix} + c_2\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ -1 \\end{bmatrix}$$\nComparing components:\n$$\\begin{aligned} c_1 &= 3 \\\\ 2c_1 + c_2 &= 8 \\\\ c_2 &= 2 \\\\ c_1 - c_2 &= 1 \\end{aligned}$$\nFrom the first equation:\n$$c_1 = 3$$\nFrom the third equation:\n$$c_2 = 2$$\nCheck the remaining equations:\n$$2(3) + 2 = 8$$\n$$3 - 2 = 1$$\nBoth equations are satisfied. Therefore,\n$$\\boxed{u \\in W}$$\nThe coefficients with respect to the basis {v₁, v₂} are:\n$$\\boxed{[u]_{B_W} = \\begin{bmatrix} 3 \\\\ 2 \\end{bmatrix}}$$"
         },
         {
-          "label": "STEP 5 · (b) v₃ from the basis",
-          "text": "**Formula** · Lecture 2, s. 18\n*a non-pivot column of the RREF gives its weights on the pivot columns*\nColumn 3 of the RREF = (2, −1) ⇒ **v₃ = 2v₁ − v₂**"
+          "label": "(d) Is z in W?",
+          "text": "Given:\n$$z = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}$$\nAssume:\n$$z = c_1v_1 + c_2v_2$$\nSubstituting:\n$$\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix} = c_1\\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\\\ 1 \\end{bmatrix} + c_2\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ -1 \\end{bmatrix}$$\nComparing components:\n$$\\begin{aligned} c_1 &= 1 \\\\ 2c_1 + c_2 &= 0 \\\\ c_2 &= 0 \\\\ c_1 - c_2 &= 0 \\end{aligned}$$\nFrom the first equation:\n$$c_1 = 1$$\nFrom the third equation:\n$$c_2 = 0$$\nSubstitute into the second equation:\n$$2(1) + 0 = 0$$\n$$2 \\neq 0$$\nThis is a contradiction. Therefore, no coefficients c₁, c₂ exist such that z = c₁v₁ + c₂v₂. Hence,\n$$\\boxed{z \\notin W}$$"
         },
         {
-          "label": "STEP 6 · (c) Is u in W?",
-          "text": "**Formula** · Lecture 1, s. 48\n$$u \\in \\text{ span }{v_{1}, v_{2}} \\iff [v_{1} v_{2} | u] \\text{ is consistent }$$\n[v₁ v₂ | u] = [[1, 0, 3], [2, 1, 8], [0, 1, 2], [1, −1, 1]]\nSame row operations: R₂ − 2R₁ → (0, 1, 2); R₄ − R₁ → (0, −1, −2); R₃ − R₂ → (0, 0, 0); R₄ + R₂ → (0, 0, 0)\n→ [[1, 0, 3], [0, 1, 2], [0, 0, 0], [0, 0, 0]]: no row [0 0 | c ≠ 0] ⇒ consistent\n**u = 3v₁ + 2v₂ ∈ W, coefficients (3, 2)**"
-        },
-        {
-          "label": "STEP 7 · (d) Is z in W?",
-          "text": "**Formula** · Lecture 1, s. 48\n$$a \\text{ row } [0 0 | c \\ne 0] \\text{ means no solution }$$\n[v₁ v₂ | z] = [[1, 0, 1], [2, 1, 0], [0, 1, 0], [1, −1, 0]]\nR₂ − 2R₁ → (0, 1, −2); R₄ − R₁ → (0, −1, −1); R₃ − R₂ → (0, 0, 2); R₄ + R₂ → (0, 0, −3)\nRows [0 0 | 2] and [0 0 | −3] ⇒ inconsistent ⇒ **z ∉ W**"
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) rank 2 · (b) {v₁, v₂}; v₃ = 2v₁ − v₂ · (c) yes, (3, 2) · (d) no"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | rank(A) = 2 |\n| (b) | Basis: {v₁, v₂}; v₃ = 2v₁ − v₂ |\n| (c) | Yes, u ∈ W; coefficients are (3, 2) |\n| (d) | No, z ∉ W |"
         },
         {
           "label": "Where marks are lost",
@@ -812,36 +815,32 @@
           "text": "RREF of [v₁ … v₄] (L2 s. 40); the non-pivot columns of the RREF show the weights. For the plane, take the cross product of the two basis vectors."
         },
         {
-          "label": "STEP 1 · Matrix",
-          "text": "**Formula** · Lecture 2, s. 40\n*spanning vectors as columns*\n[v₁ v₂ v₃ v₄] = [[1, 0, 1, 2], [1, 1, 2, 1], [0, 1, 1, −1]]"
+          "label": "Given",
+          "text": "$$v_1 = \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\quad v_2 = \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\quad v_3 = \\begin{bmatrix} 1 \\\\ 2 \\\\ 1 \\end{bmatrix}, \\quad v_4 = \\begin{bmatrix} 2 \\\\ 1 \\\\ -1 \\end{bmatrix}$$\nand\n$$U = \\operatorname{span}\\{v_1, v_2, v_3, v_4\\} \\subseteq \\mathbb{R}^{3}$$"
         },
         {
-          "label": "STEP 2 · RREF",
-          "text": "**Formula** · Lecture 1, s. 40, 53\n*row operations to RREF*\nR₂ → R₂ − R₁: (0, 1, 1, −1)\nR₃ → R₃ − R₂: (0, 1, 1, −1) − (0, 1, 1, −1) = (0, 0, 0, 0)\n**RREF = [[1, 0, 1, 2], [0, 1, 1, −1], [0, 0, 0, 0]]**"
+          "label": "(a) Basis and dimension of U",
+          "text": "**Step 1: Form the matrix using the given vectors as columns.** (Lecture 2, s. 40)\n$$A = [v_1\\ v_2\\ v_3\\ v_4] = \\begin{bmatrix} 1 & 0 & 1 & 2 \\\\ 1 & 1 & 2 & 1 \\\\ 0 & 1 & 1 & -1 \\end{bmatrix}$$\n**Step 2: Apply row operations to obtain the RREF.** (Lecture 1, s. 40, 53)\nApply:\n$$R_2 \\rightarrow R_2 - R_1$$\n$$\\begin{bmatrix} 1 & 0 & 1 & 2 \\\\ 0 & 1 & 1 & -1 \\\\ 0 & 1 & 1 & -1 \\end{bmatrix}$$\nApply:\n$$R_3 \\rightarrow R_3 - R_2$$\n$$\\boxed{\\operatorname{RREF}(A) = \\begin{bmatrix} 1 & 0 & 1 & 2 \\\\ 0 & 1 & 1 & -1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}}$$\n**Step 3: Identify pivot columns and rank.**\n• Pivot columns: 1 and 2.\n• Rank of A = 2.\n• The corresponding original columns are v₁ and v₂.\nTherefore,\n$$\\boxed{\\text{Basis of } U = \\{v_1, v_2\\}}$$\n$$\\boxed{\\dim(U) = 2}$$"
         },
         {
-          "label": "STEP 3 · (a) Basis and dimension",
-          "text": "**Formula** · Lecture 2, s. 39–40\n*pivot columns → basis*\n*dimension = number of basis vectors*\nPivots in columns 1, 2 ⇒ **basis {v₁, v₂}, dim U = 2**"
+          "label": "(b) Non-basis vectors as combinations of the basis",
+          "text": "From the RREF (Lecture 2, s. 18),\n$$\\begin{bmatrix} 1 & 0 & 1 & 2 \\\\ 0 & 1 & 1 & -1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$$\n**Column 3:**\n$$\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix} = 1\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix} + 1\\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix}$$\nHence,\n$$\\boxed{v_3 = v_1 + v_2}$$\n**Column 4:**\n$$\\begin{bmatrix} 2 \\\\ -1 \\\\ 0 \\end{bmatrix} = 2\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix} - 1\\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix}$$\nHence,\n$$\\boxed{v_4 = 2v_1 - v_2}$$\nBoth non-pivot columns are linear combinations of the pivot columns."
         },
         {
-          "label": "STEP 4 · (b) The other vectors",
-          "text": "**Formula** · Lecture 2, s. 18\n*non-pivot RREF column = weights on the pivot columns*\nColumn 3 = (1, 1) ⇒ **v₃ = v₁ + v₂**; column 4 = (2, −1) ⇒ **v₄ = 2v₁ − v₂**"
+          "label": "(c) Equation ax + by + cz = 0 of U",
+          "text": "Since U is a two-dimensional subspace of ℝ³, it is a plane passing through the origin.\nLet the normal vector to this plane be\n$$n = \\begin{bmatrix} a \\\\ b \\\\ c \\end{bmatrix}$$\nThe normal vector must be perpendicular to both basis vectors (Lecture 3, s. 14). Therefore,\n$$n^{T}v_1 = 0$$\n$$a + b = 0 \\qquad \\ldots(1)$$\nSimilarly,\n$$n^{T}v_2 = 0$$\n$$b + c = 0 \\qquad \\ldots(2)$$\nFrom equations (1) and (2),\n$$a = -b, \\qquad c = -b$$\nTaking b = −1,\n$$a = 1, \\qquad c = 1$$\nThus, one normal vector is\n$$n = \\begin{bmatrix} 1 \\\\ -1 \\\\ 1 \\end{bmatrix}$$\nThe plane equation is\n$$ax + by + cz = 0$$\nTherefore,\n$$\\boxed{x - y + z = 0}$$"
         },
         {
-          "label": "STEP 5 · (c) Normal vector",
-          "text": "**Formula** · not on the slides · sir's formula list\n$$n = a \\times b = (a_{2}b_{3} - a_{3}b_{2}, a_{3}b_{1} - a_{1}b_{3}, a_{1}b_{2} - a_{2}b_{1})$$\na = v₁ = (1, 1, 0), b = v₂ = (0, 1, 1)\nn = (1·1 − 0·1, 0·0 − 1·1, 1·1 − 1·0) = (1, −1, 1)\nPlane through 0: **x − y + z = 0**"
+          "label": "(d) Are (3, 5, 2)ᵀ and (1, 0, 0)ᵀ in U?",
+          "text": "The plane equation obtained in part (c) is\n$$x - y + z = 0$$\n**Case 1: Check u = (3, 5, 2)ᵀ**\nSubstitute into the plane equation:\n$$3 - 5 + 2 = 0$$\nThe equation is satisfied. Therefore,\n$$\\boxed{(3, 5, 2)^{T} \\in U}$$\nTo find the coefficients, write\n$$u = \\alpha v_1 + \\beta v_2$$\n$$\\begin{bmatrix} 3 \\\\ 5 \\\\ 2 \\end{bmatrix} = \\alpha\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix} + \\beta\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}$$\nComparing components,\n$$\\alpha = 3, \\qquad \\alpha + \\beta = 5, \\qquad \\beta = 2$$\nHence,\n$$\\boxed{u = 3v_1 + 2v_2}$$\nThe coefficients are\n$$\\boxed{(\\alpha, \\beta) = (3, 2)}$$\n**Case 2: Check z = (1, 0, 0)ᵀ**\nSubstitute into the plane equation:\n$$1 - 0 + 0 = 1 \\neq 0$$\nThe equation is not satisfied. Therefore,\n$$\\boxed{(1, 0, 0)^{T} \\notin U}$$\nNo coefficients exist that express this vector as a linear combination of v₁ and v₂."
         },
         {
-          "label": "STEP 6 · (d) (3, 5, 2)",
-          "text": "**Formula** · from STEP 5\n$$\\text{in } U \\iff x - y + z = 0$$\n3 − 5 + 2 = 0 ⇒ in U. Solve a(1, 1, 0) + b(0, 1, 1) = (3, 5, 2): a = 3, b = 2, check a + b = 5 ✓ ⇒ **= 3v₁ + 2v₂**"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | Basis = {v₁, v₂}, dimension = 2 |\n| (b) | v₃ = v₁ + v₂, v₄ = 2v₁ − v₂ |\n| (c) | Plane equation: x − y + z = 0 |\n| (d) | (3, 5, 2)ᵀ ∈ U, coefficients (3, 2); (1, 0, 0)ᵀ ∉ U |"
         },
         {
-          "label": "STEP 7 · (d) (1, 0, 0)",
-          "text": "**Formula** · from STEP 5\n$$\\text{in } U \\iff x - y + z = 0$$\n1 − 0 + 0 = 1 ≠ 0 ⇒ **not in U**"
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) {v₁, v₂}, dim 2 · (b) v₃ = v₁ + v₂, v₄ = 2v₁ − v₂ · (c) x − y + z = 0 · (d) (3, 5, 2) = 3v₁ + 2v₂; (1, 0, 0) ∉ U"
+          "label": "Important exam points",
+          "text": "• Use the **original** pivot columns to identify the basis, not the columns of the RREF.\n• The rank gives the dimension of the column space.\n• A two-dimensional subspace of ℝ³ is a plane through the origin.\n• A vector belongs to this plane if and only if it satisfies x − y + z = 0."
         },
         {
           "label": "Where marks are lost",
@@ -876,40 +875,32 @@
           "text": "Use only row replacements (and note any swap) so that det B = (±1) × product of pivots (L4 s. 5, 9). Four pivots ⇒ independent ⇒ basis. Coordinates: solve Bc = b."
         },
         {
-          "label": "STEP 1 · Matrix",
-          "text": "**Formula** · Lecture 2, s. 18\n*put the vectors in the columns, then eliminate*\nB = [v₁ v₂ v₃ v₄] = [[1, 2, 0, 1], [2, 5, 1, 0], [0, 1, 3, 2], [1, 0, 2, 4]]"
+          "label": "Given",
+          "text": "$$v_1 = \\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\quad v_2 = \\begin{bmatrix} 2 \\\\ 5 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\quad v_3 = \\begin{bmatrix} 0 \\\\ 1 \\\\ 3 \\\\ 2 \\end{bmatrix}, \\quad v_4 = \\begin{bmatrix} 1 \\\\ 0 \\\\ 2 \\\\ 4 \\end{bmatrix}$$\nand\n$$B = [v_1\\ v_2\\ v_3\\ v_4] = \\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 2 & 5 & 1 & 0 \\\\ 0 & 1 & 3 & 2 \\\\ 1 & 0 & 2 & 4 \\end{bmatrix}$$\nAlso,\n$$b = \\begin{bmatrix} -1 \\\\ -1 \\\\ 5 \\\\ 5 \\end{bmatrix}$$"
         },
         {
-          "label": "STEP 2 · (a) Clear column 1",
-          "text": "**Formula** · Lecture 1, s. 40\n$$R_{i} \\to R_{i} + cR_{j}$$\nR₂ → R₂ − 2R₁: (0, 1, 1, −2) · R₄ → R₄ − R₁: (0, −2, 2, 3)"
+          "label": "(a) Echelon form and independence",
+          "text": "Start with\n$$B = \\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 2 & 5 & 1 & 0 \\\\ 0 & 1 & 3 & 2 \\\\ 1 & 0 & 2 & 4 \\end{bmatrix}$$\n**Step 1:** Apply (Lecture 1, s. 40)\n$$R_2 \\rightarrow R_2 - 2R_1$$\n$$R_4 \\rightarrow R_4 - R_1$$\nWe get\n$$\\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 0 & 1 & 1 & -2 \\\\ 0 & 1 & 3 & 2 \\\\ 0 & -2 & 2 & 3 \\end{bmatrix}$$\n**Step 2:** Apply\n$$R_3 \\rightarrow R_3 - R_2$$\n$$R_4 \\rightarrow R_4 + 2R_2$$\n$$\\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 0 & 1 & 1 & -2 \\\\ 0 & 0 & 2 & 4 \\\\ 0 & 0 & 4 & -1 \\end{bmatrix}$$\n**Step 3:** Apply\n$$R_4 \\rightarrow R_4 - 2R_3$$\n$$\\boxed{\\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 0 & 1 & 1 & -2 \\\\ 0 & 0 & 2 & 4 \\\\ 0 & 0 & 0 & -9 \\end{bmatrix}}$$\nThis is an echelon form of B (Lecture 1, s. 47).\nThere are four non-zero rows, meaning there are four pivots. Therefore,\n$$\\operatorname{rank}(B) = 4$$\nSince the rank equals the number of columns, all four vectors are linearly independent (Lecture 2, s. 18).\n$$\\boxed{v_1, v_2, v_3, v_4 \\text{ are linearly independent}}$$"
         },
         {
-          "label": "STEP 3 · (a) Clear column 2",
-          "text": "**Formula** · Lecture 1, s. 40\n$$R_{i} \\to R_{i} + cR_{j}$$\nR₃ → R₃ − R₂: (0, 1, 3, 2) − (0, 1, 1, −2) = (0, 0, 2, 4)\nR₄ → R₄ + 2R₂: (0, −2, 2, 3) + 2(0, 1, 1, −2) = (0, 0, 4, −1)"
+          "label": "(b) det(B) from the echelon form",
+          "text": "For an upper triangular matrix, the determinant is the product of its diagonal entries (Lecture 4, s. 5, 9).\nFrom the echelon form,\n$$\\det(B) = 1 \\times 1 \\times 2 \\times (-9)$$\n$$\\boxed{\\det(B) = -18}$$\nNo row swaps or row scaling operations were used, so the determinant is unchanged by the row operations performed."
         },
         {
-          "label": "STEP 4 · (a) Clear column 3, echelon form",
-          "text": "**Formula** · Lecture 1, s. 47, 50\n*row-echelon form*\nR₄ → R₄ − 2R₃: (0, 0, 4, −1) − 2(0, 0, 2, 4) = (0, 0, 0, −9)\n**[[1, 2, 0, 1], [0, 1, 1, −2], [0, 0, 2, 4], [0, 0, 0, −9]]**"
+          "label": "(c) Rank of B and dimension of the span",
+          "text": "From part (a), there are four pivots. Therefore,\n$$\\boxed{\\operatorname{rank}(B) = 4}$$\nThe dimension of the span of the columns equals the rank (Lecture 2, s. 39):\n$$\\dim(\\operatorname{span}\\{v_1, v_2, v_3, v_4\\}) = \\operatorname{rank}(B)$$\nHence,\n$$\\boxed{\\dim(\\operatorname{span}\\{v_1, v_2, v_3, v_4\\}) = 4}$$\nThe four vectors span all of ℝ⁴."
         },
         {
-          "label": "STEP 5 · (a) Independent?",
-          "text": "**Formula** · Lecture 2, s. 18\n*the vectors are independent ⟺ every column is a pivot column*\n4 pivots in 4 columns ⇒ **v₁, …, v₄ are linearly independent**"
+          "label": "(d) Coordinates of b in the basis {v₁, …, v₄}",
+          "text": "We need c₁, c₂, c₃, c₄ such that (Lecture 2, s. 35):\n$$b = c_1v_1 + c_2v_2 + c_3v_3 + c_4v_4 \\iff Bc = b$$\n**Step 1: Form the augmented matrix.**\n$$[B|b] = \\left[\\begin{array}{cccc|c} 1 & 2 & 0 & 1 & -1 \\\\ 2 & 5 & 1 & 0 & -1 \\\\ 0 & 1 & 3 & 2 & 5 \\\\ 1 & 0 & 2 & 4 & 5 \\end{array}\\right]$$\n**Step 2:** Apply the same row operations as in (a).\n$$R_2 \\rightarrow R_2 - 2R_1, \\qquad R_4 \\rightarrow R_4 - R_1$$\n$$\\left[\\begin{array}{cccc|c} 1 & 2 & 0 & 1 & -1 \\\\ 0 & 1 & 1 & -2 & 1 \\\\ 0 & 1 & 3 & 2 & 5 \\\\ 0 & -2 & 2 & 3 & 6 \\end{array}\\right]$$\n$$R_3 \\rightarrow R_3 - R_2, \\qquad R_4 \\rightarrow R_4 + 2R_2$$\n$$\\left[\\begin{array}{cccc|c} 1 & 2 & 0 & 1 & -1 \\\\ 0 & 1 & 1 & -2 & 1 \\\\ 0 & 0 & 2 & 4 & 4 \\\\ 0 & 0 & 4 & -1 & 8 \\end{array}\\right]$$\n$$R_4 \\rightarrow R_4 - 2R_3$$\n$$\\boxed{\\left[\\begin{array}{cccc|c} 1 & 2 & 0 & 1 & -1 \\\\ 0 & 1 & 1 & -2 & 1 \\\\ 0 & 0 & 2 & 4 & 4 \\\\ 0 & 0 & 0 & -9 & 0 \\end{array}\\right]}$$\n**Step 3: Back-substitution, bottom row first.**\n$$-9c_4 = 0 \\Rightarrow c_4 = 0$$\n$$2c_3 + 4c_4 = 4 \\Rightarrow c_3 = 2$$\n$$c_2 + c_3 - 2c_4 = 1 \\Rightarrow c_2 = 1 - 2 = -1$$\n$$c_1 + 2c_2 + c_4 = -1 \\Rightarrow c_1 = -1 + 2 = 1$$\nTherefore,\n$$\\boxed{[b]_B = \\begin{bmatrix} 1 \\\\ -1 \\\\ 2 \\\\ 0 \\end{bmatrix}}, \\qquad b = v_1 - v_2 + 2v_3$$"
         },
         {
-          "label": "STEP 6 · (b) det B",
-          "text": "**Formula** · Lecture 4, s. 5, 9\n*row replacement keeps det, a swap flips its sign*\n*det of a triangular matrix = product of the diagonal*\nOnly replacements, no swaps ⇒ det B = 1 × 1 × 2 × (−9) = **−18**"
+          "label": "Verification",
+          "text": "$$v_1 - v_2 + 2v_3 = \\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\\\ 1 \\end{bmatrix} - \\begin{bmatrix} 2 \\\\ 5 \\\\ 1 \\\\ 0 \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ 2 \\\\ 6 \\\\ 4 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ -1 \\\\ 5 \\\\ 5 \\end{bmatrix} = b$$\nVerified."
         },
         {
-          "label": "STEP 7 · (c) Rank and dimension",
-          "text": "**Formula** · Lecture 4, s. 9; Lecture 2, s. 39\n$$\\det \\ne 0 \\iff \\text{ full rank }$$\n*dimension = size of a basis*\ndet B ≠ 0 ⇒ **rank 4, dim span{v₁, …, v₄} = 4** (all of ℝ⁴)"
-        },
-        {
-          "label": "STEP 8 · (d) Coordinates of b",
-          "text": "**Formula** · Lecture 2, s. 35; Lecture 1, s. 53\n*coordinates c solve Bc = b*\n*reduce [B | b] to RREF*\n[B | b] = [[1, 2, 0, 1, −1], [2, 5, 1, 0, −1], [0, 1, 3, 2, 5], [1, 0, 2, 4, 5]]\nSame operations as STEPS 2–4, then back-substitution ⇒ RREF last column (1, −1, 2, 0)\n**c = (1, −1, 2, 0)**, i.e. b = v₁ − v₂ + 2v₃"
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) independent · (b) det B = −18 · (c) rank 4, dim 4 · (d) c = (1, −1, 2, 0)"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | echelon form with pivots 1, 1, 2, −9; v₁, …, v₄ linearly independent |\n| (b) | det(B) = −18 |\n| (c) | rank(B) = 4; dim span = 4 (all of ℝ⁴) |\n| (d) | coordinates of b: (1, −1, 2, 0) |"
         },
         {
           "label": "Where marks are lost",
@@ -1013,11 +1004,11 @@
         },
         {
           "label": "STEP 4 · (c) Angles",
-          "text": "**Formula** · Lecture 3, s. 12\n$$\\cos \\theta = \\langle u, \\frac{v\\rangle}{\\|u\\| \\|v\\|}$$\n⟨u, v⟩ = 1·3 + 2·0 + 3·(−1) = 0 ⇒ cos θ = 0 ⇒ **θ = 90°** in this inner product.\nDot product: u·v = 3 + 0 − 1 = 2, ‖u‖ = √3, ‖v‖ = √10\ncos θ = 2/√30 ≈ 0.3651 ⇒ θ ≈ 68.58°"
+          "text": "**Formula** · Lecture 3, s. 12\n$$\\cos \\theta = \\frac{\\langle u, v\\rangle}{\\|u\\| \\|v\\|}$$\n⟨u, v⟩ = 1·3 + 2·0 + 3·(−1) = 0 ⇒ cos θ = 0 ⇒ **θ = 90°** in this inner product.\nDot product: u·v = 3 + 0 − 1 = 2, ‖u‖ = √3, ‖v‖ = √10\ncos θ = 2/√30 ≈ 0.3651 ⇒ θ ≈ 68.58°"
         },
         {
           "label": "STEP 5 · (d)",
-          "text": "**Formula** · not on the slides · sir's formula list\n$$\\text{projection coefficient } \\alpha = \\langle v, \\frac{u\\rangle}{\\langle u}, u\\rangle$$\nα = ⟨v, u⟩/⟨u, u⟩ = 0/6 = **0**: v is already ⊥ u."
+          "text": "**Formula** · not on the slides · sir's formula list\n$$\\text{projection coefficient } \\alpha = \\frac{\\langle v, u\\rangle}{\\langle u, u\\rangle}$$\nα = ⟨v, u⟩/⟨u, u⟩ = 0/6 = **0**: v is already ⊥ u."
         },
         {
           "label": "Where marks are lost",
@@ -1061,11 +1052,11 @@
         },
         {
           "label": "STEP 2 · (a) u₂",
-          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{2} = v_{2} - (\\langle v_{2}, u_{1}\\frac{\\rangle}{\\langle u_{1}}, u_{1}\\rangle ) u_{1}$$\nv₂·u₁ = 1 ⇒ u₂ = v₂ − (1/2)u₁ = [[1 − ½], [0 − ½], [1]] = [[½], [−½], [1]], ‖u₂‖² = ¼ + ¼ + 1 = 3/2"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{2} = v_{2} - (\\frac{\\langle v_{2}, u_{1}\\rangle}{\\langle u_{1}, u_{1}\\rangle} ) u_{1}$$\nv₂·u₁ = 1 ⇒ u₂ = v₂ − (1/2)u₁ = [[1 − ½], [0 − ½], [1]] = [[½], [−½], [1]], ‖u₂‖² = ¼ + ¼ + 1 = 3/2"
         },
         {
           "label": "STEP 3 · (a) u₃",
-          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{3} = v_{3} - (\\langle v_{3}, u_{1}\\frac{\\rangle}{\\langle u_{1}}, u_{1}\\rangle ) u_{1} - (\\langle v_{3}, u_{2}\\frac{\\rangle}{\\langle u_{2}}, u_{2}\\rangle ) u_{2}$$\nv₃·u₁ = 1, v₃·u₂ = 0 − ½ + 1 = ½\nu₃ = v₃ − (1/2)u₁ − (½ ÷ 3/2)u₂ = v₃ − ½u₁ − ⅓u₂\n= [[0 − ½ − ⅙], [1 − ½ + ⅙], [1 − 0 − ⅓]] = [[−⅔], [⅔], [⅔]], ‖u₃‖² = 4/3"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$u_{3} = v_{3} - (\\frac{\\langle v_{3}, u_{1}\\rangle}{\\langle u_{1}, u_{1}\\rangle} ) u_{1} - (\\frac{\\langle v_{3}, u_{2}\\rangle}{\\langle u_{2}, u_{2}\\rangle} ) u_{2}$$\nv₃·u₁ = 1, v₃·u₂ = 0 − ½ + 1 = ½\nu₃ = v₃ − (1/2)u₁ − (½ ÷ 3/2)u₂ = v₃ − ½u₁ − ⅓u₂\n= [[0 − ½ − ⅙], [1 − ½ + ⅙], [1 − 0 − ⅓]] = [[−⅔], [⅔], [⅔]], ‖u₃‖² = 4/3"
         },
         {
           "label": "STEP 4 · (a) Normalise",
@@ -1125,7 +1116,7 @@
         },
         {
           "label": "STEP 3 · (b) Shadow coefficient",
-          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$\\alpha = \\langle v_{2}, u_{1}\\frac{\\rangle}{\\langle u_{1}}, u_{1}\\rangle \\text{ with the A inner product }$$\n⟨v₂, u₁⟩ = v₂ᵀ(Au₁) = 1·3 + 1·1 + 0·1 = 4\nα = ⟨v₂, u₁⟩ / ⟨u₁, u₁⟩ = 4/4 = **1**"
+          "text": "**Formula** · Lecture 3, s. 22–23 (Gram–Schmidt; the slides do it by elimination, the projection form is sir's formula list)\n$$\\alpha = \\frac{\\langle v_{2}, u_{1}\\rangle}{\\langle u_{1}, u_{1}\\rangle} \\text{ with the A inner product }$$\n⟨v₂, u₁⟩ = v₂ᵀ(Au₁) = 1·3 + 1·1 + 0·1 = 4\nα = ⟨v₂, u₁⟩ / ⟨u₁, u₁⟩ = 4/4 = **1**"
         },
         {
           "label": "STEP 4 · (b) Subtract the shadow",
@@ -1193,7 +1184,7 @@
         },
         {
           "label": "STEP 5 · (d) Projection matrix",
-          "text": "**Formula** · given in the question; 2 × 2 inverse Lecture 1, s. 23\n$$\\begin{gathered}P = A(A^{\\top}A)^{-1}A^{\\top} \\text{ and its trace } \\\\ [[a, b], [c, d]]^{-1} = \\frac{1}{ad - bc}[[d, -b], [-c, a]]\\end{gathered}$$\ndet(AᵀA) = 4 − 1 = 3 ⇒ (AᵀA)⁻¹ = (1/3)[[2, −1], [−1, 2]]\n\nP = A(AᵀA)⁻¹Aᵀ = **(1/3)[[2, 1, −1], [1, 2, 1], [−1, 1, 2]]**\n\ntrace(P) = (2 + 2 + 2)/3 = **2** = dim W ✓\n"
+          "text": "**Formula** · given in the question; 2 × 2 inverse Lecture 1, s. 23\n$$\\begin{gathered}P = A(A^{\\top}A)^{-1}A^{\\top} \\text{ and its trace } \\\\ [[a, b], [c, d]]^{-1} = \\frac{1}{ad - bc}[[d, -b], [-c, a]]\\end{gathered}$$\ndet(AᵀA) = 4 − 1 = 3 ⇒ (AᵀA)⁻¹ = (1/3)[[2, −1], [−1, 2]]\n\n(AᵀA)⁻¹Aᵀ = (1/3)[[2, −1], [−1, 2]]·[[1, 1, 0], [0, 1, 1]] = (1/3)[[2, 1, −1], [−1, 1, 2]]\nP = A·(AᵀA)⁻¹Aᵀ = [[1, 0], [1, 1], [0, 1]]·(1/3)[[2, 1, −1], [−1, 1, 2]] = **(1/3)[[2, 1, −1], [1, 2, 1], [−1, 1, 2]]**\n\ntrace(P) = (2 + 2 + 2)/3 = **2** = dim W ✓\n"
         },
         {
           "label": "Where marks are lost",
@@ -2086,28 +2077,40 @@
       ],
       "steps": [
         {
+          "label": "What is tested",
+          "text": "One GD step by hand, how the step size changes the result, and the stability limit 0 < η < 2/λ_{max}."
+        },
+        {
+          "label": "Plan of attack",
+          "text": "Gradient → update equations → one step for each η → f before and after → ∇f = 0 for the minimiser → Hessian eigenvalues → largest stable η."
+        },
+        {
           "label": "STEP 1 · (a) Update equations",
-          "text": "**Formula** · Lecture 9, s. 9\n$$\\begin{gathered}w_{t+1} = w_t - \\eta \\nabla f(w_t) \\\\ \\text{partials } L6 s. 13-14\\end{gathered}$$\n∂f/∂x = 2x + y − 3 and ∂f/∂y = 2y + x. So x(new) = x − η(2x + y − 3) and y(new) = y − η(2y + x)."
+          "text": "**Formula** · Lecture 9, s. 9\n$$w_{t+1} = w_t - \\eta \\nabla f(w_t)$$\n∂f/∂x = 2x + y − 3\n∂f/∂y = 2y + x\n**x(new) = x − η(2x + y − 3)**\n**y(new) = y − η(2y + x)**"
         },
         {
           "label": "STEP 2 · (b) One step from (0, 0)",
-          "text": "**Formula** · Lecture 9, s. 9\n$$w_{t+1} = w_t - \\eta \\nabla f(w_t)$$\nThe gradient at (0, 0) is [−3, 0] for both rates. η = 0.1: (0 + 0.3, 0) = **(0.3, 0)**. η = 1: (0 + 3, 0) = **(3, 0)**."
+          "text": "**Formula** · Lecture 9, s. 9\n$$w_{t+1} = w_t - \\eta \\nabla f(w_t)$$\nThe gradient at (0, 0) is [−3, 0] for both rates. \nη = 0.1: x = 0 − 0.1(−3) = 0.3, y = 0 − 0.1(0) = 0 ⇒ **(0.3, 0)**\nη = 1: x = 0 − 1(−3) = 3, y = 0 − 1(0) = 0 ⇒ **(3, 0)**"
         },
         {
           "label": "STEP 3 · (c) f at each point",
-          "text": "**Formula** · Lecture 9, s. 11\n*too large a step overshoots: compare f before and after*\nf(0, 0) = 0. f(0.3, 0) = 0.09 − 0.9 = **−0.81**. f(3, 0) = 9 − 9 = **0**."
+          "text": "**Formula** · Lecture 9, s. 11\n*too large a step overshoots: compare f before and after*\nf(0, 0) = 0\nf(0.3, 0) = 0.3² + 0 + 0 − 3(0.3) = 0.09 − 0.9 = **−0.81**\nf(3, 0) = 3² + 0 + 0 − 3(3) = 9 − 9 = **0**"
         },
         {
           "label": "STEP 4 · (d) Minimiser",
-          "text": "**Formula** · Lecture 9, s. 5\n$$\\text{minimum }: \\nabla f = 0$$\nSet the gradient to zero: 2x + y = 3 and x + 2y = 0. Then x = −2y, so −4y + y = 3, y = −1, x = 2. **Minimiser (2, −1), f = −3.**"
+          "text": "**Formula** · Lecture 9, s. 5\n$$\\text{minimum }: \\nabla f = 0$$\n2x + y − 3 = 0 … (1)\n2y + x = 0 ⇒ x = −2y … (2)\nPut (2) in (1): −4y + y = 3 ⇒ −3y = 3 ⇒ y = −1, x = 2\nf(2, −1) = 4 + 1 − 2 − 6 = −3\n**Minimiser (2, −1), f = −3**"
         },
         {
           "label": "STEP 5 · (d) Hessian and eigenvalues",
-          "text": "**Formula** · Lecture 8, s. 16; Lecture 4, s. 12\n$$\\begin{gathered}H = [[f_{xx}, f_{xy}], [f_{xy}, f_{yy}]] \\\\ \\text{eigenvalues from } \\det(H - \\lambda I) = 0\\end{gathered}$$\nfxx = 2, fxy = 1, fyy = 2, so H = [[2, 1], [1, 2]]. det(H − λI) = (2 − λ)² − 1 = 0, so λ = 1 or 3."
+          "text": "**Formula** · Lecture 8, s. 16; Lecture 4, s. 12\n$$\\begin{gathered}H = [[f_{xx}, f_{xy}], [f_{xy}, f_{yy}]] \\\\ \\text{eigenvalues from } \\det(H - \\lambda I) = 0\\end{gathered}$$\nf_{xx} = 2, f_{xy} = 1, f_{yy} = 2 ⇒ H = [[2, 1], [1, 2]]\ndet(H − λI) = (2 − λ)² − 1 = 0\n2 − λ = ±1 ⇒ **λ = 1 or 3**"
         },
         {
           "label": "STEP 6 · (d) Stable step",
-          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda _{}\\text{max}}(H)$$\n**0 < η < 2/λmax = 2/3.**"
+          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda_{\\max}(H)}$$\nλ_{max} = 3\n**0 < η < 2/3**"
+        },
+        {
+          "label": "Answers at a glance",
+          "text": "(a) x ← x − η(2x + y − 3), y ← y − η(2y + x) · (b) η = 0.1: (0.3, 0); η = 1: (3, 0) · (c) f = 0 → −0.81 (η = 0.1), 0 → 0 (η = 1) · (d) minimiser (2, −1), f = −3; stable for 0 < η < 2/3"
         },
         {
           "label": "Where marks are lost",
@@ -2156,7 +2159,7 @@
         },
         {
           "label": "STEP 4 · (d) Convergence range",
-          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda _{}\\text{max}}(H)$$\nH = [[2, 0], [0, 4]] (constant), eigenvalues 2 and 4, λ_{max} = 4.\nConverges for **0 < η < 2/4 = 0.5**.\n\n(At η = 0.5 the y-update is y − 0.5·4y = −y: it flips sign forever and never shrinks.)"
+          "text": "**Formula** · Lecture 9, s. 11; bound: sir's formula list\n$$\\text{on a quadratic }, \\text{GD} \\text{ converges } \\iff 0 < \\eta < \\frac{2}{\\lambda_{\\max}(H)}$$\nH = [[2, 0], [0, 4]] (constant), eigenvalues 2 and 4, λ_{max} = 4.\nConverges for **0 < η < 2/4 = 0.5**.\n\n(At η = 0.5 the y-update is y − 0.5·4y = −y: it flips sign forever and never shrinks.)"
         },
         {
           "label": "Where marks are lost",
@@ -2196,7 +2199,7 @@
         },
         {
           "label": "STEP 2 · (b) Line function",
-          "text": "**Formula** · given in the question; h′(α) = 0 Lecture 9, s. 19\n$$\\begin{gathered}h(\\alpha ) = f(w_{0} + \\alpha d) \\\\ \\text{optimal } \\alpha * \\text{ from } h'(\\alpha ) = 0\\end{gathered}$$\nw₀ + αd = (3 − 6α, 1 − 6α)\nh(α) = (3 − 6α)² + 3(1 − 6α)²\nh′(α) = 2(3 − 6α)(−6) + 3·2(1 − 6α)(−6) = −12(3 − 6α) − 36(1 − 6α) = −36 + 72α − 36 + 216α = 288α − 72\nh′ = 0 ⇒ **α* = 72/288 = 0.25** (h″ = 288 > 0, so a minimum)"
+          "text": "**Formula** · given in the question; h′(α) = 0 Lecture 9, s. 19\n$$\\begin{gathered}h(\\alpha ) = f(w_{0} + \\alpha d) \\\\ \\text{optimal } \\alpha^{*} \\text{ from } h'(\\alpha ) = 0\\end{gathered}$$\n**① Point on the ray:** w₀ + αd = (3 − 6α, 1 − 6α)\n**② h(α) = f at that point:** h(α) = (3 − 6α)² + 3(1 − 6α)²\n**③ Differentiate** (chain rule, inner derivative −6):\nh′(α) = 2(3 − 6α)(−6) + 3·2(1 − 6α)(−6)\n= −12(3 − 6α) − 36(1 − 6α)\n= −36 + 72α − 36 + 216α\n= 288α − 72\n**④ Solve h′ = 0:** 288α = 72 ⇒ **α* = 0.25**"
         },
         {
           "label": "STEP 3 · (c) New point",
@@ -2284,15 +2287,15 @@
         },
         {
           "label": "STEP 1 · (a) Gradient",
-          "text": "**Formula** · given in the question; chain rule Lecture 6, s. 18\n$$\\begin{gathered}J = \\tfrac{1}{2}\\sum (\\hat{y}_{i} - y_{i})^{2} \\\\ r_{i} = w_{0} + w_{1}x_{i} - y_{i} \\\\ \\frac{\\Rightarrow \\partial J}{\\partial w_{0}} = \\sum r_{i} \\\\ \\frac{\\partial J}{\\partial w_{1}} = \\sum x_{i}r_{i}\\end{gathered}$$\nr₁ = w₀ + w₁ − 2, r₂ = w₀ + 2w₁ − 3\n∂J/∂w₀ = r₁ + r₂ = **2w₀ + 3w₁ − 5**\n∂J/∂w₁ = 1·r₁ + 2·r₂ = **3w₀ + 5w₁ − 8**"
+          "text": "**Formula** · given in the question; chain rule Lecture 6, s. 18\n$$\\begin{gathered}J = \\tfrac{1}{2}\\sum (\\hat{y}_{i} - y_{i})^{2} \\\\ r_{i} = w_{0} + w_{1}x_{i} - y_{i} \\\\ \\Rightarrow \\frac{\\partial J}{\\partial w_{0}} = \\sum r_{i} \\\\ \\frac{\\partial J}{\\partial w_{1}} = \\sum x_{i}r_{i}\\end{gathered}$$\nr₁ = w₀ + w₁ − 2, r₂ = w₀ + 2w₁ − 3\n∂J/∂w₀ = r₁ + r₂ = **2w₀ + 3w₁ − 5**\n∂J/∂w₁ = 1·r₁ + 2·r₂ = **3w₀ + 5w₁ − 8**"
         },
         {
           "label": "STEP 2 · (b) Iteration 1",
-          "text": "**Formula** · given in the question; GD Lecture 9, s. 9\n$$\\begin{gathered}\\eta _t = \\frac{0.1}{1 + 0.5t} \\\\ w_{t+1} = w_t - \\eta \\nabla f(w_t)\\end{gathered}$$\nη₁ = 0.1/1.5 = 0.0667\n∇J(0, 0) = (−5, −8)\nw = (0, 0) − 0.0667(−5, −8) = **(0.3333, 0.5333)**"
+          "text": "**Formula** · given in the question; GD Lecture 9, s. 9\n$$\\begin{gathered}\\eta _t = \\frac{0.1}{1 + 0.5t} \\\\ w_{t+1} = w_t - \\eta \\nabla f(w_t)\\end{gathered}$$\nη₁ = 0.1/(1 + 0.5·1) = 0.1/1.5 = **0.0667**\n∇J(0, 0) = (2·0 + 3·0 − 5, 3·0 + 5·0 − 8) = (−5, −8)\nw₀ = 0 − 0.0667(−5) = **0.3333**\nw₁ = 0 − 0.0667(−8) = **0.5333**"
         },
         {
           "label": "STEP 3 · (b) Iteration 2",
-          "text": "**Formula** · given in the question; GD Lecture 9, s. 9\n$$\\begin{gathered}\\eta _t = \\frac{0.1}{1 + 0.5t} \\\\ w_{t+1} = w_t - \\eta \\nabla f(w_t)\\end{gathered}$$\nη₂ = 0.1/2 = 0.05\n∇J = (2(0.3333) + 3(0.5333) − 5, 3(0.3333) + 5(0.5333) − 8) = (−2.7333, −4.3333)\nw = (0.3333 + 0.05·2.7333, 0.5333 + 0.05·4.3333) = **(0.47, 0.75)**\n\n| t | η_{t} | w before | ∇J | w after |\n| 1 | 0.0667 | (0, 0) | (−5, −8) | (0.3333, 0.5333) |\n| 2 | 0.05 | (0.3333, 0.5333) | (−2.7333, −4.3333) | (0.47, 0.75) |"
+          "text": "**Formula** · given in the question; GD Lecture 9, s. 9\n$$\\begin{gathered}\\eta _t = \\frac{0.1}{1 + 0.5t} \\\\ w_{t+1} = w_t - \\eta \\nabla f(w_t)\\end{gathered}$$\nη₂ = 0.1/(1 + 0.5·2) = 0.1/2 = **0.05**\n∂J/∂w₀ = 2(0.3333) + 3(0.5333) − 5 = 0.6667 + 1.6 − 5 = −2.7333\n∂J/∂w₁ = 3(0.3333) + 5(0.5333) − 8 = 1 + 2.6667 − 8 = −4.3333\nw₀ = 0.3333 − 0.05(−2.7333) = 0.3333 + 0.1367 = **0.47**\nw₁ = 0.5333 − 0.05(−4.3333) = 0.5333 + 0.2167 = **0.75**\n\n| t | η_{t} | w before | ∇J | w after |\n| 1 | 0.0667 | (0, 0) | (−5, −8) | (0.3333, 0.5333) |\n| 2 | 0.05 | (0.3333, 0.5333) | (−2.7333, −4.3333) | (0.47, 0.75) |"
         },
         {
           "label": "STEP 4 · (c) Decay",
@@ -2348,11 +2351,11 @@
         },
         {
           "label": "STEP 4 · (a) Iteration 1: velocity",
-          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nv₁ = 0.9 × (0, 0) − 0.1 × (−2, 4) = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
+          "text": "**Formula** · given in the question\n$$v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t)$$\nv₁ = 0.9 × (0, 0) − 0.1 × (−2, 4) = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
         },
         {
           "label": "STEP 5 · (a) Iteration 1: weights",
-          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nw₁ = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
+          "text": "**Formula** · given in the question\n$$w_{t+1} = w_t + v_{t+1}$$\nw₁ = (0, 0) + (0.2, −0.4) = **(0.2, −0.4)**."
         },
         {
           "label": "STEP 6 · (a) Iteration 2: gradient",
@@ -2360,11 +2363,11 @@
         },
         {
           "label": "STEP 7 · (a) Iteration 2: velocity",
-          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nv₂ = 0.9 × (0.2, −0.4) − 0.1 × (−1.6, 2.4)\n= (0.18, −0.36) + (0.16, −0.24)\n= **(0.34, −0.6)**."
+          "text": "**Formula** · given in the question\n$$v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t)$$\nv₂ = 0.9 × (0.2, −0.4) − 0.1 × (−1.6, 2.4)\n= (0.18, −0.36) + (0.16, −0.24)\n= **(0.34, −0.6)**."
         },
         {
           "label": "STEP 8 · (a) Iteration 2: weights",
-          "text": "**Formula** · given in the question\n$$\\begin{gathered}v_{t+1} = \\beta v_t - \\eta \\nabla J(w_t) \\\\ w_{t+1} = w_t + v_{t+1}\\end{gathered}$$\nw₂ = (0.2, −0.4) + (0.34, −0.6) = (0.2 + 0.34, −0.4 − 0.6) = **(0.54, −1.0)**."
+          "text": "**Formula** · given in the question\n$$w_{t+1} = w_t + v_{t+1}$$\nw₂ = (0.2, −0.4) + (0.34, −0.6) = (0.2 + 0.34, −0.4 − 0.6) = **(0.54, −1.0)**."
         },
         {
           "label": "STEP 9 · (b) Plain GD 1",
@@ -2448,7 +2451,7 @@
         },
         {
           "label": "STEP 2 · (a) dL/dw",
-          "text": "**Formula** · Lecture 6, s. 11–12 (chain rule)\n$$\\frac{d}{dw} (\\text{ axw } - y)^{2} = 2(xw - y)\\cdot x$$\ndL/dw = ½[2(w − 2) × 1 + 2(2w − 5) × 2] = (w − 2) + 2(2w − 5) = w − 2 + 4w − 10 = **5w − 12**."
+          "text": "**Formula** · Lecture 6, s. 11–12 (chain rule)\n$$\\frac{d}{dw}(xw - y)^{2} = 2(xw - y)\\cdot x$$\ndL/dw = ½[2(w − 2)·1 + 2(2w − 5)·2]\n= (w − 2) + 2(2w − 5)\n= w − 2 + 4w − 10\n= **5w − 12**"
         },
         {
           "label": "STEP 3 · (b) Step 1: gradient",
@@ -2456,11 +2459,11 @@
         },
         {
           "label": "STEP 4 · (b) Step 1: A",
-          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nA₁ = ρA₀ + (1 − ρ)g² = 0.9 × 0 + 0.1 × 144 = **14.4**; √A₁ = 3.7947."
+          "text": "**Formula** · Lecture 11, s. 15\n$$A \\leftarrow \\rho A + (1 - \\rho)g^{2}$$\nA₁ = ρA₀ + (1 − ρ)g² = 0.9 × 0 + 0.1 × 144 = **14.4**; √A₁ = 3.7947."
         },
         {
           "label": "STEP 5 · (b) Step 1: w",
-          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nw₁ = 0 − 0.1 × (−12)/3.7947 = 1.2/3.7947 = **0.3162**.\n(Step 1 always moves by η/√(1 − ρ) = 0.1/√0.1 = 0.3162, whatever the size of g.)"
+          "text": "**Formula** · Lecture 11, s. 15\n$$w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}$$\nw₁ = 0 − 0.1 × (−12)/3.7947 = 1.2/3.7947 = **0.3162**.\n(Step 1 always moves by η/√(1 − ρ) = 0.1/√0.1 = 0.3162, whatever the size of g.)"
         },
         {
           "label": "STEP 6 · (b) Step 2: gradient",
@@ -2468,11 +2471,11 @@
         },
         {
           "label": "STEP 7 · (b) Step 2: A",
-          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nA₂ = 0.9 × 14.4 + 0.1 × 108.5535 = 12.96 + 10.8554 = **23.8154**; √A₂ = 4.8801."
+          "text": "**Formula** · Lecture 11, s. 15\n$$A \\leftarrow \\rho A + (1 - \\rho)g^{2}$$\nA₂ = 0.9 × 14.4 + 0.1 × 108.5535 = 12.96 + 10.8554 = **23.8154**; √A₂ = 4.8801."
         },
         {
           "label": "STEP 8 · (b) Step 2: w",
-          "text": "**Formula** · Lecture 11, s. 15\n$$\\begin{gathered}A \\leftarrow \\rho A + (1 - \\rho )g^{2} \\\\ w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}\\end{gathered}$$\nw₂ = 0.3162 − 0.1 × (−10.4189)/4.8801 = 0.3162 + 1.04189/4.8801 = 0.3162 + 0.2135 = **0.5297**."
+          "text": "**Formula** · Lecture 11, s. 15\n$$w \\leftarrow w - \\frac{\\eta g}{\\sqrt{A}}$$\nw₂ = 0.3162 − 0.1 × (−10.4189)/4.8801 = 0.3162 + 1.04189/4.8801 = 0.3162 + 0.2135 = **0.5297**."
         },
         {
           "label": "STEP 9 · (c) Minimiser",
@@ -2541,11 +2544,11 @@
         },
         {
           "label": "STEP 6 · (b) AdaGrad step 1: odometers G",
-          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nG starts at 0 for each weight.\nG₁ = 0 + 4 = **4**,  √G₁ = **2**\nG₂ = 0 + 400 = **400**,  √G₂ = **20**"
+          "text": "**Formula** · Lecture 11, s. 13\n$$G_{i} \\leftarrow G_{i} + g_{i}^{2} \\quad (\\text{per weight})$$\nG starts at 0 for each weight.\nG₁ = 0 + 4 = **4**,  √G₁ = **2**\nG₂ = 0 + 400 = **400**,  √G₂ = **20**"
         },
         {
           "label": "STEP 7 · (b) AdaGrad step 1: move",
-          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nw₁ ← 1 − 0.5 × 2/2 = 1 − 0.5 × 1 = **0.5**\nw₂ ← 1 − 0.5 × 20/20 = 1 − 0.5 × 1 = **0.5**\nNew point **(0.5, 0.5)**.\nBoth moved by exactly η = 0.5: on the first step g/√G = g/|g| = ±1, so **only the sign of the slope matters**. The steep w₂ no longer takes a giant leap."
+          "text": "**Formula** · Lecture 11, s. 13\n$$w_{i} \\leftarrow w_{i} - \\frac{\\eta\\, g_{i}}{\\sqrt{G_{i}}} \\quad (\\text{per weight})$$\nw₁ ← 1 − 0.5 × 2/2 = 1 − 0.5 × 1 = **0.5**\nw₂ ← 1 − 0.5 × 20/20 = 1 − 0.5 × 1 = **0.5**\nNew point **(0.5, 0.5)**.\nBoth moved by exactly η = 0.5: on the first step g/√G = g/|g| = ±1, so **only the sign of the slope matters**. The steep w₂ no longer takes a giant leap."
         },
         {
           "label": "STEP 8 · (b) AdaGrad step 2: slopes",
@@ -2553,11 +2556,11 @@
         },
         {
           "label": "STEP 9 · (b) AdaGrad step 2: odometers G",
-          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nG **keeps adding**; it never resets:\nG₁ = 4 + 1 = **5**,  √5 = **2.2361**\nG₂ = 400 + 100 = **500**,  √500 = **22.3607**"
+          "text": "**Formula** · Lecture 11, s. 13\n$$G_{i} \\leftarrow G_{i} + g_{i}^{2} \\quad (\\text{per weight})$$\nG **keeps adding**; it never resets:\nG₁ = 4 + 1 = **5**,  √5 = **2.2361**\nG₂ = 400 + 100 = **500**,  √500 = **22.3607**"
         },
         {
           "label": "STEP 10 · (b) AdaGrad step 2: move",
-          "text": "**Formula** · Lecture 11, s. 13\n$$\\begin{gathered}G_{i} \\leftarrow G_{i} + g_{i}^{2} \\\\ w_{i} \\leftarrow w_{i} - \\frac{\\eta g_{i}}{\\sqrt{G_{i}}} (\\text{ per weight })\\end{gathered}$$\nw₁ ← 0.5 − 0.5 × 1/2.2361\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nw₂ ← 0.5 − 0.5 × 10/22.3607\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nNew point **(0.2764, 0.2764)**. The step shrank from 0.5 to 0.2236 because G only grows."
+          "text": "**Formula** · Lecture 11, s. 13\n$$w_{i} \\leftarrow w_{i} - \\frac{\\eta\\, g_{i}}{\\sqrt{G_{i}}} \\quad (\\text{per weight})$$\nw₁ ← 0.5 − 0.5 × 1/2.2361\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nw₂ ← 0.5 − 0.5 × 10/22.3607\n= 0.5 − 0.5 × 0.4472\n= 0.5 − 0.2236\n= **0.2764**\nNew point **(0.2764, 0.2764)**. The step shrank from 0.5 to 0.2236 because G only grows."
         },
         {
           "label": "STEP 11 · (c) f after two steps",
@@ -2610,31 +2613,31 @@
         },
         {
           "label": "STEP 2 · Corrections",
-          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\text{bias corrections } 1 - \\beta _{1}^{t} \\text{ and } 1 - \\beta _{2}^{t}$$\nt = 1: 1 − 0.9 = 0.1 and 1 − 0.999 = 0.001. t = 2: 1 − 0.81 = 0.19 and 1 − 0.998001 = 0.001999."
+          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\text{bias corrections } 1 - \\beta _{1}^{t} \\text{ and } 1 - \\beta _{2}^{t}$$\n| t | 1 − β₁ᵗ | 1 − β₂ᵗ |\n| 1 | 1 − 0.9 = 0.1 | 1 − 0.999 = 0.001 |\n| 2 | 1 − 0.81 = 0.19 | 1 − 0.998001 = 0.001999 |"
         },
         {
           "label": "STEP 3 · Step 1: g, m, v",
-          "text": "**Formula** · Lecture 11, s. 16–17\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2}\\end{gathered}$$\ng(1, 1) = (2, 8).\nm = 0.9 × 0 + 0.1 × (2, 8) = (0.2, 0.8).\nv = 0.999 × 0 + 0.001 × (4, 64) = (0.004, 0.064)."
+          "text": "**Formula** · Lecture 11, s. 16–17\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2}\\end{gathered}$$\ng(1, 1) = (2·1, 8·1) = (2, 8); g² = (4, 64)\nm = 0.9 × (0, 0) + 0.1 × (2, 8) = **(0.2, 0.8)**\nv = 0.999 × (0, 0) + 0.001 × (4, 64) = **(0.004, 0.064)**"
         },
         {
           "label": "STEP 4 · Step 1: corrected",
-          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}}\\end{gathered}$$\nm̂ = (0.2, 0.8)/0.1 = (2, 8); v̂ = (0.004, 0.064)/0.001 = (4, 64); √v̂ = (2, 8)."
+          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}}\\end{gathered}$$\nm̂ = (0.2, 0.8) / 0.1 = **(2, 8)**\nv̂ = (0.004, 0.064) / 0.001 = **(4, 64)**\n√v̂ = **(2, 8)**"
         },
         {
           "label": "STEP 5 · Step 1: w",
-          "text": "**Formula** · Lecture 11, s. 16–18\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2} \\\\ \\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}} \\\\ w \\leftarrow w - \\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\epsilon}\\end{gathered}$$\nm̂/√v̂ = (2/2, 8/8) = (1, 1) ⇒ w = (1, 1) − 0.1 × (1, 1) = **(0.9, 0.9)**."
+          "text": "**Formula** · Lecture 11, s. 16–18\n$$w \\leftarrow w - \\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\epsilon}$$\nm̂/√v̂ = (2/2, 8/8) = (1, 1)\nw = (1, 1) − 0.1 × (1, 1) = **(0.9, 0.9)**"
         },
         {
           "label": "STEP 6 · Step 2: g, m, v",
-          "text": "**Formula** · Lecture 11, s. 16–17\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2}\\end{gathered}$$\ng(0.9, 0.9) = (1.8, 7.2); g² = (3.24, 51.84).\nm = 0.9 × (0.2, 0.8) + 0.1 × (1.8, 7.2) = (0.18 + 0.18, 0.72 + 0.72) = (0.36, 1.44).\nv = 0.999 × (0.004, 0.064) + 0.001 × (3.24, 51.84) = (0.003996 + 0.00324, 0.063936 + 0.05184) = (0.007236, 0.115776)."
+          "text": "**Formula** · Lecture 11, s. 16–17\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2}\\end{gathered}$$\ng(0.9, 0.9) = (2·0.9, 8·0.9) = (1.8, 7.2); g² = (3.24, 51.84)\nm = 0.9 × (0.2, 0.8) + 0.1 × (1.8, 7.2)\n= (0.18 + 0.18, 0.72 + 0.72) = **(0.36, 1.44)**\nv = 0.999 × (0.004, 0.064) + 0.001 × (3.24, 51.84)\n= (0.003996 + 0.00324, 0.063936 + 0.05184) = **(0.007236, 0.115776)**"
         },
         {
           "label": "STEP 7 · Step 2: corrected",
-          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}}\\end{gathered}$$\nm̂ = (0.36, 1.44)/0.19 = (1.8947, 7.5789); v̂ = (0.007236, 0.115776)/0.001999 = (3.6198, 57.917); √v̂ = (1.9026, 7.6103)."
+          "text": "**Formula** · Lecture 11, s. 17–18\n$$\\begin{gathered}\\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}}\\end{gathered}$$\nm̂ = (0.36, 1.44) / 0.19 = **(1.8947, 7.5789)**\nv̂ = (0.007236, 0.115776) / 0.001999 = **(3.6198, 57.917)**\n√v̂ = **(1.9026, 7.6103)**"
         },
         {
           "label": "STEP 8 · Step 2: w",
-          "text": "**Formula** · Lecture 11, s. 16–18\n$$\\begin{gathered}m \\leftarrow \\beta _{1}m + (1 - \\beta _{1})g \\\\ v \\leftarrow \\beta _{2}v + (1 - \\beta _{2})g^{2} \\\\ \\hat{m} = \\frac{m}{1 - \\beta _{1}^{t}} \\\\ \\hat{v} = \\frac{v}{1 - \\beta _{2}^{t}} \\\\ w \\leftarrow w - \\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\epsilon}\\end{gathered}$$\nm̂/√v̂ = (1.8947/1.9026, 7.5789/7.6103) = (0.9959, 0.9959) ⇒ step 0.1 × 0.9959 = 0.0996 ⇒ w = **(0.8004, 0.8004)**."
+          "text": "**Formula** · Lecture 11, s. 16–18\n$$w \\leftarrow w - \\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\epsilon}$$\nm̂/√v̂ = (1.8947/1.9026, 7.5789/7.6103) = (0.9959, 0.9959)\nstep = 0.1 × 0.9959 = 0.0996\nw = (0.9, 0.9) − (0.0996, 0.0996) = **(0.8004, 0.8004)**"
         },
         {
           "label": "STEP 9 · Why equal steps",
@@ -3293,48 +3296,32 @@
           "text": "(a) ½‖w‖² + one constraint yᵢ(wᵀxᵢ + b) ≥ 1 per point, numbers put in.\n(b) Rewrite each line as wᵀx + b = 0 → read off w and b → put every point into f(x) = wᵀx + b → the sign must match the label.\n(c) Distance = |f(x)|/‖w‖; the smallest is the margin; bigger wins.\n(d) Score yᵢf(xᵢ) ≥ 1 for all four, then ½‖w‖²."
         },
         {
-          "label": "Notation",
-          "text": "Points x₁ = (1, 3), x₂ = (3, 3) with y = +1; x₃ = (1, 1), x₄ = (3, 1) with y = −1.\nDecision function f(x) = wᵀx + b = w₁x₁ + w₂x₂ + b. The line is f(x) = 0."
+          "label": "Given",
+          "text": "Training data:\n$$\\begin{aligned} x_1 &= (1, 3), & y_1 &= +1 \\\\ x_2 &= (3, 3), & y_2 &= +1 \\\\ x_3 &= (1, 1), & y_3 &= -1 \\\\ x_4 &= (3, 1), & y_4 &= -1 \\end{aligned}$$\nTwo candidate separating lines are\n$$L_1: x_2 - 2 = 0$$\n$$L_2: x_1 + 4x_2 - 9 = 0$$\nWe need to compare their margins."
         },
         {
-          "label": "STEP 1 · (a) The objective",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472\n$$\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2} \\text{ subject to } y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\text{ for every point }$$\nMake ‖w‖ as small as possible (that makes the margin 1/‖w‖ as big as possible):\nmin ½‖w‖² = ½(w₁² + w₂²)"
+          "label": "(a) Hard-margin SVM primal with all four constraints",
+          "text": "The hard-margin SVM primal problem is (Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472)\n$$\\boxed{\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2}}$$\nsubject to\n$$y_i(w^{T}x_i + b) \\geq 1$$\nLet\n$$w = \\begin{bmatrix} w_1 \\\\ w_2 \\end{bmatrix}$$\nThen,\n$$w^{T}x_i = w_1x_{i1} + w_2x_{i2}$$\n**For the first point:** x₁ = (1, 3), y₁ = +1\n$$w_1 + 3w_2 + b \\geq 1$$\n**For the second point:** x₂ = (3, 3), y₂ = +1\n$$3w_1 + 3w_2 + b \\geq 1$$\n**For the third point:** x₃ = (1, 1), y₃ = −1\n$$-(w_1 + w_2 + b) \\geq 1$$\n**For the fourth point:** x₄ = (3, 1), y₄ = −1\n$$-(3w_1 + w_2 + b) \\geq 1$$\nTherefore, the complete primal problem is\n$$\\boxed{\\begin{aligned} \\min_{w_1, w_2, b} \\quad & \\tfrac{1}{2}(w_1^{2} + w_2^{2}) \\\\ \\text{subject to} \\quad & w_1 + 3w_2 + b \\geq 1 \\\\ & 3w_1 + 3w_2 + b \\geq 1 \\\\ & -(w_1 + w_2 + b) \\geq 1 \\\\ & -(3w_1 + w_2 + b) \\geq 1 \\end{aligned}}$$"
         },
         {
-          "label": "STEP 2 · (a) One constraint per point",
-          "text": "Rule yᵢ(wᵀxᵢ + b) ≥ 1, each point put in:\nx₁ = (1, 3), y = +1: +1·(w₁ + 3w₂ + b) ≥ 1 ⇒ **w₁ + 3w₂ + b ≥ 1**\nx₂ = (3, 3), y = +1: +1·(3w₁ + 3w₂ + b) ≥ 1 ⇒ **3w₁ + 3w₂ + b ≥ 1**\nx₃ = (1, 1), y = −1: −1·(w₁ + w₂ + b) ≥ 1 ⇒ **−(w₁ + w₂ + b) ≥ 1**\nx₄ = (3, 1), y = −1: −1·(3w₁ + w₂ + b) ≥ 1 ⇒ **−(3w₁ + w₂ + b) ≥ 1**"
+          "label": "(b) Both L₁ and L₂ separate the data",
+          "text": "A line separates the data correctly if the predicted signs match the class labels. For a line (Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478)\n$$f(x) = w^{T}x + b$$\nwe need:\n• f(x) > 0 for positive-class points.\n• f(x) < 0 for negative-class points.\n**Line L₁**\nGiven\n$$L_1: x_2 - 2 = 0$$\nTherefore,\n$$f_1(x) = x_2 - 2$$\nSubstitute all four training points:\n| Point | Class y | f₁(x) = x₂ − 2 |\n| (1, 3) | +1 | 3 − 2 = 1 |\n| (3, 3) | +1 | 3 − 2 = 1 |\n| (1, 1) | −1 | 1 − 2 = −1 |\n| (3, 1) | −1 | 1 − 2 = −1 |\nThe positive points produce positive values and the negative points produce negative values. Therefore,\n$$\\boxed{L_1 \\text{ separates the data correctly}}$$\n**Line L₂**\nGiven\n$$L_2: x_1 + 4x_2 - 9 = 0$$\nTherefore,\n$$f_2(x) = x_1 + 4x_2 - 9$$\nSubstitute all four training points:\n| Point | Class y | f₂(x) = x₁ + 4x₂ − 9 |\n| (1, 3) | +1 | 1 + 12 − 9 = 4 |\n| (3, 3) | +1 | 3 + 12 − 9 = 6 |\n| (1, 1) | −1 | 1 + 4 − 9 = −4 |\n| (3, 1) | −1 | 3 + 4 − 9 = −2 |\nAgain, the positive points produce positive values and the negative points produce negative values. Therefore,\n$$\\boxed{L_2 \\text{ also separates the data correctly}}$$\nHence, both lines are valid separating lines."
         },
         {
-          "label": "STEP 3 · (b) Read off w and b for L₁: x₂ − 2 = 0",
-          "text": "Compare with w₁x₁ + w₂x₂ + b = 0: there is no x₁ term.\n**w = [[0], [1]], b = −2**, so f(x) = x₂ − 2"
+          "label": "(c) Distance to the nearest point; which line is better?",
+          "text": "**Important formula:** the perpendicular distance of a point x from the hyperplane wᵀx + b = 0 is (Lecture 14 watermarked deck · slides ‘Setting Primal SVM Problem’ and ‘How max r is turned into min ½‖w‖²’, watermarked PDF p. 453–454, 456)\n$$\\boxed{d(x, L) = \\frac{|w^{T}x + b|}{\\|w\\|}}$$\nThe margin (distance from the separating line to the nearest training point) is the minimum of these distances.\n**For L₁**\nGiven\n$$x_2 - 2 = 0$$\nComparing with\n$$w^{T}x + b = 0$$\nwe get\n$$w = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}, \\qquad b = -2$$\nCalculate the norm:\n$$\\|w\\| = \\sqrt{0^{2} + 1^{2}} = 1$$\nFrom part (b), the absolute function values are\n$$|f_1(x_i)| = 1, 1, 1, 1$$\nTherefore, the distances are\n$$d_i = \\frac{|f_1(x_i)|}{\\|w\\|}$$\n$$d_i = \\frac{1}{1} = 1$$\nfor all four points. Hence, the minimum distance is\n$$\\boxed{d_{\\min}(L_1) = 1}$$\n**For L₂**\nGiven\n$$x_1 + 4x_2 - 9 = 0$$\nwe get\n$$w = \\begin{bmatrix} 1 \\\\ 4 \\end{bmatrix}, \\qquad b = -9$$\nCalculate the norm:\n$$\\|w\\| = \\sqrt{1^{2} + 4^{2}}$$\n$$= \\sqrt{1 + 16}$$\n$$\\|w\\| = \\sqrt{17}$$\nFrom part (b), the absolute function values are\n$$|f_2(x_i)| = 4, 6, 4, 2$$\nTherefore, the distances are\n$$d_i = \\frac{|f_2(x_i)|}{\\sqrt{17}}$$\nThe four distances are\n$$\\frac{4}{\\sqrt{17}}, \\quad \\frac{6}{\\sqrt{17}}, \\quad \\frac{4}{\\sqrt{17}}, \\quad \\frac{2}{\\sqrt{17}}$$\nThe minimum distance is\n$$d_{\\min}(L_2) = \\frac{2}{\\sqrt{17}}$$\n$$\\boxed{d_{\\min}(L_2) \\approx 0.4851}$$\n**Compare the margins**\n$$\\begin{aligned} L_1 &: 1 \\\\ L_2 &: 0.4851 \\end{aligned}$$\nSince\n$$1 > 0.4851$$\nwe conclude that\n$$\\boxed{L_1 \\text{ has the bigger margin}}$$\nTherefore, L₁ is the better separating line."
         },
         {
-          "label": "STEP 4 · (b) Sign test for L₁",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$\\begin{gathered}f(x) = w^{\\top}x + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nx₁ = (1, 3): f = 3 − 2 = 1 > 0, label +1 ✓\nx₂ = (3, 3): f = 3 − 2 = 1 > 0, label +1 ✓\nx₃ = (1, 1): f = 1 − 2 = −1 < 0, label −1 ✓\nx₄ = (3, 1): f = 1 − 2 = −1 < 0, label −1 ✓\nEvery sign matches its label ⇒ **L₁ separates the data**"
+          "label": "(d) w = (0, 1), b = −2 satisfies all primal constraints; ½‖w‖²",
+          "text": "Given\n$$w = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}, \\qquad b = -2$$\nThe primal constraints are\n$$y_i(w^{T}x_i + b) \\geq 1$$\nCheck each training point.\n**For x₁ = (1, 3), y₁ = +1:**\n$$y_1(w^{T}x_1 + b) = +1(0(1) + 1(3) - 2)$$\n$$= 1$$\n**For x₂ = (3, 3), y₂ = +1:**\n$$y_2(w^{T}x_2 + b) = +1(0(3) + 1(3) - 2)$$\n$$= 1$$\n**For x₃ = (1, 1), y₃ = −1:**\n$$y_3(w^{T}x_3 + b) = -1(0(1) + 1(1) - 2)$$\n$$= -1(-1) = 1$$\n**For x₄ = (3, 1), y₄ = −1:**\n$$y_4(w^{T}x_4 + b) = -1(0(3) + 1(1) - 2)$$\n$$= -1(-1) = 1$$\nAll four constraints are satisfied:\n$$\\boxed{1, 1, 1, 1 \\geq 1}$$\nAll four points lie exactly on the margin boundaries.\nNow calculate the objective function:\n$$\\tfrac{1}{2}\\|w\\|^{2} = \\tfrac{1}{2}(w_1^{2} + w_2^{2})$$\n$$= \\tfrac{1}{2}(0^{2} + 1^{2})$$\n$$\\boxed{\\tfrac{1}{2}\\|w\\|^{2} = 0.5}$$"
         },
         {
-          "label": "STEP 5 · (b) Read off w and b for L₂: x₁ + 4x₂ − 9 = 0",
-          "text": "**w = [[1], [4]], b = −9**, so f(x) = x₁ + 4x₂ − 9"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | Primal: minimise ½(w₁² + w₂²) subject to the four constraints derived above |\n| (b) | Both L₁ and L₂ separate the data |\n| (c) | L₁: margin = 1; L₂: margin = 2/√17 ≈ 0.4851. **L₁ is better.** |\n| (d) | All constraints give 1 ≥ 1; objective value = 0.5 |"
         },
         {
-          "label": "STEP 6 · (b) Sign test for L₂",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$\\begin{gathered}f(x) = w^{\\top}x + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nx₁ = (1, 3): f = 1 + 12 − 9 = 4 > 0, label +1 ✓\nx₂ = (3, 3): f = 3 + 12 − 9 = 6 > 0, label +1 ✓\nx₃ = (1, 1): f = 1 + 4 − 9 = −4 < 0, label −1 ✓\nx₄ = (3, 1): f = 3 + 4 − 9 = −2 < 0, label −1 ✓\nEvery sign matches ⇒ **L₂ separates the data**"
-        },
-        {
-          "label": "STEP 7 · (c) Distance to the nearest point",
-          "text": "**Formula** · Lecture 14 watermarked deck · slides 'Setting Primal SVM Problem' and 'How max r is turned into min ½‖w‖²', watermarked PDF p. 453–454, 456\n$$\\text{distance of } x \\text{ from the line } = \\frac{|w^{\\top}x + b|}{\\|w\\|}$$\nL₁: ‖w‖ = √(0² + 1²) = 1; |f| = 1, 1, 1, 1 (Step 4) ⇒ distances 1, 1, 1, 1 ⇒ nearest **1**\nL₂: ‖w‖ = √(1² + 4²) = √17 ≈ 4.123; |f| = 4, 6, 4, 2 (Step 6) ⇒ nearest 2/√17 ≈ **0.4851** (at (3, 1))"
-        },
-        {
-          "label": "STEP 8 · (c) Which line is better",
-          "text": "1 > 0.4851 ⇒ **L₁ is the better separator**: the SVM picks the line farthest from the closest points."
-        },
-        {
-          "label": "STEP 9 · (d) Is w = (0, 1), b = −2 feasible?",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472\n$$\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2} \\text{ subject to } y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\text{ for every point }$$\nScores yᵢf(xᵢ) from Step 4: (+1)(1) = 1, (+1)(1) = 1, (−1)(−1) = 1, (−1)(−1) = 1 ⇒ all ≥ 1 ✓ (all four sit on the margin lines)½‖w‖² = ½(0² + 1²) = **0.5**"
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) min ½(w₁² + w₂²) s.t. w₁ + 3w₂ + b ≥ 1, 3w₁ + 3w₂ + b ≥ 1, −(w₁ + w₂ + b) ≥ 1, −(3w₁ + w₂ + b) ≥ 1\n(b) L₁: f = 1, 1, −1, −1; L₂: f = 4, 6, −4, −2 ⇒ both separate\n(c) nearest distances 1 and 2/√17 ≈ 0.4851 ⇒ L₁ better\n(d) all scores 1 ≥ 1; ½‖w‖² = 0.5"
+          "label": "Key concepts to remember for the exam",
+          "text": "1. **Primal SVM:** always include the class label yᵢ in the constraint yᵢ(wᵀxᵢ + b) ≥ 1. This is especially important for negative-class points.\n2. **Separation:** check the sign of f(x) = wᵀx + b, not just its magnitude.\n3. **Geometric distance:** always divide |f(x)| by ‖w‖. Comparing raw function values can give the wrong answer.\n4. **Margin:** the distance from the line to the nearest point is 1/‖w‖ for a canonical hard-margin SVM. The full margin width is 2/‖w‖.\n5. **Objective:** the SVM minimises ½‖w‖², which maximises the margin width."
         },
         {
           "label": "Where marks are lost",
@@ -3356,7 +3343,7 @@
           "text": "A hard-margin SVM min ½w² s.t. yᵢ(wxᵢ + b) ≥ 1 is trained on x = 4, 6 (class +1) and x = 1, −1 (class −1).\n\n(a) Identify the support vectors by inspection.\n(b) Solve the KKT conditions for w*, b* and the multipliers.\n(c) Give the decision threshold and the margin 1/|w*|.\n(d) A new training point x = 2.5 with y = +1 is added. Does (w*, b*) remain optimal? If not, find the new solution.\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 45)"
         }
       ],
-      "answer": "SVs 4 and 1; w* = 2/3, b* = −5/3, α = 2/9 each; threshold 2.5, margin 1.5; adding 2.5 breaks it: w = 4/3, b = −7/3, threshold 1.75, margin 0.75.",
+      "answer": "SVs x = 4 and x = 1; w* = 2/3, b* = −5/3, α = 2/9 each; threshold 2.5, margin 1.5; adding 2.5 breaks it: w = 4/3, b = −7/3, threshold 1.75, margin 0.75.",
       "priority": "must",
       "priorityWhy": "Saurabh sir's Solved Practice Set; guess-the-support-vectors type sir expects",
       "steps": [
@@ -3369,44 +3356,32 @@
           "text": "(a) On a number line the support vectors are the closest pair across the gap.\n(b) Balance Σαᵢyᵢ = 0 → dot products → dual D(α) in one variable → dD/dα = 0 → w = Σαᵢyᵢxᵢ → b from a support vector → confirm with the scores.\n(c) Threshold where wx + b = 0; margin 1/|w|.\n(d) Score the new point; if it breaks the constraint, repeat (a)–(c) with the new closest pair."
         },
         {
-          "label": "Notation",
-          "text": "Points on the line: x = 4, 6 (y = +1) and x = 1, −1 (y = −1). One weight w (a number), bias b, f(x) = wx + b."
+          "label": "Given",
+          "text": "A hard-margin SVM is trained on:\n• x = 4, 6, class +1\n• x = 1, −1, class −1\nThe optimisation problem is (Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472)\n$$\\min_{w,b} \\tfrac{1}{2}w^{2}$$\nsubject to\n$$y_i(wx_i + b) \\geq 1$$"
         },
         {
-          "label": "STEP 1 · (a) Guess the support vectors",
-          "text": "Sorted: −1, 1 (class −1) | 4, 6 (class +1). The gap is between 1 and 4.\n**Support vectors: x = 1 (−1) and x = 4 (+1)**; x = −1 and x = 6 are farther out ⇒ **α = 0** for them (checked in Step 6)."
+          "label": "(a) Support vectors by inspection",
+          "text": "The support vectors are the closest points belonging to opposite classes.\nPositive-class points:\n$$4,\\ 6$$\nNegative-class points:\n$$1,\\ -1$$\nThe closest opposite-class pair is 4 and 1. Therefore,\n$$\\boxed{x = 4 \\text{ and } x = 1 \\text{ are the support vectors}}$$"
         },
         {
-          "label": "STEP 2 · (b) Balance condition",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\nα(x=1)·(−1) + α(x=4)·(+1) = 0 ⇒ **both α's are equal: call them α**"
+          "label": "(b) KKT conditions: w*, b* and the multipliers",
+          "text": "**Step 1: Apply the active constraints.**\nSupport vectors lie exactly on the margin, so (Lecture 15 · slide ‘Support Vectors’, watermarked PDF p. 476)\n$$y_i(wx_i + b) = 1$$\nFor x = 4, y = +1:\n$$4w + b = 1 \\qquad \\ldots(1)$$\nFor x = 1, y = −1:\n$$-(w + b) = 1$$\n$$w + b = -1 \\qquad \\ldots(2)$$\n**Step 2: Solve for w and b.**\nSubtract equation (2) from equation (1):\n$$(4w + b) - (w + b) = 1 - (-1)$$\n$$3w = 2$$\n$$\\boxed{w^{*} = \\tfrac{2}{3}}$$\nSubstitute into equation (2):\n$$\\tfrac{2}{3} + b = -1$$\n$$b = -1 - \\tfrac{2}{3}$$\n$$\\boxed{b^{*} = -\\tfrac{5}{3}}$$\n**Step 3: Calculate the Lagrange multipliers using KKT stationarity.**\nThe KKT conditions include (Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474)\n$$w = \\sum_i \\alpha_i y_i x_i$$\nand\n$$\\sum_i \\alpha_i y_i = 0$$\nOnly support vectors have non-zero multipliers. Let\n$$\\alpha_4 = \\alpha_1 = \\alpha$$\nwhere the subscripts refer to the data points at x = 4 and x = 1, respectively.\nUsing the equality constraint:\n$$\\alpha_4(+1) + \\alpha_1(-1) = 0$$\n$$\\alpha - \\alpha = 0$$\nUsing stationarity:\n$$w = \\alpha(4) - \\alpha(1)$$\n$$\\tfrac{2}{3} = 4\\alpha - \\alpha$$\n$$3\\alpha = \\tfrac{2}{3}$$\n$$\\boxed{\\alpha = \\tfrac{2}{9}}$$\nTherefore,\n$$\\boxed{\\alpha_4 = \\alpha_1 = \\tfrac{2}{9}}$$\nThe remaining points x = 6 and x = −1 are not support vectors, so their multipliers are zero.\n$$\\boxed{\\alpha_{x=4} = \\tfrac{2}{9}, \\quad \\alpha_{x=1} = \\tfrac{2}{9}, \\quad \\alpha_{x=6} = \\alpha_{x=-1} = 0}$$\n**Step 4: Verify the non-support-vector constraints.**\nFor x = 6, y = +1:\n$$y(wx + b) = \\tfrac{2}{3}(6) - \\tfrac{5}{3}$$\n$$= 4 - \\tfrac{5}{3} = \\tfrac{7}{3} > 1$$\nFor x = −1, y = −1:\n$$y(wx + b) = -1\\left(-\\tfrac{2}{3} - \\tfrac{5}{3}\\right)$$\n$$= \\tfrac{7}{3} > 1$$\nBoth constraints are satisfied strictly. Thus, the KKT conditions hold."
         },
         {
-          "label": "STEP 3 · (b) Dot products",
-          "text": "1·1 = 1, 4·4 = 16, 1·4 = 4"
+          "label": "(c) Decision threshold and margin 1/|w*|",
+          "text": "The decision boundary occurs when\n$$wx + b = 0$$\nSubstitute the optimal values:\n$$\\tfrac{2}{3}x - \\tfrac{5}{3} = 0$$\nMultiply by 3:\n$$2x - 5 = 0$$\n$$\\boxed{x = 2.5}$$\nThe margin (distance from the decision boundary to the nearest training point) is (Lecture 15 watermarked deck · slide ‘Solution: Geometric View’, watermarked PDF p. 511)\n$$\\text{Margin} = \\frac{1}{|w^{*}|}$$\n$$= \\frac{1}{2/3}$$\n$$\\boxed{\\text{Margin} = 1.5}$$\nThe full margin width is 2/|w*| = 3."
         },
         {
-          "label": "STEP 4 · (b) Write and maximise the dual",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (expanding L into the dual)’, watermarked PDF p. 475\n$$D(\\alpha ) = \\sum \\alpha _{i} - \\tfrac{1}{2} \\sum _{i}\\sum _{j} \\alpha _{i}\\alpha _{j}y_{i}y_{j}(x_{i}^{\\top}x_{j})$$\nthe four (i, j) terms with α each:\n(1, 1): α²(−1)(−1)(1) = α² · (4, 4): α²(+1)(+1)(16) = 16α² · (1, 4) and (4, 1): α²(−1)(+1)(4) each = −8α² togetherD(α) = 2α − ½(1 + 16 − 8)α² = **2α − 4.5α²**\ndD/dα = 2 − 9α = 0 ⇒ **α = 2/9** for both support vectors"
+          "label": "(d) New point x = 2.5, y = +1: is the old solution still optimal?",
+          "text": "The old solution is\n$$w^{*} = \\tfrac{2}{3}, \\qquad b^{*} = -\\tfrac{5}{3}$$\nSubstitute the new point into the constraint:\n$$y(wx + b) \\geq 1$$\n$$(+1)\\left(\\tfrac{2}{3}(2.5) - \\tfrac{5}{3}\\right) = \\tfrac{5}{3} - \\tfrac{5}{3} = 0$$\nBut the required condition is\n$$0 \\geq 1$$\nwhich is false. Therefore,\n$$\\boxed{\\text{The old solution is not optimal.}}$$\n**Step 1: Identify the new support vectors.**\nThe new positive point x = 2.5 is now the closest positive point to the negative point x = 1. Therefore, the new support vectors are x = 2.5 (y = +1) and x = 1 (y = −1).\n**Step 2: Write the active constraints.**\nFor x = 2.5, y = +1:\n$$2.5w + b = 1 \\qquad \\ldots(1)$$\nFor x = 1, y = −1:\n$$-(w + b) = 1$$\n$$w + b = -1 \\qquad \\ldots(2)$$\n**Step 3: Solve for w and b.**\nSubtract equation (2) from equation (1):\n$$2.5w + b - (w + b) = 1 - (-1)$$\n$$1.5w = 2$$\n$$w = \\frac{2}{1.5}$$\n$$\\boxed{w^{*} = \\tfrac{4}{3}}$$\nSubstitute into equation (2):\n$$\\tfrac{4}{3} + b = -1$$\n$$b = -1 - \\tfrac{4}{3}$$\n$$\\boxed{b^{*} = -\\tfrac{7}{3}}$$\nThe new decision boundary is\n$$\\tfrac{4}{3}x - \\tfrac{7}{3} = 0$$\n$$4x - 7 = 0$$\n$$\\boxed{x = 1.75}$$\nThe new margin is\n$$\\frac{1}{|w^{*}|} = \\frac{1}{4/3}$$\n$$\\boxed{\\text{New margin} = 0.75}$$"
         },
         {
-          "label": "STEP 5 · (b) w and b",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\nw = (2/9)(+1)(4) + (2/9)(−1)(1) = 8/9 − 2/9 = **2/3**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$b = y_{s} - w^{\\top}x_{s} \\text{ for a support vector } x_{s}$$\nb from x = 4 (y = +1): (2/3)(4) + b = 1 ⇒ **b = −5/3**"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | Support vectors: x = 4 and x = 1 |\n| (b) | w* = 2/3, b* = −5/3; each support vector has α = 2/9 |\n| (c) | Decision threshold x = 2.5; margin = 1.5 |\n| (d) | Old solution is not optimal; new w* = 4/3, b* = −7/3; new margin = 0.75 |"
         },
         {
-          "label": "STEP 6 · (a) Confirm the guess",
-          "text": "**Formula** · Lecture 15 · slide ‘Support Vectors’, watermarked PDF p. 476\n$$\\alpha _{i}[y_{i}(w^{\\top}x_{i} + b) - 1] = 0$$\nscores y(wx + b): x = 1 → 1, x = 4 → 1 (tight, α > 0)\nx = 6: 4 − 5/3 = 7/3 > 1 · x = −1: −(−2/3 − 5/3) = 7/3 > 1 (slack ⇒ α = 0) ✓"
-        },
-        {
-          "label": "STEP 7 · (c) Threshold and margin",
-          "text": "wx + b = 0 ⇒ (2/3)x = 5/3 ⇒ **x = 2.5** (midway between 1 and 4)\n\n**Formula** · Lecture 15 watermarked deck · slide 'Solution: Geometric View', watermarked PDF p. 511\n$$\\begin{gathered}\\text{margin } \\frac{1}{\\|w\\|} (\\text{ each side }) \\\\ \\text{street width } \\frac{2}{\\|w\\|}\\end{gathered}$$\n1/|w| = 1/(2/3) = **1.5**; street width 2/|w| = 3 = the gap from 1 to 4 ✓"
-        },
-        {
-          "label": "STEP 8 · (d) Add x = 2.5 with y = +1",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (the Primal box)’, watermarked PDF p. 472\n$$\\min_{w,b} \\tfrac{1}{2}\\|w\\|^{2} \\text{ subject to } y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\text{ for every point }$$\ny(wx + b) = (2/3)(2.5) − 5/3 = 0 < 1 ⇒ **constraint broken: (w*, b*) is no longer feasible**New closest pair: 1 (−1) and 2.5 (+1). Dot products 1, 6.25, 2.5:\nD(α) = 2α − ½(1 + 6.25 − 5)α² = 2α − 1.125α² ⇒ α = 2/2.25 = **8/9**\nw = (8/9)(2.5 − 1) = **4/3**; b from 2.5: (4/3)(2.5) + b = 1 ⇒ **b = −7/3**\nThreshold 7/3 ÷ 4/3 = **1.75**; margin 1/|w| = **0.75**"
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) support vectors x = 1, x = 4\n(b) α = 2/9 each (0 for −1 and 6); w* = 2/3, b* = −5/3\n(c) threshold 2.5, margin 1.5\n(d) not feasible any more; new w = 4/3, b = −7/3, α = 8/9, threshold 1.75, margin 0.75"
+          "label": "Important KKT concepts",
+          "text": "1. **Support vectors:** points lying exactly on the margin have active constraints and can have non-zero multipliers.\n2. **Stationarity:** w = Σαᵢyᵢxᵢ.\n3. **Equality constraint:** Σαᵢyᵢ = 0.\n4. **Complementary slackness:** αᵢ[yᵢ(wxᵢ + b) − 1] = 0.\n5. A point can be correctly classified but still violate the hard-margin constraint. Correct classification requires the correct sign; hard-margin feasibility requires the signed value to be at least 1."
         },
         {
           "label": "Where marks are lost",
@@ -3434,47 +3409,43 @@
       "steps": [
         {
           "label": "What is tested",
-          "text": "M1 read **backwards** (as in Practice Paper Q6): a (w, b) is given and you must prove it is optimal with the KKT conditions."
+          "text": "A (w, b) is **given**; prove it is the optimal SVM with the KKT conditions (same type as Practice Paper Q6)."
         },
         {
           "label": "Plan of attack",
-          "text": "Score every point → all ≥ 1? → the ones scoring exactly 1 are the support vectors → complementary slackness gives α = 0 for the rest → Σαᵢyᵢ = 0 and w = Σαᵢyᵢxᵢ give the other α's → all four KKT conditions → margin → what removing x₂ does."
+          "text": "Score each point → support vectors (score = 1) → α = 0 for the others → Σαᵢyᵢ = 0 → w = Σαᵢyᵢxᵢ gives α → check all 4 KKT conditions → margin → remove x₂."
         },
         {
-          "label": "Notation",
-          "text": "x₁ = (2, 1), y₁ = +1; x₂ = (4, 3), y₂ = +1; x₃ = (0, −1), y₃ = −1.\nGiven w = (½, ½), b = −½, so f(x) = ½x₁ + ½x₂ − ½. Score of a point: yᵢf(xᵢ)."
+          "label": "Given",
+          "text": "Training data:\n$$x_1 = (2, 1), \\quad y_1 = +1$$\n$$x_2 = (4, 3), \\quad y_2 = +1$$\n$$x_3 = (0, -1), \\quad y_3 = -1$$\nA solver reports\n$$w^{*} = \\begin{bmatrix} \\tfrac{1}{2} \\\\ \\tfrac{1}{2} \\end{bmatrix}, \\qquad b^{*} = -\\tfrac{1}{2}$$\nWe need to verify whether this is an optimal hard-margin SVM solution using the KKT conditions."
         },
         {
-          "label": "STEP 1 · (a) Score every point",
-          "text": "**Formula** · given in the question\n$$\\begin{gathered}w* = (\\tfrac{1}{2}, \\tfrac{1}{2}) \\\\ b* = -\\tfrac{1}{2} \\\\ \\Rightarrow f(x) = \\tfrac{1}{2}x_{1} + \\tfrac{1}{2}x_{2} - \\tfrac{1}{2}\\end{gathered}$$\n\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$\\begin{gathered}f(x) = w^{\\top}x + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\n| Point | y | f(x) = ½x₁ + ½x₂ − ½ | y·f(x) |\n| (2, 1) | +1 | 1 + 0.5 − 0.5 = 1 | **1** |\n| (4, 3) | +1 | 2 + 1.5 − 0.5 = 3 | **3** |\n| (0, −1) | −1 | 0 − 0.5 − 0.5 = −1 | **1** |Every score ≥ 1 ⇒ **feasible**. Score exactly 1 ⇒ **support vectors x₁ and x₃**."
+          "label": "(a) Signed margins and support vectors",
+          "text": "The signed margin for each point is\n$$y_i(w^{*T}x_i + b^{*})$$\nFirst calculate the decision function (Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478):\n$$f(x) = w^{*T}x + b^{*} = \\tfrac{1}{2}x_1 + \\tfrac{1}{2}x_2 - \\tfrac{1}{2}$$\n**For point 1:** x₁ = (2, 1), y₁ = +1\n$$w^{*T}x_1 + b^{*} = \\tfrac{1}{2}(2) + \\tfrac{1}{2}(1) - \\tfrac{1}{2} = 1 + \\tfrac{1}{2} - \\tfrac{1}{2} = 1$$\nTherefore,\n$$y_1f(x_1) = (+1)(1) = \\boxed{1}$$\n**For point 2:** x₂ = (4, 3), y₂ = +1\n$$w^{*T}x_2 + b^{*} = \\tfrac{1}{2}(4) + \\tfrac{1}{2}(3) - \\tfrac{1}{2} = 2 + \\tfrac{3}{2} - \\tfrac{1}{2} = 3$$\nTherefore,\n$$y_2f(x_2) = (+1)(3) = \\boxed{3}$$\n**For point 3:** x₃ = (0, −1), y₃ = −1\n$$w^{*T}x_3 + b^{*} = \\tfrac{1}{2}(0) + \\tfrac{1}{2}(-1) - \\tfrac{1}{2} = 0 - \\tfrac{1}{2} - \\tfrac{1}{2} = -1$$\nTherefore,\n$$y_3f(x_3) = (-1)(-1) = \\boxed{1}$$\nSummary:\n| Point | Signed margin yᵢf(xᵢ) | Status |\n| x₁ = (2, 1) | 1 | On margin |\n| x₂ = (4, 3) | 3 | Outside margin |\n| x₃ = (0, −1) | 1 | On margin |\nFor a hard-margin SVM, support vectors satisfy (Lecture 15 · slide ‘Support Vectors’, watermarked PDF p. 476)\n$$y_i(w^{T}x_i + b) = 1$$\nHence,\n$$\\boxed{x_1 \\text{ and } x_3 \\text{ are the support vectors}}$$\nPoint x₂ is not a support vector."
         },
         {
-          "label": "STEP 2 · (b) Complementary slackness",
-          "text": "**Formula** · Lecture 15 · slide ‘Support Vectors’, watermarked PDF p. 476\n$$\\alpha _{i}[y_{i}(w^{\\top}x_{i} + b) - 1] = 0$$\nthe bracket is (score − 1):\nx₁: 1 − 1 = 0 ⇒ α₁ not fixed yet · x₂: 3 − 1 = 2 ⇒ α₂ × 2 = 0 ⇒ **α₂ = 0** · x₃: 0 ⇒ α₃ not fixed yet"
+          "label": "(b) α₁, α₂, α₃ from KKT; is the claim optimal?",
+          "text": "The KKT conditions are (Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438; Lecture 15, p. 474, 476):\n**1. Stationarity**\n$$w = \\sum_{i=1}^{3} \\alpha_i y_i x_i$$\n**2. Equality constraint**\n$$\\sum_{i=1}^{3} \\alpha_i y_i = 0$$\n**3. Non-negativity**\n$$\\alpha_i \\geq 0$$\n**4. Complementary slackness**\n$$\\alpha_i[y_i(w^{T}x_i + b) - 1] = 0$$\n**Step 1: Apply complementary slackness.**\nFrom part (a),\n$$y_1f(x_1) = 1, \\qquad y_2f(x_2) = 3, \\qquad y_3f(x_3) = 1$$\nFor point 2:\n$$\\alpha_2(3 - 1) = 0$$\n$$2\\alpha_2 = 0$$\nTherefore,\n$$\\boxed{\\alpha_2 = 0}$$\nPoints 1 and 3 are on the margin, so their multipliers may be positive.\n**Step 2: Apply the equality constraint.**\n*(Why it holds: the only b-terms in L are −b·Σαᵢyᵢ; b is free, so ∂L/∂b = −Σαᵢyᵢ = 0.)*\n$$\\sum_i \\alpha_i y_i = 0$$\nSubstitute the class labels:\n$$\\alpha_1(+1) + \\alpha_2(+1) + \\alpha_3(-1) = 0$$\n$$\\alpha_1 + \\alpha_2 - \\alpha_3 = 0$$\nSince α₂ = 0,\n$$\\alpha_1 - \\alpha_3 = 0$$\nTherefore,\n$$\\boxed{\\alpha_1 = \\alpha_3 = \\alpha}$$\n**Step 3: Apply stationarity.**\n$$w = \\sum_i \\alpha_i y_i x_i$$\nSubstitute the points and labels:\n$$w = \\alpha_1(2, 1) + \\alpha_2(4, 3) - \\alpha_3(0, -1)$$\nUsing α₂ = 0 and α₁ = α₃ = α,\n$$w = \\alpha(2, 1) - \\alpha(0, -1)$$\n$$w = \\alpha(2, 1) + \\alpha(0, 1)$$\n$$w = \\alpha(2, 2)$$\nBut the claimed solution is\n$$w^{*} = \\left(\\tfrac{1}{2}, \\tfrac{1}{2}\\right)$$\nTherefore,\n$$2\\alpha = \\tfrac{1}{2}$$\n$$\\boxed{\\alpha = \\tfrac{1}{4}}$$\nHence,\n$$\\boxed{\\alpha_1 = \\tfrac{1}{4}, \\quad \\alpha_2 = 0, \\quad \\alpha_3 = \\tfrac{1}{4}}$$\n**Step 4: Verify all KKT conditions.**\n| KKT condition | Verification |\n| Stationarity | w = ¼(2, 1) − ¼(0, −1) = (½, ½) ✓ |\n| Equality | ¼ + 0 − ¼ = 0 ✓ |\n| Non-negativity | all αᵢ ≥ 0 ✓ |\n| Complementary slackness | ¼(1 − 1) = 0, 0(3 − 1) = 0, ¼(1 − 1) = 0 ✓ |\nAll KKT conditions are satisfied.\nSince the hard-margin SVM primal is a convex optimisation problem, satisfying the KKT conditions establishes optimality.\n$$\\boxed{\\text{The solver's claimed solution is optimal.}}$$"
         },
         {
-          "label": "STEP 3 · (b) α's from KKT",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\nα₁(+1) + 0 + α₃(−1) = 0 ⇒ **α₁ = α₃ = α**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\nw = α(+1)[[2], [1]] + α(−1)[[0], [−1]] = [[2α], [α + α]] = [[2α], [2α]]\nMatch the given w = [[½], [½]]: 2α = ½ ⇒ **α = ¼** ⇒ **α = (¼, 0, ¼)**"
+          "label": "(c) Margin 1/‖w*‖",
+          "text": "Given\n$$w^{*} = \\begin{bmatrix} \\tfrac{1}{2} \\\\ \\tfrac{1}{2} \\end{bmatrix}$$\nCalculate its norm:\n$$\\|w^{*}\\| = \\sqrt{\\left(\\tfrac{1}{2}\\right)^{2} + \\left(\\tfrac{1}{2}\\right)^{2}}$$\n$$= \\sqrt{\\tfrac{1}{4} + \\tfrac{1}{4}}$$\n$$= \\sqrt{\\tfrac{1}{2}}$$\n$$= \\frac{1}{\\sqrt{2}}$$\nThe margin is (Lecture 15 watermarked deck · slide ‘Solution: Geometric View’, watermarked PDF p. 511)\n$$\\text{Margin} = \\frac{1}{\\|w^{*}\\|} = \\frac{1}{1/\\sqrt{2}}$$\nTherefore,\n$$\\boxed{\\text{Margin} = \\sqrt{2} \\approx 1.4142}$$\nThe full margin width is\n$$2\\sqrt{2} \\approx 2.8284$$"
         },
         {
-          "label": "STEP 4 · (b) Conclusion",
-          "text": "**Formula** · Lecture 14 · slide ‘KKT conditions’, watermarked PDF p. 437–438\n$$\\begin{gathered}(1)\\quad y_{i}(w^{\\top}x_{i} + b) \\ge 1 \\\\ (2)\\quad \\alpha _{i} \\ge 0 \\\\ (3)\\quad \\alpha _{i}[y_{i}(w^{\\top}x_{i} + b) - 1] = 0 \\\\ (4)\\quad w = \\sum \\alpha _{i}y_{i}x_{i} \\text{ and } \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\n(1) all scores ≥ 1 ✓ · (2) α = (¼, 0, ¼) ≥ 0 ✓ · (3) α > 0 only where the score is 1 ✓ · (4) w reproduced, Σαᵢyᵢ = ¼ − ¼ = 0 ✓\nThe problem is convex, so KKT is enough: **the claimed (w, b) is optimal**."
+          "label": "(d) Remove x₂: does the solution change?",
+          "text": "From part (b), we obtained\n$$\\alpha_2 = 0$$\nThis means x₂ = (4, 3) is not a support vector.\nRecall the stationarity equation:\n$$w = \\sum_i \\alpha_i y_i x_i$$\nThe contribution from x₂ is\n$$\\alpha_2 y_2 x_2 = 0$$\nTherefore, removing x₂ does not change the value of w.\nThe remaining support vectors are still\n$$x_1 = (2, 1), \\qquad x_3 = (0, -1)$$\nTheir multipliers remain\n$$\\alpha_1 = \\alpha_3 = \\tfrac{1}{4}$$\nThe decision boundary remains\n$$\\tfrac{1}{2}x_1 + \\tfrac{1}{2}x_2 - \\tfrac{1}{2} = 0$$\nor\n$$\\boxed{x_1 + x_2 = 1}$$\nTherefore,\n$$\\boxed{\\text{Removing } x_2 \\text{ does not change the optimal solution.}}$$"
         },
         {
-          "label": "STEP 5 · (c) Margin",
-          "text": "**Formula** · Lecture 15 watermarked deck · slide 'Solution: Geometric View', watermarked PDF p. 511\n$$\\begin{gathered}\\text{margin } \\frac{1}{\\|w\\|} (\\text{ each side }) \\\\ \\text{street width } \\frac{2}{\\|w\\|}\\end{gathered}$$\n‖w‖ = √(¼ + ¼) = 1/√2 ⇒ 1/‖w‖ = **√2 ≈ 1.4142** (full width 2/‖w‖ = 2√2 ≈ 2.83)"
+          "label": "Final answers",
+          "text": "| Part | Answer |\n| (a) | Signed margins: 1, 3, 1; support vectors: x₁, x₃ |\n| (b) | α₁ = 1/4, α₂ = 0, α₃ = 1/4; claimed solution is optimal |\n| (c) | Margin = √2 ≈ 1.4142 |\n| (d) | No change; x₂ is not a support vector |"
         },
         {
-          "label": "STEP 6 · (d) Remove x₂",
-          "text": "α₂ = 0, so x₂ adds nothing to w = Σαᵢyᵢxᵢ, and x₁, x₃ still satisfy every KKT condition ⇒ **the solution does not change**."
-        },
-        {
-          "label": "Answers at a glance",
-          "text": "(a) scores 1, 3, 1; support vectors x₁, x₃\n(b) α = (¼, 0, ¼); all KKT conditions hold ⇒ optimal\n(c) margin √2 ≈ 1.4142\n(d) no change"
+          "label": "Important exam concepts",
+          "text": "1. A point is a support vector when its signed margin equals 1.\n2. By complementary slackness, a point strictly outside the margin has αᵢ = 0.\n3. Use both KKT stationarity and the equality constraint to calculate the multipliers.\n4. All multipliers must be non-negative.\n5. Removing a non-support vector does not change the solution if the remaining constraints and support vectors are unchanged."
         },
         {
           "label": "Where marks are lost",
-          "text": "• Giving α₂ > 0 to a point with score 3.\n• Forgetting Σαᵢyᵢ = 0."
+          "text": "• Giving α₂ > 0 to a point with score 3.\n• Forgetting Σαᵢyᵢ = 0 (it is what makes α₁ = α₃).\n• Saying 'optimal' without checking all four KKT conditions."
         }
       ],
       "topic": "SVM",
@@ -3492,7 +3463,7 @@
           "text": "Data: x₁ = (0, 0), y₁ = −1; x₂ = (2, 0), y₂ = +1; x₃ = (0, 2), y₃ = +1.\n\n(a) Compute the Gram matrix Gᵢⱼ = xᵢᵀxⱼ.\n(b) Write the dual objective. Using symmetry α₂ = α₃ = a and the equality constraint, reduce it to one variable and maximise.\n(c) Recover w* and b*, and write the decision boundary.\n(d) Check strong duality: dual optimum = ½‖w*‖².\n\n(Saurabh sir's `MFML_ZC416_Solved_Practice_Set.pdf`, Problem 47)"
         }
       ],
-      "answer": "G = diag(0, 4, 4); α = (1, ½, ½), W* = 1; w = (1, 1), b = −1, boundary x₁ + x₂ = 1; ½‖w‖² = 1 = W*.",
+      "answer": "G = diag(0, 4, 4); α = (1, ½, ½), D* = 1; w = (1, 1), b = −1, boundary x₁ + x₂ = 1; ½‖w‖² = 1 = D*.",
       "priority": "optional",
       "priorityWhy": "Saurabh sir's Solved Practice Set; 3 support vectors, more than sir expects (28 Nov), but a good dual drill",
       "steps": [
@@ -3518,19 +3489,19 @@
         },
         {
           "label": "STEP 3 · (b) Balance condition",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\n−α₁ + a + a = 0 ⇒ **α₁ = 2a**"
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’, watermarked PDF p. 474\n$$\\begin{gathered}\\frac{\\partial L}{\\partial b} = 0 \\\\ \\Rightarrow \\sum \\alpha _{i}y_{i} = 0\\end{gathered}$$\n*Why Σαᵢyᵢ = 0 (not an assumption):* in L = ½‖w‖² − Σαᵢ[yᵢ(wᵀxᵢ + b) − 1] the only b-terms are −b·Σαᵢyᵢ. b is a free number, so at the optimum ∂L/∂b = −Σαᵢyᵢ = 0: the + side and the − side pull equally.\n−α₁ + a + a = 0 ⇒ **α₁ = 2a**"
         },
         {
           "label": "STEP 4 · (b) Write and maximise the dual",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (expanding L into the dual)’, watermarked PDF p. 475\n$$D(\\alpha ) = \\sum \\alpha _{i} - \\tfrac{1}{2} \\sum _{i}\\sum _{j} \\alpha _{i}\\alpha _{j}y_{i}y_{j}(x_{i}^{\\top}x_{j})$$\nΣαᵢ = 2a + a + a = 4a; only G₂₂ and G₃₃ are non-zero:\n(2, 2): a²(+1)(+1)(4) = 4a² · (3, 3): 4a² · every term with x₁ or G₂₃ is 0D(a) = 4a − ½(8a²) = **4a − 4a²**\ndD/da = 4 − 8a = 0 ⇒ **a = ½** ⇒ **α = (1, ½, ½)**, D* = 2 − 1 = **1**"
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (expanding L into the dual)’, watermarked PDF p. 475\n$$D(\\alpha ) = \\sum \\alpha _{i} - \\tfrac{1}{2} \\sum _{i}\\sum _{j} \\alpha _{i}\\alpha _{j}y_{i}y_{j}(x_{i}^{\\top}x_{j})$$\n**① Linear part**\nΣαᵢ = α₁ + α₂ + α₃ = 2a + a + a = **4a**\n**② Quadratic part:** only pairs with Gᵢⱼ ≠ 0 count (row and column 1 are 0 because x₁ = (0, 0); G₂₃ = 0)\n(2, 2): α₂α₂·y₂y₂·G₂₂ = a·a·(+1)(+1)·4 = 4a²\n(3, 3): α₃α₃·y₃y₃·G₃₃ = a·a·(+1)(+1)·4 = 4a²\nΣᵢΣⱼ αᵢαⱼyᵢyⱼGᵢⱼ = 4a² + 4a² = **8a²**\n**③ Put together**\nD(a) = 4a − ½(8a²) = **4a − 4a²**\n**④ Maximise:** dD/da = 4 − 8a = 0 ⇒ **a = ½**\nα₁ = 2a = 1 ⇒ **α = (1, ½, ½)** (all ≥ 0 ✓)\nD* = 4(½) − 4(½)² = 2 − 1 = **1**"
         },
         {
           "label": "STEP 5 · (c) w, b and the boundary",
-          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\nw = 1(−1)[[0], [0]] + ½(+1)[[2], [0]] + ½(+1)[[0], [2]] = **[[1], [1]]**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$b = y_{s} - w^{\\top}x_{s} \\text{ for a support vector } x_{s}$$\nb from x₂ (y = +1): 2 + 0 + b = 1 ⇒ **b = −1**\nBoundary **x₁ + x₂ = 1**"
+          "text": "**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (∂L/∂w = 0, ∂L/∂b = 0)’ / ‘Solving the Optimization Problem (Solution: w = Σαᵢyᵢxᵢ)’, watermarked PDF p. 474, 477\n$$\\begin{gathered}\\frac{\\partial L}{\\partial w} = 0 \\\\ \\Rightarrow w = \\sum \\alpha _{i}y_{i}x_{i}\\end{gathered}$$\n**① w, one term per point** (α = (1, ½, ½) from Step 4)\nα₁y₁x₁ = 1·(−1)·[[0], [0]] = [[0], [0]]\nα₂y₂x₂ = ½·(+1)·[[2], [0]] = [[1], [0]]\nα₃y₃x₃ = ½·(+1)·[[0], [2]] = [[0], [1]]\nw = [[0], [0]] + [[1], [0]] + [[0], [1]] = **[[1], [1]]**\n**Formula** · Lecture 15 · slide ‘Solving the Optimization Problem (Solution and Classification function)’, watermarked PDF p. 478\n$$b = y_{s} - w^{\\top}x_{s} \\text{ for a support vector } x_{s}$$\n**② b from a support vector:** x₂ = (2, 0), y₂ = +1 (α₂ = ½ > 0)\nwᵀx₂ = 1·2 + 1·0 = 2\ny₂(wᵀx₂ + b) = 1 ⇒ 2 + b = 1 ⇒ **b = −1**\n**③ Boundary:** wᵀx + b = 0\nx₁ + x₂ − 1 = 0 ⇒ **x₁ + x₂ = 1**"
         },
         {
           "label": "STEP 6 · (d) Strong duality",
-          "text": "**Formula** · given in the question\n$$\\text{dual optimum } D* = \\tfrac{1}{2}\\|w*\\|^{2}$$\n½‖w‖² = ½(1 + 1) = **1** = D* ✓"
+          "text": "**Formula** · given in the question\n$$\\text{dual optimum } D* = \\tfrac{1}{2}\\|w*\\|^{2}$$\n**① Primal optimum** with w = (1, 1) from Step 5\n‖w‖² = 1² + 1² = 2 ⇒ p* = ½‖w‖² = ½ × 2 = **1**\n**② Dual optimum** from Step 4: D* = **1**\n**③ Compare:** p* = D* = 1 (gap 0) ⇒ **strong duality holds ✓**"
         },
         {
           "label": "Answers at a glance",
@@ -3578,7 +3549,7 @@
         },
         {
           "label": "STEP 2 · (a) Slacks (hinge losses) for model A",
-          "text": "**Formula** · given in the question\n$$\\text{hinge loss } = \\max(0, 1 - y_{i}(w^{\\top}x_{i} + b)) = \\xi _{i}$$\nmax(0, 1 − 2) = 0 · max(0, 1 − 0.5) = **0.5** · max(0, 1 − 1) = 0 · max(0, 1 + 0.5) = **1.5** · max(0, 1 − 1) = 0**ξ = (0, 0.5, 0, 1.5, 0)**, Σξ = 2"
+          "text": "**Formula** · given in the question\n$$\\text{hinge loss } = \\max(0, 1 - y_{i}(w^{\\top}x_{i} + b)) = \\xi _{i}$$\nmax(0, 1 − 2) = 0 · max(0, 1 − 0.5) = **0.5** · max(0, 1 − 1) = 0 · max(0, 1 + 0.5) = **1.5** · max(0, 1 − 1) = 0\n**ξ = (0, 0.5, 0, 1.5, 0)**, Σξ = 2"
         },
         {
           "label": "STEP 3 · (b) Where each point sits",
@@ -3590,7 +3561,7 @@
         },
         {
           "label": "STEP 5 · (c) Objectives",
-          "text": "**Formula** · given in the question\n$$\\tfrac{1}{2}\\|w\\|^{2} + C\\sum \\xi _{i}$$\nA: ½‖w‖² = ½(1 + 1) = 1 · B: ½‖w‖² = ½(4 + 4) = 4 · both have Σξ = 2C = 1: A = 1 + 2 = **3**, B = 4 + 2 = **6**\nC = 10: A = 1 + 20 = **21**, B = 4 + 20 = **24**\nA is lower for both C: the same total slack with a smaller ‖w‖ (a wider margin) ⇒ **model A is better**"
+          "text": "**Formula** · given in the question\n$$\\tfrac{1}{2}\\|w\\|^{2} + C\\sum \\xi _{i}$$\nA: ½‖w‖² = ½(1 + 1) = 1 · B: ½‖w‖² = ½(4 + 4) = 4 · both have Σξ = 2\nC = 1: A = 1 + 2 = **3**, B = 4 + 2 = **6**\nC = 10: A = 1 + 20 = **21**, B = 4 + 20 = **24**\nA is lower for both C: the same total slack with a smaller ‖w‖ (a wider margin) ⇒ **model A is better**"
         },
         {
           "label": "Answers at a glance",
@@ -3638,7 +3609,7 @@
         },
         {
           "label": "STEP 2 · (a) Kernel matrix",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nsquare each dot product: (±1)² = 1, 0² = 0**K = [[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]]**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nsquare each dot product: (±1)² = 1, 0² = 0\n**K = [[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]]**"
         },
         {
           "label": "STEP 3 · (b) Find a from y₁f(x₁) = 1",
@@ -3650,7 +3621,7 @@
         },
         {
           "label": "STEP 5 · (c) The decision function",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nK((±1, 0), x) = (±x₁)² = x₁²; K((0, ±1), x) = (±x₂)² = x₂²f(x) = ½x₁² + ½x₁² − ½x₂² − ½x₂² + 0 (b = 0, given) = **x₁² − x₂²**\nBoundary f = 0 ⇔ |x₁| = |x₂|: the two diagonal lines."
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nK((±1, 0), x) = (±x₁)² = x₁²; K((0, ±1), x) = (±x₂)² = x₂²\nf(x) = ½x₁² + ½x₁² − ½x₂² − ½x₂² + 0 (b = 0, given) = **x₁² − x₂²**\nBoundary f = 0 ⇔ |x₁| = |x₂|: the two diagonal lines."
         },
         {
           "label": "STEP 6 · (d) Classify",
@@ -3702,7 +3673,7 @@
         },
         {
           "label": "STEP 2 · (a) Kernel matrix",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nu = 0 ⇒ (0 + 1)² = 1 · u = 1 ⇒ (1 + 1)² = 4 · u = −1 ⇒ (−1 + 1)² = 0**K = [[1, 1, 1], [1, 4, 0], [1, 0, 4]]**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nu = 0 ⇒ (0 + 1)² = 1 · u = 1 ⇒ (1 + 1)² = 4 · u = −1 ⇒ (−1 + 1)² = 0\n**K = [[1, 1, 1], [1, 4, 0], [1, 0, 4]]**"
         },
         {
           "label": "STEP 3 · (a) Check Σαᵢyᵢ = 0",
@@ -3710,19 +3681,19 @@
         },
         {
           "label": "STEP 4 · (b) b from x₁",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing b', watermarked PDF p. 540\n$$\\text{for a support vector } x_{s}: \\sum \\alpha _{i}y_{i} K(x_{i}, x_{s}) + b = y_{s}$$\nrow 1 of K: 2(−1)(1) + 1(+1)(1) + 1(+1)(1) + b = −1−2 + 1 + 1 + b = −1 ⇒ **b = −1**\n*Check with x₂* (row 2 of K): 2(−1)(1) + 1(+1)(4) + 1(+1)(0) − 1 = −2 + 4 − 1 = 1 = y₂ ✓"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing b', watermarked PDF p. 540\n$$\\text{for a support vector } x_{s}: \\sum \\alpha _{i}y_{i} K(x_{i}, x_{s}) + b = y_{s}$$\nrow 1 of K: 2(−1)(1) + 1(+1)(1) + 1(+1)(1) + b = −2 + 1 + 1 + b = −1 ⇒ **b = −1**\n*Check with x₂* (row 2 of K): 2(−1)(1) + 1(+1)(4) + 1(+1)(0) − 1 = −2 + 4 − 1 = 1 = y₂ ✓"
         },
         {
           "label": "STEP 5 · (c) Classify (0.5, 0)",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\ndot products with x₁, x₂, x₃: 0, 0.5, −0.5 ⇒ K = 1, 2.25, 0.25f = −2(1) + 1(2.25) + 1(0.25) − 1 = **−0.5 < 0 ⇒ −1**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\ndot products with x₁, x₂, x₃: 0, 0.5, −0.5 ⇒ K = 1, 2.25, 0.25\nf = −2(1) + 1(2.25) + 1(0.25) − 1 = **−0.5 < 0 ⇒ −1**"
         },
         {
           "label": "STEP 6 · (c) Classify (0, 1)",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\ndot products 0, 0, 0 ⇒ K = 1, 1, 1f = −2 + 1 + 1 − 1 = **−1 < 0 ⇒ −1**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\ndot products 0, 0, 0 ⇒ K = 1, 1, 1\nf = −2 + 1 + 1 − 1 = **−1 < 0 ⇒ −1**"
         },
         {
           "label": "STEP 7 · (d) f(x) in closed form",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nK(x₁, x) = 1, K(x₂, x) = (x₁ + 1)², K(x₃, x) = (−x₁ + 1)²f(x) = −2 + (x₁ + 1)² + (1 − x₁)² − 1 = −2 + (2 + 2x₁²) − 1 = **2x₁² − 1**\nBoundary 2x₁² = 1 ⇒ **x₁ = ±1/√2 ≈ ±0.7071** (two vertical lines); +1 when |x₁| > 0.7071"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nK(x₁, x) = 1, K(x₂, x) = (x₁ + 1)², K(x₃, x) = (−x₁ + 1)²\nf(x) = −2 + (x₁ + 1)² + (1 − x₁)² − 1 = −2 + (2 + 2x₁²) − 1 = **2x₁² − 1**\nBoundary 2x₁² = 1 ⇒ **x₁ = ±1/√2 ≈ ±0.7071** (two vertical lines); +1 when |x₁| > 0.7071"
         },
         {
           "label": "Answers at a glance",
@@ -3770,7 +3741,7 @@
         },
         {
           "label": "STEP 2 · (a) Split each term into x-part × z-part",
-          "text": "**Formula** · given in the question; Lecture 14 · slide ‘Kernel Functions (K = φᵀφ)’, watermarked PDF p. 522\n$$K(x, z) = (x^{\\top}z + 2)^{2} = \\phi (x)^{\\top}\\phi (z)$$\neach term must be (part of φ(x)) × (the same part of φ(z))x₁²z₁² = (x₁²)(z₁²) · 2x₁x₂z₁z₂ = (√2x₁x₂)(√2z₁z₂) · x₂²z₂² = (x₂²)(z₂²)\n4x₁z₁ = (2x₁)(2z₁) · 4x₂z₂ = (2x₂)(2z₂) · 4 = (2)(2)\n**φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2)**: six features"
+          "text": "**Formula** · given in the question; Lecture 14 · slide ‘Kernel Functions (K = φᵀφ)’, watermarked PDF p. 522\n$$K(x, z) = (x^{\\top}z + 2)^{2} = \\phi (x)^{\\top}\\phi (z)$$\neach term must be (part of φ(x)) × (the same part of φ(z))\nx₁²z₁² = (x₁²)(z₁²) · 2x₁x₂z₁z₂ = (√2x₁x₂)(√2z₁z₂) · x₂²z₂² = (x₂²)(z₂²)\n4x₁z₁ = (2x₁)(2z₁) · 4x₂z₂ = (2x₂)(2z₂) · 4 = (2)(2)\n**φ(x) = (x₁², x₂², √2x₁x₂, 2x₁, 2x₂, 2)**: six features"
         },
         {
           "label": "STEP 3 · (b) Directly",
@@ -3778,7 +3749,7 @@
         },
         {
           "label": "STEP 4 · (b) Through φ",
-          "text": "**Formula** · Lecture 14 · slide ‘Kernel Functions (K = φᵀφ)’, watermarked PDF p. 522\n$$K(x, z) = \\phi (x)^{\\top}\\phi (z)$$\nφ(x) = (1, 4, 2√2, 2, 4, 2), φ(z) = (9, 1, −3√2, 6, −2, 2)φ(x)ᵀφ(z) = 9 + 4 − 12 + 12 − 8 + 4 = **9** ✓ (same as Step 3)"
+          "text": "**Formula** · Lecture 14 · slide ‘Kernel Functions (K = φᵀφ)’, watermarked PDF p. 522\n$$K(x, z) = \\phi (x)^{\\top}\\phi (z)$$\nφ(x) = (1, 4, 2√2, 2, 4, 2), φ(z) = (9, 1, −3√2, 6, −2, 2)\nφ(x)ᵀφ(z) = 9 + 4 − 12 + 12 − 8 + 4 = **9** ✓ (same as Step 3)"
         },
         {
           "label": "STEP 5 · (c) Features of (xᵀz + 1)³ on ℝ⁵",
@@ -3830,7 +3801,7 @@
         },
         {
           "label": "STEP 2 · (a) Kernel matrix",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nu = 2 ⇒ (2 + 1)² = 9 · u = −2 ⇒ (−2 + 1)² = 1 · u = 0 ⇒ (0 + 1)² = 1**K = [[9, 1, 1, 1], [1, 9, 1, 1], [1, 1, 9, 1], [1, 1, 1, 9]]**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Computing the Kernel matrix', watermarked PDF p. 532\n$$K_{ij} = K(x_{i}, x_{j}): \\text{ dot product } x_{i}^{\\top}x_{j} \\text{ first, then the kernel formula }$$\nu = 2 ⇒ (2 + 1)² = 9 · u = −2 ⇒ (−2 + 1)² = 1 · u = 0 ⇒ (0 + 1)² = 1\n**K = [[9, 1, 1, 1], [1, 9, 1, 1], [1, 1, 9, 1], [1, 1, 1, 9]]**"
         },
         {
           "label": "STEP 3 · (b) Find a from y₁f(x₁) = 1",
@@ -3838,7 +3809,7 @@
         },
         {
           "label": "STEP 4 · (c) Expand f(x)",
-          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nwith uᵢ = xᵢᵀx: (1 + uᵢ)² = 1 + 2uᵢ + uᵢ²the 1's: ⅛(1 + 1 − 1 − 1) = 0 · the 2uᵢ's: Σαᵢyᵢxᵢ = ⅛[(1, 1) + (−1, −1) − (1, −1) − (−1, 1)] = (0, 0) ⇒ 0\nthe squares: u₁ = x₁ + x₂, u₂ = −(x₁ + x₂), u₃ = x₁ − x₂, u₄ = −(x₁ − x₂)\n⅛[(x₁ + x₂)² + (x₁ + x₂)² − (x₁ − x₂)² − (x₁ − x₂)²] = ⅛ · 2 · 4x₁x₂ = **x₁x₂**"
+          "text": "**Formula** · watermarked deck (kernel lecture) · slide 'Steps to solve nonlinear SVM', watermarked PDF p. 528\n$$\\begin{gathered}f(x) = \\sum \\alpha _{i}y_{i} K(x_{i}, x) + b \\\\ \\text{class } = \\operatorname{sign} f(x)\\end{gathered}$$\nwith uᵢ = xᵢᵀx: (1 + uᵢ)² = 1 + 2uᵢ + uᵢ²\nthe 1's: ⅛(1 + 1 − 1 − 1) = 0 · the 2uᵢ's: Σαᵢyᵢxᵢ = ⅛[(1, 1) + (−1, −1) − (1, −1) − (−1, 1)] = (0, 0) ⇒ 0\nthe squares: u₁ = x₁ + x₂, u₂ = −(x₁ + x₂), u₃ = x₁ − x₂, u₄ = −(x₁ − x₂)\n⅛[(x₁ + x₂)² + (x₁ + x₂)² − (x₁ − x₂)² − (x₁ − x₂)²] = ⅛ · 2 · 4x₁x₂ = **x₁x₂**"
         },
         {
           "label": "STEP 5 · (c) The decision function",
