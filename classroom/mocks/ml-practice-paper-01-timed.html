@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML Practice Paper 01 · timed mock</title>
+<style>
+  :root { --ink: #1d2340; --muted: #5d6585; --line: #dfe3ef; --accent: #5b3df5; --warn: #d9480f; --ok: #0f8a5f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #f6f7fb; }
+  .bar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(20,30,70,.06); }
+  .bar-in { max-width: 900px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .clock { font: 700 44px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 1px; min-width: 5.2em; }
+  .clock.warn { color: var(--warn); }
+  .clock.done { color: #c92a2a; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .btns { display: flex; gap: 8px; }
+  button { font: 600 15px system-ui, sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  .now { font-size: 14px; color: var(--muted); }
+  .now b { color: var(--ink); }
+  .progress { height: 5px; background: var(--line); }
+  .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .5s linear; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
+  header h1 { font-size: 24px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); font-size: 15px; }
+  .rules { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 16px 0 8px; font-size: 15px; }
+  .rules ul { margin: 4px 0 0; padding-left: 20px; }
+  .q { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin: 18px 0; }
+  .q.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91,61,245,.12); }
+  .qh { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .qh h2 { font-size: 19px; margin: 0; }
+  .meta { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .meta b { color: var(--accent); }
+  .parts { list-style: none; padding: 0; margin: 10px 0 0; }
+  .parts li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .parts li span:last-child { white-space: nowrap; font-weight: 700; color: var(--muted); }
+  .m { display: inline-flex; align-items: center; vertical-align: middle; margin: 2px 4px; }
+  .mt { display: inline-table; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); border-radius: 5px; padding: 0 2px; }
+  .mt .r { display: table-row; }
+  .mt .c { display: table-cell; padding: 1px 9px; text-align: center; font-family: "Cambria Math", "STIX Two Math", serif; }
+  .math { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; }
+  .eqs { margin: 8px 0 4px 18px; }
+  .end { text-align: center; color: var(--muted); margin-top: 30px; }
+  .banner { display: none; position: fixed; inset: 0; background: rgba(20,25,50,.6); z-index: 20; align-items: center; justify-content: center; }
+  .banner.show { display: flex; }
+  .banner div { background: #fff; border-radius: 18px; padding: 30px 40px; text-align: center; max-width: 420px; }
+  .banner h3 { font-size: 30px; margin: 0 0 8px; }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; margin: 6px 0 10px; }
+  th, td { border: 1px solid var(--line); padding: 5px 13px; text-align: center; }
+  th { background: #f3f4fb; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .bar-in { padding: 8px 12px; gap: 8px 12px; }
+    .clock { font-size: 30px; }
+    .btns { flex-wrap: wrap; gap: 6px; }
+    button { font-size: 14px; padding: 8px 11px; }
+    main { padding: 16px 12px 60px; }
+    .q { padding: 14px; }
+    th, td { padding: 5px 9px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="clock" id="clock">2:30:00</div>
+    <div class="btns">
+      <button class="primary" id="start">▶ Start</button>
+      <button id="pause" disabled>⏸ Pause</button>
+      <button id="reset">↺ Reset</button>
+      <button id="test" title="Play the bell once so you know the volume">🔔 Test bell</button>
+    </div>
+    <div class="now" id="now">Press <b>Start</b> when you are ready.</div>
+  </div>
+  <div class="progress"><div id="prog"></div></div>
+</div>
+
+<main>
+  <header>
+    <h1>Machine Learning (AIML ZG565): Practice Paper 01</h1>
+    <p>Sourabh sir · EC-3 practice · Open book · Duration 2½ hours · Total 40 marks · 7 questions (answer all)</p>
+  </header>
+  <div class="rules">
+    Show all intermediate steps; round to 4 decimal places unless told otherwise. State any assumptions at the start of your answer. Use natural logarithms unless a question says otherwise.
+    <ul>
+      <li>Budget ≈ 3.5 min per mark. The highlighted question is where you should be by now; if you are behind, move on and come back.</li>
+      <li>Soft chime with 10 minutes left. The bell rings when time is up.</li>
+    </ul>
+  </div>
+
+  <section class="q" data-q="1">
+    <div class="qh"><h2>Q.1 · Closed-form least squares and ridge shrinkage</h2><span class="meta">6 marks · finish by <b>0:21</b></span></div>
+    <p>UrbanNest Realty records machine age in years (x) and annual maintenance cost in ₹ thousand (y) for five cases.</p><div class="tw"><table><tr><th>x</th><td>2</td><td>3</td><td>5</td><td>7</td><td>8</td></tr><tr><th>y</th><td>8</td><td>8</td><td>14</td><td>22</td><td>21</td></tr></table></div>
+    <ul class="parts">
+      <li><span>(a) Using the direct (closed-form) least-squares solution, find the intercept θ<sub>0</sub> and slope θ<sub>1</sub> of y = θ<sub>0</sub> + θ<sub>1</sub>x.</span><span>[2.5 M]</span></li>
+      <li><span>(b) Predict y for x = 4.</span><span>[0.5 M]</span></li>
+      <li><span>(c) Compute SSE, SST and R<sup>2</sup> for the fitted line.</span><span>[1.5 M]</span></li>
+      <li><span>(d) Ridge regression is applied to the slope on centred data, minimising Σ((y<sub>i</sub> − ȳ) − θ<sub>1</sub>(x<sub>i</sub> − x̄))<sup>2</sup> + λθ<sub>1</sub><sup>2</sup>. Find the ridge slope for λ = 2, and the value of λ that exactly halves the least-squares slope.</span><span>[1.5 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="2">
+    <div class="qh"><h2>Q.2 · k-NN regression and locally weighted regression</h2><span class="meta">6 marks · finish by <b>0:42</b></span></div>
+    <p>SkyWatt Energy predicts score (out of 20) from hours studied (x) using instance-based regression. The query is x<sub>q</sub> = 4.5.</p><div class="tw"><table><tr><th>x</th><td>4</td><td>5</td><td>6</td><td>7</td><td>9</td><td>10</td></tr><tr><th>y</th><td>10</td><td>10</td><td>8</td><td>11</td><td>16</td><td>17</td></tr></table></div>
+    <ul class="parts">
+      <li><span>(a) Predict y at x<sub>q</sub> with 3-NN regression (simple mean of the 3 nearest targets).</span><span>[1 M]</span></li>
+      <li><span>(b) Predict y at x<sub>q</sub> with distance-weighted 3-NN regression using weights w<sub>i</sub> = 1/d<sub>i</sub>.</span><span>[1.5 M]</span></li>
+      <li><span>(c) A locally weighted linear model ŷ = θ<sub>0</sub> + θ<sub>1</sub>x is fitted using only the 3 nearest neighbours, Gaussian kernel weights (τ = 3) and the update θ<sub>j</sub> ← θ<sub>j</sub> + α Σ<sub>i</sub> K<sub>i</sub>(y<sub>i</sub> − ŷ<sub>i</sub>)x<sub>ij</sub> (with x<sub>i0</sub> = 1). Starting from θ<sub>0</sub> = 1, θ<sub>1</sub> = 1 and α = 0.02, perform one update and give the prediction at x<sub>q</sub> before and after it.</span><span>[3.5 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="3">
+    <div class="qh"><h2>Q.3 · Polynomial and RBF kernel computations</h2><span class="meta">6 marks · finish by <b>1:03</b></span></div>
+    <p>EduBridge is moving from a linear SVM to a kernel SVM. Three 2-D inputs are u = (3, 0), v = (−1, 0), z = (−1, −1). Consider the polynomial kernel K(x, x′) = (x<sup>T</sup>x′ + 2)<sup>2</sup> and the RBF kernel K<sub>RBF</sub>(x, x′) = exp(−γ‖x − x′‖<sup>2</sup>) with γ = 0.5.</p>
+    <ul class="parts">
+      <li><span>(a) Compute the 3 × 3 Gram matrix of the polynomial kernel for u, v, z.</span><span>[2 M]</span></li>
+      <li><span>(b) Write the explicit feature map φ(x) for this polynomial kernel in 2-D, compute φ(u) and φ(v), and verify that φ(u)<sup>T</sup>φ(v) = K(u, v).</span><span>[2 M]</span></li>
+      <li><span>(c) Without computing φ, find the squared distance ‖φ(u) − φ(v)‖<sup>2</sup> in feature space.</span><span>[1 M]</span></li>
+      <li><span>(d) Compute the RBF kernel value for each pair and state which pair is most similar.</span><span>[1 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="4">
+    <div class="qh"><h2>Q.4 · Maximum likelihood estimation</h2><span class="meta">6 marks · finish by <b>1:24</b></span></div>
+    <p>MediQuick Labs's quality line rolls a biased four-sided die whose outcomes have probabilities P(0) = a, P(1) = (1 − a)/3, P(2) = (1 − a)/2, P(3) = (1 − a)/6. Eight independent rolls give: 0, 3, 2, 3, 0, 0, 2, 3.</p>
+    <ul class="parts">
+      <li><span>(a) Write the likelihood L(a) for these rolls, dropping multiplicative constants.</span><span>[1.5 M]</span></li>
+      <li><span>(b) Derive the maximum likelihood estimate of a in general (in terms of n<sub>0</sub> zeros out of n rolls).</span><span>[2 M]</span></li>
+      <li><span>(c) Compute â for the data.</span><span>[1.5 M]</span></li>
+      <li><span>(d) Using â, estimate P(roll = 2) and the expected number of 2s in 40 rolls.</span><span>[1 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="5">
+    <div class="qh"><h2>Q.5 · Gradient boosting for regression (squared loss)</h2><span class="meta">6 marks · finish by <b>1:45</b></span></div>
+    <p>CargoLink predicts delivery time (min) with gradient boosting (squared loss). F<sub>0</sub> is the mean of y, pseudo-residuals are r<sub>i</sub> = y<sub>i</sub> − F(x<sub>i</sub>), each leaf outputs the mean residual of its samples, and the learning rate is η = 0.1.</p><div class="tw"><table><tr><th>Job</th><th>Traffic</th><th>Distance (km)</th><th>y</th></tr><tr><th>J1</th><td>High</td><td>8</td><td>48</td></tr><tr><th>J2</th><td>High</td><td>2</td><td>36</td></tr><tr><th>J3</th><td>High</td><td>6</td><td>42</td></tr><tr><th>J4</th><td>Low</td><td>4</td><td>34</td></tr><tr><th>J5</th><td>Low</td><td>9</td><td>51</td></tr><tr><th>J6</th><td>Low</td><td>2</td><td>26</td></tr></table></div><p><b>Tree 1:</b> if Traffic = Low → leaf L<sub>A</sub>; otherwise if Distance (km) ≤ 6 → L<sub>B</sub>, else → L<sub>C</sub>.</p>
+    <ul class="parts">
+      <li><span>(a) Compute F<sub>0</sub> and the pseudo-residuals.</span><span>[1 M]</span></li>
+      <li><span>(b) Compute the leaf values L<sub>A</sub>, L<sub>B</sub>, L<sub>C</sub>.</span><span>[1.5 M]</span></li>
+      <li><span>(c) Compute F<sub>1</sub>(x) = F<sub>0</sub> + ηh<sub>1</sub>(x) for every job, and the training MSE before and after tree 1.</span><span>[2 M]</span></li>
+      <li><span>(d) Tree 2 splits on Distance (km) ≤ 5.5 and is fitted to the new residuals. Compute its two leaf values and F<sub>2</sub> for job J3.</span><span>[1.5 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="6">
+    <div class="qh"><h2>Q.6 · Sensitivity of K-means to initial centroids</h2><span class="meta">6 marks · finish by <b>2:06</b></span></div>
+    <p>FitTrack Wearables clusters seven stores by response time (ms/10) (1-D) with K-means, K = 2: 0, 9, 11, 12, 19, 26, 28. Two analysts start from different initial centroids: Analyst A uses (10, 19) and Analyst B uses (0, 15).</p>
+    <ul class="parts">
+      <li><span>(a) Run K-means to convergence from Analyst A's start. Give the final clusters and centroids.</span><span>[2 M]</span></li>
+      <li><span>(b) Run K-means to convergence from Analyst B's start.</span><span>[2 M]</span></li>
+      <li><span>(c) Compute the SSE of both final solutions and say which is better.</span><span>[1.5 M]</span></li>
+      <li><span>(d) Name one standard initialisation scheme that reduces this risk.</span><span>[0.5 M]</span></li>
+    </ul>
+  </section>
+
+  <section class="q" data-q="7">
+    <div class="qh"><h2>Q.7 · Choosing a model from confusion matrices</h2><span class="meta">4 marks · finish by <b>2:20</b></span></div>
+    <p>TerraFarm is flagging fraudulent transactions. On a test set with 200 actual Fraud cases and 3600 negatives, two models give:</p><div class="tw"><table><tr><th>Model</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th></tr><tr><th>M1</th><td>130</td><td>160</td><td>70</td><td>3440</td></tr><tr><th>M2</th><td>120</td><td>100</td><td>80</td><td>3500</td></tr></table></div>
+    <ul class="parts">
+      <li><span>(a) Compute accuracy, precision, recall and F1 for both models.</span><span>[2.5 M]</span></li>
+      <li><span>(b) Which model has the higher F1?</span><span>[0.5 M]</span></li>
+      <li><span>(c) The business rule requires recall ≥ 0.61. Which model satisfies it, and how many missed Fraud cases does it have?</span><span>[1 M]</span></li>
+    </ul>
+  </section>
+
+  <p class="end">2:20 – 2:30 · check your answers. End of paper.</p>
+</main>
+
+<div class="banner" id="banner"><div><h3>⏰ Time is up</h3><p>Pens down. Send your answers to Claude for marking.</p><button class="primary" id="silence">Stop the bell</button></div></div>
+
+<script>
+const TOTAL = 150 * 60;                       // 2 h 30 min
+const ENDS = [21, 42, 63, 84, 105, 126, 140]; // minute each question should be finished by
+const $ = (id) => document.getElementById(id);
+let left = TOTAL, endAt = null, tick = null, warned = false, ringing = null, ctx = null, wake = null;
+
+const KEY = 'classroom.mock.ml-pp01';          // a reload (common on phones) must not lose the clock
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ left, endAt, warned })); } catch (e) {} };
+const clear = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
+const fmt = (s) => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
+
+function audio() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+function strike(t0, freq, gain = 0.6, dur = 2.6) {
+  const c = audio();
+  [[1, 1], [2.0, 0.5], [2.76, 0.35], [5.4, 0.18]].forEach(([mul, g]) => {  // bell-like partials
+    const o = c.createOscillator(), v = c.createGain();
+    o.type = 'sine'; o.frequency.value = freq * mul;
+    v.gain.setValueAtTime(0.0001, t0);
+    v.gain.exponentialRampToValueAtTime(gain * g, t0 + 0.01);
+    v.gain.exponentialRampToValueAtTime(0.0001, t0 + dur / mul ** 0.3);
+    o.connect(v).connect(c.destination); o.start(t0); o.stop(t0 + dur);
+  });
+}
+function bell(times = 3) { const c = audio(); for (let i = 0; i < times; i++) { strike(c.currentTime + i * 1.1, 880); strike(c.currentTime + i * 1.1 + 0.02, 660, 0.35); } }
+function chime() { const c = audio(); strike(c.currentTime, 1046, 0.35, 1.6); strike(c.currentTime + 0.35, 1318, 0.3, 1.6); }
+
+function render() {
+  const el = $('clock'); el.textContent = fmt(left);
+  el.classList.toggle('warn', left <= 600 && left > 0);
+  document.title = `${fmt(left)} · ML mock`;
+  const used = (TOTAL - left) / 60;
+  $('prog').style.width = `${(TOTAL - left) / TOTAL * 100}%`;
+  let q = ENDS.findIndex((e) => used < e) + 1;
+  document.querySelectorAll('.q').forEach((s) => s.classList.toggle('active', endAt !== null || left < TOTAL ? +s.dataset.q === q : false));
+  if (left > 0 && left < TOTAL) $('now').innerHTML = q ? `You should be on <b>Q.${q}</b> · finish it by <b>${fmt(ENDS[q - 1] * 60).slice(0, -3)}</b> elapsed` : `<b>Checking time</b>: re-read your answers`;
+}
+function loop() {
+  left = (endAt - Date.now()) / 1000;
+  if (!warned && left <= 600) { warned = true; save(); chime(); }
+  if (left <= 0) { left = 0; finish(); }
+  render();
+}
+async function keepAwake() { try { wake = await navigator.wakeLock?.request('screen'); } catch (e) {} }
+function start() {
+  audio();                                   // unlocks sound (needs this click)
+  endAt = Date.now() + left * 1000; tick = setInterval(loop, 250);
+  $('start').disabled = true; $('pause').disabled = false; keepAwake(); save(); loop();
+}
+function pause() {
+  clearInterval(tick); tick = null; left = (endAt - Date.now()) / 1000; endAt = null;
+  $('start').disabled = false; $('start').textContent = '▶ Resume'; $('pause').disabled = true;
+  $('now').innerHTML = '<b>Paused</b>'; wake?.release?.(); save();
+}
+function finish() {
+  clear();
+  clearInterval(tick); tick = null; endAt = null;
+  $('clock').classList.add('done'); $('start').disabled = true; $('pause').disabled = true;
+  $('now').innerHTML = '<b>Time is up</b>'; $('banner').classList.add('show');
+  bell(3); ringing = setInterval(() => bell(3), 5000);   // keeps ringing until you stop it
+}
+function silence() { clearInterval(ringing); ringing = null; $('banner').classList.remove('show'); }
+function reset() {
+  if (tick && !confirm('Reset the timer?')) return;
+  clearInterval(tick); tick = null; silence(); clear(); left = TOTAL; endAt = null; warned = false;
+  $('clock').classList.remove('done'); $('start').disabled = false; $('start').textContent = '▶ Start'; $('pause').disabled = true;
+  $('now').innerHTML = 'Press <b>Start</b> when you are ready.'; render(); wake?.release?.();
+}
+$('start').onclick = start; $('pause').onclick = pause; $('reset').onclick = reset; $('silence').onclick = silence;
+$('test').onclick = () => bell(1);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tick) keepAwake(); });
+window.addEventListener('beforeunload', (e) => { if (tick) { e.preventDefault(); e.returnValue = ''; } });
+(function restore() {
+  let o = null; try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!o) return;
+  warned = !!o.warned; $('start').textContent = '▶ Resume';
+  if (!o.endAt) { left = o.left; return; }
+  endAt = o.endAt; left = (endAt - Date.now()) / 1000;
+  tick = setInterval(loop, 250); $('start').disabled = true; $('pause').disabled = false; keepAwake();
+  document.addEventListener('pointerdown', audio, { once: true });   // sound needs one tap after a reload
+  loop();
+})();
+render();
+</script>
+</body>
+</html>

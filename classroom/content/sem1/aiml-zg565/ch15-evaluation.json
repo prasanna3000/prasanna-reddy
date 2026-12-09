@@ -1,0 +1,3851 @@
+{
+  "id": "ch15",
+  "title": "Model Evaluation",
+  "subtitle": "Confusion matrix, ROC and AUC, cross-validation, comparing models, fairness and interpretability",
+  "lesson": [
+    {
+      "title": "Prerequisites: only two things",
+      "lead": "Each has its own part next (P1–P2). If you can do the quick check, skip them.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "**P1 · Reading a two-way table:** rows, columns and totals. Slides: `ML_CS 5 6.pdf`, p. 34.",
+            "**P2 · Standard deviation and standard error:** only for comparing models. Textbook: Mitchell, chapter 5."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Quick check (2 minutes)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Actual positives: 40 found, 10 missed. What share was found? → *Answer:* 40/50 = 0.8.",
+            "Accuracy 0.9 on 100 records. Standard error? → *Answer:* √(0.9 × 0.1/100) = 0.03."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P1 · Reading a two-way table",
+      "lead": "Source: `ML_CS 5 6.pdf`, p. 34 and p. 37.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every record is counted once, in the cell for its **actual** class (row) and its **predicted** class (column)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Actual \\ Predicted",
+            "Yes",
+            "No",
+            "Total"
+          ],
+          "rows": [
+            [
+              "**Yes**",
+              "50",
+              "50",
+              "100"
+            ],
+            [
+              "**No**",
+              "1",
+              "99",
+              "100"
+            ],
+            [
+              "**Total**",
+              "51",
+              "149",
+              "200"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "list",
+          "items": [
+            "100 records really are Yes (row total).",
+            "51 records were predicted Yes (column total).",
+            "The diagonal, 50 + 99 = 149, is correct."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Some questions put the predicted class in the rows. Read the labels before you divide."
+        }
+      ],
+      "check": {
+        "cards": [
+          0
+        ],
+        "quiz": [
+          0
+        ]
+      }
+    },
+    {
+      "title": "P2 · Standard deviation and standard error",
+      "lead": "Not on the slides. Source: Mitchell, chapter 5.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Standard deviation** says how spread out some numbers are.",
+            "**Standard error** says how much a result would change if you drew another test set."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "SE = √( {{p(1 − p) // n}} )",
+          "caption": "For a proportion p (accuracy or error rate) measured on n records"
+        },
+        {
+          "type": "p",
+          "text": "Example: accuracy 0.9 on 100 records gives √(0.09/100) = **0.03**. On 10,000 records it is **0.003**. More records, more trust."
+        },
+        {
+          "type": "p",
+          "text": "For a few numbers d, such as fold differences: s = √(Σ(d − d̄)²/(n − 1))."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Divide by n inside the root for a proportion, and by n − 1 for a sample standard deviation."
+        }
+      ],
+      "check": {
+        "cards": [
+          1,
+          2
+        ],
+        "quiz": [
+          1
+        ]
+      }
+    },
+    {
+      "title": "What model evaluation is (CS 15, p. 5–7)",
+      "lead": "How good is the model on new data, and is it really better than the other one?",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Watch first"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Machine Learning Fundamentals: The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o): the four counts. Start here.",
+            "[▶ Kimberly Fessel · Precision vs Recall with a Clear Example](https://www.youtube.com/watch?v=qWfzIYCvBqo): a way to remember which is which.",
+            "[▶ StatQuest · ROC and AUC, Clearly Explained!](https://www.youtube.com/watch?v=4jRBRDbJemM): how the curve is drawn.",
+            "[▶ StatQuest · Machine Learning Fundamentals: Cross Validation](https://www.youtube.com/watch?v=fSytzGwwBVw): why we rotate the test block."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Everyday version:** a student who has seen the answers can score 100 on that paper. To know what the student has learned, give a new paper."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Set",
+            "Used for",
+            "Typical share"
+          ],
+          "rows": [
+            [
+              "Training",
+              "Learning",
+              "70%"
+            ],
+            [
+              "Validation",
+              "Tuning",
+              "15%"
+            ],
+            [
+              "Test",
+              "The final check",
+              "15%"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "The shares are examples, not fixed rules (p. 5)."
+        },
+        {
+          "type": "h",
+          "text": "Three questions in this chapter"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Question",
+            "Tools"
+          ],
+          "rows": [
+            [
+              "How good is one model?",
+              "Confusion matrix, precision, recall, F1, ROC, AUC"
+            ],
+            [
+              "Is model B really better than A?",
+              "Cross-validation, confidence interval, t-test"
+            ],
+            [
+              "Is it fit to be used on people?",
+              "Fairness, accountability, transparency, interpretability"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Do not tune on the test set. Once you choose a setting because of the test score, that score is no longer honest."
+        }
+      ],
+      "check": {
+        "cards": [
+          3,
+          4
+        ],
+        "quiz": [
+          2
+        ]
+      }
+    },
+    {
+      "title": "Previous-year questions: 0 so far, 4 to 8 expected",
+      "lead": "Why a chapter with no end-sem marks is still worth a short pass.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Source",
+            "Marks",
+            "What was asked"
+          ],
+          "rows": [
+            [
+              "Five end-sem papers, 2021 to May 2026",
+              "0",
+              "Nothing from this chapter"
+            ],
+            [
+              "Sample comprehensive paper, question pattern",
+              "4–8",
+              "\"Model Evaluation and Comparison\""
+            ],
+            [
+              "Sample comprehensive paper Q8",
+              "4",
+              "Precision and recall for one class of a 3 × 3 matrix"
+            ],
+            [
+              "[Practice Paper 01 Q7](#/sem1/aiml-zg565/p-pp01/worked/7)",
+              "4",
+              "Compare two models from their confusion matrices"
+            ],
+            [
+              "Mid-sem, Dec 2025 Q4",
+              "5",
+              "Confusion matrix from scores, precision, recall, F"
+            ],
+            [
+              "Mid-sem makeup, Jan 2026 Q4",
+              "5",
+              "Confusion matrix, metrics, cost of errors"
+            ],
+            [
+              "Mid-sem makeup, 2024 Q4",
+              "5",
+              "Compare three medical models"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Where to spend your time",
+          "text": "About 45 minutes: the confusion matrix, multi-class and AUC parts, then one solved problem of each. Read the fairness and interpretability parts once for theory.",
+          "color": "blue"
+        },
+        {
+          "type": "p",
+          "text": "All the mid-sem and sample questions above are solved in this chapter."
+        }
+      ],
+      "check": {
+        "cards": [
+          5
+        ],
+        "quiz": [
+          3
+        ]
+      }
+    },
+    {
+      "title": "Syllabus map: which slides to carry",
+      "lead": "The CS 15 slides give ideas. Most formulas are in two earlier decks.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Topic",
+            "Slide file",
+            "Pages"
+          ],
+          "rows": [
+            [
+              "Evaluation, comparison, fairness, interpretability",
+              "`ML -CS15- Model Evaluation_portal.pdf`",
+              "all 23"
+            ],
+            [
+              "Confusion matrix, metrics, ROC, AUC",
+              "`ML_CS 5 6.pdf`",
+              "32–51"
+            ],
+            [
+              "MSE, MAE, RMSE, R²",
+              "`ML_CS 34_916 Aug 2026.pdf`",
+              "72–74"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Every numerical type"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "What you are asked",
+            "Where"
+          ],
+          "rows": [
+            [
+              "Two-class matrix",
+              "Accuracy, precision, recall, F1; choose a model",
+              "PP01 Q7; Sourabh P46; mid-sems"
+            ],
+            [
+              "Multi-class matrix",
+              "Precision and recall for each class",
+              "Sample paper Q8; Handbook p. 98"
+            ],
+            [
+              "ROC and AUC",
+              "Points at thresholds, then the area",
+              "Slides p. 44–48; Sourabh P47"
+            ],
+            [
+              "Confidence interval",
+              "Is the difference real?",
+              "Sourabh P48"
+            ],
+            [
+              "Paired t-test",
+              "Two models on the same folds",
+              "Sourabh P49"
+            ],
+            [
+              "Group fairness",
+              "Selection rate, 80% rule, equal opportunity",
+              "Sourabh P50"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          6
+        ],
+        "quiz": [
+          4
+        ]
+      }
+    },
+    {
+      "title": "Slide formula sheet: every formula and its page",
+      "lead": "\"CS 5–6\" and \"CS 15\" name the slide file. Write the formula first, then substitute.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "What",
+            "Formula",
+            "Slide"
+          ],
+          "rows": [
+            [
+              "Accuracy",
+              "(TP + TN)/(TP + TN + FP + FN)",
+              "*Evaluation of Classification Model* (CS 5–6, p. 36)"
+            ],
+            [
+              "Error rate",
+              "1 − accuracy",
+              "*Evaluation of Classification Model* (CS 5–6, p. 36)"
+            ],
+            [
+              "Precision",
+              "TP/(TP + FP)",
+              "*Evaluation of Classification Model* (CS 5–6, p. 36)"
+            ],
+            [
+              "Recall = sensitivity = TPR",
+              "TP/(TP + FN)",
+              "*Evaluation of Classification Model* (CS 5–6, p. 36)"
+            ],
+            [
+              "Specificity = TNR",
+              "TN/(TN + FP)",
+              "*Evaluation of Classification Model* (CS 5–6, p. 36)"
+            ],
+            [
+              "False positive rate",
+              "FP/(FP + TN) = 1 − specificity",
+              "*Evaluation of Classification Model* (CS 5–6, p. 36)"
+            ],
+            [
+              "False negative rate",
+              "FN/(FN + TP) = 1 − sensitivity",
+              "*Evaluation of Classification Model* (CS 5–6, p. 36)"
+            ],
+            [
+              "F1-score",
+              "2 × precision × recall/(precision + recall)",
+              "*Methods and Metrics for Model Evaluation* (CS 15, p. 6)"
+            ],
+            [
+              "AUC (trapezoidal rule)",
+              "Σ (FPRᵢ − FPRᵢ₊₁)(TPRᵢ + TPRᵢ₊₁)/2",
+              "*AUC calculation* (CS 5–6, p. 47)"
+            ],
+            [
+              "MSE, MAE, RMSE, R²",
+              "(1/N)Σ(y − ŷ)²; (1/N)Σ∣y − ŷ∣; √MSE; 1 − SS(residual)/SS(total)",
+              "*Evaluation of Linear Regression Model* (CS 3–4, p. 73–74)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Not printed on the slides"
+        },
+        {
+          "type": "p",
+          "text": "Copy these into your notes. Pages are from the Handbook unless stated."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Result",
+            "Formula",
+            "Source"
+          ],
+          "rows": [
+            [
+              "MAPE",
+              "(100/n) Σ∣(y − ŷ)/y∣",
+              "p. 96"
+            ],
+            [
+              "Confidence interval",
+              "e ± 1.96 √(e(1 − e)/n)",
+              "p. 96; Mitchell 5.2"
+            ],
+            [
+              "Difference of two models, separate test sets",
+              "SE = √(e₁(1 − e₁)/n₁ + e₂(1 − e₂)/n₂)",
+              "Mitchell ch. 5; Sourabh P48"
+            ],
+            [
+              "Paired t-test on k folds",
+              "t = d̄/(s/√k), with k − 1 degrees of freedom",
+              "p. 97"
+            ],
+            [
+              "Macro average",
+              "Plain mean of the class scores",
+              "p. 95"
+            ],
+            [
+              "Selection rate",
+              "(TP + FP)/group size",
+              "Sourabh P50"
+            ],
+            [
+              "Disparate impact",
+              "Smaller rate/larger rate; pass if ≥ 0.8",
+              "Sourabh P50"
+            ],
+            [
+              "Equal opportunity",
+              "Equal TPR in every group",
+              "p. 97"
+            ],
+            [
+              "AUC by pairs",
+              "Share of (positive, negative) pairs ranked correctly",
+              "p. 96; Sourabh P47"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          7
+        ],
+        "quiz": [
+          5
+        ]
+      }
+    },
+    {
+      "title": "The confusion matrix and its metrics (CS 5–6, p. 33–36)",
+      "lead": "The question most likely to be asked.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Actual \\ Predicted",
+            "Positive",
+            "Negative"
+          ],
+          "rows": [
+            [
+              "**Positive**",
+              "TP",
+              "FN (miss)"
+            ],
+            [
+              "**Negative**",
+              "FP (false alarm)",
+              "TN"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "formula",
+          "text": "Precision = {{TP // TP + FP}}     Recall = {{TP // TP + FN}}",
+          "caption": "Slide: *Evaluation of Classification Model* (CS 5–6, p. 36)"
+        },
+        {
+          "type": "formula",
+          "text": "F1 = {{2 × Precision × Recall // Precision + Recall}}",
+          "caption": "Slide: *Methods and Metrics for Model Evaluation* (CS 15, p. 6)"
+        },
+        {
+          "type": "h",
+          "text": "Example: 1,000 patients, 150 ill"
+        },
+        {
+          "type": "p",
+          "text": "The test finds 120 ill patients and wrongly flags 85 healthy ones. (Jan 2026 mid-sem makeup)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "FN = 150 − 120 = 30. TN = 850 − 85 = 765.",
+            "Accuracy = (120 + 765)/1000 = **0.885**.",
+            "Precision = 120/205 = **0.585**.",
+            "Recall = 120/150 = **0.80**.",
+            "F1 = 2(0.585)(0.80)/(1.385) = **0.676**.",
+            "Specificity = 765/850 = **0.90**."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Remember it",
+          "text": "P**re**cision looks at the **predicted** positives. Re**call** asks how many real ones were **called**.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "FP goes with precision and FN goes with recall. Swapping them is the most common slip."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Machine Learning Fundamentals: The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o): the four counts. Start here.",
+            "[▶ Kimberly Fessel · Precision vs Recall with a Clear Example](https://www.youtube.com/watch?v=qWfzIYCvBqo): a way to remember which is which."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          8,
+          9,
+          10
+        ],
+        "quiz": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "title": "When accuracy lies: skewed classes (CS 5–6, p. 35–39, 50–51)",
+      "lead": "Rare classes are usually the ones you care about.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Slide example (p. 35)"
+        },
+        {
+          "type": "p",
+          "text": "1,000 cars: 10 Low price (the positive class), 990 High."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Model",
+            "TP",
+            "FP",
+            "FN",
+            "TN",
+            "Accuracy",
+            "Recall"
+          ],
+          "rows": [
+            [
+              "1: always High",
+              "0",
+              "0",
+              "10",
+              "990",
+              "**99%**",
+              "**0**"
+            ],
+            [
+              "2",
+              "10",
+              "500",
+              "0",
+              "490",
+              "**50%**",
+              "**1**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Model 1 wins on accuracy and finds none of the cars you wanted."
+        },
+        {
+          "type": "h",
+          "text": "The same model on more negatives (p. 37, 39)"
+        },
+        {
+          "type": "p",
+          "text": "T1, T2 and T3 keep the same TPR and FPR. Only the number of negatives grows, from 100 to 10,000."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Model",
+            "TPR",
+            "FPR",
+            "Precision, 100 negatives",
+            "Precision, 10,000 negatives"
+          ],
+          "rows": [
+            [
+              "T1",
+              "0.5",
+              "0.01",
+              "0.980",
+              "0.333"
+            ],
+            [
+              "T2",
+              "0.99",
+              "0.1",
+              "0.908",
+              "0.090"
+            ],
+            [
+              "T3",
+              "0.99",
+              "0.01",
+              "0.990",
+              "0.497"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "note",
+          "label": "What this shows",
+          "text": "TPR and FPR do not change with skew. **Precision and F1 do.** With rare positives, even a small FPR creates many false alarms.",
+          "color": "blue"
+        },
+        {
+          "type": "h",
+          "text": "What to do (p. 51)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Report **recall, precision or ROC** instead of accuracy.",
+            "Create new minority samples with **SMOTE**.",
+            "Try other algorithms, such as trees or SVM."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Never recommend a model on accuracy alone when one class is rare."
+        }
+      ],
+      "check": {
+        "cards": [
+          11,
+          12
+        ],
+        "quiz": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "title": "Which mistake costs more? (CS 5–6, p. 40)",
+      "lead": "Pick the metric from the cost of the two errors.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "FP rate",
+            "FN rate",
+            "Use it for"
+          ],
+          "rows": [
+            [
+              "Model 1",
+              "41%",
+              "3%",
+              "Disease screening: a miss is dangerous"
+            ],
+            [
+              "Model 2",
+              "5%",
+              "25%",
+              "Spam filter: losing a real email is worse"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "h",
+          "text": "Put a price on it"
+        },
+        {
+          "type": "p",
+          "text": "Example (Jan 2026 mid-sem makeup): FN = 30 at $50,000 each, FP = 85 at $2,000 each."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Misses: 30 × 50,000 = 1,500,000.",
+            "False alarms: 85 × 2,000 = 170,000.",
+            "Total: **1,670,000**. Almost all of it comes from misses.",
+            "So **lower the threshold**: more patients are flagged, and fewer are missed."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Model answer lines"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"A false negative is far more costly here, so I choose the model with the higher recall.\"",
+            "\"I accept lower precision, because a false alarm only means one more test.\""
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "State which class is positive and which error is costly. Without that, \"better\" has no meaning."
+        }
+      ],
+      "check": {
+        "cards": [
+          13,
+          14
+        ],
+        "quiz": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "title": "More than two classes (Handbook p. 98–99)",
+      "lead": "Take one class as positive and all the others as negative. Not worked on the slides.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Actual \\ Predicted",
+            "A",
+            "B",
+            "C",
+            "Total"
+          ],
+          "rows": [
+            [
+              "**A**",
+              "40",
+              "5",
+              "5",
+              "50"
+            ],
+            [
+              "**B**",
+              "8",
+              "30",
+              "12",
+              "50"
+            ],
+            [
+              "**C**",
+              "3",
+              "7",
+              "35",
+              "45"
+            ],
+            [
+              "**Total**",
+              "51",
+              "42",
+              "52",
+              "145"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Accuracy: diagonal/total = 105/145 = **0.724**.",
+            "For class B: TP = 30. Rest of the **column** is FP = 5 + 7 = 12. Rest of the **row** is FN = 8 + 12 = 20.",
+            "Precision = 30/42 = 0.714. Recall = 30/50 = 0.600. F1 = 0.652."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Class",
+            "TP",
+            "FP",
+            "FN",
+            "Precision",
+            "Recall",
+            "F1"
+          ],
+          "rows": [
+            [
+              "A",
+              "40",
+              "11",
+              "10",
+              "0.784",
+              "0.800",
+              "0.792"
+            ],
+            [
+              "B",
+              "30",
+              "12",
+              "20",
+              "0.714",
+              "0.600",
+              "0.652"
+            ],
+            [
+              "C",
+              "35",
+              "17",
+              "10",
+              "0.673",
+              "0.778",
+              "0.722"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "**Macro F1** = (0.792 + 0.652 + 0.722)/3 = **0.722**."
+        },
+        {
+          "type": "note",
+          "label": "The comment that earns marks",
+          "text": "Class B is weakest. 12 of its 50 records were called C, the largest error in the table. That also lowers the precision of C.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "If the question puts the **predicted** class in the rows, FP is the rest of the row and FN is the rest of the column."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Machine Learning Fundamentals: Sensitivity and Specificity](https://www.youtube.com/watch?v=vP06aMoz4v8): the same counts as rates, including three classes."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          15,
+          16
+        ],
+        "quiz": [
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "title": "ROC curve: every threshold at once (CS 5–6, p. 41–45, 48)",
+      "lead": "A classifier gives scores. The threshold turns scores into decisions.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "TPR = {{TP // TP + FN}}     FPR = {{FP // FP + TN}}",
+          "caption": "Slide: *How to Construct an ROC curve* (p. 44)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Sort the records by score, highest first.",
+            "Lower the threshold one score at a time. Everything at or above it is predicted positive.",
+            "A positive record moves the point **up** by 1/(number of positives).",
+            "A negative record moves the point **right** by 1/(number of negatives)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Slide example (p. 48): 5 positives, 5 negatives"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Score",
+            "Class",
+            "TP",
+            "FP",
+            "TPR",
+            "FPR"
+          ],
+          "rows": [
+            [
+              "0.9",
+              "P",
+              "1",
+              "0",
+              "0.2",
+              "0"
+            ],
+            [
+              "0.8",
+              "P",
+              "2",
+              "0",
+              "0.4",
+              "0"
+            ],
+            [
+              "0.7",
+              "N",
+              "2",
+              "1",
+              "0.4",
+              "0.2"
+            ],
+            [
+              "0.6",
+              "P",
+              "3",
+              "1",
+              "0.6",
+              "0.2"
+            ],
+            [
+              "0.55",
+              "P",
+              "4",
+              "1",
+              "0.8",
+              "0.2"
+            ],
+            [
+              "0.54",
+              "N",
+              "4",
+              "2",
+              "0.8",
+              "0.4"
+            ],
+            [
+              "0.53",
+              "N",
+              "4",
+              "3",
+              "0.8",
+              "0.6"
+            ],
+            [
+              "0.51",
+              "N",
+              "4",
+              "4",
+              "0.8",
+              "0.8"
+            ],
+            [
+              "0.5",
+              "P",
+              "5",
+              "4",
+              "1",
+              "0.8"
+            ],
+            [
+              "0.4",
+              "N",
+              "5",
+              "5",
+              "1",
+              "1"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "ROC curve for the ten records",
+            "height": 280,
+            "xlim": [
+              0,
+              1
+            ],
+            "ylim": [
+              0,
+              1.1
+            ],
+            "xlabel": "FPR",
+            "ylabel": "TPR",
+            "caption": "Up for each positive, right for each negative. The orange diagonal is random guessing.",
+            "series": [
+              {
+                "kind": "line",
+                "color": "orange",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "label": "Random"
+              },
+              {
+                "kind": "line",
+                "color": "blue",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.0,
+                    0.2
+                  ],
+                  [
+                    0.0,
+                    0.4
+                  ],
+                  [
+                    0.2,
+                    0.4
+                  ],
+                  [
+                    0.2,
+                    0.6
+                  ],
+                  [
+                    0.2,
+                    0.8
+                  ],
+                  [
+                    0.4,
+                    0.8
+                  ],
+                  [
+                    0.6,
+                    0.8
+                  ],
+                  [
+                    0.8,
+                    0.8
+                  ],
+                  [
+                    0.8,
+                    1.0
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ]
+                ],
+                "label": "Classifier"
+              },
+              {
+                "kind": "dots",
+                "color": "blue",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.0,
+                    0.2
+                  ],
+                  [
+                    0.0,
+                    0.4
+                  ],
+                  [
+                    0.2,
+                    0.4
+                  ],
+                  [
+                    0.2,
+                    0.6
+                  ],
+                  [
+                    0.2,
+                    0.8
+                  ],
+                  [
+                    0.4,
+                    0.8
+                  ],
+                  [
+                    0.6,
+                    0.8
+                  ],
+                  [
+                    0.8,
+                    0.8
+                  ],
+                  [
+                    0.8,
+                    1.0
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Slide p. 41 lists its points as (TPR, FPR). On the plot, FPR is on the x-axis, so write (FPR, TPR) and label your axes."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · ROC and AUC, Clearly Explained!](https://www.youtube.com/watch?v=4jRBRDbJemM): how the curve is drawn.",
+            "[▶ Mahesh Huddar · Construct the ROC curve and Compute the AUC](https://www.youtube.com/watch?v=O70WsiB3vSY): an ROC table by hand."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          17,
+          18
+        ],
+        "quiz": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "title": "AUC: one number for the curve (CS 5–6, p. 42, 46–47)",
+      "lead": "Larger is better. Two methods that check each other.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "AUC = Σ (width in FPR) × (average TPR)",
+          "caption": "Slide: *AUC calculation*, trapezoidal rule (p. 47)"
+        },
+        {
+          "type": "h",
+          "text": "Method 1: strips, for the p. 48 example"
+        },
+        {
+          "type": "table",
+          "head": [
+            "FPR from",
+            "to",
+            "TPR",
+            "Area"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.2",
+              "0.4",
+              "0.08"
+            ],
+            [
+              "0.2",
+              "0.4",
+              "0.8",
+              "0.16"
+            ],
+            [
+              "0.4",
+              "0.6",
+              "0.8",
+              "0.16"
+            ],
+            [
+              "0.6",
+              "0.8",
+              "0.8",
+              "0.16"
+            ],
+            [
+              "0.8",
+              "1",
+              "1",
+              "0.20"
+            ],
+            [
+              "",
+              "",
+              "**Total**",
+              "**0.76**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "h",
+          "text": "Method 2: count pairs"
+        },
+        {
+          "type": "p",
+          "text": "For each positive, count the negatives with a lower score: 0.90 → 5, 0.80 → 5, 0.60 → 4, 0.55 → 4, 0.50 → 1. Total 19 of 5 × 5 = 25 pairs. 19/25 = **0.76** ✓."
+        },
+        {
+          "type": "h",
+          "text": "Comparing two models (p. 46)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The larger AUC is better **on average**.",
+            "If the curves cross, look at the part you will use. On the slide, M1 is better at small FPR and M2 at large FPR."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Tied scores",
+          "text": "The example on p. 44 has three records with score 0.85. The slide counts them one at a time and gets 0.60. Taking them together as one threshold gives 0.56, because a tied pair counts as half. Say which way you did it.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Vertical moves have no width, so they add no area."
+        }
+      ],
+      "check": {
+        "cards": [
+          19,
+          20
+        ],
+        "quiz": [
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "title": "Metrics when the target is a number (CS 15, p. 6)",
+      "lead": "The slide names MSE, MAPE and MAD.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Actual y",
+            "Predicted ŷ",
+            "Error",
+            "Squared",
+            "∣Error∣",
+            "∣Error∣/y"
+          ],
+          "rows": [
+            [
+              "100",
+              "110",
+              "−10",
+              "100",
+              "10",
+              "10%"
+            ],
+            [
+              "200",
+              "180",
+              "20",
+              "400",
+              "20",
+              "10%"
+            ],
+            [
+              "400",
+              "400",
+              "0",
+              "0",
+              "0",
+              "0%"
+            ],
+            [
+              "",
+              "**Average**",
+              "",
+              "**166.7**",
+              "**10**",
+              "**6.67%**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "table",
+          "head": [
+            "Metric",
+            "Value here",
+            "Good to know"
+          ],
+          "rows": [
+            [
+              "MSE",
+              "166.7",
+              "Punishes big misses most"
+            ],
+            [
+              "RMSE",
+              "√166.7 = 12.9",
+              "Same unit as y"
+            ],
+            [
+              "MAD (same as MAE here)",
+              "10",
+              "Less affected by outliers"
+            ],
+            [
+              "MAPE",
+              "6.67%",
+              "No unit; fails if y is near 0"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "R² and more practice: [How good is the line?](#/sem1/aiml-zg565/ch03/lesson/15) in the regression chapter."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Accuracy, precision and recall are for classes. Do not use them for a regression model."
+        }
+      ],
+      "check": {
+        "cards": [
+          21
+        ],
+        "quiz": [
+          19
+        ]
+      }
+    },
+    {
+      "title": "Holdout, cross-validation and bootstrap (CS 15, p. 6)",
+      "lead": "Ways to get an honest score from limited data. The slide names them; details are from Handbook p. 96.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Method",
+            "How",
+            "When"
+          ],
+          "rows": [
+            [
+              "**Holdout**",
+              "One split into training and test",
+              "Plenty of data"
+            ],
+            [
+              "**k-fold**",
+              "k parts, each is the test part once",
+              "The usual choice, k = 5 or 10"
+            ],
+            [
+              "**Stratified k-fold**",
+              "Same class mix in every fold",
+              "Rare classes"
+            ],
+            [
+              "**Leave-one-out**",
+              "k = n",
+              "Very small data; slow"
+            ],
+            [
+              "**Bootstrap**",
+              "Draw n records with replacement",
+              "Small data"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "5-fold in a picture"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Round",
+            "Part 1",
+            "Part 2",
+            "Part 3",
+            "Part 4",
+            "Part 5"
+          ],
+          "rows": [
+            [
+              "1",
+              "**Test**",
+              "Train",
+              "Train",
+              "Train",
+              "Train"
+            ],
+            [
+              "2",
+              "Train",
+              "**Test**",
+              "Train",
+              "Train",
+              "Train"
+            ],
+            [
+              "3",
+              "Train",
+              "Train",
+              "**Test**",
+              "Train",
+              "Train"
+            ],
+            [
+              "4",
+              "Train",
+              "Train",
+              "Train",
+              "**Test**",
+              "Train"
+            ],
+            [
+              "5",
+              "Train",
+              "Train",
+              "Train",
+              "Train",
+              "**Test**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Final score = average of the five test scores. The spread of the five shows how stable the model is."
+        },
+        {
+          "type": "note",
+          "label": "Why about 37% are left out of a bootstrap",
+          "text": "The chance that a record is never drawn is (1 − 1/n)ⁿ, which is close to 0.368 for large n.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "If you tune hyperparameters on the same folds you report, the score is too optimistic. Keep a separate test set."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Machine Learning Fundamentals: Cross Validation](https://www.youtube.com/watch?v=fSytzGwwBVw): why we rotate the test block."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          22,
+          23,
+          24
+        ],
+        "quiz": [
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "title": "How sure are you? A confidence interval (CS 15, p. 7)",
+      "lead": "Step 1 on the slide. The formula is from Mitchell 5.2 and Handbook p. 96.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "p ± 1.96 √( {{p(1 − p) // n}} )",
+          "caption": "95% interval. p = accuracy or error rate on n test records."
+        },
+        {
+          "type": "h",
+          "text": "Example (Handbook p. 94)"
+        },
+        {
+          "type": "p",
+          "text": "The three-class model scored 105/145 = 0.724."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "SE = √(0.724 × 0.276/145) = 0.0371.",
+            "1.96 × 0.0371 = **0.073**.",
+            "Interval: **0.651 to 0.797**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A rival scores 0.76 on a test of this size. That is inside the interval, so this alone does not show that it is better."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Say \"95% confident that the true accuracy is in this range\". Do not say the model is right 95% of the time."
+        }
+      ],
+      "check": {
+        "cards": [
+          25
+        ],
+        "quiz": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "title": "Is model B really better than A? (CS 15, p. 7)",
+      "lead": "Step 2 on the slide: test whether the observed difference is significant.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Case 1: separate test sets"
+        },
+        {
+          "type": "p",
+          "text": "A: error 0.20 on 400 records. B: error 0.16 on 600 records. (Sourabh P48)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "d = 0.20 − 0.16 = **0.04**.",
+            "SE = √(0.2 × 0.8/400 + 0.16 × 0.84/600) = **0.025**.",
+            "0.04 ± 1.96 × 0.025 = **[−0.009, 0.089]**.",
+            "It contains 0, so the difference is **not significant**."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Case 2: the same folds"
+        },
+        {
+          "type": "p",
+          "text": "Five differences in accuracy, B − A: 0.03, 0.04, −0.01, 0.04, −0.01. (Sourabh P49)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Mean d̄ = **0.018**.",
+            "s = √(0.00268/4) = **0.0259**.",
+            "t = 0.018/(0.0259/√5) = **1.555**.",
+            "The table value for 4 degrees of freedom is 2.776. 1.555 is smaller, so it is **not significant**."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Which test?",
+          "text": "Separate test sets: case 1. Same folds: case 2, because pairing removes the effect of an easy or hard fold. One shared test set: McNemar's test, which uses only the records where exactly one model is right (Handbook p. 97).",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "\"Not significant\" does not mean the models are equal. It means this data cannot show a difference."
+        }
+      ],
+      "check": {
+        "cards": [
+          26,
+          27
+        ],
+        "quiz": [
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "title": "Bias and fairness (CS 15, p. 8–15)",
+      "lead": "A model learns the patterns in its data, including unfair ones.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Requirement (p. 8)",
+            "The question it asks"
+          ],
+          "rows": [
+            [
+              "**Fairness**",
+              "Is any gender or ethnic group treated worse?"
+            ],
+            [
+              "**Accountability**",
+              "Who is responsible when the model fails?"
+            ],
+            [
+              "**Transparency**",
+              "Can we show how it decides, and follow regulations?"
+            ],
+            [
+              "**Privacy**",
+              "Is user data protected?"
+            ],
+            [
+              "**Security**",
+              "Can we defend against data poisoning?"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Real cases on the slides"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Hiring tool (p. 10):** it marked down résumés that contained the word \"women's\".",
+            "**COMPAS (p. 11):** predicts whether a defendant will commit another crime. Accuracy was similar for Black and white defendants, but the false positive rate was clearly higher for Black defendants.",
+            "**Historical data (p. 12):** word patterns link women with nurse and librarian, and not with carpenter or mechanic. This is called **negative legacy**."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Why not just delete the sensitive column? (p. 14–15)"
+        },
+        {
+          "type": "p",
+          "text": "This is **fairness through unawareness**. It fails because other columns can stand in for the deleted one. On the slide, \"often goes to Mexican markets\" reveals ethnicity, so the model can still discriminate."
+        },
+        {
+          "type": "h",
+          "text": "Model answer lines"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Equal overall accuracy can hide unequal error rates, so I compare FPR and TPR for each group.\"",
+            "\"Removing the attribute is not enough, because proxy features remain.\""
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "\"The computer is neutral\" is not an argument. ML models learn and can amplify bias in the data (p. 13)."
+        }
+      ],
+      "check": {
+        "cards": [
+          28,
+          29,
+          30
+        ],
+        "quiz": [
+          26
+        ]
+      }
+    },
+    {
+      "title": "Measuring fairness with numbers (Handbook p. 97)",
+      "lead": "Make one confusion matrix per group, then compare. These formulas are not on the slides.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Idea",
+            "What must be equal"
+          ],
+          "rows": [
+            [
+              "**Demographic parity**",
+              "Selection rate, (TP + FP)/group size"
+            ],
+            [
+              "**Equal opportunity**",
+              "TPR"
+            ],
+            [
+              "**Equalized odds**",
+              "TPR and FPR"
+            ],
+            [
+              "**Predictive parity**",
+              "Precision"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Example: credit approvals (Sourabh P50)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Group",
+            "TP",
+            "FP",
+            "FN",
+            "TN"
+          ],
+          "rows": [
+            [
+              "Age < 40",
+              "10",
+              "30",
+              "35",
+              "45"
+            ],
+            [
+              "Age ≥ 40",
+              "55",
+              "60",
+              "45",
+              "85"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Selection rates: 40/120 = **0.333** and 115/245 = **0.469**.",
+            "Ratio: 0.333/0.469 = **0.71**. Below 0.8, so it **fails the 80% rule**.",
+            "TPR: 10/45 = **0.222** and 55/100 = **0.55**. Good younger applicants are approved far less often."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "You cannot have everything",
+          "text": "If the groups have different base rates, equalized odds and predictive parity cannot both hold, except in trivial cases. Choosing a definition is a policy decision (Handbook p. 97).",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "The selection rate counts everyone approved, TP + FP. It is not the same as TPR."
+        }
+      ],
+      "check": {
+        "cards": [
+          31,
+          32
+        ],
+        "quiz": [
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "title": "Interpretability (CS 15, p. 16–22)",
+      "lead": "Can you say why the model decided this?",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Who (p. 16)",
+            "Why they need it"
+          ],
+          "rows": [
+            [
+              "End users",
+              "Trust, and understanding the consequences"
+            ],
+            [
+              "Regulators",
+              "Compliance, audits, accountability"
+            ],
+            [
+              "Model designers",
+              "Finding out what is wrong"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How to read each model (p. 17–20)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Model",
+            "The explanation"
+          ],
+          "rows": [
+            [
+              "Decision tree",
+              "The path from root to leaf"
+            ],
+            [
+              "Linear regression",
+              "Each coefficient: change in y for one unit of x"
+            ],
+            [
+              "kNN",
+              "Show the k nearest examples"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The trade-off (p. 21–22)"
+        },
+        {
+          "type": "p",
+          "text": "From most accurate and least interpretable to the opposite, as drawn on p. 22:"
+        },
+        {
+          "type": "p",
+          "text": "Deep learning → ensembles → SVM → Bayesian models → generalised additive models → kNN → decision trees → linear and logistic regression → rules."
+        },
+        {
+          "type": "p",
+          "text": "Two ways forward (p. 22): design models that are interpretable from the start, or explain a complex model afterwards (**post-hoc**). LIME and SHAP are post-hoc methods (Handbook p. 97)."
+        },
+        {
+          "type": "note",
+          "label": "Already asked in this form",
+          "text": "[Mar 2026 regular Q1](#/sem1/aiml-zg565/p-es-reg-2026/worked/1) asks for Lasso or an ensemble when a regulator must audit the model.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "The chart shows a tendency, not a law. On some data a simple model is just as accurate, so try it first."
+        }
+      ],
+      "check": {
+        "cards": [
+          33,
+          34,
+          35
+        ],
+        "quiz": [
+          29
+        ]
+      }
+    },
+    {
+      "title": "Exam playbook for model evaluation",
+      "lead": "What to write, in order, for each kind of question.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Question says…",
+            "Write this"
+          ],
+          "rows": [
+            [
+              "\"Compare two models\"",
+              "Both matrices → precision, recall, F1 → decide by cost"
+            ],
+            [
+              "\"Comment on the classifier\"",
+              "Metrics for the named class → is the data skewed? → one sentence on what goes wrong"
+            ],
+            [
+              "\"With respect to class B\"",
+              "TP on the diagonal → rest of column and row → check which side is actual"
+            ],
+            [
+              "\"Threshold t\"",
+              "Predict positive at or above t → matrix → metrics"
+            ],
+            [
+              "\"ROC / AUC\"",
+              "Sort → TPR and FPR table → strips → check by pairs"
+            ],
+            [
+              "\"Is the difference significant?\"",
+              "Same folds: paired t. Separate sets: interval for d"
+            ],
+            [
+              "\"Is the model fair?\"",
+              "One matrix per group → selection rate, TPR → 80% rule"
+            ],
+            [
+              "\"Which model for a regulator?\"",
+              "Interpretable model → link to two facts in the question"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Check that TP + FP + FN + TN equals the total.",
+            "Keep 4 decimals for precision and recall before F1.",
+            "If the question says \"greater than t\", a score equal to t is negative."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Also study",
+          "text": "- **Practise next:** [Practice Paper 01 Q7](#/sem1/aiml-zg565/p-pp01/worked/7).\n- **Sourabh sir:** Handbook p. 93–101.",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          36
+        ],
+        "quiz": [
+          30
+        ]
+      }
+    }
+  ],
+  "worked": [
+    {
+      "title": "Confusion matrix · Mid-sem makeup, Jan 2026 Q4: medical test with costs (5 marks)",
+      "phase": "post",
+      "tags": [
+        "Mid-sem",
+        "Cost of errors"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "1,000 patients, 150 with the disease. The system correctly identifies 120 diseased patients and wrongly flags 85 healthy ones. (a) Confusion matrix. [1] (b) Accuracy, precision, recall, F1. [2] (c) A false negative costs $50,000 and a false positive $2,000. Find the total cost. What threshold change do you recommend? [2]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Evaluation of Classification Model* (CS 5–6, p. 36); *Methods and Metrics for Model Evaluation* (CS 15, p. 6); *Which Model should you use?* (CS 5–6, p. 40)."
+        },
+        {
+          "label": "(a) Matrix",
+          "text": "| Actual | Pred. + | Pred. − |\n|---|---|---|\n| Ill (+) | 120 (TP) | 30 (FN) |\n| Healthy (−) | 85 (FP) | 765 (TN) |"
+        },
+        {
+          "label": "(b) Metrics",
+          "text": "Accuracy 885/1000 = **0.885**. Precision 120/205 = **0.5854**. Recall 120/150 = **0.8**. F1 = 2(0.5854)(0.8)/1.3854 = **0.6761**."
+        },
+        {
+          "label": "(c) Cost",
+          "text": "30 × 50,000 + 85 × 2,000 = 1,500,000 + 170,000 = **$1,670,000**."
+        },
+        {
+          "label": "(c) Advice",
+          "text": "A miss costs 25 times a false alarm, so **lower the threshold**. Recall rises, at the price of more false alarms."
+        }
+      ],
+      "answer": "Accuracy 0.885, precision 0.585, recall 0.8, F1 0.676; cost $1,670,000; lower the threshold."
+    },
+    {
+      "title": "Confusion matrix · Mid-sem makeup 2024 Q4: three models for a rare disease (5 marks)",
+      "phase": "post",
+      "tags": [
+        "Mid-sem",
+        "Model choice"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "10,000 test samples, 2% have the disease."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Model",
+            "TP",
+            "FP",
+            "FN",
+            "TN"
+          ],
+          "rows": [
+            [
+              "A",
+              "180",
+              "200",
+              "20",
+              "9600"
+            ],
+            [
+              "B",
+              "150",
+              "50",
+              "50",
+              "9750"
+            ],
+            [
+              "C",
+              "190",
+              "500",
+              "10",
+              "9300"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Precision, recall, F1 and specificity of each. [3] (b) Which would you choose, considering the cost of false negatives and false positives? [2]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Evaluation of Classification Model* (CS 5–6, p. 36); *Methods and Metrics for Model Evaluation* (CS 15, p. 6); p. 40."
+        },
+        {
+          "label": "(a) Model A",
+          "text": "Precision 180/380, recall 180/200, specificity 9600/9800."
+        },
+        {
+          "label": "(a) Model B",
+          "text": "Precision 150/200, recall 150/200, specificity 9750/9800."
+        },
+        {
+          "label": "(a) Model C",
+          "text": "Precision 190/690, recall 190/200, specificity 9300/9800."
+        },
+        {
+          "label": "(a) Results",
+          "text": "|  | Prec. | Recall | F1 | Spec. |\n|---|---|---|---|---|\n| A | 0.4737 | 0.9 | 0.6207 | 0.9796 |\n| B | 0.75 | 0.75 | 0.75 | 0.9949 |\n| C | 0.2754 | 0.95 | 0.427 | 0.949 |"
+        },
+        {
+          "label": "(b) Balanced view",
+          "text": "**Model B** has the best F1 (0.75) and only 50 false alarms. It is the choice when both errors matter."
+        },
+        {
+          "label": "(b) If a miss is far worse",
+          "text": "B misses 50 patients, A misses 20 and C misses 10. From B to A: 30 fewer misses for 150 more false alarms, so A is cheaper overall when one miss costs more than 5 false alarms."
+        },
+        {
+          "label": "(b) How to write it",
+          "text": "State your cost assumption in one line, then name the model."
+        }
+      ],
+      "answer": "F1: A 0.6207, B 0.75, C 0.427. Model B for the best balance; state the cost assumption."
+    },
+    {
+      "title": "Confusion matrix · Mid-sem 2023 Q4: comment on a fraud classifier (4 marks)",
+      "phase": "post",
+      "tags": [
+        "Mid-sem",
+        "Both classes"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A model is tested on 200 transactions."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Actual \\ Predicted",
+            "Fraud",
+            "Not fraud"
+          ],
+          "rows": [
+            [
+              "**Fraud**",
+              "60",
+              "0"
+            ],
+            [
+              "**Not fraud**",
+              "120",
+              "20"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "List your observations on the classifier, with justification. [4]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Evaluation of Classification Model* (CS 5–6, p. 36); *Methods and Metrics for Model Evaluation* (CS 15, p. 6)."
+        },
+        {
+          "label": "Fraud as positive",
+          "text": "TP 60, FN 0, FP 120, TN 20. Precision 60/180 = **0.3333**. Recall 60/60 = **1**."
+        },
+        {
+          "label": "Not fraud as positive",
+          "text": "TP 20, FN 120, FP 0. Precision 20/20 = **1**. Recall 20/140 = **0.1429**."
+        },
+        {
+          "label": "Accuracy",
+          "text": "80/200 = **0.40**."
+        },
+        {
+          "label": "Observations",
+          "text": "1. It catches every fraud. 2. Two of every three alerts are false. 3. 120 of 140 honest customers are flagged. 4. It calls almost everything fraud, so raise the threshold."
+        }
+      ],
+      "answer": "Fraud: precision 0.333, recall 1. Not fraud: precision 1, recall 0.143. It over-predicts fraud."
+    },
+    {
+      "title": "Confusion matrix · Sample comprehensive paper Q8: three classes, class B (4 marks)",
+      "phase": "post",
+      "tags": [
+        "Sample paper",
+        "Multi-class"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Here the **rows are the predicted class** and the columns are the actual class."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Predicted \\ Actual",
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              "**A**",
+              "23",
+              "34",
+              "22"
+            ],
+            [
+              "**B**",
+              "17",
+              "16",
+              "8"
+            ],
+            [
+              "**C**",
+              "20",
+              "10",
+              "10"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Comment on the performance by calculating precision and recall with respect to class B. [4]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Evaluation of Classification Model* (CS 5–6, p. 36); *Methods and Metrics for Model Evaluation* (CS 15, p. 6)."
+        },
+        {
+          "label": "Counts for B",
+          "text": "TP = 16. Predicted B but not B: rest of the B **row**, FP = 17 + 8 = 25. Really B but missed: rest of the B **column**, FN = 34 + 10 = 44. TN = 23 + 22 + 20 + 10 = 75."
+        },
+        {
+          "label": "Precision",
+          "text": "16/41 = **0.3902**."
+        },
+        {
+          "label": "Recall",
+          "text": "16/60 = **0.2667**."
+        },
+        {
+          "label": "Comment",
+          "text": "The model finds only about 27% of class B, and 34 of the 60 are called A. When it says B, it is right 39% of the time. Overall accuracy is 49/160 = 0.306. The performance on B is **poor**."
+        }
+      ],
+      "answer": "Precision 0.390, recall 0.267: poor on class B, mostly confused with A."
+    },
+    {
+      "title": "Confusion matrix · Mid-sem (EC-2) Q3(b), from the Handbook: all three classes (5 marks)",
+      "phase": "post",
+      "tags": [
+        "Mid-sem",
+        "Multi-class",
+        "Macro average"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Actual \\ Predicted",
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              "**A**",
+              "40",
+              "5",
+              "5"
+            ],
+            [
+              "**B**",
+              "8",
+              "30",
+              "12"
+            ],
+            [
+              "**C**",
+              "3",
+              "7",
+              "35"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Find the accuracy, and the precision, recall and F1 of each class. [5]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Evaluation of Classification Model* (CS 5–6, p. 36); *Methods and Metrics for Model Evaluation* (CS 15, p. 6)."
+        },
+        {
+          "label": "Accuracy",
+          "text": "(40 + 30 + 35)/145 = **0.7241**."
+        },
+        {
+          "label": "Counts",
+          "text": "FP = rest of the column. FN = rest of the row.\n\n| Class | TP | FP | FN |\n|---|---|---|---|\n| A | 40 | 11 | 10 |\n| B | 30 | 12 | 20 |\n| C | 35 | 17 | 10 |"
+        },
+        {
+          "label": "Metrics",
+          "text": "| Class | Precision | Recall | F1 |\n|---|---|---|---|\n| A | 0.7843 | 0.8 | 0.7921 |\n| B | 0.7143 | 0.6 | 0.6522 |\n| C | 0.6731 | 0.7778 | 0.7216 |"
+        },
+        {
+          "label": "Macro F1",
+          "text": "(0.7921 + 0.6522 + 0.7216)/3 = **0.722**."
+        },
+        {
+          "label": "Comment",
+          "text": "B is the weakest class. Its main error is B called C (12 of 50)."
+        }
+      ],
+      "answer": "Accuracy 0.7241; F1: A 0.7921, B 0.6522, C 0.7216."
+    },
+    {
+      "title": "Confusion matrix · Sourabh P46: choose a model under a precision rule",
+      "phase": "post",
+      "tags": [
+        "Sourabh sir",
+        "Confusion matrix"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "AquaPure Water detects a rare disease from scans. The test set has 500 disease cases and 3600 negatives."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Model",
+            "TP",
+            "FP",
+            "FN",
+            "TN"
+          ],
+          "rows": [
+            [
+              "M1",
+              "330",
+              "140",
+              "170",
+              "3460"
+            ],
+            [
+              "M2",
+              "350",
+              "300",
+              "150",
+              "3300"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Accuracy, precision, recall and F1 for both. (b) Which has the higher F1? (c) The rule requires precision ≥ 0.55. Which model satisfies it, and how many false alarms does it have?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "Two detectors for a rare disease. Compute the usual four numbers from the counts and choose the one that follows the rule."
+        },
+        {
+          "label": "Slide formulas",
+          "text": "**Accuracy** · CS 5–6 slides, *Evaluation of Classification Model*, p. 36$$Accuracy=\\frac{TP+TN}{TP+FN+FP+TN}$$**Precision and recall** · CS 5–6 slides, *Evaluation of Classification Model*, p. 36$$Precision=\\frac{TP}{TP+FP},\\qquad Recall=\\frac{TP}{TP+FN}$$**F1-score** · CS 15 slides, *Methods and Metrics for Model Evaluation*, p. 6$$F1=\\frac{2\\times Precision\\times Recall}{Precision+Recall}$$Positive = has the disease. A false alarm is an FP: a healthy person who is flagged. Check the rows: TP + FN = 500 and FP + TN = 3600 for both models ✓"
+        },
+        {
+          "label": "(a) Four measures for M1",
+          "text": "$$\\begin{gathered}Accuracy=\\frac{TP+TN}{\\text{all}}\\\\ Precision=\\frac{TP}{TP+FP},\\quad Recall=\\frac{TP}{TP+FN}\\\\ F1=\\frac{2\\times Precision\\times Recall}{Precision+Recall}\\end{gathered}$$Accuracy = (330 + 3460)/4100 = 3790/4100 = **0.9244**.\nPrecision = 330/(330 + 140) = 330/470 = **0.7021**.\nRecall = 330/(330 + 170) = 330/500 = **0.66**.\nF1 = 2 × 0.7021 × 0.66/(0.7021 + 0.66) = **0.6804**."
+        },
+        {
+          "label": "(a) Four measures for M2",
+          "text": "$$\\begin{gathered}Accuracy=\\frac{TP+TN}{\\text{all}}\\\\ Precision=\\frac{TP}{TP+FP},\\quad Recall=\\frac{TP}{TP+FN}\\\\ F1=\\frac{2\\times Precision\\times Recall}{Precision+Recall}\\end{gathered}$$Accuracy = (350 + 3300)/4100 = 3650/4100 = **0.8902**.\nPrecision = 350/(350 + 300) = 350/650 = **0.5385**.\nRecall = 350/(350 + 150) = 350/500 = **0.7**.\nF1 = 2 × 0.5385 × 0.7/(0.5385 + 0.7) = **0.6087**."
+        },
+        {
+          "label": "(b) Higher F1",
+          "text": "**M1**: 0.6804 against 0.6087."
+        },
+        {
+          "label": "(c) Rule: precision ≥ 0.55",
+          "text": "M1: 0.7021 ≥ 0.55 ✓. M2: 0.5385 < 0.55 ✗. Only **M1** satisfies it, with **140** false alarms."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "- Swapping the bottoms: precision uses TP + FP, recall uses TP + FN.\n- Taking the plain average of precision and recall for F1.\n- Giving FN (170) as the false alarms."
+        }
+      ],
+      "answer": "M1: 0.9244, 0.7021, 0.66, F1 0.6804. M2: 0.8902, 0.5385, 0.7, F1 0.6087. M1 has the higher F1 and meets the rule (140 FP)."
+    },
+    {
+      "title": "ROC and AUC · Slides: ten records, curve and area (CS 5–6, p. 48)",
+      "phase": "post",
+      "tags": [
+        "Slides",
+        "ROC",
+        "AUC"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Record",
+            "Score",
+            "Class"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.9",
+              "+"
+            ],
+            [
+              "2",
+              "0.8",
+              "+"
+            ],
+            [
+              "3",
+              "0.7",
+              "−"
+            ],
+            [
+              "4",
+              "0.6",
+              "+"
+            ],
+            [
+              "5",
+              "0.55",
+              "+"
+            ],
+            [
+              "6",
+              "0.54",
+              "−"
+            ],
+            [
+              "7",
+              "0.53",
+              "−"
+            ],
+            [
+              "8",
+              "0.51",
+              "−"
+            ],
+            [
+              "9",
+              "0.5",
+              "+"
+            ],
+            [
+              "10",
+              "0.4",
+              "−"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Find the ROC points and the AUC."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *How to Construct an ROC curve* (CS 5–6, p. 44); *AUC calculation* (CS 5–6, p. 47)."
+        },
+        {
+          "label": "Points",
+          "text": "5 positives and 5 negatives.\n\n| Threshold ≥ | TP | FP | TPR | FPR |\n|---|---|---|---|---|\n| 0.9 | 1 | 0 | 0.2 | 0 |\n| 0.8 | 2 | 0 | 0.4 | 0 |\n| 0.7 | 2 | 1 | 0.4 | 0.2 |\n| 0.6 | 3 | 1 | 0.6 | 0.2 |\n| 0.55 | 4 | 1 | 0.8 | 0.2 |\n| 0.54 | 4 | 2 | 0.8 | 0.4 |\n| 0.53 | 4 | 3 | 0.8 | 0.6 |\n| 0.51 | 4 | 4 | 0.8 | 0.8 |\n| 0.5 | 5 | 4 | 1 | 0.8 |\n| 0.4 | 5 | 5 | 1 | 1 |"
+        },
+        {
+          "label": "Area",
+          "text": "Strips of width 0.2 with TPR 0.4, 0.8, 0.8, 0.8, 1: 0.2 × 3.8 = **0.76**."
+        },
+        {
+          "label": "Check by pairs",
+          "text": "Negatives below each positive: 5 + 5 + 4 + 4 + 1 = 19. 19/25 = **0.76** ✓."
+        },
+        {
+          "label": "Read it",
+          "text": "Better than random (0.5), not perfect (1)."
+        }
+      ],
+      "answer": "AUC = 0.76."
+    },
+    {
+      "title": "ROC and AUC · Slides: ten records with tied scores (CS 5–6, p. 44–47)",
+      "phase": "post",
+      "tags": [
+        "Slides",
+        "ROC",
+        "AUC",
+        "Ties"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Record",
+            "Score",
+            "Class"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.95",
+              "+"
+            ],
+            [
+              "2",
+              "0.93",
+              "+"
+            ],
+            [
+              "3",
+              "0.87",
+              "−"
+            ],
+            [
+              "4",
+              "0.85",
+              "−"
+            ],
+            [
+              "5",
+              "0.85",
+              "−"
+            ],
+            [
+              "6",
+              "0.85",
+              "+"
+            ],
+            [
+              "7",
+              "0.76",
+              "−"
+            ],
+            [
+              "8",
+              "0.53",
+              "+"
+            ],
+            [
+              "9",
+              "0.43",
+              "−"
+            ],
+            [
+              "10",
+              "0.25",
+              "+"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Find the ROC points and the AUC."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *How to Construct an ROC curve* (CS 5–6, p. 44); *AUC calculation* (CS 5–6, p. 47)."
+        },
+        {
+          "label": "Points, one per unique score",
+          "text": "| Threshold ≥ | TP | FP | TPR | FPR |\n|---|---|---|---|---|\n| 0.95 | 1 | 0 | 0.2 | 0 |\n| 0.93 | 2 | 0 | 0.4 | 0 |\n| 0.87 | 2 | 1 | 0.4 | 0.2 |\n| 0.85 | 3 | 3 | 0.6 | 0.6 |\n| 0.76 | 3 | 4 | 0.6 | 0.8 |\n| 0.53 | 4 | 4 | 0.8 | 0.8 |\n| 0.43 | 4 | 5 | 0.8 | 1 |\n| 0.25 | 5 | 5 | 1 | 1 |"
+        },
+        {
+          "label": "AUC as on slide p. 47",
+          "text": "The slide moves through the three 0.85 records one at a time, with the positive first. Strips of width 0.2 with TPR 0.4, 0.6, 0.6, 0.6, 0.8: 0.2 × 3 = **0.60**."
+        },
+        {
+          "label": "AUC with ties together",
+          "text": "From (0.2, 0.4) straight to (0.6, 0.6): area 0.4 × 0.5 = 0.20. The rest: 0.08 + 0.12 + 0.16. Total **0.56**."
+        },
+        {
+          "label": "Check by pairs",
+          "text": "0.95 → 5, 0.93 → 5, 0.85 → 2 and two ties (2 × ½ = 1), 0.53 → 1, 0.25 → 0. Total 14/25 = **0.56** ✓."
+        },
+        {
+          "label": "In the exam",
+          "text": "Write one line: \"tied scores are taken one by one\" (0.60) or \"together\" (0.56)."
+        }
+      ],
+      "answer": "0.60 by the slide's method; 0.56 with tied scores taken together."
+    },
+    {
+      "title": "ROC and AUC · Mid-sem, Dec 2025 Q4: two models at t = 0.5 (5 marks), then AUC",
+      "phase": "post",
+      "tags": [
+        "Mid-sem",
+        "Threshold",
+        "AUC"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "#",
+            "Class",
+            "M1",
+            "M2"
+          ],
+          "rows": [
+            [
+              "1",
+              "+",
+              "0.73",
+              "0.61"
+            ],
+            [
+              "2",
+              "+",
+              "0.69",
+              "0.03"
+            ],
+            [
+              "3",
+              "−",
+              "0.44",
+              "0.68"
+            ],
+            [
+              "4",
+              "−",
+              "0.55",
+              "0.31"
+            ],
+            [
+              "5",
+              "+",
+              "0.67",
+              "0.45"
+            ],
+            [
+              "6",
+              "+",
+              "0.47",
+              "0.09"
+            ],
+            [
+              "7",
+              "−",
+              "0.08",
+              "0.38"
+            ],
+            [
+              "8",
+              "−",
+              "0.15",
+              "0.05"
+            ],
+            [
+              "9",
+              "+",
+              "0.45",
+              "0.01"
+            ],
+            [
+              "10",
+              "−",
+              "0.35",
+              "0.04"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Predict + when the score is greater than 0.5. (a) Confusion matrix of both models. [2] (b) Precision, recall and F-measure. [3] (c) Extra practice: compare the AUC."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Evaluation of Classification Model* (CS 5–6, p. 36); *Methods and Metrics for Model Evaluation* (CS 15, p. 6); *How to Construct an ROC curve* (CS 5–6, p. 44); *AUC calculation* (CS 5–6, p. 47)."
+        },
+        {
+          "label": "(a) M1",
+          "text": "Above 0.5: records 1, 2, 4, 5. TP = 3, FP = 1, FN = 2, TN = 4."
+        },
+        {
+          "label": "(a) M2",
+          "text": "Above 0.5: records 1, 3. TP = 1, FP = 1, FN = 4, TN = 4."
+        },
+        {
+          "label": "(b) M1",
+          "text": "Precision 3/4 = **0.75**. Recall 3/5 = **0.6**. F = 0.9/1.35 = **0.6667**."
+        },
+        {
+          "label": "(b) M2",
+          "text": "Precision 1/2 = **0.5**. Recall 1/5 = **0.2**. F = 0.2/0.7 = **0.2857**."
+        },
+        {
+          "label": "(b) Choose",
+          "text": "**M1** is better on all three."
+        },
+        {
+          "label": "(c) AUC by pairs",
+          "text": "M1: 5 + 5 + 5 + 4 + 4 = 23, so 23/25 = **0.92**. M2: 4 + 0 + 4 + 2 + 0 = 10, so 10/25 = **0.40**, worse than guessing."
+        }
+      ],
+      "answer": "M1: 0.75, 0.6, 0.667. M2: 0.5, 0.2, 0.286. M1 is better; AUC 0.92 against 0.40."
+    },
+    {
+      "title": "ROC and AUC · Sourabh P47: points at three thresholds, and AUC",
+      "phase": "post",
+      "tags": [
+        "Sourabh sir",
+        "ROC",
+        "AUC"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "UrbanNest Realty's classifier gives these scores on 8 test cases (1 = positive)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Case",
+            "Score",
+            "Label"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.95",
+              "1"
+            ],
+            [
+              "2",
+              "0.9",
+              "1"
+            ],
+            [
+              "3",
+              "0.8",
+              "0"
+            ],
+            [
+              "4",
+              "0.75",
+              "0"
+            ],
+            [
+              "5",
+              "0.65",
+              "0"
+            ],
+            [
+              "6",
+              "0.6",
+              "0"
+            ],
+            [
+              "7",
+              "0.25",
+              "1"
+            ],
+            [
+              "8",
+              "0.15",
+              "1"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) (FPR, TPR) at thresholds 0.7, 0.5 and 0.3 (positive if score ≥ threshold). (b) AUC as the fraction of (positive, negative) pairs ranked correctly."
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "Move the cut-off and watch the two error rates, then give one number for how well the scores rank positives above negatives."
+        },
+        {
+          "label": "Slide formulas",
+          "text": "**Point at one threshold** · CS 5–6 slides, *How to Construct an ROC curve*, p. 44$$TPR=\\frac{TP}{TP+FN},\\qquad FPR=\\frac{FP}{FP+TN}$$**Not on the slides, so note it down:** AUC by counting pairs = (pairs where the positive scores higher)/(all positive–negative pairs). The question describes it in words."
+        },
+        {
+          "label": "Sort by score",
+          "text": "The list is already in decreasing order. Positives: 0.95, 0.9, 0.25, 0.15 (**4**). Negatives: 0.8, 0.75, 0.65, 0.6 (**4**)."
+        },
+        {
+          "label": "(a) ROC points",
+          "text": "$$TPR=\\frac{TP}{TP+FN},\\qquad FPR=\\frac{FP}{FP+TN}$$Everything with score ≥ threshold is called positive.\n| t | TP | FN | FP | TN | FPR | TPR |\n|---|---|---|---|---|---|---|\n| 0.7 | 2 | 2 | 2 | 2 | 0.5 | 0.5 |\n| 0.5 | 2 | 2 | 4 | 0 | 1 | 0.5 |\n| 0.3 | 2 | 2 | 4 | 0 | 1 | 0.5 |\n\nAt 0.7 the cases 0.95, 0.9, 0.8, 0.75 are called positive: 2 are right (TP) and 2 are wrong (FP). So TPR = 2/4 = 0.5 and FPR = 2/4 = 0.5.\n\nAs (FPR, TPR): **(0.5, 0.5)**, **(1, 0.5)**, **(1, 0.5)**. No score lies between 0.3 and 0.5, so the last two are equal."
+        },
+        {
+          "label": "(b) AUC: count the pairs",
+          "text": "$$AUC=\\frac{\\text{pairs where the positive scores higher}}{\\text{positives}\\times\\text{negatives}}$$There are 4 × 4 = 16 pairs.\n| Positive | Negatives it beats |\n|---|---|\n| 0.95 | 4 |\n| 0.9 | 4 |\n| 0.25 | 0 |\n| 0.15 | 0 |\n| Sum | **8** |\n\nAUC = 8/16 = **0.5**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "- Writing the point as (TPR, FPR). FPR is the x-axis.\n- Dividing FP by all 8 cases. Divide by the 4 negatives.\n- Counting positive–positive pairs."
+        }
+      ],
+      "answer": "t = 0.7: (0.5, 0.5); t = 0.5: (1, 0.5); t = 0.3: (1, 0.5); AUC = 0.5."
+    },
+    {
+      "title": "Comparing models · Handbook example: is 76% better than 72.4%? (p. 94)",
+      "phase": "post",
+      "tags": [
+        "Handbook",
+        "Confidence interval"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A model gets 105 of 145 test records right. (a) Find the 95% confidence interval for its accuracy. (b) Another model reports 76% on a test of this size. Is it clearly better? (c) How wide would the interval be with 14,500 records?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Comparing ML Models* (CS 15, p. 7) gives the two steps. The interval formula is in Handbook p. 96 and Mitchell 5.2."
+        },
+        {
+          "label": "(a) SE",
+          "text": "p = 0.7241. √(0.7241 × 0.2759/145) = **0.0371**."
+        },
+        {
+          "label": "(a) Interval",
+          "text": "0.7241 ± 1.96 × 0.0371 = 0.7241 ± 0.0727 = **[0.6514, 0.7969]**."
+        },
+        {
+          "label": "(b) Decide",
+          "text": "0.76 is inside the interval, so this does **not** show a real improvement. Test both models on the same records, then use a paired test."
+        },
+        {
+          "label": "(c) More data",
+          "text": "100 times the records makes the interval 10 times narrower: ± **0.0073**."
+        }
+      ],
+      "answer": "[0.651, 0.797]; 76% is not clearly better; ± 0.0073 with 14,500 records."
+    },
+    {
+      "title": "Comparing models · Sourabh P48: confidence interval for a difference",
+      "phase": "post",
+      "tags": [
+        "Sourabh sir",
+        "Confidence interval"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "PayLeaf tests two classifiers on independent test sets. A misclassifies 20% of 400 records; B misclassifies 16% of 600. Use the normal approximation and z = 1.96."
+        },
+        {
+          "type": "p",
+          "text": "(a) 95% confidence interval for A's true error rate. (b) d = |e_{A} − e_{B}|, its standard error and its 95% interval. (c) Is the difference significant at 5%?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "B looks better (16% errors against 20%). Is that real, or could it be luck from limited test data?"
+        },
+        {
+          "label": "Slide formulas",
+          "text": "In words only: estimate a confidence interval, then test whether the difference is significant · CS 15 slides, *Comparing ML Models*, p. 7\n\n**Not on the slides, so note it down:** $$SE=\\sqrt{\\frac{e(1-e)}{n}}$$For two independent test sets the variances add:$$\\sigma_d=\\sqrt{\\frac{e_A(1-e_A)}{n_A}+\\frac{e_B(1-e_B)}{n_B}}$$95% interval = value ± 1.96 × its standard error. e is the error rate and n the size of that test set."
+        },
+        {
+          "label": "(a) Standard error of A",
+          "text": "$$SE=\\sqrt{\\frac{e(1-e)}{n}}$$SE = √(0.2 × 0.8/400) = √0.0004 = **0.02**."
+        },
+        {
+          "label": "(a) Interval for A",
+          "text": "$$e\\pm1.96\\times SE$$1.96 × 0.02 = 0.0392. Lower: 0.2 − 0.0392 = 0.1608. Upper: 0.2 + 0.0392 = 0.2392.\n**[0.1608, 0.2392]**: we are 95% confident that A’s true error rate is in this range."
+        },
+        {
+          "label": "(b) Difference and its error",
+          "text": "$$\\begin{gathered}d=|e_A-e_B|\\\\ \\sigma_d=\\sqrt{\\frac{e_A(1-e_A)}{n_A}+\\frac{e_B(1-e_B)}{n_B}}\\end{gathered}$$d = ∣0.2 − 0.16∣ = **0.04**.\nVariance from A: 0.2 × 0.8/400 = 0.0004.\nVariance from B: 0.16 × 0.84/600 = 0.1344/600 = 0.000224.\nσ_{d} = √(0.0004 + 0.000224) = √0.000624 = **0.025**."
+        },
+        {
+          "label": "(b) Interval for the difference",
+          "text": "$$d\\pm1.96\\times\\sigma_d$$1.96 × 0.025 = 0.049. 0.04 ± 0.049 = **[−0.009, 0.089]**."
+        },
+        {
+          "label": "(c) Is the difference significant?",
+          "text": "The interval contains 0, so “no difference” is still possible ⇒ **not significant** at 5%."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "- Using the same n for both. A has 400 records and B has 600.\n- Subtracting the variances. They always add, even for a difference.\n- Adding the two standard errors instead of the variances.\n- Saying B is better because 16% < 20%."
+        }
+      ],
+      "answer": "A: [0.1608, 0.2392]; d = 0.04, σ = 0.025, interval [−0.009, 0.089]; not significant."
+    },
+    {
+      "title": "Comparing models · Sourabh P49: paired t-test on five folds",
+      "phase": "post",
+      "tags": [
+        "Sourabh sir",
+        "Paired t-test",
+        "k-fold"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "CloudNine Telecom runs 5-fold cross-validation for a random forest (A) and a gradient-boosted model (B) on the same folds."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Fold",
+            "A accuracy",
+            "B accuracy"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.84",
+              "0.87"
+            ],
+            [
+              "2",
+              "0.87",
+              "0.91"
+            ],
+            [
+              "3",
+              "0.78",
+              "0.77"
+            ],
+            [
+              "4",
+              "0.87",
+              "0.91"
+            ],
+            [
+              "5",
+              "0.85",
+              "0.84"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Mean accuracy of each. (b) With dᵢ = Bᵢ − Aᵢ, compute d̄, the sample standard deviation s_{d} and t = d̄/(s_{d}/√5). (c) With critical value 2.776, is B significantly better?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "Both models were tested on the same five folds. Compare them fold by fold and test whether the average gain is more than noise."
+        },
+        {
+          "label": "Slide formulas",
+          "text": "In words only: estimate a confidence interval, then test whether the difference is significant · CS 15 slides, *Comparing ML Models*, p. 7\n\nThe question gives t = d̄/(s_{d}/√5).\n\n**Not on the slides, so note it down:** the sample standard deviation$$s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}$$with n = number of folds."
+        },
+        {
+          "label": "(a) Mean accuracies",
+          "text": "$$\\text{mean}=\\frac{\\sum\\text{accuracy}}{n}$$A: (0.84 + 0.87 + 0.78 + 0.87 + 0.85)/5 = 4.21/5 = **0.842**.\nB: (0.87 + 0.91 + 0.77 + 0.91 + 0.84)/5 = 4.3/5 = **0.86**."
+        },
+        {
+          "label": "(b) Differences",
+          "text": "$$\\bar d=\\frac{\\sum d}{n}$$\n| Fold | d = B − A | d − d̄ | (d − d̄)² |\n|---|---|---|---|\n| 1 | 0.03 | 0.012 | 0.000144 |\n| 2 | 0.04 | 0.022 | 0.000484 |\n| 3 | −0.01 | −0.028 | 0.000784 |\n| 4 | 0.04 | 0.022 | 0.000484 |\n| 5 | −0.01 | −0.028 | 0.000784 |\n| Sum | **0.09** | 0 | **0.00268** |\n\nd̄ = 0.09/5 = **0.018**, which is also 0.86 − 0.842 ✓"
+        },
+        {
+          "label": "(b) Standard deviation",
+          "text": "$$s_d=\\sqrt{\\frac{\\sum(d-\\bar d)^2}{n-1}}$$s_{d} = √(0.00268/(5 − 1)) = √0.00067 = **0.0259**."
+        },
+        {
+          "label": "(b) t value",
+          "text": "$$t=\\frac{\\bar d}{s_d/\\sqrt n}$$s_{d}/√5 = 0.025884/2.2361 = 0.011576.\nt = 0.018/0.011576 = **1.555**."
+        },
+        {
+          "label": "(c) Compare t with the critical value",
+          "text": "1.555 < 2.776 ⇒ **not significant**. The critical value 2.776 is for n − 1 = 4 degrees of freedom."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "- Treating the folds as two separate groups. The scores are **paired**.\n- Dividing by 5 instead of 4 inside s_{d}.\n- Forgetting √5 in t.\n- Saying “A and B are equal”. We only failed to show a difference."
+        }
+      ],
+      "answer": "Means 0.842 and 0.86; d̄ = 0.018, s = 0.0259, t = 1.555 < 2.776 ⇒ not significant."
+    },
+    {
+      "title": "Fairness and theory · Sourabh P50: selection rate, 80% rule, equal opportunity",
+      "phase": "post",
+      "tags": [
+        "Sourabh sir",
+        "Fairness"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "NovaInsure audits a credit-limit model for its FAccT review. Positive = approved."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Group",
+            "TP",
+            "FP",
+            "FN",
+            "TN"
+          ],
+          "rows": [
+            [
+              "Age < 40",
+              "10",
+              "30",
+              "35",
+              "45"
+            ],
+            [
+              "Age ≥ 40",
+              "55",
+              "60",
+              "45",
+              "85"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Selection rate of each group and the demographic-parity difference. (b) Disparate-impact ratio: does it pass the 80% rule? (c) True positive rate of each group and the equal-opportunity difference."
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "Check whether the model treats two age groups alike: do they get approved equally often, and do the people who deserve approval get it equally often?"
+        },
+        {
+          "label": "Slide formulas",
+          "text": "**True positive rate (recall)** · CS 5–6 slides, *Evaluation of Classification Model*, p. 36$$TP\\ Rate=\\frac{TP}{TP+FN}$$In words only: fairness is “the absence of bias towards an individual or a group” · CS 15 slides, *Fairness*, p. 13\n\n**Not on the slides, so note it down:** **selection rate** = (TP + FP)/(all in the group); **demographic-parity difference** = the gap between the selection rates; **disparate impact** = smaller rate/larger rate, which passes the 80% rule if it is ≥ 0.8; **equal-opportunity difference** = the gap between the two TP rates."
+        },
+        {
+          "label": "Group sizes",
+          "text": "$$\\text{group size}=TP+FP+FN+TN$$Age < 40: 10 + 30 + 35 + 45 = **120**. Age ≥ 40: 55 + 60 + 45 + 85 = **245**."
+        },
+        {
+          "label": "(a) Selection rates",
+          "text": "$$\\text{selection rate}=\\frac{TP+FP}{\\text{group size}}$$“Selected” means approved, rightly (TP) or wrongly (FP).\nAge < 40: (10 + 30)/120 = 40/120 = **0.3333**.\nAge ≥ 40: (55 + 60)/245 = 115/245 = **0.4694**.\nDemographic-parity difference = 0.4694 − 0.3333 = **0.1361**."
+        },
+        {
+          "label": "(b) Disparate impact",
+          "text": "$$\\text{disparate impact}=\\frac{\\text{lower selection rate}}{\\text{higher selection rate}}$$0.3333/0.4694 = **0.7101** < 0.8 ⇒ it **fails** the 80% rule. The younger group is approved only about 71% as often."
+        },
+        {
+          "label": "(c) True positive rates",
+          "text": "$$TPR=\\frac{TP}{TP+FN}$$Look only at the people who deserved approval, TP + FN.\nAge < 40: 10/(10 + 35) = 10/45 = **0.2222**.\nAge ≥ 40: 55/(55 + 45) = 55/100 = **0.55**.\nEqual-opportunity difference = 0.55 − 0.2222 = **0.3278**."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "- Using only TP in the selection rate. Wrong approvals count too.\n- Dividing larger by smaller. The ratio must be at most 1.\n- Dividing TPR by the group size. Divide by TP + FN."
+        }
+      ],
+      "answer": "Rates 0.3333 and 0.4694 (difference 0.1361); DI 0.7101 fails; TPR 0.2222 and 0.55 (difference 0.3278)."
+    },
+    {
+      "title": "Fairness and theory · Lesson question: is deleting the sensitive column enough?",
+      "phase": "post",
+      "tags": [
+        "Lesson question",
+        "Fairness"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A company removes \"race and ethnicity\" from its hiring data before training, and says the model is now fair. Is it? Suggest three checks or actions."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Fairness Through Unawareness* (CS 15, p. 14); *Issues With Fairness Through Unawareness* (p. 15)."
+        },
+        {
+          "label": "Name it",
+          "text": "This is **fairness through unawareness**: no sensitive feature is used directly."
+        },
+        {
+          "label": "Why it fails",
+          "text": "Other features can reveal the removed one. On the slide, \"often goes to Mexican markets\" stands in for ethnicity. The past hiring labels may also be biased, and the model copies them."
+        },
+        {
+          "label": "Check 1",
+          "text": "Compare the selection rate, TPR and FPR of each group."
+        },
+        {
+          "label": "Check 2",
+          "text": "Look for proxy features: can the remaining columns predict the removed one?"
+        },
+        {
+          "label": "Action",
+          "text": "Fix the data or the model, test again, and name a person responsible for the result (accountability)."
+        }
+      ],
+      "answer": "No. Proxy features and biased labels remain, so measure the results for each group."
+    },
+    {
+      "title": "Fairness and theory · Lesson question: accurate or explainable?",
+      "phase": "post",
+      "tags": [
+        "Lesson question",
+        "Interpretability"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A bank must explain every rejected loan. A boosted ensemble has 91% accuracy and a decision tree of depth 4 has 89%. Which do you recommend, and who benefits?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Need for ML Interpretability* (CS 15, p. 16); *Interpretability and Performance Trade-offs* (p. 21–22)."
+        },
+        {
+          "label": "Trade-off",
+          "text": "High-performing models tend to be less interpretable (p. 21)."
+        },
+        {
+          "label": "Recommend",
+          "text": "**The tree.** Each rejection can be read from its path, which meets the rule. The cost is 2 points of accuracy."
+        },
+        {
+          "label": "Check the gap",
+          "text": "Before paying for complexity, test whether 2 points is significant on this test set."
+        },
+        {
+          "label": "Who benefits",
+          "text": "Customers get a reason, the regulator can audit, and the designers can find faults (p. 16)."
+        },
+        {
+          "label": "Alternative",
+          "text": "Keep the ensemble and add a post-hoc method such as SHAP. It explains the model approximately, which the regulator may not accept."
+        }
+      ],
+      "answer": "The depth-4 tree, because every decision must be explained and the accuracy loss is small."
+    }
+  ],
+  "labs": [],
+  "flashcards": [
+    {
+      "tag": "Prereq",
+      "front": "Row total vs column total, when rows are the actual class?",
+      "back": "Row total = how many really are that class. Column total = how many were predicted as that class."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Standard error of a proportion p from n records?",
+      "back": "√(p(1 − p)/n)."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Sample standard deviation?",
+      "back": "√(Σ(d − d̄)²/(n − 1))."
+    },
+    {
+      "tag": "Definition",
+      "front": "Model evaluation?",
+      "back": "Checking how well a trained model performs on data it has not seen before (CS 15, p. 5)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Training, validation and test sets?",
+      "back": "Training: learn. Validation: choose the hyperparameters. Test: one final check on unseen data (CS 15, p. 5)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Has model evaluation been asked in the five ML end-sems?",
+      "back": "No: 0 of 200 marks. But the sample paper pattern lists 4–8 marks, and Practice Paper 01 gives it 4."
+    },
+    {
+      "tag": "Handout",
+      "front": "What does session 15 cover?",
+      "back": "Comparing machine learning models, and emerging requirements: bias, fairness and interpretability."
+    },
+    {
+      "tag": "Formula",
+      "front": "Precision and recall?",
+      "back": "Precision = TP/(TP + FP). Recall = TP/(TP + FN). Slides CS 5–6, p. 36."
+    },
+    {
+      "tag": "Definition",
+      "front": "TP, FP, FN, TN?",
+      "back": "TP: positive, predicted positive. FP: negative, predicted positive (false alarm). FN: positive, predicted negative (miss). TN: negative, predicted negative."
+    },
+    {
+      "tag": "Meaning",
+      "front": "Precision vs recall in words?",
+      "back": "Precision: of those flagged, how many are right? Recall: of the real positives, how many were found?"
+    },
+    {
+      "tag": "Exam",
+      "front": "Why is F1 a harmonic mean?",
+      "back": "It is pulled towards the smaller value. Precision 1 and recall 0.01 average to 0.505, but F1 is 0.02."
+    },
+    {
+      "tag": "Exam",
+      "front": "Why is accuracy misleading on imbalanced data?",
+      "back": "Predicting only the large class scores high and finds nothing. With 990 of 1000 negative, \"always No\" has 99% accuracy (CS 5–6, p. 35)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Two ways to handle class imbalance?",
+      "back": "Change the metric to recall, precision or ROC. Create synthetic minority samples with SMOTE. Or try other algorithms, such as trees or SVM (CS 5–6, p. 51)."
+    },
+    {
+      "tag": "Exam",
+      "front": "When do you want high recall? High precision?",
+      "back": "High recall when a miss is costly: disease screening. High precision when a false alarm is costly: spam filtering (CS 5–6, p. 40)."
+    },
+    {
+      "tag": "Fact",
+      "front": "What happens when you lower the threshold?",
+      "back": "More records are called positive. Recall rises or stays the same, and false alarms rise or stay the same."
+    },
+    {
+      "tag": "Method",
+      "front": "TP, FP, FN for one class when rows are actual?",
+      "back": "TP = diagonal. FP = rest of the column. FN = rest of the row."
+    },
+    {
+      "tag": "Definition",
+      "front": "Macro vs micro average?",
+      "back": "Macro: plain mean of the class scores, so small classes count equally. Micro: pool all counts; for one label per record it equals accuracy (Handbook p. 95)."
+    },
+    {
+      "tag": "Definition",
+      "front": "ROC curve?",
+      "back": "TPR (y-axis) against FPR (x-axis) for every threshold. It shows the trade-off between detection and false alarms (CS 5–6, p. 41)."
+    },
+    {
+      "tag": "Fact",
+      "front": "Key places on an ROC plot, as (FPR, TPR)?",
+      "back": "(0, 0): everything negative. (1, 1): everything positive. (0, 1): ideal. Diagonal: random guessing."
+    },
+    {
+      "tag": "Definition",
+      "front": "AUC?",
+      "back": "Area under the ROC curve. 1 = perfect, 0.5 = random. It is the chance that a random positive scores above a random negative."
+    },
+    {
+      "tag": "Method",
+      "front": "Two ways to find AUC by hand?",
+      "back": "Trapezoids under the ROC points (p. 47), or the share of (positive, negative) pairs ranked correctly."
+    },
+    {
+      "tag": "Definition",
+      "front": "MAPE?",
+      "back": "Mean absolute percentage error: (100/n) Σ|(y − ŷ)/y|. It fails when y is near 0."
+    },
+    {
+      "tag": "Method",
+      "front": "k-fold cross-validation?",
+      "back": "Split the data into k equal parts. Train on k − 1 parts, test on the one left out. Repeat k times and average."
+    },
+    {
+      "tag": "Definition",
+      "front": "Leave-one-out?",
+      "back": "k-fold with k = n: each record is the test set once. Uses almost all data, but needs n trainings."
+    },
+    {
+      "tag": "Definition",
+      "front": "Bootstrap sampling?",
+      "back": "Draw n records with replacement to train. Records never drawn (about 37%) can be used for testing."
+    },
+    {
+      "tag": "Formula",
+      "front": "95% confidence interval for an error rate or accuracy?",
+      "back": "p ± 1.96 √(p(1 − p)/n). Use for n ≥ 30 (Handbook p. 96)."
+    },
+    {
+      "tag": "Method",
+      "front": "Two models, two separate test sets: is the difference real?",
+      "back": "d ± 1.96 √(e₁(1 − e₁)/n₁ + e₂(1 − e₂)/n₂). If the interval contains 0, it is not significant."
+    },
+    {
+      "tag": "Method",
+      "front": "Two models on the same k folds?",
+      "back": "Paired t-test: take the difference in each fold, t = d̄/(s/√k), compare with the t value for k − 1 degrees of freedom."
+    },
+    {
+      "tag": "Definition",
+      "front": "FAccT?",
+      "back": "Fairness, Accountability and Transparency. The slides add privacy and security (CS 15, p. 8–9)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Fairness, in the slide's words?",
+      "back": "The absence of bias towards an individual or a group (CS 15, p. 13)."
+    },
+    {
+      "tag": "Exam",
+      "front": "What is fairness through unawareness, and why is it not enough?",
+      "back": "Leaving sensitive features out of the model. Other features can still reveal them, such as \"often goes to Mexican markets\" for ethnicity (CS 15, p. 14–15)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Demographic parity, equal opportunity, equalized odds?",
+      "back": "Same selection rate in each group; same TPR; same TPR and same FPR (Handbook p. 97)."
+    },
+    {
+      "tag": "Method",
+      "front": "80% rule?",
+      "back": "Smaller selection rate divided by the larger one must be at least 0.8."
+    },
+    {
+      "tag": "Definition",
+      "front": "Interpretability?",
+      "back": "Being able to examine the basis of a model's decision (CS 15, p. 17)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Who benefits from interpretability?",
+      "back": "End users: trust. Regulators: compliance and audits. Model designers: diagnosing the model (CS 15, p. 16)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Interpretability vs performance?",
+      "back": "High-performing models tend to be less interpretable. Rules, linear models and trees are easy to read; ensembles and deep learning are not (CS 15, p. 21–22)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Order of work for a confusion-matrix question?",
+      "back": "Say which class is positive → fill TP, FP, FN, TN → formulas → numbers → choose using the cost of the errors."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "numeric",
+      "q": "Rows are actual. Yes row: 50, 50. No row: 1, 99. How many were predicted Yes (first column)?",
+      "answer": 51,
+      "tolerance": 0.001,
+      "explain": "50 + 1 = 51 (slide p. 37).",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "Error rate 0.2 on 400 records. Standard error?",
+      "answer": 0.02,
+      "tolerance": 0.0005,
+      "explain": "√(0.2 × 0.8/400) = √0.0004 = 0.02.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "mcq",
+      "q": "You tune k in kNN. Which set do you use to choose k?",
+      "options": [
+        "Training",
+        "Validation",
+        "Test",
+        "All of it"
+      ],
+      "answer": 1,
+      "explain": "Validation data compares hyperparameter settings (p. 5).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Which question type is most likely here?",
+      "options": [
+        "A proof about AUC",
+        "Precision, recall and F1 from a confusion matrix",
+        "SHAP derivation",
+        "Writing code"
+      ],
+      "answer": 1,
+      "explain": "Asked in Practice Paper 01, the sample paper and several mid-sems.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Where are the ROC and AUC formulas printed?",
+      "options": [
+        "CS 15 slides",
+        "CS 5–6 slides",
+        "CS 14 slides",
+        "Nowhere"
+      ],
+      "answer": 1,
+      "explain": "The CS 15 agenda says they were covered earlier (p. 3).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "1 − specificity is the",
+      "options": [
+        "precision",
+        "false positive rate",
+        "false negative rate",
+        "F1-score"
+      ],
+      "answer": 1,
+      "explain": "FPR = FP/(FP + TN) (CS 5–6, p. 36).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "TP 120, FP 85. Precision?",
+      "answer": 0.585366,
+      "tolerance": 0.002,
+      "explain": "120/205 = 0.585.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "TP 120, FN 30. Recall?",
+      "answer": 0.8,
+      "tolerance": 0.001,
+      "explain": "120/150 = 0.8.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Precision 0.75, recall 0.6. F1?",
+      "answer": 0.666667,
+      "tolerance": 0.002,
+      "explain": "2(0.75)(0.6)/1.35 = 0.667.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "1000 records, 10 positive. A model predicts everything negative. Accuracy?",
+      "answer": 0.99,
+      "tolerance": 0.001,
+      "explain": "990/1000 = 0.99 (CS 5–6, p. 35).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "That same model has recall",
+      "options": [
+        "0",
+        "0.5",
+        "0.99",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "TP = 0, so recall = 0/10 = 0.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "30 misses at 50,000 each and 85 false alarms at 2,000 each. Total cost?",
+      "answer": 1670000,
+      "tolerance": 1,
+      "explain": "1,500,000 + 170,000 = 1,670,000.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "A missed case costs 25 times a false alarm. You should",
+      "options": [
+        "raise the threshold",
+        "lower the threshold",
+        "keep 0.5 always",
+        "use accuracy"
+      ],
+      "answer": 1,
+      "explain": "A lower threshold catches more positives.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Rows actual. B row: 8, 30, 12. Recall of B?",
+      "answer": 0.6,
+      "tolerance": 0.001,
+      "explain": "30/50 = 0.6.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "B column: 5, 30, 7. Precision of B?",
+      "answer": 0.714286,
+      "tolerance": 0.002,
+      "explain": "30/42 = 0.714.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "On the plot, the ideal classifier sits at the",
+      "options": [
+        "top left",
+        "top right",
+        "bottom left",
+        "bottom right"
+      ],
+      "answer": 0,
+      "explain": "FPR = 0 and TPR = 1.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "5 positives, 5 negatives. At a threshold, TP = 4 and FP = 1. FPR?",
+      "answer": 0.2,
+      "tolerance": 0.001,
+      "explain": "1/5 = 0.2.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "5 positives, 5 negatives, 19 of the 25 pairs ranked correctly. AUC?",
+      "answer": 0.76,
+      "tolerance": 0.001,
+      "explain": "19/25 = 0.76.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "An AUC of 0.5 means",
+      "options": [
+        "perfect",
+        "no better than guessing",
+        "always wrong",
+        "50% accuracy on every data set"
+      ],
+      "answer": 1,
+      "explain": "CS 5–6, p. 42.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Actual 100, 200, 400. Predicted 110, 180, 400. MAPE in %?",
+      "answer": 6.666667,
+      "tolerance": 0.02,
+      "explain": "(10% + 10% + 0%)/3 = 6.67%.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "200 records, 10-fold cross-validation. Records in each test fold?",
+      "answer": 20,
+      "tolerance": 0.001,
+      "explain": "200/10 = 20.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "50 records, leave-one-out. How many models are trained?",
+      "answer": 50,
+      "tolerance": 0.001,
+      "explain": "One per record.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Error 0.2, n = 400. Upper end of the 95% interval?",
+      "answer": 0.2392,
+      "tolerance": 0.0005,
+      "explain": "0.2 + 1.96 × 0.02 = 0.2392.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "To make the interval half as wide you need",
+      "options": [
+        "2 times the data",
+        "4 times the data",
+        "half the data",
+        "a new model"
+      ],
+      "answer": 1,
+      "explain": "The width goes with 1/√n.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "The 95% interval for the difference is [−0.009, 0.089]. The difference is",
+      "options": [
+        "significant",
+        "not significant",
+        "impossible",
+        "exactly 0"
+      ],
+      "answer": 1,
+      "explain": "It contains 0.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "d̄ = 0.018, s = 0.0259, k = 5. t?",
+      "answer": 1.554963,
+      "tolerance": 0.01,
+      "explain": "0.018/(0.0259/2.236) = 1.555.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "A bank removes \"gender\" but keeps a feature that almost reveals it. The model is",
+      "options": [
+        "certainly fair",
+        "still able to discriminate through that feature",
+        "illegal to train",
+        "more accurate"
+      ],
+      "answer": 1,
+      "explain": "The sensitive feature is inferred from indirect evidence (p. 15).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Selection rates 0.30 and 0.50. Disparate impact ratio?",
+      "answer": 0.6,
+      "tolerance": 0.001,
+      "explain": "0.30/0.50 = 0.6, which fails the 80% rule.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Group X: TP 10, FN 35. TPR?",
+      "answer": 0.222222,
+      "tolerance": 0.002,
+      "explain": "10/45 = 0.222.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Which model is the easiest to explain?",
+      "options": [
+        "Deep network",
+        "Random forest",
+        "Rule-based or shallow tree",
+        "Boosted trees"
+      ],
+      "answer": 2,
+      "explain": "Right-hand end of the chart on p. 22.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "The question gives scores, not predictions. First",
+      "options": [
+        "compute F1",
+        "apply the threshold and fill the confusion matrix",
+        "find the mean score",
+        "draw a tree"
+      ],
+      "answer": 1,
+      "explain": "Scores become decisions only after a threshold.",
+      "set": "Concepts"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Accuracy",
+      "formula": "(TP + TN)/(TP + TN + FP + FN)",
+      "note": "Slide: Evaluation of Classification Model (CS 5–6, p. 36)"
+    },
+    {
+      "name": "Error rate",
+      "formula": "1 − accuracy",
+      "note": "Slide: Evaluation of Classification Model (CS 5–6, p. 36)"
+    },
+    {
+      "name": "Precision",
+      "formula": "TP/(TP + FP)",
+      "note": "Slide: Evaluation of Classification Model (CS 5–6, p. 36)"
+    },
+    {
+      "name": "Recall = sensitivity = TPR",
+      "formula": "TP/(TP + FN)",
+      "note": "Slide: Evaluation of Classification Model (CS 5–6, p. 36)"
+    },
+    {
+      "name": "Specificity = TNR",
+      "formula": "TN/(TN + FP)",
+      "note": "Slide: Evaluation of Classification Model (CS 5–6, p. 36)"
+    },
+    {
+      "name": "False positive rate",
+      "formula": "FP/(FP + TN) = 1 − specificity",
+      "note": "Slide: Evaluation of Classification Model (CS 5–6, p. 36)"
+    },
+    {
+      "name": "False negative rate",
+      "formula": "FN/(FN + TP) = 1 − sensitivity",
+      "note": "Slide: Evaluation of Classification Model (CS 5–6, p. 36)"
+    },
+    {
+      "name": "F1-score",
+      "formula": "2 × precision × recall/(precision + recall)",
+      "note": "Slide: Methods and Metrics for Model Evaluation (CS 15, p. 6)"
+    },
+    {
+      "name": "AUC (trapezoidal rule)",
+      "formula": "Σ (FPRᵢ − FPRᵢ₊₁)(TPRᵢ + TPRᵢ₊₁)/2",
+      "note": "Slide: AUC calculation (CS 5–6, p. 47)"
+    },
+    {
+      "name": "MSE, MAE, RMSE, R²",
+      "formula": "(1/N)Σ(y − ŷ)²; (1/N)Σ∣y − ŷ∣; √MSE; 1 − SS(residual)/SS(total)",
+      "note": "Slide: Evaluation of Linear Regression Model (CS 3–4, p. 73–74)"
+    }
+  ],
+  "families": [
+    {
+      "id": "cm",
+      "label": "Confusion matrix",
+      "icon": "▦",
+      "title": "Metrics from a confusion matrix",
+      "lead": "Counts of right and wrong predictions.",
+      "problems": [
+        "Confusion matrix ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Precision\", \"recall\", \"F1\", \"which model\", \"with respect to class B\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Name the positive class.",
+            "Fill TP, FP, FN, TN and check the total.",
+            "Write the formulas (CS 5–6, p. 36), then the numbers.",
+            "Decide by the cost of a miss and of a false alarm."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Practice paper: [Practice Paper 01 Q7](#/sem1/aiml-zg565/p-pp01/worked/7) (4 marks)."
+        }
+      ]
+    },
+    {
+      "id": "roc",
+      "label": "ROC, AUC",
+      "icon": "◜",
+      "title": "ROC curve and AUC",
+      "lead": "A score for every record.",
+      "problems": [
+        "ROC and AUC ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Threshold\", \"scores\", \"ROC\", \"area under the curve\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Sort by score, highest first.",
+            "TP and FP at each threshold, then TPR and FPR (p. 44).",
+            "Plot FPR on x and TPR on y.",
+            "Add the strips (p. 47). Check by counting pairs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmp",
+      "label": "Comparing models",
+      "icon": "±",
+      "title": "Is the difference real?",
+      "lead": "Two scores that are close.",
+      "problems": [
+        "Comparing models ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Confidence interval\", \"significant\", \"k-fold\", \"t-test\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Separate test sets: d ± 1.96 SE. Same folds: paired t.",
+            "Compute the standard error.",
+            "Interval contains 0, or ∣t∣ below the table value: not significant."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fair",
+      "label": "Fairness, theory",
+      "icon": "⚖",
+      "title": "Fairness and interpretability",
+      "lead": "Two groups, or a short written answer.",
+      "problems": [
+        "Fairness and theory ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Bias\", \"80% rule\", \"equal opportunity\", \"regulator\", \"explain\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "One confusion matrix per group.",
+            "Selection rate, ratio, TPR.",
+            "Name the fairness idea you used.",
+            "Theory: define, give one example, say what to do."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "id": "p-es-reg-2026",
+  "title": "EC-3 Regular · Comprehensive · Feb 2026",
+  "subtitle": "AIML ZC418 · 28 Feb 2026 · open book · 40 marks · solved with the slide formulas",
+  "lesson": [
+    {
+      "title": "Paper at a glance",
+      "lead": "The paper in the photos. Every question is a type from Saurabh sir’s set: solve the matching P first.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Q",
+            "Topic",
+            "Marks",
+            "Revise in",
+            "Same type in sir’s set",
+            "Pre/post-mid"
+          ],
+          "rows": [
+            [
+              "[1](#/sem1/aiml-zc418/p-es-reg-2026/worked/1)",
+              "Pearson r, temperature vs electricity",
+              "5",
+              "CS-11",
+              "[P20](#/sem1/aiml-zc418/p-sps/worked/20)",
+              "Post"
+            ],
+            [
+              "[2](#/sem1/aiml-zc418/p-es-reg-2026/worked/2)",
+              "Simple exponential smoothing, two α",
+              "5",
+              "CS-14",
+              "[P27](#/sem1/aiml-zc418/p-sps/worked/27)",
+              "Post"
+            ],
+            [
+              "[3(a)](#/sem1/aiml-zc418/p-es-reg-2026/worked/3)",
+              "Paired t-test, before/after",
+              "3",
+              "CS-9",
+              "[P8](#/sem1/aiml-zc418/p-sps/worked/8)",
+              "Post"
+            ],
+            [
+              "[3(b)](#/sem1/aiml-zc418/p-es-reg-2026/worked/4)",
+              "One-sample z-test, claimed mean",
+              "2",
+              "CS-9",
+              "[P4](#/sem1/aiml-zc418/p-sps/worked/4)",
+              "Post"
+            ],
+            [
+              "[4](#/sem1/aiml-zc418/p-es-reg-2026/worked/5)",
+              "One-way ANOVA, three fertilizers",
+              "5",
+              "CS-10",
+              "[P17](#/sem1/aiml-zc418/p-sps/worked/17)",
+              "Post"
+            ],
+            [
+              "[5](#/sem1/aiml-zc418/p-es-reg-2026/worked/6)",
+              "Regression line, residual pattern, best range",
+              "5",
+              "CS-11",
+              "[P22](#/sem1/aiml-zc418/p-sps/worked/22)",
+              "Post"
+            ],
+            [
+              "[6](#/sem1/aiml-zc418/p-es-reg-2026/worked/7)",
+              "Two-component GMM, responsibilities",
+              "5",
+              "CS-15",
+              "[P34](#/sem1/aiml-zc418/p-sps/worked/34)",
+              "Post"
+            ],
+            [
+              "[7(a)](#/sem1/aiml-zc418/p-es-reg-2026/worked/8)",
+              "95% t-interval from raw data",
+              "2",
+              "CS-7, CS-9",
+              "[P2](#/sem1/aiml-zc418/p-sps/worked/2)",
+              "Pre"
+            ],
+            [
+              "[7(b)](#/sem1/aiml-zc418/p-es-reg-2026/worked/9)",
+              "Residual variance, white noise",
+              "3",
+              "CS-13",
+              "[P32](#/sem1/aiml-zc418/p-sps/worked/32)",
+              "Post"
+            ],
+            [
+              "[8](#/sem1/aiml-zc418/p-es-reg-2026/worked/10)",
+              "Two-proportion z-test",
+              "5",
+              "CS-9",
+              "[P9](#/sem1/aiml-zc418/p-sps/worked/9)",
+              "Post"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Pre-mid vs post-mid weightage"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pre-mid marks",
+            "Post-mid marks",
+            "Split (pre / post)"
+          ],
+          "rows": [
+            [
+              "2",
+              "38",
+              "**5% / 95%**"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "How to use this paper",
+          "text": "Open **Worked problems** and try each question on paper with a 2-hour timer before revealing the steps."
+        },
+        {
+          "type": "note",
+          "label": "Calculator steps",
+          "text": "Steps marked **Calculator method (fx-82MS)** are extra, not on the slides. Write the slide-formula steps for marks, and use the calculator to get the numbers fast."
+        }
+      ]
+    }
+  ],
+  "worked": [
+    {
+      "title": "Q1 · Pearson r: temperature and electricity (5 marks)",
+      "tags": [
+        "CS-11",
+        "Correlation & regression"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Delhi: average monthly temperature X (°C) and electricity use Y (kWh) of households, May to September."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Month",
+            "X (°C)",
+            "Y (kWh)"
+          ],
+          "rows": [
+            [
+              "May",
+              "38",
+              "320"
+            ],
+            [
+              "June",
+              "41",
+              "380"
+            ],
+            [
+              "July",
+              "35",
+              "290"
+            ],
+            [
+              "August",
+              "33",
+              "270"
+            ],
+            [
+              "September",
+              "31",
+              "240"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(i) Calculate Karl Pearson’s coefficient of correlation r.\n(ii) Interpret it for urban energy planning in Delhi. What does it say about demand during extreme heat?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "(i) r from 5 pairs, n = 5. (ii) Direction and strength in words."
+        },
+        {
+          "label": "Slide formulas (CS-11 slides 19, 25)",
+          "text": "r = {{ nΣXY − (ΣX)(ΣY) // {{sqrt: nΣX² − (ΣX)²}} {{sqrt: nΣY² − (ΣY)²}} }}"
+        },
+        {
+          "label": "(i) Sums",
+          "text": "| X | Y | XY | X² | Y² |\n| 38 | 320 | 12160 | 1444 | 102400 |\n| 41 | 380 | 15580 | 1681 | 144400 |\n| 35 | 290 | 10150 | 1225 | 84100 |\n| 33 | 270 | 8910 | 1089 | 72900 |\n| 31 | 240 | 7440 | 961 | 57600 |\n| **178** | **1500** | **54240** | **6400** | **461400** |"
+        },
+        {
+          "label": "(i) Top of the formula",
+          "text": "nΣXY − (ΣX)(ΣY)\n= 5 × 54240 − 178 × 1500\n= 271200 − 267000\n= **4200**"
+        },
+        {
+          "label": "(i) Bottom of the formula",
+          "text": "{{sqrt: nΣX² − (ΣX)²}} {{sqrt: nΣY² − (ΣY)²}}\nX part: 5 × 6400 − 178² = 32000 − 31684 = 316,   √316 = 17.7764\nY part: 5 × 461400 − 1500² = 2307000 − 2250000 = 57000,   √57000 = 238.7467\nMultiply: 17.7764 × 238.7467 = 4244.0547"
+        },
+        {
+          "label": "(i) r",
+          "text": "r = {{ 4200 // 4244.0547 }} = **0.9896**"
+        },
+        {
+          "label": "(ii) Interpret (CS-11 slide 22)",
+          "text": "**Direction:** r is positive, so electricity use rises when temperature rises.\n**Strength:** above 0.75 is strong on the slide, so this is a **very strong positive** correlation.\n**For Delhi:** in extreme heat, air-conditioner use pushes demand up sharply. Planners should add peak capacity and heatwave load plans so the grid does not fail."
+        },
+        {
+          "label": "Calculator method (fx-82MS)",
+          "text": "Gives r in one go.\n1. **MODE 3 1** (REG, Lin), then clear old data: **SHIFT CLR 1 =**\n2. Enter each pair as x **,** y **M+**: 38 **,** 320 **M+**, 41 **,** 380 **M+**, 35 **,** 290 **M+**, 33 **,** 270 **M+**, 31 **,** 240 **M+**\n3. r: **SHIFT 2** (S-VAR) **► ► 3 =** → 0.9896\nThe sums for the hand steps: **SHIFT 1** (S-SUM) gives Σx², Σx, n; press **►** for Σy², Σy, Σxy."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Leaving out the interpretation in context (it carries marks). Using n − 1 somewhere in this formula: there is no n − 1 in it."
+        }
+      ],
+      "answer": "r = 0.9896: very strong positive; demand rises sharply in heatwaves",
+      "topic": "Correlation & regression"
+    },
+    {
+      "title": "Q2 · Simple exponential smoothing, α = 0.4 and 0.7 (5 marks)",
+      "tags": [
+        "CS-14",
+        "Time series"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Monthly demand (thousand requests). The January forecast equals the January actual."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Month",
+            "Demand"
+          ],
+          "rows": [
+            [
+              "Jan",
+              "82"
+            ],
+            [
+              "Feb",
+              "88"
+            ],
+            [
+              "Mar",
+              "91"
+            ],
+            [
+              "Apr",
+              "97"
+            ],
+            [
+              "May",
+              "95"
+            ],
+            [
+              "Jun",
+              "102"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(i) Forecast July with α = 0.4.\n(ii) Forecast July with α = 0.7.\n(iii) Which α suits sudden spikes in real-time AI demand?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "The July forecast for two values of α, then a one-line choice."
+        },
+        {
+          "label": "Slide formula (CS-14 slide 4)",
+          "text": "Fₜ₊₁ = αYₜ + (1 − α)Fₜ\nNew forecast = α × (this month’s actual) + (1 − α) × (this month’s forecast).\nStart: F_{Jan} = 82."
+        },
+        {
+          "label": "(i) α = 0.4",
+          "text": "Fₜ₊₁ = 0.4Yₜ + 0.6Fₜ\nF_{Feb} = 0.4 × 82 + 0.6 × 82 = 82\nF_{Mar} = 0.4 × 88 + 0.6 × 82 = 35.2 + 49.2 = 84.4\nF_{Apr} = 0.4 × 91 + 0.6 × 84.4 = 36.4 + 50.64 = 87.04\nF_{May} = 0.4 × 97 + 0.6 × 87.04 = 38.8 + 52.224 = 91.024\nF_{Jun} = 0.4 × 95 + 0.6 × 91.024 = 38 + 54.6144 = 92.6144\nF_{Jul} = 0.4 × 102 + 0.6 × 92.6144 = 40.8 + 55.5686 = **96.3686**"
+        },
+        {
+          "label": "(ii) α = 0.7",
+          "text": "Fₜ₊₁ = 0.7Yₜ + 0.3Fₜ\nF_{Feb} = 0.7 × 82 + 0.3 × 82 = 82\nF_{Mar} = 0.7 × 88 + 0.3 × 82 = 61.6 + 24.6 = 86.2\nF_{Apr} = 0.7 × 91 + 0.3 × 86.2 = 63.7 + 25.86 = 89.56\nF_{May} = 0.7 × 97 + 0.3 × 89.56 = 67.9 + 26.868 = 94.768\nF_{Jun} = 0.7 × 95 + 0.3 × 94.768 = 66.5 + 28.4304 = 94.9304\nF_{Jul} = 0.7 × 102 + 0.3 × 94.9304 = 71.4 + 28.4791 = **99.8791**"
+        },
+        {
+          "label": "(iii) Which α (CS-14 slide 10)",
+          "text": "Choose **α = 0.7**. A larger α puts more weight on the latest actual value, so the forecast reacts faster to a sudden spike. A small α smooths more and lags behind."
+        },
+        {
+          "label": "Calculator method (fx-82MS)",
+          "text": "Ans holds the last forecast, so each month is one edit.\n**α = 0.4**\n1. 82 **=**\n2. 0.6 **Ans** + 0.4 × 88 **=** → 82\n3. **◄ DEL DEL** 91 **=** → 84.4\n4. Repeat **◄ DEL DEL**, new value, **=** with 97, 95, 102 → 87.04, 91.024, **96.3686**\n**α = 0.7:** the same with 0.3 **Ans** + 0.7 × 88 → 82, 86.2, 89.56, 94.768, 94.9304, **99.8791**"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Stopping at June: the July forecast needs June’s actual (102). Rounding early: keep 4 decimals until the end."
+        }
+      ],
+      "answer": "July: 96.3686 (α = 0.4), 99.8791 (α = 0.7); choose α = 0.7 for spikes",
+      "topic": "Time series"
+    },
+    {
+      "title": "Q3(a) · Paired t-test, before and after (3 marks)",
+      "tags": [
+        "CS-9",
+        "Hypothesis testing"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Scores of 6 students before and after a revision strategy. At the 5% level, test whether the strategy improves performance."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Student",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "1",
+              "32",
+              "36"
+            ],
+            [
+              "2",
+              "35",
+              "38"
+            ],
+            [
+              "3",
+              "30",
+              "34"
+            ],
+            [
+              "4",
+              "33",
+              "37"
+            ],
+            [
+              "5",
+              "31",
+              "35"
+            ],
+            [
+              "6",
+              "34",
+              "39"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "The same 6 students measured twice, so this is a **paired t-test**. “Improves” means after > before: one-tailed (right)."
+        },
+        {
+          "label": "Slide formulas (CS-9 slides 44, 45)",
+          "text": "d = after − before,   d̄ = {{ Σd // n }},   s_{d} = {{sqrt: {{ Σ(d − d̄)² // n − 1 }}}}\nt = {{ d̄ − 0 // s_{d}/√n }},   df = n − 1"
+        },
+        {
+          "label": "Hypotheses",
+          "text": "H₀: μ_{d} = 0 (no improvement)\nH₁: μ_{d} > 0 (scores improve)"
+        },
+        {
+          "label": "Differences",
+          "text": "| Student | Before | After | d | d − d̄ | (d − d̄)² |\n| 1 | 32 | 36 | 4 | 0 | 0 |\n| 2 | 35 | 38 | 3 | −1 | 1 |\n| 3 | 30 | 34 | 4 | 0 | 0 |\n| 4 | 33 | 37 | 4 | 0 | 0 |\n| 5 | 31 | 35 | 4 | 0 | 0 |\n| 6 | 34 | 39 | 5 | 1 | 1 |\n| Total |  |  | 24 |  | 2 |\nd̄ = {{ 24 // 6 }} = **4**\ns_{d} = {{sqrt: {{ 2 // 5 }}}} = √0.4 = **0.6325**"
+        },
+        {
+          "label": "Test statistic",
+          "text": "t = {{ d̄ − 0 // s_{d}/√n }}\nBottom: √6 = 2.4495, so 0.6325 ÷ 2.4495 = 0.2582\nt = {{ 4 // 0.2582 }} = **15.4919**"
+        },
+        {
+          "label": "Critical value (CS-9 slide 40)",
+          "text": "**Table:** t table. **df** = 6 − 1 = **5**. H₁ has >, so use the “one-tail” heading, column 0.05.\n**Look up:** row 5, one-tail 0.05: **2.015**\n**Rule:** reject H₀ if t > 2.015."
+        },
+        {
+          "label": "Decision and conclusion",
+          "text": "15.4919 > 2.015, so **reject H₀**.\nAt the 5% level the revision strategy significantly improves scores."
+        },
+        {
+          "label": "Calculator method (fx-82MS)",
+          "text": "Gives d̄, s_{d} and t without a table.\n1. **MODE 2** (SD), then clear old data: **SHIFT CLR 1 =**\n2. Enter the differences with their counts (**SHIFT ,** types ;): 4 **SHIFT ,** 4 **M+**, 3 **M+**, 5 **M+**\n3. d̄: **SHIFT 2 1 =** → 4.   s_{d}: **SHIFT 2 3 =** → 0.6325 (xσn−1 divides by n − 1)\n4. t: **SHIFT 2 1** ÷ ( **SHIFT 2 3** ÷ **√** 6 ) **=** → 15.4919"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using a two-sample t-test: the same students appear twice, so pair them. Dividing by n instead of n − 1 for s_{d}."
+        }
+      ],
+      "answer": "d̄ = 4, s_{d} = 0.6325, t = 15.4919 > 2.015: reject H₀, the strategy improves scores",
+      "topic": "Hypothesis testing"
+    },
+    {
+      "title": "Q3(b) · One-sample z-test for a claimed mean (2 marks)",
+      "tags": [
+        "CS-9",
+        "Hypothesis testing"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Derm Assist is claimed to cut diagnosis time by 20 minutes. A test on 36 patients gives a mean cut of 18.2 minutes. Population σ = 7.5 minutes. Test the claim at the 5% level and interpret it for clinical use, including the risk of decision errors."
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "One sample mean, σ **known**, so a **one-sample z-test**. We check whether the true cut is less than the claimed 20: left-tailed."
+        },
+        {
+          "label": "Slide formula (Webinar 3 slide 21)",
+          "text": "z = {{ x̄ − μ // σ/√n }}"
+        },
+        {
+          "label": "Hypotheses",
+          "text": "H₀: μ = 20 (the claim holds)\nH₁: μ < 20 (the tool cuts less than claimed)"
+        },
+        {
+          "label": "Test statistic",
+          "text": "Top: 18.2 − 20 = −1.8\nBottom: √36 = 6, so 7.5 ÷ 6 = 1.25\nz = {{ −1.8 // 1.25 }} = **−1.44**"
+        },
+        {
+          "label": "Critical value (CS-9 slide 19)",
+          "text": "α = 0.05, left-tailed: **−1.65**. Reject H₀ if z < −1.65."
+        },
+        {
+          "label": "Decision and interpretation",
+          "text": "−1.44 > −1.65, so **do not reject H₀**. There is not enough evidence that the tool cuts less than 20 minutes, so the claim is not disproved.\n**Decision errors:** not rejecting H₀ risks a **Type II error**, keeping a false H₀: the tool may really save less than 20 minutes. (Type II error is not defined on the slides, so note it down.) Before full deployment the hospital should test more patients."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Writing “accept H₀” or “the claim is proved”. Leaving out the error-risk sentence the question asks for."
+        }
+      ],
+      "answer": "z = −1.44 > −1.65: do not reject H₀; possible Type II error, so test more patients",
+      "topic": "Hypothesis testing"
+    },
+    {
+      "title": "Q4 · One-way ANOVA, three fertilizers (5 marks)",
+      "tags": [
+        "CS-10",
+        "MLE & ANOVA"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Plant growth (cm) with three fertilizers. Test at α = 0.05 whether the mean growth differs (one-way ANOVA)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              "5",
+              "8",
+              "10"
+            ],
+            [
+              "6",
+              "9",
+              "11"
+            ],
+            [
+              "4",
+              "7",
+              "9"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "Three groups (k = 3), 3 values each, n = 9. Compare three means: **one-way ANOVA**."
+        },
+        {
+          "label": "Slide formulas (CS-10 slides 28, 32, 34)",
+          "text": "CF = {{ G² // n }},   SST = ΣΣx² − CF,   SSTR = Σ{{ Tᵢ² // nᵢ }} − CF,   SSE = SST − SSTR\nMSTR = {{ SSTR // k − 1 }},   MSE = {{ SSE // n − k }},   F = {{ MSTR // MSE }}"
+        },
+        {
+          "label": "Hypotheses",
+          "text": "H₀: μ_{A} = μ_{B} = μ_{C}\nH₁: at least one mean is different"
+        },
+        {
+          "label": "Totals",
+          "text": "A: 5 + 6 + 4 = 15,   B: 8 + 9 + 7 = 24,   C: 10 + 11 + 9 = 30\nG = 15 + 24 + 30 = **69**"
+        },
+        {
+          "label": "Correction factor",
+          "text": "CF = {{ G² // n }} = {{ 69² // 9 }} = {{ 4761 // 9 }} = **529**"
+        },
+        {
+          "label": "SST",
+          "text": "SST = ΣΣx² − CF\nA: 25 + 36 + 16 = 77,   B: 64 + 81 + 49 = 194,   C: 100 + 121 + 81 = 302\nΣΣx² = 77 + 194 + 302 = 573\nSST = 573 − 529 = **44**"
+        },
+        {
+          "label": "SSTR and SSE",
+          "text": "SSTR = Σ{{ Tᵢ² // nᵢ }} − CF = {{ 15² + 24² + 30² // 3 }} − 529 = {{ 1701 // 3 }} − 529 = 567 − 529 = **38**\nSSE = SST − SSTR = 44 − 38 = **6**"
+        },
+        {
+          "label": "ANOVA table",
+          "text": "MSTR = 38 ÷ 2 = 19,   MSE = 6 ÷ 6 = 1,   F = 19 ÷ 1 = **19**\n| Source | df | SS | MS | F |\n| Between groups | k − 1 = 2 | 38 | 19 | 19 |\n| Within groups | n − k = 6 | 6 | 1 |  |\n| Total | n − 1 = 8 | 44 |  |  |"
+        },
+        {
+          "label": "Critical value (CS-10 slide 36)",
+          "text": "F table, α = 0.05. df1 = 2 (column), df2 = 6 (row): **5.14**\nReject H₀ if F > 5.14."
+        },
+        {
+          "label": "Decision and conclusion",
+          "text": "19 > 5.14, so **reject H₀**.\nAt the 5% level the fertilizers give significantly different mean growth."
+        },
+        {
+          "label": "Calculator method (fx-82MS)",
+          "text": "Gets SST and SSTR from the SD mode. SST = n × σn², where σn is the calculator's xσn.\n**SST**\n1. **MODE 2** (SD), then clear old data: **SHIFT CLR 1 =**\n2. Enter all 9 values: 5 **M+** 6 **M+** 4 **M+** 8 **M+** 9 **M+** 7 **M+** 10 **M+** 11 **M+** 9 **M+**\n3. 9 × **SHIFT 2 2 x² =** → 44   (**SHIFT 1 1 =** gives ΣΣx² = 573 for the hand step)\n**SSTR**\n4. Clear again, then enter each group mean with its group size: 5 **SHIFT ,** 3 **M+**, 8 **SHIFT ,** 3 **M+**, 10 **SHIFT ,** 3 **M+**\n5. 9 × **SHIFT 2 2 x² =** → 38\nSSE = 44 − 38 = 6."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Swapping df1 and df2 in the F table. Leaving out the ANOVA table."
+        }
+      ],
+      "answer": "SST = 44, SSTR = 38, SSE = 6, F = 19 > 5.14: reject H₀",
+      "topic": "MLE & ANOVA"
+    },
+    {
+      "title": "Q5 · Regression line for irrigation and yield (5 marks)",
+      "tags": [
+        "CS-11",
+        "Correlation & regression"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Ten rooftop gardens in Mumbai: water input X (L/m²/day) and yield Y (kg/m²)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Garden",
+            "X (L/m²/day)",
+            "Y (kg/m²)"
+          ],
+          "rows": [
+            [
+              "G1",
+              "3.0",
+              "1.8"
+            ],
+            [
+              "G2",
+              "4.2",
+              "2.5"
+            ],
+            [
+              "G3",
+              "2.5",
+              "1.6"
+            ],
+            [
+              "G4",
+              "5.1",
+              "2.9"
+            ],
+            [
+              "G5",
+              "3.8",
+              "2.3"
+            ],
+            [
+              "G6",
+              "6.0",
+              "2.7"
+            ],
+            [
+              "G7",
+              "2.0",
+              "1.2"
+            ],
+            [
+              "G8",
+              "4.5",
+              "2.6"
+            ],
+            [
+              "G9",
+              "5.5",
+              "2.8"
+            ],
+            [
+              "G10",
+              "3.3",
+              "2.0"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(i) Fit Y = β₀ + β₁X. [2]\n(ii) Is a linear model appropriate? What does the pattern suggest? [1]\n(iii) What water range gives the best yield per unit water? Justify with your model and real-world limits such as water scarcity. [2]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "(i) The least-squares line, n = 10. (ii) Whether the points follow a straight line. (iii) A water range."
+        },
+        {
+          "label": "Slide formulas (CS-11 slide 46 · Page 146)",
+          "text": "Slope: β₁ = {{ nΣXY − (ΣX)(ΣY) // nΣX² − (ΣX)² }}\nIntercept: β₀ = Ȳ − β₁X̄\nLine: Ŷ = β₀ + β₁X"
+        },
+        {
+          "label": "(i) Sums",
+          "text": "ΣX = 39.9,   ΣY = 22.4,   ΣXY = 95.73,   ΣX² = 174.73"
+        },
+        {
+          "label": "(i) Slope",
+          "text": "β₁ = {{ nΣXY − (ΣX)(ΣY) // nΣX² − (ΣX)² }}\nTop: 10 × 95.73 − 39.9 × 22.4 = 957.3 − 893.76 = 63.54\nBottom: 10 × 174.73 − 39.9² = 1747.3 − 1592.01 = 155.29\nβ₁ = {{ 63.54 // 155.29 }} = **0.4092**"
+        },
+        {
+          "label": "(i) Intercept and line",
+          "text": "β₀ = Ȳ − β₁X̄\nX̄ = 3.99,   Ȳ = 2.24\nβ₀ = 2.24 − 0.4092 × 3.99 = 2.24 − 1.6326 = **0.6074**\n**Ŷ = 0.6074 + 0.4092X**"
+        },
+        {
+          "label": "(ii) Residuals (CS-11 slide 54 · Page 148)",
+          "text": "Residual = Y − Ŷ. Sorted by X:\n| X | Y | Ŷ | Y − Ŷ |\n| 2.0 | 1.2 | 1.426 | −0.226 |\n| 2.5 | 1.6 | 1.630 | −0.030 |\n| 3.0 | 1.8 | 1.835 | −0.035 |\n| 3.3 | 2.0 | 1.958 | 0.042 |\n| 3.8 | 2.3 | 2.162 | 0.138 |\n| 4.2 | 2.5 | 2.326 | 0.174 |\n| 4.5 | 2.6 | 2.449 | 0.151 |\n| 5.1 | 2.9 | 2.694 | 0.206 |\n| 5.5 | 2.8 | 2.858 | −0.058 |\n| 6.0 | 2.7 | 3.062 | −0.362 |\nNegative at both ends and positive in the middle: the points **bend**. Yield rises with water, then levels off and falls after about 5 L/m²/day (G9, G6). The straight line fits the middle only. The pattern suggests **diminishing returns**, so a curved model fits better."
+        },
+        {
+          "label": "(iii) Yield per unit water",
+          "text": "Water-use efficiency = Y ÷ X:\n| X | Y | Y ÷ X |\n| 2.0 | 1.2 | 0.60 |\n| 2.5 | 1.6 | 0.64 |\n| 3.0 | 1.8 | 0.60 |\n| 3.3 | 2.0 | 0.61 |\n| 3.8 | 2.3 | 0.61 |\n| 4.2 | 2.5 | 0.60 |\n| 4.5 | 2.6 | 0.58 |\n| 5.1 | 2.9 | 0.57 |\n| 5.5 | 2.8 | 0.51 |\n| 6.0 | 2.7 | 0.45 |\nUp to about 4.5 the efficiency stays near 0.6 while the yield keeps rising. Beyond 5 extra water adds little or no yield, so efficiency drops.\n**Best range: about 3.5–4.5 L/m²/day.** It gives a good yield (2.3–2.6 kg/m²) at near-top efficiency, saves water in water-scarce Mumbai and avoids over-irrigation (nutrient leaching, energy cost)."
+        },
+        {
+          "label": "Calculator method (fx-82MS)",
+          "text": "Gives β₀, β₁ and every Ŷ.\n1. **MODE 3 1** (REG, Lin), then clear old data: **SHIFT CLR 1 =**\n2. Enter the 10 pairs as x **,** y **M+**: 3 **,** 1.8 **M+**, 4.2 **,** 2.5 **M+**, … 3.3 **,** 2 **M+**\n3. β₀ = A: **SHIFT 2 ► ► 1 =** → 0.6074.   β₁ = B: **SHIFT 2 ► ► 2 =** → 0.4092\n4. Ŷ for any X, e.g. X = 2: 2 **SHIFT 2 ► ► ► 2 =** → 1.426\nThe sums for the hand steps: **SHIFT 1** gives ΣX², ΣX, n; **►** gives ΣY², ΣY, ΣXY."
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Saying “linear is fine” because the slope is positive: the residual pattern shows a bend. Giving a single number for (iii) instead of a range with a reason."
+        }
+      ],
+      "answer": "Ŷ = 0.6074 + 0.4092X; curved pattern (diminishing returns); best range about 3.5–4.5 L/m²/day",
+      "topic": "Correlation & regression"
+    },
+    {
+      "title": "Q6 · Two-component GMM for lunch times (5 marks)",
+      "tags": [
+        "CS-15",
+        "GMM & EM"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Lunch durations are bimodal. A two-component GMM with equal weights:\nComponent 1 (quick eaters): mean 22 min, variance 12\nComponent 2 (leisurely eaters): mean 40 min, variance 15\n(a) Write the probability density function. [2]\n(b) A student takes 25 minutes. Which component more likely generated it? [2]\n(c) Why is a GMM better than one Gaussian for bimodal data? [1]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "(a) The mixture density with numbers in. (b) The responsibilities at x = 25. (c) One reason."
+        },
+        {
+          "label": "Slide formulas (CS-15 slides 34, 35, 36 · Page 203)",
+          "text": "p(x) = π₁N(x ∣ μ₁, σ₁²) + π₂N(x ∣ μ₂, σ₂²)\nN(x ∣ μ, σ²) = {{ 1 // √(2π) σ }} exp(−{{ (x − μ)² // 2σ² }})\nγ₁(x) = {{ π₁N(x ∣ μ₁, σ₁²) // p(x) }}\nThe question gives the **variance** σ², so σ = √variance: σ₁ = √12 = 3.4641, σ₂ = √15 = 3.873."
+        },
+        {
+          "label": "(a) Write the mixture (CS-15 slide 36)",
+          "text": "Equal weights: π₁ = π₂ = 0.5.\np(x) = {{ 0.5 // √(2π) √12 }} exp(−{{ (x − 22)² // 24 }}) + {{ 0.5 // √(2π) √15 }} exp(−{{ (x − 40)² // 30 }})"
+        },
+        {
+          "label": "(b) Each component at x = 25",
+          "text": "N(x ∣ μ, σ²) = {{ 1 // √(2π) σ }} exp(−{{ (x − μ)² // 2σ² }})\nComponent 1: (25 − 22)² ÷ 24 = 9 ÷ 24 = 0.375,   e^{−0.375} = 0.6873\n√(2π) × 3.4641 = 8.6832, so N₁ = 0.6873 ÷ 8.6832 = **0.079151**\nComponent 2: (25 − 40)² ÷ 30 = 225 ÷ 30 = 7.5,   e^{−7.5} = 0.000553\n√(2π) × 3.873 = 9.7081, so N₂ = 0.000553 ÷ 9.7081 = **0.00005697**"
+        },
+        {
+          "label": "(b) Responsibilities (CS-15 slide 37 · Page 204)",
+          "text": "γ₁ = {{ π₁N₁ // π₁N₁ + π₂N₂ }}\nπ₁N₁ = 0.5 × 0.079151 = 0.039576\nπ₂N₂ = 0.5 × 0.00005697 = 0.00002849\np(25) = 0.039576 + 0.00002849 = 0.039604\nγ₁ = {{ 0.039576 // 0.039604 }} = **0.9993**,   γ₂ = 1 − 0.9993 = **0.0007**\n0.9993 > 0.0007, so **component 1 (quick eaters)** most likely generated 25 minutes."
+        },
+        {
+          "label": "(c) Why a GMM (CS-15 slide 18)",
+          "text": "Bimodal data has two peaks. One Gaussian has only one peak and would put its mean near 31 minutes, where few students are. A GMM gives each group its own mean, variance and weight, so it captures both peaks."
+        },
+        {
+          "label": "Calculator method (fx-82MS)",
+          "text": "Each weighted density in one line, stored in A and B (**SHIFT EXP** is π, **SHIFT ln** is eˣ).\n1. 0.5 × **SHIFT ln** ( **(−)** 9 ÷ 24 ) ÷ **√** ( 2 × **SHIFT EXP** × 12 ) **=** → 0.039576, then **SHIFT STO A**\n2. 0.5 × **SHIFT ln** ( **(−)** 225 ÷ 30 ) ÷ **√** ( 2 × **SHIFT EXP** × 15 ) **=** → 0.00002849, then **SHIFT STO B**\n3. γ₁: **ALPHA A** ÷ ( **ALPHA A** + **ALPHA B** ) **=** → 0.9993"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using the variance (12) as σ in the formula. Saying “25 is closer to 22” without computing the responsibilities."
+        }
+      ],
+      "answer": "(a) 0.5 N(22, 12) + 0.5 N(40, 15) written out (b) γ₁ = 0.9993: quick eaters (c) two peaks need two components",
+      "topic": "GMM & EM"
+    },
+    {
+      "title": "Q7(a) · 95% t-interval for mean cadence (2 marks)",
+      "tags": [
+        "CS-9",
+        "Sampling & estimation"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Cadence of 20 healthy men. Find a 95% confidence interval for the population mean."
+        },
+        {
+          "type": "p",
+          "text": "0.95, 0.85, 0.92, 0.95, 0.93, 0.86, 1.00, 0.92, 0.85, 0.81, 0.78, 0.93, 0.93, 1.05, 0.93, 1.06, 1.06, 0.96, 0.81, 0.96"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "n = 20 and σ is not given, so a **t-interval** with the sample s."
+        },
+        {
+          "label": "Slide formula (Webinar 3 slide 6)",
+          "text": "Interval = x̄ ± t_{α/2, n−1} · {{ s // √n }},   s = {{sqrt: {{ Σ(x − x̄)² // n − 1 }}}}"
+        },
+        {
+          "label": "Mean",
+          "text": "Σx = 18.51\nx̄ = {{ 18.51 // 20 }} = **0.9255**"
+        },
+        {
+          "label": "Standard deviation",
+          "text": "Σ(x − x̄)² = 0.1245 (square each x − 0.9255 and add)\ns = {{sqrt: {{ 0.1245 // 19 }}}} = √0.006552 = **0.0809**"
+        },
+        {
+          "label": "Find t (CS-9 slide 40)",
+          "text": "df = 20 − 1 = **19**. 95%, two ends: two-tails column 0.05.\nRow 19: t = **2.093**"
+        },
+        {
+          "label": "Build the interval",
+          "text": "SE = 0.0809 ÷ √20 = 0.0809 ÷ 4.4721 = 0.0181\nMargin = 2.093 × 0.0181 = 0.0379\nLower = 0.9255 − 0.0379 = 0.8876\nUpper = 0.9255 + 0.0379 = 0.9634\n95% interval: **(0.8876, 0.9634)**"
+        },
+        {
+          "label": "Calculator method (fx-82MS)",
+          "text": "Enter repeated values once with a count.\n1. **MODE 2** (SD), then clear old data: **SHIFT CLR 1 =**\n2. Enter each value **SHIFT ,** count **M+**: 0.95 ; 2, 0.85 ; 2, 0.92 ; 2, 0.93 ; 4, 0.81 ; 2, 1.06 ; 2, 0.96 ; 2, then 0.86, 1, 0.78, 1.05 with **M+** alone\n3. n: **SHIFT 1 3 =** → 20.   x̄: **SHIFT 2 1 =** → 0.9255.   s: **SHIFT 2 3 =** → 0.0809\n4. Margin: 2.093 × **SHIFT 2 3** ÷ **√** 20 **=** → 0.0379"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using z = 1.96: σ is unknown, so use t with df = 19."
+        }
+      ],
+      "answer": "x̄ = 0.9255, s = 0.0809, t = 2.093: (0.8876, 0.9634)",
+      "topic": "Sampling & estimation"
+    },
+    {
+      "title": "Q7(b) · Residual mean, variance and white noise (3 marks)",
+      "tags": [
+        "CS-13",
+        "Time series"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Residuals of a forecasting model: 2, −1, 0, 1, −2, 1, −1, 0.\n(i) Compute the sample mean and the sample variance.\n(ii) Can the series be considered white noise?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "(i) x̄ and s² for n = 8. (ii) A white-noise check."
+        },
+        {
+          "label": "Slide formulas",
+          "text": "x̄ = {{ Σx // n }},   s² = {{ Σ(x − x̄)² // n − 1 }}\nr_{k} = {{ Σ(Yₜ − Ȳ)(Yₜ₋ₖ − Ȳ) // Σ(Yₜ − Ȳ)² }} (CS-13 slides 11, 12)"
+        },
+        {
+          "label": "(i) Mean",
+          "text": "Σx = 2 − 1 + 0 + 1 − 2 + 1 − 1 + 0 = 0\nx̄ = 0 ÷ 8 = **0**"
+        },
+        {
+          "label": "(i) Variance",
+          "text": "The mean is 0, so x − x̄ = x.\nΣx² = 4 + 1 + 0 + 1 + 4 + 1 + 1 + 0 = 12\ns² = {{ 12 // 7 }} = **1.7143**"
+        },
+        {
+          "label": "(ii) Lag-1 autocorrelation",
+          "text": "r₁ = {{ Σ(Yₜ − Ȳ)(Yₜ₋₁ − Ȳ) // Σ(Yₜ − Ȳ)² }}\nProducts of neighbours: (−1)(2) = −2, (0)(−1) = 0, (1)(0) = 0, (−2)(1) = −2, (1)(−2) = −2, (−1)(1) = −1, (0)(−1) = 0\nSum = −7\nr₁ = {{ −7 // 12 }} = **−0.5833**"
+        },
+        {
+          "label": "(ii) White noise? (CS-13 slides 18, 20)",
+          "text": "White noise: mean 0, constant variance, no autocorrelation (every r inside ±2/√n).\n2 ÷ √8 = 0.7071\nMean = 0. |r₁| = 0.5833 < 0.7071, inside the bound. The values move up and down around 0 with no trend.\n**Yes, the residuals can be treated as white noise.**"
+        },
+        {
+          "label": "Calculator method (fx-82MS)",
+          "text": "Mean and variance straight from the SD mode.\n1. **MODE 2** (SD), then clear old data: **SHIFT CLR 1 =**\n2. 2 **M+** **(−)** 1 **M+** 0 **M+** 1 **M+** **(−)** 2 **M+** 1 **M+** **(−)** 1 **M+** 0 **M+**\n3. x̄: **SHIFT 2 1 =** → 0.   s²: **SHIFT 2 3 x² =** → 1.7143"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Dividing by n (8) instead of n − 1 (7) for the sample variance. Saying “white noise” without giving the conditions."
+        }
+      ],
+      "answer": "x̄ = 0, s² = 1.7143, r₁ = −0.5833 inside ±0.7071: white noise",
+      "topic": "Time series"
+    },
+    {
+      "title": "Q8 · Two-proportion z-test, vaccination in two cities (5 marks)",
+      "tags": [
+        "CS-9",
+        "Hypothesis testing"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "City A: 180 of 300 sampled residents vaccinated. City B: 135 of 250. At the 5% level, test whether the vaccinated proportions differ.\n(This question is not in the photos; it is from the paper PDF.)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "What is asked",
+          "text": "Two groups with counts out of a total: **two-proportion z-test**. “Differ” gives ≠: two-tailed."
+        },
+        {
+          "label": "Slide formulas (Webinar 3 slide 23)",
+          "text": "p̂₁ = {{ x₁ // n₁ }},   p̂₂ = {{ x₂ // n₂ }},   p̂ = {{ x₁ + x₂ // n₁ + n₂ }},   q̂ = 1 − p̂\nz = {{ p̂₁ − p̂₂ // {{sqrt: p̂q̂ ({{ 1 // n₁ }} + {{ 1 // n₂ }})}} }}"
+        },
+        {
+          "label": "Hypotheses",
+          "text": "H₀: p₁ = p₂\nH₁: p₁ ≠ p₂ (two-tailed)"
+        },
+        {
+          "label": "Proportions",
+          "text": "p̂₁ = {{ 180 // 300 }} = **0.6**,   p̂₂ = {{ 135 // 250 }} = **0.54**\np̂ = {{ 180 + 135 // 300 + 250 }} = {{ 315 // 550 }} = **0.5727**,   q̂ = 0.4273"
+        },
+        {
+          "label": "Standard error",
+          "text": "p̂q̂ = 0.5727 × 0.4273 = 0.2447\n1/300 + 1/250 = 0.003333 + 0.004 = 0.007333\n0.2447 × 0.007333 = 0.0017946\nSE = √0.0017946 = **0.04236**"
+        },
+        {
+          "label": "Test statistic",
+          "text": "z = {{ 0.6 − 0.54 // 0.04236 }} = {{ 0.06 // 0.04236 }} = **1.4164**"
+        },
+        {
+          "label": "Critical value (CS-9 slide 19)",
+          "text": "α = 0.05, two-tailed: **±1.96**. Reject H₀ if |z| > 1.96."
+        },
+        {
+          "label": "Decision and conclusion",
+          "text": "1.4164 < 1.96, so **do not reject H₀**.\nAt the 5% level there is no significant difference in vaccination rates between the two cities."
+        },
+        {
+          "label": "Calculator method (fx-82MS)",
+          "text": "The whole z in one line, so nothing is rounded midway:\n( 0.6 − 0.54 ) ÷ **√** ( 315 ÷ 550 × ( 1 − 315 ÷ 550 ) × ( 1 ÷ 300 + 1 ÷ 250 ) ) **=** → 1.4164"
+        },
+        {
+          "label": "Where marks are lost",
+          "text": "Using the one-tailed 1.65: “difference” means two-tailed. Using p̂₁ and p̂₂ separately in the SE instead of the pooled p̂."
+        }
+      ],
+      "answer": "p̂ = 0.5727, z = 1.4164 < 1.96: do not reject H₀",
+      "topic": "Hypothesis testing"
+    }
+  ]
+}

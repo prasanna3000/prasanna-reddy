@@ -1,0 +1,43 @@
+{
+ "id": "exam-day",
+ "title": "On the day of the exam · ISM",
+ "subtitle": "Formulas to find fast on 12 Dec",
+ "lesson": [
+  {
+   "title": "Quick checks",
+   "lead": "Formulas worth knowing where to find.",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "1. Pooled variance (two small samples)"
+    },
+    {
+     "type": "formula",
+     "text": "sₚ² = {{ (n₁ − 1)s₁² + (n₂ − 1)s₂² // n₁ + n₂ − 2 }}",
+     "caption": "Webinar 3 slide 22 · Page 237, bottom right. Not on the CS-9 slides."
+    },
+    {
+     "type": "formula",
+     "text": "t = {{ x̄₁ − x̄₂ // sₚ √(1/n₁ + 1/n₂) }},   df = n₁ + n₂ − 2",
+     "caption": "CS-9 slide 42 · Page 113, top left"
+    },
+    {
+     "type": "p",
+     "text": "Example: [Saurabh sir P7](#/sem1/aiml-zc418/p-sps/worked/7)"
+    }
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Pooled variance",
+   "formula": "sₚ² = {{ (n₁ − 1)s₁² + (n₂ − 1)s₂² // n₁ + n₂ − 2 }}",
+   "note": "Webinar 3 slide 22 · Page 237. sₚ is its square root."
+  },
+  {
+   "name": "Two-sample t (pooled)",
+   "formula": "t = {{ x̄₁ − x̄₂ // sₚ √(1/n₁ + 1/n₂) }}",
+   "note": "CS-9 slide 42 · Page 113. df = n₁ + n₂ − 2."
+  }
+ ]
+}

@@ -1,0 +1,3611 @@
+{
+  "id": "ch03",
+  "title": "Linear Models for Regression",
+  "subtitle": "Contact sessions 3–4 · Least squares, gradient descent, basis functions, bias and variance, Ridge and Lasso",
+  "lesson": [
+    {
+      "title": "Prerequisites: only three things",
+      "lead": "Each has its own part next (P1–P3). If you can do the quick check, skip them.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "**P1 · Means and deviations:** the two sums behind every fitted line. Slides: `ML_CS 34_916 Aug 2026.pdf`, p. 13–14.",
+            "**P2 · A 2 × 2 inverse:** needed when the question says \"closed form with matrices\". Slides: p. 30.",
+            "**P3 · Derivative as slope:** set it to zero, or walk against it. Slides: p. 21, 46."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Quick check (2 minutes)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Deviations of 2, 4, 9 from their mean? → *Answer:* mean 5, so −3, −1, 4. They add to 0.",
+            "Inverse of [[2, 1], [1, 1]]? → *Answer:* determinant 1, so [[1, −1], [−1, 2]].",
+            "Where is (w − 3)² smallest? → *Answer:* 2(w − 3) = 0, so w = 3."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P1 · Means and deviations",
+      "lead": "Source: the table on slide p. 13.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Find the two means x̄ and ȳ.",
+            "Subtract: x − x̄ and y − ȳ for every row.",
+            "Multiply the two columns, and square the x column.",
+            "Add: **S_{xy}** = Σ(x − x̄)(y − ȳ), **S_{xx}** = Σ(x − x̄)²."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: x = 1, 2, 3 and y = 2, 4, 5. Means 2 and 3.667."
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "y",
+            "x − x̄",
+            "y − ȳ",
+            "product",
+            "square"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "−1",
+              "−1.667",
+              "1.667",
+              "1"
+            ],
+            [
+              "2",
+              "4",
+              "0",
+              "0.333",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "5",
+              "1",
+              "1.333",
+              "1.333",
+              "1"
+            ],
+            [
+              "",
+              "",
+              "**0**",
+              "**0**",
+              "**3**",
+              "**2**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Both deviation columns must add to 0 (up to rounding). If not, a mean is wrong."
+        }
+      ],
+      "check": {
+        "cards": [
+          0,
+          1
+        ],
+        "quiz": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "title": "P2 · A 2 × 2 inverse",
+      "lead": "Source: the matrix on slide p. 30.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "inverse of [[a, b], [c, d]] = {{1 // ad − bc}} · [[d, −b], [−c, a]]",
+          "caption": "Standard result; used without proof on slide p. 30"
+        },
+        {
+          "type": "p",
+          "text": "Example from the slide: [[5, 15], [15, 55]]. Determinant = 275 − 225 = 50."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Swap the diagonal: 55 and 5.",
+            "Change the sign of the others: −15 and −15.",
+            "Divide by 50: **[[1.1, −0.3], [−0.3, 0.1]]**."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "If the determinant is 0 there is no inverse. In regression that means two columns carry the same information (p. 29)."
+        }
+      ],
+      "check": {
+        "cards": [
+          2
+        ],
+        "quiz": [
+          2
+        ]
+      }
+    },
+    {
+      "title": "P3 · Derivative as slope",
+      "lead": "Source: slides p. 20–23, 46.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The error of a line, drawn against one weight, is a **bowl**. The derivative is the slope of the bowl."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Slope zero:** you are at the bottom. Solve derivative = 0. This is the **closed form**.",
+            "**Slope positive:** the bottom is to the left, so lower w. **Slope negative:** raise w. Repeating this is **gradient descent**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: E(w) = 10 − 8w + 2w². Derivative −8 + 4w = 0 gives **w = 2**, and E(2) = 2."
+        },
+        {
+          "type": "p",
+          "text": "One gradient step from w = 0 with α = 0.1: slope −8, so w = 0 − 0.1 × (−8) = **0.8**. It moved towards 2."
+        }
+      ],
+      "check": {
+        "cards": [
+          3
+        ],
+        "quiz": [
+          3
+        ]
+      }
+    },
+    {
+      "title": "What linear regression is (p. 5–10)",
+      "lead": "Draw the best straight line, then read predictions off it.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Watch first"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · The Main Ideas of Fitting a Line to Data](https://www.youtube.com/watch?v=PaFPbb66DxQ): why we square the errors. Start here.",
+            "[▶ Mahesh Huddar · Linear Regression Algorithm, solved numerical example](https://www.youtube.com/watch?v=QcPycBZomac): the table method by hand.",
+            "[▶ StatQuest · Gradient Descent, Step-by-Step](https://www.youtube.com/watch?v=sDv4f4s2SB8): slope, step size and repeat, with numbers.",
+            "[▶ StatQuest · Regularization Part 1: Ridge (L2) Regression](https://www.youtube.com/watch?v=Q81RR3yKn30): what the penalty does to the line.",
+            "[▶ StatQuest · Regularization Part 2: Lasso (L1) Regression](https://www.youtube.com/watch?v=NGf0voTMlcs): why a weight can reach exactly zero."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Everyday version:** you have six restaurant bills and the tips left. You draw a line through the dots. For a new bill you read the tip from the line."
+        },
+        {
+          "type": "formula",
+          "text": "h(x) = θ₀ + θ₁x",
+          "caption": "Slide: *Linear Regression : Least Squares* (p. 16). θ₀ = intercept, θ₁ = slope."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Question",
+            "Answer",
+            "Slides"
+          ],
+          "rows": [
+            [
+              "What is \"best\"?",
+              "Smallest squared error",
+              "p. 11–20"
+            ],
+            [
+              "How do we find it?",
+              "Solve once (closed form) or step downhill (gradient descent)",
+              "p. 24–71"
+            ],
+            [
+              "How good is it?",
+              "MSE, MAE, RMSE, R²",
+              "p. 72–74"
+            ],
+            [
+              "What if it is too simple or too wild?",
+              "Basis functions; Ridge and Lasso",
+              "p. 75–101"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          4,
+          5
+        ],
+        "quiz": [
+          4
+        ]
+      }
+    },
+    {
+      "title": "Previous-year questions: where 7% comes from",
+      "lead": "Every linear-regression question in the five ML end-sem papers.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Q",
+            "Marks",
+            "What was asked",
+            "Solution"
+          ],
+          "rows": [
+            [
+              "2021 makeup",
+              "Q3",
+              "7",
+              "Line through the origin: error table, best w, predict",
+              "[Open Q3 →](#/sem1/aiml-zg565/p-es-mkp-2021/worked/3)"
+            ],
+            [
+              "Mar 2026 regular",
+              "Q1",
+              "3",
+              "Lasso or an ensemble, for a regulator",
+              "[Open Q1 →](#/sem1/aiml-zg565/p-es-reg-2026/worked/1)"
+            ],
+            [
+              "Mar 2026 makeup",
+              "Q1",
+              "4",
+              "Ridge with λ = 0, 0.01, 10⁴",
+              "[Open Q1 →](#/sem1/aiml-zg565/p-es-mkp-2026/worked/1)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How the percentage is worked out"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Marks",
+            "Paper total",
+            "Share of that paper"
+          ],
+          "rows": [
+            [
+              "2021 regular",
+              "0",
+              "40",
+              "0%"
+            ],
+            [
+              "2021 makeup",
+              "7",
+              "40",
+              "17.5%"
+            ],
+            [
+              "Mar 2026 regular",
+              "3",
+              "40",
+              "7.5%"
+            ],
+            [
+              "Mar 2026 makeup",
+              "4",
+              "40",
+              "10%"
+            ],
+            [
+              "May 2026",
+              "0",
+              "80",
+              "0%"
+            ],
+            [
+              "**All five, scaled to 40 each**",
+              "**14**",
+              "**200**",
+              "**7%**"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Where to spend your time",
+          "text": "Learn the **Ridge and Lasso** parts first: they are quick, and both March 2026 papers asked them. Then do one closed-form numerical: [Practice Paper 01 Q1](#/sem1/aiml-zg565/p-pp01/worked/1) gives it 6 marks.",
+          "color": "blue"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A related 3-mark question compares linear regression, logistic regression and a tree: [Mar 2026 regular Q7](#/sem1/aiml-zg565/p-es-reg-2026/worked/7). Its marks are not counted here.",
+            "This chapter is pre-mid syllabus, so the mid-sem papers ask it more."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          6,
+          7
+        ],
+        "quiz": [
+          5
+        ]
+      }
+    },
+    {
+      "title": "Syllabus map: topics and numerical types",
+      "lead": "The slides for sessions 3 and 4 are in `ML_CS 34_916 Aug 2026.pdf`.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Topic (slide p. 4)",
+            "What it means",
+            "Parts in this chapter"
+          ],
+          "rows": [
+            [
+              "**Direct solution**",
+              "Solve for the best line in one go",
+              "Slope and intercept · Matrices · Through the origin"
+            ],
+            [
+              "**Gradient descent**",
+              "Step downhill repeatedly",
+              "One step · Two features · Learning rate"
+            ],
+            [
+              "**Linear basis function**",
+              "Curves from a linear model",
+              "Basis functions"
+            ],
+            [
+              "**Bias vs variance**",
+              "Too simple or too wild",
+              "Bias and variance · Ridge · Lasso · Choosing λ"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "File to carry",
+          "text": "`ML_CS 3_9 Aug 2026.pdf` is an earlier version without the numerical example on p. 56–62. After p. 55 its page numbers are 7 lower. All pages here refer to the later file.",
+          "color": "blue"
+        },
+        {
+          "type": "h",
+          "text": "Every numerical type"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "What you are asked",
+            "Where"
+          ],
+          "rows": [
+            [
+              "Closed form",
+              "θ₀, θ₁, prediction, R²",
+              "PP01 Q1; slides p. 13–15, 30; Sourabh P1, P4"
+            ],
+            [
+              "Through the origin",
+              "E(w) for several w, best w",
+              "2021 mkp Q3"
+            ],
+            [
+              "Gradient descent",
+              "One or two iterations, cost before and after",
+              "Slides p. 56–63; Sourabh P2, P3"
+            ],
+            [
+              "Ridge and Lasso",
+              "Shrunk slope; modified update",
+              "PP01 Q1(d); slides p. 100–101; Sourabh P1, P4"
+            ],
+            [
+              "Theory",
+              "λ, sparsity, bias and variance",
+              "Mar 2026 reg Q1; Mar 2026 mkp Q1"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          8
+        ],
+        "quiz": [
+          6
+        ]
+      }
+    },
+    {
+      "title": "Slide formula sheet: every formula and its page",
+      "lead": "Page numbers are positions in `ML_CS 34_916 Aug 2026.pdf`. In the exam, write the formula first, then substitute.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "What",
+            "Formula",
+            "Slide (title, page)"
+          ],
+          "rows": [
+            [
+              "Hypothesis",
+              "h(x) = θ₀ + θ₁x",
+              "*Linear Regression : Least Squares* (p. 16)"
+            ],
+            [
+              "Cost",
+              "J(θ) = (1/2n) Σ(h(x) − y)²",
+              "*Linear Regression : Least Squares* (p. 16)"
+            ],
+            [
+              "Slope",
+              "θ₁ = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)²",
+              "*Compute θ₁ (slope)* (p. 13)"
+            ],
+            [
+              "Intercept",
+              "θ₀ = ȳ − θ₁x̄",
+              "*Compute θ₀ (intercept)* (p. 14)"
+            ],
+            [
+              "Closed form",
+              "θ = (XᵀX)⁻¹Xᵀy",
+              "*Vectorization* (p. 28)"
+            ],
+            [
+              "Gradient descent",
+              "θⱼ ← θⱼ − α·(1/n) Σ(h(x) − y)xⱼ",
+              "*Gradient Descent for Linear Regression* (p. 54)"
+            ],
+            [
+              "Gradient in matrix form",
+              "∇J = (1/N) Xᵀe, with e = ŷ − y",
+              "*Numerical Example: Computing Gradient* (p. 59)"
+            ],
+            [
+              "MSE",
+              "(1/N) Σ(y − ŷ)²",
+              "*Evaluation of Linear Regression Model* (p. 73)"
+            ],
+            [
+              "MAE",
+              "(1/N) Σ∣y − ŷ∣",
+              "*Evaluation of Linear Regression Model* (p. 73)"
+            ],
+            [
+              "RMSE",
+              "√MSE",
+              "*Evaluation of Linear Regression Model* (p. 73)"
+            ],
+            [
+              "R²",
+              "1 − SS(residual)/SS(total)",
+              "*Evaluation of Linear Regression Model* (p. 74)"
+            ],
+            [
+              "Basis functions",
+              "y(x, w) = Σ wⱼφⱼ(x) = wᵀφ(x)",
+              "*Linear Basis Function Models* (p. 78)"
+            ],
+            [
+              "Ridge cost",
+              "J = (1/2n) Σ(h(x) − y)² + (λ/2) Σθⱼ²",
+              "*Ridge Regression* (p. 96)"
+            ],
+            [
+              "Ridge update",
+              "θⱼ ← θⱼ(1 − αλ) − α·(1/n) Σ(h(x) − y)xⱼ",
+              "*Ridge Regression* (p. 96)"
+            ],
+            [
+              "Lasso cost",
+              "J = (1/2n) Σ(h(x) − y)² + λ Σ∣θⱼ∣",
+              "*Lasso Regression* (p. 97)"
+            ],
+            [
+              "Lasso update",
+              "θⱼ ← θⱼ − α·(1/n) Σ(h(x) − y)xⱼ − αλ·sign(θⱼ)",
+              "*Lasso Regression* (p. 97)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Not printed on the slides"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Result",
+            "What to write"
+          ],
+          "rows": [
+            [
+              "Line through the origin, y = wx",
+              "w = Σxy/Σx²"
+            ],
+            [
+              "Ridge slope for Σ(error)² + λθ₁²",
+              "θ₁ = S_{xy}/(S_{xx} + λ)"
+            ],
+            [
+              "Ridge slope for the slide cost (p. 96)",
+              "θ₁ = S_{xy}/(S_{xx} + nλ)"
+            ],
+            [
+              "Lasso slope for the slide cost (p. 97), when S_{xy} > 0",
+              "θ₁ = (S_{xy} − nλ)/S_{xx}, or 0 if that is negative"
+            ],
+            [
+              "Expected test error",
+              "Bias² + variance + noise"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          9,
+          10
+        ],
+        "quiz": [
+          7
+        ]
+      }
+    },
+    {
+      "title": "What \"best\" means: the cost function (p. 11–23)",
+      "lead": "One number that says how bad a line is.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "J(θ) = {{1 // 2n}} Σ(h(x) − y)²",
+          "caption": "Slide: *Linear Regression : Least Squares* (p. 16)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Predict ŷ for every row.",
+            "Error = ŷ − y.",
+            "Square, add, divide by 2n."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Slide example (p. 18–20)"
+        },
+        {
+          "type": "p",
+          "text": "Points (1, 1), (2, 2), (3, 3), and lines through the origin with slope θ₁:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "θ₁",
+            "Errors",
+            "J"
+          ],
+          "rows": [
+            [
+              "1",
+              "0, 0, 0",
+              "**0**"
+            ],
+            [
+              "0.5",
+              "−0.5, −1, −1.5",
+              "3.5/6 = **0.58**"
+            ],
+            [
+              "0",
+              "−1, −2, −3",
+              "14/6 = **2.33**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "J against the slope is a bowl",
+            "height": 240,
+            "xlim": [
+              -0.5,
+              2.5
+            ],
+            "ylim": [
+              -0.2,
+              3.2
+            ],
+            "xlabel": "θ₁",
+            "ylabel": "J",
+            "caption": "The three dots are the rows of the table. The bottom is at θ₁ = 1.",
+            "series": [
+              {
+                "fx": "(14/6)*(1-x)*(1-x)",
+                "domain": [
+                  -0.17,
+                  2.17
+                ],
+                "kind": "line",
+                "color": "blue"
+              },
+              {
+                "kind": "dots",
+                "color": "pink",
+                "radius": 6,
+                "points": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0.5,
+                    0.583
+                  ],
+                  [
+                    0,
+                    2.333
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "Convex (p. 20, 23)",
+          "text": "The bowl has a single bottom, so a minimum you find is the global one.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Check the factor. The slides use 1/(2n); some questions use Σe² alone. The best line is the same, but the value of J is not."
+        }
+      ],
+      "check": {
+        "cards": [
+          11,
+          12
+        ],
+        "quiz": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "title": "Slope and intercept from two sums (p. 13–15)",
+      "lead": "The fastest way to fit one feature by hand. Use this unless the question says \"matrix\".",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "θ₁ = {{Σ(x − x̄)(y − ȳ) // Σ(x − x̄)²}}     θ₀ = ȳ − θ₁x̄",
+          "caption": "Slides p. 13 and p. 14"
+        },
+        {
+          "type": "h",
+          "text": "Slide example: bill and tip"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Bill x",
+            "Tip y",
+            "x − x̄",
+            "y − ȳ",
+            "product",
+            "square"
+          ],
+          "rows": [
+            [
+              "34",
+              "5",
+              "−40",
+              "−5",
+              "200",
+              "1600"
+            ],
+            [
+              "108",
+              "17",
+              "34",
+              "7",
+              "238",
+              "1156"
+            ],
+            [
+              "64",
+              "11",
+              "−10",
+              "1",
+              "−10",
+              "100"
+            ],
+            [
+              "88",
+              "8",
+              "14",
+              "−2",
+              "−28",
+              "196"
+            ],
+            [
+              "99",
+              "14",
+              "25",
+              "4",
+              "100",
+              "625"
+            ],
+            [
+              "51",
+              "5",
+              "−23",
+              "−5",
+              "115",
+              "529"
+            ],
+            [
+              "**x̄ = 74**",
+              "**ȳ = 10**",
+              "",
+              "",
+              "**615**",
+              "**4206**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "steps",
+          "items": [
+            "θ₁ = 615/4206 = **0.1462**.",
+            "θ₀ = 10 − 0.1462 × 74 = **−0.8188**.",
+            "For a bill of 80: −0.8188 + 0.1462 × 80 = **10.88**."
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "The best line for the six meals",
+            "height": 260,
+            "xlim": [
+              20,
+              120
+            ],
+            "ylim": [
+              0,
+              20
+            ],
+            "xlabel": "bill",
+            "ylabel": "tip",
+            "caption": "The line passes through the point of means (74, 10).",
+            "series": [
+              {
+                "kind": "dots",
+                "color": "blue",
+                "points": [
+                  [
+                    34,
+                    5
+                  ],
+                  [
+                    108,
+                    17
+                  ],
+                  [
+                    64,
+                    11
+                  ],
+                  [
+                    88,
+                    8
+                  ],
+                  [
+                    99,
+                    14
+                  ],
+                  [
+                    51,
+                    5
+                  ]
+                ],
+                "label": "Meals"
+              },
+              {
+                "fx": "-0.8188+0.1462*x",
+                "domain": [
+                  25,
+                  118
+                ],
+                "kind": "line",
+                "color": "orange",
+                "label": "Best line"
+              },
+              {
+                "kind": "dots",
+                "color": "pink",
+                "radius": 7,
+                "points": [
+                  [
+                    74,
+                    10
+                  ]
+                ],
+                "label": "Means"
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "In words",
+          "text": "The slope says: each extra 1 on the bill adds about 0.146 to the tip.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Find the slope first, then the intercept. Keep 4 decimals in the slope, because it is multiplied by x̄."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Mahesh Huddar · Linear Regression Algorithm, solved numerical example](https://www.youtube.com/watch?v=QcPycBZomac): the table method by hand."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          13,
+          14
+        ],
+        "quiz": [
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "title": "The closed form with matrices (p. 24–30)",
+      "lead": "The same answer for any number of features.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "θ = (XᵀX)⁻¹Xᵀy",
+          "caption": "Slide: *Vectorization* (p. 28). Found by setting the derivative of J to zero."
+        },
+        {
+          "type": "p",
+          "text": "With one feature, the two products are just sums:"
+        },
+        {
+          "type": "formula",
+          "text": "XᵀX = [[n, Σx], [Σx, Σx²]]     Xᵀy = [Σy, Σxy]",
+          "caption": "Multiply out the matrices on slide p. 26"
+        },
+        {
+          "type": "h",
+          "text": "Slide example: Problem Type 1 (p. 30)"
+        },
+        {
+          "type": "p",
+          "text": "Experience x = 1, 2, 3, 4, 5 and salary y = 2, 3, 4, 5, 6."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "n = 5, Σx = 15, Σx² = 55 ⇒ XᵀX = [[5, 15], [15, 55]].",
+            "Σy = 20, Σxy = 70 ⇒ Xᵀy = [20, 70].",
+            "Inverse = [[1.1, −0.3], [−0.3, 0.1]] (part P2).",
+            "θ₀ = 1.1 × 20 − 0.3 × 70 = **1**. θ₁ = −0.3 × 20 + 0.1 × 70 = **1**.",
+            "Line: **y = 1 + x**, which fits all five points exactly."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Do not forget the column of 1s. Without it you fit a line through the origin."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Mahesh Huddar · Linear Regression Matrix Form, solved example](https://www.youtube.com/watch?v=JUQXyQ2U1b8): the closed form with matrices."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          15,
+          16
+        ],
+        "quiz": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "title": "A line through the origin: y = wx",
+      "lead": "The 7-mark question of 2021 makeup. Derived from the squared error; the formula is not on the slides.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Expand the error once, and every value in the table becomes easy:"
+        },
+        {
+          "type": "formula",
+          "text": "E(w) = Σ(y − wx)² = Σy² − 2wΣxy + w²Σx²",
+          "caption": "Expand the square"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Find three sums: Σy², Σxy, Σx².",
+            "Write E(w) as a quadratic and put in each w asked.",
+            "Minimum: dE/dw = −2Σxy + 2wΣx² = 0 ⇒ **w = Σxy/Σx²**.",
+            "Predict with ŷ = wx."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Small example: (1, 2), (2, 3), (3, 7). Σy² = 62, Σxy = 29, Σx² = 14, so E(w) = 62 − 58w + 14w². Best w = 29/14 = **2.071**."
+        },
+        {
+          "type": "p",
+          "text": "Now try the real one: [2021 makeup Q3](#/sem1/aiml-zg565/p-es-mkp-2021/worked/3)."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "This is not the slope of the usual line. If there is an intercept, use the centred sums."
+        }
+      ],
+      "check": {
+        "cards": [
+          17,
+          18
+        ],
+        "quiz": [
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "title": "Gradient descent: one step by hand (p. 34–49, 54–62)",
+      "lead": "Instead of solving, walk downhill.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "θⱼ ← θⱼ − α·{{1 // n}} Σ(h(x) − y)·xⱼ",
+          "caption": "Slide: *Gradient Descent for Linear Regression* (p. 54). For θ₀ use x₀ = 1."
+        },
+        {
+          "type": "h",
+          "text": "Slide example (p. 56–61)"
+        },
+        {
+          "type": "p",
+          "text": "House size 1, 2, 3 and price 2, 4, 5. Start at (0, 0), α = 0.1."
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "y",
+            "ŷ",
+            "e = ŷ − y",
+            "e·x"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "0",
+              "−2",
+              "−2"
+            ],
+            [
+              "2",
+              "4",
+              "0",
+              "−4",
+              "−8"
+            ],
+            [
+              "3",
+              "5",
+              "0",
+              "−5",
+              "−15"
+            ],
+            [
+              "",
+              "",
+              "**Average**",
+              "**−3.67**",
+              "**−8.33**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Cost at the start: (4 + 16 + 25)/6 = **7.5**.",
+            "θ₀ = 0 − 0.1 × (−3.67) = **0.367**.",
+            "θ₁ = 0 − 0.1 × (−8.33) = **0.833**.",
+            "New predictions 1.20, 2.03, 2.87. New cost = **1.51**, about 80% lower."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Why the minus sign works (p. 48–49)",
+          "text": "Positive slope: the minimum is on the left, so θ goes down. Negative slope: θ goes up. Both move towards the minimum.",
+          "color": "blue"
+        },
+        {
+          "type": "p",
+          "text": "**Stop** when θ hardly changes between iterations (p. 54)."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Here e = ŷ − y, with a minus in the update. The kNN/LWR chapter uses y − ŷ with a plus. Do not mix them."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Gradient Descent, Step-by-Step](https://www.youtube.com/watch?v=sDv4f4s2SB8): slope, step size and repeat, with numbers."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          19,
+          20
+        ],
+        "quiz": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "title": "Gradient descent with two features (p. 55, 63)",
+      "lead": "Slide \"Problem Type 3\".",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Predict heart-disease risk from BMI (x₁) and diastolic pressure (x₂). Start ŷ = 5 − 0.03x₁ − 0.03x₂, α = 0.02."
+        },
+        {
+          "type": "table",
+          "head": [
+            "x₁",
+            "x₂",
+            "y",
+            "ŷ",
+            "e",
+            "e·x₁",
+            "e·x₂"
+          ],
+          "rows": [
+            [
+              "35",
+              "80",
+              "1.81",
+              "1.55",
+              "−0.26",
+              "−9.10",
+              "−20.80"
+            ],
+            [
+              "25",
+              "80",
+              "1.22",
+              "1.85",
+              "0.63",
+              "15.75",
+              "50.40"
+            ],
+            [
+              "30",
+              "100",
+              "1.71",
+              "1.10",
+              "−0.61",
+              "−18.30",
+              "−61.00"
+            ],
+            [
+              "",
+              "",
+              "",
+              "**Sum**",
+              "**−0.24**",
+              "**−11.65**",
+              "**−31.40**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "steps",
+          "items": [
+            "θ₀ = 5 − 0.02 × (−0.24)/3 = **5.0016**.",
+            "θ₁ = −0.03 − 0.02 × (−11.65)/3 = **0.0477**.",
+            "θ₂ = −0.03 − 0.02 × (−31.40)/3 = **0.1793**."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Read the question",
+          "text": "The slide table also lists systolic pressure and waist. The question says the risk depends **only** on BMI and diastolic pressure, so ignore the rest.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "The second iteration here makes the cost jump from 0.14 to over 200, because α is too large for unscaled features. The next part explains why."
+        }
+      ],
+      "check": {
+        "cards": [
+          21
+        ],
+        "quiz": [
+          18
+        ]
+      }
+    },
+    {
+      "title": "Learning rate, scaling and variants (p. 50–53, 64–71)",
+      "lead": "Short theory for one to three marks.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Learning rate (p. 50, 53)",
+            "What happens"
+          ],
+          "rows": [
+            [
+              "Too small (0.02 on the slide)",
+              "Moves the right way, but slowly"
+            ],
+            [
+              "Good (0.1)",
+              "Reaches the line in a few steps"
+            ],
+            [
+              "Too large (0.5)",
+              "Overshoots and moves away"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Check:** print J each iteration. It should fall every time."
+        },
+        {
+          "type": "h",
+          "text": "Feature scaling (p. 51–52)"
+        },
+        {
+          "type": "p",
+          "text": "If one feature is in thousands and another in units, the bowl is a long valley and the path zigzags. Standardise or min–max the features: the bowl becomes round and the path goes straight down."
+        },
+        {
+          "type": "h",
+          "text": "Three variants (p. 66–71)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "Data per update",
+            "Updates per epoch",
+            "Speed",
+            "Stability"
+          ],
+          "rows": [
+            [
+              "**Batch**",
+              "All",
+              "1",
+              "Slow",
+              "High"
+            ],
+            [
+              "**Mini-batch**",
+              "A small group",
+              "n / batch size",
+              "Medium",
+              "Medium"
+            ],
+            [
+              "**Stochastic**",
+              "One sample",
+              "n",
+              "Fast",
+              "Low"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Closed form or gradient descent? (p. 64)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Closed form",
+            "Gradient descent"
+          ],
+          "rows": [
+            [
+              "Iterations",
+              "None",
+              "Many"
+            ],
+            [
+              "Choose α",
+              "No",
+              "Yes"
+            ],
+            [
+              "Large problems",
+              "Slow: needs a matrix inverse",
+              "Works well"
+            ],
+            [
+              "New data arriving",
+              "Solve again",
+              "Can keep learning"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          22,
+          23,
+          24
+        ],
+        "quiz": [
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "title": "How good is the line? MSE, MAE, RMSE, R² (p. 72–74)",
+      "lead": "Two marks that are easy to collect after any fit.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "MSE = {{Σ(y − ŷ)² // N}}     RMSE = √MSE     MAE = {{Σ∣y − ŷ∣ // N}}",
+          "caption": "Slide: *Evaluation of Linear Regression Model* (p. 73)"
+        },
+        {
+          "type": "formula",
+          "text": "R² = 1 − {{Σ(y − ŷ)² // Σ(y − ȳ)²}}",
+          "caption": "Slide p. 74. Top: SS(residual). Bottom: SS(total)."
+        },
+        {
+          "type": "h",
+          "text": "Finish the tips example"
+        },
+        {
+          "type": "p",
+          "text": "SS(total) = 120, which is the error of always guessing the mean tip, 10 (slide p. 12)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "SS(residual) with the fitted line = **30.07**.",
+            "R² = 1 − 30.07/120 = **0.749**: the bill explains about 75% of the variation in tips.",
+            "MSE = 30.07/6 = 5.01, RMSE = **2.24**."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Measure",
+            "Units",
+            "Outliers"
+          ],
+          "rows": [
+            [
+              "MAE",
+              "Same as y",
+              "Less affected"
+            ],
+            [
+              "MSE",
+              "Squared",
+              "Strongly affected"
+            ],
+            [
+              "RMSE",
+              "Same as y",
+              "Strongly affected"
+            ],
+            [
+              "R²",
+              "None; 1 is perfect, 0 is no better than the mean",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "SS(total) uses y − ȳ, not ŷ − ȳ. On new data R² can even be negative."
+        }
+      ],
+      "check": {
+        "cards": [
+          25,
+          26,
+          27
+        ],
+        "quiz": [
+          21,
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "title": "Curves from a linear model: basis functions (p. 75–79)",
+      "lead": "Add columns, not new theory.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "y(x, w) = Σ wⱼφⱼ(x) = wᵀφ(x)",
+          "caption": "Slide: *Linear Basis Function Models* (p. 78). φ₀(x) = 1 gives the intercept."
+        },
+        {
+          "type": "p",
+          "text": "To fit a curve, add a column x² to the table and run ordinary multiple regression. The model bends in x but is still **linear in w**."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Basis (p. 79)",
+            "Formula",
+            "Reach"
+          ],
+          "rows": [
+            [
+              "Polynomial",
+              "xʲ",
+              "Global: changing x changes every column"
+            ],
+            [
+              "Gaussian",
+              "exp(−(x − μⱼ)²/(2s²))",
+              "Local: a bump near μⱼ"
+            ],
+            [
+              "Sigmoid",
+              "1/(1 + e^{−a}) with a = (x − μⱼ)/s",
+              "Local: a step near μⱼ"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Other allowed inputs (p. 77): log, square root, dummy columns for categories, and products such as x₁·x₂."
+        },
+        {
+          "type": "p",
+          "text": "**Danger (p. 76):** with ten points, degree 1 is too stiff, degree 3 follows the shape, degree 9 passes through every point and swings wildly between them."
+        }
+      ],
+      "check": {
+        "cards": [
+          28,
+          29
+        ],
+        "quiz": [
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "title": "Bias, variance, underfitting, overfitting (p. 80–90)",
+      "lead": "The language every Ridge and Lasso answer uses.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Underfitting",
+            "Overfitting"
+          ],
+          "rows": [
+            [
+              "Model",
+              "Too simple",
+              "Too complex"
+            ],
+            [
+              "Bias",
+              "High",
+              "Low"
+            ],
+            [
+              "Variance",
+              "Low",
+              "High"
+            ],
+            [
+              "Training error",
+              "High",
+              "Very low"
+            ],
+            [
+              "Test error",
+              "High",
+              "High"
+            ],
+            [
+              "Example (p. 83)",
+              "A straight line for a curve",
+              "A degree-4 curve through every point"
+            ]
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Error against model complexity (sketch)",
+            "height": 250,
+            "xlim": [
+              0,
+              10
+            ],
+            "ylim": [
+              0,
+              4.4
+            ],
+            "xlabel": "complexity",
+            "ylabel": "error",
+            "caption": "A sketch of slide p. 87. Training error keeps falling. Test error falls, then rises.",
+            "series": [
+              {
+                "fx": "3.6*exp(-0.5*x)+0.15",
+                "domain": [
+                  0.3,
+                  10
+                ],
+                "kind": "line",
+                "color": "blue",
+                "label": "Training"
+              },
+              {
+                "fx": "3.6*exp(-0.5*x)+0.4+0.028*x*x",
+                "domain": [
+                  0.3,
+                  10
+                ],
+                "kind": "line",
+                "color": "orange",
+                "label": "Test"
+              }
+            ]
+          }
+        },
+        {
+          "type": "h",
+          "text": "Learning curves (p. 85)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Both errors high and close together:** high bias. More data will not help; use a richer model.",
+            "**A wide gap, training low and validation high:** high variance. More data helps, and so does regularisation."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Ways to handle overfitting"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "More training data (p. 84).",
+            "A simpler model (p. 86).",
+            "Stop training when the validation error is lowest (p. 88).",
+            "Regularisation (p. 91)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Machine Learning Fundamentals: Bias and Variance](https://www.youtube.com/watch?v=EuBBz3bI-aA): underfitting and overfitting in pictures."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          30,
+          31,
+          32
+        ],
+        "quiz": [
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "title": "Ridge: shrink the weights (p. 91–96)",
+      "lead": "Asked in Mar 2026 makeup Q1 and Practice Paper 01.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Idea:** wild curves need huge weights. So charge a price for big weights."
+        },
+        {
+          "type": "formula",
+          "text": "J(θ) = {{1 // 2n}} Σ(h(x) − y)² + {{λ // 2}} Σθⱼ²",
+          "caption": "Slide: *Ridge Regression / Tikhonov regularization* (p. 96). θ₀ is not penalised (p. 92)."
+        },
+        {
+          "type": "h",
+          "text": "One gradient step"
+        },
+        {
+          "type": "formula",
+          "text": "θⱼ ← θⱼ(1 − αλ) − α·{{1 // n}} Σ(h(x) − y)xⱼ",
+          "caption": "Slide p. 96, the boxed last line. First shrink, then the usual step."
+        },
+        {
+          "type": "h",
+          "text": "Exact slope for one feature"
+        },
+        {
+          "type": "p",
+          "text": "Centre the data, differentiate and set to zero. Not on the slides, but asked in Practice Paper 01:"
+        },
+        {
+          "type": "formula",
+          "text": "cost Σe² + λθ₁²  ⇒  θ₁ = {{S_{xy} // S_{xx} + λ}}",
+          "caption": "With the slide cost (1/2n and λ/2) it becomes S_{xy}/(S_{xx} + nλ)"
+        },
+        {
+          "type": "p",
+          "text": "Example: S_{xy} = 67, S_{xx} = 26. Plain slope 2.577. With λ = 2: 67/28 = **2.393**. To halve the slope, the bottom must double, so λ = S_{xx} = **26**."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Use the cost written in the question to decide between λ and nλ. Do not shrink θ₀."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Regularization Part 1: Ridge (L2) Regression](https://www.youtube.com/watch?v=Q81RR3yKn30): what the penalty does to the line."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          33,
+          34,
+          35
+        ],
+        "quiz": [
+          28,
+          29,
+          30
+        ]
+      }
+    },
+    {
+      "title": "Lasso and elastic net (p. 97–99)",
+      "lead": "Asked in Mar 2026 regular Q1.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "J(θ) = {{1 // 2n}} Σ(h(x) − y)² + λ Σ∣θⱼ∣",
+          "caption": "Slide: *Lasso Regression* (p. 97)"
+        },
+        {
+          "type": "formula",
+          "text": "θⱼ ← θⱼ − α·{{1 // n}} Σ(h(x) − y)xⱼ − αλ·sign(θⱼ)",
+          "caption": "Slide p. 97. sign is −1, 0 or +1."
+        },
+        {
+          "type": "h",
+          "text": "See the zero appear"
+        },
+        {
+          "type": "p",
+          "text": "Centred data with n = 5, S_{xx} = 10, S_{xy} = 6, and the slide costs. Ridge: 6/(10 + 5λ). Lasso: (6 − 5λ)/10, stopped at 0."
+        },
+        {
+          "type": "table",
+          "head": [
+            "λ",
+            "Ridge slope",
+            "Lasso slope"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.600",
+              "0.600"
+            ],
+            [
+              "0.5",
+              "0.480",
+              "0.350"
+            ],
+            [
+              "1",
+              "0.400",
+              "0.100"
+            ],
+            [
+              "1.2",
+              "0.375",
+              "**0**"
+            ],
+            [
+              "2",
+              "0.300",
+              "**0**"
+            ],
+            [
+              "10",
+              "0.100",
+              "**0**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Ridge fades, Lasso hits zero",
+            "height": 240,
+            "xlim": [
+              0,
+              4
+            ],
+            "ylim": [
+              -0.05,
+              0.7
+            ],
+            "xlabel": "λ",
+            "ylabel": "slope",
+            "caption": "Lasso is exactly 0 from λ = 1.2. Ridge gets small but never reaches 0.",
+            "series": [
+              {
+                "fx": "6/(10+5*x)",
+                "domain": [
+                  0,
+                  4
+                ],
+                "kind": "line",
+                "color": "blue",
+                "label": "Ridge"
+              },
+              {
+                "kind": "path",
+                "color": "orange",
+                "points": [
+                  [
+                    0,
+                    0.6
+                  ],
+                  [
+                    1.2,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "label": "Lasso"
+              }
+            ]
+          }
+        },
+        {
+          "type": "h",
+          "text": "Elastic net (p. 98)"
+        },
+        {
+          "type": "p",
+          "text": "Uses both penalties, mixed by a ratio r. Preferred when features are highly correlated: Lasso tends to keep one of a group, while the Ridge part keeps the group together."
+        },
+        {
+          "type": "note",
+          "label": "Say which end is which",
+          "text": "The text on slide p. 98 says r = 0 is Ridge and r = 1 is Lasso, as in scikit-learn. The formula above it puts r on the squared term, which is the other way round. In an answer, define your r in one line.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "A Lasso step subtracts αλ·sign(θ). If θ is negative, that means **adding** αλ."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Regularization Part 2: Lasso (L1) Regression](https://www.youtube.com/watch?v=NGf0voTMlcs): why a weight can reach exactly zero.",
+            "[▶ StatQuest · Regularization Part 3: Elastic Net Regression](https://www.youtube.com/watch?v=1dKRdX9bfIo): both penalties together."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          36,
+          37,
+          38
+        ],
+        "quiz": [
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "title": "Choosing λ, and choosing between Ridge and Lasso (p. 93–95, 99)",
+      "lead": "These two tables answer both March 2026 questions.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "λ",
+            "Weights",
+            "Bias",
+            "Variance",
+            "Result"
+          ],
+          "rows": [
+            [
+              "**0**",
+              "Can be large and unstable",
+              "Low",
+              "High",
+              "Plain least squares; may overfit"
+            ],
+            [
+              "**Small (0.01)**",
+              "Slightly shrunk",
+              "Balanced",
+              "Balanced",
+              "Often the best on new data"
+            ],
+            [
+              "**Huge (10⁴)**",
+              "All close to 0",
+              "High",
+              "Low",
+              "Nearly a flat line at θ₀ (p. 95)"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Ridge (L2)",
+            "Lasso (L1)"
+          ],
+          "rows": [
+            [
+              "Penalty",
+              "(λ/2)Σθⱼ²",
+              "λΣ∣θⱼ∣"
+            ],
+            [
+              "Weights",
+              "Small, not exactly 0",
+              "Some exactly 0"
+            ],
+            [
+              "Feature selection",
+              "No",
+              "Yes"
+            ],
+            [
+              "Correlated features",
+              "Shares the weight",
+              "Tends to pick one"
+            ],
+            [
+              "Gradient",
+              "Smooth",
+              "Not differentiable at 0 (p. 99)"
+            ],
+            [
+              "Choose when",
+              "Many features each help a little (p. 91)",
+              "Few features matter, or it must be explainable"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Choosing λ:** fit with several values and keep the one with the lowest validation error."
+        },
+        {
+          "type": "h",
+          "text": "Model answer lines"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Ridge shrinks each weight in proportion to its size, so the weights approach zero but do not reach it. Feature selection needs the L1 penalty.\"",
+            "\"Lasso sets irrelevant weights to exactly zero. The remaining linear equation can be audited, because each weight shows one feature's contribution.\""
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "A **bigger** λ means a **simpler** model. In SVM a bigger C does the opposite."
+        }
+      ],
+      "check": {
+        "cards": [
+          39,
+          40,
+          41
+        ],
+        "quiz": [
+          33,
+          34
+        ]
+      }
+    },
+    {
+      "title": "Exam playbook for regression",
+      "lead": "What to write, in order, for each kind of question.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Question says…",
+            "Write this"
+          ],
+          "rows": [
+            [
+              "\"Fit by least squares\"",
+              "Means → deviation table → θ₁ → θ₀ (p. 13–14)"
+            ],
+            [
+              "\"Using the closed form / normal equation\"",
+              "XᵀX and Xᵀy → inverse → θ (p. 28–30)"
+            ],
+            [
+              "\"y = wx\"",
+              "Σy², Σxy, Σx² → E(w) → w = Σxy/Σx²"
+            ],
+            [
+              "\"One iteration of gradient descent\"",
+              "Table ŷ, e, e·x → averages → update all together (p. 54)"
+            ],
+            [
+              "\"With Ridge / Lasso\"",
+              "Same averages → ×(1 − αλ), or −αλ·sign(θ); θ₀ as usual (p. 96–97)"
+            ],
+            [
+              "\"R², RMSE\"",
+              "Residual table → SS(residual), SS(total) → formula (p. 73–74)"
+            ],
+            [
+              "\"Effect of λ\"",
+              "Zero, small, huge: weights, bias, variance for each"
+            ],
+            [
+              "\"Which model and why\"",
+              "Name it → link it to two facts in the question"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Write the model equation in the first line.",
+            "Match the cost in the question: 1/(2n) or not, λ or λ/2.",
+            "If the cost rises after a step, say \"the learning rate is too large; scale the features or lower α\"."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Also study",
+          "text": "- **Practise next:** [Practice Paper 01 Q1](#/sem1/aiml-zg565/p-pp01/worked/1), [2021 makeup Q3](#/sem1/aiml-zg565/p-es-mkp-2021/worked/3), [Mar 2026 makeup Q1](#/sem1/aiml-zg565/p-es-mkp-2026/worked/1), [Mar 2026 regular Q1](#/sem1/aiml-zg565/p-es-reg-2026/worked/1).\n- **Sourabh sir:** Handbook p. 20–29, and Book 3, *Drawing the Best Line*.",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          42
+        ],
+        "quiz": [
+          35
+        ]
+      }
+    }
+  ],
+  "worked": [
+    {
+      "title": "Closed form · Slides: bill and tip (p. 11–15), with R² added",
+      "tags": [
+        "Slides",
+        "Least squares",
+        "R²"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Bill x",
+            "Tip y"
+          ],
+          "rows": [
+            [
+              "34",
+              "5"
+            ],
+            [
+              "108",
+              "17"
+            ],
+            [
+              "64",
+              "11"
+            ],
+            [
+              "88",
+              "8"
+            ],
+            [
+              "99",
+              "14"
+            ],
+            [
+              "51",
+              "5"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Fit ŷ = θ₀ + θ₁x by least squares. (b) Predict the tip for a bill of 80. (c) Find SS(residual), SS(total) and R²."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: slope (p. 13), intercept (p. 14); *Evaluation of Linear Regression Model* (p. 73–74)."
+        },
+        {
+          "label": "(a) Means",
+          "text": "x̄ = 444/6 = 74, ȳ = 60/6 = 10."
+        },
+        {
+          "label": "(a) Table",
+          "text": "| x | y | x − x̄ | y − ȳ | product | square |\n|---|---|---|---|---|---|\n| 34 | 5 | −40 | −5 | 200 | 1600 |\n| 108 | 17 | 34 | 7 | 238 | 1156 |\n| 64 | 11 | −10 | 1 | −10 | 100 |\n| 88 | 8 | 14 | −2 | −28 | 196 |\n| 99 | 14 | 25 | 4 | 100 | 625 |\n| 51 | 5 | −23 | −5 | 115 | 529 |\n\nS_{xy} = 615, S_{xx} = 4206."
+        },
+        {
+          "label": "(a) Line",
+          "text": "θ₁ = 615/4206 = **0.1462**. θ₀ = 10 − 0.1462 × 74 = **−0.8188** (slide p. 14; with an unrounded slope it is −0.82)."
+        },
+        {
+          "label": "(b) Predict",
+          "text": "−0.8188 + 0.1462 × 80 = **10.88**."
+        },
+        {
+          "label": "(c) Residuals",
+          "text": "| x | y | ŷ | y − ŷ | (y − ŷ)² |\n|---|---|---|---|---|\n| 34 | 5 | 4.15 | 0.85 | 0.72 |\n| 108 | 17 | 14.97 | 2.03 | 4.11 |\n| 64 | 11 | 8.54 | 2.46 | 6.06 |\n| 88 | 8 | 12.05 | −4.05 | 16.38 |\n| 99 | 14 | 13.66 | 0.34 | 0.12 |\n| 51 | 5 | 6.64 | −1.64 | 2.68 |"
+        },
+        {
+          "label": "(c) R²",
+          "text": "SS(residual) = **30.07**. SS(total) = 25 + 49 + 1 + 4 + 16 + 25 = **120** (p. 12). R² = 1 − 30.07/120 = **0.749**."
+        }
+      ],
+      "answer": "ŷ = −0.8188 + 0.1462x; ŷ(80) = 10.88; R² = 0.749."
+    },
+    {
+      "title": "Closed form · Slides: Problem Type 1 with matrices (p. 30)",
+      "tags": [
+        "Slides",
+        "Matrix form"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Experience x",
+            "Salary y"
+          ],
+          "rows": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "4",
+              "5"
+            ],
+            [
+              "5",
+              "6"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Fit the linear regression model using the closed form."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Vectorization*, θ = (XᵀX)⁻¹Xᵀy (p. 28); *Fit the Linear Regression Model* (p. 30)."
+        },
+        {
+          "label": "Set up",
+          "text": "X has a column of 1s and a column of x. y = (2, 3, 4, 5, 6)."
+        },
+        {
+          "label": "XᵀX",
+          "text": "[[n, Σx], [Σx, Σx²]] = **[[5, 15], [15, 55]]**."
+        },
+        {
+          "label": "Inverse",
+          "text": "Determinant 5 × 55 − 15² = 50. Inverse = [[55, −15], [−15, 5]]/50 = **[[1.1, −0.3], [−0.3, 0.1]]**."
+        },
+        {
+          "label": "Xᵀy",
+          "text": "Σy = 20, Σxy = 2 + 6 + 12 + 20 + 30 = 70."
+        },
+        {
+          "label": "θ",
+          "text": "θ₀ = 1.1 × 20 − 0.3 × 70 = **1**. θ₁ = −0.3 × 20 + 0.1 × 70 = **1**."
+        },
+        {
+          "label": "Check",
+          "text": "y = 1 + x gives 2, 3, 4, 5, 6: every point exactly."
+        }
+      ],
+      "answer": "θ = (1, 1), so y = 1 + x."
+    },
+    {
+      "title": "Closed form · Sourabh P1: line, R² and the Ridge slope",
+      "tags": [
+        "Sourabh sir",
+        "Least squares",
+        "Ridge"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "UrbanNest Realty records hours of training (x) and test score improvement (y) for five cases."
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "2",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "rows": [
+            [
+              "y",
+              "3",
+              "8",
+              "8",
+              "14",
+              "12"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Using the closed-form least-squares solution, find θ₀ and θ₁ of y = θ₀ + θ₁x. (b) Predict y at x = 9. (c) Compute SSE, SST and R². (d) Ridge on centred data minimises Σ((yᵢ − ȳ) − θ₁(xᵢ − x̄))² + λθ₁². Find the ridge slope for λ = 2, and the λ that exactly halves the least-squares slope."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Vectorization*, closed form θ = (XᵀX)⁻¹Xᵀy (p. 28); *Evaluation of Linear Regression Model*, R² (p. 74); *Ridge Regression* (p. 96)."
+        },
+        {
+          "label": "From the slide to two sums",
+          "text": "With one feature, (XᵀX)θ = Xᵀy solves to θ₁ = S_{xy}/S_{xx} and θ₀ = ȳ − θ₁x̄, where S_{xx} = Σ(x − x̄)² and S_{xy} = Σ(x − x̄)(y − ȳ)."
+        },
+        {
+          "label": "(a) Table",
+          "text": "x̄ = 5.6, ȳ = 9.\n\n| x | y | x − x̄ | y − ȳ | (x − x̄)² | product |\n|---|---|---|---|---|---|\n| 2 | 3 | −3.6 | −6 | 12.96 | 21.6 |\n| 5 | 8 | −0.6 | −1 | 0.36 | 0.6 |\n| 6 | 8 | 0.4 | −1 | 0.16 | −0.4 |\n| 7 | 14 | 1.4 | 5 | 1.96 | 7 |\n| 8 | 12 | 2.4 | 3 | 5.76 | 7.2 |"
+        },
+        {
+          "label": "(a) Slope, intercept",
+          "text": "S_{xx} = 21.2, S_{xy} = 36. θ₁ = 36/21.2 = **1.6981**. θ₀ = 9 − 1.6981 × 5.6 = **−0.5094**."
+        },
+        {
+          "label": "(b) Predict",
+          "text": "ŷ(9) = −0.5094 + 1.6981 × 9 = **14.7736**."
+        },
+        {
+          "label": "(c) Residuals",
+          "text": "| x | y | ŷ | y − ŷ | (y − ŷ)² |\n|---|---|---|---|---|\n| 2 | 3 | 2.8868 | 0.1132 | 0.0128 |\n| 5 | 8 | 7.9811 | 0.0189 | 0.0004 |\n| 6 | 8 | 9.6792 | −1.6792 | 2.8199 |\n| 7 | 14 | 11.3774 | 2.6226 | 6.8782 |\n| 8 | 12 | 13.0755 | −1.0755 | 1.1566 |"
+        },
+        {
+          "label": "(c) R²",
+          "text": "SSE = **10.8679**, SST = Σ(y − ȳ)² = **72**. R² = 1 − 10.8679/72 = **0.8491**."
+        },
+        {
+          "label": "(d) Ridge slope",
+          "text": "Differentiate the given cost: −2S_{xy} + 2θ₁S_{xx} + 2λθ₁ = 0 ⇒ θ₁ = S_{xy}/(S_{xx} + λ). For λ = 2: 36/23.2 = **1.5517**."
+        },
+        {
+          "label": "(d) Halving",
+          "text": "The denominator must double: S_{xx} + λ = 2S_{xx} ⇒ **λ = S_{xx} = 21.2**."
+        },
+        {
+          "label": "Watch",
+          "text": "Use the centred sums, not Σxy/Σx². SST uses y − ȳ, not ŷ − ȳ. Ridge shrinks the slope but never makes it exactly zero."
+        }
+      ],
+      "answer": "θ₀ = −0.5094, θ₁ = 1.6981; ŷ(9) = 14.7736; SSE 10.8679, SST 72, R² = 0.8491; ridge slope 1.5517, λ = 21.2 halves it."
+    },
+    {
+      "title": "Closed form · Sourabh P4: line, R² and the Ridge slope",
+      "tags": [
+        "Sourabh sir",
+        "Least squares",
+        "Ridge"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "CityCare Clinics records hours of training (x) and test score improvement (y) for five cases."
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "1",
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "rows": [
+            [
+              "y",
+              "0",
+              "5",
+              "6",
+              "11",
+              "13"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Using the closed-form least-squares solution, find θ₀ and θ₁ of y = θ₀ + θ₁x. (b) Predict y at x = 9. (c) Compute SSE, SST and R². (d) Ridge on centred data minimises Σ((yᵢ − ȳ) − θ₁(xᵢ − x̄))² + λθ₁². Find the ridge slope for λ = 2, and the λ that exactly halves the least-squares slope."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Vectorization*, closed form θ = (XᵀX)⁻¹Xᵀy (p. 28); *Evaluation of Linear Regression Model*, R² (p. 74); *Ridge Regression* (p. 96)."
+        },
+        {
+          "label": "From the slide to two sums",
+          "text": "With one feature, (XᵀX)θ = Xᵀy solves to θ₁ = S_{xy}/S_{xx} and θ₀ = ȳ − θ₁x̄, where S_{xx} = Σ(x − x̄)² and S_{xy} = Σ(x − x̄)(y − ȳ)."
+        },
+        {
+          "label": "(a) Table",
+          "text": "x̄ = 4.2, ȳ = 7.\n\n| x | y | x − x̄ | y − ȳ | (x − x̄)² | product |\n|---|---|---|---|---|---|\n| 1 | 0 | −3.2 | −7 | 10.24 | 22.4 |\n| 2 | 5 | −2.2 | −2 | 4.84 | 4.4 |\n| 4 | 6 | −0.2 | −1 | 0.04 | 0.2 |\n| 6 | 11 | 1.8 | 4 | 3.24 | 7.2 |\n| 8 | 13 | 3.8 | 6 | 14.44 | 22.8 |"
+        },
+        {
+          "label": "(a) Slope, intercept",
+          "text": "S_{xx} = 32.8, S_{xy} = 57. θ₁ = 57/32.8 = **1.7378**. θ₀ = 7 − 1.7378 × 4.2 = **−0.2988**."
+        },
+        {
+          "label": "(b) Predict",
+          "text": "ŷ(9) = −0.2988 + 1.7378 × 9 = **15.3415**."
+        },
+        {
+          "label": "(c) Residuals",
+          "text": "| x | y | ŷ | y − ŷ | (y − ŷ)² |\n|---|---|---|---|---|\n| 1 | 0 | 1.439 | −1.439 | 2.0708 |\n| 2 | 5 | 3.1768 | 1.8232 | 3.324 |\n| 4 | 6 | 6.6524 | −0.6524 | 0.4257 |\n| 6 | 11 | 10.128 | 0.872 | 0.7603 |\n| 8 | 13 | 13.6037 | −0.6037 | 0.3644 |"
+        },
+        {
+          "label": "(c) R²",
+          "text": "SSE = **6.9451**, SST = Σ(y − ȳ)² = **106**. R² = 1 − 6.9451/106 = **0.9345**."
+        },
+        {
+          "label": "(d) Ridge slope",
+          "text": "Differentiate the given cost: −2S_{xy} + 2θ₁S_{xx} + 2λθ₁ = 0 ⇒ θ₁ = S_{xy}/(S_{xx} + λ). For λ = 2: 57/34.8 = **1.6379**."
+        },
+        {
+          "label": "(d) Halving",
+          "text": "The denominator must double: S_{xx} + λ = 2S_{xx} ⇒ **λ = S_{xx} = 32.8**."
+        },
+        {
+          "label": "Watch",
+          "text": "Use the centred sums, not Σxy/Σx². SST uses y − ȳ, not ŷ − ȳ. Ridge shrinks the slope but never makes it exactly zero."
+        }
+      ],
+      "answer": "θ₀ = −0.2988, θ₁ = 1.7378; ŷ(9) = 15.3415; SSE 6.9451, SST 106, R² = 0.9345; ridge slope 1.6379, λ = 32.8 halves it."
+    },
+    {
+      "title": "Gradient descent · Slides: house price, one iteration (p. 56–61)",
+      "tags": [
+        "Slides",
+        "Gradient descent"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Size x",
+            "Price y"
+          ],
+          "rows": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "5"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Start with w₀ = w₁ = 0 and learning rate 0.1. Find the starting cost, do one iteration, and find the new cost."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Linear Regression : Least Squares*, cost (p. 16); *Gradient Descent for Linear Regression* (p. 54); *Numerical Example* (p. 56–61)."
+        },
+        {
+          "label": "Starting cost",
+          "text": "All predictions are 0. J = (4 + 16 + 25)/(2 × 3) = **7.5**."
+        },
+        {
+          "label": "Table",
+          "text": "| x | y | ŷ | e = ŷ − y | e·x |\n|---|---|---|---|---|\n| 1 | 2 | 0 | −2 | −2 |\n| 2 | 4 | 0 | −4 | −8 |\n| 3 | 5 | 0 | −5 | −15 |"
+        },
+        {
+          "label": "Gradients",
+          "text": "Σe/3 = −11/3 = **−3.67**. Σe·x/3 = −25/3 = **−8.33**."
+        },
+        {
+          "label": "Update",
+          "text": "w₀ = 0 + 0.1 × 3.67 = **0.367**. w₁ = 0 + 0.1 × 8.33 = **0.833**."
+        },
+        {
+          "label": "New cost",
+          "text": "| x | ŷ | e | e² |\n|---|---|---|---|\n| 1 | 1.20 | −0.80 | 0.64 |\n| 2 | 2.03 | −1.97 | 3.87 |\n| 3 | 2.87 | −2.13 | 4.55 |\n\nJ = 9.06/6 = **1.51**."
+        },
+        {
+          "label": "Read it",
+          "text": "The cost fell by 80% in one step."
+        }
+      ],
+      "answer": "w = (0.367, 0.833); J falls from 7.5 to 1.51."
+    },
+    {
+      "title": "Gradient descent · Slides: heart-disease risk, two features (p. 63)",
+      "tags": [
+        "Slides",
+        "Gradient descent"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Patient",
+            "Systolic",
+            "Diastolic",
+            "BMI",
+            "Waist",
+            "Risk y"
+          ],
+          "rows": [
+            [
+              "1",
+              "140",
+              "80",
+              "35",
+              "100",
+              "1.81"
+            ],
+            [
+              "2",
+              "120",
+              "80",
+              "25",
+              "80",
+              "1.22"
+            ],
+            [
+              "3",
+              "130",
+              "100",
+              "30",
+              "60",
+              "1.71"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "The risk depends linearly on **BMI and diastolic pressure only**. Start with intercept 5 and both slopes −0.03. Show the first iteration with learning rate 0.02."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Gradient Descent : Problem Type 3* (p. 55); p. 63."
+        },
+        {
+          "label": "Model",
+          "text": "ŷ = 5 − 0.03·BMI − 0.03·DP. Systolic and waist are not used."
+        },
+        {
+          "label": "Table",
+          "text": "| BMI | DP | y | ŷ | e | e·BMI | e·DP |\n|---|---|---|---|---|---|---|\n| 35 | 80 | 1.81 | 1.55 | −0.26 | −9.10 | −20.80 |\n| 25 | 80 | 1.22 | 1.85 | 0.63 | 15.75 | 50.40 |\n| 30 | 100 | 1.71 | 1.10 | −0.61 | −18.30 | −61.00 |\n\nSums: Σe = **−0.24**, Σe·BMI = **−11.65**, Σe·DP = **−31.40**."
+        },
+        {
+          "label": "Update",
+          "text": "θ₀ = 5 − (0.02/3)(−0.24) = **5.0016**. θ₁ = −0.03 − (0.02/3)(−11.65) = **0.0477**. θ₂ = −0.03 − (0.02/3)(−31.40) = **0.1793**."
+        }
+      ],
+      "answer": "θ = (5.0016, 0.0477, 0.1793)."
+    },
+    {
+      "title": "Gradient descent · Sourabh P2: two iterations and the cost",
+      "tags": [
+        "Sourabh sir",
+        "Gradient descent"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "SwiftPay fits h(x) = θ₀ + θ₁x to predict delivery time (×10 min) from distance (km). The cost is J = (1/2m)Σ(h(xᵢ) − yᵢ)². Batch gradient descent starts at θ₀ = 1, θ₁ = 0 with α = 0.1."
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "1",
+            "2",
+            "3",
+            "5"
+          ],
+          "rows": [
+            [
+              "y",
+              "5",
+              "7",
+              "9",
+              "11"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) J at the start. (b) One batch iteration, both parameters updated together. (c) J after the update and how much it fell. (d) Do a second iteration and report θ₀ and θ₁."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Vectorization*, cost J (p. 27); *Gradient Descent for Linear Regression*, update rule (p. 54)."
+        },
+        {
+          "label": "(a) Errors",
+          "text": "| x | y | h | e = h − y | e·x |\n|---|---|---|---|---|\n| 1 | 5 | 1 | −4 | −4 |\n| 2 | 7 | 1 | −6 | −12 |\n| 3 | 9 | 1 | −8 | −24 |\n| 5 | 11 | 1 | −10 | −50 |"
+        },
+        {
+          "label": "(a) Cost",
+          "text": "Σe² = 216 ⇒ J = 216/(2 × 4) = **27**."
+        },
+        {
+          "label": "(b) Gradients",
+          "text": "∂J/∂θ₀ = Σe/m = −28/4 = −7. ∂J/∂θ₁ = Σe·x/m = −90/4 = −22.5."
+        },
+        {
+          "label": "(b) Update",
+          "text": "θ₀ = 1 − 0.1 × (−7) = **1.7**. θ₁ = 0 − 0.1 × (−22.5) = **2.25**."
+        },
+        {
+          "label": "(c) New cost",
+          "text": "| x | h | e | e² |\n|---|---|---|---|\n| 1 | 3.95 | −1.05 | 1.1025 |\n| 2 | 6.2 | −0.8 | 0.64 |\n| 3 | 8.45 | −0.55 | 0.3025 |\n| 5 | 12.95 | 1.95 | 3.8025 |\n\nJ = 5.8475/8 = **0.7309**, a fall of **26.2691**."
+        },
+        {
+          "label": "(d) Second iteration",
+          "text": "From the errors in (c): gradients −0.1125 and 1.3625. θ₀ = 1.7 − 0.1(−0.1125) = **1.7113**; θ₁ = 2.25 − 0.1(1.3625) = **2.1138**."
+        },
+        {
+          "label": "Watch",
+          "text": "Update both parameters from the **old** errors. Keep 1/2m in the cost and 1/m in the gradient. The error is h − y, and the step is minus α times the gradient."
+        }
+      ],
+      "answer": "J = 27; θ = (1.7, 2.25); J = 0.7309 (fell by 26.2691); second iteration (1.7113, 2.1138)."
+    },
+    {
+      "title": "Gradient descent · Sourabh P3: find the learning rate used",
+      "tags": [
+        "Sourabh sir",
+        "Gradient descent"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "GreenGrid Power fits h(x) = θ₀ + θ₁x to predict weekly orders (hundreds) from ad spend (₹ lakh). The cost is J = (1/2m)Σ(h(xᵢ) − yᵢ)². Batch gradient descent starts at θ₀ = 1, θ₁ = 1 with α = 0.05."
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "1",
+            "2",
+            "3",
+            "6"
+          ],
+          "rows": [
+            [
+              "y",
+              "3",
+              "6",
+              "11",
+              "19"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) J at the start. (b) One batch iteration, both parameters updated together. (c) J after the update and how much it fell. (d) A teammate ran the same first iteration from the same start but reports θ₁ = 6. Which learning rate did they use?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Vectorization*, cost J (p. 27); *Gradient Descent for Linear Regression*, update rule (p. 54)."
+        },
+        {
+          "label": "(a) Errors",
+          "text": "| x | y | h | e = h − y | e·x |\n|---|---|---|---|---|\n| 1 | 3 | 2 | −1 | −1 |\n| 2 | 6 | 3 | −3 | −6 |\n| 3 | 11 | 4 | −7 | −21 |\n| 6 | 19 | 7 | −12 | −72 |"
+        },
+        {
+          "label": "(a) Cost",
+          "text": "Σe² = 203 ⇒ J = 203/(2 × 4) = **25.375**."
+        },
+        {
+          "label": "(b) Gradients",
+          "text": "∂J/∂θ₀ = Σe/m = −23/4 = −5.75. ∂J/∂θ₁ = Σe·x/m = −100/4 = −25."
+        },
+        {
+          "label": "(b) Update",
+          "text": "θ₀ = 1 − 0.05 × (−5.75) = **1.2875**. θ₁ = 1 − 0.05 × (−25) = **2.25**."
+        },
+        {
+          "label": "(c) New cost",
+          "text": "| x | h | e | e² |\n|---|---|---|---|\n| 1 | 3.5375 | 0.5375 | 0.2889 |\n| 2 | 5.7875 | −0.2125 | 0.0452 |\n| 3 | 8.0375 | −2.9625 | 8.7764 |\n| 6 | 14.7875 | −4.2125 | 17.7452 |\n\nJ = 26.8556/8 = **3.357**, a fall of **22.018**."
+        },
+        {
+          "label": "(d) Teammate",
+          "text": "The gradient does not depend on α: 1 − α′(−25) = 6 ⇒ α′ = 5/25 = **0.2**."
+        },
+        {
+          "label": "Watch",
+          "text": "Update both parameters from the **old** errors. Keep 1/2m in the cost and 1/m in the gradient. The error is h − y, and the step is minus α times the gradient."
+        }
+      ],
+      "answer": "J = 25.375; θ = (1.2875, 2.25); J = 3.357 (fell by 22.018); α′ = 0.2."
+    },
+    {
+      "title": "Ridge and Lasso · Slides: heart-disease risk with λ = 5 (p. 100–101)",
+      "tags": [
+        "Slides",
+        "Ridge",
+        "Lasso"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Patient",
+            "Systolic",
+            "Diastolic",
+            "BMI",
+            "Waist",
+            "Risk y"
+          ],
+          "rows": [
+            [
+              "1",
+              "140",
+              "80",
+              "35",
+              "100",
+              "1.81"
+            ],
+            [
+              "2",
+              "120",
+              "80",
+              "25",
+              "80",
+              "1.22"
+            ],
+            [
+              "3",
+              "130",
+              "100",
+              "30",
+              "60",
+              "1.71"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Same model and start as the previous slide problem: (5, −0.03, −0.03), learning rate 0.02, using BMI and diastolic pressure only. Apply Ridge and Lasso with regularisation constant 5 for 2 iterations, and interpret."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Ridge Regression*, boxed update (p. 96); *Lasso Regression*, update (p. 97); p. 100–101."
+        },
+        {
+          "label": "Reuse the gradients",
+          "text": "At the same start the averages are the same: −0.08, −3.8833, −10.4667. Times −α they give **+0.0016, +0.0777, +0.2093**."
+        },
+        {
+          "label": "Ridge, iteration 1",
+          "text": "αλ = 0.1, so multiply each old slope by 0.9. θ₁ = −0.027 + 0.0777 = **0.0507**. θ₂ = −0.027 + 0.2093 = **0.1823**. θ₀ is not shrunk: **5.0016**."
+        },
+        {
+          "label": "Lasso, iteration 1",
+          "text": "Both slopes are negative, so sign = −1 and −αλ·sign = **+0.1**. θ₁ = −0.03 + 0.0777 + 0.1 = **0.1477**. θ₂ = −0.03 + 0.2093 + 0.1 = **0.2793**. θ₀ = **5.0016**."
+        },
+        {
+          "label": "Compare (slide p. 101)",
+          "text": "| Model | θ₀ | θ₁ | θ₂ |\n|---|---|---|---|\n| Linear | 5.0016 | 0.0477 | 0.1793 |\n| Ridge | 5.0016 | 0.0507 | 0.1823 |\n| Lasso | 5.0016 | 0.1477 | 0.2793 |"
+        },
+        {
+          "label": "Iteration 2",
+          "text": "| Model | θ₀ | θ₁ | θ₂ | Squared-error cost before this step |\n|---|---|---|---|---|\n| Linear | 4.59 | −12.18 | −35.47 | 209 |\n| Ridge | 4.59 | −12.40 | −36.10 | 216 |\n| Lasso | 4.36 | −19.22 | −55.87 | 517 |"
+        },
+        {
+          "label": "Interpret",
+          "text": "The squared-error cost was 0.14 at the start and is above 200 after one step, so the method is **diverging**. A learning rate of 0.02 is too large for features around 30 and 90. Scale the features or lower α. Regularisation does not repair a bad learning rate."
+        }
+      ],
+      "answer": "After one iteration: Ridge (5.0016, 0.0507, 0.1823), Lasso (5.0016, 0.1477, 0.2793). The second iteration diverges."
+    },
+    {
+      "title": "Ridge and Lasso · Lesson example: exact slopes as λ grows",
+      "tags": [
+        "Lesson example",
+        "Ridge",
+        "Lasso"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Centred data with n = 5, S_{xx} = 10, S_{xy} = 6. Use the slide costs (1/2n with λ/2 for Ridge, λ for Lasso). (a) Derive the Ridge and Lasso slopes. (b) Evaluate them at λ = 0, 1 and 2. (c) From which λ is the Lasso slope exactly 0?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Ridge Regression*, cost (p. 96); *Lasso Regression*, cost (p. 97). The slope formulas are derived here."
+        },
+        {
+          "label": "(a) Ridge",
+          "text": "Derivative: (1/n)(S_{xx}θ − S_{xy}) + λθ = 0 ⇒ θ = S_{xy}/(S_{xx} + nλ) = 6/(10 + 5λ)."
+        },
+        {
+          "label": "(a) Lasso",
+          "text": "For θ > 0: (1/n)(S_{xx}θ − S_{xy}) + λ = 0 ⇒ θ = (S_{xy} − nλ)/S_{xx} = (6 − 5λ)/10. If this is negative, the minimum is at θ = 0."
+        },
+        {
+          "label": "(b) Values",
+          "text": "| λ | Ridge | Lasso |\n|---|---|---|\n| 0 | 0.6 | 0.6 |\n| 1 | 0.4 | 0.1 |\n| 2 | 0.3 | 0 |"
+        },
+        {
+          "label": "(c) Zero",
+          "text": "6 − 5λ ≤ 0 ⇒ **λ ≥ 1.2**. Ridge needs an infinite λ."
+        }
+      ],
+      "answer": "Ridge 0.6, 0.4, 0.3; Lasso 0.6, 0.1, 0; Lasso is exactly 0 from λ = 1.2."
+    },
+    {
+      "title": "Theory · Mid-sem (EC-2) Q5(a), from the Handbook: L1, L2, bias and variance (5 marks)",
+      "tags": [
+        "Mid-sem",
+        "Theory"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "How do L1 and L2 regularisation affect the bias and variance of a model? [5]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Bias and Variance* (p. 81); *Understanding Regularization* (p. 93–95); *How to choose the right Regularization?* (p. 99)."
+        },
+        {
+          "label": "Both",
+          "text": "Both add a price for large weights, so the model becomes less flexible. **Variance falls**, because the fit reacts less to one training sample. **Bias rises**, because the weights are pulled away from the least-squares answer."
+        },
+        {
+          "label": "Effect of λ",
+          "text": "λ = 0: least squares, low bias, high variance. Very large λ: weights near 0, high bias, low variance. A good λ lowers variance by more than it adds bias, so test error falls."
+        },
+        {
+          "label": "L1 (Lasso)",
+          "text": "Sets some weights to exactly 0. Very good when few features matter. Risky when many features each help a little."
+        },
+        {
+          "label": "L2 (Ridge)",
+          "text": "Shrinks all weights and keeps every feature. Good with correlated features, because they share the weight."
+        },
+        {
+          "label": "Choose λ",
+          "text": "By validation or cross-validation."
+        }
+      ],
+      "answer": "Both lower variance and raise bias. L1 also removes features; L2 only shrinks."
+    },
+    {
+      "title": "Theory · Mid-sem (EC-2) Q5(b), from the Handbook: linear, cubic or degree 15? (5 marks)",
+      "tags": [
+        "Mid-sem",
+        "Theory"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The true function is y = x³ + noise. Three models are fitted: (1) linear, (2) cubic, (3) degree-15 polynomial. Rank them by bias and by variance, and say which has the lowest expected test error. [5]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Bias and Variance* (p. 81); *Underfitting and Overfitting* (p. 82); *How to experiment on Model Complexity?* (p. 87)."
+        },
+        {
+          "label": "Bias",
+          "text": "**Linear is highest**: a line cannot follow x³. Cubic and degree 15 both contain x³, so their bias is about 0."
+        },
+        {
+          "label": "Variance",
+          "text": "**Degree 15 > cubic > linear.** More weights (16, 4, 2) means more freedom to chase noise."
+        },
+        {
+          "label": "Test error",
+          "text": "Expected error = bias² + variance + noise. Linear is dominated by bias, degree 15 by variance. **Cubic** has both small, so it is the lowest."
+        },
+        {
+          "label": "Extra line",
+          "text": "With a lot more data, or with Ridge, degree 15 would come close to the cubic."
+        }
+      ],
+      "answer": "Bias: linear highest, the others about 0. Variance: degree 15 > cubic > linear. Best: cubic."
+    }
+  ],
+  "labs": [],
+  "flashcards": [
+    {
+      "tag": "Prereq",
+      "front": "S_{xx} and S_{xy}?",
+      "back": "S_{xx} = Σ(x − x̄)². S_{xy} = Σ(x − x̄)(y − ȳ)."
+    },
+    {
+      "tag": "Prereq",
+      "front": "A free check on a deviation column?",
+      "back": "The deviations from the mean always add to 0."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Inverse of [[a, b], [c, d]]?",
+      "back": "1/(ad − bc) × [[d, −b], [−c, a]]. Swap the diagonal, change the sign of the other two."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Why does setting the derivative to zero find the best line?",
+      "back": "At the bottom of the bowl the slope is 0. The squared-error cost is convex, so that point is the global minimum (p. 20, 23)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Linear regression in one line?",
+      "back": "Predict a number with h(x) = θ₀ + θ₁x₁ + … , choosing the θ that make the squared errors smallest (p. 16)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Simple vs multiple linear regression?",
+      "back": "Simple: one input. Multiple: several inputs (p. 9)."
+    },
+    {
+      "tag": "Exam",
+      "front": "What has regression been worth in the ML end-sems?",
+      "back": "14 of 200 marks over five papers (7%), asked in three of the five. Both March 2026 papers opened with it."
+    },
+    {
+      "tag": "Exam",
+      "front": "What did the two March 2026 regression questions ask?",
+      "back": "Theory only: choosing Lasso and why, and the effect of λ in Ridge."
+    },
+    {
+      "tag": "Handout",
+      "front": "What does the linear-regression module cover?",
+      "back": "Direct solution, gradient descent, linear basis functions, bias and variance, regularisation."
+    },
+    {
+      "tag": "Formula",
+      "front": "Ridge and Lasso updates?",
+      "back": "Ridge: multiply the old weight by (1 − αλ), then take the usual step. Lasso: take the usual step, then subtract αλ·sign(θ). Slides p. 96–97."
+    },
+    {
+      "tag": "Trap",
+      "front": "Which parameter is never regularised?",
+      "back": "The intercept θ₀ (p. 92)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Residual?",
+      "back": "The gap between the actual and the predicted value, y − ŷ (p. 12)."
+    },
+    {
+      "tag": "Fact",
+      "front": "Why square the errors?",
+      "back": "Plus and minus errors cannot cancel, large misses cost more, and the cost becomes a smooth bowl with one minimum."
+    },
+    {
+      "tag": "Formula",
+      "front": "Slope and intercept of the least-squares line?",
+      "back": "θ₁ = S_{xy}/S_{xx}, then θ₀ = ȳ − θ₁x̄ (p. 13–14)."
+    },
+    {
+      "tag": "Fact",
+      "front": "Which point does the least-squares line always pass through?",
+      "back": "The point of means (x̄, ȳ)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Closed-form solution?",
+      "back": "θ = (XᵀX)⁻¹Xᵀy, where X has a first column of 1s (p. 26, 28)."
+    },
+    {
+      "tag": "Fact",
+      "front": "What if XᵀX cannot be inverted?",
+      "back": "Use the pseudo-inverse, remove redundant features, or have at least as many rows as features (p. 29)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Best w for y = wx (no intercept)?",
+      "back": "w = Σxy/Σx². It comes from dE/dw = 0."
+    },
+    {
+      "tag": "Trap",
+      "front": "When may you use Σxy/Σx²?",
+      "back": "Only when the model has no intercept, y = wx."
+    },
+    {
+      "tag": "Method",
+      "front": "One gradient descent step for a line?",
+      "back": "Table: ŷ, e = ŷ − y, e·x. Average the last two columns. Subtract α times each average (p. 54)."
+    },
+    {
+      "tag": "Trap",
+      "front": "What does \"simultaneous update\" mean?",
+      "back": "Compute all gradients with the old θ, then change every θ together (p. 54)."
+    },
+    {
+      "tag": "Method",
+      "front": "Gradient descent with two features?",
+      "back": "Same table with one more column: e, e·x₁, e·x₂. Three averages, three updates (p. 55)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Learning rate too small vs too large?",
+      "back": "Too small: slow convergence. Too large: overshoots, may not converge, may diverge (p. 50)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Batch, mini-batch, stochastic?",
+      "back": "All data per update (stable, slow); a small group (middle); one sample (fast, noisy). Slide p. 71."
+    },
+    {
+      "tag": "Exam",
+      "front": "Closed form vs gradient descent?",
+      "back": "Closed form: no iterations, no α, but slow for many features. Gradient descent: needs α and iterations, scales well (p. 64)."
+    },
+    {
+      "tag": "Formula",
+      "front": "MSE, RMSE, MAE?",
+      "back": "Mean squared error; its square root; mean absolute error (p. 73)."
+    },
+    {
+      "tag": "Formula",
+      "front": "R²?",
+      "back": "1 − SS(residual)/SS(total): the share of the variation in y that the model explains (p. 74)."
+    },
+    {
+      "tag": "Fact",
+      "front": "Why is RMSE never smaller than MAE?",
+      "back": "Squaring gives large errors extra weight. They are equal only if all errors have the same size."
+    },
+    {
+      "tag": "Definition",
+      "front": "Linear basis function model?",
+      "back": "y = Σwⱼφⱼ(x): transform x first, then fit a linear model (p. 78)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Why is polynomial regression still called linear?",
+      "back": "Because it is linear in the weights w. The curve comes from the features x², x³ (p. 78)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Bias and variance?",
+      "back": "Bias: error from a model that is too simple. Variance: how much the fit changes when the training data changes (p. 81)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Symptoms of underfitting and overfitting?",
+      "back": "Underfitting: training and test error both high. Overfitting: training error very low, test error high (p. 82)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Four ways to reduce overfitting?",
+      "back": "More data, a simpler model, early stopping, regularisation (p. 84–91)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Ridge regression?",
+      "back": "Least squares plus an L2 penalty, (λ/2)Σθⱼ². It pulls every weight towards 0 (p. 92–96)."
+    },
+    {
+      "tag": "Method",
+      "front": "Ridge slope by hand for one feature?",
+      "back": "S_{xy}/(S_{xx} + λ) when the cost is Σe² + λθ₁². With the slide cost, use S_{xx} + nλ."
+    },
+    {
+      "tag": "Exam",
+      "front": "Why does Ridge never do feature selection?",
+      "back": "The pull is proportional to the weight, so it fades as the weight shrinks. Weights get small but not exactly 0."
+    },
+    {
+      "tag": "Definition",
+      "front": "Lasso regression?",
+      "back": "Least squares plus an L1 penalty, λΣ∣θⱼ∣. It can set weights exactly to 0 (p. 97, 99)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Why can Lasso reach exactly zero?",
+      "back": "Its pull towards 0 has a constant size, so a weak weight is pushed all the way to 0. Picture: the diamond-shaped limit has corners on the axes."
+    },
+    {
+      "tag": "Exam",
+      "front": "When is elastic net preferred?",
+      "back": "When features are highly correlated (p. 99)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Effect of λ: zero, small, huge?",
+      "back": "0: plain least squares, low bias, high variance. Small: mild shrinkage, balanced. Huge: weights near 0, high bias, low variance, almost a flat line."
+    },
+    {
+      "tag": "Exam",
+      "front": "Ridge or Lasso?",
+      "back": "Lasso when few features matter or you need an explainable short model. Ridge when many features each help a little, or are correlated."
+    },
+    {
+      "tag": "Method",
+      "front": "How do you choose λ?",
+      "back": "Try several values and keep the one with the lowest validation or cross-validation error."
+    },
+    {
+      "tag": "Trap",
+      "front": "Three easy ways to lose marks in this chapter?",
+      "back": "Σxy/Σx² when there is an intercept; wrong sign in the gradient step; penalising θ₀ in Ridge or Lasso."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "numeric",
+      "q": "x = 1, 2, 3. S_{xx}?",
+      "answer": 2,
+      "tolerance": 0.001,
+      "explain": "Mean 2; 1 + 0 + 1 = 2.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "x = 1, 2, 3 and y = 2, 4, 5. S_{xy}?",
+      "answer": 3,
+      "tolerance": 0.001,
+      "explain": "ȳ = 3.667: (−1)(−1.667) + 0 + (1)(1.333) = 3.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "Determinant of [[5, 15], [15, 55]]?",
+      "answer": 50,
+      "tolerance": 0.001,
+      "explain": "5 × 55 − 15 × 15 = 275 − 225 = 50.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "E(w) = 10 − 8w + 2w². Which w minimises it?",
+      "answer": 2,
+      "tolerance": 0.001,
+      "explain": "−8 + 4w = 0 ⇒ w = 2.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "mcq",
+      "q": "Which is a regression task?",
+      "options": [
+        "Spam or not spam",
+        "Predict a house price",
+        "Group customers",
+        "Pass or fail"
+      ],
+      "answer": 1,
+      "explain": "The target is a real number (p. 7).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "In March 2026, regression was asked as",
+      "options": [
+        "a long numerical",
+        "short theory on Ridge and Lasso",
+        "a proof",
+        "code"
+      ],
+      "answer": 1,
+      "explain": "4 marks on Ridge λ and 3 marks on Lasso vs an ensemble.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "\"Direct solution\" in the slide agenda means",
+      "options": [
+        "gradient descent",
+        "the closed form (XᵀX)⁻¹Xᵀy",
+        "guessing",
+        "Lasso"
+      ],
+      "answer": 1,
+      "explain": "Direct solution vs iterative method (p. 4, 10).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "In the slide cost J, the factor in front of the sum is",
+      "options": [
+        "1",
+        "1/n",
+        "1/(2n)",
+        "n/2"
+      ],
+      "answer": 2,
+      "explain": "The 2 cancels when you differentiate (p. 16, 47).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Points (1, 1), (2, 2), (3, 3). J for h(x) = 0.5x, with J = (1/2n)Σe²?",
+      "answer": 0.58333,
+      "tolerance": 0.005,
+      "explain": "(0.25 + 1 + 2.25)/6 = 0.583 (slide p. 19).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Same points. J for h(x) = 0?",
+      "answer": 2.333333,
+      "tolerance": 0.005,
+      "explain": "(1 + 4 + 9)/6 = 2.333 (slide p. 20).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "S_{xy} = 615, S_{xx} = 4206. Slope?",
+      "answer": 0.14622,
+      "tolerance": 0.0005,
+      "explain": "615/4206 = 0.1462 (slide p. 14).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "x̄ = 5, ȳ = 14.6, θ₁ = 2.5769. Intercept?",
+      "answer": 1.7155,
+      "tolerance": 0.002,
+      "explain": "14.6 − 12.8845 = 1.7155 (Practice Paper 01 Q1).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "The first column of X is all 1s because",
+      "options": [
+        "it scales the data",
+        "it multiplies the intercept θ₀",
+        "it avoids zero",
+        "it is optional decoration"
+      ],
+      "answer": 1,
+      "explain": "h(x) = θ₀·1 + θ₁x (p. 25–26).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "x = 1, 2, 3, 4, 5. Bottom-right entry of XᵀX?",
+      "answer": 55,
+      "tolerance": 0.001,
+      "explain": "Σx² = 1 + 4 + 9 + 16 + 25 = 55.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Σxy = 208, Σx² = 226. Best w for y = wx?",
+      "answer": 0.920354,
+      "tolerance": 0.001,
+      "explain": "208/226 = 0.920 (2021 makeup Q3).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "E(w) = 207 − 416w + 226w². E(1)?",
+      "answer": 17,
+      "tolerance": 0.001,
+      "explain": "207 − 416 + 226 = 17.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Start at 0. Errors e = −2, −4, −5. Gradient for θ₀?",
+      "answer": -3.666667,
+      "tolerance": 0.005,
+      "explain": "Average error = −11/3 = −3.67 (slide p. 59).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "θ₁ = 0, gradient −8.333, α = 0.1. New θ₁?",
+      "answer": 0.8333,
+      "tolerance": 0.001,
+      "explain": "0 + 0.8333 (slide p. 60).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Σe·x₂ = −31.4 over 3 rows, θ₂ = −0.03, α = 0.02. New θ₂?",
+      "answer": 0.179333,
+      "tolerance": 0.001,
+      "explain": "−0.03 + 0.2093 = 0.1793 (slide p. 63).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "The cost goes up every iteration. First fix?",
+      "options": [
+        "Raise α",
+        "Lower α or scale the features",
+        "Add features",
+        "Remove the intercept"
+      ],
+      "answer": 1,
+      "explain": "\"If it doesn't decrease, adjust α\" (p. 50); scaling also helps (p. 52).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "1000 samples, batch size 50. Updates per epoch?",
+      "answer": 20,
+      "tolerance": 0.001,
+      "explain": "n / batch size = 20 (p. 71).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "SS(residual) = 10.5462, SS(total) = 183.2. R²?",
+      "answer": 0.942433,
+      "tolerance": 0.001,
+      "explain": "1 − 0.0576 = 0.9424 (Practice Paper 01 Q1).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Errors 1, −1, 4. MAE?",
+      "answer": 2,
+      "tolerance": 0.001,
+      "explain": "6/3 = 2.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Errors 1, −1, 4. RMSE?",
+      "answer": 2.44949,
+      "tolerance": 0.01,
+      "explain": "√(18/3) = √6 = 2.45.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "y = w₀ + w₁x + w₂x² is",
+      "options": [
+        "not a linear model",
+        "linear in w, so linear regression can fit it",
+        "only for classification",
+        "a neural network"
+      ],
+      "answer": 1,
+      "explain": "Treat x² as a second feature (p. 77–78).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Which extra feature value does x = 4 get in a degree-2 fit?",
+      "answer": 16,
+      "tolerance": 0.001,
+      "explain": "x² = 16.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Training error 0.02, test error 0.9. The model has",
+      "options": [
+        "high bias",
+        "high variance",
+        "both low",
+        "no problem"
+      ],
+      "answer": 1,
+      "explain": "It memorised the training data (p. 82).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Both curves in a learning curve flatten at a high error. Best action?",
+      "options": [
+        "Collect more data",
+        "Use a more flexible model",
+        "Raise λ",
+        "Stop earlier"
+      ],
+      "answer": 1,
+      "explain": "High bias: more data will not help (p. 85).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "S_{xy} = 67, S_{xx} = 26, cost Σe² + λθ₁², λ = 2. Ridge slope?",
+      "answer": 2.392857,
+      "tolerance": 0.001,
+      "explain": "67/28 = 2.3929 (Practice Paper 01 Q1d).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Same data. Which λ halves the least-squares slope?",
+      "answer": 26,
+      "tolerance": 0.001,
+      "explain": "S_{xx} + λ = 2S_{xx} ⇒ λ = 26.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "α = 0.02, λ = 5. By what factor does Ridge multiply the old weight?",
+      "answer": 0.9,
+      "tolerance": 0.001,
+      "explain": "1 − αλ = 0.9 (slide p. 101).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "θ = −0.03, usual step +0.0777, αλ = 0.1. Lasso update?",
+      "answer": 0.1477,
+      "tolerance": 0.001,
+      "explain": "sign(θ) = −1, so −0.03 + 0.0777 + 0.1 = 0.1477 (slide p. 101).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Which gives a sparse model?",
+      "options": [
+        "Ridge",
+        "Lasso",
+        "Plain least squares",
+        "More data"
+      ],
+      "answer": 1,
+      "explain": "L1 sets some coefficients to 0 exactly (p. 99).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "500 features, about 10 matter, and a regulator must audit the model. Choose",
+      "options": [
+        "Ridge",
+        "Lasso",
+        "A random forest",
+        "Degree-9 polynomial"
+      ],
+      "answer": 1,
+      "explain": "Sparse and linear, so each contribution can be explained (Mar 2026 regular Q1).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "λ is raised from 0.01 to 10,000. Bias and variance?",
+      "options": [
+        "Both rise",
+        "Bias rises, variance falls",
+        "Bias falls, variance rises",
+        "Both fall"
+      ],
+      "answer": 1,
+      "explain": "A stiffer model (Mar 2026 makeup Q1).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "\"Find θ₀ and θ₁, then R².\" Right order of work?",
+      "options": [
+        "R², slope, intercept",
+        "Means, S_{xx} and S_{xy}, slope, intercept, predictions, R²",
+        "Gradient descent first",
+        "Intercept, slope, means"
+      ],
+      "answer": 1,
+      "explain": "Each step uses the one before it.",
+      "set": "Concepts"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Hypothesis",
+      "formula": "h(x) = θ₀ + θ₁x",
+      "note": "Slide: Linear Regression : Least Squares (p. 16)"
+    },
+    {
+      "name": "Cost",
+      "formula": "J(θ) = (1/2n) Σ(h(x) − y)²",
+      "note": "Slide: Linear Regression : Least Squares (p. 16)"
+    },
+    {
+      "name": "Slope",
+      "formula": "θ₁ = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)²",
+      "note": "Slide: Compute θ₁ (slope) (p. 13)"
+    },
+    {
+      "name": "Intercept",
+      "formula": "θ₀ = ȳ − θ₁x̄",
+      "note": "Slide: Compute θ₀ (intercept) (p. 14)"
+    },
+    {
+      "name": "Closed form",
+      "formula": "θ = (XᵀX)⁻¹Xᵀy",
+      "note": "Slide: Vectorization (p. 28)"
+    },
+    {
+      "name": "Gradient descent",
+      "formula": "θⱼ ← θⱼ − α·(1/n) Σ(h(x) − y)xⱼ",
+      "note": "Slide: Gradient Descent for Linear Regression (p. 54)"
+    },
+    {
+      "name": "Gradient in matrix form",
+      "formula": "∇J = (1/N) Xᵀe, with e = ŷ − y",
+      "note": "Slide: Numerical Example: Computing Gradient (p. 59)"
+    },
+    {
+      "name": "MSE",
+      "formula": "(1/N) Σ(y − ŷ)²",
+      "note": "Slide: Evaluation of Linear Regression Model (p. 73)"
+    },
+    {
+      "name": "MAE",
+      "formula": "(1/N) Σ∣y − ŷ∣",
+      "note": "Slide: Evaluation of Linear Regression Model (p. 73)"
+    },
+    {
+      "name": "RMSE",
+      "formula": "√MSE",
+      "note": "Slide: Evaluation of Linear Regression Model (p. 73)"
+    },
+    {
+      "name": "R²",
+      "formula": "1 − SS(residual)/SS(total)",
+      "note": "Slide: Evaluation of Linear Regression Model (p. 74)"
+    },
+    {
+      "name": "Basis functions",
+      "formula": "y(x, w) = Σ wⱼφⱼ(x) = wᵀφ(x)",
+      "note": "Slide: Linear Basis Function Models (p. 78)"
+    },
+    {
+      "name": "Ridge cost",
+      "formula": "J = (1/2n) Σ(h(x) − y)² + (λ/2) Σθⱼ²",
+      "note": "Slide: Ridge Regression (p. 96)"
+    },
+    {
+      "name": "Ridge update",
+      "formula": "θⱼ ← θⱼ(1 − αλ) − α·(1/n) Σ(h(x) − y)xⱼ",
+      "note": "Slide: Ridge Regression (p. 96)"
+    },
+    {
+      "name": "Lasso cost",
+      "formula": "J = (1/2n) Σ(h(x) − y)² + λ Σ∣θⱼ∣",
+      "note": "Slide: Lasso Regression (p. 97)"
+    },
+    {
+      "name": "Lasso update",
+      "formula": "θⱼ ← θⱼ − α·(1/n) Σ(h(x) − y)xⱼ − αλ·sign(θⱼ)",
+      "note": "Slide: Lasso Regression (p. 97)"
+    }
+  ],
+  "families": [
+    {
+      "id": "fit",
+      "label": "Closed form",
+      "icon": "∕",
+      "title": "Fit a line in one go",
+      "lead": "A small table of x and y.",
+      "problems": [
+        "Closed form ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Least squares\", \"closed form\", \"normal equation\", \"predict\", \"R²\", \"y = wx\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Means, deviations, S_{xy} and S_{xx} (p. 13).",
+            "θ₁ = S_{xy}/S_{xx}, θ₀ = ȳ − θ₁x̄ (p. 13–14).",
+            "Predict.",
+            "Residuals → SS(residual), SS(total) → R² (p. 74)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Exam papers: [2021 makeup Q3](#/sem1/aiml-zg565/p-es-mkp-2021/worked/3) (through the origin), [Practice Paper 01 Q1](#/sem1/aiml-zg565/p-pp01/worked/1)."
+        }
+      ]
+    },
+    {
+      "id": "gd",
+      "label": "Gradient descent",
+      "icon": "↓",
+      "title": "Gradient descent by hand",
+      "lead": "Data, starting weights and a learning rate.",
+      "problems": [
+        "Gradient descent ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"First iteration\", \"learning rate\", \"initial weights\", \"cost after the update\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Table: ŷ, e = ŷ − y, then e·x for each feature.",
+            "Average each column (divide by n).",
+            "θ ← θ − α × average, all together (p. 54).",
+            "New predictions → new J. It should fall."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reg",
+      "label": "Ridge, Lasso",
+      "icon": "λ",
+      "title": "Ridge and Lasso",
+      "lead": "A penalty λ added to the squared error.",
+      "problems": [
+        "Ridge and Lasso ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Regularisation constant\", \"λ\", \"L1 or L2\", \"shrink\", \"sparse\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Write the cost with its penalty (p. 96–97).",
+            "Exact slope: S_{xy}/(S_{xx} + λ) or + nλ, depending on the cost.",
+            "Gradient step: ×(1 − αλ) for Ridge, −αλ·sign(θ) for Lasso.",
+            "Leave θ₀ alone (p. 92)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Exam papers: [Mar 2026 makeup Q1](#/sem1/aiml-zg565/p-es-mkp-2026/worked/1), [Mar 2026 regular Q1](#/sem1/aiml-zg565/p-es-reg-2026/worked/1), [Practice Paper 01 Q1(d)](#/sem1/aiml-zg565/p-pp01/worked/1)."
+        }
+      ]
+    },
+    {
+      "id": "theory",
+      "label": "Theory",
+      "icon": "✎",
+      "title": "Theory: bias, variance and regularisation",
+      "lead": "Short written answers.",
+      "problems": [
+        "Theory ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Effect of λ\", \"rank by bias\", \"which model and why\", \"why does Ridge not select features\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Define the term in one line.",
+            "Cover both ends: too simple, too complex.",
+            "Say what happens to bias, variance and test error.",
+            "Link the answer to a fact in the question."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "End-sem questions: [Mar 2026 makeup Q1](#/sem1/aiml-zg565/p-es-mkp-2026/worked/1), [Mar 2026 regular Q1](#/sem1/aiml-zg565/p-es-reg-2026/worked/1), [Mar 2026 regular Q7](#/sem1/aiml-zg565/p-es-reg-2026/worked/7)."
+        }
+      ]
+    }
+  ]
+}

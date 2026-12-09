@@ -2058,8 +2058,32 @@
           "room": "Room 418",
           "color": "#7551FF",
           "teacher": "Prof. Srinath R Naidu",
-          "description": "- **Textbooks:** T1 Kaptein et al., *Statistics for Data Scientists*; T2 Devore, *Probability and Statistics for Engineering and the Sciences*; T3 Brockwell & Davis, *Introduction to Time Series and Forecasting*\n- **Exam:** EC-3 comprehensive\n- **Format:** open book · 40% of the course\n- **Pre-mid syllabus:** CS 1–7 (up to module 7; CS 8 is the review), roughly 10–15% of end-sem marks; the rest comes from CS 9 onwards",
+          "description": "- **Textbooks:** T1 Kaptein et al., *Statistics for Data Scientists*; T2 Devore, *Probability and Statistics for Engineering and the Sciences*; T3 Brockwell & Davis, *Introduction to Time Series and Forecasting*\n- **Exam:** EC-3 comprehensive\n- **Format:** open book · 40% of the course\n- **Pre-mid syllabus:** CS 1–7 (up to module 7; CS 8 is the review), on average 5.6 of 40 end-sem marks (14%); CS 9 onwards gives the other 34.4 (86%)",
           "chapters": [
+            {
+              "id": "p-sps",
+              "group": "Solve first",
+              "label": "Saurabh sir",
+              "title": "Solved Practice Set · 38 problems",
+              "blurb": "All 38 of sir's end-sem problems, solved with the slide formulas. The same step pattern for every problem of a type.",
+              "file": "content/sem1/aiml-zc418/paper-sps.json"
+            },
+            {
+              "id": "p-es-reg-2026",
+              "group": "Exam hall",
+              "label": "End-sem · Feb 2026 regular",
+              "title": "Comprehensive, Feb 2026 (Regular)",
+              "blurb": "Pearson r, exponential smoothing, paired t and z tests, one-way ANOVA, regression line, GMM, t-interval, white noise, two proportions.",
+              "file": "content/sem1/aiml-zc418/paper-es-reg-2026.json"
+            },
+            {
+              "id": "exam-day",
+              "group": "On the day of the exam",
+              "label": "Formula sheet",
+              "title": "Exam formulas",
+              "blurb": "Formulas to find fast in the exam, with their slide and page numbers.",
+              "file": "content/sem1/aiml-zc418/exam-day.json"
+            },
             {
               "id": "ch09",
               "number": 9,
@@ -2067,9 +2091,9 @@
               "blurb": "H₀/H₁, errors, p-values, z and t tests, proportions, paired data, chi-square.",
               "file": "content/sem1/aiml-zc418/ch09-hypothesis-testing.json",
               "weight": {
-                "marks": 71,
-                "outOf": 280,
-                "papers": "7 of 7"
+                "marks": 89,
+                "outOf": 360,
+                "papers": "9 of 9"
               },
               "phase": "post",
               "needs": [
@@ -2084,9 +2108,9 @@
               "blurb": "Covariance, Pearson r, autocovariance and autocorrelation, PCA. Regression line, r², Spearman, and every past-paper question type.",
               "file": "content/sem1/aiml-zc418/ch11-correlation.json",
               "weight": {
-                "marks": 59,
-                "outOf": 280,
-                "papers": "7 of 7"
+                "marks": 77,
+                "outOf": 360,
+                "papers": "9 of 9"
               },
               "phase": "post",
               "needs": [
@@ -2097,12 +2121,12 @@
               "id": "ch14",
               "number": 14,
               "title": "Smoothing & Time-series Models",
-              "blurb": "Simple exponential smoothing (worked), videos, and a red pending board for Holt, moving averages and SARIMA to VARMAX.",
+              "blurb": "Simple exponential smoothing and Holt's method, worked. AR to VARMAX slides still pending.",
               "file": "content/sem1/aiml-zc418/ch14-smoothing.json",
               "weight": {
-                "marks": 57,
-                "outOf": 280,
-                "papers": "7 of 7"
+                "marks": 66,
+                "outOf": 360,
+                "papers": "9 of 9"
               },
               "phase": "post",
               "needs": [
@@ -2116,9 +2140,9 @@
               "blurb": "MLE for Bernoulli, Binomial, Poisson and Normal, F-test for two variances, one-way and two-way ANOVA.",
               "file": "content/sem1/aiml-zc418/ch10-mle-anova.json",
               "weight": {
-                "marks": 34,
-                "outOf": 280,
-                "papers": "6 of 7"
+                "marks": 47,
+                "outOf": 360,
+                "papers": "8 of 9"
               },
               "phase": "post",
               "needs": [
@@ -2129,15 +2153,15 @@
             {
               "id": "ch12",
               "number": 12,
-              "title": "Prediction & Forecasting",
-              "blurb": "Trend, seasonality, moving averages.",
-              "comingSoon": true,
+              "title": "Moving Averages & Forecasting",
+              "blurb": "Simple, weighted and centred moving averages, MSE and MAD, time-series components.",
               "weight": {
-                "marks": 15,
-                "outOf": 280,
-                "papers": "3 of 7"
+                "marks": 23,
+                "outOf": 360,
+                "papers": "5 of 9"
               },
-              "phase": "post"
+              "phase": "post",
+              "file": "content/sem1/aiml-zc418/ch12-moving-averages.json"
             },
             {
               "id": "ch03",
@@ -2147,8 +2171,40 @@
               "comingSoon": true,
               "weight": {
                 "marks": 13,
-                "outOf": 280,
-                "papers": "3 of 7"
+                "outOf": 360,
+                "papers": "3 of 9"
+              },
+              "phase": "pre",
+              "needs": [
+                "ch02"
+              ]
+            },
+            {
+              "id": "ch07",
+              "number": 7,
+              "title": "Sampling & Estimation",
+              "blurb": "Sampling distributions, CLT, point and interval estimation.",
+              "comingSoon": true,
+              "weight": {
+                "marks": 12,
+                "outOf": 360,
+                "papers": "4 of 9"
+              },
+              "phase": "pre",
+              "needs": [
+                "ch06"
+              ]
+            },
+            {
+              "id": "ch05",
+              "number": 5,
+              "title": "Random Variables",
+              "blurb": "Discrete and continuous, expectation, variance, joint distributions.",
+              "comingSoon": true,
+              "weight": {
+                "marks": 11,
+                "outOf": 360,
+                "papers": "2 of 9"
               },
               "phase": "pre",
               "needs": [
@@ -2163,8 +2219,8 @@
               "comingSoon": true,
               "weight": {
                 "marks": 8,
-                "outOf": 280,
-                "papers": "2 of 7"
+                "outOf": 360,
+                "papers": "2 of 9"
               },
               "phase": "post",
               "needs": [
@@ -2180,42 +2236,10 @@
               "comingSoon": true,
               "weight": {
                 "marks": 5,
-                "outOf": 280,
-                "papers": "1 of 7"
+                "outOf": 360,
+                "papers": "1 of 9"
               },
               "phase": "pre"
-            },
-            {
-              "id": "ch05",
-              "number": 5,
-              "title": "Random Variables",
-              "blurb": "Discrete and continuous, expectation, variance, joint distributions.",
-              "comingSoon": true,
-              "weight": {
-                "marks": 5,
-                "outOf": 280,
-                "papers": "1 of 7"
-              },
-              "phase": "pre",
-              "needs": [
-                "ch02"
-              ]
-            },
-            {
-              "id": "ch07",
-              "number": 7,
-              "title": "Sampling & Estimation",
-              "blurb": "Sampling distributions, CLT, point and interval estimation.",
-              "comingSoon": true,
-              "weight": {
-                "marks": 4,
-                "outOf": 280,
-                "papers": "2 of 7"
-              },
-              "phase": "pre",
-              "needs": [
-                "ch06"
-              ]
             },
             {
               "id": "ch04",
@@ -2225,8 +2249,8 @@
               "comingSoon": true,
               "weight": {
                 "marks": 4,
-                "outOf": 280,
-                "papers": "1 of 7"
+                "outOf": 360,
+                "papers": "1 of 9"
               },
               "phase": "pre",
               "needs": [
@@ -2241,8 +2265,8 @@
               "comingSoon": true,
               "weight": {
                 "marks": 3,
-                "outOf": 280,
-                "papers": "1 of 7"
+                "outOf": 360,
+                "papers": "1 of 9"
               },
               "phase": "pre"
             },
@@ -2254,8 +2278,8 @@
               "comingSoon": true,
               "weight": {
                 "marks": 2,
-                "outOf": 280,
-                "papers": "1 of 7"
+                "outOf": 360,
+                "papers": "1 of 9"
               },
               "phase": "pre",
               "needs": [
@@ -2270,8 +2294,8 @@
               "comingSoon": true,
               "weight": {
                 "marks": 0,
-                "outOf": 280,
-                "papers": "0 of 7"
+                "outOf": 360,
+                "papers": "0 of 9"
               },
               "phase": "post",
               "needs": [
@@ -2281,21 +2305,811 @@
             }
           ],
           "weightage": {
-            "title": "Where the marks are: end-sem weightage",
-            "intro": "Counted from seven end-sem papers (the previous batch's April 2023 paper, 2023 regular and makeup, 2024, and Feb, Mar and May 2026). 280 marks in all.",
+            "title": "Where the marks are: ISM end-sem",
+            "open": true,
+            "intro": "Saurabh sir's Practice Paper next to nine end-sem papers (Apr 2023 to our batch's Dec 2026 regular: 360 marks). Three of the nine are make-ups.",
+            "tiles": [
+              {
+                "big": "34.4 of 40",
+                "label": "post-mid on average (86%): CS 9 onwards",
+                "color": "#4318FF"
+              },
+              {
+                "big": "5.6 of 40",
+                "label": "pre-mid on average (14%): CS 1–7",
+                "color": "#1baf7a"
+              },
+              {
+                "big": "33.6 of 40",
+                "label": "from the four 🎯 topics",
+                "color": "#E8833A"
+              },
+              {
+                "big": "3.7 of 40",
+                "label": "pre-mid in the three past make-ups",
+                "color": "#7551FF"
+              }
+            ],
             "tables": [
               {
+                "title": "Where to spend your time",
+                "head": [
+                  "Topic",
+                  "Marks /360",
+                  "Average /40",
+                  "Saurabh sir's Practice Paper /40",
+                  "Papers",
+                  "Order"
+                ],
+                "leftCols": 1,
+                "rows": [
+                  [
+                    "🎯 Hypothesis testing",
+                    "**89**",
+                    "9.9",
+                    "10",
+                    "9 of 9",
+                    "1"
+                  ],
+                  [
+                    "🎯 Time series & forecasting",
+                    "**89**",
+                    "9.9",
+                    "8",
+                    "9 of 9",
+                    "2"
+                  ],
+                  [
+                    "🎯 Correlation & regression",
+                    "**77**",
+                    "8.6",
+                    "10",
+                    "9 of 9",
+                    "3"
+                  ],
+                  [
+                    "🎯 ANOVA & maximum likelihood",
+                    "**47**",
+                    "5.2",
+                    "5",
+                    "8 of 9",
+                    "4"
+                  ],
+                  [
+                    "Probability & distributions",
+                    "**38**",
+                    "4.2",
+                    "·",
+                    "5 of 9",
+                    "5"
+                  ],
+                  [
+                    "Sampling & estimation",
+                    "**12**",
+                    "1.3",
+                    "2",
+                    "4 of 9",
+                    "6"
+                  ],
+                  [
+                    "Gaussian mixtures & EM",
+                    "**8**",
+                    "0.9",
+                    "5",
+                    "2 of 9",
+                    "7"
+                  ]
+                ],
+                "chart": {
+                  "type": "bars",
+                  "unit": "marks of 40",
+                  "max": 10,
+                  "series": [
+                    {
+                      "name": "Saurabh sir's Practice Paper",
+                      "color": "#E8833A"
+                    },
+                    {
+                      "name": "Past papers (average)",
+                      "color": "#4318FF"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "🎯 **Hypothesis testing** (CS 9)",
+                      "note": "Study #1",
+                      "values": [
+                        10,
+                        9.9
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Time series & forecasting** (CS 14, 12, 13)",
+                      "note": "Study #2",
+                      "values": [
+                        8,
+                        9.9
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Correlation & regression** (CS 11)",
+                      "note": "Study #3",
+                      "values": [
+                        10,
+                        8.6
+                      ]
+                    },
+                    {
+                      "label": "🎯 **ANOVA & maximum likelihood** (CS 10)",
+                      "note": "Study #4",
+                      "values": [
+                        5,
+                        5.2
+                      ]
+                    },
+                    {
+                      "label": "**Probability & distributions** (CS 3, 5, 1, 4, 2, 6)",
+                      "note": "Study #5",
+                      "values": [
+                        0,
+                        4.2
+                      ]
+                    },
+                    {
+                      "label": "**Sampling & estimation** (CS 7)",
+                      "note": "Study #6",
+                      "values": [
+                        2,
+                        1.3
+                      ]
+                    },
+                    {
+                      "label": "**Gaussian mixtures & EM** (CS 15)",
+                      "note": "Study #7",
+                      "values": [
+                        5,
+                        0.9
+                      ]
+                    }
+                  ],
+                  "caption": "Highest average first. Finish the four 🎯 topics before opening the rest."
+                }
+              },
+              {
+                "title": "Saurabh sir's Solved Practice Set covers 95% of past-paper marks",
+                "head": [
+                  "Topic",
+                  "Covered",
+                  "Not covered",
+                  "Share covered",
+                  "What is missing"
+                ],
+                "leftCols": 1,
+                "rows": [
+                  [
+                    "**All topics**",
+                    "341",
+                    "19",
+                    "95%",
+                    "See Probability"
+                  ],
+                  [
+                    "Hypothesis testing",
+                    "89",
+                    "0",
+                    "100%",
+                    "—"
+                  ],
+                  [
+                    "Time series & forecasting",
+                    "89",
+                    "0",
+                    "100%",
+                    "—"
+                  ],
+                  [
+                    "Correlation & regression",
+                    "77",
+                    "0",
+                    "100%",
+                    "—"
+                  ],
+                  [
+                    "ANOVA & maximum likelihood",
+                    "47",
+                    "0",
+                    "100%",
+                    "—"
+                  ],
+                  [
+                    "Probability & distributions",
+                    "19",
+                    "19",
+                    "50%",
+                    "Joint distributions 11, descriptive statistics 5, events 3"
+                  ],
+                  [
+                    "Sampling & estimation",
+                    "12",
+                    "0",
+                    "100%",
+                    "—"
+                  ],
+                  [
+                    "Gaussian mixtures & EM",
+                    "8",
+                    "0",
+                    "100%",
+                    "—"
+                  ]
+                ],
+                "note": "Covered means the set has a problem of the same question type, not the same numbers. Per paper: all three past make-ups 40 of 40; Apr 2023, Sep 2025 and Feb 2026 also 40; Sep 2024 35; our batch's Dec 2026 regular 34; May 2026 32.",
+                "chart": {
+                  "type": "split",
+                  "series": [
+                    {
+                      "name": "In sir's set",
+                      "color": "#1baf7a"
+                    },
+                    {
+                      "name": "Not in sir's set",
+                      "color": "#E8833A"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "**All topics**",
+                      "values": [
+                        341,
+                        19
+                      ]
+                    },
+                    {
+                      "label": "Hypothesis testing",
+                      "values": [
+                        89,
+                        0
+                      ]
+                    },
+                    {
+                      "label": "Time series & forecasting",
+                      "values": [
+                        89,
+                        0
+                      ]
+                    },
+                    {
+                      "label": "Correlation & regression",
+                      "values": [
+                        77,
+                        0
+                      ]
+                    },
+                    {
+                      "label": "ANOVA & maximum likelihood",
+                      "values": [
+                        47,
+                        0
+                      ]
+                    },
+                    {
+                      "label": "Probability & distributions",
+                      "values": [
+                        19,
+                        19
+                      ]
+                    },
+                    {
+                      "label": "Sampling & estimation",
+                      "values": [
+                        12,
+                        0
+                      ]
+                    },
+                    {
+                      "label": "Gaussian mixtures & EM",
+                      "values": [
+                        8,
+                        0
+                      ]
+                    }
+                  ],
+                  "caption": "341 of 360 marks across nine papers (about 38 of 40 per paper). Study separately: **joint distributions**, descriptive statistics, and the addition rule and independence."
+                }
+              },
+              {
+                "title": "Most-asked question types",
+                "head": [
+                  "Rank",
+                  "Question type",
+                  "CS",
+                  "Marks /360",
+                  "Papers"
+                ],
+                "leftCols": 2,
+                "rows": [
+                  [
+                    "1",
+                    "Regression: fit, predict, model choice",
+                    "11",
+                    "**43**",
+                    "8 of 9"
+                  ],
+                  [
+                    "2",
+                    "Mean tests: z, t, paired, two-sample",
+                    "9",
+                    "**42**",
+                    "8 of 9"
+                  ],
+                  [
+                    "3",
+                    "Simple exponential smoothing",
+                    "14",
+                    "**41**",
+                    "7 of 9"
+                  ],
+                  [
+                    "4",
+                    "Chi-square: independence and fit",
+                    "9",
+                    "**34**",
+                    "6 of 9"
+                  ],
+                  [
+                    "5",
+                    "Correlation: Pearson, covariance, Spearman",
+                    "11",
+                    "**34**",
+                    "7 of 9"
+                  ],
+                  [
+                    "6",
+                    "One-way ANOVA",
+                    "10",
+                    "**29**",
+                    "5 of 9"
+                  ],
+                  [
+                    "7",
+                    "Moving averages (simple, weighted)",
+                    "12",
+                    "**23**",
+                    "5 of 9"
+                  ],
+                  [
+                    "8",
+                    "Maximum likelihood",
+                    "10",
+                    "**14**",
+                    "3 of 9"
+                  ],
+                  [
+                    "9",
+                    "Proportion tests",
+                    "9",
+                    "**13**",
+                    "3 of 9"
+                  ],
+                  [
+                    "10",
+                    "Holt's method",
+                    "14",
+                    "**13**",
+                    "2 of 9"
+                  ],
+                  [
+                    "11",
+                    "Conditional and total probability",
+                    "3",
+                    "**13**",
+                    "3 of 9"
+                  ],
+                  [
+                    "12",
+                    "Autocorrelation and white noise",
+                    "14",
+                    "**12**",
+                    "3 of 9"
+                  ],
+                  [
+                    "13",
+                    "Confidence intervals and CLT",
+                    "7",
+                    "**12**",
+                    "4 of 9"
+                  ],
+                  [
+                    "14",
+                    "Joint distributions",
+                    "5",
+                    "**11**",
+                    "2 of 9"
+                  ],
+                  [
+                    "15",
+                    "Gaussian mixture density",
+                    "15",
+                    "**8**",
+                    "2 of 9"
+                  ],
+                  [
+                    "16",
+                    "Descriptive statistics",
+                    "1",
+                    "**5**",
+                    "1 of 9"
+                  ],
+                  [
+                    "17",
+                    "Bayes",
+                    "4",
+                    "**4**",
+                    "1 of 9"
+                  ],
+                  [
+                    "18",
+                    "F-test on variances",
+                    "10",
+                    "**4**",
+                    "1 of 9"
+                  ],
+                  [
+                    "19",
+                    "Events (addition rule, independence)",
+                    "2",
+                    "**3**",
+                    "1 of 9"
+                  ],
+                  [
+                    "20",
+                    "Binomial",
+                    "6",
+                    "**2**",
+                    "1 of 9"
+                  ]
+                ],
+                "chart": {
+                  "type": "bars",
+                  "unit": "of 360 marks",
+                  "max": 43,
+                  "series": [
+                    {
+                      "name": "Marks in nine papers",
+                      "color": "#4318FF"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "🎯 **Regression: fit, predict, model choice**",
+                      "note": "CS 11 · 8 of 9 papers",
+                      "values": [
+                        43
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Mean tests: z, t, paired, two-sample**",
+                      "note": "CS 9 · 8 of 9 papers",
+                      "values": [
+                        42
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Simple exponential smoothing**",
+                      "note": "CS 14 · 7 of 9 papers",
+                      "values": [
+                        41
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Chi-square: independence and fit**",
+                      "note": "CS 9 · 6 of 9 papers",
+                      "values": [
+                        34
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Correlation: Pearson, covariance, Spearman**",
+                      "note": "CS 11 · 7 of 9 papers",
+                      "values": [
+                        34
+                      ]
+                    },
+                    {
+                      "label": "🎯 **One-way ANOVA**",
+                      "note": "CS 10 · 5 of 9 papers",
+                      "values": [
+                        29
+                      ]
+                    },
+                    {
+                      "label": "🎯 **Moving averages (simple, weighted)**",
+                      "note": "CS 12 · 5 of 9 papers",
+                      "values": [
+                        23
+                      ]
+                    },
+                    {
+                      "label": "Maximum likelihood",
+                      "note": "CS 10 · 3 of 9 papers",
+                      "values": [
+                        14
+                      ]
+                    },
+                    {
+                      "label": "Proportion tests",
+                      "note": "CS 9 · 3 of 9 papers",
+                      "values": [
+                        13
+                      ]
+                    },
+                    {
+                      "label": "Holt's method",
+                      "note": "CS 14 · 2 of 9 papers",
+                      "values": [
+                        13
+                      ]
+                    },
+                    {
+                      "label": "Conditional and total probability",
+                      "note": "CS 3 · 3 of 9 papers",
+                      "values": [
+                        13
+                      ]
+                    },
+                    {
+                      "label": "Autocorrelation and white noise",
+                      "note": "CS 14 · 3 of 9 papers",
+                      "values": [
+                        12
+                      ]
+                    },
+                    {
+                      "label": "Confidence intervals and CLT",
+                      "note": "CS 7 · 4 of 9 papers",
+                      "values": [
+                        12
+                      ]
+                    },
+                    {
+                      "label": "Joint distributions",
+                      "note": "CS 5 · 2 of 9 papers",
+                      "values": [
+                        11
+                      ]
+                    },
+                    {
+                      "label": "Gaussian mixture density",
+                      "note": "CS 15 · 2 of 9 papers",
+                      "values": [
+                        8
+                      ]
+                    },
+                    {
+                      "label": "Descriptive statistics",
+                      "note": "CS 1 · 1 of 9 papers",
+                      "values": [
+                        5
+                      ]
+                    },
+                    {
+                      "label": "Bayes",
+                      "note": "CS 4 · 1 of 9 papers",
+                      "values": [
+                        4
+                      ]
+                    },
+                    {
+                      "label": "F-test on variances",
+                      "note": "CS 10 · 1 of 9 papers",
+                      "values": [
+                        4
+                      ]
+                    },
+                    {
+                      "label": "Events (addition rule, independence)",
+                      "note": "CS 2 · 1 of 9 papers",
+                      "values": [
+                        3
+                      ]
+                    },
+                    {
+                      "label": "Binomial",
+                      "note": "CS 6 · 1 of 9 papers",
+                      "values": [
+                        2
+                      ]
+                    }
+                  ],
+                  "caption": "The seven 🎯 types are 246 of 360 marks (68%)."
+                }
+              },
+              {
+                "title": "Pre-mid vs post-mid",
+                "head": [
+                  "Paper",
+                  "Pre-mid marks",
+                  "Post-mid marks",
+                  "Split (pre / post)"
+                ],
+                "leftCols": 1,
+                "rows": [
+                  [
+                    "Apr 2023",
+                    "5",
+                    "35",
+                    "12% / 88%"
+                  ],
+                  [
+                    "Sep 2024",
+                    "10",
+                    "30",
+                    "25% / 75%"
+                  ],
+                  [
+                    "Oct 2024 (make-up)",
+                    "5",
+                    "35",
+                    "12% / 88%"
+                  ],
+                  [
+                    "Sep 2025",
+                    "0",
+                    "40",
+                    "0% / 100%"
+                  ],
+                  [
+                    "Sep 2025 (make-up)",
+                    "4",
+                    "36",
+                    "10% / 90%"
+                  ],
+                  [
+                    "Feb 2026",
+                    "2",
+                    "38",
+                    "5% / 95%"
+                  ],
+                  [
+                    "Mar 2026 (make-up)",
+                    "2",
+                    "38",
+                    "5% / 95%"
+                  ],
+                  [
+                    "May 2026",
+                    "12",
+                    "28",
+                    "30% / 70%"
+                  ],
+                  [
+                    "Dec 2026 (our batch)",
+                    "10",
+                    "30",
+                    "25% / 75%"
+                  ],
+                  [
+                    "**Average, all nine**",
+                    "**5.6**",
+                    "**34.4**",
+                    "**14% / 86%**"
+                  ],
+                  [
+                    "**Average, three make-ups**",
+                    "**3.7**",
+                    "**36.3**",
+                    "**9% / 91%**"
+                  ]
+                ],
+                "chart": {
+                  "type": "split",
+                  "series": [
+                    {
+                      "name": "Pre-mid (CS 1–7)",
+                      "color": "#1baf7a"
+                    },
+                    {
+                      "name": "Post-mid (CS 9–15)",
+                      "color": "#4318FF"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "Apr 2023",
+                      "values": [
+                        5,
+                        35
+                      ]
+                    },
+                    {
+                      "label": "Sep 2024",
+                      "values": [
+                        10,
+                        30
+                      ]
+                    },
+                    {
+                      "label": "Oct 2024 (make-up)",
+                      "values": [
+                        5,
+                        35
+                      ]
+                    },
+                    {
+                      "label": "Sep 2025",
+                      "values": [
+                        0,
+                        40
+                      ]
+                    },
+                    {
+                      "label": "Sep 2025 (make-up)",
+                      "values": [
+                        4,
+                        36
+                      ]
+                    },
+                    {
+                      "label": "Feb 2026",
+                      "values": [
+                        2,
+                        38
+                      ]
+                    },
+                    {
+                      "label": "Mar 2026 (make-up)",
+                      "values": [
+                        2,
+                        38
+                      ]
+                    },
+                    {
+                      "label": "May 2026",
+                      "values": [
+                        12,
+                        28
+                      ]
+                    },
+                    {
+                      "label": "Dec 2026 (our batch)",
+                      "values": [
+                        10,
+                        30
+                      ]
+                    },
+                    {
+                      "label": "**Average, all nine**",
+                      "values": [
+                        5.6,
+                        34.4
+                      ]
+                    },
+                    {
+                      "label": "**Average, three make-ups**",
+                      "values": [
+                        3.7,
+                        36.3
+                      ]
+                    }
+                  ],
+                  "caption": "The last two regular papers gave pre-mid 12 and 10 marks. The three make-ups gave 2 to 5."
+                }
+              },
+              {
                 "title": "Marks per chapter in each end-sem paper",
+                "more": true,
                 "head": [
                   "CS",
-                  "Prev batch (Apr 2023)",
-                  "2023 reg",
-                  "2023 makeup",
-                  "2024",
+                  "Apr 2023",
+                  "Sep 2024",
+                  "Oct 2024 (make-up)",
+                  "Sep 2025",
+                  "Sep 2025 (make-up)",
                   "Feb 2026",
-                  "Mar 2026",
+                  "Mar 2026 (make-up)",
                   "May 2026",
-                  "Total /280",
+                  "Dec 2026 (our batch)",
+                  "Total /360",
                   "Share",
                   "Papers"
                 ],
@@ -2306,12 +3120,14 @@
                     "10",
                     "10",
                     "4",
+                    "8",
                     "10",
                     "13",
                     "6",
-                    "**71**",
-                    "25.4%",
-                    "7 of 7"
+                    "10",
+                    "**89**",
+                    "24.7%",
+                    "9 of 9"
                   ],
                   [
                     "11 Correlation and regression",
@@ -2319,12 +3135,14 @@
                     "10",
                     "10",
                     "12",
+                    "12",
                     "10",
                     "5",
                     "5",
-                    "**59**",
-                    "21.1%",
-                    "7 of 7"
+                    "6",
+                    "**77**",
+                    "21.4%",
+                    "9 of 9"
                   ],
                   [
                     "14 Smoothing (SES, Holt, autocorrelation)",
@@ -2332,12 +3150,14 @@
                     "5",
                     "5",
                     "16",
+                    "4",
                     "8",
                     "10",
                     "8",
-                    "**57**",
-                    "20.4%",
-                    "7 of 7"
+                    "5",
+                    "**66**",
+                    "18.3%",
+                    "9 of 9"
                   ],
                   [
                     "10 MLE, F-test, ANOVA",
@@ -2345,12 +3165,14 @@
                     "·",
                     "5",
                     "8",
+                    "8",
                     "5",
                     "5",
                     "6",
-                    "**34**",
-                    "12.1%",
-                    "6 of 7"
+                    "5",
+                    "**47**",
+                    "13.1%",
+                    "8 of 9"
                   ],
                   [
                     "12 Moving averages",
@@ -2358,12 +3180,14 @@
                     "5",
                     "5",
                     "·",
+                    "4",
                     "·",
                     "5",
                     "·",
-                    "**15**",
-                    "5.4%",
-                    "3 of 7"
+                    "4",
+                    "**23**",
+                    "6.4%",
+                    "5 of 9"
                   ],
                   [
                     "3 Conditional probability",
@@ -2374,9 +3198,41 @@
                     "·",
                     "·",
                     "·",
+                    "·",
+                    "·",
                     "**13**",
-                    "4.6%",
-                    "3 of 7"
+                    "3.6%",
+                    "3 of 9"
+                  ],
+                  [
+                    "7 Sampling and estimation",
+                    "·",
+                    "·",
+                    "·",
+                    "·",
+                    "4",
+                    "2",
+                    "2",
+                    "·",
+                    "4",
+                    "**12**",
+                    "3.3%",
+                    "4 of 9"
+                  ],
+                  [
+                    "5 Random variables (joint distributions)",
+                    "·",
+                    "5",
+                    "·",
+                    "·",
+                    "·",
+                    "·",
+                    "·",
+                    "·",
+                    "6",
+                    "**11**",
+                    "3.1%",
+                    "2 of 9"
                   ],
                   [
                     "15 Gaussian mixture models",
@@ -2384,12 +3240,14 @@
                     "·",
                     "·",
                     "·",
+                    "·",
                     "5",
                     "·",
                     "3",
+                    "·",
                     "**8**",
-                    "2.9%",
-                    "2 of 7"
+                    "2.2%",
+                    "2 of 9"
                   ],
                   [
                     "1 Descriptive statistics",
@@ -2399,23 +3257,12 @@
                     "·",
                     "·",
                     "·",
-                    "5",
-                    "**5**",
-                    "1.8%",
-                    "1 of 7"
-                  ],
-                  [
-                    "5 Random variables",
                     "·",
                     "5",
                     "·",
-                    "·",
-                    "·",
-                    "·",
-                    "·",
                     "**5**",
-                    "1.8%",
-                    "1 of 7"
+                    "1.4%",
+                    "1 of 9"
                   ],
                   [
                     "4 Bayes and Naïve Bayes",
@@ -2425,23 +3272,12 @@
                     "·",
                     "·",
                     "·",
+                    "·",
                     "4",
-                    "**4**",
-                    "1.4%",
-                    "1 of 7"
-                  ],
-                  [
-                    "7 Sampling and estimation",
-                    "·",
-                    "·",
-                    "·",
-                    "·",
-                    "2",
-                    "2",
                     "·",
                     "**4**",
-                    "1.4%",
-                    "2 of 7"
+                    "1.1%",
+                    "1 of 9"
                   ],
                   [
                     "2 Probability basics",
@@ -2451,10 +3287,12 @@
                     "·",
                     "·",
                     "·",
+                    "·",
                     "3",
+                    "·",
                     "**3**",
-                    "1.1%",
-                    "1 of 7"
+                    "0.8%",
+                    "1 of 9"
                   ],
                   [
                     "6 Probability distributions",
@@ -2465,9 +3303,11 @@
                     "·",
                     "·",
                     "·",
+                    "·",
+                    "·",
                     "**2**",
-                    "0.7%",
-                    "1 of 7"
+                    "0.6%",
+                    "1 of 9"
                   ],
                   [
                     "13 AR, MA, ARMA, ARIMA",
@@ -2478,9 +3318,11 @@
                     "·",
                     "·",
                     "·",
+                    "·",
+                    "·",
                     "**0**",
                     "0.0%",
-                    "0 of 7"
+                    "0 of 9"
                   ],
                   [
                     "**Total**",
@@ -2491,119 +3333,90 @@
                     "**40**",
                     "**40**",
                     "**40**",
-                    "**280**",
+                    "**40**",
+                    "**40**",
+                    "**360**",
                     "100%",
                     ""
                   ]
                 ],
-                "note": "Each paper is 40 marks. A dot means the chapter was not asked. The top three chapters average about 27 marks per paper."
-              },
-              {
-                "title": "What is inside each chapter",
-                "head": [
-                  "CS",
-                  "Topic",
-                  "Marks /280",
-                  "Papers"
-                ],
-                "rows": [
-                  [
-                    "9",
-                    "Mean tests: z, t, paired, two-sample",
-                    "**38**",
-                    "7 of 7"
-                  ],
-                  [
-                    "9",
-                    "Chi-square (fit and independence)",
-                    "**25**",
-                    "4 of 7"
-                  ],
-                  [
-                    "9",
-                    "Proportion test",
-                    "**8**",
-                    "2 of 7"
-                  ],
-                  [
-                    "11",
-                    "Regression (fit, predict, model choice)",
-                    "**35**",
-                    "6 of 7"
-                  ],
-                  [
-                    "11",
-                    "Correlation (Pearson, covariance, Spearman)",
-                    "**24**",
-                    "5 of 7"
-                  ],
-                  [
-                    "14",
-                    "Simple exponential smoothing",
-                    "**36**",
-                    "6 of 7"
-                  ],
-                  [
-                    "14",
-                    "Holt's method",
-                    "**13**",
-                    "2 of 7"
-                  ],
-                  [
-                    "14",
-                    "Autocorrelation and white noise",
-                    "**8**",
-                    "2 of 7"
-                  ],
-                  [
-                    "10",
-                    "One-way ANOVA",
-                    "**21**",
-                    "4 of 7"
-                  ],
-                  [
-                    "10",
-                    "MLE",
-                    "**9**",
-                    "2 of 7"
-                  ],
-                  [
-                    "10",
-                    "F-test on variances",
-                    "**4**",
-                    "1 of 7"
-                  ],
-                  [
-                    "12",
-                    "Moving averages",
-                    "**15**",
-                    "3 of 7"
-                  ],
-                  [
-                    "3",
-                    "Conditional and total probability",
-                    "**13**",
-                    "3 of 7"
-                  ],
-                  [
-                    "15",
-                    "Mixture density, which component, why GMM",
-                    "**8**",
-                    "2 of 7"
-                  ],
-                  [
-                    "1, 2, 4, 5, 6, 7",
-                    "Descriptive 5, events 3, Bayes 4, joint pdf 5, binomial 2, confidence intervals 4",
-                    "**23**",
-                    "1 to 2 of 7 each"
-                  ]
-                ],
-                "leftCols": 2
+                "note": "Each paper is 40 marks. A dot means the chapter was not asked."
               }
             ],
-            "footnote": "Judgement calls: 2023 makeup Q3b (10) is split 5 and 5 between CS 12 and CS 14; previous-batch Q1b (7) is split 3 correlation and 4 regression; previous-batch Q2b (5) is taken as a chi-square test; autocorrelation and white noise are counted under CS 14."
+            "moreLabel": "More detail: marks per chapter in every paper",
+            "footnote": "Judgement calls: Oct 2024 make-up Q3b (10) is split 5 and 5 between CS 12 and CS 14; Apr 2023 Q1b (7) is split 3 correlation and 4 regression; Apr 2023 Q2a (a joint table, but it asks a conditional probability) is under CS 3 and Q2b is taken as a chi-square test; autocorrelation and white noise are under CS 14; confidence intervals and the CLT are under CS 7, so they count as pre-mid. Feb 2026 is counted from the answer-key version."
           },
-          "short": "ISM"
+          "short": "ISM",
+          "topics": [
+            {
+              "name": "Hypothesis testing",
+              "chapters": [
+                "ch09"
+              ],
+              "papers": "9 of 9",
+              "note": "Two-sample and paired t, one-sample z/t, chi-square first; then proportions. **[Saurabh sir P4–P12](#/sem1/aiml-zc418/p-sps/worked/4).**"
+            },
+            {
+              "name": "Time series & forecasting",
+              "chapters": [
+                "ch14",
+                "ch12",
+                "ch13"
+              ],
+              "papers": "9 of 9",
+              "note": "Exponential smoothing, moving averages, then Holt and lag-1 autocorrelation. **[Saurabh sir P25–P33](#/sem1/aiml-zc418/p-sps/worked/25).**"
+            },
+            {
+              "name": "Correlation & regression",
+              "chapters": [
+                "ch11"
+              ],
+              "papers": "9 of 9",
+              "note": "Fit the line, predict, r and r², Spearman. **[Saurabh sir P20–P24](#/sem1/aiml-zc418/p-sps/worked/20).**"
+            },
+            {
+              "name": "ANOVA & maximum likelihood",
+              "chapters": [
+                "ch10"
+              ],
+              "papers": "8 of 9",
+              "note": "One-way ANOVA was in all 3 past make-ups and not in our regular paper: do it first here. **[Saurabh sir P13–P19](#/sem1/aiml-zc418/p-sps/worked/13).**"
+            },
+            {
+              "name": "Probability & distributions",
+              "chapters": [
+                "ch03",
+                "ch05",
+                "ch01",
+                "ch04",
+                "ch02",
+                "ch06"
+              ],
+              "papers": "5 of 9",
+              "note": "Pre-mid. Joint distributions gave 6 marks in our regular paper and are not in Saurabh sir's set. **[Saurabh sir P37–P38](#/sem1/aiml-zc418/p-sps/worked/37).**"
+            },
+            {
+              "name": "Sampling & estimation",
+              "chapters": [
+                "ch07"
+              ],
+              "papers": "4 of 9",
+              "note": "Pre-mid. Confidence intervals and the CLT. **[Saurabh sir P1–P3](#/sem1/aiml-zc418/p-sps/worked/1).**"
+            },
+            {
+              "name": "Gaussian mixtures & EM",
+              "chapters": [
+                "ch15"
+              ],
+              "papers": "2 of 9",
+              "note": "Feb and May 2026 regular papers only, but 5 marks in Saurabh sir's Practice Paper. **[Saurabh sir P34–P36](#/sem1/aiml-zc418/p-sps/worked/34).**"
+            }
+          ],
+          "groupIntros": {
+            "Solve first": "Saurabh sir's end-sem practice set. Start with hypothesis testing, then time series. Try each problem on paper before revealing the steps.",
+            "On the day of the exam": "Formulas collected while studying.",
+            "Exam hall": "Past end-sem papers, solved with the slide formulas. Try each one with a 2-hour timer first."
+          }
         },
         {
           "id": "aiml-zg565",
@@ -2612,13 +3425,92 @@
           "room": "Room 565",
           "color": "#3965FF",
           "teacher": "Prof. Amit Sharma",
-          "description": "- **Textbook:** T1 Mitchell, *Machine Learning*\n- **Reference books:** R1 Bishop, *Pattern Recognition and Machine Learning*; R2 Hastie et al.\n- **Pre-mid syllabus:** everything up to information gain in decision trees (about 15% of end-sem marks)",
+          "description": "- **Solved here from Sourabh sir:** [all 50 Solved Problems](#/sem1/aiml-zg565/p-50/worked) and [Practice Paper 01](#/sem1/aiml-zg565/p-pp01/worked)\n- **Sourabh sir's files:** `ML_ZG565_50_Solved_Practice_Problems.pdf` and `ML_ZG565_Practice_Paper_01.pdf` (Endsem Practice materials); `Machine Learning Handbook.pdf` and `ML_Practice_Set_Complete_Modules_1-5.pdf` (Companion PDFs)\n- **Textbook:** T1 Mitchell, *Machine Learning*\n- **Reference books:** R1 Bishop, *Pattern Recognition and Machine Learning*; R2 Tan, Steinbach and Kumar, *Introduction to Data Mining*\n- **Pre-mid syllabus:** everything up to information gain in decision trees (about 13% of end-sem marks)",
           "weightage": {
-            "title": "Where the marks are: ML end-sem",
-            "intro": "Marks per chapter counted from all four end-sem papers (2021 regular and makeup, Mar 2026 regular and makeup: 160 marks), plus the official pattern on the sample question paper.",
+            "title": "Where the marks are: past papers vs Sourabh sir",
+            "intro": "Average marks **out of 40** for each chapter: the five end-sems, next to Sourabh sir's Practice Paper 01.",
             "tables": [
               {
-                "title": "Marks per chapter in the four end-sems",
+                "title": "",
+                "chart": {
+                  "type": "bars",
+                  "unit": "of 40 marks",
+                  "series": [
+                    {
+                      "name": "Five end-sems (average)",
+                      "color": "#4318FF"
+                    },
+                    {
+                      "name": "Practice Paper 01",
+                      "color": "#F5A623"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "label": "CS 9 · SVM",
+                      "values": [
+                        8.7,
+                        6
+                      ]
+                    },
+                    {
+                      "label": "CS 14 · K-means, GMM/EM",
+                      "values": [
+                        7.7,
+                        6
+                      ]
+                    },
+                    {
+                      "label": "CS 10–11 · Bayesian learning",
+                      "values": [
+                        6.9,
+                        6
+                      ]
+                    },
+                    {
+                      "label": "CS 12–13 · Ensembles",
+                      "values": [
+                        6.1,
+                        6
+                      ]
+                    },
+                    {
+                      "label": "CS 7 · kNN, LWR",
+                      "values": [
+                        4.4,
+                        6
+                      ]
+                    },
+                    {
+                      "label": "CS 3 · Linear regression, Ridge/Lasso",
+                      "values": [
+                        2.8,
+                        6
+                      ]
+                    },
+                    {
+                      "label": "CS 6 · Decision trees",
+                      "values": [
+                        1.8,
+                        0
+                      ]
+                    },
+                    {
+                      "label": "CS 15 · Model evaluation",
+                      "values": [
+                        0.0,
+                        4
+                      ]
+                    },
+                    {
+                      "label": "CS 4–5 · Logistic regression",
+                      "values": [
+                        0.6,
+                        0
+                      ]
+                    }
+                  ]
+                },
                 "head": [
                   "Rank",
                   "Chapter",
@@ -2626,9 +3518,11 @@
                   "2021 mkp",
                   "Mar 2026 reg",
                   "Mar 2026 mkp",
-                  "Total /160",
+                  "May 2026 (halved)",
+                  "Total /200",
                   "Share",
-                  "Papers"
+                  "Practice Paper /40",
+                  "Problems in his 50"
                 ],
                 "leftCols": 2,
                 "rows": [
@@ -2639,9 +3533,11 @@
                     "10",
                     "8",
                     "8",
-                    "**36**",
-                    "22.5%",
-                    "4 of 4"
+                    "7.5",
+                    "**43.5**",
+                    "21.8%",
+                    "6",
+                    "8"
                   ],
                   [
                     "2",
@@ -2650,31 +3546,37 @@
                     "5",
                     "6",
                     "6",
-                    "**31**",
-                    "19.4%",
-                    "4 of 4"
+                    "7.5",
+                    "**38.5**",
+                    "19.3%",
+                    "6",
+                    "6"
                   ],
                   [
                     "3",
-                    "CS 12–13 · Ensembles",
-                    "3",
-                    "3",
-                    "8",
-                    "9",
-                    "**23**",
-                    "14.4%",
-                    "4 of 4"
-                  ],
-                  [
-                    "4",
                     "CS 10–11 · Bayesian learning",
                     "8",
                     "3",
                     "6",
                     "5",
-                    "**22**",
-                    "13.8%",
-                    "4 of 4"
+                    "12.5",
+                    "**34.5**",
+                    "17.3%",
+                    "6",
+                    "9"
+                  ],
+                  [
+                    "4",
+                    "CS 12–13 · Ensembles",
+                    "3",
+                    "3",
+                    "8",
+                    "9",
+                    "7.5",
+                    "**30.5**",
+                    "15.3%",
+                    "6",
+                    "7"
                   ],
                   [
                     "5",
@@ -2683,9 +3585,11 @@
                     "5",
                     "6",
                     "6",
-                    "**17**",
-                    "10.6%",
-                    "3 of 4"
+                    "5",
+                    "**22**",
+                    "11%",
+                    "6",
+                    "7"
                   ],
                   [
                     "6",
@@ -2694,9 +3598,11 @@
                     "7",
                     "3",
                     "4",
+                    "·",
                     "**14**",
-                    "8.8%",
-                    "3 of 4"
+                    "7%",
+                    "6",
+                    "4"
                   ],
                   [
                     "7",
@@ -2705,31 +3611,37 @@
                     "7",
                     "·",
                     "2",
+                    "·",
                     "**9**",
-                    "5.6%",
-                    "2 of 4"
+                    "4.5%",
+                    "·",
+                    "3"
                   ],
                   [
                     "8",
-                    "CS 4–5 · Logistic regression",
-                    "·",
-                    "·",
-                    "3",
-                    "·",
-                    "**3**",
-                    "1.9%",
-                    "1 of 4"
-                  ],
-                  [
-                    "9",
                     "CS 15 · Model evaluation",
+                    "·",
                     "·",
                     "·",
                     "·",
                     "·",
                     "**0**",
                     "0%",
-                    "0 of 4"
+                    "4",
+                    "5"
+                  ],
+                  [
+                    "9",
+                    "CS 4–5 · Logistic regression",
+                    "·",
+                    "·",
+                    "3",
+                    "·",
+                    "·",
+                    "**3**",
+                    "1.5%",
+                    "·",
+                    "1"
                   ],
                   [
                     "·",
@@ -2738,73 +3650,19 @@
                     "·",
                     "·",
                     "·",
+                    "·",
                     "5",
-                    "3.1%",
-                    "1 of 4"
-                  ]
-                ],
-                "note": "The top five chapters are 129 of 160 marks (81%), and 68 of 80 (85%) in the two Mar 2026 papers. Model evaluation never appeared, but Sourabh sir's Practice Paper 01 gives it 4 marks and the sample QP lists 4–8."
-              },
-              {
-                "title": "Official pattern (ML Comprehensive Sample QP)",
-                "head": [
-                  "Topic",
-                  "Marks",
-                  "My top 5"
-                ],
-                "leftCols": 1,
-                "rows": [
-                  [
-                    "==🎯 **SVM (CS 9)**==",
-                    "==4–8==",
-                    "==#1=="
-                  ],
-                  [
-                    "==🎯 **Unsupervised learning (CS 14)**==",
-                    "==4–8==",
-                    "==#2=="
-                  ],
-                  [
-                    "==🎯 **Ensemble learning (CS 12–13)**==",
-                    "==4–8==",
-                    "==#3=="
-                  ],
-                  [
-                    "==🎯 **Bayesian learning (CS 10–11)**==",
-                    "==4–8==",
-                    "==#4=="
-                  ],
-                  [
-                    "==🎯 **Instance-based learning (CS 7)**==",
-                    "==4–8==",
-                    "==#5=="
-                  ],
-                  [
-                    "Model evaluation and comparison (CS 15)",
-                    "4–8",
-                    "·"
-                  ],
-                  [
-                    "Pre-midterm topics (CS 1–6)",
-                    "5–10",
+                    "2.5%",
+                    "·",
                     "·"
                   ]
                 ],
-                "note": "Highlighted 🎯 = the five chapters picked for your target, in order of past-paper marks. Together the sample QP gives them 20–40 marks. The other two rows (model evaluation, pre-mid topics) are still worth a short pass."
+                "note": "May 2026 was an 80-mark paper, so its marks are halved to match the 40-mark papers. Its marks come from the question map in Sourabh sir's Handbook (p. 5). Model evaluation ranks above logistic regression because the practice paper and the sample QP both give it marks. Mar 2026 regular Q1 (Lasso vs ensemble) is counted under CS 3 and Q7 (linear vs logistic vs tree) under CS 4–5."
               }
             ],
-            "footnote": "Judgement calls: Mar 2026 regular Q1 (Lasso vs ensemble) is counted under CS 3, Q7 (linear vs logistic vs tree) under CS 4–5; 2021 regular Q5 (XOR + ANN) is listed separately.",
             "open": true
           },
           "chapters": [
-            {
-              "id": "open-book-index",
-              "group": "On the day of the exam",
-              "label": "Index + sticky-note map",
-              "title": "Open-book index",
-              "blurb": "Topic → exact page in the slide deck, Mitchell and Bishop, Saurabh sir's set and every past EC-3 question. Print the cheat sheet and keep it as page 1.",
-              "file": "content/sem1/aiml-zg565/open-book-index.json"
-            },
             {
               "id": "ch09",
               "number": 9,
@@ -2812,9 +3670,9 @@
               "title": "Support Vector Machines",
               "blurb": "Linear and non-linear SVM, kernels, support vectors. Before: dot product, ‖w‖, distance from a point to a line; Lagrange/KKT (MFML Lectures 11, 14).",
               "weight": {
-                "marks": 36,
-                "outOf": 160,
-                "papers": "4 of 4",
+                "marks": 43.5,
+                "outOf": 200,
+                "papers": "5 of 5",
                 "pattern": "4–8"
               },
               "file": "content/sem1/aiml-zg565/ch09-svm.json",
@@ -2823,6 +3681,16 @@
                 "ch04",
                 "aiml-zc416/ch11",
                 "aiml-zc416/ch14"
+              ],
+              "asked": [
+                "**Hyperplane, margin from support vectors:** [Mar 2026 mkp Q7](#/sem1/aiml-zg565/p-es-mkp-2026/worked/7) (8), [2021 reg Q6](#/sem1/aiml-zg565/p-es-reg-2021/worked/6) (5), [2021 mkp Q6](#/sem1/aiml-zg565/p-es-mkp-2021/worked/6) (5), May 2026 Q4a–b (10)",
+                "**Kernels:** [2021 reg Q2](#/sem1/aiml-zg565/p-es-reg-2021/worked/2) (5), [2021 mkp Q2](#/sem1/aiml-zg565/p-es-mkp-2021/worked/2) (5), May 2026 Q4c (5)",
+                "**Soft margin, C, overfitting:** [Mar 2026 reg Q5](#/sem1/aiml-zg565/p-es-reg-2026/worked/5) (8)"
+              ],
+              "sourabh": [
+                "**50 Solved Problems** (p. 26–36): geometry [P16](#/sem1/aiml-zg565/p-50/worked/16) [P17](#/sem1/aiml-zg565/p-50/worked/17), multipliers [P18](#/sem1/aiml-zg565/p-50/worked/18) [P19](#/sem1/aiml-zg565/p-50/worked/19), kernels [P20](#/sem1/aiml-zg565/p-50/worked/20) [P21](#/sem1/aiml-zg565/p-50/worked/21) [P22](#/sem1/aiml-zg565/p-50/worked/22), soft margin [P23](#/sem1/aiml-zg565/p-50/worked/23)",
+                "[Practice Paper 01 Q3](#/sem1/aiml-zg565/p-pp01/worked/3): 6 marks, polynomial and RBF kernels",
+                "**Handbook** p. 55–63; May 2026 Q4 solved from p. 59"
               ]
             },
             {
@@ -2830,18 +3698,58 @@
               "number": 14,
               "label": "CS 14",
               "title": "Unsupervised Learning",
-              "blurb": "K-means, Gaussian mixture models, EM. Before: Gaussian density and MLE (CS 10–11). Do K-means, then GMM.",
-              "comingSoon": true,
+              "blurb": "K-means, K-medoids, silhouette, Gaussian mixtures, EM. Before: Gaussian density and Bayes' theorem (CS 10–11).",
               "weight": {
-                "marks": 31,
-                "outOf": 160,
-                "papers": "4 of 4",
+                "marks": 38.5,
+                "outOf": 200,
+                "papers": "5 of 5",
                 "pattern": "4–8"
               },
               "phase": "post",
               "needs": [
                 "ch10"
-              ]
+              ],
+              "asked": [
+                "**K-means by hand, choice of starts:** [2021 reg Q8](#/sem1/aiml-zg565/p-es-reg-2021/worked/8) (7), [2021 mkp Q8](#/sem1/aiml-zg565/p-es-mkp-2021/worked/8) (5), [May 2026 Q5a](#/sem1/aiml-zg565/ch14/f-kmeans/1) (6)",
+                "**GMM, one EM step:** [Mar 2026 mkp Q5](#/sem1/aiml-zg565/p-es-mkp-2026/worked/5) (6), [2021 reg Q3](#/sem1/aiml-zg565/p-es-reg-2021/worked/3) (7), [May 2026 Q5b–d](#/sem1/aiml-zg565/ch14/f-compare/9) (9)",
+                "**K-means vs GMM:** [Mar 2026 reg Q6](#/sem1/aiml-zg565/p-es-reg-2026/worked/6) (6)"
+              ],
+              "sourabh": [
+                "**50 Solved Problems** (p. 57–64): K-means [P40](#/sem1/aiml-zg565/p-50/worked/40) [P41](#/sem1/aiml-zg565/p-50/worked/41), K-medoids [P42](#/sem1/aiml-zg565/p-50/worked/42), EM [P43](#/sem1/aiml-zg565/p-50/worked/43) [P44](#/sem1/aiml-zg565/p-50/worked/44), silhouette [P45](#/sem1/aiml-zg565/p-50/worked/45)",
+                "[Practice Paper 01 Q6](#/sem1/aiml-zg565/p-pp01/worked/6): 6 marks, K-means starts",
+                "**Handbook** p. 83–92; May 2026 Q5 solved from p. 87"
+              ],
+              "file": "content/sem1/aiml-zg565/ch14-clustering.json"
+            },
+            {
+              "id": "ch10",
+              "number": 10,
+              "label": "CS 10–11",
+              "title": "Bayesian Learning",
+              "blurb": "MLE, MAP, Bayes optimal classifier, Naive Bayes. Before: Bayes' theorem, Gaussian density.",
+              "weight": {
+                "marks": 34.5,
+                "outOf": 200,
+                "papers": "5 of 5",
+                "pattern": "4–8"
+              },
+              "phase": "post",
+              "needs": [
+                "ch02",
+                "aiml-zc418/ch04",
+                "aiml-zc418/ch06"
+              ],
+              "asked": [
+                "**Naive Bayes:** [Mar 2026 reg Q4](#/sem1/aiml-zg565/p-es-reg-2026/worked/4) (6) multinomial, [Mar 2026 mkp Q2](#/sem1/aiml-zg565/p-es-mkp-2026/worked/2) (5) Gaussian, May 2026 Q3c (10) categorical",
+                "**MLE:** [2021 reg Q4](#/sem1/aiml-zg565/p-es-reg-2021/worked/4) (5), [2021 mkp Q5](#/sem1/aiml-zg565/p-es-mkp-2021/worked/5) (3), May 2026 Q3a–b (5)",
+                "**Bayes' theorem, Bayes optimal:** May 2026 Q2 (10), [2021 reg Q1](#/sem1/aiml-zg565/p-es-reg-2021/worked/1) (3)"
+              ],
+              "sourabh": [
+                "**50 Solved Problems** (p. 37–46): Bayes rule [P24](#/sem1/aiml-zg565/p-50/worked/24), Bayes optimal [P25](#/sem1/aiml-zg565/p-50/worked/25), MLE/MAP [P26](#/sem1/aiml-zg565/p-50/worked/26) [P27](#/sem1/aiml-zg565/p-50/worked/27) [P28](#/sem1/aiml-zg565/p-50/worked/28), Naive Bayes [P29](#/sem1/aiml-zg565/p-50/worked/29) [P30](#/sem1/aiml-zg565/p-50/worked/30) [P31](#/sem1/aiml-zg565/p-50/worked/31) [P32](#/sem1/aiml-zg565/p-50/worked/32)",
+                "[Practice Paper 01 Q4](#/sem1/aiml-zg565/p-pp01/worked/4): 6 marks, MLE of a die",
+                "**Handbook** p. 64–72; May 2026 Q2–Q3 solved from p. 68"
+              ],
+              "file": "content/sem1/aiml-zg565/ch10-bayesian.json"
             },
             {
               "id": "ch12",
@@ -2851,35 +3759,25 @@
               "blurb": "Voting, bagging, Random Forest, AdaBoost, gradient boosting, XGBoost, stacking. Before: decision stumps (CS 6, idea only); residuals and squared loss (CS 3) for gradient boosting.",
               "file": "content/sem1/aiml-zg565/ch12-ensembles.json",
               "weight": {
-                "marks": 23,
-                "outOf": 160,
-                "papers": "4 of 4",
+                "marks": 30.5,
+                "outOf": 200,
+                "papers": "5 of 5",
                 "pattern": "4–8"
               },
               "phase": "post",
               "needs": [
                 "ch06",
                 "ch03"
-              ]
-            },
-            {
-              "id": "ch10",
-              "number": 10,
-              "label": "CS 10–11",
-              "title": "Bayesian Learning",
-              "blurb": "MLE, MAP, Bayes optimal classifier, Naive Bayes. Before: Bayes' theorem, Gaussian density.",
-              "comingSoon": true,
-              "weight": {
-                "marks": 22,
-                "outOf": 160,
-                "papers": "4 of 4",
-                "pattern": "4–8"
-              },
-              "phase": "post",
-              "needs": [
-                "ch02",
-                "aiml-zc418/ch04",
-                "aiml-zc418/ch06"
+              ],
+              "asked": [
+                "**AdaBoost weights and vote:** [Mar 2026 reg Q3](#/sem1/aiml-zg565/p-es-reg-2026/worked/3) (8), [2021 reg Q7](#/sem1/aiml-zg565/p-es-reg-2021/worked/7) (3), [2021 mkp Q7](#/sem1/aiml-zg565/p-es-mkp-2021/worked/7) (3), May 2026 Q6c–d (10)",
+                "**Bagging, Random Forest, OOB:** [Mar 2026 mkp Q4](#/sem1/aiml-zg565/p-es-mkp-2026/worked/4) (6), May 2026 Q6a–b (5)",
+                "**Gradient boosting, one round:** [Mar 2026 mkp Q6](#/sem1/aiml-zg565/p-es-mkp-2026/worked/6) (3)"
+              ],
+              "sourabh": [
+                "**50 Solved Problems** (p. 47–56): voting [P33](#/sem1/aiml-zg565/p-50/worked/33), bagging/RF [P34](#/sem1/aiml-zg565/p-50/worked/34), AdaBoost [P35](#/sem1/aiml-zg565/p-50/worked/35) [P36](#/sem1/aiml-zg565/p-50/worked/36) [P37](#/sem1/aiml-zg565/p-50/worked/37), gradient boosting [P38](#/sem1/aiml-zg565/p-50/worked/38) [P39](#/sem1/aiml-zg565/p-50/worked/39)",
+                "[Practice Paper 01 Q5](#/sem1/aiml-zg565/p-pp01/worked/5): 6 marks, gradient boosting",
+                "**Handbook** p. 73–82; May 2026 Q6 solved from p. 77"
               ]
             },
             {
@@ -2888,17 +3786,28 @@
               "label": "CS 7",
               "title": "Instance-based Learning",
               "blurb": "kNN, locally weighted regression, radial basis functions. Before: min–max normalisation; linear regression and one GD step (CS 3) for LWR.",
-              "comingSoon": true,
               "weight": {
-                "marks": 17,
-                "outOf": 160,
-                "papers": "3 of 4",
+                "marks": 22,
+                "outOf": 200,
+                "papers": "4 of 5",
                 "pattern": "4–8"
               },
               "phase": "post",
               "needs": [
                 "ch03"
-              ]
+              ],
+              "asked": [
+                "**kNN vote, effect of k:** [2021 mkp Q1](#/sem1/aiml-zg565/p-es-mkp-2021/worked/1) (5), May 2026 [Q1a](#/sem1/aiml-zg565/ch07/f-knn/1) (6), [Q1b](#/sem1/aiml-zg565/ch07/f-theory/15) (4)",
+                "**Mixed attributes, weighted kNN:** [Mar 2026 reg Q2](#/sem1/aiml-zg565/p-es-reg-2026/worked/2) (6)",
+                "**kNN regression + LWR:** [Mar 2026 mkp Q3](#/sem1/aiml-zg565/p-es-mkp-2026/worked/3) (6)"
+              ],
+              "sourabh": [
+                "**50 Solved Problems** (p. 15–25): Gower [P9](#/sem1/aiml-zg565/p-50/worked/9) [P10](#/sem1/aiml-zg565/p-50/worked/10), scaling [P11](#/sem1/aiml-zg565/p-50/worked/11) [P12](#/sem1/aiml-zg565/p-50/worked/12), LWR [P13](#/sem1/aiml-zg565/p-50/worked/13) [P14](#/sem1/aiml-zg565/p-50/worked/14), choosing k [P15](#/sem1/aiml-zg565/p-50/worked/15)",
+                "[Practice Paper 01 Q2](#/sem1/aiml-zg565/p-pp01/worked/2): 6 marks, kNN + LWR",
+                "**Handbook** p. 47–54; May 2026 Q1 solved from p. 51",
+                "**Companion:** *Tell Me Who Your Neighbours Are*"
+              ],
+              "file": "content/sem1/aiml-zg565/ch07-instance-based.json"
             },
             {
               "id": "ch03",
@@ -2906,17 +3815,26 @@
               "label": "CS 3",
               "title": "Linear Models for Regression",
               "blurb": "Direct solution, gradient descent, basis functions, bias-variance, Ridge and Lasso.",
-              "comingSoon": true,
               "weight": {
                 "marks": 14,
-                "outOf": 160,
-                "papers": "3 of 4",
+                "outOf": 200,
+                "papers": "3 of 5",
                 "pattern": "5–10 for CS 1–6 together"
               },
               "phase": "pre",
               "needs": [
                 "ch02"
-              ]
+              ],
+              "asked": [
+                "**Closed-form fit:** [2021 mkp Q3](#/sem1/aiml-zg565/p-es-mkp-2021/worked/3) (7)",
+                "**Ridge λ, Lasso:** [Mar 2026 mkp Q1](#/sem1/aiml-zg565/p-es-mkp-2026/worked/1) (4), [Mar 2026 reg Q1](#/sem1/aiml-zg565/p-es-reg-2026/worked/1) (3)"
+              ],
+              "sourabh": [
+                "**50 Solved Problems** (p. 3–8): least squares + ridge [P1](#/sem1/aiml-zg565/p-50/worked/1) [P4](#/sem1/aiml-zg565/p-50/worked/4), gradient descent [P2](#/sem1/aiml-zg565/p-50/worked/2) [P3](#/sem1/aiml-zg565/p-50/worked/3)",
+                "[Practice Paper 01 Q1](#/sem1/aiml-zg565/p-pp01/worked/1): 6 marks, least squares and ridge",
+                "**Handbook** p. 20–29 · **Practice Set** module 3"
+              ],
+              "file": "content/sem1/aiml-zg565/ch03-regression.json"
             },
             {
               "id": "ch06",
@@ -2924,11 +3842,10 @@
               "label": "CS 6",
               "title": "Decision Trees",
               "blurb": "Entropy, information gain, overfitting, continuous and missing values.",
-              "comingSoon": true,
               "weight": {
                 "marks": 9,
-                "outOf": 160,
-                "papers": "2 of 4",
+                "outOf": 200,
+                "papers": "2 of 5",
                 "pattern": "5–10 for CS 1–6 together"
               },
               "phase": {
@@ -2937,25 +3854,16 @@
               },
               "needs": [
                 "ch02"
-              ]
-            },
-            {
-              "id": "ch04",
-              "number": 4,
-              "label": "CS 4–5",
-              "title": "Linear Classification and Logistic Regression",
-              "blurb": "Discriminant functions, logistic regression, log loss, multi-class.",
-              "comingSoon": true,
-              "weight": {
-                "marks": 3,
-                "outOf": 160,
-                "papers": "1 of 4",
-                "pattern": "5–10 for CS 1–6 together"
-              },
-              "phase": "pre",
-              "needs": [
-                "ch03"
-              ]
+              ],
+              "asked": [
+                "**Information gain:** [2021 mkp Q4](#/sem1/aiml-zg565/p-es-mkp-2021/worked/4) (7)",
+                "**Overfitting:** [Mar 2026 mkp Q8](#/sem1/aiml-zg565/p-es-mkp-2026/worked/8) (2)"
+              ],
+              "sourabh": [
+                "**50 Solved Problems** (p. 10–14): root by information gain [P6](#/sem1/aiml-zg565/p-50/worked/6) [P7](#/sem1/aiml-zg565/p-50/worked/7), Gini split [P8](#/sem1/aiml-zg565/p-50/worked/8)",
+                "**Handbook** p. 38–46 · **Practice Set** module 5"
+              ],
+              "file": "content/sem1/aiml-zg565/ch06-decision-trees.json"
             },
             {
               "id": "ch15",
@@ -2963,18 +3871,50 @@
               "label": "CS 15",
               "title": "Model Evaluation",
               "blurb": "Comparing models, confusion matrix, bias and fairness. Not in past papers, but cheap marks: do a short pass.",
-              "comingSoon": true,
               "weight": {
                 "marks": 0,
-                "outOf": 160,
-                "papers": "0 of 4",
-                "pattern": "4–8",
-                "note": "4 marks in Sourabh sir's Practice Paper 01"
+                "outOf": 200,
+                "papers": "0 of 5",
+                "pattern": "4–8"
               },
               "phase": "post",
               "needs": [
                 "ch04"
-              ]
+              ],
+              "asked": [
+                "Not asked in the five end-sems. The sample QP lists 4–8 marks."
+              ],
+              "sourabh": [
+                "**50 Solved Problems** (p. 65–68): confusion matrices [P46](#/sem1/aiml-zg565/p-50/worked/46), ROC/AUC [P47](#/sem1/aiml-zg565/p-50/worked/47), confidence intervals [P48](#/sem1/aiml-zg565/p-50/worked/48), k-fold [P49](#/sem1/aiml-zg565/p-50/worked/49), fairness [P50](#/sem1/aiml-zg565/p-50/worked/50)",
+                "[Practice Paper 01 Q7](#/sem1/aiml-zg565/p-pp01/worked/7): 4 marks, confusion matrices",
+                "**Handbook** p. 93–101"
+              ],
+              "file": "content/sem1/aiml-zg565/ch15-evaluation.json"
+            },
+            {
+              "id": "ch04",
+              "number": 4,
+              "label": "CS 4–5",
+              "title": "Linear Classification and Logistic Regression",
+              "blurb": "Discriminant functions, logistic regression, log loss, multi-class.",
+              "weight": {
+                "marks": 3,
+                "outOf": 200,
+                "papers": "1 of 5",
+                "pattern": "5–10 for CS 1–6 together"
+              },
+              "phase": "pre",
+              "needs": [
+                "ch03"
+              ],
+              "asked": [
+                "**Linear vs logistic vs tree:** [Mar 2026 reg Q7](#/sem1/aiml-zg565/p-es-reg-2026/worked/7) (3)"
+              ],
+              "sourabh": [
+                "**50 Solved Problems** (p. 9): [P5](#/sem1/aiml-zg565/p-50/worked/5) scoring, log-loss, one update",
+                "**Handbook** p. 30–37 · **Practice Set** module 4"
+              ],
+              "file": "content/sem1/aiml-zg565/ch04-logistic-regression.json"
             },
             {
               "id": "ch01",
@@ -2986,7 +3926,10 @@
               "weight": {
                 "pattern": "5–10 for CS 1–6 together"
               },
-              "phase": "pre"
+              "phase": "pre",
+              "sourabh": [
+                "**Handbook** p. 8–12 · **Practice Set** module 1"
+              ]
             },
             {
               "id": "ch02",
@@ -2998,7 +3941,18 @@
               "weight": {
                 "pattern": "5–10 for CS 1–6 together"
               },
-              "phase": "pre"
+              "phase": "pre",
+              "sourabh": [
+                "**Handbook** p. 13–19 · **Practice Set** module 2"
+              ]
+            },
+            {
+              "id": "p-50",
+              "group": "50 solved problems",
+              "label": "Sourabh sir",
+              "title": "50 Solved Problems",
+              "blurb": "All 50 from the PDF, same numbering, solved step by step: regression 1–5, trees 6–8, instance-based 9–15, SVM 16–23, Bayesian 24–32, ensembles 33–39, clustering 40–45, evaluation 46–50.",
+              "file": "content/sem1/aiml-zg565/sourabh-50.json"
             },
             {
               "id": "p-es-reg-2026",
@@ -3039,27 +3993,47 @@
               "title": "Practice Paper 01",
               "blurb": "Sit it under exam conditions first. Least squares and ridge, kNN + LWR, SVM kernels, MLE, gradient boosting, K-means starts, confusion matrices.",
               "file": "content/sem1/aiml-zg565/paper-pp01.json"
+            },
+            {
+              "id": "open-book-index",
+              "group": "On the day of the exam",
+              "label": "Index + sticky-note map",
+              "title": "Open-book index",
+              "blurb": "Topic → exact page in the slide deck, Mitchell and Bishop, Saurabh sir's set and every past EC-3 question. Print the cheat sheet and keep it as page 1.",
+              "file": "content/sem1/aiml-zg565/open-book-index.json"
             }
           ],
           "groupIntros": {
-            "Exam hall": "All four previous end-sem papers, solved step by step. Start with the two Mar 2026 papers: they match the current style.",
-            "Syllabus board": "Sorted by end-sem marks across all four past papers, highest first. Each card says what to study before it.",
+            "Chapters": "In study order. Marks in brackets are for the whole question; May 2026 questions are out of 80, and their solutions are in Sourabh sir's Handbook.",
+            "50 solved problems": "Open the set and filter by topic, or tap a P-number in any chapter above.",
+            "Exam hall": "Four end-sem papers, solved step by step. Start with the two Mar 2026 papers: they match the current style.",
             "Try it on your own": "Sourabh sir's full practice paper. Attempt it under exam conditions before opening the solutions."
           },
           "target": {
-            "score": 30,
+            "score": 40,
             "outOf": 40,
-            "text": "Master the **top five chapters**. In the two Mar 2026 papers they carried **68 of 80 marks (about 34 per paper)**, so solving them reliably is enough for 30.",
+            "text": "40 needs **every chapter**. Start with the top five: they carried **169 of 200** marks in the five end-sems. Then close the gap with the last three below.",
             "points": [
-              "**SVM** (CS 9): 36/160",
-              "**K-means, GMM/EM** (CS 14): 31/160",
-              "**Ensembles** (CS 12–13): 23/160",
-              "**Bayesian learning** (CS 10–11): 22/160",
-              "**kNN, LWR** (CS 7): 17/160"
+              "**1** SVM",
+              "**2** K-means, GMM/EM",
+              "**3** Bayesian learning",
+              "**4** Ensembles",
+              "**5** kNN, LWR",
+              "**6** Regression, Ridge/Lasso",
+              "**7** Decision trees, logistic regression",
+              "**8** Model evaluation"
             ]
           },
-          "exam": "📝 EC-3 comprehensive · **6 Dec 2026, afternoon** · open book · 2 hours · 40 marks · 40% of the course",
-          "short": "ML"
+          "exam": "📝 EC-3 comprehensive (make-up) · **Sun 13 Dec 2026, 1:00–3:30 PM** · open book · 40 marks · 40% of the course",
+          "short": "ML",
+          "layout": "plan",
+          "mocks": [
+            {
+              "title": "Timed mock: Sourabh sir's Practice Paper 01",
+              "blurb": "7 questions · 40 marks · 2 h 30 min. Questions only, with a countdown, a 'where you should be' highlight, a chime at 10 minutes left and a bell at the end.",
+              "href": "mocks/ml-practice-paper-01-timed.html"
+            }
+          ]
         },
         {
           "id": "aiml-zc416",
@@ -3460,7 +4434,7 @@
                   "Practice Paper /40",
                   "Past papers: average /40",
                   "Past papers: range per paper",
-                  "Expect on 6 Dec /40",
+                  "Expect on 13 Dec /40",
                   "My order"
                 ],
                 "leftCols": 1,

@@ -83,7 +83,8 @@
       if (!n || rows.some((r) => r.length !== n || r.some((c) => c === ''))) return m;
       return `<span class="mx" role="math" aria-label="${m}"><span class="mx-b mx-l"></span><span class="mx-grid" style="grid-template-columns:repeat(${n},auto)">${rows.flat().map((c) => `<span>${c}</span>`).join('')}</span><span class="mx-b mx-r"></span></span>`;
     });
-    return t;
+    /* the text font has no x-bar and splits the not-equal sign: draw the bar with CSS and take the sign from a system font */
+    return t.replace(/<[^>]*>|([xX])\u0304|\u2260|=\u0338/g, (m, ch) => (m[0] === '<' ? m : ch ? `<span class="xbar">${ch}</span>` : '<span class="neq">\u2260</span>'));
   }
 
   /* Number formatting: up to `dp` decimals, trailing zeros stripped, no "-0". */

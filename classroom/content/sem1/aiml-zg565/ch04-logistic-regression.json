@@ -1,0 +1,3797 @@
+{
+  "id": "ch04",
+  "title": "Linear Classification and Logistic Regression",
+  "subtitle": "Sigmoid, decision boundary, odds, cross-entropy, one gradient step and multi-class",
+  "lesson": [
+    {
+      "title": "Prerequisites: only three things",
+      "lead": "Each has its own part next (P1–P3). If you can do the quick check, skip them.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "**P1 · e and ln on a calculator:** every answer here needs them. Slides: `ML_CS 5 6.pdf`, p. 12 and p. 20.",
+            "**P2 · Odds and log-odds:** to explain a weight. Slides: p. 13 and p. 58.",
+            "**P3 · One gradient step:** error × feature. Slides: p. 24."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Quick check (2 minutes)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "e^{−0.8}? → *Answer:* 0.4493.",
+            "Probability 0.8. Odds? → *Answer:* 0.8/0.2 = 4.",
+            "Weight 2, gradient −0.5, learning rate 0.1. New weight? → *Answer:* 2 + 0.05 = 2.05."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P1 · e and ln on a calculator",
+      "lead": "Used on slides p. 12 (sigmoid) and p. 20–22 (cost).",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Key",
+            "Example",
+            "Result"
+          ],
+          "rows": [
+            [
+              "e^{x}",
+              "e^{−0.8}",
+              "0.4493"
+            ],
+            [
+              "e^{x}",
+              "e^{0.8}",
+              "2.2255"
+            ],
+            [
+              "ln",
+              "−ln 0.9",
+              "0.1054"
+            ],
+            [
+              "ln",
+              "−ln 0.1",
+              "2.3026"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "list",
+          "items": [
+            "e⁰ = 1 and ln 1 = 0.",
+            "e^{x} is never negative.",
+            "−ln p is small when p is near 1, and huge when p is near 0."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Use the **ln** key, not **log**. On most calculators log is base 10. The slides write \"log\" and mean ln."
+        }
+      ],
+      "check": {
+        "cards": [
+          0
+        ],
+        "quiz": [
+          0
+        ]
+      }
+    },
+    {
+      "title": "P2 · Odds and log-odds",
+      "lead": "Source: slides p. 13 and p. 58.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "odds = {{p // 1 − p}}     logit = ln( {{p // 1 − p}} )",
+          "caption": "Slide: *Logistic regression (Classification) - Summary* (p. 58)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "p",
+            "Odds",
+            "Log-odds"
+          ],
+          "rows": [
+            [
+              "0.2",
+              "0.25",
+              "−1.386"
+            ],
+            [
+              "0.5",
+              "1",
+              "0"
+            ],
+            [
+              "0.8",
+              "4",
+              "1.386"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "**In words:** odds of 4 means \"4 to 1 in favour\". Even odds (p = 0.5) have log-odds 0."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Probability 0.8 is not odds 0.8. Odds can be any positive number."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Odds and Log(Odds), Clearly Explained!!!](https://www.youtube.com/watch?v=ARfXDSkQf1Y): odds before coefficients."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          1
+        ],
+        "quiz": [
+          1
+        ]
+      }
+    },
+    {
+      "title": "P3 · One gradient step",
+      "lead": "The same step as in linear regression (slide p. 24).",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "θⱼ := θⱼ − α × gradient",
+          "caption": "Slide: *Gradient Descent* (p. 23)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Find the error of each row: prediction − actual.",
+            "Multiply it by the feature, and average over the rows. That is the gradient.",
+            "Take α times the gradient away from the weight."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A full example with a straight line: [Gradient descent: one step by hand](#/sem1/aiml-zg565/ch03/lesson/12)."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "A negative gradient **raises** the weight, because you subtract a negative number."
+        }
+      ],
+      "check": {
+        "cards": [
+          2
+        ],
+        "quiz": [
+          2
+        ]
+      }
+    },
+    {
+      "title": "What logistic regression is (p. 4–7, 18)",
+      "lead": "Yes or no, and how sure?",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Watch first"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · StatQuest: Logistic Regression](https://www.youtube.com/watch?v=yIYKR4sgzI8): the whole idea in pictures. Start here.",
+            "[▶ Mahesh Huddar · Logistic Regression Algorithm with Solved Numerical Example](https://www.youtube.com/watch?v=2C8IqOLO1os): a prediction by hand."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Everyday version:** a company looks at your CGPA and IQ score. It adds points for each, and turns the total into a chance of a job offer, such as 70%. If the chance is at least 50%, the answer is yes."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Score:** z = θ₀ + θ₁x₁ + θ₂x₂ + … (any number).",
+            "**Squash:** the sigmoid turns z into a probability between 0 and 1.",
+            "**Decide:** predict 1 if the probability is at least 0.5."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Method",
+            "Output",
+            "Question it answers"
+          ],
+          "rows": [
+            [
+              "Linear regression",
+              "Any number",
+              "How much?"
+            ],
+            [
+              "Logistic regression",
+              "0 to 1",
+              "How likely?"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Despite its name, it is a **classification** method."
+        }
+      ],
+      "check": {
+        "cards": [
+          3,
+          4
+        ],
+        "quiz": [
+          3
+        ]
+      }
+    },
+    {
+      "title": "Previous-year questions: 3 of 200 in the end-sems",
+      "lead": "A small topic in the end-sem, and a favourite in the mid-sem.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Marks",
+            "What was asked"
+          ],
+          "rows": [
+            [
+              "[End-sem Mar 2026 Q7](#/sem1/aiml-zg565/p-es-reg-2026/worked/7)",
+              "3",
+              "Linear, logistic and tree compared"
+            ],
+            [
+              "Sample comprehensive paper, pattern",
+              "5–10",
+              "All of CS 1–6 together"
+            ],
+            [
+              "Mid-sem Dec 2025 Q1",
+              "10",
+              "Missing value, z-scores, one gradient step, loss, prediction"
+            ],
+            [
+              "Mid-sem makeup Jan 2026 Q5",
+              "2",
+              "Does a large weight guarantee selection?"
+            ],
+            [
+              "Mid-sem makeup Jan 2026 Q6",
+              "6",
+              "Noise and outliers: linear, logistic, tree"
+            ],
+            [
+              "Mid-sem 2024 Q4",
+              "4",
+              "Sigmoid for w = 1, 10, 100, and overfitting"
+            ],
+            [
+              "Mid-sem makeup 2024 Q5",
+              "4",
+              "Overfitting with huge weights"
+            ],
+            [
+              "Mid-sem 2023 Q3 (two papers)",
+              "6 + 6",
+              "Cost of zero; regularisation, threshold, log-odds"
+            ],
+            [
+              "Mid-sem (EC-2) Q4, in the Handbook",
+              "10",
+              "Why not MSE; XOR; one-vs-one"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Where to spend your time",
+          "text": "One gradient step with the loss, then a weight explained with odds, then the comparison with linear regression and trees. About 90 minutes in all.",
+          "color": "blue"
+        },
+        {
+          "type": "p",
+          "text": "All the mid-sem questions above are solved in this chapter."
+        }
+      ],
+      "check": {
+        "cards": [
+          5
+        ],
+        "quiz": [
+          4
+        ]
+      }
+    },
+    {
+      "title": "Syllabus map: topics and numerical types",
+      "lead": "Everything is in one file: `ML_CS 5 6.pdf`.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Topic",
+            "Pages"
+          ],
+          "rows": [
+            [
+              "Types of classifier, discriminant function",
+              "4, 8–9"
+            ],
+            [
+              "Why not least squares",
+              "8, 10–11, 13"
+            ],
+            [
+              "Sigmoid and decision boundary",
+              "12, 14–15, 18"
+            ],
+            [
+              "Cross-entropy cost",
+              "19–22"
+            ],
+            [
+              "Gradient descent",
+              "23–24, 28"
+            ],
+            [
+              "Prediction and odds ratio",
+              "26–27, 29"
+            ],
+            [
+              "Regularisation",
+              "30–31"
+            ],
+            [
+              "One-vs-all, one-vs-one",
+              "54–57"
+            ],
+            [
+              "One-page summary",
+              "58"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pages 32–51 are about evaluation: see [Model Evaluation](#/sem1/aiml-zg565/ch15/lesson/7)."
+        },
+        {
+          "type": "h",
+          "text": "Every numerical type"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "What you are asked",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Predict",
+              "z, probability, class",
+              "Slides p. 27, 29"
+            ],
+            [
+              "Boundary",
+              "Equation and side",
+              "Slides p. 14–15"
+            ],
+            [
+              "Odds",
+              "Meaning of a weight",
+              "Slides p. 29"
+            ],
+            [
+              "Gradient step",
+              "Table, sums, new weights",
+              "Slides p. 28; Dec 2025; Sourabh P5"
+            ],
+            [
+              "Loss",
+              "Average cross-entropy",
+              "Dec 2025; Practice Set 4.4"
+            ],
+            [
+              "Multi-class",
+              "How many classifiers, which class",
+              "EC-2 Q4(c)"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          6
+        ],
+        "quiz": [
+          5
+        ]
+      }
+    },
+    {
+      "title": "Slide formula sheet: every formula and its page",
+      "lead": "\"log\" on these slides is ln. The weights are called θ on most slides and w on some. They are the same.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "What",
+            "Formula",
+            "Slide"
+          ],
+          "rows": [
+            [
+              "Model",
+              "h(x) = 1/(1 + e^{−z}), with z = θ₀ + θ₁x₁ + … + θₙxₙ",
+              "*Logistic Regression* (p. 7, 12)"
+            ],
+            [
+              "Decision rule",
+              "Predict 1 if h(x) ≥ 0.5, which is the same as z ≥ 0",
+              "*Logistic regression (Classification) - Summary* (p. 8, 58)"
+            ],
+            [
+              "Decision boundary",
+              "z = 0, where h(x) = 0.5",
+              "*Logistic Regression – Sample Linear Boundary* (p. 14)"
+            ],
+            [
+              "Log-odds (logit)",
+              "ln(p/(1 − p)) = z",
+              "*Logistic Regression vs Least Squares Regression* (p. 13, 58)"
+            ],
+            [
+              "Odds ratio",
+              "e^{θⱼ} = factor on the odds for one more unit of xⱼ",
+              "*Logistic Regression – Inference & Interpretation* (p. 29)"
+            ],
+            [
+              "Cost of one record",
+              "−ln h if y = 1; −ln(1 − h) if y = 0",
+              "*Logistic regression cost function (cross entropy)* (p. 20–21)"
+            ],
+            [
+              "Cost of the data set",
+              "J = −(1/m) Σ [y ln h + (1 − y) ln(1 − h)]",
+              "*Cost function* (p. 22)"
+            ],
+            [
+              "Gradient",
+              "(1/m) Σ (h − y)xⱼ, with x₀ = 1",
+              "*Gradient Descent* (p. 23)"
+            ],
+            [
+              "Update",
+              "θⱼ := θⱼ − α (1/m) Σ (h − y)xⱼ",
+              "*Gradient Descent Algorithm* (p. 24)"
+            ],
+            [
+              "Regularised loss",
+              "Σ loss + α Σ ∣θⱼ∣",
+              "*Ways to Control Overfitting* (p. 31)"
+            ],
+            [
+              "One-vs-all",
+              "N classifiers; choose the largest h",
+              "*Prediction – Multi class Classification* (p. 56)"
+            ],
+            [
+              "One-vs-one",
+              "N(N − 1)/2 classifiers",
+              "*Prediction – Multi class Classification* (p. 57)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Not printed on these slides"
+        },
+        {
+          "type": "p",
+          "text": "Copy these into your notes if notes are allowed."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Result",
+            "Formula",
+            "Source"
+          ],
+          "rows": [
+            [
+              "Sigmoid derivative",
+              "σ′ = σ(1 − σ)",
+              "Handbook p. 32"
+            ],
+            [
+              "Mirror rule",
+              "1 − σ(z) = σ(−z)",
+              "Handbook p. 32"
+            ],
+            [
+              "L2 update, for a penalty (λ/2m)Σθⱼ²",
+              "θⱼ := θⱼ(1 − αλ/m) − α × gradient; θ₀ is not shrunk",
+              "Practice Set 4.3 (p. 61)"
+            ],
+            [
+              "Softmax",
+              "e^{zₖ}/Σ e^{zⱼ}",
+              "Handbook p. 33"
+            ],
+            [
+              "Threshold from costs",
+              "cost of FP/(cost of FP + cost of FN)",
+              "From Handbook p. 35"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          7
+        ],
+        "quiz": [
+          6
+        ]
+      }
+    },
+    {
+      "title": "Three ways to build a classifier (p. 4, 9)",
+      "lead": "A common theory question. The table is from Handbook p. 30.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Way",
+            "What is learned",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "**Discriminant function**",
+              "Input straight to a label, no probability",
+              "Hard-margin SVM, perceptron"
+            ],
+            [
+              "**Discriminative**",
+              "P(class given x)",
+              "Logistic regression"
+            ],
+            [
+              "**Generative**",
+              "P(x given class) and P(class), then Bayes",
+              "Naive Bayes, GMM classifier"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Linear discriminant (p. 9)"
+        },
+        {
+          "type": "formula",
+          "text": "f(x) = w₀ + wᵀx     y = sign( f(x) )",
+          "caption": "Slide: *Decision Rules* (p. 9)"
+        },
+        {
+          "type": "p",
+          "text": "The boundary f(x) = 0 is a straight line in 2-D, and a hyperplane in higher dimensions."
+        },
+        {
+          "type": "h",
+          "text": "Which to prefer?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Generative:** can create data and handle missing features, but has more to estimate.",
+            "**Discriminative:** usually better when you have plenty of data."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "On p. 9 the classes are **+1 and −1**. From p. 12 on they are **1 and 0**. Use the labels in the question."
+        }
+      ],
+      "check": {
+        "cards": [
+          8,
+          9
+        ],
+        "quiz": [
+          7
+        ]
+      }
+    },
+    {
+      "title": "Why not just use linear regression? (p. 8, 10–13)",
+      "lead": "Fit a line to 0s and 1s, cut at 0.5. It fails in two ways.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Problem 1: values outside 0 to 1 (p. 13)"
+        },
+        {
+          "type": "p",
+          "text": "Take x = 1, 2, 3, 4 with y = 0, 0, 1, 1. The least-squares line is ŷ = −0.5 + 0.4x. At x = 1 it gives **−0.1** and at x = 4 it gives **1.1**. Neither is a probability."
+        },
+        {
+          "type": "h",
+          "text": "Problem 2: one far point moves the boundary (p. 10–11)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "The line crosses 0.5 at x = 2.5. All four points are correct.",
+            "Add x = 14 with y = 1. It is clearly a 1 and should change nothing.",
+            "The new line is ŷ = 0.3141 + 0.0596x. It crosses 0.5 at **x = 3.12**.",
+            "Now x = 3 gives 0.493, so it is called 0. **A correct point has become wrong.**"
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "One extra point tilts the line",
+            "height": 250,
+            "xlim": [
+              0,
+              15
+            ],
+            "ylim": [
+              -0.3,
+              1.5
+            ],
+            "xlabel": "x",
+            "ylabel": "y",
+            "caption": "Blue: line through the first four points. Orange: after adding x = 14.",
+            "series": [
+              {
+                "kind": "dots",
+                "color": "pink",
+                "points": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    14,
+                    1
+                  ]
+                ]
+              },
+              {
+                "fx": "-0.5+0.4*x",
+                "domain": [
+                  0.6,
+                  4.8
+                ],
+                "kind": "line",
+                "color": "blue",
+                "label": "Before"
+              },
+              {
+                "fx": "0.3141+0.0596*x",
+                "domain": [
+                  0,
+                  15
+                ],
+                "kind": "line",
+                "color": "orange",
+                "label": "After"
+              }
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Logistic regression is much less affected, because the sigmoid is already almost 1 at that far point."
+        },
+        {
+          "type": "h",
+          "text": "Model answer line"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Squared error keeps punishing a point that is already correct but far away, so the boundary shifts. The sigmoid saturates, so such a point has almost no effect.\""
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Do not write that logistic regression is immune to outliers. It is **less sensitive**. A far point with the **wrong** label still hurts."
+        }
+      ],
+      "check": {
+        "cards": [
+          10
+        ],
+        "quiz": [
+          8
+        ]
+      }
+    },
+    {
+      "title": "The sigmoid function (p. 12, 18)",
+      "lead": "From any score to a probability.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "g(z) = {{1 // 1 + e^{−z}}}",
+          "caption": "Slide: *Sigmoid Function* (p. 12)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "z",
+            "−4",
+            "−2",
+            "−0.8",
+            "0",
+            "0.8",
+            "2",
+            "4"
+          ],
+          "rows": [
+            [
+              "g(z)",
+              "0.018",
+              "0.119",
+              "0.310",
+              "0.500",
+              "0.690",
+              "0.881",
+              "0.982"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "The S-shaped curve",
+            "height": 240,
+            "xlim": [
+              -6,
+              6
+            ],
+            "ylim": [
+              -0.05,
+              1.1
+            ],
+            "xlabel": "z",
+            "ylabel": "g(z)",
+            "caption": "At z = 0 the probability is exactly 0.5.",
+            "series": [
+              {
+                "fx": "1/(1+exp(-x))",
+                "domain": [
+                  -6,
+                  6
+                ],
+                "kind": "line",
+                "color": "blue"
+              },
+              {
+                "kind": "dots",
+                "color": "orange",
+                "radius": 6,
+                "points": [
+                  [
+                    0,
+                    0.5
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "h",
+          "text": "Calculator order"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Work out z.",
+            "Press e^{x} with **−z**.",
+            "Add 1.",
+            "Take 1 divided by that."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Check:** g(z) and g(−z) add to 1. Here 0.310 + 0.690 = 1."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "The sign inside the power is **minus z**. If z = −0.8 the power is +0.8, so h = 1/(1 + 2.2255) = 0.310. A negative z must give less than 0.5."
+        }
+      ],
+      "check": {
+        "cards": [
+          11,
+          12
+        ],
+        "quiz": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "title": "Decision boundary: straight or curved (p. 14–15)",
+      "lead": "Set z = 0 and read off the shape.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Straight (p. 14)"
+        },
+        {
+          "type": "p",
+          "text": "θ₀ = −3, θ₁ = 1, θ₂ = 1. Predict 1 if −3 + x₁ + x₂ ≥ 0. The boundary is the line **x₁ + x₂ = 3**."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Boundary x₁ + x₂ = 3",
+            "height": 250,
+            "xlim": [
+              0,
+              5
+            ],
+            "ylim": [
+              0,
+              4.2
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "Above the line z is positive, so the prediction is 1.",
+            "series": [
+              {
+                "fx": "3-x",
+                "domain": [
+                  0,
+                  3
+                ],
+                "kind": "line",
+                "color": "blue"
+              },
+              {
+                "kind": "dots",
+                "color": "orange",
+                "points": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "label": "(1, 1) → 0"
+              },
+              {
+                "kind": "squares",
+                "color": "pink",
+                "points": [
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "label": "(3, 2) → 1"
+              }
+            ]
+          }
+        },
+        {
+          "type": "h",
+          "text": "Curved (p. 15)"
+        },
+        {
+          "type": "p",
+          "text": "Add x₁² and x₂², with θ = (−1, 0, 0, 1, 1). Predict 1 if −1 + x₁² + x₂² ≥ 0. The boundary is a **circle of radius 1**, and class 1 is **outside** it."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "z",
+            "Class"
+          ],
+          "rows": [
+            [
+              "(0, 0)",
+              "−1",
+              "0 (inside)"
+            ],
+            [
+              "(1, 1)",
+              "1",
+              "1 (outside)"
+            ],
+            [
+              "(1, 0)",
+              "0",
+              "On the boundary, so 1"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "h",
+          "text": "Which side is class 1?"
+        },
+        {
+          "type": "p",
+          "text": "Test one easy point, usually (0, 0). If z is negative there, that side is class 0."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "A curved boundary does not make the cost non-convex. The model is still linear in θ."
+        }
+      ],
+      "check": {
+        "cards": [
+          13,
+          14
+        ],
+        "quiz": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "title": "What a weight means: odds (p. 13, 29, 58)",
+      "lead": "A weight acts on the log-odds, not on the probability.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "ln( {{p // 1 − p}} ) = θ₀ + θ₁x₁ + …",
+          "caption": "Slide: *Logistic Regression vs Least Squares Regression* (p. 13)"
+        },
+        {
+          "type": "h",
+          "text": "Why (3 lines that earn the marks)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "p = 1/(1 + e^{−z}), so 1 − p = e^{−z}/(1 + e^{−z}).",
+            "Divide: p/(1 − p) = e^{z}.",
+            "Take ln: the log-odds equal z, which is linear in x."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Slide example (p. 29): z = 0.4 + 0.3·CGPA − 0.45·IQ"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Feature",
+            "Weight",
+            "e^{θ}",
+            "Meaning of one more unit"
+          ],
+          "rows": [
+            [
+              "CGPA",
+              "0.3",
+              "1.35",
+              "Odds of an offer rise by 35%"
+            ],
+            [
+              "IQ",
+              "−0.45",
+              "0.64",
+              "Odds of an offer fall by 36%"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "note",
+          "label": "Why not talk about probability?",
+          "text": "The factor on the odds is the same everywhere. The change in probability is not: it is largest near 0.5 and tiny near 0 or 1.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "\"Odds rise by 35%\" is right. \"Probability rises by 35%\" is wrong."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Logistic Regression Details Pt1: Coefficients](https://www.youtube.com/watch?v=vN5cNN2-HWE): what a weight means."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          15,
+          16
+        ],
+        "quiz": [
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "title": "The cost function: cross-entropy (p. 16–22)",
+      "lead": "How wrong is a probability?",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "cost = −ln h",
+          "caption": "**When y = 1.** Slide: *Logistic regression cost function (cross entropy)* (p. 20)"
+        },
+        {
+          "type": "formula",
+          "text": "cost = −ln(1 − h)",
+          "caption": "**When y = 0.** Same slide and p. 21"
+        },
+        {
+          "type": "formula",
+          "text": "J = −{{1 // m}} Σ [ y ln h + (1 − y) ln(1 − h) ]",
+          "caption": "Slide: *Cost function* (p. 22): both cases in one line"
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Cost against the predicted probability",
+            "height": 250,
+            "xlim": [
+              0,
+              1
+            ],
+            "ylim": [
+              0,
+              4.6
+            ],
+            "xlabel": "h",
+            "ylabel": "cost",
+            "caption": "As on slide p. 22. Being confident and wrong costs the most.",
+            "series": [
+              {
+                "fx": "-log(x)",
+                "domain": [
+                  0.012,
+                  1
+                ],
+                "kind": "line",
+                "color": "blue",
+                "label": "y = 1"
+              },
+              {
+                "fx": "-log(1-x)",
+                "domain": [
+                  0,
+                  0.988
+                ],
+                "kind": "line",
+                "color": "orange",
+                "label": "y = 0"
+              }
+            ]
+          }
+        },
+        {
+          "type": "h",
+          "text": "Example: four records (Practice Set 4.4)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "y",
+            "h",
+            "Use",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.90",
+              "−ln 0.90",
+              "0.105"
+            ],
+            [
+              "0",
+              "0.20",
+              "−ln 0.80",
+              "0.223"
+            ],
+            [
+              "1",
+              "0.70",
+              "−ln 0.70",
+              "0.357"
+            ],
+            [
+              "0",
+              "0.40",
+              "−ln 0.60",
+              "0.511"
+            ],
+            [
+              "",
+              "",
+              "**Average**",
+              "**0.299**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "h",
+          "text": "Why not squared error? (p. 19)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Not convex:** with the sigmoid inside, the cost can have flat parts and local minima. Cross-entropy is a single bowl.",
+            "**Weak signal:** the squared-error gradient has an extra factor h(1 − h). It is almost 0 when the model is confidently wrong.",
+            "**Wrong assumption:** squared error suits normal noise. A yes/no outcome is Bernoulli."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "For a record with y = 0, use 1 − h. Writing −ln h for every row is the usual slip."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Logistic Regression Details Pt 2: Maximum Likelihood](https://www.youtube.com/watch?v=BfKanl1aSG0): how the curve is chosen."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          17,
+          18,
+          19
+        ],
+        "quiz": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "title": "One gradient step by hand (p. 23–24, 28)",
+      "lead": "The long numerical. Draw the table first.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "θⱼ := θⱼ − α · {{1 // m}} Σ (h − y) xⱼ",
+          "caption": "Slide: *Gradient Descent Algorithm* (p. 24). For θ₀ use x₀ = 1."
+        },
+        {
+          "type": "h",
+          "text": "Example (Practice Set 4.2)"
+        },
+        {
+          "type": "p",
+          "text": "Start at θ = (−2, 0.5, 0.5), α = 0.5. Does a student pass, from study hours x₁ and attendance x₂?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "x₁",
+            "x₂",
+            "y",
+            "z",
+            "h",
+            "e = h − y"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "0",
+              "−1.5",
+              "0.1824",
+              "0.1824"
+            ],
+            [
+              "2",
+              "1",
+              "0",
+              "−0.5",
+              "0.3775",
+              "0.3775"
+            ],
+            [
+              "3",
+              "1",
+              "1",
+              "0",
+              "0.5000",
+              "−0.5000"
+            ],
+            [
+              "4",
+              "0",
+              "1",
+              "0",
+              "0.5000",
+              "−0.5000"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Σe = **−0.4400**. Divide by 4: −0.1100.",
+            "Σe·x₁ = 0.1824 + 0.7551 − 1.5 − 2 = **−2.5625**. Divide by 4: −0.6406.",
+            "Σe·x₂ = 0 + 0.3775 − 0.5 − 0 = **−0.1225**. Divide by 4: −0.0306."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Update, all together"
+        },
+        {
+          "type": "list",
+          "items": [
+            "θ₀ = −2 + 0.5 × 0.1100 = **−1.945**",
+            "θ₁ = 0.5 + 0.5 × 0.6406 = **0.820**",
+            "θ₂ = 0.5 + 0.5 × 0.0306 = **0.515**"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Check:** the cost falls from 0.515 to 0.406, so the step helped."
+        },
+        {
+          "type": "note",
+          "label": "No closed form",
+          "text": "Unlike linear regression, setting the gradient to zero gives equations that cannot be solved by algebra, because θ is inside the sigmoid. So we iterate.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Use the **old** weights for every row and every update. Do not use the new θ₀ when finding θ₁."
+        }
+      ],
+      "check": {
+        "cards": [
+          20,
+          21
+        ],
+        "quiz": [
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "title": "Where the gradient comes from (Practice Set 4.5)",
+      "lead": "A \"show that\" question. The slide gives only the result (p. 23).",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Step 1: the sigmoid"
+        },
+        {
+          "type": "p",
+          "text": "g = (1 + e^{−z})^{−1}, so g′ = e^{−z}/(1 + e^{−z})² = **g(1 − g)**."
+        },
+        {
+          "type": "h",
+          "text": "Step 2: the cost"
+        },
+        {
+          "type": "p",
+          "text": "c = −y ln h − (1 − y) ln(1 − h)."
+        },
+        {
+          "type": "p",
+          "text": "∂c/∂h = −y/h + (1 − y)/(1 − h) = **(h − y)/(h(1 − h))**."
+        },
+        {
+          "type": "h",
+          "text": "Step 3: chain rule"
+        },
+        {
+          "type": "p",
+          "text": "∂c/∂θⱼ = (h − y)/(h(1 − h)) × h(1 − h) × xⱼ = **(h − y)xⱼ**."
+        },
+        {
+          "type": "p",
+          "text": "Average over the m records and you have the formula on slide p. 23."
+        },
+        {
+          "type": "note",
+          "label": "The sentence to write",
+          "text": "\"The derivative of the cross-entropy cancels the derivative of the sigmoid, so the gradient has the same form as in linear regression.\"",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Show the cancelling line. Without it, the answer looks copied from the slide."
+        }
+      ],
+      "check": {
+        "cards": [
+          22,
+          23
+        ],
+        "quiz": [
+          19
+        ]
+      }
+    },
+    {
+      "title": "Predict and choose a threshold (p. 26–29)",
+      "lead": "Two slide examples, then the threshold.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Job offer (p. 29)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "z = 0.4 + 0.3 × 5 − 0.45 × 6 = −0.8.",
+            "h = 1/(1 + e^{0.8}) = **0.31**.",
+            "0.31 < 0.5, so predict **No**. In words: a 31% chance of an offer."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Sentiment of a review (p. 26–27)"
+        },
+        {
+          "type": "p",
+          "text": "Features: positive words 3, negative words 2, \"no\" 1, pronouns 3, \"!\" 0, ln(word count) 4.19."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Feature",
+            "3",
+            "2",
+            "1",
+            "3",
+            "0",
+            "4.19"
+          ],
+          "rows": [
+            [
+              "Weight",
+              "2.5",
+              "−5.0",
+              "−1.2",
+              "0.5",
+              "2.0",
+              "0.7"
+            ],
+            [
+              "Product",
+              "7.5",
+              "−10",
+              "−1.2",
+              "1.5",
+              "0",
+              "2.933"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Sum 0.733, plus the bias 0.1: z = 0.833. h = **0.70**, so the review is positive."
+        },
+        {
+          "type": "h",
+          "text": "A threshold from costs (Handbook p. 35)"
+        },
+        {
+          "type": "p",
+          "text": "Approving a loan that defaults costs ₹65,000. Rejecting a good customer costs ₹9,000. Here class 1 is default."
+        },
+        {
+          "type": "formula",
+          "text": "threshold = {{9,000 // 9,000 + 65,000}} = 0.12",
+          "caption": "Call it a default when p is above this. Not on the slides."
+        },
+        {
+          "type": "p",
+          "text": "The model stays the same. Only the cut moves."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Finish with the class **and** a sentence. \"Interpret\" carries its own mark."
+        }
+      ],
+      "check": {
+        "cards": [
+          24,
+          25
+        ],
+        "quiz": [
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "title": "Large weights, overfitting and regularisation (p. 30–31)",
+      "lead": "The mid-sem asked for this picture.",
+      "blocks": [
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "σ(wx) for w = 1, 10, 100",
+            "height": 250,
+            "xlim": [
+              -3,
+              3
+            ],
+            "ylim": [
+              -0.05,
+              1.25
+            ],
+            "xlabel": "x",
+            "ylabel": "σ(wx)",
+            "caption": "The larger the weight, the closer the curve is to a step.",
+            "series": [
+              {
+                "fx": "1/(1+exp(-x))",
+                "domain": [
+                  -3,
+                  3
+                ],
+                "kind": "line",
+                "color": "blue",
+                "label": "w = 1"
+              },
+              {
+                "fx": "1/(1+exp(-10*x))",
+                "domain": [
+                  -3,
+                  3
+                ],
+                "kind": "line",
+                "color": "orange",
+                "label": "w = 10"
+              },
+              {
+                "fx": "1/(1+exp(-100*x))",
+                "domain": [
+                  -3,
+                  3
+                ],
+                "n": 600,
+                "kind": "line",
+                "color": "pink",
+                "label": "w = 100"
+              }
+            ]
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            "At x = 0.1",
+            "w = 1",
+            "w = 10",
+            "w = 100"
+          ],
+          "rows": [
+            [
+              "Probability",
+              "0.525",
+              "0.731",
+              "0.99995"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "The same small x goes from \"not sure\" to \"certain\". That is over-confidence, a sign of **overfitting**."
+        },
+        {
+          "type": "h",
+          "text": "The cure: a penalty (p. 31)"
+        },
+        {
+          "type": "formula",
+          "text": "Loss = Σ loss(ŷ, y) + α Σ ∣θⱼ∣",
+          "caption": "Slide: *Ways to Control Overfitting*. This is the L1 form."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**L1 (Lasso):** can make weights exactly 0.",
+            "**L2 (Ridge):** makes them small, not 0.",
+            "**Early stopping**, more data or fewer features also help."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "C in scikit-learn (p. 31)",
+          "text": "LogisticRegression uses **C**, the inverse of the strength. Small C = strong penalty.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "α on p. 31 is the **penalty strength**. On p. 23–24 it is the **learning rate**. Say which one you mean."
+        }
+      ],
+      "check": {
+        "cards": [
+          26,
+          27,
+          28
+        ],
+        "quiz": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "title": "More than two classes (p. 54–57)",
+      "lead": "Build several yes/no classifiers and combine them.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Strategy",
+            "Classifiers for N classes",
+            "How it decides"
+          ],
+          "rows": [
+            [
+              "**One-vs-all** (one-vs-rest)",
+              "N",
+              "Largest probability"
+            ],
+            [
+              "**One-vs-one**",
+              "N(N − 1)/2",
+              "Most votes"
+            ],
+            [
+              "**Softmax** (not on the slides)",
+              "1 model",
+              "Largest softmax value"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "One-vs-all"
+        },
+        {
+          "type": "p",
+          "text": "Each classifier asks \"my class or not?\" and uses all the data. Example: outputs 0.30, 0.72, 0.55 → class 2. They need not add to 1, because each answers a different question."
+        },
+        {
+          "type": "h",
+          "text": "One-vs-one"
+        },
+        {
+          "type": "p",
+          "text": "Four classes A, B, C, D give 6 classifiers: AB, AC, AD, BC, BD, CD. Each is trained on its two classes only. If the votes are A 3, B 1, C 2, D 0, predict **A**."
+        },
+        {
+          "type": "h",
+          "text": "Softmax (Handbook p. 33)"
+        },
+        {
+          "type": "p",
+          "text": "Scores 2, 1, 0.1 → e² = 7.389, e¹ = 2.718, e^{0.1} = 1.105, total 11.212 → **0.659, 0.242, 0.099**. These add to 1."
+        },
+        {
+          "type": "note",
+          "label": "Slide note (p. 56)",
+          "text": "Scikit-learn runs one-vs-all for binary classifiers, but one-vs-one for SVM. SVM training slows down quickly with more data, so many small problems are cheaper.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "One-vs-one is N(N − 1)/2, not N(N − 1)."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ CS & IT Tutorials by Vrushali · ML 9: Multiclass Classification](https://www.youtube.com/watch?v=wvMjy5rdBU8): one-vs-rest and one-vs-one."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          29,
+          30
+        ],
+        "quiz": [
+          24,
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "title": "What one line cannot do: XOR (Handbook p. 34)",
+      "lead": "Mid-sem EC-2 Q4(b). The same data was in the 2021 end-sem.",
+      "blocks": [
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "XOR data",
+            "height": 250,
+            "xlim": [
+              -2,
+              2
+            ],
+            "ylim": [
+              -2,
+              2
+            ],
+            "xlabel": "F1",
+            "ylabel": "F2",
+            "caption": "No straight line keeps the two diagonal pairs apart.",
+            "series": [
+              {
+                "kind": "dots",
+                "color": "blue",
+                "radius": 7,
+                "points": [
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "label": "Positive"
+              },
+              {
+                "kind": "squares",
+                "color": "orange",
+                "points": [
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                "label": "Negative"
+              }
+            ]
+          }
+        },
+        {
+          "type": "h",
+          "text": "Proof in three lines"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "The positives need w₀ − w₁ − w₂ > 0 and w₀ + w₁ + w₂ > 0. Add them: **w₀ > 0**.",
+            "The negatives need w₀ + w₁ − w₂ < 0 and w₀ − w₁ + w₂ < 0. Add them: **w₀ < 0**.",
+            "Both cannot be true, so no line works."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The cure"
+        },
+        {
+          "type": "p",
+          "text": "Add the feature F1·F2. It is +1 for the positives and −1 for the negatives, so the rule F1·F2 ≥ 0 is perfect."
+        },
+        {
+          "type": "p",
+          "text": "2021 end-sem version: [2021 regular Q5](#/sem1/aiml-zg565/p-es-reg-2021/worked/5). The same idea with kernels: [Kernels and the kernel trick](#/sem1/aiml-zg565/ch09/lesson/15)."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "XOR does not need a neural network. One extra feature is enough."
+        }
+      ],
+      "check": {
+        "cards": [
+          31
+        ],
+        "quiz": [
+          27
+        ]
+      }
+    },
+    {
+      "title": "Linear, logistic or tree?",
+      "lead": "The comparison asked in the Mar 2026 end-sem and the Jan 2026 mid-sem.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Linear + threshold",
+            "Logistic",
+            "Decision tree"
+          ],
+          "rows": [
+            [
+              "**Output**",
+              "Any number",
+              "0 to 1",
+              "Class at a leaf"
+            ],
+            [
+              "**Boundary**",
+              "Straight",
+              "Straight",
+              "Steps along the axes"
+            ],
+            [
+              "**Changes**",
+              "Smooth",
+              "Smooth",
+              "Sudden"
+            ],
+            [
+              "**Outliers**",
+              "Strongly affected",
+              "Less affected",
+              "Extra splits"
+            ],
+            [
+              "**Noise features**",
+              "Affected",
+              "Affected",
+              "Strongly affected"
+            ],
+            [
+              "**Overfits small data**",
+              "Less",
+              "Less",
+              "Most"
+            ],
+            [
+              "**Explain it by**",
+              "Coefficients",
+              "Odds ratios",
+              "The path"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "When to choose logistic regression"
+        },
+        {
+          "type": "list",
+          "items": [
+            "You need a **probability**, not only a label.",
+            "You must **explain** the effect of each feature.",
+            "The classes can be separated roughly by a line."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Solved: [Mar 2026 regular Q7](#/sem1/aiml-zg565/p-es-reg-2026/worked/7)."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Link each reason to the question's data. A table copied without a reason earns few marks."
+        }
+      ],
+      "check": {
+        "cards": [
+          32,
+          33
+        ],
+        "quiz": [
+          28
+        ]
+      }
+    },
+    {
+      "title": "Exam playbook for logistic regression",
+      "lead": "What to write, in order, for each kind of question.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Question says…",
+            "Write this"
+          ],
+          "rows": [
+            [
+              "\"Predict\"",
+              "z → h → compare with 0.5 → a sentence"
+            ],
+            [
+              "\"Decision boundary\"",
+              "Set z = 0 → name the shape → test (0, 0) for the side"
+            ],
+            [
+              "\"Interpret the weight\"",
+              "Log-odds line → e^{θ} → \"odds multiply by…\""
+            ],
+            [
+              "\"One iteration\"",
+              "Table of z, h, e, e·x → sums/m → all updates together"
+            ],
+            [
+              "\"Log loss\"",
+              "−ln h or −ln(1 − h) per row → average"
+            ],
+            [
+              "\"Why not MSE / linear regression\"",
+              "Non-convex, weak gradient / outside 0–1, outliers"
+            ],
+            [
+              "\"Large weights\"",
+              "Steep sigmoid → over-confident → overfitting → penalty"
+            ],
+            [
+              "\"Four classes\"",
+              "N or N(N − 1)/2 → how it decides"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Calculator: use **ln** and keep 4 decimals for h.",
+            "Check that a negative z gives h below 0.5.",
+            "Scale the features first if the question asks. It makes gradient descent faster."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Also study",
+          "text": "- **Sourabh sir:** Handbook p. 30–37, Practice Set module 4 (p. 57–66 and 75–77).",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          34
+        ],
+        "quiz": [
+          29
+        ]
+      }
+    }
+  ],
+  "worked": [
+    {
+      "title": "Gradient step · Mid-sem Dec 2025 Q1: will the team qualify? (10 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "Z-score",
+        "Log loss"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Team",
+            "Batsmen",
+            "Runs",
+            "Wickets",
+            "Qualified"
+          ],
+          "rows": [
+            [
+              "A",
+              "7",
+              "820",
+              "40",
+              "1"
+            ],
+            [
+              "B",
+              "5",
+              "840",
+              "44",
+              "0"
+            ],
+            [
+              "C",
+              "?",
+              "860",
+              "48",
+              "1"
+            ],
+            [
+              "D",
+              "8",
+              "880",
+              "52",
+              "1"
+            ],
+            [
+              "E",
+              "4",
+              "900",
+              "56",
+              "0"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) How would you fill the missing value? [1] (b) Normalise only runs and wickets with z-scores. [3] (c) One batch gradient-descent iteration from θ = (0.1, 0.1, 0.1, 0.2), α = 0.1. [4] (d) The cross-entropy loss after it. [1] (e) The predicted probability for team D, and its meaning. [1]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Sigmoid Function* (p. 12); *Cost function* (p. 22); *Gradient Descent Algorithm* (p. 24). Z-score: (x − μ)/σ."
+        },
+        {
+          "label": "(a) Missing value",
+          "text": "Known values 7, 5, 8, 4: mean = 24/4 = **6**, median = 6. Use either, because the feature is numeric and has no outliers. Mode does not help, since no value repeats."
+        },
+        {
+          "label": "(b) Runs",
+          "text": "μ = 860. Variance = (1600 + 400 + 0 + 400 + 1600)/5 = 800, σ = **28.28**."
+        },
+        {
+          "label": "(b) Wickets",
+          "text": "μ = 48. Variance = (64 + 16 + 0 + 16 + 64)/5 = 32, σ = **5.66**."
+        },
+        {
+          "label": "(b) New data",
+          "text": "| Team | x₁ | x₂ | x₃ |\n|---|---|---|---|\n| A | 7 | −1.414 | −1.414 |\n| B | 5 | −0.707 | −0.707 |\n| C | 6 | 0 | 0 |\n| D | 8 | 0.707 | 0.707 |\n| E | 4 | 1.414 | 1.414 |"
+        },
+        {
+          "label": "(c) Table",
+          "text": "z = 0.1 + 0.1x₁ + 0.1x₂ + 0.2x₃.\n\n| Team | z | h | e = h − y |\n|---|---|---|---|\n| A | 0.3757 | 0.5928 | −0.4072 |\n| B | 0.3879 | 0.5958 | 0.5958 |\n| C | 0.7000 | 0.6682 | −0.3318 |\n| D | 1.1121 | 0.7525 | −0.2475 |\n| E | 0.9243 | 0.7159 | 0.7159 |"
+        },
+        {
+          "label": "(c) Sums",
+          "text": "Σe = 0.3252, Σe·x₁ = −0.9783, Σe·x₂ = Σe·x₃ = 0.9920."
+        },
+        {
+          "label": "(c) Gradients",
+          "text": "Divide by 5: 0.0650, −0.1957, 0.1984, 0.1984."
+        },
+        {
+          "label": "(c) Update",
+          "text": "θ = (0.1 − 0.0065, 0.1 + 0.0196, 0.1 − 0.0198, 0.2 − 0.0198) = **(0.0935, 0.1196, 0.0802, 0.1802)**."
+        },
+        {
+          "label": "(d) Loss",
+          "text": "New h: 0.6370, 0.6242, 0.6923, 0.7745, 0.7191. Costs: 0.4510, 0.9786, 0.3677, 0.2555, 1.2697. Average **0.6645** (it was 0.6749)."
+        },
+        {
+          "label": "(e) Team D",
+          "text": "z = 0.0935 + 0.1196 × 8 + 0.0802 × 0.707 + 0.1802 × 0.707 = 1.234. h = **0.7745**. Team D has about a 77% chance of qualifying."
+        }
+      ],
+      "answer": "Fill with 6; θ = (0.0935, 0.1196, 0.0802, 0.1802); loss 0.6645; team D 77.45%."
+    },
+    {
+      "title": "Gradient step · Slides: job offer, one iteration (p. 28)",
+      "phase": "pre",
+      "tags": [
+        "Slides",
+        "Gradient descent"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "CGPA",
+            "IQ",
+            "Job offered"
+          ],
+          "rows": [
+            [
+              "5.5",
+              "6.7",
+              "1"
+            ],
+            [
+              "5",
+              "7",
+              "0"
+            ],
+            [
+              "8",
+              "6",
+              "1"
+            ],
+            [
+              "9",
+              "7",
+              "1"
+            ],
+            [
+              "6",
+              "8",
+              "0"
+            ],
+            [
+              "7.5",
+              "7.3",
+              "0"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Start with all weights 0.5 and learning rate 0.3, no regularisation. Do one iteration of batch gradient descent. Does the cost fall?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Gradient Descent Algorithm* (p. 24); worked layout on *Fit a Model* (p. 28); *Cost function* (p. 22)."
+        },
+        {
+          "label": "Table",
+          "text": "z = 0.5 + 0.5·CGPA + 0.5·IQ.\n\n| z | h | y | e = h − y |\n|---|---|---|---|\n| 6.6 | 0.9986 | 1 | −0.0014 |\n| 6.5 | 0.9985 | 0 | 0.9985 |\n| 7.5 | 0.9994 | 1 | −0.0006 |\n| 8.5 | 0.9998 | 1 | −0.0002 |\n| 7.5 | 0.9994 | 0 | 0.9994 |\n| 7.9 | 0.9996 | 0 | 0.9996 |"
+        },
+        {
+          "label": "Read it",
+          "text": "All h are near 1. The three \"No\" rows have an error near 1, and the others near 0."
+        },
+        {
+          "label": "Gradients",
+          "text": "Σe/6 = **0.4992**. Σe·CGPA/6 = **3.0788**. Σe·IQ/6 = **3.7114**."
+        },
+        {
+          "label": "Update",
+          "text": "θ₀ = 0.5 − 0.3 × 0.4992 = **0.350**. CGPA: 0.5 − 0.3 × 3.0788 = **−0.424**. IQ: 0.5 − 0.3 × 3.7114 = **−0.613**."
+        },
+        {
+          "label": "Compare with the slide",
+          "text": "Rounded to one decimal: 0.4, −0.4, −0.6, as on p. 28."
+        },
+        {
+          "label": "Cost",
+          "text": "It falls from 3.651 to 3.429. It is still high, so more iterations are needed."
+        }
+      ],
+      "answer": "θ = (0.350, −0.424, −0.613), about (0.4, −0.4, −0.6) as on the slide."
+    },
+    {
+      "title": "Gradient step · Practice Set 4.2: cost before and after (9 marks)",
+      "phase": "pre",
+      "tags": [
+        "Sourabh sir",
+        "Log loss"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "x₁",
+            "x₂",
+            "y"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "1",
+              "0"
+            ],
+            [
+              "3",
+              "1",
+              "1"
+            ],
+            [
+              "4",
+              "0",
+              "1"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "θ = (−2, 0.5, 0.5), α = 0.5. (a) The starting cost. (b) One batch iteration. (c) The cost after it. (d) Predict for x₁ = 2.5, x₂ = 1."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Cost function* (p. 22); *Gradient Descent Algorithm* (p. 24)."
+        },
+        {
+          "label": "(a) Table",
+          "text": "| z | h | y | Cost | e |\n|---|---|---|---|---|\n| −1.5 | 0.1824 | 0 | 0.2014 | 0.1824 |\n| −0.5 | 0.3775 | 0 | 0.4741 | 0.3775 |\n| 0 | 0.5000 | 1 | 0.6931 | −0.5000 |\n| 0 | 0.5000 | 1 | 0.6931 | −0.5000 |"
+        },
+        {
+          "label": "(a) Cost",
+          "text": "2.0618/4 = **0.515**."
+        },
+        {
+          "label": "(b) Gradients",
+          "text": "−0.1100, −0.6406, −0.0306."
+        },
+        {
+          "label": "(b) Update",
+          "text": "θ = **(−1.945, 0.820, 0.515)**."
+        },
+        {
+          "label": "(c) New cost",
+          "text": "New h: 0.245, 0.553, 0.737, 0.792. Average cost **0.406**: lower, so the step worked."
+        },
+        {
+          "label": "(d) Predict",
+          "text": "z = −1.945 + 0.8203 × 2.5 + 0.5153 = 0.621. h = **0.65**, so **pass**."
+        }
+      ],
+      "answer": "θ = (−1.945, 0.820, 0.515); cost 0.515 → 0.406; pass with 65%."
+    },
+    {
+      "title": "Gradient step · Slides exercise (p. 52) as Practice Set 4.3: with regularisation (10 marks)",
+      "phase": "pre",
+      "tags": [
+        "Slides",
+        "Sourabh sir",
+        "Ridge penalty"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "CGPA",
+            "IQ",
+            "Job offered"
+          ],
+          "rows": [
+            [
+              "5.5",
+              "6.7",
+              "1"
+            ],
+            [
+              "5",
+              "7",
+              "0"
+            ],
+            [
+              "8",
+              "6",
+              "1"
+            ],
+            [
+              "9",
+              "7",
+              "1"
+            ],
+            [
+              "6",
+              "8",
+              "0"
+            ],
+            [
+              "7.5",
+              "7.3",
+              "0"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Start at θ = (−0.1, 0.2, −0.5). Use α = 0.1 and an L2 penalty (λ/2m)Σθⱼ² with λ = 1. (a) Write the update equations. (b) Do two iterations and track the loss. (c) Explain the CGPA weight, and predict for CGPA = 9, IQ = 5. (d) Slide p. 52 uses α = 0.8 and constant 10. What happens?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Gradient Descent Algorithm* (p. 24); *Inference & Interpretation*, odds ratio (p. 29). The L2 form is from Practice Set 4.3."
+        },
+        {
+          "label": "(a) Equations",
+          "text": "θ₀ := θ₀ − 0.1 g₀. For the others: θⱼ := θⱼ(1 − αλ/m) − 0.1 gⱼ = 0.9833θⱼ − 0.1 gⱼ, where gⱼ = (1/6)Σ(h − y)xⱼ."
+        },
+        {
+          "label": "(b) Iteration 1",
+          "text": "| z | h | y | e |\n|---|---|---|---|\n| −2.350 | 0.0871 | 1 | −0.9129 |\n| −2.600 | 0.0691 | 0 | 0.0691 |\n| −1.500 | 0.1824 | 1 | −0.8176 |\n| −1.800 | 0.1419 | 1 | −0.8581 |\n| −2.900 | 0.0522 | 0 | 0.0522 |\n| −2.250 | 0.0953 | 0 | 0.0953 |"
+        },
+        {
+          "label": "(b) New weights",
+          "text": "g = (−0.395, −2.985, −2.572). θ = **(−0.060, 0.495, −0.234)**."
+        },
+        {
+          "label": "(b) Iteration 2",
+          "text": "| z | h | y | e |\n|---|---|---|---|\n| 1.092 | 0.7488 | 1 | −0.2512 |\n| 0.774 | 0.6844 | 0 | 0.6844 |\n| 2.494 | 0.9237 | 1 | −0.0763 |\n| 2.755 | 0.9402 | 1 | −0.0598 |\n| 1.035 | 0.7379 | 0 | 0.7379 |\n| 1.942 | 0.8746 | 0 | 0.8746 |"
+        },
+        {
+          "label": "(b) New weights",
+          "text": "g = (0.318, 1.980, 2.420). θ = **(−0.092, 0.289, −0.473)**."
+        },
+        {
+          "label": "(b) Loss with penalty",
+          "text": "**1.078 → 0.858 → 0.780**. It falls each time, so α suits the data."
+        },
+        {
+          "label": "(c) CGPA",
+          "text": "e^{0.289} = **1.34**: one more point multiplies the odds of an offer by 1.34."
+        },
+        {
+          "label": "(c) Predict",
+          "text": "z = −0.092 + 0.289 × 9 − 0.4725 × 5 = 0.146. h = **0.54**: offered, but only just."
+        },
+        {
+          "label": "(d) Slide values",
+          "text": "The first step jumps to about (0.22, 2.32, 2.22), every h is almost 1, and the average loss goes from 1.05 to about **15.5**. The shrink factor 1 − 0.8 × 10/6 is negative, so weights change sign. Use a smaller α and scale the features."
+        }
+      ],
+      "answer": "θ after two steps: (−0.092, 0.289, −0.473); loss 1.078 → 0.858 → 0.780; candidate offered at 0.54."
+    },
+    {
+      "title": "Gradient step · Sourabh P5: churn, log-loss, one update and odds",
+      "phase": "pre",
+      "tags": [
+        "Sourabh sir",
+        "Logistic regression"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "SolarNest uses P(y = 1 | x) = σ(w₀ + w₁x₁ + w₂x₂), with x₁ = support tickets last month, x₂ = years as customer, y = 1 for churn. Current weights: w₀ = −1.5, w₁ = 1.5, w₂ = −1. Use natural logs."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Record",
+            "x₁",
+            "x₂",
+            "y"
+          ],
+          "rows": [
+            [
+              "1",
+              "3",
+              "0",
+              "1"
+            ],
+            [
+              "2",
+              "4",
+              "1",
+              "0"
+            ],
+            [
+              "3",
+              "4",
+              "2",
+              "1"
+            ],
+            [
+              "4",
+              "0",
+              "1",
+              "0"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) z, σ(z) and the class (threshold 0.5) for each record; how many are misclassified? (b) Average cross-entropy. (c) One batch gradient-descent update with α = 0.5. (d) By what factor do the odds multiply when x₁ rises by 1 (original weights)?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use (CS 5–6 slides): *Cost function*, sigmoid and cross-entropy (p. 22); *Gradient Descent* (p. 23); *Inference & Interpretation*, odds ratio (p. 29)."
+        },
+        {
+          "label": "(a) Table",
+          "text": "| # | z | p | ŷ | y | Loss | p − y |\n|---|---|---|---|---|---|---|\n| 1 | 3 | 0.9526 | 1 | 1 | 0.0486 | −0.0474 |\n| 2 | 3.5 | 0.9707 | 1 | 0 | 3.5298 | 0.9707 |\n| 3 | 2.5 | 0.9241 | 1 | 1 | 0.0789 | −0.0759 |\n| 4 | −2.5 | 0.0759 | 0 | 0 | 0.0789 | 0.0759 |\n\nOnly record 2 is wrong: **1 misclassified**."
+        },
+        {
+          "label": "(b) Log-loss",
+          "text": "J = (0.0486 + 3.5298 + 0.0789 + 0.0789)/4 = **0.934**."
+        },
+        {
+          "label": "(c) Gradients",
+          "text": "Average (p − y)xⱼ, with x₀ = 1: 0.2308 for w₀, 0.8593 for w₁, 0.2237 for w₂."
+        },
+        {
+          "label": "(c) Update",
+          "text": "w₀ = −1.5 − 0.5 × 0.2308 = **−1.6154**. w₁ = 1.5 − 0.5 × 0.8593 = **1.0704**. w₂ = −1 − 0.5 × 0.2237 = **−1.1119**."
+        },
+        {
+          "label": "(d) Odds",
+          "text": "Odds = e^{z}, so one more ticket multiplies them by e^{1.5} = **4.4817**."
+        },
+        {
+          "label": "Watch",
+          "text": "Use p − y, then subtract. Use ln, not log₁₀. The bias gradient uses x₀ = 1."
+        }
+      ],
+      "answer": "p = 0.9526, 0.9707, 0.9241, 0.0759 (1 wrong); J = 0.934; w = (−1.6154, 1.0704, −1.1119); odds × 4.4817."
+    },
+    {
+      "title": "Predict and interpret · Slides: job offer for (5, 6) (p. 29)",
+      "phase": "pre",
+      "tags": [
+        "Slides",
+        "Odds ratio"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The trained model is z = 0.4 + 0.3·CGPA − 0.45·IQ. (a) Predict for CGPA = 5, IQ = 6. (b) Explain the CGPA weight. (c) What CGPA does a candidate with IQ = 6 need?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Sigmoid Function* (p. 12); *Inference & Interpretation*, odds ratio (p. 29); *Sample Linear Boundary* (p. 14)."
+        },
+        {
+          "label": "(a) Score",
+          "text": "z = 0.4 + 1.5 − 2.7 = **−0.8**."
+        },
+        {
+          "label": "(a) Probability",
+          "text": "h = 1/(1 + e^{0.8}) = 1/3.2255 = **0.31**. Below 0.5, so **No**."
+        },
+        {
+          "label": "(b) Odds",
+          "text": "e^{0.3} = **1.35**. One more CGPA point multiplies the odds of an offer by 1.35, with IQ fixed."
+        },
+        {
+          "label": "(c) Boundary",
+          "text": "0.4 + 0.3·CGPA − 2.7 ≥ 0 gives CGPA ≥ 2.3/0.3 = **7.67**."
+        }
+      ],
+      "answer": "h = 0.31, not offered; odds × 1.35; CGPA of at least 7.67."
+    },
+    {
+      "title": "Predict and interpret · Slides: sentiment of a review (p. 26–27)",
+      "phase": "pre",
+      "tags": [
+        "Slides",
+        "Prediction"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Feature",
+            "Value",
+            "Weight"
+          ],
+          "rows": [
+            [
+              "Positive words",
+              "3",
+              "2.5"
+            ],
+            [
+              "Negative words",
+              "2",
+              "−5.0"
+            ],
+            [
+              "Contains \"no\"",
+              "1",
+              "−1.2"
+            ],
+            [
+              "Pronouns",
+              "3",
+              "0.5"
+            ],
+            [
+              "Contains \"!\"",
+              "0",
+              "2.0"
+            ],
+            [
+              "ln(word count)",
+              "4.19",
+              "0.7"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "The bias is 0.1. (a) Find P(positive) and P(negative). (b) Which feature changes the odds most per unit? (c) What if there were one more negative word?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Sigmoid Function* (p. 12); *Classifying sentiment using logistic regression* (p. 27)."
+        },
+        {
+          "label": "(a) Score",
+          "text": "7.5 − 10 − 1.2 + 1.5 + 0 + 2.933 + 0.1 = **0.833**."
+        },
+        {
+          "label": "(a) Probabilities",
+          "text": "P(+) = 1/(1 + e^{−0.833}) = **0.70**. P(−) = **0.30**. The review is positive."
+        },
+        {
+          "label": "(b) Strongest",
+          "text": "The weight −5.0 has the largest size. One more negative word multiplies the odds by e^{−5} = 0.0067."
+        },
+        {
+          "label": "(c) One more",
+          "text": "z = 0.833 − 5 = −4.167. P(+) = **0.015**: now negative."
+        }
+      ],
+      "answer": "P(+) = 0.70, positive; negative words matter most; one more gives 0.015."
+    },
+    {
+      "title": "Predict and interpret · Practice Set 4.1: renewals, boundary and odds (7 marks)",
+      "phase": "pre",
+      "tags": [
+        "Sourabh sir",
+        "Boundary"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Renewal model with x₁ = months active, x₂ = tickets resolved, θ = (−4, 1, 0.5). (a) z, h and class for (2, 3), (5, 1), (1, 6). (b) The decision boundary. (c) Odds ratios. (d) Show that P(y = 0) = g(−z)."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Sigmoid Function* (p. 12); *Sample Linear Boundary* (p. 14); *Inference & Interpretation*, odds ratio (p. 29)."
+        },
+        {
+          "label": "(a) Table",
+          "text": "| Customer | z | h | Class |\n|---|---|---|---|\n| (2, 3) | −0.5 | 0.378 | 0 |\n| (5, 1) | 1.5 | 0.818 | 1 |\n| (1, 6) | 0 | 0.5 | 1 (on the boundary) |"
+        },
+        {
+          "label": "(b) Boundary",
+          "text": "**x₁ + 0.5x₂ = 4**: a line through (4, 0) and (0, 8). At (0, 0) z = −4, so the far side renews."
+        },
+        {
+          "label": "(c) Odds",
+          "text": "e¹ = **2.72** for a month, e^{0.5} = **1.65** for a ticket."
+        },
+        {
+          "label": "(d) Proof",
+          "text": "1 − g(z) = e^{−z}/(1 + e^{−z}) = 1/(e^{z} + 1) = g(−z). Check: g(0.5) = 0.622 = 1 − 0.378 ✓."
+        }
+      ],
+      "answer": "Classes 0, 1, 1; boundary x₁ + 0.5x₂ = 4; odds × 2.72 and × 1.65."
+    },
+    {
+      "title": "Predict and interpret · Practice Set 4.13: a circular boundary (6 marks)",
+      "phase": "pre",
+      "tags": [
+        "Sourabh sir",
+        "Non-linear boundary"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A machine is faulty (y = 1) according to z = −4 + x₁² + x₂². (a) The boundary and the faulty region. (b) Classify (1, 1), (2, 2), (0, 2). (c) The weight of x₂² becomes 4. Describe the new boundary and classify (1, 1). (d) Is the model still linear, and the cost still convex?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Sample Non-Linear Boundary* (p. 15)."
+        },
+        {
+          "label": "(a) Shape",
+          "text": "x₁² + x₂² = 4: a **circle of radius 2**. Faulty is **outside**."
+        },
+        {
+          "label": "(b) Classes",
+          "text": "(1, 1): z = −2 → 0. (2, 2): z = 4 → 1. (0, 2): z = 0, on the boundary → 1."
+        },
+        {
+          "label": "(c) New shape",
+          "text": "x₁² + 4x₂² = 4: an **ellipse**, 2 wide along x₁ and 1 along x₂ from the centre. (1, 1): z = 1 → **faulty** now."
+        },
+        {
+          "label": "(d) Linear?",
+          "text": "Yes, it is linear in θ, because the curve comes from the features. So the cross-entropy is still convex."
+        }
+      ],
+      "answer": "Circle of radius 2, faulty outside; classes 0, 1, 1; then an ellipse; still linear in θ."
+    },
+    {
+      "title": "Predict and interpret · Mid-sem makeup Jan 2026 Q5: does a large weight guarantee selection? (2 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "Log-odds"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A logistic model uses Age, CGPA, IQ and Height. A student says that a large positive weight for CGPA guarantees that candidates with a high CGPA are always selected. Is this correct? Use the log-odds. [2]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: log-odds (p. 13, 58)."
+        },
+        {
+          "label": "Answer",
+          "text": "**No.**"
+        },
+        {
+          "label": "Log-odds",
+          "text": "ln(p/(1 − p)) = θ₀ + θ₁·Age + θ₂·CGPA + θ₃·IQ + θ₄·Height. A large θ₂ raises the log-odds, but it is only one term."
+        },
+        {
+          "label": "What else matters",
+          "text": "The bias θ₀, the other weights and the other feature values. Together they can keep z below 0, so h < 0.5."
+        },
+        {
+          "label": "Tiny example",
+          "text": "z = −20 + 2 × 9 = −2 gives h = 0.12: rejected, even with θ₂ = 2 and CGPA 9."
+        }
+      ],
+      "answer": "No. The whole sum z decides, not one weight."
+    },
+    {
+      "title": "Loss and cost · Practice Set 4.4: two models, log-loss against accuracy (6 marks)",
+      "phase": "pre",
+      "tags": [
+        "Sourabh sir",
+        "Log loss"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "y",
+            "Model P",
+            "Model Q"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.90",
+              "0.95"
+            ],
+            [
+              "0",
+              "0.20",
+              "0.05"
+            ],
+            [
+              "1",
+              "0.70",
+              "0.90"
+            ],
+            [
+              "0",
+              "0.40",
+              "0.90"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) The log-loss of each model. (b) Accuracy at 0.5. (c) The mean squared error of each. Why is it still a poor cost for training?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Cost function* (p. 22); *Logistic Regression*, convex and non-convex cost (p. 19)."
+        },
+        {
+          "label": "(a) Model P",
+          "text": "0.105 + 0.223 + 0.357 + 0.511 = 1.196. Divide by 4: **0.299**."
+        },
+        {
+          "label": "(a) Model Q",
+          "text": "0.051 + 0.051 + 0.105 + 2.303 = 2.510. Divide by 4: **0.628**."
+        },
+        {
+          "label": "(b) Accuracy",
+          "text": "P: 4/4 = **100%**. Q: 3/4 = **75%**."
+        },
+        {
+          "label": "(b) Why Q loses so much",
+          "text": "It gave 0.90 to a record whose class is 0. One confident mistake costs 2.303."
+        },
+        {
+          "label": "(c) MSE",
+          "text": "P: 0.30/4 = **0.075**. Q: 0.825/4 = **0.206**."
+        },
+        {
+          "label": "(c) Why not train with it",
+          "text": "With a sigmoid it is not convex, and it punishes a confident mistake by at most 1."
+        }
+      ],
+      "answer": "Log-loss 0.299 and 0.628; accuracy 100% and 75%; MSE 0.075 and 0.206."
+    },
+    {
+      "title": "Loss and cost · Mid-sem (EC-2) Q4(a): why not MSE? (2 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "Theory"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Why can we not use mean squared error as the cost function of logistic regression? [2]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Logistic Regression*, convex and non-convex cost (p. 19); *Cost function* (p. 22)."
+        },
+        {
+          "label": "Reason 1",
+          "text": "With h = 1/(1 + e^{−θᵀx}) inside, the squared error is **not convex** in θ. Gradient descent may stop at a local minimum or a flat part. Cross-entropy is convex."
+        },
+        {
+          "label": "Reason 2",
+          "text": "Its gradient has an extra factor h(1 − h). For y = 1 and h = 0.01 that factor is 0.0099, so the model **hardly learns from its worst mistakes**. Cross-entropy gives h − y = −0.99."
+        },
+        {
+          "label": "Reason 3",
+          "text": "Squared error matches normally distributed errors. Yes/no data is Bernoulli, and cross-entropy is its negative log-likelihood."
+        }
+      ],
+      "answer": "Non-convex cost, vanishing gradient, and the wrong noise assumption."
+    },
+    {
+      "title": "Loss and cost · Mid-sem 2023 Q3: a cost of zero (6 + 2 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "True or false"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Gradient descent for logistic regression gives θ₀, θ₁ with J(θ₀, θ₁) = 0. Must each statement be true? (a) The model is perfect on new data. (b) h(x) = y for every training example. (c) θ₀ and θ₁ must both be 0. (d) J cannot be 0. Then: why does feature scaling matter here? [2]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Cost function* (p. 22); *Gradient Descent Algorithm* (p. 24)."
+        },
+        {
+          "label": "(a)",
+          "text": "**False.** J is measured on the training data. A cost of 0 there suggests overfitting, and says nothing sure about new data."
+        },
+        {
+          "label": "(b)",
+          "text": "**True.** Every term of J is 0 or more, so the total is 0 only if each record has cost 0, that is h = y."
+        },
+        {
+          "label": "(c)",
+          "text": "**False.** With θ = 0, h = 0.5 for every record and J = ln 2 = 0.693, not 0."
+        },
+        {
+          "label": "(d)",
+          "text": "**False** here: the question says such θ were found. With a sigmoid this is a limit, reached as the weights grow on separable data."
+        },
+        {
+          "label": "Scaling",
+          "text": "With similar scales the cost surface is rounder, so gradient descent takes a more direct path and needs fewer steps."
+        }
+      ],
+      "answer": "(a) False, (b) True, (c) False, (d) False. Scaling makes gradient descent converge faster."
+    },
+    {
+      "title": "Loss and cost · Practice Set 4.5: derive the gradient (7 marks)",
+      "phase": "pre",
+      "tags": [
+        "Sourabh sir",
+        "Derivation"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) Show g′(z) = g(1 − g). (b) For one record, derive ∂c/∂θⱼ = (h − y)xⱼ. (c) Write the batch update. Why does it look like linear regression? (d) Why is there no closed form?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: Result on *Gradient Descent* (p. 23–24). The derivation is in Practice Set 4.5."
+        },
+        {
+          "label": "(a)",
+          "text": "g′ = e^{−z}/(1 + e^{−z})² = [1/(1 + e^{−z})] × [e^{−z}/(1 + e^{−z})] = **g(1 − g)**."
+        },
+        {
+          "label": "(b) Cost",
+          "text": "∂c/∂h = −y/h + (1 − y)/(1 − h) = (h − y)/(h(1 − h))."
+        },
+        {
+          "label": "(b) Chain",
+          "text": "× h(1 − h) × xⱼ. The factor h(1 − h) cancels: **(h − y)xⱼ**."
+        },
+        {
+          "label": "(c)",
+          "text": "θⱼ := θⱼ − (α/m) Σ(h − y)xⱼ. Same form, because the two derivatives cancel. Only h differs."
+        },
+        {
+          "label": "(d)",
+          "text": "Σ(g(θᵀx) − y)x = 0 has θ inside the sigmoid, so it cannot be solved by algebra. We iterate."
+        }
+      ],
+      "answer": "(h − y)xⱼ, because the derivative of the cost cancels that of the sigmoid."
+    },
+    {
+      "title": "Multi-class and theory · Mid-sem (EC-2) Q4(c): four classes, one-vs-one (5 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "One-vs-one"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Can logistic regression handle more than two classes? For 4 classes with one-vs-one, how many binary classifiers are needed, and how is a new record classified? [5]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Prediction – Multi class Classification* (p. 56–57)."
+        },
+        {
+          "label": "Yes",
+          "text": "With one-vs-all, one-vs-one or softmax."
+        },
+        {
+          "label": "Count",
+          "text": "N(N − 1)/2 = 4 × 3/2 = **6**: AB, AC, AD, BC, BD, CD."
+        },
+        {
+          "label": "Train",
+          "text": "Each classifier uses only the records of its two classes."
+        },
+        {
+          "label": "Predict",
+          "text": "Give the record to all 6. Each votes for one of its two classes. **Most votes wins.** A class can get at most 3 votes."
+        },
+        {
+          "label": "Example",
+          "text": "Votes A 3, B 1, C 2, D 0 → **A**."
+        },
+        {
+          "label": "Ties",
+          "text": "Break them with the sum of the probabilities."
+        }
+      ],
+      "answer": "6 classifiers; majority vote."
+    },
+    {
+      "title": "Multi-class and theory · Mid-sem (EC-2) Q4(b): can it separate this data? (3 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "XOR"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "F1",
+            "F2",
+            "Class"
+          ],
+          "rows": [
+            [
+              "−1",
+              "−1",
+              "Positive"
+            ],
+            [
+              "1",
+              "−1",
+              "Negative"
+            ],
+            [
+              "−1",
+              "1",
+              "Negative"
+            ],
+            [
+              "1",
+              "1",
+              "Positive"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Can logistic regression classify this data perfectly? Justify. [3]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Sample Linear Boundary* (p. 14); *Sample Non-Linear Boundary* (p. 15)."
+        },
+        {
+          "label": "Answer",
+          "text": "**No.** The boundary w₀ + w₁F1 + w₂F2 = 0 is a straight line."
+        },
+        {
+          "label": "Positives",
+          "text": "w₀ − w₁ − w₂ > 0 and w₀ + w₁ + w₂ > 0. Add: 2w₀ > 0."
+        },
+        {
+          "label": "Negatives",
+          "text": "w₀ + w₁ − w₂ < 0 and w₀ − w₁ + w₂ < 0. Add: 2w₀ < 0."
+        },
+        {
+          "label": "Contradiction",
+          "text": "Both cannot hold, so the data is not linearly separable."
+        },
+        {
+          "label": "Remedy",
+          "text": "Add the feature F1·F2. It is +1 for the positives and −1 for the negatives."
+        }
+      ],
+      "answer": "No: XOR is not linearly separable. Adding F1·F2 fixes it."
+    },
+    {
+      "title": "Multi-class and theory · Mid-sem 2024 Q4: sigmoid for w = 1, 10, 100 (4 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "Overfitting"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Sketch σ(wx) = 1/(1 + e^{−wx}) for w = 1, 10, 100. Use it to explain how the weights can make logistic regression overfit. [4]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Sigmoid Function* (p. 12); *Ways to Control Overfitting* (p. 31)."
+        },
+        {
+          "label": "Sketch",
+          "text": "All three curves pass through (0, 0.5). w = 1 is a gentle S. w = 10 is steep. w = 100 is almost a step at x = 0."
+        },
+        {
+          "label": "Numbers to add",
+          "text": "| x = 0.1 | w = 1 | w = 10 | w = 100 |\n|---|---|---|---|\n| σ | 0.525 | 0.731 | 0.99995 |"
+        },
+        {
+          "label": "Explain",
+          "text": "With a large weight, a tiny change in x moves the probability from near 0 to near 1. The model is over-confident and follows noise near the boundary. That is **overfitting**."
+        },
+        {
+          "label": "Cure",
+          "text": "An L1 or L2 penalty keeps the weights small."
+        }
+      ],
+      "answer": "Larger w gives a steeper curve, over-confidence and overfitting."
+    },
+    {
+      "title": "Multi-class and theory · Mid-sem makeup 2024 Q5: huge weights (4 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "Overfitting"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A logistic model with 1,000 records and 15 features has training accuracy 0.94 and validation accuracy 0.70. Log-loss is 0.15 and 0.55. Some weights are very large (85, −72) and change a lot when the data changes slightly. (a) What is the issue? (b) Why does it arise? (c) Two remedies, with the idea behind each."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Ways to Control Overfitting* (p. 31); *Sigmoid Function* (p. 12)."
+        },
+        {
+          "label": "(a) Issue",
+          "text": "**Overfitting** (high variance). Training is much better than validation in both accuracy and log-loss, and the weights are unstable."
+        },
+        {
+          "label": "(b) Why",
+          "text": "If the classes are almost separable, larger weights always push h closer to 0 or 1 and lower the training log-loss. Nothing stops them, so they grow and fit noise."
+        },
+        {
+          "label": "(c) Ridge (L2)",
+          "text": "Add λΣθⱼ². Large weights now cost more than they save, so they shrink."
+        },
+        {
+          "label": "(c) Lasso (L1)",
+          "text": "Add λΣ∣θⱼ∣. Some weights become exactly 0, which removes weak features."
+        },
+        {
+          "label": "(c) Others",
+          "text": "Early stopping: stop when the validation loss starts to rise. More data also helps."
+        }
+      ],
+      "answer": "Overfitting, from weights that grow without a limit; use L2 or L1, or stop early."
+    },
+    {
+      "title": "Multi-class and theory · Mid-sem 2023 Q3: penalty, threshold and log-odds (6 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "Threshold"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(a) You want to shrink large coefficients but not set them to 0. Which regularisation? [1] (b) Do precision and recall change with the decision threshold? Show one calculation. [2] (c) How do the coefficients relate to the log-odds? Justify. [3]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: log-odds (p. 13, 58); *Evaluation of Classification Model* (p. 36)."
+        },
+        {
+          "label": "(a)",
+          "text": "**Ridge (L2).**"
+        },
+        {
+          "label": "(b) Example",
+          "text": "Scores 0.9, 0.6, 0.4 for three positives and 0.7, 0.2 for two negatives."
+        },
+        {
+          "label": "(b) Threshold 0.5",
+          "text": "TP 2, FP 1, FN 1: recall 2/3 = **0.67**, precision 2/3 = 0.67."
+        },
+        {
+          "label": "(b) Threshold 0.3",
+          "text": "TP 3, FP 1, FN 0: recall 3/3 = **1**, precision 3/4 = 0.75. So **yes**, they change."
+        },
+        {
+          "label": "(c) Meaning",
+          "text": "One more unit of xⱼ changes the log-odds by θⱼ, with the others fixed."
+        },
+        {
+          "label": "(c) Proof",
+          "text": "p = 1/(1 + e^{−θᵀx}), so p/(1 − p) = e^{θᵀx}, and ln(p/(1 − p)) = **θᵀx**."
+        }
+      ],
+      "answer": "Ridge; yes, recall goes from 0.67 to 1; the log-odds equal θᵀx."
+    },
+    {
+      "title": "Multi-class and theory · Mid-sem makeup Jan 2026 Q6: noise and outliers (6 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "Comparison"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "House prices: L1 is linear regression, L2 is logistic regression (High or Low) and T is a decision tree. Dataset A adds two random, irrelevant features. Dataset B adds a few extreme houses, correctly labelled. How strongly is each model affected, and why? [6]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Logistic Regression vs Least Squares Regression* (p. 10–11)."
+        },
+        {
+          "label": "A · Linear",
+          "text": "**Affected.** It gives the noise features small non-zero weights, which adds variance."
+        },
+        {
+          "label": "A · Logistic",
+          "text": "**Affected.** The same reason: noise distorts the boundary."
+        },
+        {
+          "label": "A · Tree",
+          "text": "**Strongly affected.** It can split on noise and memorise the training data."
+        },
+        {
+          "label": "B · Linear",
+          "text": "**Strongly affected.** Squared error pulls the line towards extreme points."
+        },
+        {
+          "label": "B · Logistic",
+          "text": "**Less affected.** The sigmoid saturates, so a correct far point has almost no effect. It is not immune."
+        },
+        {
+          "label": "B · Tree",
+          "text": "**Moderately affected.** It may make a special branch for the extreme houses, but the rest of the tree changes little."
+        }
+      ],
+      "answer": "Noise hurts the tree most; outliers hurt linear regression most."
+    }
+  ],
+  "labs": [],
+  "flashcards": [
+    {
+      "tag": "Prereq",
+      "front": "ln 1, and what happens to ln p as p goes to 0?",
+      "back": "ln 1 = 0. ln p goes to −∞, so −ln p becomes very large."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Odds and log-odds of p?",
+      "back": "Odds = p/(1 − p). Log-odds (logit) = ln of that."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Gradient-descent update?",
+      "back": "New weight = old weight − α × gradient. Update all weights together."
+    },
+    {
+      "tag": "Definition",
+      "front": "Logistic regression?",
+      "back": "A model for binary classification. It predicts the probability that an input belongs to one of two classes, using the logistic function (p. 7)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Is logistic regression a regression method?",
+      "back": "It is used for classification. The name comes from fitting a linear model to the log-odds."
+    },
+    {
+      "tag": "Exam",
+      "front": "How has logistic regression been asked?",
+      "back": "End-sem: one 3-mark comparison (Mar 2026 Q7). Mid-sems: a 10-mark gradient step with loss (Dec 2025), and short theory questions."
+    },
+    {
+      "tag": "Handout",
+      "front": "Topics of CS 4–5?",
+      "back": "Discriminant functions, probabilistic classifiers, logistic regression, its cost function and gradient descent, and multi-class strategies."
+    },
+    {
+      "tag": "Formula",
+      "front": "Gradient of the logistic cost?",
+      "back": "(1/m) Σ (h − y)xⱼ. The same form as linear regression, but h is the sigmoid (p. 23–24)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Generative vs discriminative classifier?",
+      "back": "Generative: learns the joint probability P(X, Y), e.g. Naive Bayes. Discriminative: learns the boundary, or P(Y given X), directly, e.g. logistic regression (p. 4)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Discriminant function?",
+      "back": "A function that takes an input vector x and assigns it directly to one of K classes (p. 9)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Two reasons not to use linear regression for classification?",
+      "back": "Its output can go below 0 or above 1, so it is not a probability. And one far-away point can move the 0.5 crossing and change other predictions (p. 10–13)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Sigmoid function?",
+      "back": "g(z) = 1/(1 + e^{−z}). It turns any number into a value between 0 and 1 (p. 12)."
+    },
+    {
+      "tag": "Fact",
+      "front": "Three values of the sigmoid to remember?",
+      "back": "g(0) = 0.5. Large positive z: near 1. Large negative z: near 0."
+    },
+    {
+      "tag": "Definition",
+      "front": "Decision boundary of logistic regression?",
+      "back": "The points where θᵀx = 0, so h = 0.5. It is a line when the features are used as they are (p. 14)."
+    },
+    {
+      "tag": "Method",
+      "front": "How can logistic regression give a curved boundary?",
+      "back": "Add features such as x₁² and x₂². The boundary is then curved in x, but the model is still linear in θ (p. 15)."
+    },
+    {
+      "tag": "Exam",
+      "front": "What does a weight θⱼ mean in logistic regression?",
+      "back": "One more unit of xⱼ adds θⱼ to the log-odds, so it multiplies the odds by e^{θⱼ}, with the other features fixed (p. 29)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Does a large positive weight guarantee class 1?",
+      "back": "No. The class depends on the whole sum z, including θ₀ and the other features."
+    },
+    {
+      "tag": "Formula",
+      "front": "Cross-entropy cost of one record?",
+      "back": "−ln h if y = 1, and −ln(1 − h) if y = 0 (p. 20–21)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Why not squared error for logistic regression?",
+      "back": "With the sigmoid inside, squared error is non-convex, so gradient descent can stop in a poor place. Its gradient also almost vanishes when the model is confidently wrong. Cross-entropy is convex (p. 19; Handbook p. 33–34)."
+    },
+    {
+      "tag": "Fact",
+      "front": "When is the cost 0, and when is it huge?",
+      "back": "Near 0 when the right class gets probability near 1. Huge when the wrong class does."
+    },
+    {
+      "tag": "Method",
+      "front": "One batch gradient step for logistic regression?",
+      "back": "Table: z, h, error h − y, error × each feature. Sum, divide by m, multiply by α, subtract from each old weight."
+    },
+    {
+      "tag": "Exam",
+      "front": "What differs from the linear regression update?",
+      "back": "Only h. Linear: h = θᵀx. Logistic: h = 1/(1 + e^{−θᵀx}) (p. 24)."
+    },
+    {
+      "tag": "Derivation",
+      "front": "Derivative of the sigmoid?",
+      "back": "g′(z) = g(z)(1 − g(z))."
+    },
+    {
+      "tag": "Derivation",
+      "front": "Why does the logistic gradient simplify to (h − y)xⱼ?",
+      "back": "The cost's derivative is (h − y)/(h(1 − h)). The sigmoid's derivative h(1 − h) cancels the bottom."
+    },
+    {
+      "tag": "Method",
+      "front": "Predict with a trained model?",
+      "back": "z = θ₀ + Σθⱼxⱼ → h = 1/(1 + e^{−z}) → class 1 if h ≥ 0.5 → one sentence in words."
+    },
+    {
+      "tag": "Exam",
+      "front": "When should the threshold not be 0.5?",
+      "back": "When the two errors cost differently. If a miss is costly, lower it. Costs give: cost of FP/(cost of FP + cost of FN)."
+    },
+    {
+      "tag": "Exam",
+      "front": "How do large weights make logistic regression overfit?",
+      "back": "They make the sigmoid steep, almost a step. Tiny changes in x flip the prediction between 0 and 1, so the model is over-confident and follows noise."
+    },
+    {
+      "tag": "Fact",
+      "front": "Scikit-learn's C in logistic regression?",
+      "back": "The inverse of the regularisation strength. A higher C means less regularisation (p. 31)."
+    },
+    {
+      "tag": "Exam",
+      "front": "What happens to the weights if the classes are perfectly separable?",
+      "back": "Without regularisation they keep growing, because larger weights always lower the cost. A penalty keeps them finite (Handbook p. 36)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Number of classifiers: one-vs-all and one-vs-one, N classes?",
+      "back": "One-vs-all: N. One-vs-one: N(N − 1)/2 (p. 56–57)."
+    },
+    {
+      "tag": "Method",
+      "front": "How does each strategy choose the class?",
+      "back": "One-vs-all: the classifier with the largest h. One-vs-one: each classifier votes, and the most votes win."
+    },
+    {
+      "tag": "Exam",
+      "front": "Can logistic regression separate XOR?",
+      "back": "No. Its boundary is a straight line, and no line separates the two diagonals. Adding the feature x₁x₂ makes it possible."
+    },
+    {
+      "tag": "Exam",
+      "front": "Outliers: linear regression, logistic regression, tree?",
+      "back": "Linear: strongly affected, squared error is pulled. Logistic: less affected, the sigmoid saturates. Tree: can make extra splits for them."
+    },
+    {
+      "tag": "Exam",
+      "front": "Irrelevant noise features: which of the three suffers most?",
+      "back": "The decision tree. It can split on noise and memorise it. Linear and logistic models also give noise some weight."
+    },
+    {
+      "tag": "Exam",
+      "front": "Order of work for a logistic numerical?",
+      "back": "Write z and h → table → errors h − y → sums → divide by m → update → loss if asked → one sentence."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "numeric",
+      "q": "−ln 0.5?",
+      "answer": 0.693147,
+      "tolerance": 0.001,
+      "explain": "ln 2 = 0.6931.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "p = 0.75. Odds?",
+      "answer": 3,
+      "tolerance": 0.001,
+      "explain": "0.75/0.25 = 3.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "Weight 0.5, gradient 3.08, α = 0.3. New weight?",
+      "answer": -0.424,
+      "tolerance": 0.002,
+      "explain": "0.5 − 0.924 = −0.424.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "mcq",
+      "q": "What does logistic regression output directly?",
+      "options": [
+        "A class label",
+        "A probability between 0 and 1",
+        "Any real number",
+        "A distance"
+      ],
+      "answer": 1,
+      "explain": "The threshold then turns the probability into a label (p. 18).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "The largest logistic question in the past papers asked for",
+      "options": [
+        "a proof of convexity",
+        "one batch gradient step, the loss and a prediction",
+        "softmax by hand",
+        "an ROC curve"
+      ],
+      "answer": 1,
+      "explain": "Dec 2025 mid-sem Q1, 10 marks.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Which slide file holds logistic regression?",
+      "options": [
+        "ML_CS 34_916 Aug 2026.pdf",
+        "ML_CS 5 6.pdf",
+        "ML_CS2_2nd Aug 2026.pdf",
+        "Lecture 9.pdf"
+      ],
+      "answer": 1,
+      "explain": "Pages 4–31 and 52–58.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "The gradient for θ₀ uses which feature value?",
+      "options": [
+        "0",
+        "1",
+        "x₁",
+        "y"
+      ],
+      "answer": 1,
+      "explain": "x₀ = 1 for every record (p. 16).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Naive Bayes is",
+      "options": [
+        "a discriminant function",
+        "probabilistic generative",
+        "probabilistic discriminative",
+        "not a classifier"
+      ],
+      "answer": 1,
+      "explain": "It models P(x given class) and P(class).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Why can logistic regression not give 1.3?",
+      "options": [
+        "The weights are small",
+        "The sigmoid always lies between 0 and 1",
+        "The data is scaled",
+        "It can"
+      ],
+      "answer": 1,
+      "explain": "p. 12–13.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "g(2)?",
+      "answer": 0.880797,
+      "tolerance": 0.001,
+      "explain": "1/(1 + 0.1353) = 0.8808.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "g(0)?",
+      "answer": 0.5,
+      "tolerance": 0.001,
+      "explain": "1/(1 + 1) = 0.5.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "θ = (−3, 1, 1). The point (1, 1) is predicted",
+      "options": [
+        "1",
+        "0",
+        "on the boundary",
+        "cannot say"
+      ],
+      "answer": 1,
+      "explain": "z = −3 + 1 + 1 = −1 < 0.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "z = −1 + x₁² + x₂². Radius of the boundary circle?",
+      "answer": 1,
+      "tolerance": 0.001,
+      "explain": "x₁² + x₂² = 1 (p. 15).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "θ for CGPA = 0.3. The odds multiply by?",
+      "answer": 1.349859,
+      "tolerance": 0.002,
+      "explain": "e^{0.3} = 1.35 (p. 29).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "A weight of −0.45 means that one more unit",
+      "options": [
+        "lowers the probability by 0.45",
+        "multiplies the odds by 0.64",
+        "makes class 0 certain",
+        "has no effect"
+      ],
+      "answer": 1,
+      "explain": "e^{−0.45} = 0.638.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "y = 1 and h = 0.9. Cost?",
+      "answer": 0.105361,
+      "tolerance": 0.001,
+      "explain": "−ln 0.9 = 0.105.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "y = 0 and h = 0.9. Cost?",
+      "answer": 2.302585,
+      "tolerance": 0.002,
+      "explain": "−ln(1 − 0.9) = −ln 0.1 = 2.303.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "θ₁ = 0.5, Σ(h − y)x₁ = −2.5625, m = 4, α = 0.5. New θ₁?",
+      "answer": 0.820312,
+      "tolerance": 0.001,
+      "explain": "0.5 + 0.5 × 0.6406 = 0.8203.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "y = 1 and h = 0.5. Error h − y?",
+      "answer": -0.5,
+      "tolerance": 0.001,
+      "explain": "0.5 − 1 = −0.5.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "g(z) = 0.8. g′(z)?",
+      "answer": 0.16,
+      "tolerance": 0.001,
+      "explain": "0.8 × 0.2 = 0.16.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "z = 0.4 + 0.3(5) − 0.45(6). z?",
+      "answer": -0.8,
+      "tolerance": 0.001,
+      "explain": "0.4 + 1.5 − 2.7 = −0.8 (p. 29).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "That gives h = ?",
+      "answer": 0.310026,
+      "tolerance": 0.002,
+      "explain": "1/(1 + e^{0.8}) = 0.31, so \"No\".",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "In scikit-learn, raising C makes the model",
+      "options": [
+        "more regularised",
+        "less regularised",
+        "linear",
+        "slower only"
+      ],
+      "answer": 1,
+      "explain": "C is the inverse of the strength (p. 31).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "You want small weights, but none exactly 0. Use",
+      "options": [
+        "Lasso (L1)",
+        "Ridge (L2)",
+        "no penalty",
+        "a higher threshold"
+      ],
+      "answer": 1,
+      "explain": "Mid-sem 2023 Q3(a).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "4 classes, one-vs-one. How many classifiers?",
+      "answer": 6,
+      "tolerance": 0.001,
+      "explain": "4 × 3/2 = 6.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "6 classes, one-vs-one?",
+      "answer": 15,
+      "tolerance": 0.001,
+      "explain": "6 × 5/2 = 15.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "One-vs-all outputs 0.30, 0.72, 0.55. Predict class",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "none, they do not add to 1"
+      ],
+      "answer": 1,
+      "explain": "Take the largest (p. 56).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Which one extra feature makes XOR separable?",
+      "options": [
+        "x₁ + x₂",
+        "x₁ · x₂",
+        "2x₁",
+        "x₁ − x₂"
+      ],
+      "answer": 1,
+      "explain": "It is +1 for one class and −1 for the other.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Small change in x, sudden flip of the class. Most typical of",
+      "options": [
+        "linear regression",
+        "logistic regression",
+        "a decision tree",
+        "all equally"
+      ],
+      "answer": 2,
+      "explain": "It crosses a split threshold (Mar 2026 Q7).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "After one step the cost rises sharply. Most likely",
+      "options": [
+        "α is too large",
+        "α is too small",
+        "m is wrong",
+        "the data is perfect"
+      ],
+      "answer": 0,
+      "explain": "The step overshoots. Scale the features or lower α.",
+      "set": "Concepts"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Model",
+      "formula": "h(x) = 1/(1 + e^{−z}), with z = θ₀ + θ₁x₁ + … + θₙxₙ",
+      "note": "Slide: Logistic Regression (CS 5–6, p. 7, 12)"
+    },
+    {
+      "name": "Decision rule",
+      "formula": "Predict 1 if h(x) ≥ 0.5, which is the same as z ≥ 0",
+      "note": "Slide: Logistic regression (Classification) - Summary (CS 5–6, p. 8, 58)"
+    },
+    {
+      "name": "Decision boundary",
+      "formula": "z = 0, where h(x) = 0.5",
+      "note": "Slide: Logistic Regression – Sample Linear Boundary (CS 5–6, p. 14)"
+    },
+    {
+      "name": "Log-odds (logit)",
+      "formula": "ln(p/(1 − p)) = z",
+      "note": "Slide: Logistic Regression vs Least Squares Regression (CS 5–6, p. 13, 58)"
+    },
+    {
+      "name": "Odds ratio",
+      "formula": "e^{θⱼ} = factor on the odds for one more unit of xⱼ",
+      "note": "Slide: Logistic Regression – Inference & Interpretation (CS 5–6, p. 29)"
+    },
+    {
+      "name": "Cost of one record",
+      "formula": "−ln h if y = 1; −ln(1 − h) if y = 0",
+      "note": "Slide: Logistic regression cost function (cross entropy) (CS 5–6, p. 20–21)"
+    },
+    {
+      "name": "Cost of the data set",
+      "formula": "J = −(1/m) Σ [y ln h + (1 − y) ln(1 − h)]",
+      "note": "Slide: Cost function (CS 5–6, p. 22)"
+    },
+    {
+      "name": "Gradient",
+      "formula": "(1/m) Σ (h − y)xⱼ, with x₀ = 1",
+      "note": "Slide: Gradient Descent (CS 5–6, p. 23)"
+    },
+    {
+      "name": "Update",
+      "formula": "θⱼ := θⱼ − α (1/m) Σ (h − y)xⱼ",
+      "note": "Slide: Gradient Descent Algorithm (CS 5–6, p. 24)"
+    },
+    {
+      "name": "Regularised loss",
+      "formula": "Σ loss + α Σ ∣θⱼ∣",
+      "note": "Slide: Ways to Control Overfitting (CS 5–6, p. 31)"
+    },
+    {
+      "name": "One-vs-all",
+      "formula": "N classifiers; choose the largest h",
+      "note": "Slide: Prediction – Multi class Classification (CS 5–6, p. 56)"
+    },
+    {
+      "name": "One-vs-one",
+      "formula": "N(N − 1)/2 classifiers",
+      "note": "Slide: Prediction – Multi class Classification (CS 5–6, p. 57)"
+    }
+  ],
+  "families": [
+    {
+      "id": "gd",
+      "label": "Gradient step",
+      "icon": "↘",
+      "title": "One gradient-descent step",
+      "lead": "The long numerical.",
+      "problems": [
+        "Gradient step ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"One iteration\", \"update the weights\", \"learning rate\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "z and h for each row (p. 12).",
+            "e = h − y, then e × each feature.",
+            "Sum, divide by m, multiply by α, subtract (p. 24).",
+            "Loss: −ln h or −ln(1 − h), then average (p. 22)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pred",
+      "label": "Predict, explain",
+      "icon": "σ",
+      "title": "Predict and interpret",
+      "lead": "The weights are given.",
+      "problems": [
+        "Predict and interpret ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Predict\", \"decision boundary\", \"interpret the coefficient\", \"odds\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "z = θ₀ + Σθⱼxⱼ.",
+            "h = 1/(1 + e^{−z}), then compare with 0.5.",
+            "Boundary: set z = 0.",
+            "Weight: the odds multiply by e^{θ} (p. 29)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loss",
+      "label": "Loss and cost",
+      "icon": "J",
+      "title": "Cross-entropy",
+      "lead": "Numbers, or a \"why\" question.",
+      "problems": [
+        "Loss and cost ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Log loss\", \"cross-entropy\", \"why not MSE\", \"derive the gradient\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "y = 1: −ln h. y = 0: −ln(1 − h).",
+            "Average over the records.",
+            "Theory: convex, strong gradient, Bernoulli data."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "th",
+      "label": "Multi-class, theory",
+      "icon": "☰",
+      "title": "Multi-class and short theory",
+      "lead": "Counting classifiers, overfitting and comparisons.",
+      "problems": [
+        "Multi-class and theory ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Four classes\", \"one-vs-one\", \"large weights\", \"linear or logistic or tree\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "One-vs-all: N. One-vs-one: N(N − 1)/2 (p. 56–57).",
+            "Large weights: steep sigmoid → overfitting → penalty.",
+            "Comparison: one reason for each model, linked to the data."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "End-sem question: [Mar 2026 regular Q7](#/sem1/aiml-zg565/p-es-reg-2026/worked/7) (3 marks)."
+        }
+      ]
+    }
+  ]
+}

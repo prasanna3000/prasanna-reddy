@@ -1,0 +1,982 @@
+{
+ "id": "ch12",
+ "title": "Moving Averages & Forecasting",
+ "subtitle": "Contact session 12 · watermarked slides CS-12 · simple, weighted and centred moving averages, forecast error",
+ "lesson": [
+  {
+   "title": "Study order",
+   "lead": "Asked in 5 of 9 end-sem papers, including all 3 past make-ups.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Order",
+      "Topic",
+      "Slides (CS-12)",
+      "Solve"
+     ],
+     "rows": [
+      [
+       "1",
+       "[Simple moving average](#/sem1/aiml-zc418/ch12/lesson/1)",
+       "35, 40, 41, 43",
+       "[Mar 2026 make-up](#/sem1/aiml-zc418/ch12/f-sma/1) · [Sep 2025 make-up](#/sem1/aiml-zc418/ch12/f-sma/2)"
+      ],
+      [
+       "2",
+       "[Weighted moving average](#/sem1/aiml-zc418/ch12/lesson/2)",
+       "45",
+       "[Dec 2026, our batch](#/sem1/aiml-zc418/ch12/f-wma/4)"
+      ],
+      [
+       "3",
+       "[Which model is better](#/sem1/aiml-zc418/ch12/lesson/3)",
+       "37–39",
+       "[Sep 2024](#/sem1/aiml-zc418/ch12/f-sma/3) · [P25](#/sem1/aiml-zc418/ch12/f-wma/5) · [P26](#/sem1/aiml-zc418/ch12/f-wma/6) · [Oct 2024 make-up, SES vs MA](#/sem1/aiml-zc418/ch14/f-ses/5)"
+      ],
+      [
+       "4",
+       "[Centred moving average](#/sem1/aiml-zc418/ch12/lesson/4)",
+       "36, 42, 44, 46–47",
+       "Slide examples"
+      ],
+      [
+       "5",
+       "[Components of a time series](#/sem1/aiml-zc418/ch12/lesson/5)",
+       "11–26",
+       "Theory"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Simple moving average (slides 35, 40, 41)",
+   "lead": "The average of the most recent k values is the forecast for the next period.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Fₜ₊₁ = MAₜ = {{ Yₜ + Yₜ₋₁ + … + Yₜ₋ₖ₊₁ // k }}",
+     "caption": "CS-12 slides 35 and 41"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Use it when the data has a horizontal pattern (stationary).",
+      "**Larger k:** smoother, less noise, slow reaction.",
+      "**Smaller k:** more responsive, follows the noise.",
+      "k = 1 is the naive forecast.",
+      "It lags behind a trend and treats all k values equally."
+     ]
+    },
+    {
+     "type": "widget",
+     "widget": "plot-figure",
+     "config": {
+      "title": "Mar 2026 make-up: production and its 3-year moving average",
+      "height": 260,
+      "xlim": [
+       2016.5,
+       2025.5
+      ],
+      "ylim": [
+       30,
+       62
+      ],
+      "xlabel": "Year",
+      "series": [
+       {
+        "kind": "line",
+        "points": [
+         [
+          2017,
+          42
+         ],
+         [
+          2018,
+          46
+         ],
+         [
+          2019,
+          39
+         ],
+         [
+          2020,
+          35
+         ],
+         [
+          2021,
+          37
+         ],
+         [
+          2022,
+          44
+         ],
+         [
+          2023,
+          51
+         ],
+         [
+          2024,
+          58
+         ]
+        ],
+        "color": "blue",
+        "label": "Actual Yₜ"
+       },
+       {
+        "kind": "dots",
+        "points": [
+         [
+          2017,
+          42
+         ],
+         [
+          2018,
+          46
+         ],
+         [
+          2019,
+          39
+         ],
+         [
+          2020,
+          35
+         ],
+         [
+          2021,
+          37
+         ],
+         [
+          2022,
+          44
+         ],
+         [
+          2023,
+          51
+         ],
+         [
+          2024,
+          58
+         ]
+        ],
+        "color": "blue"
+       },
+       {
+        "kind": "line",
+        "points": [
+         [
+          2019,
+          42.33
+         ],
+         [
+          2020,
+          40.0
+         ],
+         [
+          2021,
+          37.0
+         ],
+         [
+          2022,
+          38.67
+         ],
+         [
+          2023,
+          44.0
+         ],
+         [
+          2024,
+          51.0
+         ]
+        ],
+        "color": "orange",
+        "label": "3-year MA"
+       },
+       {
+        "kind": "dots",
+        "points": [
+         [
+          2025,
+          51
+         ]
+        ],
+        "color": "pink",
+        "label": "Forecast 2025 = 51"
+       }
+      ]
+     }
+    },
+    {
+     "type": "p",
+     "text": "The moving average is smoother than the data and stays below it once production starts rising."
+    }
+   ]
+  },
+  {
+   "title": "Weighted moving average (slide 45)",
+   "lead": "Same window, but newer values count more.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Fₜ₊₁ = WMAₜ = w₁Yₜ + w₂Yₜ₋₁ + … + wₖYₜ₋ₖ₊₁",
+     "caption": "CS-12 slide 45 · weights add to 1"
+    },
+    {
+     "type": "p",
+     "text": "Yₜ is the newest value, so **w₁ goes with the newest value**. Slide example for k = 3: 0.5, 0.3, 0.2. Check whether the question lists its weights oldest first or newest first."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Pros",
+      "Cons"
+     ],
+     "rows": [
+      [
+       "More responsive to recent changes",
+       "Choosing the weights is complex"
+      ],
+      [
+       "Better at short-term trends",
+       "Arbitrary weights can introduce bias"
+      ],
+      [
+       "Puts recent data first",
+       "Still lags at abrupt turning points"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Which model is better? (slides 37–39)",
+   "lead": "Compute the error of every forecast. The smaller score wins.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Δₜ = Yₜ − Fₜ",
+     "caption": "CS-12 slide 37"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Measure",
+      "Formula",
+      "Effect"
+     ],
+     "rows": [
+      [
+       "MSE",
+       "{{ Σ(Δₜ)² // n }}",
+       "More weight to large errors"
+      ],
+      [
+       "MAD",
+       "{{ Σ|Δₜ| // n }}",
+       "Less weight to large errors"
+      ],
+      [
+       "MAPE",
+       "{{ Σ(|Δₜ|/Yₜ) // n }} × 100",
+       "Error as a percentage"
+      ],
+      [
+       "LAD",
+       "Max |Δₜ|",
+       "The single worst error"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The slides focus on **MSE and MAD**. Use one of them when the question does not name a measure."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Forecast each year from the k years before it: Fₜ = MAₜ₋₁.",
+      "Find Δₜ = Yₜ − Fₜ.",
+      "Compute MSE or MAD for both models over the same years.",
+      "Choose the smaller one."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Centred moving average (slides 36, 42, 44)",
+   "lead": "The average is placed at the middle of the window. It smooths the series; it is not a forecast.",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Odd window: 3-year (slide 42)"
+    },
+    {
+     "type": "p",
+     "text": "Production 1995–1997: 21, 22, 23. Total 66, average 22.00, written against **1996**."
+    },
+    {
+     "type": "h",
+     "text": "Even window: 4-year (slide 44)"
+    },
+    {
+     "type": "p",
+     "text": "The middle falls between two years, so average two neighbouring 4-year averages."
+    },
+    {
+     "type": "formula",
+     "text": "(21 + 22 + 23 + 25)/4 = 22.75\n(22 + 23 + 25 + 24)/4 = 23.50\nCentred value for 1997 = (22.75 + 23.50)/2 = 23.13"
+    },
+    {
+     "type": "table",
+     "head": [
+      "",
+      "Moving average",
+      "Centred moving average"
+     ],
+     "rows": [
+      [
+       "Placed at",
+       "End of the window",
+       "Centre of the window"
+      ],
+      [
+       "Uses",
+       "Past values only",
+       "Past and future values"
+      ],
+      [
+       "For",
+       "Short-term forecasting",
+       "Smoothing"
+      ],
+      [
+       "Trend",
+       "Lags",
+       "Lines up with the data"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Components of a time series (slides 11–26)",
+   "lead": "A time series is a set of observations taken at equally spaced times.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Component",
+      "Meaning",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Trend Tₜ",
+       "Long-term rise or fall",
+       "Rising yearly admissions"
+      ],
+      [
+       "Seasonal Sₜ",
+       "Repeats over a fixed, known period",
+       "Air conditioner sales in summer"
+      ],
+      [
+       "Cyclic Cₜ",
+       "Rises and falls with no fixed period, usually over a year",
+       "Economic recession"
+      ],
+      [
+       "Irregular Iₜ",
+       "Random and unpredictable",
+       "Natural disaster"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "",
+      "Additive (slide 24)",
+      "Multiplicative (slide 25)"
+     ],
+     "rows": [
+      [
+       "Model",
+       "yₜ = Tₜ + Cₜ + Sₜ + Iₜ",
+       "yₜ = Tₜ × Cₜ × Sₜ × Iₜ"
+      ],
+      [
+       "Seasonal swings",
+       "Constant size",
+       "Grow or shrink with the trend"
+      ],
+      [
+       "Trend",
+       "Linear",
+       "Exponential or non-linear"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "SMA · Mar 2026 make-up Q3: production, 3-year moving average (5 marks)",
+   "tags": [
+    "Past paper",
+    "Make-up",
+    "CS-12"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The annual production (in thousand units) of a factory from 2017 to 2024 is given below. Compute a 3-year moving average and use it to forecast production for 2025. [5 marks]"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Year",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "rows": [
+      [
+       "Production",
+       "42",
+       "46",
+       "39",
+       "35",
+       "37",
+       "44",
+       "51",
+       "58"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "label": "Formula (CS-12 slides 35, 41)",
+     "text": "Fₜ₊₁ = MAₜ = {{ Yₜ + Yₜ₋₁ + … + Yₜ₋ₖ₊₁ // k }}, with k = 3"
+    },
+    {
+     "label": "3-year moving averages",
+     "text": "| Year | Yₜ | 3-year MA |\n| 2017 | 42 | – |\n| 2018 | 46 | – |\n| 2019 | 39 | (42 + 46 + 39)/3 = 42.33 |\n| 2020 | 35 | (46 + 39 + 35)/3 = 40 |\n| 2021 | 37 | (39 + 35 + 37)/3 = 37 |\n| 2022 | 44 | (35 + 37 + 44)/3 = 38.67 |\n| 2023 | 51 | (37 + 44 + 51)/3 = 44 |\n| 2024 | 58 | (44 + 51 + 58)/3 = 51 |"
+    },
+    {
+     "label": "Forecast 2025",
+     "text": "F₂₀₂₅ = MA₂₀₂₄ = (44 + 51 + 58)/3 = **51 thousand units**"
+    }
+   ],
+   "answer": "F₂₀₂₅ = 51 thousand units"
+  },
+  {
+   "title": "SMA · Sep 2025 make-up Q3b: agricultural sales, forecast 2024 (4 marks)",
+   "tags": [
+    "Past paper",
+    "Make-up",
+    "CS-12"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The sale (in hundreds quintal) of products in a regulated agricultural market are as follows from 2016 to 2023. Find three-year moving average to forecast the sale for the year 2024. [4 marks]"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Year",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023"
+     ],
+     "rows": [
+      [
+       "Sale",
+       "23",
+       "26",
+       "19",
+       "16",
+       "14",
+       "28",
+       "34",
+       "45"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "label": "Formula (CS-12 slides 35, 41)",
+     "text": "Fₜ₊₁ = MAₜ = {{ Yₜ + Yₜ₋₁ + … + Yₜ₋ₖ₊₁ // k }}, with k = 3"
+    },
+    {
+     "label": "3-year moving averages",
+     "text": "| Year | Yₜ | 3-year MA |\n| 2016 | 23 | – |\n| 2017 | 26 | – |\n| 2018 | 19 | (23 + 26 + 19)/3 = 22.67 |\n| 2019 | 16 | (26 + 19 + 16)/3 = 20.33 |\n| 2020 | 14 | (19 + 16 + 14)/3 = 16.33 |\n| 2021 | 28 | (16 + 14 + 28)/3 = 19.33 |\n| 2022 | 34 | (14 + 28 + 34)/3 = 25.33 |\n| 2023 | 45 | (28 + 34 + 45)/3 = 35.67 |"
+    },
+    {
+     "label": "Forecast 2024",
+     "text": "F₂₀₂₄ = MA₂₀₂₃ = (28 + 34 + 45)/3 = **35.67 hundred quintals**"
+    }
+   ],
+   "answer": "F₂₀₂₄ ≈ 35.67 hundred quintals"
+  },
+  {
+   "title": "SMA · Sep 2024 regular Q3b: 3-year vs 5-year moving average (5 marks)",
+   "tags": [
+    "Past paper",
+    "MSE",
+    "CS-12"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Fit 3-year moving average and 5-year moving average models to the following data. Use a suitable error function and suggest the optimal model. [5 marks]"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Year",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022"
+     ],
+     "rows": [
+      [
+       "Sales (in crores)",
+       "12",
+       "16",
+       "20",
+       "15",
+       "16",
+       "17",
+       "21",
+       "18",
+       "19"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "label": "Formulas (CS-12 slides 35, 37, 38)",
+     "text": "Fₜ₊₁ = MAₜ = {{ Yₜ + Yₜ₋₁ + … + Yₜ₋ₖ₊₁ // k }}\nΔₜ = Yₜ − Fₜ\nMSE = {{ Σ(Δₜ)² // n }}"
+    },
+    {
+     "label": "Moving averages",
+     "text": "| Year | Yₜ | 3-year MA | 5-year MA |\n| 2014 | 12 | – | – |\n| 2015 | 16 | – | – |\n| 2016 | 20 | 16 | – |\n| 2017 | 15 | 17 | – |\n| 2018 | 16 | 17 | 15.8 |\n| 2019 | 17 | 16 | 16.8 |\n| 2020 | 21 | 18 | 17.8 |\n| 2021 | 18 | 18.67 | 17.4 |\n| 2022 | 19 | 19.33 | 18.2 |"
+    },
+    {
+     "label": "3-year MA: errors for 2019–2022",
+     "text": "| Year | Yₜ | Fₜ | Δₜ = Yₜ − Fₜ | Δₜ² |\n| 2019 | 17 | 17 | 0 | 0 |\n| 2020 | 21 | 16 | 5 | 25 |\n| 2021 | 18 | 18 | 0 | 0 |\n| 2022 | 19 | 18.67 | 0.33 | 0.11 |\nMSE = 25.11/4 = **6.28**"
+    },
+    {
+     "label": "5-year MA: errors for 2019–2022",
+     "text": "| Year | Yₜ | Fₜ | Δₜ = Yₜ − Fₜ | Δₜ² |\n| 2019 | 17 | 15.8 | 1.2 | 1.44 |\n| 2020 | 21 | 16.8 | 4.2 | 17.64 |\n| 2021 | 18 | 17.8 | 0.2 | 0.04 |\n| 2022 | 19 | 17.4 | 1.6 | 2.56 |\nMSE = 21.68/4 = **5.42**"
+    },
+    {
+     "label": "Optimal model",
+     "text": "Both models have forecasts for 2019–2022, so they are compared on those years. 5.42 < 6.28, so the **5-year moving average** is better.\nIf each model uses all its own years, the 3-year MSE is 27.11/6 = 4.52 and the 3-year model wins, so write which years you used."
+    }
+   ],
+   "answer": "On the common years 2019–2022: MSE 6.28 (3-year) vs 5.42 (5-year), so the 5-year moving average is better"
+  },
+  {
+   "title": "WMA · Dec 2026 regular (our batch): weekly demand (4 marks)",
+   "tags": [
+    "Past paper",
+    "Our batch",
+    "CS-12"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Weekly demand for weeks 1–3 is 200, 230 and 250 units. Use weights 0.2, 0.3 and 0.5 from oldest to newest.\n(a) Forecast demand for week 4. [2 marks]\n(b) Compare this with an equal-weight 3-period moving average. [1 mark]\n(c) State when recent-heavy weighting is preferred, and one risk of using it. [1 mark]"
+    }
+   ],
+   "steps": [
+    {
+     "label": "Formula (CS-12 slide 45)",
+     "text": "Fₜ₊₁ = WMAₜ = w₁Yₜ + w₂Yₜ₋₁ + … + wₖYₜ₋ₖ₊₁, weights add to 1"
+    },
+    {
+     "label": "(a) Week 4 forecast",
+     "text": "F₄ = 0.5 × 250 + 0.3 × 230 + 0.2 × 200 = 125 + 69 + 40 = **234 units**"
+    },
+    {
+     "label": "(b) Equal weights (slide 35)",
+     "text": "F₄ = (250 + 230 + 200)/3 = **226.67 units**\nThe WMA is 234 − 226.67 = 7.33 units higher, because demand is rising and the newest week has the largest weight."
+    },
+    {
+     "label": "(c) When to use it, and one risk",
+     "text": "**Preferred** when recent values matter more, such as demand with a short-term trend or recent change.\n**Risk:** the weights are arbitrary and can introduce bias."
+    }
+   ],
+   "answer": "F₄ = 234 units (WMA) vs 226.67 units (equal weights)"
+  },
+  {
+   "title": "WMA · Saurabh sir P25: 3-year MA vs weighted MA",
+   "tags": [
+    "Saurabh sir",
+    "MAD",
+    "CS-12"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "HealthPulse's annual production (thousand units) is given below.\n(a) Compute the 3-year moving averages (placed at the last year of each window) and forecast next year.\n(b) Forecast next year with a weighted moving average, weights 0.5, 0.33, 0.17 (most recent first).\n(c) Using one-step-ahead forecasts from year 4 onwards, compare the MAD of the simple 3-year MA and the WMA. Which is better?"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Year",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "rows": [
+      [
+       "Production",
+       "48",
+       "44",
+       "38",
+       "43",
+       "45",
+       "44",
+       "52",
+       "52"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Production for 8 years, 2017 to 2024. Window k = 3.\nWeights 0.5, 0.33, 0.17, **most recent first**: 0.5 goes with the newest year."
+    },
+    {
+     "label": "Formulas (CS-12 slides 35, 45, 38)",
+     "text": "Simple: Fₜ₊₁ = {{ Yₜ + Yₜ₋₁ + Yₜ₋₂ // 3 }}\nWeighted: Fₜ₊₁ = w₁Yₜ + w₂Yₜ₋₁ + w₃Yₜ₋₂\nError: Δₜ = Yₜ − Fₜ\nMAD = {{ Σ|Δₜ| // n }}"
+    },
+    {
+     "label": "(a) 3-year moving averages",
+     "text": "Average each year with the two years before it. The first two years do not have enough data.\n| Year | Yₜ | 3-year MA |\n| 2017 | 48 | – |\n| 2018 | 44 | – |\n| 2019 | 38 | (48 + 44 + 38)/3 = 43.3333 |\n| 2020 | 43 | (44 + 38 + 43)/3 = 41.6667 |\n| 2021 | 45 | (38 + 43 + 45)/3 = 42 |\n| 2022 | 44 | (43 + 45 + 44)/3 = 44 |\n| 2023 | 52 | (45 + 44 + 52)/3 = 47 |\n| 2024 | 52 | (44 + 52 + 52)/3 = 49.3333 |"
+    },
+    {
+     "label": "(a) Forecast 2025",
+     "text": "The latest moving average is the forecast for the next year.\nF₂₀₂₅ = MA₂₀₂₄ = **49.3333**"
+    },
+    {
+     "label": "(b) Weighted forecast for 2025",
+     "text": "Multiply each of the last three years by its weight, then add.\n2024 (newest): 0.5 × 52 = 26\n2023: 0.33 × 52 = 17.16\n2022: 0.17 × 44 = 7.48\nF₂₀₂₅ = 26 + 17.16 + 7.48 = **50.64**"
+    },
+    {
+     "label": "(c) Errors of the simple MA",
+     "text": "The forecast for a year is the moving average of the **year before** it.\nExample, 2020: F = MA₂₀₁₉ = 43.3333,   |Δ| = |43 − 43.3333| = 0.3333\n| Year | Yₜ | Fₜ | ∣Δₜ∣ |\n| 2020 | 43 | 43.3333 | 0.3333 |\n| 2021 | 45 | 41.6667 | 3.3333 |\n| 2022 | 44 | 42 | 2 |\n| 2023 | 52 | 44 | 8 |\n| 2024 | 52 | 47 | 5 |\n| Total |  |  | 18.6667 |\nMAD = 18.6667 ÷ 5 = **3.7333**"
+    },
+    {
+     "label": "(c) Errors of the weighted MA",
+     "text": "Use the three years before each year, newest first.\nF₂₀₂₀ = 0.5 × 38 + 0.33 × 44 + 0.17 × 48 = 41.68\nF₂₀₂₁ = 0.5 × 43 + 0.33 × 38 + 0.17 × 44 = 41.52\nF₂₀₂₂ = 0.5 × 45 + 0.33 × 43 + 0.17 × 38 = 43.15\nF₂₀₂₃ = 0.5 × 44 + 0.33 × 45 + 0.17 × 43 = 44.16\nF₂₀₂₄ = 0.5 × 52 + 0.33 × 44 + 0.17 × 45 = 48.17\n| Year | Yₜ | Fₜ | ∣Δₜ∣ |\n| 2020 | 43 | 41.68 | 1.32 |\n| 2021 | 45 | 41.52 | 3.48 |\n| 2022 | 44 | 43.15 | 0.85 |\n| 2023 | 52 | 44.16 | 7.84 |\n| 2024 | 52 | 48.17 | 3.83 |\n| Total |  |  | 17.32 |\nMAD = 17.32 ÷ 5 = **3.464**"
+    },
+    {
+     "label": "(c) Which is better",
+     "text": "A smaller average error is better.\n3.464 < 3.7333, so the **WMA** is better."
+    }
+   ],
+   "answer": "(a) 49.3333 (b) 50.64 (c) MAD 3.7333 (SMA) vs 3.464 (WMA), so the WMA is better"
+  },
+  {
+   "title": "WMA · Saurabh sir P26: 3-year MA vs weighted MA",
+   "tags": [
+    "Saurabh sir",
+    "MAD",
+    "CS-12"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "GreenGrid Power's annual production (thousand units) is given below.\n(a) Compute the 3-year moving averages (placed at the last year of each window) and forecast next year.\n(b) Forecast next year with a weighted moving average, weights 0.5, 0.33, 0.17 (most recent first).\n(c) Using one-step-ahead forecasts from year 4 onwards, compare the MAD of the simple 3-year MA and the WMA. Which is better?"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Year",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "rows": [
+      [
+       "Production",
+       "48",
+       "50",
+       "46",
+       "53",
+       "59",
+       "53",
+       "58",
+       "35"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Production for 8 years, 2017 to 2024. Window k = 3.\nWeights 0.5, 0.33, 0.17, **most recent first**: 0.5 goes with the newest year."
+    },
+    {
+     "label": "Formulas (CS-12 slides 35, 45, 38)",
+     "text": "Simple: Fₜ₊₁ = {{ Yₜ + Yₜ₋₁ + Yₜ₋₂ // 3 }}\nWeighted: Fₜ₊₁ = w₁Yₜ + w₂Yₜ₋₁ + w₃Yₜ₋₂\nError: Δₜ = Yₜ − Fₜ\nMAD = {{ Σ|Δₜ| // n }}"
+    },
+    {
+     "label": "(a) 3-year moving averages",
+     "text": "Average each year with the two years before it. The first two years do not have enough data.\n| Year | Yₜ | 3-year MA |\n| 2017 | 48 | – |\n| 2018 | 50 | – |\n| 2019 | 46 | (48 + 50 + 46)/3 = 48 |\n| 2020 | 53 | (50 + 46 + 53)/3 = 49.6667 |\n| 2021 | 59 | (46 + 53 + 59)/3 = 52.6667 |\n| 2022 | 53 | (53 + 59 + 53)/3 = 55 |\n| 2023 | 58 | (59 + 53 + 58)/3 = 56.6667 |\n| 2024 | 35 | (53 + 58 + 35)/3 = 48.6667 |"
+    },
+    {
+     "label": "(a) Forecast 2025",
+     "text": "The latest moving average is the forecast for the next year.\nF₂₀₂₅ = MA₂₀₂₄ = **48.6667**"
+    },
+    {
+     "label": "(b) Weighted forecast for 2025",
+     "text": "Multiply each of the last three years by its weight, then add.\n2024 (newest): 0.5 × 35 = 17.5\n2023: 0.33 × 58 = 19.14\n2022: 0.17 × 53 = 9.01\nF₂₀₂₅ = 17.5 + 19.14 + 9.01 = **45.65**"
+    },
+    {
+     "label": "(c) Errors of the simple MA",
+     "text": "The forecast for a year is the moving average of the **year before** it.\nExample, 2020: F = MA₂₀₁₉ = 48,   |Δ| = |53 − 48| = 5\n| Year | Yₜ | Fₜ | ∣Δₜ∣ |\n| 2020 | 53 | 48 | 5 |\n| 2021 | 59 | 49.6667 | 9.3333 |\n| 2022 | 53 | 52.6667 | 0.3333 |\n| 2023 | 58 | 55 | 3 |\n| 2024 | 35 | 56.6667 | 21.6667 |\n| Total |  |  | 39.3333 |\nMAD = 39.3333 ÷ 5 = **7.8667**"
+    },
+    {
+     "label": "(c) Errors of the weighted MA",
+     "text": "Use the three years before each year, newest first.\nF₂₀₂₀ = 0.5 × 46 + 0.33 × 50 + 0.17 × 48 = 47.66\nF₂₀₂₁ = 0.5 × 53 + 0.33 × 46 + 0.17 × 50 = 50.18\nF₂₀₂₂ = 0.5 × 59 + 0.33 × 53 + 0.17 × 46 = 54.81\nF₂₀₂₃ = 0.5 × 53 + 0.33 × 59 + 0.17 × 53 = 54.98\nF₂₀₂₄ = 0.5 × 58 + 0.33 × 53 + 0.17 × 59 = 56.52\n| Year | Yₜ | Fₜ | ∣Δₜ∣ |\n| 2020 | 53 | 47.66 | 5.34 |\n| 2021 | 59 | 50.18 | 8.82 |\n| 2022 | 53 | 54.81 | 1.81 |\n| 2023 | 58 | 54.98 | 3.02 |\n| 2024 | 35 | 56.52 | 21.52 |\n| Total |  |  | 40.51 |\nMAD = 40.51 ÷ 5 = **8.102**"
+    },
+    {
+     "label": "(c) Which is better",
+     "text": "A smaller average error is better.\n7.8667 < 8.102, so the **simple MA** is better."
+    }
+   ],
+   "answer": "(a) 48.6667 (b) 45.65 (c) MAD 7.8667 (SMA) vs 8.102 (WMA), so the SMA is better"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Formula",
+   "front": "Simple moving average forecast (CS-12 slide 35)",
+   "back": "Fₜ₊₁ = (Yₜ + Yₜ₋₁ + … + Yₜ₋ₖ₊₁)/k"
+  },
+  {
+   "tag": "Formula",
+   "front": "Weighted moving average (CS-12 slide 45)",
+   "back": "Fₜ₊₁ = w₁Yₜ + w₂Yₜ₋₁ + … + wₖYₜ₋ₖ₊₁. Weights add to 1 and w₁ goes with the newest value."
+  },
+  {
+   "tag": "Concept",
+   "front": "Larger k or smaller k: which is smoother? (slide 41)",
+   "back": "Larger k: smoother, but slower to react."
+  },
+  {
+   "tag": "Formula",
+   "front": "MSE and MAD (slide 38)",
+   "back": "MSE = Σ(Δₜ)²/n. MAD = Σ|Δₜ|/n. Δₜ = Yₜ − Fₜ."
+  },
+  {
+   "tag": "Concept",
+   "front": "MSE or MAD: which punishes large errors more? (slide 39)",
+   "back": "MSE, because the errors are squared."
+  },
+  {
+   "tag": "Method",
+   "front": "How do you centre a 4-year moving average? (slide 44)",
+   "back": "Average two neighbouring 4-year averages."
+  },
+  {
+   "tag": "Concept",
+   "front": "Moving average vs centred moving average (slide 36)",
+   "back": "MA sits at the end of the window and is used to forecast. Centred MA sits in the middle and is used to smooth."
+  },
+  {
+   "tag": "Concept",
+   "front": "Seasonal vs cyclic (slide 18)",
+   "back": "Seasonal: fixed, known period. Cyclic: irregular, usually longer than a year."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "numeric",
+   "q": "Sales for the last three years are 28, 34, 45. What is the 3-year moving average forecast for next year?",
+   "answer": 35.67,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "(28 + 34 + 45)/3 = 35.67",
+   "set": "Moving averages"
+  },
+  {
+   "type": "numeric",
+   "q": "Weeks 1–3: 200, 230, 250. Weights 0.2, 0.3, 0.5 from oldest to newest. Forecast week 4.",
+   "answer": 234,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "0.5 × 250 + 0.3 × 230 + 0.2 × 200 = 234",
+   "set": "Moving averages"
+  },
+  {
+   "type": "mcq",
+   "q": "What does a larger window k do?",
+   "options": [
+    "Smoother series, slower reaction",
+    "Noisier series, faster reaction",
+    "Removes the lag",
+    "Gives more weight to new data"
+   ],
+   "answer": 0,
+   "explain": "CS-12 slide 41.",
+   "set": "Moving averages"
+  },
+  {
+   "type": "mcq",
+   "q": "Which measure gives the most weight to large errors?",
+   "options": [
+    "MAD",
+    "MSE",
+    "MAPE",
+    "All the same"
+   ],
+   "answer": 1,
+   "explain": "MSE squares the errors (slide 39).",
+   "set": "Moving averages"
+  },
+  {
+   "type": "numeric",
+   "q": "Forecast errors are 2, −3, 1, −2. What is the MAD?",
+   "answer": 2,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "(2 + 3 + 1 + 2)/4 = 2",
+   "set": "Moving averages"
+  },
+  {
+   "type": "mcq",
+   "q": "Ice cream sales rise every summer. Which component is this?",
+   "options": [
+    "Trend",
+    "Seasonal",
+    "Cyclic",
+    "Irregular"
+   ],
+   "answer": 1,
+   "explain": "It repeats over a fixed, known period (slide 14).",
+   "set": "Components"
+  },
+  {
+   "type": "mcq",
+   "q": "Seasonal swings grow as the trend rises. Which model fits?",
+   "options": [
+    "Additive",
+    "Multiplicative",
+    "Neither",
+    "Both equally"
+   ],
+   "answer": 1,
+   "explain": "Slides 25–26.",
+   "set": "Components"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Simple moving average",
+   "formula": "Fₜ₊₁ = MAₜ = {{ Yₜ + Yₜ₋₁ + … + Yₜ₋ₖ₊₁ // k }}",
+   "note": "CS-12 slides 35, 41"
+  },
+  {
+   "name": "Weighted moving average",
+   "formula": "Fₜ₊₁ = WMAₜ = w₁Yₜ + w₂Yₜ₋₁ + … + wₖYₜ₋ₖ₊₁",
+   "note": "CS-12 slide 45 · weights add to 1, w₁ with the newest value"
+  },
+  {
+   "name": "Forecast error",
+   "formula": "Δₜ = Yₜ − Fₜ\nMSE = {{ Σ(Δₜ)² // n }}\nMAD = {{ Σ|Δₜ| // n }}",
+   "note": "CS-12 slides 37, 38"
+  }
+ ],
+ "families": [
+  {
+   "id": "sma",
+   "label": "Simple MA",
+   "icon": "M",
+   "title": "Simple moving average",
+   "lead": "“3-year moving average”, then a forecast for the next year.",
+   "problems": [
+    "SMA ·"
+   ],
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Fₜ₊₁ = MAₜ = {{ Yₜ + Yₜ₋₁ + … + Yₜ₋ₖ₊₁ // k }}",
+     "caption": "CS-12 slides 35, 41"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Average each run of k values and write it against the last year of the run.",
+      "The last average is the forecast for the next year.",
+      "If two windows are compared, compute MSE or MAD over the same years and choose the smaller."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wma",
+   "label": "Weighted MA",
+   "icon": "W",
+   "title": "Weighted moving average",
+   "lead": "The question gives a list of weights.",
+   "problems": [
+    "WMA ·"
+   ],
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Fₜ₊₁ = WMAₜ = w₁Yₜ + w₂Yₜ₋₁ + … + wₖYₜ₋ₖ₊₁",
+     "caption": "CS-12 slide 45"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Match the weights to the years: newest value gets the weight meant for the newest.",
+      "Multiply and add.",
+      "To compare with the simple MA, compute MAD or MSE for both."
+     ]
+    }
+   ]
+  }
+ ]
+}

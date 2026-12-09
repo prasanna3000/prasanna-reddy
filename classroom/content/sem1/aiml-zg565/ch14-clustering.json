@@ -1,0 +1,3719 @@
+{
+  "id": "ch14",
+  "title": "Unsupervised Learning",
+  "subtitle": "Contact session 14 · Prof. Amit Sharma · K-means, K-medoids, cluster validity, Gaussian mixtures and EM",
+  "lesson": [
+    {
+      "title": "Prerequisites: only three things",
+      "lead": "Each has its own part next (P1–P3). If you can do the quick check, skip them.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "**P1 · Distance and the mean point:** Euclidean and Manhattan distance, the average of several points. Slides: ML `Lecture 9.pdf`, p. 16. Needed for K-means, K-medoids and silhouette.",
+            "**P2 · Normal density and weighted averages:** Slides: CS 14, p. 27; ISM `S1-26_ISM_CS-1_PPT.pdf`, p. 35, for variance. Needed for GMM.",
+            "**P3 · Bayes' theorem and ln:** turning scores into probabilities. Covered in [Bayesian Learning](#/sem1/aiml-zg565/ch10/lesson/8). Needed for the E-step."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Quick check (2 minutes)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distance from (1, 2) to (4, 6)? → *Answer:* √(3² + 4²) = 5.",
+            "Mean point of (1, 2), (2, 1), (2, 3)? → *Answer:* (5/3, 2) = (1.667, 2).",
+            "Scores 0.03 and 0.01: turn them into probabilities. → *Answer:* 0.75 and 0.25."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P1 · Distance and the mean point",
+      "lead": "Source: ML `Lecture 9.pdf` (Session PPTs), p. 16.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "1. Two distances"
+        },
+        {
+          "type": "formula",
+          "text": "Euclidean d = √((x₁ − y₁)² + (x₂ − y₂)²)",
+          "caption": "Slide: *Special Cases of Minkowski* (Lecture 9, p. 16), h = 2"
+        },
+        {
+          "type": "formula",
+          "text": "Manhattan d = |x₁ − y₁| + |x₂ − y₂|",
+          "caption": "Same slide, h = 1"
+        },
+        {
+          "type": "p",
+          "text": "From (1, 2) to (4, 6): Euclidean √(9 + 16) = **5**; Manhattan 3 + 4 = **7**."
+        },
+        {
+          "type": "note",
+          "label": "Save time",
+          "text": "To find the nearer centre you only compare, so **squared** distances are enough: 25 < 36 gives the same winner as 5 < 6. The slides do this too (CS 14, p. 12).",
+          "color": "blue"
+        },
+        {
+          "type": "h",
+          "text": "2. The mean of several points"
+        },
+        {
+          "type": "p",
+          "text": "Average each coordinate. For A(1, 2), B(2, 1), C(2, 3): ((1 + 2 + 2)/3, (2 + 1 + 3)/3) = **(1.667, 2)**. The mean need not be one of the points."
+        }
+      ],
+      "check": {
+        "cards": [
+          0,
+          1
+        ],
+        "quiz": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "title": "P2 · Normal density and weighted averages",
+      "lead": "Sources: CS 14, p. 27; ISM `S1-26_ISM_CS-1_PPT.pdf`, p. 35.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "1. Normal density"
+        },
+        {
+          "type": "formula",
+          "text": "N(x; μ, σ²) = 1/√(2πσ²) · exp(−(x − μ)²/(2σ²))",
+          "caption": "Slide: *MATHEMATICAL FUNCTION (Pdf)* (CS 14, p. 27), written there with σ"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Example: x = 2, μ = 1, σ² = 1.",
+            "Front factor: 1/√(2π) = **0.3989**. Worth memorising: it is the factor whenever σ² = 1.",
+            "Exponent: −(2 − 1)²/2 = −0.5, and e^{−0.5} = 0.6065.",
+            "Density = 0.3989 × 0.6065 = **0.2420**."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Check whether the question gives a variance or a standard deviation. The slide example (p. 43) gives **SDs**; the Mar 2026 question gives **variances**."
+        },
+        {
+          "type": "h",
+          "text": "2. Weighted mean and variance"
+        },
+        {
+          "type": "formula",
+          "text": "mean = {{Σwx // Σw}}     variance = {{Σw(x − mean)² // Σw}}",
+          "caption": "This is exactly the M-step of GMM (CS 14, p. 42), with w = responsibility"
+        },
+        {
+          "type": "p",
+          "text": "Points 1 and 4 with weights 0.9 and 0.2. Mean = (0.9 + 0.8)/1.1 = **1.5455**. Variance = (0.9 × 0.2975 + 0.2 × 6.0248)/1.1 = **1.3388**."
+        }
+      ],
+      "check": {
+        "cards": [
+          2,
+          3
+        ],
+        "quiz": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "title": "P3 · Bayes' theorem and ln",
+      "lead": "Full version: [Bayesian Learning, Bayes' theorem](#/sem1/aiml-zg565/ch10/lesson/8). Here is the part GMM uses.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "posterior = {{prior × likelihood // sum of (prior × likelihood)}}",
+          "caption": "Slide: *Intuition of Bayes Theorem* (Lecture 11, p. 9)"
+        },
+        {
+          "type": "p",
+          "text": "**Prior** = how common a cluster is. **Likelihood** = how well the cluster explains the point. Multiply, then divide by the sum so the answers add to 1."
+        },
+        {
+          "type": "p",
+          "text": "Example: scores 0.03 and 0.01 add to 0.04, so the posteriors are 0.75 and 0.25."
+        },
+        {
+          "type": "h",
+          "text": "ln of a product"
+        },
+        {
+          "type": "p",
+          "text": "ln(ab) = ln a + ln b. So the log-likelihood of several points is a **sum** of ln terms, one per point."
+        }
+      ],
+      "check": {
+        "cards": [
+          4
+        ],
+        "quiz": [
+          4
+        ]
+      }
+    },
+    {
+      "title": "What clustering is, in simple terms",
+      "lead": "There are no answers to learn from. The algorithm finds groups of similar points by itself.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Watch first"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · K-means clustering](https://www.youtube.com/watch?v=4b5d3muPQmA): the whole algorithm in pictures, then the elbow plot. Start here.",
+            "[▶ Victor Lavrenko · K-means clustering: how it works](https://www.youtube.com/watch?v=_aWzGGNrcic): assign, move, repeat, drawn by hand.",
+            "[▶ Victor Lavrenko · EM algorithm: how it works](https://www.youtube.com/watch?v=REypj2sy_5U): the same idea with soft memberships in one dimension, which is the form the exam uses.",
+            "[▶ Stanford CS229 · Lecture 14, Expectation-Maximization Algorithms (Autumn 2018)](https://www.youtube.com/watch?v=rVfZHWTwXSA): K-means, mixtures and EM at lecture depth."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**What it is for:** finding customer segments, similar documents or unusual points when nobody has labelled the data."
+        },
+        {
+          "type": "p",
+          "text": "**K-means:** drop K flags on a map. Every town joins its nearest flag. Each flag moves to the middle of its towns. Repeat until no town changes flag."
+        },
+        {
+          "type": "p",
+          "text": "**GMM:** the same, but a town near the border belongs 60% to one flag and 40% to the other, and each flag knows how wide its group is."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Tool",
+            "Centre of a cluster",
+            "Membership",
+            "Slides"
+          ],
+          "rows": [
+            [
+              "**K-means**",
+              "Mean of its points",
+              "0 or 1",
+              "p. 5–21, 55–60"
+            ],
+            [
+              "**K-medoids**",
+              "One of the actual points",
+              "0 or 1",
+              "p. 19, 61–65"
+            ],
+            [
+              "**GMM with EM**",
+              "Weighted mean, plus a variance and a weight",
+              "A probability",
+              "p. 22–51"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          5,
+          6
+        ],
+        "quiz": [
+          5
+        ]
+      }
+    },
+    {
+      "title": "Previous-year questions: where 19.3% comes from",
+      "lead": "Every clustering question in the five ML end-sem papers.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Every clustering question"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Q",
+            "Marks",
+            "What was asked",
+            "Solution"
+          ],
+          "rows": [
+            [
+              "2021 regular",
+              "Q3",
+              "7",
+              "EM for a mixture with exactly one Gaussian",
+              "[Open Q3 →](#/sem1/aiml-zg565/p-es-reg-2021/worked/3)"
+            ],
+            [
+              "2021 regular",
+              "Q8",
+              "7",
+              "K-means from two different starts; the drawback",
+              "[Open Q8 →](#/sem1/aiml-zg565/p-es-reg-2021/worked/8)"
+            ],
+            [
+              "2021 makeup",
+              "Q8",
+              "5",
+              "K-means with an outlier: where must the second centre start?",
+              "[Open Q8 →](#/sem1/aiml-zg565/p-es-mkp-2021/worked/8)"
+            ],
+            [
+              "Mar 2026 regular",
+              "Q6",
+              "6",
+              "One K-means cycle; responsibilities; when GMM is better",
+              "[Open Q6 →](#/sem1/aiml-zg565/p-es-reg-2026/worked/6)"
+            ],
+            [
+              "Mar 2026 makeup",
+              "Q5",
+              "6",
+              "One full EM step, log-likelihood, K-means comparison",
+              "[Open Q5 →](#/sem1/aiml-zg565/p-es-mkp-2026/worked/5)"
+            ],
+            [
+              "May 2026",
+              "Q5(a)",
+              "6 of 80",
+              "One full K-means cycle",
+              "[Problem 1 →](#/sem1/aiml-zg565/ch14/f-kmeans/1)"
+            ],
+            [
+              "May 2026",
+              "Q5(b)–(d)",
+              "9 of 80",
+              "Responsibilities, mixing weights, when GMM is better",
+              "[Problem 9 →](#/sem1/aiml-zg565/ch14/f-compare/9)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How the percentage is worked out"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Clustering marks",
+            "Paper total",
+            "Scaled to 40",
+            "Share of that paper"
+          ],
+          "rows": [
+            [
+              "2021 regular",
+              "14",
+              "40",
+              "14",
+              "35%"
+            ],
+            [
+              "2021 makeup",
+              "5",
+              "40",
+              "5",
+              "12.5%"
+            ],
+            [
+              "Mar 2026 regular",
+              "6",
+              "40",
+              "6",
+              "15%"
+            ],
+            [
+              "Mar 2026 makeup",
+              "6",
+              "40",
+              "6",
+              "15%"
+            ],
+            [
+              "May 2026",
+              "15",
+              "80",
+              "7.5",
+              "18.8%"
+            ],
+            [
+              "**All five**",
+              "",
+              "",
+              "**38.5 of 200**",
+              "**19.3%**"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Worth noticing",
+          "text": "Mar 2026 regular Q6 and May 2026 Q5 used the **same six points** and the same two starting centres. The sample paper's Q3 is also 2021 regular Q3. Solve these until they are automatic.",
+          "color": "blue"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The May 2026 marks come from the question map in Sourabh sir's Handbook (p. 5).",
+            "Practice Paper 01 gives 6 marks to K-means starts: [Open Q6](#/sem1/aiml-zg565/p-pp01/worked/6)."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          7,
+          8
+        ],
+        "quiz": [
+          6
+        ]
+      }
+    },
+    {
+      "title": "Syllabus map: the handout topics",
+      "lead": "CS 14 has four topics in the course handout.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Handout topic",
+            "What it means",
+            "Parts in this chapter"
+          ],
+          "rows": [
+            [
+              "**K-means clustering** (and variants)",
+              "Nearest centre, then move the centre",
+              "K-means · SSE and starts · Choosing K · Limits · K-medoids"
+            ],
+            [
+              "**Mixture models for probabilistic clustering**",
+              "Clusters are Gaussians; memberships are probabilities",
+              "From hard to soft · K-means vs GMM"
+            ],
+            [
+              "**Review of EM algorithm**",
+              "E-step: memberships. M-step: parameters",
+              "E-step · Log-likelihood and M-step · EM in general"
+            ],
+            [
+              "**Applications**",
+              "Where clustering is used",
+              "Applications and types"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "References",
+          "text": "Handout: T1 Mitchell, Ch. 6 (EM is §6.12, p. 191). Bishop (R1): K-means §9.1, p. 424; GMM §9.2, p. 430; EM for GMM §9.2.2, p. 435."
+        },
+        {
+          "type": "h",
+          "text": "Every numerical type"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "What you are asked",
+            "Where"
+          ],
+          "rows": [
+            [
+              "K-means by hand",
+              "Distance table, clusters, new centres, number of iterations",
+              "May 2026 Q5a; Mar 2026 reg Q6; slides p. 11–12, 55–56; Sourabh P40"
+            ],
+            [
+              "Two starts",
+              "Run both, compare SSE",
+              "2021 reg Q8; PP01 Q6; Sourabh P41"
+            ],
+            [
+              "Outlier",
+              "How one far point moves a centre",
+              "2021 mkp Q8"
+            ],
+            [
+              "One EM step",
+              "γ, log-likelihood, new π, μ, σ²",
+              "Mar 2026 mkp Q5; 2021 reg Q3; slides p. 43–48; Sourabh P43–44"
+            ],
+            [
+              "K-medoids",
+              "Cost, swap, new medoid",
+              "Slides p. 63–65; Sourabh P42"
+            ],
+            [
+              "Validity",
+              "SSE, silhouette",
+              "Slides p. 13, 72; Sourabh P45"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          9
+        ],
+        "quiz": [
+          7
+        ]
+      }
+    },
+    {
+      "title": "Slide formula sheet: every formula and its page",
+      "lead": "Page numbers are positions in `ML_CS14_portal.pdf` (Session PPTs). In the exam, write the formula first, then substitute.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "What",
+            "Formula",
+            "Slide (title, page)"
+          ],
+          "rows": [
+            [
+              "K-means objective",
+              "J = ΣₙΣₖ rₙₖ‖xₙ − μₖ‖²",
+              "*K-Means Algorithm* (p. 5)"
+            ],
+            [
+              "K-means assign (E-step)",
+              "rₙₖ = 1 for the nearest centre, otherwise 0",
+              "*K-Means Algorithm* (p. 8)"
+            ],
+            [
+              "K-means update (M-step)",
+              "μₖ = Σₙ rₙₖxₙ / Σₙ rₙₖ (the mean of its points)",
+              "*K-Means Algorithm* (p. 9)"
+            ],
+            [
+              "SSE",
+              "SSE = ΣᵢΣ_{x in Cᵢ} dist²(mᵢ, x)",
+              "*Evaluating K-means Clusters* (p. 13)"
+            ],
+            [
+              "Outlier score",
+              "dist(x, μₖ) / average distance in that cluster",
+              "*(naive) K-Means for detecting outliers* (p. 21)"
+            ],
+            [
+              "Normal density",
+              "f(x) = 1/(σ√(2π)) · exp(−½((x − μ)/σ)²)",
+              "*MATHEMATICAL FUNCTION (Pdf)* (p. 27)"
+            ],
+            [
+              "Gaussian mixture",
+              "p(x) = Σⱼ πⱼ N(x | μⱼ, Σⱼ), with Σⱼ πⱼ = 1",
+              "*GMM equations* (p. 38)"
+            ],
+            [
+              "Responsibility (E-step)",
+              "γ(zₖ) = πₖ N(x | μₖ, Σₖ) / Σⱼ πⱼ N(x | μⱼ, Σⱼ)",
+              "*EM algorithm for GMM* (p. 40)"
+            ],
+            [
+              "Log-likelihood",
+              "ln p(X) = Σₙ ln(Σₖ πₖ N(xₙ | μₖ, Σₖ))",
+              "*EM algorithm for GMM* (p. 41)"
+            ],
+            [
+              "Effective count",
+              "Nₖ = Σₙ γ(zₙₖ)",
+              "*EM algorithm for GMM* (p. 42)"
+            ],
+            [
+              "M-step mean",
+              "μₖ = (1/Nₖ) Σₙ γ(zₙₖ) xₙ",
+              "*EM algorithm for GMM* (p. 42)"
+            ],
+            [
+              "M-step variance",
+              "Σₖ = (1/Nₖ) Σₙ γ(zₙₖ)(xₙ − μₖ)(xₙ − μₖ)ᵀ, with the new μₖ",
+              "*EM algorithm for GMM* (p. 42)"
+            ],
+            [
+              "M-step weight",
+              "πₖ = Nₖ / N",
+              "*EM algorithm for GMM* (p. 42)"
+            ],
+            [
+              "Silhouette",
+              "s = 1 − a/b if a < b; s = b/a − 1 if a ≥ b",
+              "*Internal Measures: Silhouette Coefficient* (p. 72)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Not printed on the slides"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Result",
+            "What to write"
+          ],
+          "rows": [
+            [
+              "K-means++",
+              "Pick starting centres far apart: each new centre is chosen with probability proportional to its squared distance from the nearest centre so far"
+            ],
+            [
+              "Separation, BSS",
+              "BSS = Σₖ |Cₖ|·‖μₖ − μ‖², and SSE + BSS = total sum of squares"
+            ],
+            [
+              "K-means as a limit of GMM",
+              "Equal, round Gaussians with variance shrinking to 0: every γ becomes 0 or 1"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          10
+        ],
+        "quiz": [
+          8
+        ]
+      }
+    },
+    {
+      "title": "K-means: assign, move, repeat (p. 5–12)",
+      "lead": "Two steps, repeated until nothing changes.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "J = ΣₙΣₖ rₙₖ‖xₙ − μₖ‖²",
+          "caption": "Slide: *K-Means Algorithm* (p. 5). rₙₖ = 1 if point n is in cluster k, otherwise 0."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Start:** choose K centres (usually given).",
+            "**Assign** (E-step, p. 8): every point joins its nearest centre.",
+            "**Move** (M-step, p. 9): each centre becomes the mean of its points.",
+            "**Repeat** until no point changes cluster (p. 10)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Example: the Mar 2026 and May 2026 data"
+        },
+        {
+          "type": "p",
+          "text": "A(1, 2), B(2, 1), C(2, 3), D(6, 5), E(7, 6), F(8, 5). Starting centres (1, 2) and (8, 5)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "d² to (1, 2)",
+            "d² to (8, 5)",
+            "Cluster"
+          ],
+          "rows": [
+            [
+              "A",
+              "0",
+              "58",
+              "1"
+            ],
+            [
+              "B",
+              "2",
+              "52",
+              "1"
+            ],
+            [
+              "C",
+              "2",
+              "40",
+              "1"
+            ],
+            [
+              "D",
+              "34",
+              "4",
+              "2"
+            ],
+            [
+              "E",
+              "52",
+              "2",
+              "2"
+            ],
+            [
+              "F",
+              "58",
+              "0",
+              "2"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "New centres: mean of A, B, C = **(1.667, 2)**; mean of D, E, F = **(7, 5.333)**. Assigning again changes nothing, so it has converged."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Centres move to the middle of their points",
+            "height": 270,
+            "xlim": [
+              0,
+              9
+            ],
+            "ylim": [
+              0,
+              7.6
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "Squares: starting centres. Large dots: centres after one cycle.",
+            "series": [
+              {
+                "kind": "dots",
+                "color": "blue",
+                "points": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "label": "Cluster 1"
+              },
+              {
+                "kind": "dots",
+                "color": "orange",
+                "points": [
+                  [
+                    6,
+                    5
+                  ],
+                  [
+                    7,
+                    6
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ],
+                "label": "Cluster 2"
+              },
+              {
+                "kind": "squares",
+                "color": "pink",
+                "points": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ],
+                "size": 8
+              },
+              {
+                "kind": "dots",
+                "color": "pink",
+                "radius": 7,
+                "points": [
+                  [
+                    1.667,
+                    2
+                  ],
+                  [
+                    7,
+                    5.333
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "Why it always stops",
+          "text": "Joining a nearer centre lowers J. Moving a centre to the mean also lowers J (or leaves it equal). So J never rises.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Assign **all** points first, then move the centres. Do not update a centre halfway through the table."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Victor Lavrenko · K-means clustering: how it works](https://www.youtube.com/watch?v=_aWzGGNrcic): assign, move, repeat, drawn by hand."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          11,
+          12,
+          13
+        ],
+        "quiz": [
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "title": "SSE, and why the start matters (p. 13–14)",
+      "lead": "One number to score a clustering, and the weakness examiners like to test.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "SSE = ΣᵢΣ_{x in Cᵢ} dist²(mᵢ, x)",
+          "caption": "Slide: *Evaluating K-means Clusters* (p. 13). It is J, under another name."
+        },
+        {
+          "type": "p",
+          "text": "For the six points in the last part: SSE = 2.667 + 2.667 = **5.333**."
+        },
+        {
+          "type": "h",
+          "text": "Same data, two starts"
+        },
+        {
+          "type": "p",
+          "text": "Data 3, 4, 7, 16, 17, 24, 29 with K = 2 (Sourabh P41)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Start",
+            "Ends at",
+            "SSE"
+          ],
+          "rows": [
+            [
+              "(2, 9)",
+              "{3, 4, 7} and {16, 17, 24, 29}",
+              "**121.67**"
+            ],
+            [
+              "(20, 25)",
+              "{3, 4, 7, 16, 17} and {24, 29}",
+              "189.7"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Both runs have converged, but only the first is good. K-means stops at the nearest **local optimum** (p. 60: \"Often terminates at a local optimal\")."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Fix 1:** several random starts, keep the lowest SSE.",
+            "**Fix 2:** K-means++, which spreads the starting centres out. The name is not on the slides, but Sourabh sir's answers use it."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Compare runs by SSE, not by how many iterations they took. Square the distances before adding."
+        }
+      ],
+      "check": {
+        "cards": [
+          14,
+          15,
+          16
+        ],
+        "quiz": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "title": "Choosing K: the elbow method (p. 20, 57)",
+      "lead": "K-means needs K in advance. This is how to choose it.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Run K-means for K = 1, 2, 3, 4, …",
+            "Note the SSE each time.",
+            "Plot SSE against K.",
+            "Choose the bend, where extra clusters stop helping much."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: 1, 2, 3, 10, 11, 12, 20, 21, 22."
+        },
+        {
+          "type": "table",
+          "head": [
+            "K",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            [
+              "SSE",
+              "548",
+              "127.5",
+              "6",
+              "4.5",
+              "3"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "The bend is at K = 3",
+            "height": 240,
+            "xlim": [
+              0.5,
+              5.5
+            ],
+            "ylim": [
+              -20,
+              620
+            ],
+            "xlabel": "K",
+            "ylabel": "SSE",
+            "series": [
+              {
+                "kind": "path",
+                "color": "blue",
+                "points": [
+                  [
+                    1,
+                    548.0
+                  ],
+                  [
+                    2,
+                    127.5
+                  ],
+                  [
+                    3,
+                    6.0
+                  ],
+                  [
+                    4,
+                    4.5
+                  ],
+                  [
+                    5,
+                    3.0
+                  ]
+                ]
+              },
+              {
+                "kind": "dots",
+                "color": "pink",
+                "radius": 8,
+                "points": [
+                  [
+                    3,
+                    6.0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Do not choose the smallest SSE: it always falls as K grows. The elbow is a judgement, so say why you picked it."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Mahesh Huddar · Elbow Method | Silhouette Coefficient Method](https://www.youtube.com/watch?v=wW1tgWtkj4I): choosing K with both measures, solved."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          17,
+          18
+        ],
+        "quiz": [
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "title": "Limits of K-means, and spotting outliers (p. 15–21, 58–60)",
+      "lead": "A common 2 or 3 mark theory question.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Problem",
+            "What goes wrong"
+          ],
+          "rows": [
+            [
+              "**Different sizes** (p. 16)",
+              "A large cluster is split and part of it goes to a small one"
+            ],
+            [
+              "**Different densities** (p. 17)",
+              "A sparse cluster is split, dense neighbours are merged"
+            ],
+            [
+              "**Non-round shapes** (p. 18)",
+              "Boundaries are straight lines halfway between centres"
+            ],
+            [
+              "**Outliers** (p. 15)",
+              "One far point drags the mean"
+            ],
+            [
+              "**K and the start** (p. 14, 60)",
+              "You must supply K, and the result depends on the starting centres"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Outlier example: the mean of 1, 2, 3 is 2. Add 50 and the mean becomes **14**, close to nothing."
+        },
+        {
+          "type": "note",
+          "label": "Strength (p. 60)",
+          "text": "It is fast: O(tkn) for n points, k clusters and t iterations.",
+          "color": "blue"
+        },
+        {
+          "type": "h",
+          "text": "Using K-means to find outliers"
+        },
+        {
+          "type": "formula",
+          "text": "score(x) = {{dist(x, μₖ) // average distance in cluster k}}",
+          "caption": "Slide: *(naive) K-Means for detecting outliers* (p. 21)"
+        },
+        {
+          "type": "p",
+          "text": "Distances 1, 1, 2, 8: average 3, so the last point scores 8/3 = **2.67** and the others at most 0.67."
+        },
+        {
+          "type": "note",
+          "label": "Before you start",
+          "text": "If features have different units, scale them first. Otherwise the feature with big numbers decides every distance. This is not on the CS 14 slides.",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          19,
+          20,
+          21
+        ],
+        "quiz": [
+          16,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "title": "K-medoids: centres that are real points (p. 19, 61–65)",
+      "lead": "K-means for data with outliers.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A **medoid** is the most central actual point of a cluster: the one with the smallest total distance to the rest. You may use Euclidean or Manhattan distance."
+        },
+        {
+          "type": "h",
+          "text": "Slide example (p. 63–65)"
+        },
+        {
+          "type": "p",
+          "text": "A(1, 1), B(2, 3), C(4, 1), D(8, 1), E(9, 3), F(11, 1). Start with medoids A and D."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Assign:** {A, B, C} to A and {D, E, F} to D.",
+            "**New medoid of {A, B, C}:** total distances A 5.24, **B 5.06**, C 5.83 ⇒ B.",
+            "**New medoid of {D, E, F}:** D 5.24, **E 5.06**, F 5.83 ⇒ E.",
+            "**Assign again** to B and E: no change. Final medoids **B and E**."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "PAM: the swap version (p. 62)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Total cost = sum of each point's distance to its nearest medoid.",
+            "Swap one medoid with a non-medoid and compute the new cost.",
+            "Keep the swap only if the cost falls."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "K-means",
+            "K-medoids"
+          ],
+          "rows": [
+            [
+              "Centre",
+              "Mean, may not be a data point",
+              "A data point"
+            ],
+            [
+              "Distance",
+              "Squared Euclidean",
+              "Any distance"
+            ],
+            [
+              "Outliers",
+              "Sensitive",
+              "More robust"
+            ],
+            [
+              "Speed",
+              "Fast, O(tkn)",
+              "Slower: PAM is O(k(n − k)²) (p. 60)"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Read which distance the question wants. The slide example uses Euclidean; Sourabh P42 uses Manhattan."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Mahesh Huddar · K-Medoid Clustering Algorithm Solved Example](https://www.youtube.com/watch?v=Bv2E8kyuo0Q): a numerical done step by step."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          22,
+          23,
+          24
+        ],
+        "quiz": [
+          19,
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "title": "Is the clustering any good? Silhouette (p. 66–72)",
+      "lead": "With no labels there is no accuracy, so we measure the groups themselves.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Index (p. 68)",
+            "Compares the clusters with",
+            "Example"
+          ],
+          "rows": [
+            [
+              "**External**",
+              "Known class labels",
+              "Entropy"
+            ],
+            [
+              "**Internal**",
+              "Only the data itself",
+              "SSE, silhouette"
+            ],
+            [
+              "**Relative**",
+              "Another clustering",
+              "SSE of two runs"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Silhouette of one point"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**a** = average distance to the other points in its own cluster.",
+            "**b** = average distance to each other cluster; keep the smallest.",
+            "**s = 1 − a/b** when a < b (slide p. 72). If a ≥ b, s = b/a − 1."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "1-D example: clusters {1, 2} and {8, 10}. For the point 1: a = 1, b = (7 + 9)/2 = 8, s = 1 − 1/8 = **0.875**."
+        },
+        {
+          "type": "note",
+          "label": "Same formula, other books",
+          "text": "Sourabh sir writes s = (b − a)/max(a, b). When a < b this is (b − a)/b = 1 − a/b.",
+          "color": "blue"
+        },
+        {
+          "type": "p",
+          "text": "**Correlation check (p. 69):** compare the matrix of distances with a 0/1 matrix of \"same cluster\". A strong link means points in the same cluster really are close."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Use plain distances, not squared. Leave the point itself out of a."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Mahesh Huddar · Elbow Method | Silhouette Coefficient Method](https://www.youtube.com/watch?v=wW1tgWtkj4I): choosing K with both measures, solved."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          25,
+          26,
+          27
+        ],
+        "quiz": [
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "title": "From hard to soft: what a GMM is (p. 22–38)",
+      "lead": "K-means must choose a side. A GMM is allowed to say \"60–40\".",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**The problem (p. 23):** near a border, a tiny shift flips a point from one cluster to the other, and K-means hides how close the call was."
+        },
+        {
+          "type": "p",
+          "text": "**The idea (p. 25, 30):** imagine K bell curves. Each point was produced by one of them, but we cannot see which. Find the curves, and the probability that each one produced each point."
+        },
+        {
+          "type": "formula",
+          "text": "p(x) = π₁N(x | μ₁, σ₁²) + π₂N(x | μ₂, σ₂²) + …",
+          "caption": "Slide: *GMM equations* (p. 38), written out in one dimension. The weights π add to 1."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Letter",
+            "Name",
+            "In plain words"
+          ],
+          "rows": [
+            [
+              "πₖ",
+              "Mixing weight",
+              "How big cluster k is, as a share of the data"
+            ],
+            [
+              "μₖ",
+              "Mean",
+              "Where it is centred"
+            ],
+            [
+              "σₖ² or Σₖ",
+              "Variance or covariance",
+              "How wide it is, and in which direction"
+            ],
+            [
+              "γ(zₙₖ)",
+              "Responsibility",
+              "Probability that point n came from cluster k"
+            ]
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Two bell curves and their mixture",
+            "height": 250,
+            "xlim": [
+              -5,
+              11
+            ],
+            "ylim": [
+              0,
+              0.24
+            ],
+            "xlabel": "x",
+            "caption": "π = (0.5, 0.5), means 1 and 5, variances 1 and 4. Near x = 3 both curves matter, so membership is shared.",
+            "series": [
+              {
+                "fx": "0.5*exp(-(x-1)*(x-1)/2)/sqrt(2*PI)",
+                "domain": [
+                  -5,
+                  11
+                ],
+                "kind": "line",
+                "color": "blue",
+                "label": "π₁N₁"
+              },
+              {
+                "fx": "0.5*exp(-(x-5)*(x-5)/8)/sqrt(8*PI)",
+                "domain": [
+                  -5,
+                  11
+                ],
+                "kind": "line",
+                "color": "orange",
+                "label": "π₂N₂"
+              },
+              {
+                "fx": "0.5*exp(-(x-1)*(x-1)/2)/sqrt(2*PI)+0.5*exp(-(x-5)*(x-5)/8)/sqrt(8*PI)",
+                "domain": [
+                  -5,
+                  11
+                ],
+                "kind": "line",
+                "color": "pink",
+                "dash": [
+                  6,
+                  5
+                ],
+                "label": "Sum p(x)"
+              }
+            ]
+          }
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "**π** belongs to a cluster and adds to 1 over the clusters. **γ** belongs to a point and adds to 1 across that point's row."
+        }
+      ],
+      "check": {
+        "cards": [
+          28,
+          29,
+          30
+        ],
+        "quiz": [
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "title": "E-step: who owns each point? (p. 40, 44–46)",
+      "lead": "Bayes' theorem, once per point.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "γ(zₖ) = {{πₖ N(x | μₖ, σₖ²) // Σⱼ πⱼ N(x | μⱼ, σⱼ²)}}",
+          "caption": "Slide: *EM algorithm for GMM* (p. 40). Prior × likelihood, divided by the sum."
+        },
+        {
+          "type": "h",
+          "text": "Example used in this part and the next"
+        },
+        {
+          "type": "p",
+          "text": "Data 1, 2, 6. Start: π = (0.5, 0.5), μ = (1, 5), σ² = (4, 4)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Front factor for σ² = 4: 1/√(8π) = 0.1995.",
+            "x = 2, cluster 1: 0.5 × 0.1995 × e^{−1/8} = **0.0880**.",
+            "x = 2, cluster 2: 0.5 × 0.1995 × e^{−9/8} = **0.0324**.",
+            "Sum 0.1204, so γ₁ = 0.0880/0.1204 = **0.7311** and γ₂ = **0.2689**."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "π₁N₁",
+            "π₂N₂",
+            "Sum",
+            "γ₁",
+            "γ₂"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.0997",
+              "0.0135",
+              "0.1132",
+              "0.8808",
+              "0.1192"
+            ],
+            [
+              "2",
+              "0.0880",
+              "0.0324",
+              "0.1204",
+              "0.7311",
+              "0.2689"
+            ],
+            [
+              "6",
+              "0.0044",
+              "0.0880",
+              "0.0924",
+              "0.0474",
+              "0.9526"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "K-means would put 2 wholly in cluster 1. The GMM says 73% to 27%."
+        },
+        {
+          "type": "note",
+          "label": "Shortcut",
+          "text": "If both variances are equal, the front factor cancels in γ. You still need it for the log-likelihood.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Do not forget π in front of the density. Normalise across the row, not down the column."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Victor Lavrenko · EM algorithm: how it works](https://www.youtube.com/watch?v=REypj2sy_5U): the same idea with soft memberships in one dimension, which is the form the exam uses.",
+            "[▶ Victor Lavrenko · Expectation Maximization: how it works](https://www.youtube.com/watch?v=iQoXFmbXRJA): two EM iterations on two 1-D Gaussians."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          31,
+          32
+        ],
+        "quiz": [
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "title": "Log-likelihood and M-step (p. 41–42, 47–48)",
+      "lead": "Score the current model, then improve it.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Log-likelihood"
+        },
+        {
+          "type": "formula",
+          "text": "ln p(X) = Σₙ ln(Σₖ πₖ N(xₙ | μₖ, σₖ²))",
+          "caption": "Slide: *EM algorithm for GMM* (p. 41). Use the **Sum** column of the E-step table."
+        },
+        {
+          "type": "p",
+          "text": "Same example: ln 0.1132 + ln 0.1204 + ln 0.0924 = **−6.6769**."
+        },
+        {
+          "type": "h",
+          "text": "M-step: weighted averages"
+        },
+        {
+          "type": "formula",
+          "text": "Nₖ = Σγ     πₖ = {{Nₖ // N}}     μₖ = {{Σγx // Nₖ}}     σₖ² = {{Σγ(x − μₖ)² // Nₖ}}",
+          "caption": "Slide: *EM algorithm for GMM* (p. 42)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Effective counts:** N₁ = 0.8808 + 0.7311 + 0.0474 = **1.6593**; N₂ = **1.3407**. They add to 3.",
+            "**Weights:** π₁ = 1.6593/3 = **0.5531**, π₂ = **0.4469**.",
+            "**Means:** μ₁ = 2.6275/1.6593 = **1.5835**; μ₂ = 6.3725/1.3407 = **4.7531**.",
+            "**Variances** with the new means: σ₁² = **0.8147**, σ₂² = **3.8774**."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Two free checks",
+          "text": "N₁ + N₂ must equal the number of points, and N₁μ₁ + N₂μ₂ must equal the sum of the data (here 9).",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Divide by Nₖ, not by N. Use the **new** mean inside the variance."
+        }
+      ],
+      "check": {
+        "cards": [
+          33,
+          34
+        ],
+        "quiz": [
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "title": "EM in general, and covariance shapes (p. 39, 41, 43, 49–51)",
+      "lead": "Why we alternate, and when to stop.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**The circle:** to find the curves you need to know who belongs where; to know who belongs where you need the curves. EM breaks the circle by guessing, then improving."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Standardise the data if needed and fix K.",
+            "Choose starting means, variances and weights.",
+            "**E-step:** responsibilities.",
+            "Log-likelihood.",
+            "**M-step:** new parameters.",
+            "New log-likelihood. Repeat until it changes very little (p. 41, 43)."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Guarantee and limit",
+          "text": "The log-likelihood never goes down, but EM can stop at a **local** optimum. So the start matters, as in K-means.",
+          "color": "blue"
+        },
+        {
+          "type": "h",
+          "text": "One Gaussian: a favourite trick"
+        },
+        {
+          "type": "p",
+          "text": "With K = 1 every γ = 1, so the M-step gives the ordinary mean and the divide-by-N variance, whatever the start. It converges after one iteration. [2021 regular Q3](#/sem1/aiml-zg565/p-es-reg-2021/worked/3) gave 7 marks for this."
+        },
+        {
+          "type": "h",
+          "text": "Shapes (p. 29, 50)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "Shape of the clusters"
+          ],
+          "rows": [
+            [
+              "**spherical**",
+              "Round, sizes may differ"
+            ],
+            [
+              "**diag**",
+              "Ellipses lined up with the axes"
+            ],
+            [
+              "**tied**",
+              "All share the same shape, size and direction"
+            ],
+            [
+              "**full** (default in the code on p. 51)",
+              "Any ellipse"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Stanford CS229 · Lecture 14, Expectation-Maximization Algorithms (Autumn 2018)](https://www.youtube.com/watch?v=rVfZHWTwXSA): K-means, mixtures and EM at lecture depth."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          35,
+          36,
+          37
+        ],
+        "quiz": [
+          33,
+          34,
+          35
+        ]
+      }
+    },
+    {
+      "title": "K-means vs GMM in theory (p. 23–25)",
+      "lead": "Asked in all three 2026 papers.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "K-means",
+            "GMM"
+          ],
+          "rows": [
+            [
+              "Membership",
+              "Hard: 0 or 1",
+              "Soft: γ between 0 and 1"
+            ],
+            [
+              "Cluster shape",
+              "Round",
+              "Ellipse, any direction with full Σ"
+            ],
+            [
+              "Cluster size",
+              "Assumes similar",
+              "Learned through πₖ and Σₖ"
+            ],
+            [
+              "What it learns",
+              "K centres",
+              "πₖ, μₖ, Σₖ for each cluster"
+            ],
+            [
+              "Goal",
+              "Lowest SSE",
+              "Highest log-likelihood"
+            ],
+            [
+              "Cost",
+              "Cheap",
+              "More work, more parameters"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "\"Use a specific point\""
+        },
+        {
+          "type": "p",
+          "text": "The question often asks for one point. Take C(2, 3) with centres (1.667, 2) and (7, 5.333)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**K-means:** C belongs 100% to cluster 1. It has no effect on centre 2.",
+            "**GMM** (equal weights, round, σ² = 5 chosen for illustration): squared distances 1.111 and 30.444.",
+            "0.5e^{−0.1111} = 0.4474 and 0.5e^{−3.0444} = 0.0238.",
+            "γ₁ = 0.4474/0.4712 = **0.949**, γ₂ = **0.051**. C also pulls centre 2 a little."
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "A long cluster that K-means prefers to cut",
+            "height": 260,
+            "xlim": [
+              -1,
+              11
+            ],
+            "ylim": [
+              -1,
+              8
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "A long tilted cluster next to a round one. On these 13 points the lowest-SSE K-means answer (53.8) cuts the long cluster and gives its upper half to the round one. Keeping the two groups whole costs more (64.9). A GMM can model the long group with its own ellipse.",
+            "series": [
+              {
+                "px": "5.5+4.6*cos(t)-0.45*sin(t)",
+                "py": "4+2.6*cos(t)+0.8*sin(t)",
+                "kind": "line",
+                "color": "orange",
+                "label": "GMM ellipse"
+              },
+              {
+                "kind": "dots",
+                "color": "orange",
+                "points": [
+                  [
+                    1.6,
+                    1.9
+                  ],
+                  [
+                    2.8,
+                    2.3
+                  ],
+                  [
+                    4,
+                    3.4
+                  ],
+                  [
+                    5,
+                    3.5
+                  ],
+                  [
+                    5.8,
+                    4.4
+                  ],
+                  [
+                    7,
+                    4.7
+                  ],
+                  [
+                    8,
+                    5.6
+                  ],
+                  [
+                    9.3,
+                    6
+                  ]
+                ]
+              },
+              {
+                "px": "7.8+1.2*cos(t)",
+                "py": "1.2+1.2*sin(t)",
+                "kind": "line",
+                "color": "blue"
+              },
+              {
+                "kind": "dots",
+                "color": "blue",
+                "points": [
+                  [
+                    7.3,
+                    0.8
+                  ],
+                  [
+                    8.2,
+                    0.7
+                  ],
+                  [
+                    7.8,
+                    1.6
+                  ],
+                  [
+                    8.4,
+                    1.5
+                  ],
+                  [
+                    7.2,
+                    1.4
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "One sentence that earns marks",
+          "text": "K-means is a GMM with equal round clusters whose variance shrinks to zero. This is not on the slides; it is in Sourabh sir's Handbook, p. 86.",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          38,
+          39,
+          40
+        ],
+        "quiz": [
+          36,
+          37,
+          38
+        ]
+      }
+    },
+    {
+      "title": "Applications and types of clustering (p. 4, 52–54)",
+      "lead": "Short facts for one or two mark questions.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Used for",
+            "Example"
+          ],
+          "rows": [
+            [
+              "**Understanding** (p. 52)",
+              "Group related documents, genes with similar function, stocks that move together"
+            ],
+            [
+              "**Segmentation**",
+              "Customer groups for different campaigns"
+            ],
+            [
+              "**Outlier detection** (p. 21)",
+              "Points far from every centre"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What is not clustering (p. 53)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Supervised classification: labels are given.",
+            "Simple segmentation: dividing students by last name.",
+            "Results of a query: the grouping comes from outside.",
+            "Graph partitioning: related, but not the same."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Types (p. 54)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Partitional:** every point in exactly one group, as in K-means.",
+            "**Hierarchical:** nested groups in a tree."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          41,
+          42
+        ],
+        "quiz": [
+          39
+        ]
+      }
+    },
+    {
+      "title": "Exam playbook for clustering",
+      "lead": "What to write, in order, for each kind of question.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Question says…",
+            "Write this"
+          ],
+          "rows": [
+            [
+              "\"One iteration of K-means\"",
+              "Distance table → cluster column → new means (p. 8–9)"
+            ],
+            [
+              "\"Until convergence\"",
+              "Repeat the table; state \"assignments did not change\" and count that last check as an iteration"
+            ],
+            [
+              "\"Two initialisations\"",
+              "Run both → SSE of both (p. 13) → keep the lower → \"local optimum\" → K-means++ or restarts"
+            ],
+            [
+              "\"E-step\" or \"responsibilities\"",
+              "Table: π₁N₁, π₂N₂, Sum, γ₁, γ₂ (p. 40)"
+            ],
+            [
+              "\"Log-likelihood\"",
+              "Add ln of the Sum column (p. 41, 47)"
+            ],
+            [
+              "\"M-step\"",
+              "Nₖ → πₖ → μₖ → σₖ² (p. 42)"
+            ],
+            [
+              "\"Why do K-means and GMM differ?\"",
+              "Hard vs soft, and the variance is modelled. Quote one point's γ"
+            ],
+            [
+              "\"When is GMM better?\"",
+              "Elongated, overlapping or unequal clusters, with one sentence of reason"
+            ],
+            [
+              "\"K-medoids\"",
+              "Distances to medoids → cost → swap or new medoid → compare (p. 62–65)"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Say in one line which distance you use and whether σ or σ² was given.",
+            "Keep 4 decimals in an EM table.",
+            "Compare squared distances, but write plain ones if the question asks for distances."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "If a point is equally far from two centres, say which one you choose (usually the lower number) and continue."
+        },
+        {
+          "type": "note",
+          "label": "Also study",
+          "text": "- **Practise next:** [Mar 2026 makeup Q5](#/sem1/aiml-zg565/p-es-mkp-2026/worked/5), [2021 regular Q8](#/sem1/aiml-zg565/p-es-reg-2021/worked/8), [Practice Paper 01 Q6](#/sem1/aiml-zg565/p-pp01/worked/6).\n- **Sourabh sir's Handbook** p. 83–92, with May 2026 Q5 solved from p. 87.",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          43
+        ],
+        "quiz": [
+          40
+        ]
+      }
+    }
+  ],
+  "worked": [
+    {
+      "title": "K-means · May 2026 Q5(a): one full cycle (6 of 80 marks)",
+      "tags": [
+        "Past paper",
+        "K-means"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "x₁",
+            "x₂"
+          ],
+          "rows": [
+            [
+              "A",
+              "1",
+              "2"
+            ],
+            [
+              "B",
+              "2",
+              "1"
+            ],
+            [
+              "C",
+              "2",
+              "3"
+            ],
+            [
+              "D",
+              "6",
+              "5"
+            ],
+            [
+              "E",
+              "7",
+              "6"
+            ],
+            [
+              "F",
+              "8",
+              "5"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Starting centres μ₁ = A = (1, 2) and μ₂ = F = (8, 5), Euclidean distance. Do one complete K-means update: (i) assign every point, explaining how distance decides membership; (ii) find the new centres."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *K-Means Algorithm*, assign (p. 8) and move (p. 9)."
+        },
+        {
+          "label": "(i) Assign",
+          "text": "Each point joins the centre with the smaller distance.\n\n| Point | d to μ₁ | d to μ₂ | Cluster |\n|---|---|---|---|\n| A | 0.00 | 7.62 | 1 |\n| B | 1.41 | 7.21 | 1 |\n| C | 1.41 | 6.32 | 1 |\n| D | 5.83 | 2.00 | 2 |\n| E | 7.21 | 1.41 | 2 |\n| F | 7.62 | 0.00 | 2 |"
+        },
+        {
+          "label": "(ii) Centre 1",
+          "text": "Mean of A, B, C: ((1 + 2 + 2)/3, (2 + 1 + 3)/3) = **(1.667, 2)**."
+        },
+        {
+          "label": "(ii) Centre 2",
+          "text": "Mean of D, E, F: ((6 + 7 + 8)/3, (5 + 6 + 5)/3) = **(7, 5.333)**."
+        },
+        {
+          "label": "Extra line",
+          "text": "With the new centres every point keeps its cluster, so it has converged. SSE = 2.667 + 2.667 = 5.333."
+        }
+      ],
+      "answer": "{A, B, C} at (1.667, 2); {D, E, F} at (7, 5.333)."
+    },
+    {
+      "title": "K-means · Slides: weight and glucose, 8 people (p. 11–12)",
+      "tags": [
+        "Slides",
+        "K-means"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Candidate",
+            "Weight",
+            "Glucose"
+          ],
+          "rows": [
+            [
+              "1",
+              "72",
+              "185"
+            ],
+            [
+              "2",
+              "56",
+              "170"
+            ],
+            [
+              "3",
+              "60",
+              "168"
+            ],
+            [
+              "4",
+              "68",
+              "179"
+            ],
+            [
+              "5",
+              "72",
+              "182"
+            ],
+            [
+              "6",
+              "77",
+              "188"
+            ],
+            [
+              "7",
+              "70",
+              "180"
+            ],
+            [
+              "8",
+              "84",
+              "183"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Find the clusters with K = 2, using candidates 1 and 2 as the starting centres. (b) How many iterations before it stops?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *K-Means Algorithm*, assign (p. 8) and move (p. 9); *Example* (p. 11–12). Squared distances are enough for comparing."
+        },
+        {
+          "label": "Iteration 1",
+          "text": "Centres (72, 185) and (56, 170).\n\n| Cand. | d² to C1 | d² to C2 | Cluster |\n|---|---|---|---|\n| 1 | 0 | 481 | 1 |\n| 2 | 481 | 0 | 2 |\n| 3 | 433 | 20 | 2 |\n| 4 | 52 | 225 | 1 |\n| 5 | 9 | 400 | 1 |\n| 6 | 34 | 765 | 1 |\n| 7 | 29 | 296 | 1 |\n| 8 | 148 | 953 | 1 |"
+        },
+        {
+          "label": "New centres",
+          "text": "C1 = mean of 1, 4, 5, 6, 7, 8 = **(73.83, 182.83)**. C2 = mean of 2, 3 = **(58, 169)**."
+        },
+        {
+          "label": "Iteration 2",
+          "text": "| Cand. | d² to C1 | d² to C2 | Cluster |\n|---|---|---|---|\n| 1 | 8.1 | 452 | 1 |\n| 2 | 482.7 | 5 | 2 |\n| 3 | 411.4 | 5 | 2 |\n| 4 | 48.7 | 200 | 1 |\n| 5 | 4.1 | 365 | 1 |\n| 6 | 36.7 | 722 | 1 |\n| 7 | 22.7 | 265 | 1 |\n| 8 | 103.4 | 872 | 1 |\n\nNo one changed cluster."
+        },
+        {
+          "label": "(b)",
+          "text": "It stops after **2 iterations**; the second only confirms."
+        }
+      ],
+      "answer": "C1 = {1, 4, 5, 6, 7, 8} at (73.83, 182.83); C2 = {2, 3} at (58, 169); 2 iterations."
+    },
+    {
+      "title": "K-means · Sourabh P40: seven points to convergence",
+      "tags": [
+        "Sourabh sir",
+        "K-means"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "UrbanNest Realty clusters customers on delivery distance (x₁) and order value (x₂) with K-means, K = 2, Euclidean distance."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "x₁",
+            "x₂"
+          ],
+          "rows": [
+            [
+              "A",
+              "6",
+              "6"
+            ],
+            [
+              "B",
+              "5",
+              "7"
+            ],
+            [
+              "C",
+              "5",
+              "8"
+            ],
+            [
+              "D",
+              "4",
+              "2"
+            ],
+            [
+              "E",
+              "3",
+              "2"
+            ],
+            [
+              "F",
+              "4",
+              "0"
+            ],
+            [
+              "G",
+              "2",
+              "1"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Initial centroids C1 = (6, 6), C2 = (5, 7). (a) First iteration: assignments and new centroids. (b) Continue until assignments stop changing; give the number of iterations, clusters and centroids. (c) Final SSE. (d) Assign a new customer at (2, 4)."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *K-Means Algorithm*, E-step (p. 8) and M-step (p. 9); *Evaluating K-means Clusters*, SSE (p. 13)."
+        },
+        {
+          "label": "(a) Iteration 1",
+          "text": "Centroids (6, 6) and (5, 7).\n\n|  | d to C1 | d to C2 | Cluster |\n|---|---|---|---|\n| A | 0 | 1.4142 | C1 |\n| B | 1.4142 | 0 | C2 |\n| C | 2.2361 | 1 | C2 |\n| D | 4.4721 | 5.099 | C1 |\n| E | 5 | 5.3852 | C1 |\n| F | 6.3246 | 7.0711 | C1 |\n| G | 6.4031 | 6.7082 | C1 |\n\nNew centroids: **(3.8, 2.2)** and **(5, 7.5)**."
+        },
+        {
+          "label": "(b) Iteration 2",
+          "text": "Centroids (3.8, 2.2) and (5, 7.5).\n\n|  | d to C1 | d to C2 | Cluster |\n|---|---|---|---|\n| A | 4.3909 | 1.8028 | C2 |\n| B | 4.9477 | 0.5 | C2 |\n| C | 5.9228 | 0.5 | C2 |\n| D | 0.2828 | 5.5902 | C1 |\n| E | 0.8246 | 5.8523 | C1 |\n| F | 2.2091 | 7.5664 | C1 |\n| G | 2.1633 | 7.1589 | C1 |\n\nNew centroids: **(3.25, 1.25)** and **(5.3333, 7)**."
+        },
+        {
+          "label": "(b) Iteration 3",
+          "text": "Centroids (3.25, 1.25) and (5.3333, 7).\n\n|  | d to C1 | d to C2 | Cluster |\n|---|---|---|---|\n| A | 5.4886 | 1.2019 | C2 |\n| B | 6.0104 | 0.3333 | C2 |\n| C | 6.9732 | 1.0541 | C2 |\n| D | 1.0607 | 5.1747 | C1 |\n| E | 0.7906 | 5.5176 | C1 |\n| F | 1.4577 | 7.1259 | C1 |\n| G | 1.2748 | 6.8638 | C1 |\n\nNo point moved: converged."
+        },
+        {
+          "label": "(b) Result",
+          "text": "**3 iterations** (the last only confirms). C1 = {D, E, F, G} at (3.25, 1.25); C2 = {A, B, C} at (5.3333, 7)."
+        },
+        {
+          "label": "(c) SSE",
+          "text": "Squared distances A to G: 1.4444 + 0.1111 + 1.1111 + 1.125 + 0.625 + 2.125 + 1.625 = **8.1667**."
+        },
+        {
+          "label": "(d) New customer",
+          "text": "Distances 3.0208 to C1 and 4.4845 to C2 ⇒ **C1**."
+        },
+        {
+          "label": "Watch",
+          "text": "Move the centroids only after **all** points are assigned. Stop when assignments stop changing, not when centroids move only a little. SSE uses squared distances."
+        }
+      ],
+      "answer": "After iteration 1: (3.8, 2.2), (5, 7.5). Final after 3: {D, E, F, G} at (3.25, 1.25), {A, B, C} at (5.3333, 7); SSE 8.1667; (2, 4) ⇒ C1."
+    },
+    {
+      "title": "K-means · Sourabh P41: two starts, compare SSE",
+      "tags": [
+        "Sourabh sir",
+        "K-means",
+        "Initialisation"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "SafeHaul Logistics clusters seven stores by session minutes with K-means, K = 2: 3, 4, 7, 16, 17, 24, 29. Analyst A starts from (2, 9), Analyst B from (20, 25)."
+        },
+        {
+          "type": "p",
+          "text": "(a) Run A to convergence. (b) Run B to convergence. (c) SSE of both; which is better? (d) Name one initialisation scheme that reduces this risk."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *K-Means Algorithm*, E-step (p. 8) and M-step (p. 9); *Evaluating K-means Clusters*, SSE (p. 13); *Importance of Choosing Initial Centroids* (p. 14)."
+        },
+        {
+          "label": "(a) Analyst A",
+          "text": "| Iter | Centroids | Cluster 1 | Cluster 2 | New centroids |\n|---|---|---|---|---|\n| 1 | 2, 9 | 3, 4 | 7, 16, 17, 24, 29 | 3.5, 18.6 |\n| 2 | 3.5, 18.6 | 3, 4, 7 | 16, 17, 24, 29 | 4.6667, 21.5 |\n| 3 | 4.6667, 21.5 | 3, 4, 7 | 16, 17, 24, 29 | 4.6667, 21.5 |\n\nConverged: **{3, 4, 7} and {16, 17, 24, 29}**, centroids 4.6667 and 21.5."
+        },
+        {
+          "label": "(b) Analyst B",
+          "text": "| Iter | Centroids | Cluster 1 | Cluster 2 | New centroids |\n|---|---|---|---|---|\n| 1 | 20, 25 | 3, 4, 7, 16, 17 | 24, 29 | 9.4, 26.5 |\n| 2 | 9.4, 26.5 | 3, 4, 7, 16, 17 | 24, 29 | 9.4, 26.5 |\n\nConverged: **{3, 4, 7, 16, 17} and {24, 29}**, centroids 9.4 and 26.5."
+        },
+        {
+          "label": "(c) SSE",
+          "text": "A: **121.6667**. B: **189.7**. **A is better** (lower SSE)."
+        },
+        {
+          "label": "(d) Safer start",
+          "text": "**K-means++** (spread-out starting centroids), or several random restarts keeping the lowest SSE. The name K-means++ is not on the slides."
+        },
+        {
+          "label": "Watch",
+          "text": "Two runs need not reach the same answer. Compare by SSE, not by the number of iterations. Do not stop after one iteration."
+        }
+      ],
+      "answer": "A: {3, 4, 7} | {16, 17, 24, 29}, SSE 121.6667. B: {3, 4, 7, 16, 17} | {24, 29}, SSE 189.7. A is better; use K-means++ or restarts."
+    },
+    {
+      "title": "GMM · Slides: three documents, two features (p. 43–48)",
+      "tags": [
+        "Slides",
+        "GMM",
+        "EM"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Word 1",
+            "Word 2"
+          ],
+          "rows": [
+            [
+              "Doc 1",
+              "2",
+              "2"
+            ],
+            [
+              "Doc 2",
+              "4",
+              "5"
+            ],
+            [
+              "Doc 3",
+              "7",
+              "2"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Means",
+            "SDs",
+            "Weight"
+          ],
+          "rows": [
+            [
+              "Cluster 1",
+              "(3, 3)",
+              "(4, 0.707)",
+              "0.5"
+            ],
+            [
+              "Cluster 2",
+              "(4, 4)",
+              "(0.5, 0.707)",
+              "0.5"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "The two features are uncorrelated inside each cluster. (a) E-step. (b) Log-likelihood. (c) M-step for cluster 1."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *EM algorithm for GMM*, E-step (p. 40), log-likelihood (p. 41), M-step (p. 42); worked on *GMM* (p. 44–48)."
+        },
+        {
+          "label": "Set-up",
+          "text": "These are **SDs**, so square them: variances (16, 0.5) and (0.25, 0.5). With no correlation, the 2-D density is the product of two 1-D densities (p. 44)."
+        },
+        {
+          "label": "(a) Doc 1, cluster 1",
+          "text": "0.5 × N(2; 3, 16) × N(2; 3, 0.5) = 0.5 × 0.0967 × 0.2076 = **0.0100**."
+        },
+        {
+          "label": "(a) Table",
+          "text": "|  | π₁N₁ | π₂N₂ | Sum | γ₁ | γ₂ |\n|---|---|---|---|---|---|\n| Doc 1 | 0.0100 | 0.0000 | 0.0100 | 0.9999 | 0.0001 |\n| Doc 2 | 0.0005 | 0.0828 | 0.0833 | 0.0060 | 0.9940 |\n| Doc 3 | 0.0063 | 0.0000 | 0.0063 | 1.0000 | 0.0000 |"
+        },
+        {
+          "label": "(b) Log-likelihood",
+          "text": "ln of each Sum, added: **−12.16** (slide p. 47: −12.16)."
+        },
+        {
+          "label": "(c) Count and weight",
+          "text": "N₁ = 0.9999 + 0.0060 + 1.0000 = **2.0059**. π₁ = 2.0059/3 = **0.67**."
+        },
+        {
+          "label": "(c) Mean",
+          "text": "Word 1: (0.9999 × 2 + 0.0060 × 4 + 1 × 7)/2.0059 = **4.50**. Word 2: (0.9999 × 2 + 0.0060 × 5 + 1 × 2)/2.0059 = **2.01**."
+        },
+        {
+          "label": "(c) Variance",
+          "text": "Weighted squared deviations from the new mean, divided by N₁: **(6.23, 0.03)**. Take square roots if SDs are asked: (2.50, 0.16)."
+        }
+      ],
+      "answer": "Docs 1 and 3 belong to cluster 1, Doc 2 to cluster 2; log L = −12.16; cluster 1: π 0.67, mean (4.50, 2.01), variance (6.23, 0.03)."
+    },
+    {
+      "title": "GMM · Sourabh P43: one EM step, equal variances",
+      "tags": [
+        "Sourabh sir",
+        "GMM",
+        "EM"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "CloudNine Telecom fits a two-component Gaussian mixture by EM to the data −3, −2, 0, 2, 5. Start: π₁ = 0.6, π₂ = 0.4; μ₁ = −1, μ₂ = 4; σ₁² = σ₂² = 2."
+        },
+        {
+          "type": "p",
+          "text": "(a) E-step: responsibilities for every point. (b) Log-likelihood under the starting parameters. (c) M-step: new π, μ and σ². (d) One K-means iteration from centroids μ₁, μ₂ gives which centroids? Why do they differ from the GMM means?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *EM algorithm for GMM*, E-step (p. 40), log-likelihood (p. 41), M-step (p. 42); *GMM* worked example (p. 47–48)."
+        },
+        {
+          "label": "Density",
+          "text": "N(x; μ, σ²) = (1/√(2πσ²)) · exp(−(x − μ)²/(2σ²))."
+        },
+        {
+          "label": "(a) E-step",
+          "text": "| x | π₁N₁ | π₂N₂ | Sum | γ₁ | γ₂ |\n|---|---|---|---|---|---|\n| −3 | 0.0623 | 5.399 × 10^{−7} | 0.0623 | 1 | 0 |\n| −2 | 0.1318 | 1.393 × 10^{−5} | 0.1318 | 0.9999 | 0.0001 |\n| 0 | 0.1318 | 0.0021 | 0.1339 | 0.9846 | 0.0154 |\n| 2 | 0.0178 | 0.0415 | 0.0594 | 0.3006 | 0.6994 |\n| 5 | 2.089 × 10^{−5} | 0.0879 | 0.0879 | 0.0002 | 0.9998 |\n\nEach γ is its π·N divided by the sum of that row."
+        },
+        {
+          "label": "(b) Log-likelihood",
+          "text": "Add the ln of the Sum column: **−12.0692**."
+        },
+        {
+          "label": "(c) Weights",
+          "text": "N₁ = Σγ₁ = 3.2853, N₂ = 1.7147. Divide by 5: π₁ = **0.6571**, π₂ = **0.3429**."
+        },
+        {
+          "label": "(c) Means",
+          "text": "μ₁ = Σγ₁x/N₁ = −4.3974/3.2853 = **−1.3385**. μ₂ = 6.3974/1.7147 = **3.7309**."
+        },
+        {
+          "label": "(c) Variances",
+          "text": "σ² = Σγ(x − new μ)²/N: σ₁² = **2.533**, σ₂² = **2.2887**."
+        },
+        {
+          "label": "(d) K-means",
+          "text": "Clusters {−3, −2, 0} and {2, 5} ⇒ centroids **−1.6667** and **3.5**. K-means gives each point wholly to one cluster and ignores the variances; GMM splits each point by its responsibility."
+        },
+        {
+          "label": "Watch",
+          "text": "Normalise across each row, not down a column. Use the **new** means in the variance. Keep the mixing weights π in the E-step."
+        }
+      ],
+      "answer": "γ₁ = 1, 0.9999, 0.9846, 0.3006, 0.0002; log L = −12.0692; π (0.6571, 0.3429), μ (−1.3385, 3.7309), σ² (2.533, 2.2887); K-means −1.6667, 3.5."
+    },
+    {
+      "title": "GMM · Sourabh P44: one EM step, unequal variances",
+      "tags": [
+        "Sourabh sir",
+        "GMM",
+        "EM"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "FreshBasket fits a two-component Gaussian mixture by EM to the data −4, −3, −1, 1, 2. Start: π₁ = 0.4, π₂ = 0.6; μ₁ = −2, μ₂ = 1; σ₁² = 2, σ₂² = 1."
+        },
+        {
+          "type": "p",
+          "text": "(a) E-step: responsibilities for every point. (b) Log-likelihood under the starting parameters. (c) M-step: new π, μ and σ². (d) One K-means iteration from centroids μ₁, μ₂ gives which centroids? Why do they differ from the GMM means?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *EM algorithm for GMM*, E-step (p. 40), log-likelihood (p. 41), M-step (p. 42); *GMM* worked example (p. 47–48)."
+        },
+        {
+          "label": "Density",
+          "text": "N(x; μ, σ²) = (1/√(2πσ²)) · exp(−(x − μ)²/(2σ²))."
+        },
+        {
+          "label": "(a) E-step",
+          "text": "| x | π₁N₁ | π₂N₂ | Sum | γ₁ | γ₂ |\n|---|---|---|---|---|---|\n| −4 | 0.0415 | 8.920 × 10^{−7} | 0.0415 | 1 | 0 |\n| −3 | 0.0879 | 8.030 × 10^{−5} | 0.088 | 0.9991 | 0.0009 |\n| −1 | 0.0879 | 0.0324 | 0.1203 | 0.7307 | 0.2693 |\n| 1 | 0.0119 | 0.2394 | 0.2513 | 0.0473 | 0.9527 |\n| 2 | 0.0021 | 0.1452 | 0.1472 | 0.014 | 0.986 |\n\nEach γ is its π·N divided by the sum of that row."
+        },
+        {
+          "label": "(b) Log-likelihood",
+          "text": "Add the ln of the Sum column: **−11.0276**."
+        },
+        {
+          "label": "(c) Weights",
+          "text": "N₁ = Σγ₁ = 2.7911, N₂ = 2.2089. Divide by 5: π₁ = **0.5582**, π₂ = **0.4418**."
+        },
+        {
+          "label": "(c) Means",
+          "text": "μ₁ = Σγ₁x/N₁ = −7.6524/2.7911 = **−2.7417**. μ₂ = 2.6524/2.2089 = **1.2008**."
+        },
+        {
+          "label": "(c) Variances",
+          "text": "σ² = Σγ(x − new μ)²/N: σ₁² = **1.7358**, σ₂² = **0.9006**."
+        },
+        {
+          "label": "(d) K-means",
+          "text": "Clusters {−4, −3, −1} and {1, 2} ⇒ centroids **−2.6667** and **1.5**. K-means gives each point wholly to one cluster and ignores the variances; GMM splits each point by its responsibility."
+        },
+        {
+          "label": "Watch",
+          "text": "Normalise across each row, not down a column. Use the **new** means in the variance. Keep the mixing weights π in the E-step."
+        }
+      ],
+      "answer": "γ₁ = 1, 0.9991, 0.7307, 0.0473, 0.014; log L = −11.0276; π (0.5582, 0.4418), μ (−2.7417, 1.2008), σ² (1.7358, 0.9006); K-means −2.6667, 1.5."
+    },
+    {
+      "title": "GMM · Short example from the lesson: data 1, 2, 6",
+      "tags": [
+        "Lesson example",
+        "GMM",
+        "EM"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Data 1, 2, 6. Start: π = (0.5, 0.5), μ = (1, 5), σ² = (4, 4). Do one EM iteration and give the starting log-likelihood."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *EM algorithm for GMM*, E-step (p. 40), log-likelihood (p. 41), M-step (p. 42)."
+        },
+        {
+          "label": "E-step",
+          "text": "| x | π₁N₁ | π₂N₂ | Sum | γ₁ | γ₂ |\n|---|---|---|---|---|---|\n| 1 | 0.0997 | 0.0135 | 0.1132 | 0.8808 | 0.1192 |\n| 2 | 0.0880 | 0.0324 | 0.1204 | 0.7311 | 0.2689 |\n| 6 | 0.0044 | 0.0880 | 0.0924 | 0.0474 | 0.9526 |"
+        },
+        {
+          "label": "Log-likelihood",
+          "text": "**−6.6769**."
+        },
+        {
+          "label": "Counts, weights",
+          "text": "N = (1.6593, 1.3407); π = **(0.5531, 0.4469)**."
+        },
+        {
+          "label": "Means",
+          "text": "**(1.5835, 4.7531)**."
+        },
+        {
+          "label": "Variances",
+          "text": "With the new means: **(0.8147, 3.8774)**."
+        }
+      ],
+      "answer": "π (0.5531, 0.4469), μ (1.5835, 4.7531), σ² (0.8147, 3.8774); log L −6.6769."
+    },
+    {
+      "title": "K-means vs GMM · May 2026 Q5(b)–(d): responsibilities, weights, when GMM wins (9 of 80 marks)",
+      "tags": [
+        "Past paper",
+        "GMM",
+        "K-means"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Use the six points of Q5(a) and the centres after one cycle, (1.667, 2) and (7, 5.333)."
+        },
+        {
+          "type": "p",
+          "text": "(b) Explain the key difference between K-means assignments and GMM responsibilities, using a specific point. [4] (c) How is clustering done with a GMM, and what do the mixing weights mean? [2] (d) Give a data characteristic for which GMM beats K-means, and why. [3]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *K means – Hard clustering* (p. 23); *GMM - soft Clustering* (p. 25); *GMM equations* (p. 38); *EM algorithm for GMM* (p. 40–42)."
+        },
+        {
+          "label": "(b) K-means",
+          "text": "Take C(2, 3). Its squared distances are 1.111 and 30.444, so it belongs to cluster 1 with membership exactly 1, and to cluster 2 with 0."
+        },
+        {
+          "label": "(b) GMM",
+          "text": "With equal weights and round clusters, σ² = 5 (chosen for illustration): 0.5e^{−0.1111} = 0.4474 and 0.5e^{−3.0444} = 0.0238. So γ = **(0.949, 0.051)**."
+        },
+        {
+          "label": "(b) Why it matters",
+          "text": "The responsibility shows how sure the model is. C also gives 5.1% of its weight to centre 2 in the M-step; in K-means it gives none."
+        },
+        {
+          "label": "(c) Clustering with a GMM",
+          "text": "Model p(x) = ΣπₖN(x | μₖ, Σₖ). Start with a guess, then repeat: E-step (responsibilities), M-step (new π, μ, Σ), until the log-likelihood settles. For a hard label, pick the largest γ."
+        },
+        {
+          "label": "(c) Mixing weights",
+          "text": "πₖ is the prior probability that a random point comes from cluster k, i.e. its share of the data. πₖ ≥ 0, they add to 1, and πₖ = Nₖ/N."
+        },
+        {
+          "label": "(d) When GMM wins",
+          "text": "**Elongated clusters** (features correlated inside a cluster). K-means only compares distances to centres, so it assumes round groups. A GMM learns a covariance for each cluster, so it follows the ellipse. Overlapping or unequal clusters are also valid answers."
+        }
+      ],
+      "answer": "K-means: C is 100% in cluster 1. GMM (σ² = 5): 0.949 and 0.051. Mixing weight = share of the data. GMM wins on elongated, overlapping or unequal clusters."
+    },
+    {
+      "title": "Medoids and validity · Slides: K-medoids on six points (p. 63–65)",
+      "tags": [
+        "Slides",
+        "K-medoids"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "x₁",
+            "x₂"
+          ],
+          "rows": [
+            [
+              "A",
+              "1",
+              "1"
+            ],
+            [
+              "B",
+              "2",
+              "3"
+            ],
+            [
+              "C",
+              "4",
+              "1"
+            ],
+            [
+              "D",
+              "8",
+              "1"
+            ],
+            [
+              "E",
+              "9",
+              "3"
+            ],
+            [
+              "F",
+              "11",
+              "1"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "K-medoids with K = 2 and Euclidean distance. Starting medoids: A and D. Find the final medoids and clusters."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *The K-Medoid Clustering Method* (p. 62); *Example* (p. 63–65)."
+        },
+        {
+          "label": "Assign",
+          "text": "|  | d to A | d to D | Medoid |\n|---|---|---|---|\n| A | 0.00 | 7.00 | A |\n| B | 2.24 | 6.32 | A |\n| C | 3.00 | 4.00 | A |\n| D | 7.00 | 0.00 | D |\n| E | 8.25 | 2.24 | D |\n| F | 10.00 | 3.00 | D |"
+        },
+        {
+          "label": "New medoid of {A, B, C}",
+          "text": "| Candidate | Distances | Total |\n|---|---|---|\n| A | 2.24 + 3.00 | 5.24 |\n| B | 2.24 + 2.83 | 5.06 |\n| C | 3.00 + 2.83 | 5.83 |\n\nSmallest: **B**."
+        },
+        {
+          "label": "New medoid of {D, E, F}",
+          "text": "| Candidate | Distances | Total |\n|---|---|---|\n| D | 2.24 + 3.00 | 5.24 |\n| E | 2.24 + 2.83 | 5.06 |\n| F | 3.00 + 2.83 | 5.83 |\n\nSmallest: **E**."
+        },
+        {
+          "label": "Assign again",
+          "text": "|  | d to B | d to E | Medoid |\n|---|---|---|---|\n| A | 2.24 | 8.25 | B |\n| B | 0.00 | 7.00 | B |\n| C | 2.83 | 5.39 | B |\n| D | 6.32 | 2.24 | E |\n| E | 7.00 | 0.00 | E |\n| F | 9.22 | 2.83 | E |\n\nThe clusters are the same, so it has converged."
+        }
+      ],
+      "answer": "Medoids B(2, 3) and E(9, 3); clusters {A, B, C} and {D, E, F}."
+    },
+    {
+      "title": "Medoids and validity · Sourabh P42: PAM swap with Manhattan distance",
+      "tags": [
+        "Sourabh sir",
+        "K-medoids"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "MediQuick Labs groups seven depots with K-medoids (K = 2) and Manhattan distance."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Depot",
+            "x₁",
+            "x₂"
+          ],
+          "rows": [
+            [
+              "A",
+              "6",
+              "6"
+            ],
+            [
+              "B",
+              "7",
+              "4"
+            ],
+            [
+              "C",
+              "8",
+              "4"
+            ],
+            [
+              "D",
+              "6",
+              "5"
+            ],
+            [
+              "E",
+              "8",
+              "2"
+            ],
+            [
+              "F",
+              "1",
+              "5"
+            ],
+            [
+              "G",
+              "4",
+              "4"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Initial medoids: F and D. (a) Assign each depot and compute the total cost. (b) PAM considers swapping medoid F with E: new assignment and cost. (c) Is the swap accepted? Give the clusters and medoids. (d) Compute the mean of the cluster containing the first medoid. Is it an actual depot?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *The K-Medoid Clustering Method* (p. 62) and its example (p. 63–65); Manhattan distance, *Special Cases of Minkowski* (Lecture 9 slides, p. 16)."
+        },
+        {
+          "label": "(a) Medoids F, D",
+          "text": "|  | d to F | d to D | Medoid |\n|---|---|---|---|\n| A | 6 | 1 | D |\n| B | 7 | 2 | D |\n| C | 8 | 3 | D |\n| D | 5 | 0 | D |\n| E | 10 | 5 | D |\n| F | 0 | 5 | F |\n| G | 4 | 3 | D |\n\nCost = sum of the smaller distances = **14**."
+        },
+        {
+          "label": "(b) Medoids E, D",
+          "text": "|  | d to E | d to D | Medoid |\n|---|---|---|---|\n| A | 6 | 1 | D |\n| B | 3 | 2 | D |\n| C | 2 | 3 | E |\n| D | 5 | 0 | D |\n| E | 0 | 5 | E |\n| F | 10 | 5 | D |\n| G | 6 | 3 | D |\n\nCost = **13**."
+        },
+        {
+          "label": "(c) Decide",
+          "text": "13 < 14 ⇒ **swap accepted**. Medoids E and D; clusters {C, E} and {A, B, D, F, G}."
+        },
+        {
+          "label": "(d) Mean",
+          "text": "Mean of C (8, 4) and E (8, 2) = **(8, 3)**. It is not a depot; a medoid always is an actual data point."
+        },
+        {
+          "label": "Watch",
+          "text": "Use Manhattan, not Euclidean. Medoids add 0 to the cost. Accept a swap only if the cost falls."
+        }
+      ],
+      "answer": "Cost 14, then 13 after the swap: accepted. Medoids E, D; {C, E} and {A, B, D, F, G}; mean (8, 3) is not a depot."
+    },
+    {
+      "title": "Medoids and validity · Sourabh P45: SSE, separation and silhouette",
+      "tags": [
+        "Sourabh sir",
+        "Silhouette",
+        "SSE"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "SolarNest's clustering produced C1 = {P1, P2, P3} and C2 = {P4, P5, P6}."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "x₁",
+            "x₂",
+            "Cluster"
+          ],
+          "rows": [
+            [
+              "P1",
+              "4",
+              "4",
+              "C1"
+            ],
+            [
+              "P2",
+              "4",
+              "2",
+              "C1"
+            ],
+            [
+              "P3",
+              "2",
+              "2",
+              "C1"
+            ],
+            [
+              "P4",
+              "6",
+              "7",
+              "C2"
+            ],
+            [
+              "P5",
+              "5",
+              "6",
+              "C2"
+            ],
+            [
+              "P6",
+              "6",
+              "5",
+              "C2"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Both centroids and the overall mean. (b) Cohesion (within-cluster SSE, WSS). (c) Separation BSS = Σ|Cₖ|·‖μₖ − μ‖², and verify WSS + BSS = TSS. (d) Silhouette of P1 (Euclidean)."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Evaluating K-means Clusters*, SSE (p. 13); *Internal Measures: Silhouette Coefficient*, s = 1 − a/b when a < b (p. 72). BSS is not on the slides; the question gives it."
+        },
+        {
+          "label": "(a) Centroids",
+          "text": "μ₁ = **(3.3333, 2.6667)**, μ₂ = **(5.6667, 6)**, overall μ = **(4.5, 4.3333)**."
+        },
+        {
+          "label": "(b) WSS",
+          "text": "2.2222 + 0.8889 + 2.2222 + 1.1111 + 0.4444 + 1.1111 = **8**."
+        },
+        {
+          "label": "(c) BSS and check",
+          "text": "3 × 4.1389 + 3 × 4.1389 = **24.8333**. TSS = Σ‖x − μ‖² = **32.8333** = 8 + 24.8333 ✓."
+        },
+        {
+          "label": "(d) a",
+          "text": "Average distance from P1 to P2 and P3: (2 + 2.8284)/2 = 2.4142."
+        },
+        {
+          "label": "(d) b",
+          "text": "Average distance from P1 to C2: (3.6056 + 2.2361 + 2.2361)/3 = 2.6926."
+        },
+        {
+          "label": "(d) Silhouette",
+          "text": "s = 1 − 2.4142/2.6926 = **0.1034**. Near 0, so P1 lies close to the border between the clusters."
+        },
+        {
+          "label": "Watch",
+          "text": "Multiply by the cluster size in BSS. The silhouette uses plain distances, not squared. Leave P1 itself out of a."
+        }
+      ],
+      "answer": "Centroids (3.3333, 2.6667), (5.6667, 6), mean (4.5, 4.3333); WSS 8; BSS 24.8333; TSS 32.8333; s(P1) = 0.1034."
+    }
+  ],
+  "labs": [],
+  "flashcards": [
+    {
+      "tag": "Prereq",
+      "front": "Euclidean and Manhattan distance between (x₁, x₂) and (y₁, y₂)?",
+      "back": "Euclidean: √((x₁ − y₁)² + (x₂ − y₂)²). Manhattan: |x₁ − y₁| + |x₂ − y₂|."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Mean of several points?",
+      "back": "Average each coordinate separately."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Normal density N(x; μ, σ²)?",
+      "back": "1/√(2πσ²) · exp(−(x − μ)²/(2σ²)). It uses the variance σ²."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Weighted mean of x with weights w?",
+      "back": "Σwx / Σw: divide by the sum of the weights, not by the number of points."
+    },
+    {
+      "tag": "Prereq",
+      "front": "How do you turn two positive scores into probabilities?",
+      "back": "Divide each by their sum. Scores 0.03 and 0.01 give 0.75 and 0.25."
+    },
+    {
+      "tag": "Definition",
+      "front": "Supervised vs unsupervised learning?",
+      "back": "Supervised learning has labels to copy. Unsupervised learning has only the features and looks for groups."
+    },
+    {
+      "tag": "Definition",
+      "front": "Hard vs soft clustering?",
+      "back": "Hard: each point is in exactly one cluster (K-means). Soft: each point has a probability for every cluster (GMM)."
+    },
+    {
+      "tag": "Exam",
+      "front": "What has clustering been worth in the ML end-sems?",
+      "back": "38.5 of 200 marks over five papers (19.3%): #2 of all ML chapters, asked in every paper."
+    },
+    {
+      "tag": "Exam",
+      "front": "The three clustering question types?",
+      "back": "K-means by hand (often two different starts), one EM step for a GMM, and K-means vs GMM in words."
+    },
+    {
+      "tag": "Handout",
+      "front": "What does the handout list for CS 14?",
+      "back": "K-means clustering, mixture models for probabilistic clustering, review of the EM algorithm, applications."
+    },
+    {
+      "tag": "Formula",
+      "front": "The four M-step formulas for a GMM?",
+      "back": "Nₖ = Σγ; μₖ = Σγx / Nₖ; σₖ² = Σγ(x − new μₖ)² / Nₖ; πₖ = Nₖ / N. Slide p. 42."
+    },
+    {
+      "tag": "Method",
+      "front": "The two repeating steps of K-means?",
+      "back": "Assign each point to its nearest centre, then move each centre to the mean of its points. Stop when no point changes cluster."
+    },
+    {
+      "tag": "Formula",
+      "front": "What does K-means minimise?",
+      "back": "J = ΣΣ rₙₖ‖xₙ − μₖ‖²: the total squared distance from points to their own centres (p. 5)."
+    },
+    {
+      "tag": "Fact",
+      "front": "Why does K-means always stop?",
+      "back": "Neither step can increase J, and there are only finitely many ways to split the points."
+    },
+    {
+      "tag": "Formula",
+      "front": "SSE of a clustering?",
+      "back": "Add the squared distance from every point to its own centre (p. 13). Of two clusterings with the same K, the smaller SSE is better."
+    },
+    {
+      "tag": "Trap",
+      "front": "Does K-means find the best clustering?",
+      "back": "Only a local optimum. A different start can give a different, worse answer."
+    },
+    {
+      "tag": "Method",
+      "front": "Two ways to make the start safer?",
+      "back": "Run several random starts and keep the lowest SSE, or use K-means++ (spread-out starting centres)."
+    },
+    {
+      "tag": "Method",
+      "front": "Elbow method?",
+      "back": "Plot SSE against K and pick the K where the curve bends: big drops before it, small drops after (p. 20, 57)."
+    },
+    {
+      "tag": "Trap",
+      "front": "Why not just choose the K with the lowest SSE?",
+      "back": "SSE keeps falling as K grows and reaches 0 when every point is its own cluster."
+    },
+    {
+      "tag": "Fact",
+      "front": "When does K-means do badly?",
+      "back": "Clusters of different sizes, different densities or non-round shapes, and data with outliers (p. 15–18)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Outlier score from K-means?",
+      "back": "Distance of the point to its centre ÷ average distance in that cluster. Higher means more likely an outlier (p. 21)."
+    },
+    {
+      "tag": "Fact",
+      "front": "Why should features be scaled before K-means?",
+      "back": "Distances are dominated by the feature with the largest numbers."
+    },
+    {
+      "tag": "Definition",
+      "front": "Medoid?",
+      "back": "The actual data point in a cluster with the smallest total distance to the others (p. 61, 64)."
+    },
+    {
+      "tag": "Fact",
+      "front": "Why is K-medoids less affected by outliers than K-means?",
+      "back": "The centre must be a real, central point, and distances are not squared."
+    },
+    {
+      "tag": "Method",
+      "front": "PAM swap test?",
+      "back": "Swap a medoid with a non-medoid, recompute the total cost, and accept only if it falls (p. 62)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Silhouette of a point?",
+      "back": "a = average distance to its own cluster, b = smallest average distance to another cluster. s = 1 − a/b when a < b (p. 72)."
+    },
+    {
+      "tag": "Fact",
+      "front": "How do you read a silhouette value?",
+      "back": "Near 1: well placed. Near 0: on a border. Negative: probably in the wrong cluster."
+    },
+    {
+      "tag": "Definition",
+      "front": "External vs internal vs relative index?",
+      "back": "External compares with known labels (entropy). Internal uses only the data (SSE). Relative compares two clusterings (p. 68)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Gaussian mixture model?",
+      "back": "p(x) = Σ πₖ N(x | μₖ, Σₖ): the data comes from K bell curves, each with a weight, a mean and a spread (p. 38)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Mixing weight πₖ?",
+      "back": "The share of the data expected from component k, before seeing where a point lies. The weights are ≥ 0 and add to 1."
+    },
+    {
+      "tag": "Definition",
+      "front": "Latent variable in a GMM?",
+      "back": "Which component produced each point. We never observe it; the responsibilities estimate it."
+    },
+    {
+      "tag": "Method",
+      "front": "E-step for one point?",
+      "back": "Compute πₖN(x | μₖ, σₖ²) for every k, then divide each by their sum (p. 40)."
+    },
+    {
+      "tag": "Trap",
+      "front": "Which way do responsibilities add to 1?",
+      "back": "Across each row: one point, all clusters. The columns add to Nₖ, not to 1."
+    },
+    {
+      "tag": "Method",
+      "front": "M-step order?",
+      "back": "Nₖ first, then πₖ = Nₖ/N, then the new mean, then the variance with the new mean (p. 42)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Log-likelihood of a GMM?",
+      "back": "For each point add πₖNₖ over the clusters, take ln, then add over the points (p. 41, 47)."
+    },
+    {
+      "tag": "Method",
+      "front": "EM in one line?",
+      "back": "Guess the parameters, compute memberships (E), re-estimate the parameters (M), repeat until the log-likelihood stops improving."
+    },
+    {
+      "tag": "Fact",
+      "front": "What does EM guarantee?",
+      "back": "The log-likelihood never falls from one iteration to the next. It may still stop at a local optimum."
+    },
+    {
+      "tag": "Fact",
+      "front": "Covariance types on slide p. 50?",
+      "back": "Spherical: round, different sizes allowed. Diag: ellipses along the axes. Tied: all clusters share one shape. The default, full, allows any ellipse."
+    },
+    {
+      "tag": "Exam",
+      "front": "K-means vs GMM: the two differences to always write?",
+      "back": "Membership: hard 0/1 vs a probability. Shape: round and similar-sized vs elliptical, with its own spread and weight."
+    },
+    {
+      "tag": "Fact",
+      "front": "How is K-means a special case of GMM?",
+      "back": "Use equal, round Gaussians and shrink the variance towards 0. Every γ becomes 0 or 1 and the M-step becomes the plain mean."
+    },
+    {
+      "tag": "Exam",
+      "front": "When is GMM the better choice?",
+      "back": "Clusters that are elongated, overlapping or of unequal spread or size, or when you need a confidence for each point."
+    },
+    {
+      "tag": "Definition",
+      "front": "Partitional vs hierarchical clustering?",
+      "back": "Partitional: each point in exactly one group. Hierarchical: groups inside groups, drawn as a tree (p. 54)."
+    },
+    {
+      "tag": "Fact",
+      "front": "Name three things that are not cluster analysis.",
+      "back": "Supervised classification, simple segmentation by a rule (such as last name), and the results of a query (p. 53)."
+    },
+    {
+      "tag": "Trap",
+      "front": "Three easy ways to lose marks in this chapter?",
+      "back": "Stopping K-means before assignments repeat; using SD where the variance belongs; using the old mean in the M-step variance."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "numeric",
+      "q": "Euclidean distance from (2, 1) to (8, 5)?",
+      "answer": 7.211103,
+      "tolerance": 0.01,
+      "explain": "√(6² + 4²) = √52 = 7.21.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "First coordinate of the mean of (6, 5), (7, 6), (8, 5)?",
+      "answer": 7,
+      "tolerance": 0.001,
+      "explain": "(6 + 7 + 8)/3 = 7.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "N(x; μ, σ²) at x = 2, μ = 1, σ² = 1?",
+      "answer": 0.241971,
+      "tolerance": 0.001,
+      "explain": "0.3989 × e^{−0.5} = 0.3989 × 0.6065 = 0.2420.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "Weighted mean of 1 and 4 with weights 0.9 and 0.2?",
+      "answer": 1.545455,
+      "tolerance": 0.002,
+      "explain": "(0.9 × 1 + 0.2 × 4)/(0.9 + 0.2) = 1.7/1.1 = 1.5455.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "Two components have prior × density 0.06 and 0.02 at a point. Posterior of the first?",
+      "answer": 0.75,
+      "tolerance": 0.001,
+      "explain": "0.06/(0.06 + 0.02) = 0.75.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "mcq",
+      "q": "Which task is clustering?",
+      "options": [
+        "Predict house price from size",
+        "Group customers by behaviour, with no labels",
+        "Classify email as spam using labelled mail",
+        "Sort students by last name"
+      ],
+      "answer": 1,
+      "explain": "Clustering finds groups without labels. Sorting by name uses an outside rule (slide p. 53).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Which has NOT been asked in the five end-sem papers?",
+      "options": [
+        "One EM iteration by hand",
+        "K-means from given centres",
+        "K-medoids by hand",
+        "Hard vs soft assignment"
+      ],
+      "answer": 2,
+      "explain": "K-medoids and silhouette appear on the slides and in Sourabh sir's set, but not in the five papers.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "In the handout, \"mixture models for probabilistic clustering\" means",
+      "options": [
+        "K-means with many starts",
+        "Gaussian mixture models with soft memberships",
+        "Bagging",
+        "Hierarchical clustering"
+      ],
+      "answer": 1,
+      "explain": "A mixture of Gaussians gives each point a probability for each cluster.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "In the M-step variance, which mean do you use?",
+      "options": [
+        "The starting mean",
+        "The new mean just computed",
+        "The mean of all the data",
+        "Zero"
+      ],
+      "answer": 1,
+      "explain": "Slide p. 42 writes μₖ with the superscript \"new\".",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "When does K-means stop?",
+      "options": [
+        "After K iterations",
+        "When the assignments no longer change",
+        "When SSE is 0",
+        "When two centres meet"
+      ],
+      "answer": 1,
+      "explain": "If no point moves, the means do not move either.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Centres are (1, 2) and (8, 5). Squared distance from D(6, 5) to the nearer centre?",
+      "answer": 4,
+      "tolerance": 0.001,
+      "explain": "To (8, 5): 2² + 0² = 4. To (1, 2): 25 + 9 = 34.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "A cluster holds (1, 2), (1, 4), (1, 0). Its new centre is",
+      "options": [
+        "(1, 2)",
+        "(3, 6)",
+        "(1, 3)",
+        "(1, 4)"
+      ],
+      "answer": 0,
+      "explain": "Average each coordinate: (3/3, 6/3) = (1, 2).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Cluster {2, 4, 9} with its mean as centre. SSE?",
+      "answer": 26,
+      "tolerance": 0.001,
+      "explain": "Mean 5; 9 + 1 + 16 = 26.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Two starts give SSE 121.7 and 189.7 with K = 2. Which do you keep?",
+      "options": [
+        "189.7, it ran longer",
+        "121.7, lower SSE",
+        "Both are equally good",
+        "Neither"
+      ],
+      "answer": 1,
+      "explain": "Same K, so the lower SSE is the better clustering.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "SSE for K = 1 to 5 is 548, 127.5, 6, 4.5, 3. Best K by the elbow method?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 2,
+      "explain": "The large drops end at K = 3.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "What is SSE when K equals the number of distinct points?",
+      "options": [
+        "1",
+        "0",
+        "It is undefined",
+        "Equal to K"
+      ],
+      "answer": 1,
+      "explain": "Every point sits on its own centre.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Distances to the centre in one cluster are 1, 1, 2, 8. Outlier score of the last point?",
+      "answer": 2.666667,
+      "tolerance": 0.01,
+      "explain": "Average = 12/4 = 3; 8/3 = 2.67.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Which data suits K-means best?",
+      "options": [
+        "Two interlocking half-moons",
+        "Round, similar-sized, well-separated groups",
+        "One dense and one very sparse group",
+        "Groups with several extreme outliers"
+      ],
+      "answer": 1,
+      "explain": "K-means assumes round clusters of similar size.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Points 1, 2, 3 and an outlier 50 form one cluster. Its mean?",
+      "answer": 14,
+      "tolerance": 0.001,
+      "explain": "56/4 = 14: far from 1, 2 and 3.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "A medoid is always",
+      "options": [
+        "the mean of the cluster",
+        "an actual data point",
+        "the point farthest from the mean",
+        "the first point"
+      ],
+      "answer": 1,
+      "explain": "That is the difference from a centroid (p. 61).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "1-D cluster {1, 2, 9}. Which value is the medoid?",
+      "answer": 2,
+      "tolerance": 0.001,
+      "explain": "Total distances: 1 → 9, 2 → 8, 9 → 15.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "A swap changes the total cost from 14 to 13. PAM",
+      "options": [
+        "rejects it",
+        "accepts it",
+        "stops at once",
+        "changes K"
+      ],
+      "answer": 1,
+      "explain": "The cost fell, so the swap is kept.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "a = 2, b = 8. Silhouette?",
+      "answer": 0.75,
+      "tolerance": 0.001,
+      "explain": "1 − 2/8 = 0.75.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "a = 5, b = 4. Silhouette?",
+      "answer": -0.2,
+      "tolerance": 0.001,
+      "explain": "a ≥ b, so s = b/a − 1 = 4/5 − 1 = −0.2.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "SSE is which kind of index?",
+      "options": [
+        "External",
+        "Internal",
+        "Supervised",
+        "None"
+      ],
+      "answer": 1,
+      "explain": "It uses only the data and the clusters (p. 68, 70).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Two components have π₁ = 0.8. Then π₂ is",
+      "options": [
+        "0.8",
+        "0.2",
+        "1",
+        "Unknown"
+      ],
+      "answer": 1,
+      "explain": "The weights add to 1 (p. 38).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Which point would a GMM be least sure about?",
+      "options": [
+        "One at the centre of a cluster",
+        "One halfway between two similar clusters",
+        "One far out on its own side",
+        "All points equally"
+      ],
+      "answer": 1,
+      "explain": "Both components explain it about equally, so its responsibilities are near 0.5.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "At a point, π₁N₁ = 0.0880 and π₂N₂ = 0.0324. γ₁?",
+      "answer": 0.730897,
+      "tolerance": 0.002,
+      "explain": "0.0880/(0.0880 + 0.0324) = 0.731.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "π = (0.6, 0.4), μ = (−3, 2), both variances 1. γ₁ at x = 0?",
+      "answer": 0.109629,
+      "tolerance": 0.001,
+      "explain": "0.6e^{−4.5} = 0.00667 and 0.4e^{−2} = 0.05413 (the factor 0.3989 cancels). 0.00667/0.0608 = 0.1096.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Each row of the responsibility table adds to",
+      "options": [
+        "Nₖ",
+        "1",
+        "N",
+        "πₖ"
+      ],
+      "answer": 1,
+      "explain": "They are probabilities over the clusters for one point.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "γ₁ for three points is 0.88, 0.73, 0.05. N₁?",
+      "answer": 1.66,
+      "tolerance": 0.001,
+      "explain": "0.88 + 0.73 + 0.05 = 1.66.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "N₁ = 1.6593 from 3 points. New π₁?",
+      "answer": 0.5531,
+      "tolerance": 0.001,
+      "explain": "1.6593/3 = 0.5531.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Log-likelihood of a mixture is",
+      "options": [
+        "Σₙ Σₖ ln(πₖNₖ)",
+        "Σₙ ln(Σₖ πₖNₖ)",
+        "ln(Σₙ Σₖ πₖNₖ)",
+        "Σₖ ln Nₖ"
+      ],
+      "answer": 1,
+      "explain": "Add over the clusters inside the ln, then add over the points (p. 41).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "When is EM judged to have converged?",
+      "options": [
+        "After K steps",
+        "When the log-likelihood or the parameters barely change",
+        "When every γ is 0 or 1",
+        "When all means are equal"
+      ],
+      "answer": 1,
+      "explain": "Slide p. 41: the change falls below a threshold.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "A mixture with exactly one Gaussian: every responsibility is",
+      "options": [
+        "0.5",
+        "1",
+        "0",
+        "Depends on the start"
+      ],
+      "answer": 1,
+      "explain": "There is nobody to share with: γ = πN/πN = 1. So EM finishes after one M-step (2021 regular Q3).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "\"diag\" covariance means the ellipses",
+      "options": [
+        "are always circles",
+        "line up with the axes",
+        "can point any way",
+        "are all identical"
+      ],
+      "answer": 1,
+      "explain": "Off-diagonal terms are 0 (p. 50).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Two long, thin, tilted clusters. Best choice?",
+      "options": [
+        "K-means with K = 2",
+        "GMM with full covariance",
+        "K-means with K = 1",
+        "Elbow method"
+      ],
+      "answer": 1,
+      "explain": "Full covariance can follow tilted ellipses.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "As all variances shrink to 0, responsibilities become",
+      "options": [
+        "All 0.5",
+        "0 or 1",
+        "Equal to π",
+        "Negative"
+      ],
+      "answer": 1,
+      "explain": "The nearest centre wins completely: that is K-means.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Which does K-means NOT give you?",
+      "options": [
+        "Cluster labels",
+        "Centres",
+        "A probability for each membership",
+        "SSE"
+      ],
+      "answer": 2,
+      "explain": "Only the GMM gives soft memberships.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "K-means is",
+      "options": [
+        "hierarchical",
+        "partitional",
+        "supervised",
+        "density based"
+      ],
+      "answer": 1,
+      "explain": "It divides the points into non-overlapping groups (p. 54).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "A question gives K-means centres and asks for \"one complete iteration\". You must give",
+      "options": [
+        "Only the clusters",
+        "Clusters and the new centres",
+        "Only the SSE",
+        "The elbow plot"
+      ],
+      "answer": 1,
+      "explain": "One iteration = assign, then move the centres.",
+      "set": "Concepts"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "K-means objective",
+      "formula": "J = ΣₙΣₖ rₙₖ‖xₙ − μₖ‖²",
+      "note": "Slide: K-Means Algorithm (p. 5)"
+    },
+    {
+      "name": "K-means assign (E-step)",
+      "formula": "rₙₖ = 1 for the nearest centre, otherwise 0",
+      "note": "Slide: K-Means Algorithm (p. 8)"
+    },
+    {
+      "name": "K-means update (M-step)",
+      "formula": "μₖ = Σₙ rₙₖxₙ / Σₙ rₙₖ (the mean of its points)",
+      "note": "Slide: K-Means Algorithm (p. 9)"
+    },
+    {
+      "name": "SSE",
+      "formula": "SSE = ΣᵢΣ_{x in Cᵢ} dist²(mᵢ, x)",
+      "note": "Slide: Evaluating K-means Clusters (p. 13)"
+    },
+    {
+      "name": "Outlier score",
+      "formula": "dist(x, μₖ) / average distance in that cluster",
+      "note": "Slide: (naive) K-Means for detecting outliers (p. 21)"
+    },
+    {
+      "name": "Normal density",
+      "formula": "f(x) = 1/(σ√(2π)) · exp(−½((x − μ)/σ)²)",
+      "note": "Slide: MATHEMATICAL FUNCTION (Pdf) (p. 27)"
+    },
+    {
+      "name": "Gaussian mixture",
+      "formula": "p(x) = Σⱼ πⱼ N(x | μⱼ, Σⱼ), with Σⱼ πⱼ = 1",
+      "note": "Slide: GMM equations (p. 38)"
+    },
+    {
+      "name": "Responsibility (E-step)",
+      "formula": "γ(zₖ) = πₖ N(x | μₖ, Σₖ) / Σⱼ πⱼ N(x | μⱼ, Σⱼ)",
+      "note": "Slide: EM algorithm for GMM (p. 40)"
+    },
+    {
+      "name": "Log-likelihood",
+      "formula": "ln p(X) = Σₙ ln(Σₖ πₖ N(xₙ | μₖ, Σₖ))",
+      "note": "Slide: EM algorithm for GMM (p. 41)"
+    },
+    {
+      "name": "Effective count",
+      "formula": "Nₖ = Σₙ γ(zₙₖ)",
+      "note": "Slide: EM algorithm for GMM (p. 42)"
+    },
+    {
+      "name": "M-step mean",
+      "formula": "μₖ = (1/Nₖ) Σₙ γ(zₙₖ) xₙ",
+      "note": "Slide: EM algorithm for GMM (p. 42)"
+    },
+    {
+      "name": "M-step variance",
+      "formula": "Σₖ = (1/Nₖ) Σₙ γ(zₙₖ)(xₙ − μₖ)(xₙ − μₖ)ᵀ, with the new μₖ",
+      "note": "Slide: EM algorithm for GMM (p. 42)"
+    },
+    {
+      "name": "M-step weight",
+      "formula": "πₖ = Nₖ / N",
+      "note": "Slide: EM algorithm for GMM (p. 42)"
+    },
+    {
+      "name": "Silhouette",
+      "formula": "s = 1 − a/b if a < b; s = b/a − 1 if a ≥ b",
+      "note": "Slide: Internal Measures: Silhouette Coefficient (p. 72)"
+    }
+  ],
+  "families": [
+    {
+      "id": "kmeans",
+      "label": "K-means",
+      "icon": "◎",
+      "title": "K-means by hand",
+      "lead": "Points, K and starting centres.",
+      "problems": [
+        "K-means ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Initial centroids\", \"one iteration\", \"until convergence\", \"two analysts start from…\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Distance table to each centre (p. 8).",
+            "Nearest centre gives the cluster.",
+            "New centre = mean of its points (p. 9).",
+            "Repeat until no point moves.",
+            "If two starts: SSE of each, keep the lower (p. 13)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Past papers: [Mar 2026 regular Q6](#/sem1/aiml-zg565/p-es-reg-2026/worked/6), [2021 regular Q8](#/sem1/aiml-zg565/p-es-reg-2021/worked/8), [2021 makeup Q8](#/sem1/aiml-zg565/p-es-mkp-2021/worked/8), [Practice Paper 01 Q6](#/sem1/aiml-zg565/p-pp01/worked/6)."
+        }
+      ]
+    },
+    {
+      "id": "gmm",
+      "label": "GMM / EM",
+      "icon": "γ",
+      "title": "One EM step for a Gaussian mixture",
+      "lead": "Data, starting weights, means and variances.",
+      "problems": [
+        "GMM ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Responsibilities\", \"E-step\", \"M-step\", \"log-likelihood\", \"mixing weights\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Table: π₁N₁, π₂N₂, Sum, γ₁, γ₂ (p. 40).",
+            "Log-likelihood = sum of ln(Sum) (p. 41).",
+            "Nₖ = column totals of γ; πₖ = Nₖ/N (p. 42).",
+            "μₖ = Σγx/Nₖ, then σₖ² with the new mean (p. 42)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Past papers: [Mar 2026 makeup Q5](#/sem1/aiml-zg565/p-es-mkp-2026/worked/5), [2021 regular Q3](#/sem1/aiml-zg565/p-es-reg-2021/worked/3)."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "K-means vs GMM",
+      "icon": "⇆",
+      "title": "K-means vs GMM",
+      "lead": "A theory question with one small calculation.",
+      "problems": [
+        "K-means vs GMM ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Difference between assignments and responsibilities\", \"when would GMM be better?\""
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Hard vs soft, with one named point.",
+            "Round vs elliptical clusters.",
+            "Say what the mixing weight means.",
+            "Give one kind of data where GMM wins, and why."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Past papers: [Mar 2026 regular Q6](#/sem1/aiml-zg565/p-es-reg-2026/worked/6) (b, c), [Mar 2026 makeup Q5](#/sem1/aiml-zg565/p-es-mkp-2026/worked/5) (d)."
+        }
+      ]
+    },
+    {
+      "id": "medoid",
+      "label": "Medoids, validity",
+      "icon": "◆",
+      "title": "K-medoids and cluster validity",
+      "lead": "On the slides and in Sourabh sir's set, not yet in the five papers.",
+      "problems": [
+        "Medoids and validity ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Medoid\", \"PAM\", \"swap\", \"total cost\", \"silhouette\", \"cohesion and separation\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Distances to each medoid; cost = sum of the smaller ones (p. 62).",
+            "Accept a swap only if the cost falls.",
+            "Silhouette: a inside, b to the nearest other cluster, s = 1 − a/b (p. 72)."
+          ]
+        }
+      ]
+    }
+  ]
+}

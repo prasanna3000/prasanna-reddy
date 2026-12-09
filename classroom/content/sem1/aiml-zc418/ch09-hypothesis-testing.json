@@ -999,7 +999,8 @@
       "blocks": [
         {
           "type": "formula",
-          "text": "z = (x̄₁ − x̄₂) / √(σ₁²/n₁ + σ₂²/n₂)"
+          "text": "z = (x̄₁ − x̄₂) / √(σ₁²/n₁ + σ₂²/n₂)",
+          "caption": "CS-9 slide 23 (Page 108, top right)"
         },
         {
           "type": "note",
@@ -1012,7 +1013,8 @@
         },
         {
           "type": "formula",
-          "text": "s_p² = [(n₁ − 1)s₁² + (n₂ − 1)s₂²] / (n₁ + n₂ − 2)      t = (x̄₁ − x̄₂) / (s_p √(1/n₁ + 1/n₂))"
+          "text": "sₚ² = [(n₁ − 1)s₁² + (n₂ − 1)s₂²] / (n₁ + n₂ − 2)      t = (x̄₁ − x̄₂) / (sₚ √(1/n₁ + 1/n₂))",
+          "caption": "t: CS-9 slide 42 (Page 113, top left) · sₚ² is not on the CS-9 slides: Webinar 3 slide 22 (Page 237, bottom right) · sₚ = pooled standard deviation"
         },
         {
           "type": "h",
@@ -1043,7 +1045,7 @@
         },
         {
           "type": "formula",
-          "text": "t = d̄ / (s_d/√n)"
+          "text": "t = d̄ / (s_{d}/√n)"
         },
         {
           "type": "h",
@@ -1136,13 +1138,13 @@
               "25/6 = 4.17"
             ],
             [
-              "s_d",
+              "s_{d}",
               "√[Σ(d − d̄)² / (n − 1)]",
               "√(14.83/5) = 1.72"
             ],
             [
               "SE",
-              "s_d / √n",
+              "s_{d} / √n",
               "1.72/2.449 = 0.703"
             ],
             [
@@ -1408,7 +1410,7 @@
         },
         {
           "type": "p",
-          "text": "Courier packets: 15 at month start (x̄ = 5.25, s² = 1.20), 10 at month end (x̄ = 4.26, s² = 1.15). Pooled s_p² = 1.180, SE = 0.4436, t = 0.99/0.4436 = **2.23**, df = 23. \"Heavier at the start\" is one-tailed: critical 1.714, so reject; p = 0.018. The 95% CI for μ₁ − μ₂ is 0.99 ± 2.069 × 0.4436 = (0.07, 1.91)."
+          "text": "Courier packets: 15 at month start (x̄ = 5.25, s² = 1.20), 10 at month end (x̄ = 4.26, s² = 1.15). Pooled sₚ² = 1.180, SE = 0.4436, t = 0.99/0.4436 = **2.23**, df = 23. \"Heavier at the start\" is one-tailed: critical 1.714, so reject; p = 0.018. The 95% CI for μ₁ − μ₂ is 0.99 ± 2.069 × 0.4436 = (0.07, 1.91)."
         },
         {
           "type": "trap",
@@ -1421,7 +1423,7 @@
         },
         {
           "type": "p",
-          "text": "9 trainees, differences d = after − before: −5, 7, 11, −8, 11, 21, 0, 9, −1. d̄ = 5, s_d = 9.21, t = 5/(9.21/3) = **1.63**, df = 8. One-tailed 5% critical value is **1.860**, two-tailed 2.306: fail to reject either way."
+          "text": "9 trainees, differences d = after − before: −5, 7, 11, −8, 11, 21, 0, 9, −1. d̄ = 5, s_{d} = 9.21, t = 5/(9.21/3) = **1.63**, df = 8. One-tailed 5% critical value is **1.860**, two-tailed 2.306: fail to reject either way."
         },
         {
           "type": "trap",
@@ -2169,7 +2171,7 @@
             [
               "**t, pooled two means**",
               "two separate groups, small, similar spread",
-              "t = (x̄₁ − x̄₂) / (s_p √(1/n₁ + 1/n₂)), where s_p² = [(n₁ − 1)s₁² + (n₂ − 1)s₂²] / (n₁ + n₂ − 2)",
+              "t = (x̄₁ − x̄₂) / (sₚ √(1/n₁ + 1/n₂)), where sₚ² = [(n₁ − 1)s₁² + (n₂ − 1)s₂²] / (n₁ + n₂ − 2)",
               "n₁ + n₂ − 2",
               "t-table",
               "courier packets, delivery apps"
@@ -2177,7 +2179,7 @@
             [
               "**t, paired**",
               "same subjects measured twice",
-              "d = after − before, then t = d̄ / (s_d/√n)",
+              "d = after − before, then t = d̄ / (s_{d}/√n)",
               "pairs − 1",
               "t-table",
               "trainees, typing course"
@@ -2185,7 +2187,7 @@
             [
               "**z, paired** (not a separate slide topic)",
               "same subjects measured twice, with many pairs (30 or more) or σ_d known",
-              "z = d̄ / (s_d/√n), the one-mean z-test on the differences",
+              "z = d̄ / (s_{d}/√n), the one-mean z-test on the differences",
               "none",
               "z-table, same as one mean z",
               "same as the paired t example, with a large n"
@@ -2801,7 +2803,7 @@
         },
         {
           "label": "Pooled variance",
-          "text": "s_p² = (14 × 1.20 + 9 × 1.15)/23 = 1.1804."
+          "text": "sₚ² = (14 × 1.20 + 9 × 1.15)/23 = 1.1804."
         },
         {
           "label": "Standard error",
@@ -2841,7 +2843,7 @@
         },
         {
           "label": "Mean and spread",
-          "text": "d̄ = 45/9 = 5. Σ(d − d̄)² = 678, s_d = √(678/8) = 9.206."
+          "text": "d̄ = 45/9 = 5. Σ(d − d̄)² = 678, s_{d} = √(678/8) = 9.206."
         },
         {
           "label": "Statistic",
@@ -2933,7 +2935,7 @@
         },
         {
           "label": "Pooled variance",
-          "text": "s_p² = (7 × 16 + 9 × 25)/16 = 337/16 = 21.06. It is a weighted average, and the bigger sample counts more."
+          "text": "sₚ² = (7 × 16 + 9 × 25)/16 = 337/16 = 21.06. It is a weighted average, and the bigger sample counts more."
         },
         {
           "label": "Standard error",
@@ -2989,7 +2991,7 @@
         },
         {
           "label": "Spread",
-          "text": "Σ(d − d̄)² = 14.83, so s_d = √(14.83/5) = 1.72."
+          "text": "Σ(d − d̄)² = 14.83, so s_{d} = √(14.83/5) = 1.72."
         },
         {
           "label": "Standard error",
@@ -3820,7 +3822,7 @@
       "steps": [
         {
           "label": "(a) Differences",
-          "text": "4, 3, 4, 4, 4, 5: d̄ = 4, s_d = 0.632."
+          "text": "4, 3, 4, 4, 4, 5: d̄ = 4, s_{d} = 0.632."
         },
         {
           "label": "(a) Statistic",
@@ -4044,7 +4046,7 @@
       "tryThis": [
         "Change the last pair and see how t moves.",
         "Switch to two-tailed.",
-        "Add a large positive difference. What happens to s_d?"
+        "Add a large positive difference. What happens to s_{d}?"
       ],
       "widget": "htest-calc",
       "config": {
@@ -4182,12 +4184,12 @@
     {
       "tag": "Statistic",
       "front": "Pooled variance and df in the two-sample t-test?",
-      "back": "s_p² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2), df = n₁ + n₂ − 2."
+      "back": "sₚ² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2), df = n₁ + n₂ − 2."
     },
     {
       "tag": "Statistic",
       "front": "When is the paired t-test used, and its df?",
-      "back": "The same subjects measured twice. t = d̄/(s_d/√n) on the differences, df = n − 1 (pairs)."
+      "back": "The same subjects measured twice. t = d̄/(s_{d}/√n) on the differences, df = n − 1 (pairs)."
     },
     {
       "tag": "Statistic",
@@ -4785,7 +4787,7 @@
     {
       "type": "mcq",
       "set": "Terminology",
-      "q": "The pooled variance s_p² is",
+      "q": "The pooled variance sₚ² is",
       "options": [
         "the larger of the two variances",
         "a weighted average of the two sample variances, assuming equal spread",
@@ -4880,13 +4882,13 @@
     },
     {
       "name": "Two means, pooled t",
-      "formula": "s_p² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2);  t = (x̄₁ − x̄₂)/(s_p√(1/n₁ + 1/n₂)),  df = n₁ + n₂ − 2",
-      "note": "s_p² = pooled variance: a weighted average of s₁² and s₂², weights n − 1, assuming both groups have the same spread. s_p = its square root. Use for small, separate groups with similar variances. df = n₁ + n₂ − 2 (two means were estimated)."
+      "formula": "sₚ² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2);  t = (x̄₁ − x̄₂)/(sₚ√(1/n₁ + 1/n₂)),  df = n₁ + n₂ − 2",
+      "note": "sₚ² = pooled variance: a weighted average of s₁² and s₂², weights n − 1, assuming both groups have the same spread. sₚ = its square root. Use for small, separate groups with similar variances. df = n₁ + n₂ − 2 (two means were estimated)."
     },
     {
       "name": "Paired t",
-      "formula": "d = after − before (for each subject);   d̄ = Σd/n;   s_d = √[Σ(d − d̄)²/(n − 1)];   t = d̄/(s_d/√n),   df = n − 1",
-      "note": "d = the change for one subject. d̄ = the average change. s_d = the SD of the changes, calculated like an ordinary sample SD but on the d values. n = number of pairs. H₀: μ_d = 0 (or ≤ 0, ≥ 0). It is a one-sample t-test on the differences, so sign d the same way H₁ is written (for example, \"improved\" with after − before gives H₁: μ_d > 0). Check: Σ(d − d̄) must equal 0."
+      "formula": "d = after − before (for each subject);   d̄ = Σd/n;   s_{d} = √[Σ(d − d̄)²/(n − 1)];   t = d̄/(s_{d}/√n),   df = n − 1",
+      "note": "d = the change for one subject. d̄ = the average change. s_{d} = the SD of the changes, calculated like an ordinary sample SD but on the d values. n = number of pairs. H₀: μ_d = 0 (or ≤ 0, ≥ 0). It is a one-sample t-test on the differences, so sign d the same way H₁ is written (for example, \"improved\" with after − before gives H₁: μ_d > 0). Check: Σ(d − d̄) must equal 0."
     },
     {
       "name": "One proportion",
@@ -5167,7 +5169,7 @@
         },
         {
           "type": "p",
-          "text": "Model B beat model A on all 8 folds by these accuracy points: 1, 2, 0, 3, 1, 2, 1, 2. Both models used the same folds, so the data is **paired**. d̄ = 12/8 = 1.5. Deviations from 1.5 are −0.5, 0.5, −1.5, 1.5, −0.5, 0.5, −0.5, 0.5, with squares adding to 6, so s_d = √(6/7) = 0.926. SE = 0.926/√8 = 0.327. t = 1.5/0.327 = **4.58**, df = 7. Two-tailed 5% cut-off: 2.365. 4.58 > 2.365, so the improvement is not luck."
+          "text": "Model B beat model A on all 8 folds by these accuracy points: 1, 2, 0, 3, 1, 2, 1, 2. Both models used the same folds, so the data is **paired**. d̄ = 12/8 = 1.5. Deviations from 1.5 are −0.5, 0.5, −1.5, 1.5, −0.5, 0.5, −0.5, 0.5, with squares adding to 6, so s_{d} = √(6/7) = 0.926. SE = 0.926/√8 = 0.327. t = 1.5/0.327 = **4.58**, df = 7. Two-tailed 5% cut-off: 2.365. 4.58 > 2.365, so the improvement is not luck."
         },
         {
           "type": "note",

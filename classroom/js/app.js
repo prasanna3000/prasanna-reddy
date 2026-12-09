@@ -136,11 +136,12 @@
         case 'note': return `<aside class="sticky ${b.color || ''}"><div class="sticky-label">${esc(b.label || 'Note')}</div>${md(b.text)}</aside>`;
         case 'trap': return `<aside class="trap"><div class="trap-label">${esc(b.label || 'Exam trap')}</div>${md(b.text)}</aside>`;
         case 'table': {
-          /* wide or wordy tables stack into one card per row on phones (see .stack-sm in the CSS) */
+          /* wide or wordy tables stack into one card per row on phones (see .stack-sm in the CSS);
+             keep: true keeps a data table as a table there, in smaller type (.keep-sm) */
           const cells = b.rows.flat(); const avg = cells.reduce((s, c) => s + String(c).length, 0) / Math.max(1, cells.length);
           const stack = b.head.length >= 4 || (b.head.length >= 3 && avg > 22);
           const lbl = (j) => esc(String(b.head[j] ?? '').replace(/[*=_`]/g, ''));
-          return `<div class="table-wrap"><table class="chalk-table${stack ? ' stack-sm' : ''}"><thead><tr>${b.head.map((h) => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, j) => `<td data-label="${lbl(j)}">${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+          return `<div class="table-wrap"><table class="chalk-table${b.keep ? ' keep-sm' : stack ? ' stack-sm' : ''}"><thead><tr>${b.head.map((h) => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, j) => `<td data-label="${lbl(j)}">${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
         }
         case 'tree': {
           const node = (n) => `<li class="tn${n.kind ? ' ' + n.kind : ''}"><div class="tn-box"><span class="tn-label">${md(n.label)}</span>${n.count != null ? `<span class="tn-count">×${n.count}</span>` : ''}${n.note ? `<span class="tn-note">${md(n.note)}</span>` : ''}</div>${n.children && n.children.length ? `<ul>${n.children.map(node).join('')}</ul>` : ''}</li>`;
@@ -465,12 +466,34 @@
       const n = +(String(t.topic.papers || '').match(/of\s*(\d+)/)?.[1] || 0);
       const per = n && t.outOf ? Math.round(t.marks / n * 10) / 10 : null;
       return `<div class="topic-head"><h3><span class="th-name">${esc(t.topic.name)}</span><span class="th-lec">${t.other ? '' : esc(topicLectures(t.topic).replace(/^L/, 'Lectures ').replace(/ · L/g, ' · '))}</span></h3>
-        ${t.outOf ? `<p class="th-weight"><b>${t.marks} / ${t.outOf}</b> marks in the last 3 papers${per != null ? ` · <b>≈ ${per} of ${Math.round(t.outOf / n)}</b> per paper` : ''}${t.topic.papers ? ` · asked in ${esc(t.topic.papers)} papers` : ''}</p>` : ''}
+        ${t.outOf ? `<p class="th-weight"><b>${t.marks} / ${t.outOf}</b> marks in the last ${n || 3} papers${per != null ? ` · <b>≈ ${per} of ${Math.round(t.outOf / n)}</b> per paper` : ''}${t.topic.papers ? ` · asked in ${esc(t.topic.papers)} papers` : ''}</p>` : ''}
         ${t.topic.note ? `<p class="th-note">${md(t.topic.note)}</p>` : ''}</div>`;
     };
     return viewCourseInner(sem, course);
   }
   let topicOf = () => null, topicLectures = () => '', topicSplit = (g) => [{ items: g.items }], topicHeadHTML = () => '';
+
+  /* Optional course.layout = "plan": chapters become full-width study rows in catalog order, with
+     chapter.asked (what past papers asked) and chapter.sourabh (which of sir's problems and pages). */
+  function planHTML(g, sem, course, winfo) {
+    const row = ({ ch }, k) => {
+      const ready = ch.file && !ch.comingSoon;
+      const s = ready ? P.score(`${sem.id}/${course.id}/${ch.id}`, chapterCache[ch.file]) : 0;
+      const href = `#/${sem.id}/${course.id}/${ch.id}/lesson`;
+      const col = (title, items, cls) => ((items || []).length ? `<div class="pr-col ${cls}"><h4>${title}</h4><ul>${items.map((x) => `<li>${md(x)}</li>`).join('')}</ul></div>` : '');
+      return `<article class="plan-row${k < 5 ? ' pr-top' : ''}">
+        <header class="pr-head"><span class="pr-rank">${k + 1}</span>
+          <div class="pr-name"><span class="ch-label-row"><span class="ch-label">${esc(ch.label || '')}</span>${phaseHTML(ch.phase)}</span>
+            <h3>${ready ? `<a href="${href}">${esc(ch.title)}</a>` : esc(ch.title)}</h3></div>
+          ${ready ? `<a class="btn btn-chalk pr-open" href="${href}">${s > 0 ? 'Continue' : 'Start'} →</a>` : status(0, false)}</header>
+        <div class="pr-body">
+          <div class="pr-side">${weightHTML(ch.weight, winfo)}${needsHTML(ch, sem, course, true)}
+            ${ready ? `<span class="ch-foot"><span class="bar"><span style="width:${Math.round(s * 100)}%"></span></span>${stars(s)}</span>` : ''}</div>
+          ${col('Asked in past papers', ch.asked, 'pr-asked')}${col('Sourabh sir\'s material', ch.sourabh, 'pr-sir')}
+        </div></article>`;
+    };
+    return `<div class="plan-list">${g.items.map((x, k) => `${k === 0 ? '<h3 class="plan-sub">Top five: study these first</h3>' : k === 5 ? '<h3 class="plan-sub">Then, if time is left</h3>' : ''}${row(x, k)}`).join('')}</div>`;
+  }
 
   function viewCourseInner(sem, course) {
     setCrumbs([{ label: 'Dashboard', href: '#/' }, { label: course.title }]); setTitle(course.title);
@@ -507,7 +530,7 @@
         <div class="section-head"><h2 class="cork-title">${esc(g.name === 'Chapters' ? 'Chapters' : g.name)}</h2>
           <span class="muted">${g.items.length} ${g.name === 'Chapters' ? (g.items.length === 1 ? 'chapter' : 'chapters') : /exam hall|try it|practice/i.test(g.name) ? (g.items.length === 1 ? 'paper' : 'papers') : (g.items.length === 1 ? 'page' : 'pages')}</span></div>
         ${g.intro ? `<p class="section-intro">${md(g.intro)}</p>` : ''}
-        ${topicSplit(g).map((t) => `${t.topic ? topicHeadHTML(t, winfo) : ''}
+        ${course.layout === 'plan' && g.name === 'Chapters' ? planHTML(g, sem, course, winfo) : topicSplit(g).map((t) => `${t.topic ? topicHeadHTML(t, winfo) : ''}
         <div class="chapter-grid">
           ${t.items.map(({ ch, i }) => {
             const ready = ch.file && !ch.comingSoon;
@@ -781,6 +804,7 @@
      "Lecture 6, 8 · 9", "Part pre-mid (L8)"); lectures 1–8 are the mid-sem syllabus. With no
      lecture tag, the chapter's own phase is used. Returns 'pre', 'post', 'mixed' or ''. */
   function phaseOf(w, chPhase) {
+    if (w.phase) return w.phase; /* set on the problem itself, for sets that mix both halves of the course */
     const nums = [];
     (w.tags || []).filter((t) => /lecture|\bL\d/i.test(t)).forEach((t) => {
       t.replace(/(\d+)\s*[–-]\s*(\d+)|(\d+)/g, (m, a, b, c) => {
@@ -836,7 +860,15 @@
           <button class="btn chip${subSel === 'all' ? ' btn-chalk' : ''}" type="button" data-sub="all">All</button>
           ${subsOf(topSel).map((x) => `<button class="btn chip${subSel === x ? ' btn-chalk' : ''}" type="button" data-sub="${esc(x)}">${md(x)} <i>${cnt((i) => ch.worked[i].topic === topSel && ch.worked[i].subtopic === x)}</i></button>`).join('')}</div></div>` : ''}` : '';
     const visible = (i) => (!mustOnly || ch.worked[i].priority !== 'optional') && (phaseSel === 'all' || phases[i] === phaseSel || phases[i] === 'mixed') && topicOK(i);
-    body.innerHTML = `<p class="tab-intro">Try each step on paper first, then reveal it. A problem counts as done once every step is revealed.</p>
+    /* `videos` on a chapter: a "Watch first" panel above the problems, one fold per topic */
+    const nVid = (ch.videos || []).reduce((n, g) => n + g.items.length, 0);
+    const videoHTML = nVid ? `<section class="video-panel" aria-label="Videos by topic">
+      <h3>▶ Watch first <small>${nVid} videos by topic. Tap a topic to open it.</small></h3>
+      <div class="vp-grid">${ch.videos.map((g) => `<details><summary>${esc(g.topic)} <i>${g.items.length}</i></summary><ul>
+        ${g.items.map((v) => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.by)} · ${esc(v.title)}</a>
+          <span>${md(v.for)}</span><small>${v.min} min · Problem${/[,–]/.test(v.problems) ? 's' : ''} ${esc(v.problems)}</small></li>`).join('')}</ul></details>`).join('')}</div>
+    </section>` : '';
+    body.innerHTML = `${videoHTML}<p class="tab-intro">Try each step on paper first, then reveal it. A problem counts as done once every step is revealed.</p>
       ${nMust || showPhase || topics.length > 1 ? `<section class="filter-panel" aria-label="Filter the problems">
       ${nMust ? `<div class="fp-row prio-bar"><span class="pb-label">Show</span>
         <div class="fp-chips"><button class="btn chip${mustOnly ? '' : ' btn-chalk'}" type="button" data-prio="all">All <i>${idx.length}</i></button><button class="btn chip${mustOnly ? ' btn-chalk' : ''}" type="button" data-prio="must">★ Must do only <i>${nMust}</i></button>
@@ -1217,7 +1249,7 @@
       const nums = g.chs.map((x) => x.number).filter((n) => n != null);
       const range = nums.length > 1 && nums[nums.length - 1] - nums[0] === nums.length - 1 ? `L${nums[0]}–${nums[nums.length - 1]}` : 'L' + nums.join(', ');
       out.push({ topicHead: g.t.name, meta: `${range}${g.outOf ? ` · ${g.marks}/${g.outOf}` : ''}`,
-        tip: `${g.t.name}: Lectures ${nums.join(', ')}${g.outOf ? ` · ${g.marks} of ${g.outOf} marks in the last 3 papers` : ''}` });
+        tip: `${g.t.name}: Lectures ${nums.join(', ')}${g.outOf ? ` · ${g.marks} of ${g.outOf} marks in the last ${String(g.t.papers || '').match(/of\s*(\d+)/)?.[1] || 3} papers` : ''}` });
       out.push(...g.chs);
     });
     const inTopic = new Set(topics.flatMap((t) => t.chapters));

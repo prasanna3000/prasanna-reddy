@@ -1,0 +1,4792 @@
+{
+  "id": "ch06",
+  "title": "Decision Trees",
+  "subtitle": "Entropy, information gain, Gini, continuous and missing values, gain ratio, pruning and MDL",
+  "lesson": [
+    {
+      "title": "Prerequisites: only three things",
+      "lead": "Each has its own part next (P1–P3). If you can do the quick check, skip them.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "**P1 · Log base 2:** every entropy needs it. Slides: `ML_ CS 78_6th12th Sep2026.pdf`, p. 20–21.",
+            "**P2 · Weighted average:** joins the branches into one number. Slides: p. 22, 48.",
+            "**P3 · Training error and test error:** needed for overfitting and pruning. Slides: p. 66."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Quick check (2 minutes)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "log₂(1/4)? → *Answer:* −2.",
+            "A branch of 8 scores 0.5 and a branch of 2 scores 0. Weighted average? → *Answer:* 0.8 × 0.5 + 0.2 × 0 = 0.4.",
+            "Training accuracy 99%, test accuracy 70%. What is this? → *Answer:* overfitting."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P1 · Log base 2",
+      "lead": "Source: slides p. 20–21.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "log₂(x) = {{ln(x) // ln(2)}}",
+          "caption": "ln 2 = 0.6931"
+        },
+        {
+          "type": "p",
+          "text": "log₂(x) asks \"2 to what power gives x?\" So log₂(8) = 3 and log₂(1/4) = −2. For a fraction below 1 it is **negative**, which is why entropy has a minus sign."
+        },
+        {
+          "type": "h",
+          "text": "Values worth copying into your notes"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Counts",
+            "Entropy"
+          ],
+          "rows": [
+            [
+              "1 : 1",
+              "1"
+            ],
+            [
+              "1 : 2",
+              "0.9183"
+            ],
+            [
+              "1 : 3",
+              "0.8113"
+            ],
+            [
+              "1 : 4",
+              "0.7219"
+            ],
+            [
+              "2 : 3",
+              "0.971"
+            ],
+            [
+              "1 : 5",
+              "0.65"
+            ],
+            [
+              "1 : 6",
+              "0.5917"
+            ],
+            [
+              "3 : 4",
+              "0.9852"
+            ],
+            [
+              "2 : 5",
+              "0.8631"
+            ],
+            [
+              "1 : 7",
+              "0.5436"
+            ],
+            [
+              "3 : 5",
+              "0.9544"
+            ],
+            [
+              "5 : 9",
+              "0.9403"
+            ],
+            [
+              "4 : 5",
+              "0.9911"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "The order does not matter, and you can scale: 2 : 6 is the same as 1 : 3."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Using ln or log₁₀ directly gives the right ranking but the wrong numbers. Write \"log base 2\" in your answer."
+        }
+      ],
+      "check": {
+        "cards": [
+          0,
+          1
+        ],
+        "quiz": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "title": "P2 · Weighted average",
+      "lead": "Source: slides p. 22 and p. 48.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A branch with many records should count more than a branch with few."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Divide each branch size by the total. These shares add to 1.",
+            "Multiply each share by that branch's impurity.",
+            "Add."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example (slide p. 24): Weak wind has 8 of 14 records with entropy 0.811. Strong wind has 6 of 14 with entropy 1."
+        },
+        {
+          "type": "p",
+          "text": "(8/14) × 0.811 + (6/14) × 1 = 0.4636 + 0.4286 = **0.892**."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "A plain average, (0.811 + 1)/2, is wrong. Always weight by branch size."
+        }
+      ],
+      "check": {
+        "cards": [
+          2
+        ],
+        "quiz": [
+          2
+        ]
+      }
+    },
+    {
+      "title": "P3 · Training error and test error",
+      "lead": "Source: slide p. 66.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Training error:** mistakes on the records used to build the tree.",
+            "**Test error:** mistakes on records the tree has never seen. This one matters.",
+            "**Prune set (validation set):** held-out records used to decide which branches to cut (p. 74)."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Training error",
+            "Test error"
+          ],
+          "rows": [
+            [
+              "Too simple",
+              "Large",
+              "Large"
+            ],
+            [
+              "Too complex",
+              "Small",
+              "**Large**"
+            ],
+            [
+              "Good",
+              "Small",
+              "Small"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "More detail: [Bias and variance](#/sem1/aiml-zg565/ch03/lesson/17) in the regression chapter."
+        }
+      ],
+      "check": {
+        "cards": [
+          3
+        ],
+        "quiz": [
+          3
+        ]
+      }
+    },
+    {
+      "title": "What a decision tree is (p. 5–17)",
+      "lead": "Twenty questions, played with data.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Watch first"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Decision and Classification Trees, Clearly Explained!!!](https://www.youtube.com/watch?v=_L39rN6gz7Y): the whole idea, using Gini. Start here.",
+            "[▶ StatQuest · Entropy (for data science) Clearly Explained!!!](https://www.youtube.com/watch?v=YtebGVx-Fxw): what entropy measures.",
+            "[▶ Mahesh Huddar · Decision Tree, ID3 Algorithm, Solved Numerical Example](https://www.youtube.com/watch?v=coOTEc-0OGw): a full ID3 table by hand.",
+            "[▶ Victor Lavrenko · Decision Tree 1: how it works](https://www.youtube.com/watch?v=eKD5gxPPeY0): listed in the slide references (p. 85)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Everyday version:** should we play tennis today? First ask about the outlook. If it is overcast, play. If it is sunny, ask about humidity. If it rains, ask about wind."
+        },
+        {
+          "type": "widget",
+          "widget": "tree-figure",
+          "config": {
+            "title": "The PlayTennis tree",
+            "caption": "Slides p. 11 and p. 32. Purple boxes ask a question. Coloured boxes are leaves.",
+            "tree": {
+              "q": "Outlook",
+              "n": "9 Yes, 5 No",
+              "kids": [
+                [
+                  "Sunny",
+                  {
+                    "q": "Humidity",
+                    "n": "2 Yes, 3 No",
+                    "kids": [
+                      [
+                        "High",
+                        {
+                          "leaf": "No",
+                          "n": "3 of 3"
+                        }
+                      ],
+                      [
+                        "Normal",
+                        {
+                          "leaf": "Yes",
+                          "n": "2 of 2"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "Overcast",
+                  {
+                    "leaf": "Yes",
+                    "n": "4 of 4"
+                  }
+                ],
+                [
+                  "Rain",
+                  {
+                    "q": "Wind",
+                    "n": "3 Yes, 2 No",
+                    "kids": [
+                      [
+                        "Weak",
+                        {
+                          "leaf": "Yes",
+                          "n": "3 of 3"
+                        }
+                      ],
+                      [
+                        "Strong",
+                        {
+                          "leaf": "No",
+                          "n": "2 of 2"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "type": "h",
+          "text": "How it grows: Hunt's algorithm (p. 10)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "All records at the node have the same class? Make it a **leaf**.",
+            "Otherwise pick the **best attribute**, split the records, and repeat in each child."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The tree as a rule (p. 14)"
+        },
+        {
+          "type": "p",
+          "text": "Play = Yes when (Sunny ∧ Normal humidity) ∨ (Overcast) ∨ (Rain ∧ Weak wind)."
+        },
+        {
+          "type": "h",
+          "text": "Kinds of test (p. 16–17)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Attribute",
+            "Ways to split"
+          ],
+          "rows": [
+            [
+              "Binary",
+              "Two branches"
+            ],
+            [
+              "Nominal (Marital Status)",
+              "One branch per value, or two groups of values"
+            ],
+            [
+              "Ordinal (Shirt Size)",
+              "Two groups that keep the order. {Small, Large} against {Medium, Extra Large} breaks it"
+            ],
+            [
+              "Continuous (Income)",
+              "A threshold such as > 80K, or several ranges"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          4,
+          5,
+          6
+        ],
+        "quiz": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "title": "Previous-year questions: where 4.5% comes from",
+      "lead": "Every decision-tree question in the five ML end-sem papers.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Q",
+            "Marks",
+            "What was asked",
+            "Solution"
+          ],
+          "rows": [
+            [
+              "2021 makeup",
+              "Q4",
+              "7",
+              "Information gain with one unknown value",
+              "[Open Q4 →](#/sem1/aiml-zg565/p-es-mkp-2021/worked/4)"
+            ],
+            [
+              "Mar 2026 makeup",
+              "Q8",
+              "2",
+              "Which tree overfits; effect of stopping rules",
+              "[Open Q8 →](#/sem1/aiml-zg565/p-es-mkp-2026/worked/8)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How the percentage is worked out"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Marks",
+            "Paper total",
+            "Share of that paper"
+          ],
+          "rows": [
+            [
+              "2021 regular",
+              "0",
+              "40",
+              "0%"
+            ],
+            [
+              "2021 makeup",
+              "7",
+              "40",
+              "17.5%"
+            ],
+            [
+              "Mar 2026 regular",
+              "0",
+              "40",
+              "0%"
+            ],
+            [
+              "Mar 2026 makeup",
+              "2",
+              "40",
+              "5%"
+            ],
+            [
+              "May 2026",
+              "0",
+              "80",
+              "0%"
+            ],
+            [
+              "**All five, scaled to 40 each**",
+              "**9**",
+              "**200**",
+              "**4.5%**"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Where to spend your time",
+          "text": "Learn **overfitting and pruning** first, because that part is post-mid and quick. Then do one full information-gain table.",
+          "color": "blue"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[Mar 2026 regular Q7](#/sem1/aiml-zg565/p-es-reg-2026/worked/7) (3 marks) compares linear regression, logistic regression and a depth-3 tree. Its marks are not counted here.",
+            "The sample comprehensive paper asks for the root of a tree for 6 marks. It is solved in the Information gain tab.",
+            "Trees are also the building block of [Ensemble Learning](#/sem1/aiml-zg565/ch12), which is worth far more."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          7,
+          8
+        ],
+        "quiz": [
+          6
+        ]
+      }
+    },
+    {
+      "title": "Syllabus map: ten problem types",
+      "lead": "The slides for trees are in `ML_ CS 78_6th12th Sep2026.pdf`. They number ten problem types.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "You are asked to…",
+            "Slides",
+            "Phase"
+          ],
+          "rows": [
+            [
+              "1",
+              "Choose the root",
+              "p. 35–39",
+              "Pre-mid"
+            ],
+            [
+              "2",
+              "Continue at a mixed node",
+              "p. 40",
+              "Pre-mid"
+            ],
+            [
+              "3",
+              "Classify a new record",
+              "p. 42",
+              "Pre-mid"
+            ],
+            [
+              "4",
+              "Evaluate the tree",
+              "p. 43",
+              "Pre-mid"
+            ],
+            [
+              "5",
+              "Split a continuous attribute",
+              "p. 51–54",
+              "Post-mid"
+            ],
+            [
+              "6",
+              "Use gain ratio",
+              "p. 56–60",
+              "Post-mid"
+            ],
+            [
+              "7",
+              "Say which tree is better",
+              "p. 61–66",
+              "Post-mid"
+            ],
+            [
+              "8",
+              "Pre-prune with a threshold",
+              "p. 70–73",
+              "Post-mid"
+            ],
+            [
+              "9",
+              "Post-prune with a prune set",
+              "p. 74–76",
+              "Post-mid"
+            ],
+            [
+              "10",
+              "Compare trees by MDL",
+              "p. 77–82",
+              "Post-mid"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Gini** (p. 46–49) is also post-mid and is used inside type 5."
+        },
+        {
+          "type": "note",
+          "label": "Session number",
+          "text": "This site lists the chapter as CS 6. The slide file is named for sessions 7 and 8.",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          9
+        ],
+        "quiz": [
+          7
+        ]
+      }
+    },
+    {
+      "title": "Slide formula sheet: every formula and its page",
+      "lead": "Page numbers are positions in `ML_ CS 78_6th12th Sep2026.pdf`. In the exam, write the formula first, then substitute.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "What",
+            "Formula",
+            "Slide (title, page)"
+          ],
+          "rows": [
+            [
+              "Entropy",
+              "Entropy(t) = − Σ p(i∣t) log₂ p(i∣t)",
+              "*Entropy* (p. 20)"
+            ],
+            [
+              "Entropy, two classes",
+              "− p₊ log₂ p₊ − p₋ log₂ p₋",
+              "*Entropy in binary Classification* (p. 21)"
+            ],
+            [
+              "Information gain",
+              "Gain(S, A) = Entropy(S) − Σ (∣Sᵥ∣/∣S∣) Entropy(Sᵥ)",
+              "*Information gain as entropy reduction* (p. 22)"
+            ],
+            [
+              "Largest possible entropy",
+              "log₂ k, for k classes",
+              "*Decision Trees – Problem Type 1* (p. 35)"
+            ],
+            [
+              "Gini index",
+              "Gini(t) = 1 − Σ p(i∣t)²",
+              "*Alternative to Entropy: Gini Index* (p. 46)"
+            ],
+            [
+              "Weighted impurity of children",
+              "I(children) = Σ (N(vⱼ)/N) I(vⱼ)",
+              "*Splitting of Attributes – Gini Index : Binary Splits* (p. 48)"
+            ],
+            [
+              "Gini gain",
+              "Gain = Gini(parent) − Gini(children)",
+              "*Splitting of Attributes – Gini Index : Binary Splits* (p. 48)"
+            ],
+            [
+              "Threshold",
+              "midpoint of two neighbouring sorted values",
+              "*Dealing with Continuous Values – Problem Type 5* (p. 51, 53)"
+            ],
+            [
+              "Classification error",
+              "Error(t) = 1 − max pᵢ(t)",
+              "*Classification Error* (p. 55)"
+            ],
+            [
+              "Split information",
+              "SplitInformation(S, A) = − Σ (∣Sᵢ∣/∣S∣) log₂(∣Sᵢ∣/∣S∣)",
+              "*An alternative measure: gain ratio* (p. 56)"
+            ],
+            [
+              "Gain ratio",
+              "GainRatio(S, A) = Gain(S, A) / SplitInformation(S, A)",
+              "*An alternative measure: gain ratio* (p. 56)"
+            ],
+            [
+              "MDL",
+              "minimise L(h) + L(D∣h)",
+              "*Minimum Description Length Principle* (p. 79)"
+            ],
+            [
+              "MDL cost of a tree",
+              "(internal nodes) log₂ m + (leaves) ⌈log₂ k⌉ + (errors) log₂ n",
+              "*Minimum Description Length Principle Problem Type 10* (p. 82)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Not printed on the slides"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Topic",
+            "Where to find it"
+          ],
+          "rows": [
+            [
+              "How to handle missing values",
+              "Mitchell section 3.7.4; Handbook p. 41"
+            ],
+            [
+              "Cost-complexity pruning",
+              "Handbook p. 41"
+            ],
+            [
+              "Largest Gini for k classes: 1 − 1/k",
+              "Handbook p. 41"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          10,
+          11
+        ],
+        "quiz": [
+          8
+        ]
+      }
+    },
+    {
+      "title": "Entropy: how mixed is a node? (p. 18–21)",
+      "lead": "One number from 0 (pure) to 1 (an even two-class mix).",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "Entropy(S) = − p₊ log₂ p₊ − p₋ log₂ p₋",
+          "caption": "Slide: *Entropy in binary Classification* (p. 21)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Count each class.",
+            "Divide by the total to get each p.",
+            "For each class work out p × log₂ p. Add, then change the sign."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Slide example (p. 26): 9 Yes and 5 No."
+        },
+        {
+          "type": "p",
+          "text": "−(9/14) log₂(9/14) − (5/14) log₂(5/14) = 0.4098 + 0.5305 = **0.940**."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Entropy and Gini against the share of Yes",
+            "height": 250,
+            "xlim": [
+              0,
+              1
+            ],
+            "ylim": [
+              0,
+              1.1
+            ],
+            "xlabel": "share of Yes",
+            "ylabel": "impurity",
+            "caption": "Both are 0 at the ends and highest at 0.5. The dot is 9 Yes, 5 No.",
+            "series": [
+              {
+                "fx": "-(x*log2(x)+(1-x)*log2(1-x))",
+                "domain": [
+                  0.0005,
+                  0.9995
+                ],
+                "kind": "line",
+                "color": "blue",
+                "label": "Entropy"
+              },
+              {
+                "fx": "2*x*(1-x)",
+                "domain": [
+                  0,
+                  1
+                ],
+                "kind": "line",
+                "color": "orange",
+                "label": "Gini"
+              },
+              {
+                "kind": "dots",
+                "color": "pink",
+                "radius": 6,
+                "points": [
+                  [
+                    0.6428571428571429,
+                    0.9403
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Two classes: entropy can never be above 1. If you get more, check the log base. With three or more classes it can."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Entropy (for data science) Clearly Explained!!!](https://www.youtube.com/watch?v=YtebGVx-Fxw): what entropy measures."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          12,
+          13
+        ],
+        "quiz": [
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "title": "Information gain: how much did the question help? (p. 22–25)",
+      "lead": "The most asked numerical in this chapter.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "Gain(S, A) = Entropy(S) − Σ {{∣Sᵥ∣ // ∣S∣}} Entropy(Sᵥ)",
+          "caption": "Slide: *Information gain as entropy reduction* (p. 22). Sᵥ = the records where A has value v."
+        },
+        {
+          "type": "h",
+          "text": "Slide example: Wind (p. 24)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Wind",
+            "Yes",
+            "No",
+            "Entropy",
+            "Weight"
+          ],
+          "rows": [
+            [
+              "Weak",
+              "6",
+              "2",
+              "0.811",
+              "8/14"
+            ],
+            [
+              "Strong",
+              "3",
+              "3",
+              "1",
+              "6/14"
+            ],
+            [
+              "**All**",
+              "**9**",
+              "**5**",
+              "**0.940**",
+              ""
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Weighted entropy = (8/14)(0.811) + (6/14)(1) = **0.892**.",
+            "Gain = 0.940 − 0.892 = **0.048**. A weak question."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "In words",
+          "text": "Gain is the uncertainty removed, in bits. Choose the attribute with the **largest** gain.",
+          "color": "blue"
+        },
+        {
+          "type": "p",
+          "text": "Exam version with a twist: [2021 makeup Q4](#/sem1/aiml-zg565/p-es-mkp-2021/worked/4) hides one value. Work out the gain for both possibilities and compare."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Check that the Yes and No columns of the branches add up to the parent. A miscount is the most common slip."
+        }
+      ],
+      "check": {
+        "cards": [
+          14,
+          15
+        ],
+        "quiz": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "title": "ID3: growing the whole tree (p. 23–33)",
+      "lead": "Find the best root, then do the same inside each mixed branch.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Step 1: the root"
+        },
+        {
+          "type": "p",
+          "text": "14 days, 9 Yes and 5 No. Entropy(S) = 0.940. The data table is on slide p. 23."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Attribute",
+            "Value",
+            "Yes",
+            "No",
+            "Entropy"
+          ],
+          "rows": [
+            [
+              "Outlook",
+              "Sunny",
+              "2",
+              "3",
+              "0.971"
+            ],
+            [
+              "Outlook",
+              "Overcast",
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "Outlook",
+              "Rain",
+              "3",
+              "2",
+              "0.971"
+            ],
+            [
+              "Temperature",
+              "Hot",
+              "2",
+              "2",
+              "1"
+            ],
+            [
+              "Temperature",
+              "Mild",
+              "4",
+              "2",
+              "0.918"
+            ],
+            [
+              "Temperature",
+              "Cool",
+              "3",
+              "1",
+              "0.811"
+            ],
+            [
+              "Humidity",
+              "High",
+              "3",
+              "4",
+              "0.985"
+            ],
+            [
+              "Humidity",
+              "Normal",
+              "6",
+              "1",
+              "0.592"
+            ],
+            [
+              "Wind",
+              "Weak",
+              "6",
+              "2",
+              "0.811"
+            ],
+            [
+              "Wind",
+              "Strong",
+              "3",
+              "3",
+              "1"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "table",
+          "head": [
+            "Attribute",
+            "Weighted",
+            "Gain"
+          ],
+          "rows": [
+            [
+              "**Outlook**",
+              "0.693",
+              "**0.247**"
+            ],
+            [
+              "Humidity",
+              "0.789",
+              "0.151"
+            ],
+            [
+              "Wind",
+              "0.892",
+              "0.048"
+            ],
+            [
+              "Temperature",
+              "0.911",
+              "0.029"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "h",
+          "text": "Step 2: the mixed branches"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Branch",
+            "Counts",
+            "Gains",
+            "Split on"
+          ],
+          "rows": [
+            [
+              "Overcast",
+              "4 Yes, 0 No",
+              "Pure",
+              "Leaf: Yes"
+            ],
+            [
+              "Sunny (p. 31)",
+              "2 Yes, 3 No: 0.971",
+              "Humidity 0.971, Temperature 0.571, Wind 0.020",
+              "**Humidity**"
+            ],
+            [
+              "Rain",
+              "3 Yes, 2 No: 0.971",
+              "Wind 0.971, Temperature 0.020, Humidity 0.020",
+              "**Wind**"
+            ]
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "tree-figure",
+          "config": {
+            "title": "Finished: every leaf is pure",
+            "caption": "Temperature is never used.",
+            "tree": {
+              "q": "Outlook",
+              "n": "9 Yes, 5 No",
+              "kids": [
+                [
+                  "Sunny",
+                  {
+                    "q": "Humidity",
+                    "n": "2 Yes, 3 No",
+                    "kids": [
+                      [
+                        "High",
+                        {
+                          "leaf": "No",
+                          "n": "3 of 3"
+                        }
+                      ],
+                      [
+                        "Normal",
+                        {
+                          "leaf": "Yes",
+                          "n": "2 of 2"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "Overcast",
+                  {
+                    "leaf": "Yes",
+                    "n": "4 of 4"
+                  }
+                ],
+                [
+                  "Rain",
+                  {
+                    "q": "Wind",
+                    "n": "3 Yes, 2 No",
+                    "kids": [
+                      [
+                        "Weak",
+                        {
+                          "leaf": "Yes",
+                          "n": "3 of 3"
+                        }
+                      ],
+                      [
+                        "Strong",
+                        {
+                          "leaf": "No",
+                          "n": "2 of 2"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "At a lower node, the parent entropy is the entropy of **that node** (0.971), not of the full table (0.940)."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Mahesh Huddar · Decision Tree, ID3 Algorithm, Solved Numerical Example](https://www.youtube.com/watch?v=coOTEc-0OGw): a full ID3 table by hand."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          16,
+          17
+        ],
+        "quiz": [
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "title": "Stopping, predicting and evaluating (p. 35–45)",
+      "lead": "Problem types 2, 3 and 4.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "When to stop (p. 41)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "All samples at the node have the same class.",
+            "No attributes are left: use **majority voting**.",
+            "No samples are left: use the parent's most common class (p. 33)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Predict (p. 42)"
+        },
+        {
+          "type": "p",
+          "text": "EnjoySport has 3 Yes and 1 No, so its entropy is 0.811. Both **Sky** and **AirTemp** split it perfectly, so either can be the root."
+        },
+        {
+          "type": "widget",
+          "widget": "tree-figure",
+          "config": {
+            "title": "The Sky tree",
+            "caption": "Slide p. 39.",
+            "tree": {
+              "q": "Sky",
+              "n": "3 Yes, 1 No",
+              "kids": [
+                [
+                  "Sunny",
+                  {
+                    "leaf": "Yes",
+                    "n": "3 of 3"
+                  }
+                ],
+                [
+                  "Rainy",
+                  {
+                    "leaf": "No",
+                    "n": "1 of 1"
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "type": "p",
+          "text": "New day: Rainy, Warm, Normal, Breeze, Same. Follow Sky = Rainy: **No**. The AirTemp tree would say Yes. Two trees can agree on all training data and still differ on a new record."
+        },
+        {
+          "type": "h",
+          "text": "Evaluate (p. 43)"
+        },
+        {
+          "type": "p",
+          "text": "The slide gives this new day the true label Yes. Over the five records: TP = 3, FN = 1, FP = 0, TN = 1."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Measure",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Accuracy",
+              "4/5 = 0.80"
+            ],
+            [
+              "Precision",
+              "3/3 = 1.00"
+            ],
+            [
+              "Recall",
+              "3/4 = 0.75"
+            ],
+            [
+              "F1",
+              "2(1)(0.75)/1.75 = 0.857"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Judge a tree on unseen records. Training accuracy of a fully grown tree is usually 100% and proves nothing."
+        }
+      ],
+      "check": {
+        "cards": [
+          18,
+          19
+        ],
+        "quiz": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "title": "Gini index and binary splits (p. 46–49, 55)",
+      "lead": "The same recipe as information gain, without logarithms.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "Gini(t) = 1 − Σ p(i∣t)²",
+          "caption": "Slide: *Alternative to Entropy: Gini Index* (p. 46)"
+        },
+        {
+          "type": "h",
+          "text": "Slide example: Home Owner (p. 48)"
+        },
+        {
+          "type": "p",
+          "text": "10 borrowers: 3 defaulted, 7 did not."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Parent: 1 − (3/10)² − (7/10)² = **0.420**.",
+            "Owner = Yes: 0 defaulted, 3 not. Gini 0.",
+            "Owner = No: 3 defaulted, 4 not. 1 − (3/7)² − (4/7)² = 0.490.",
+            "Weighted: (3/10)(0) + (7/10)(0.490) = **0.343**.",
+            "Gain: 0.420 − 0.343 = **0.077**."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Three values, two groups (p. 49)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Marital Status groups",
+            "Weighted Gini"
+          ],
+          "rows": [
+            [
+              "{Single} vs {Married, Divorced}",
+              "0.400"
+            ],
+            [
+              "{Single, Married} vs {Divorced}",
+              "0.400"
+            ],
+            [
+              "{Single, Divorced} vs {Married}",
+              "**0.343**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Home Owner and the last grouping tie as the best."
+        },
+        {
+          "type": "h",
+          "text": "Three impurity measures side by side"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Counts",
+            "Entropy",
+            "Gini",
+            "Error"
+          ],
+          "rows": [
+            [
+              "0, 6",
+              "0.000",
+              "0.000",
+              "0.000"
+            ],
+            [
+              "1, 5",
+              "0.650",
+              "0.278",
+              "0.167"
+            ],
+            [
+              "3, 3",
+              "1.000",
+              "0.500",
+              "0.500"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Pick the **lowest** weighted Gini, which is the same as the **highest** Gini gain."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Mahesh Huddar · Build Decision Tree using Gini Index, Solved Numerical Example](https://www.youtube.com/watch?v=zNYdkpAcP-g): the Gini version by hand."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          20,
+          21,
+          22
+        ],
+        "quiz": [
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "title": "Continuous attributes: where to cut (p. 50–54)",
+      "lead": "Problem type 5. Turn a number into a yes/no question.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Way 1: cut where the class changes (p. 51)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Temperature",
+            "40",
+            "48",
+            "60",
+            "72",
+            "80",
+            "90"
+          ],
+          "rows": [
+            [
+              "Play",
+              "No",
+              "No",
+              "Yes",
+              "Yes",
+              "Yes",
+              "No"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "The class changes twice: (48 + 60)/2 = **54** and (80 + 90)/2 = **85**."
+        },
+        {
+          "type": "h",
+          "text": "Way 2: score every cut (p. 52–54)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Sort the incomes: 60, 70, 75, 85, 90, 95, 100, 120, 125, 220 (thousands).",
+            "Take the midpoints: 65, 72.5, 80, …",
+            "For each cut, count both sides and find the weighted Gini.",
+            "Keep the lowest: **income ≤ 97.5** with 0.300."
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Weighted Gini of each income cut",
+            "height": 240,
+            "xlim": [
+              50,
+              235
+            ],
+            "ylim": [
+              0.27,
+              0.45
+            ],
+            "xlabel": "cut (thousands)",
+            "ylabel": "weighted Gini",
+            "caption": "Values from the table on slide p. 54. The lowest is at 97.5.",
+            "series": [
+              {
+                "kind": "line",
+                "color": "blue",
+                "points": [
+                  [
+                    55,
+                    0.42
+                  ],
+                  [
+                    65,
+                    0.4
+                  ],
+                  [
+                    72.5,
+                    0.375
+                  ],
+                  [
+                    80,
+                    0.343
+                  ],
+                  [
+                    87.5,
+                    0.417
+                  ],
+                  [
+                    92.5,
+                    0.4
+                  ],
+                  [
+                    97.5,
+                    0.3
+                  ],
+                  [
+                    110,
+                    0.343
+                  ],
+                  [
+                    122.5,
+                    0.375
+                  ],
+                  [
+                    172.5,
+                    0.4
+                  ],
+                  [
+                    230,
+                    0.42
+                  ]
+                ]
+              },
+              {
+                "kind": "dots",
+                "color": "blue",
+                "points": [
+                  [
+                    55,
+                    0.42
+                  ],
+                  [
+                    65,
+                    0.4
+                  ],
+                  [
+                    72.5,
+                    0.375
+                  ],
+                  [
+                    80,
+                    0.343
+                  ],
+                  [
+                    87.5,
+                    0.417
+                  ],
+                  [
+                    92.5,
+                    0.4
+                  ],
+                  [
+                    97.5,
+                    0.3
+                  ],
+                  [
+                    110,
+                    0.343
+                  ],
+                  [
+                    122.5,
+                    0.375
+                  ],
+                  [
+                    172.5,
+                    0.4
+                  ],
+                  [
+                    230,
+                    0.42
+                  ]
+                ]
+              },
+              {
+                "kind": "dots",
+                "color": "pink",
+                "radius": 7,
+                "points": [
+                  [
+                    97.5,
+                    0.3
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "At 97.5: left has 3 Yes and 3 No (Gini 0.5), right has 0 Yes and 4 No (Gini 0). Weighted (6/10)(0.5) = 0.300. Gain 0.420 − 0.300 = **0.120**."
+        },
+        {
+          "type": "note",
+          "label": "Save time",
+          "text": "The class changes only at 75/85 and 95/100, so only the cuts 80 (0.343) and 97.5 (0.300) can win.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Follow the question if it names the threshold. The mid-sem question in the Handbook (p. 42) says to cut at the mean."
+        }
+      ],
+      "check": {
+        "cards": [
+          23,
+          24
+        ],
+        "quiz": [
+          21,
+          22
+        ]
+      }
+    },
+    {
+      "title": "Gain ratio: when information gain is fooled (p. 56–60)",
+      "lead": "Problem type 6.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Split 20 customers by Customer ID and every branch holds one person. Each branch is pure, so the gain is the highest possible. But a new customer has a new ID, so the tree has learned nothing."
+        },
+        {
+          "type": "formula",
+          "text": "Gain ratio = {{Gain // Split info}}",
+          "caption": "Slide: *An alternative measure: gain ratio* (p. 56)"
+        },
+        {
+          "type": "formula",
+          "text": "Split info = − Σ {{∣Sᵢ∣ // ∣S∣}} log₂ {{∣Sᵢ∣ // ∣S∣}}",
+          "caption": "Same slide, where it is called SplitInformation(S, A). Sᵢ = the records in branch i."
+        },
+        {
+          "type": "h",
+          "text": "Slide example (p. 59–60)"
+        },
+        {
+          "type": "p",
+          "text": "20 customers, 10 in each class, so the parent entropy is 1."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Attribute",
+            "Gain",
+            "Split info",
+            "Ratio"
+          ],
+          "rows": [
+            [
+              "Gender",
+              "0.029",
+              "1",
+              "0.029"
+            ],
+            [
+              "**Car Type**",
+              "0.620",
+              "1.52",
+              "**0.41**"
+            ],
+            [
+              "Customer ID",
+              "**1.000**",
+              "4.32",
+              "0.23"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Gain picks Customer ID. Gain ratio picks **Car Type**."
+        },
+        {
+          "type": "h",
+          "text": "Car Type in full"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Branches: Family (1, 3), Sports (8, 0), Luxury (1, 7).",
+            "Weighted entropy: (4/20)(0.811) + 0 + (8/20)(0.544) = 0.380. Gain = **0.620**.",
+            "Sizes 4, 8, 8: split information = 0.464 + 0.529 + 0.529 = **1.522**.",
+            "Ratio: 0.620/1.522 = **0.41**."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Split information uses branch **sizes** only. Do not put class counts in it."
+        }
+      ],
+      "check": {
+        "cards": [
+          25,
+          26
+        ],
+        "quiz": [
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "title": "Overfitting in trees (p. 61–69)",
+      "lead": "Problem type 7, and the March 2026 question.",
+      "blocks": [
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Error against tree size (sketch)",
+            "height": 240,
+            "xlim": [
+              0,
+              10
+            ],
+            "ylim": [
+              0,
+              4.5
+            ],
+            "xlabel": "tree size",
+            "ylabel": "error",
+            "caption": "Slide p. 62 shows the training curve falling to 0. The test curve illustrates p. 66.",
+            "series": [
+              {
+                "fx": "3.8*exp(-0.45*x)+0.05",
+                "domain": [
+                  0.2,
+                  10
+                ],
+                "kind": "line",
+                "color": "blue",
+                "label": "Training"
+              },
+              {
+                "fx": "3.6*exp(-0.6*x)+0.6+0.028*x*x",
+                "domain": [
+                  0.2,
+                  10
+                ],
+                "kind": "line",
+                "color": "orange",
+                "label": "Test"
+              }
+            ]
+          }
+        },
+        {
+          "type": "h",
+          "text": "One wrong record is enough (p. 67)"
+        },
+        {
+          "type": "p",
+          "text": "Add a noisy day: Sunny, Normal humidity, Strong wind, Play = **No**. The tree said Yes for sunny days with normal humidity, so ID3 splits that leaf again just to fit this record. Training accuracy stays perfect. New days get worse predictions."
+        },
+        {
+          "type": "h",
+          "text": "What to do (p. 68)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Prune** the tree.",
+            "Limit the **depth**.",
+            "Require a **minimum number of records** in each leaf."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Model answer lines"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Model A overfits: 99% on training but only 71% on test, a gap of 28 points.\"",
+            "\"Model B's depth limit and minimum leaf size stop it from fitting noise, so its gap is only 3 points.\"",
+            "\"Stopping rules reduce complexity: slightly more bias, much less variance.\""
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Full question: [Mar 2026 makeup Q8](#/sem1/aiml-zg565/p-es-mkp-2026/worked/8)."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Too strict a limit gives the opposite problem: a shallow tree that underfits (p. 70)."
+        }
+      ],
+      "check": {
+        "cards": [
+          27,
+          28
+        ],
+        "quiz": [
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "title": "Pre-pruning: refuse weak splits (p. 70–73)",
+      "lead": "Problem type 8.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nine objects: 4 Allow, 5 Reject. The table is on slide p. 71. Root gains: **Shape 0.324**, Size 0.229, Colour 0.186, so the tree starts with Shape."
+        },
+        {
+          "type": "p",
+          "text": "Rule: **do not split a node if its best gain is ≤ 0.85.**"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Node",
+            "Records",
+            "Best gain",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "Round",
+              "0 Allow, 2 Reject",
+              "Pure",
+              "Leaf: Reject"
+            ],
+            [
+              "Square",
+              "3 Allow, 1 Reject",
+              "Size 0.811",
+              "≤ 0.85, so **leaf: Allow** (majority)"
+            ],
+            [
+              "Oval",
+              "1 Allow, 2 Reject",
+              "Colour 0.918",
+              "> 0.85, so **split on Colour**"
+            ]
+          ]
+        },
+        {
+          "type": "widget",
+          "widget": "tree-figure",
+          "config": {
+            "title": "The pre-pruned tree",
+            "caption": "The yellow leaf was not split. It gets one training record wrong.",
+            "tree": {
+              "q": "Shape",
+              "n": "4 Allow, 5 Reject",
+              "kids": [
+                [
+                  "Round",
+                  {
+                    "leaf": "Reject",
+                    "n": "2 of 2"
+                  }
+                ],
+                [
+                  "Square",
+                  {
+                    "leaf": "Allow",
+                    "n": "3 of 4",
+                    "tone": "cut"
+                  }
+                ],
+                [
+                  "Oval",
+                  {
+                    "q": "Colour",
+                    "n": "1 Allow, 2 Reject",
+                    "kids": [
+                      [
+                        "Green",
+                        {
+                          "leaf": "Reject",
+                          "n": "2 of 2"
+                        }
+                      ],
+                      [
+                        "Brown",
+                        {
+                          "leaf": "Allow",
+                          "n": "1 of 1"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "type": "h",
+          "text": "Choosing the threshold (p. 70)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Too strict: shallow tree, underfitting.",
+            "Too loose: the tree still grows too much, overfitting."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "The rule is applied below the root here. Shape itself has a gain of only 0.324, and the slide still uses it as the root."
+        }
+      ],
+      "check": {
+        "cards": [
+          29,
+          30
+        ],
+        "quiz": [
+          27
+        ]
+      }
+    },
+    {
+      "title": "Post-pruning: grow, then cut (p. 74–76)",
+      "lead": "Problem type 9.",
+      "blocks": [
+        {
+          "type": "widget",
+          "widget": "tree-figure",
+          "config": {
+            "title": "Before pruning",
+            "caption": "Slide p. 76. Other colours under Oval follow the Brown branch.",
+            "tree": {
+              "q": "Shape",
+              "n": "4 Allow, 5 Reject",
+              "kids": [
+                [
+                  "Round",
+                  {
+                    "leaf": "Reject",
+                    "n": "2 of 2"
+                  }
+                ],
+                [
+                  "Square",
+                  {
+                    "q": "Size",
+                    "n": "3 Allow, 1 Reject",
+                    "kids": [
+                      [
+                        "Big",
+                        {
+                          "leaf": "Allow",
+                          "n": "3 of 3"
+                        }
+                      ],
+                      [
+                        "Small",
+                        {
+                          "leaf": "Reject",
+                          "n": "1 of 1"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "Oval",
+                  {
+                    "q": "Colour",
+                    "n": "1 Allow, 2 Reject",
+                    "kids": [
+                      [
+                        "Green",
+                        {
+                          "leaf": "Reject",
+                          "n": "2 of 2"
+                        }
+                      ],
+                      [
+                        "Brown",
+                        {
+                          "leaf": "Allow",
+                          "n": "1 of 1"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Take one decision node. Replace it by the majority class of its **training** records.",
+            "Predict the **prune set** with and without the node.",
+            "If the error does not get worse, cut. Otherwise keep the node.",
+            "Repeat for the other nodes, from the bottom up."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Prune record",
+            "Actual",
+            "Full",
+            "Cut Size",
+            "Cut Colour"
+          ],
+          "rows": [
+            [
+              "Oval, Black, Small",
+              "Allow",
+              "Allow",
+              "Allow",
+              "**Reject**"
+            ],
+            [
+              "Round, Brown, Big",
+              "Reject",
+              "Reject",
+              "Reject",
+              "Reject"
+            ],
+            [
+              "Square, Brown, Big",
+              "Allow",
+              "Allow",
+              "Allow",
+              "Allow"
+            ],
+            [
+              "Oval, Green, Small",
+              "Reject",
+              "Reject",
+              "Reject",
+              "Reject"
+            ],
+            [
+              "**Errors**",
+              "",
+              "**0**",
+              "**0**",
+              "**1**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "**Cut Size** (Square becomes Allow). **Keep Colour.** The result is the same tree as in the previous part."
+        },
+        {
+          "type": "note",
+          "label": "State your rule",
+          "text": "Write one line first: \"I prune when the prune-set error does not increase.\" With a tie, the simpler tree wins.",
+          "color": "blue"
+        },
+        {
+          "type": "h",
+          "text": "Pre-pruning or post-pruning?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Pre-pruning",
+            "Post-pruning"
+          ],
+          "rows": [
+            [
+              "When",
+              "While growing",
+              "After growing"
+            ],
+            [
+              "Needs",
+              "A threshold",
+              "A separate prune set"
+            ],
+            [
+              "Risk",
+              "May stop too early",
+              "More computation"
+            ]
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "The majority class comes from the training records. The error comes from the prune set. Do not swap them."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ ritvikmath · Decision Tree Pruning](https://www.youtube.com/watch?v=t56Nid85Thg): listed in the slide references (p. 85)."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          31,
+          32
+        ],
+        "quiz": [
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "title": "MDL: the shortest description wins (p. 77–82)",
+      "lead": "Problem type 10.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Everyday version:** \"every house on the street is white, except numbers 4 and 17\" is shorter than listing every colour. A good tree is a short rule plus a short list of exceptions."
+        },
+        {
+          "type": "formula",
+          "text": "L(T) = L(tree structure) + L(errors)",
+          "caption": "Slide: *Minimum Description Length Principle Problem Type 10* (p. 81)"
+        },
+        {
+          "type": "h",
+          "text": "Slide example (p. 80–82)"
+        },
+        {
+          "type": "p",
+          "text": "16 binary attributes, 3 classes, n training records."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Item",
+            "Bits"
+          ],
+          "rows": [
+            [
+              "Internal node",
+              "log₂ 16 = 4"
+            ],
+            [
+              "Leaf",
+              "⌈log₂ 3⌉ = 2"
+            ],
+            [
+              "Error",
+              "log₂ n"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "table",
+          "head": [
+            "Tree",
+            "Internal",
+            "Leaves",
+            "Errors",
+            "Total bits"
+          ],
+          "rows": [
+            [
+              "(a)",
+              "2",
+              "3",
+              "7",
+              "14 + 7 log₂ n"
+            ],
+            [
+              "(b)",
+              "4",
+              "5",
+              "4",
+              "26 + 4 log₂ n"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Equal when 3 log₂ n = 12, so **n = 16**. Tree (a) wins for n < 16 and tree (b) wins for n > 16."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Total bits of the two trees",
+            "height": 240,
+            "xlim": [
+              0,
+              64
+            ],
+            "ylim": [
+              0,
+              60
+            ],
+            "xlabel": "n",
+            "ylabel": "bits",
+            "caption": "They cross at n = 16, at 42 bits.",
+            "series": [
+              {
+                "fx": "14+7*log2(x)",
+                "domain": [
+                  1,
+                  64
+                ],
+                "kind": "line",
+                "color": "blue",
+                "label": "(a)"
+              },
+              {
+                "fx": "26+4*log2(x)",
+                "domain": [
+                  1,
+                  64
+                ],
+                "kind": "line",
+                "color": "orange",
+                "label": "(b)"
+              },
+              {
+                "kind": "dots",
+                "color": "pink",
+                "radius": 6,
+                "points": [
+                  [
+                    16,
+                    42
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "Why it fights overfitting (p. 78)",
+          "text": "Every extra node costs bits. It stays only if it removes enough errors to pay for itself. This is Occam's razor: prefer the shortest hypothesis that still fits reasonably well.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Round the leaf cost **up** to whole bits: log₂ 3 = 1.58 becomes 2."
+        }
+      ],
+      "check": {
+        "cards": [
+          33,
+          34
+        ],
+        "quiz": [
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "title": "Missing values, strengths and limits (p. 34, 83)",
+      "lead": "Short theory. The missing-value methods are in Mitchell, not on the slides.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Missing values (Mitchell 3.7.4; Handbook p. 41)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Fill in the **most common value** of the attribute at that node.",
+            "Better: the most common value among records at that node with the **same class**.",
+            "**Fractions** (C4.5): if 6 known records have A = 1 and 4 have A = 0, send 0.6 of the record down one branch and 0.4 down the other."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Strengths and limits (p. 34)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Strengths",
+            "Limits"
+          ],
+          "rows": [
+            [
+              "Cheap to build",
+              "The number of possible trees is exponentially large"
+            ],
+            [
+              "Very fast to classify a record",
+              "Greedy: often cannot find the best tree"
+            ],
+            [
+              "Small trees are easy to read",
+              "Ignores interactions between attributes"
+            ],
+            [
+              "Handles redundant or irrelevant attributes",
+              "Each boundary uses a single attribute, so slanted boundaries need many steps"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Greedy example: XOR (Handbook p. 40)",
+          "text": "Class = Yes when exactly one of F1, F2 is 1. At the root both attributes have gain 0, so a greedy tree sees nothing useful. Yet splitting on F1 and then F2 classifies every point.",
+          "color": "blue"
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · Decision Trees, Part 2 - Feature Selection and Missing Data](https://www.youtube.com/watch?v=wpNl-JwwplA): missing values and weak splits."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          35,
+          36
+        ],
+        "quiz": [
+          33
+        ]
+      }
+    },
+    {
+      "title": "Exam playbook for decision trees",
+      "lead": "What to write, in order, for each kind of question.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Question says…",
+            "Write this"
+          ],
+          "rows": [
+            [
+              "\"Find the root\" / \"information gain\"",
+              "Parent entropy → count table → weighted entropy → gain → largest (p. 20–22)"
+            ],
+            [
+              "\"Grow the complete tree\"",
+              "Repeat inside each mixed branch with its own entropy (p. 31)"
+            ],
+            [
+              "\"Using Gini\"",
+              "Same table with 1 − Σp² → lowest weighted Gini (p. 46–48)"
+            ],
+            [
+              "\"Continuous attribute\"",
+              "Sort → midpoints → weighted impurity → lowest (p. 51–54)"
+            ],
+            [
+              "\"ID or date column\"",
+              "Say gain is fooled → gain ratio (p. 56–60)"
+            ],
+            [
+              "\"Which model overfits?\"",
+              "Compare the training–test gap → name it → stopping rules (p. 66–70)"
+            ],
+            [
+              "\"Prune\"",
+              "State the rule → majority class → prune-set error (p. 70–76)"
+            ],
+            [
+              "\"MDL\"",
+              "Bits per node, leaf, error → totals → compare (p. 82)"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Write \"log base 2\" once at the top.",
+            "Keep 4 decimals until the final gain.",
+            "If two attributes tie, say that either is valid and pick one."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Also study",
+          "text": "- **Practise next:** [2021 makeup Q4](#/sem1/aiml-zg565/p-es-mkp-2021/worked/4), [Mar 2026 makeup Q8](#/sem1/aiml-zg565/p-es-mkp-2026/worked/8), [Mar 2026 regular Q7](#/sem1/aiml-zg565/p-es-reg-2026/worked/7).\n- **Sourabh sir:** Handbook p. 38–46, and *The Art of the Best Question*, which solves all ten problem types.\n- **Next chapter:** [Ensemble Learning](#/sem1/aiml-zg565/ch12), which is built from trees.",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          37
+        ],
+        "quiz": [
+          34
+        ]
+      }
+    }
+  ],
+  "worked": [
+    {
+      "title": "Information gain · Slides: PlayTennis, the whole tree (p. 23–32)",
+      "phase": "pre",
+      "tags": [
+        "Slides",
+        "ID3"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Outlook",
+            "Temp",
+            "Humidity",
+            "Wind",
+            "Play"
+          ],
+          "rows": [
+            [
+              "Sunny",
+              "Hot",
+              "High",
+              "Weak",
+              "No"
+            ],
+            [
+              "Sunny",
+              "Hot",
+              "High",
+              "Strong",
+              "No"
+            ],
+            [
+              "Overcast",
+              "Hot",
+              "High",
+              "Weak",
+              "Yes"
+            ],
+            [
+              "Rain",
+              "Mild",
+              "High",
+              "Weak",
+              "Yes"
+            ],
+            [
+              "Rain",
+              "Cool",
+              "Normal",
+              "Weak",
+              "Yes"
+            ],
+            [
+              "Rain",
+              "Cool",
+              "Normal",
+              "Strong",
+              "No"
+            ],
+            [
+              "Overcast",
+              "Cool",
+              "Normal",
+              "Strong",
+              "Yes"
+            ],
+            [
+              "Sunny",
+              "Mild",
+              "High",
+              "Weak",
+              "No"
+            ],
+            [
+              "Sunny",
+              "Cool",
+              "Normal",
+              "Weak",
+              "Yes"
+            ],
+            [
+              "Rain",
+              "Mild",
+              "Normal",
+              "Weak",
+              "Yes"
+            ],
+            [
+              "Sunny",
+              "Mild",
+              "Normal",
+              "Strong",
+              "Yes"
+            ],
+            [
+              "Overcast",
+              "Mild",
+              "High",
+              "Strong",
+              "Yes"
+            ],
+            [
+              "Overcast",
+              "Hot",
+              "Normal",
+              "Weak",
+              "Yes"
+            ],
+            [
+              "Rain",
+              "Mild",
+              "High",
+              "Strong",
+              "No"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Build the complete ID3 tree for Play."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy in binary Classification* (p. 21); *Information gain as entropy reduction* (p. 22); p. 26–32."
+        },
+        {
+          "label": "Parent",
+          "text": "9 Yes, 5 No. Entropy = **0.9403**."
+        },
+        {
+          "label": "Outlook",
+          "text": "| Value | Yes | No | Entropy |\n|---|---|---|---|\n| Sunny | 2 | 3 | 0.971 |\n| Overcast | 4 | 0 | 0 |\n| Rain | 3 | 2 | 0.971 |\n\nWeighted = (5/14)(0.971) + (4/14)(0) + (5/14)(0.971) = 0.6935. Gain = 0.9403 − 0.6935 = **0.2467**."
+        },
+        {
+          "label": "Temp",
+          "text": "| Value | Yes | No | Entropy |\n|---|---|---|---|\n| Hot | 2 | 2 | 1 |\n| Mild | 4 | 2 | 0.9183 |\n| Cool | 3 | 1 | 0.8113 |\n\nWeighted = (4/14)(1) + (6/14)(0.9183) + (4/14)(0.8113) = 0.9111. Gain = 0.9403 − 0.9111 = **0.0292**."
+        },
+        {
+          "label": "Humidity",
+          "text": "| Value | Yes | No | Entropy |\n|---|---|---|---|\n| High | 3 | 4 | 0.9852 |\n| Normal | 6 | 1 | 0.5917 |\n\nWeighted = (7/14)(0.9852) + (7/14)(0.5917) = 0.7885. Gain = 0.9403 − 0.7885 = **0.1518**."
+        },
+        {
+          "label": "Wind",
+          "text": "| Value | Yes | No | Entropy |\n|---|---|---|---|\n| Weak | 6 | 2 | 0.8113 |\n| Strong | 3 | 3 | 1 |\n\nWeighted = (8/14)(0.8113) + (6/14)(1) = 0.8922. Gain = 0.9403 − 0.8922 = **0.0481**."
+        },
+        {
+          "label": "Root",
+          "text": "Largest gain: **Outlook**. Overcast is pure (4 Yes), so it is a leaf: Yes."
+        },
+        {
+          "label": "Outlook = Sunny",
+          "text": "2 Yes, 3 No: entropy 0.971.\n\n| Attribute | Gain |\n|---|---|\n| Temp | 0.571 |\n| Humidity | 0.971 |\n| Wind | 0.020 |\n\nSplit on **Humidity**: High → No, Normal → Yes."
+        },
+        {
+          "label": "Outlook = Rain",
+          "text": "3 Yes, 2 No: entropy 0.971.\n\n| Attribute | Gain |\n|---|---|\n| Temp | 0.020 |\n| Humidity | 0.020 |\n| Wind | 0.971 |\n\nSplit on **Wind**: Weak → Yes, Strong → No."
+        }
+      ],
+      "answer": "Root Outlook. Sunny → Humidity (High: No, Normal: Yes). Overcast → Yes. Rain → Wind (Weak: Yes, Strong: No)."
+    },
+    {
+      "title": "Information gain · Slides: EnjoySport, root, prediction and evaluation (p. 35–43)",
+      "phase": "pre",
+      "tags": [
+        "Slides",
+        "ID3",
+        "Evaluation"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Sky",
+            "AirTemp",
+            "Humidity",
+            "Wind",
+            "Forecast",
+            "Enjoy"
+          ],
+          "rows": [
+            [
+              "Sunny",
+              "Warm",
+              "Normal",
+              "Strong",
+              "Same",
+              "Yes"
+            ],
+            [
+              "Sunny",
+              "Warm",
+              "High",
+              "Strong",
+              "Same",
+              "Yes"
+            ],
+            [
+              "Rainy",
+              "Cold",
+              "High",
+              "Strong",
+              "Change",
+              "No"
+            ],
+            [
+              "Sunny",
+              "Warm",
+              "High",
+              "Strong",
+              "Change",
+              "Yes"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Find the root. (b) Predict for Rainy, Warm, Normal, Breeze, Same. (c) The true label of that day is Yes. Find accuracy, precision, recall and F1 over all five records."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy in binary Classification* (p. 21); *Information gain as entropy reduction* (p. 22); *Problem Type 3* (p. 42); *Problem Type 4* (p. 43)."
+        },
+        {
+          "label": "(a) Parent",
+          "text": "3 Yes, 1 No. −(3/4)log₂(3/4) − (1/4)log₂(1/4) = 0.3113 + 0.5 = **0.8113**."
+        },
+        {
+          "label": "(a) Gains",
+          "text": "| Attribute | Branches (Yes, No) | Weighted | Gain |\n|---|---|---|---|\n| Sky | Sunny (3, 0), Rainy (0, 1) | 0 | 0.8113 |\n| AirTemp | Warm (3, 0), Cold (0, 1) | 0 | 0.8113 |\n| Humidity | Normal (1, 0), High (2, 1) | 0.6887 | 0.1226 |\n| Wind | Strong (3, 1) | 0.8113 | 0 |\n| Forecast | Same (2, 0), Change (1, 1) | 0.5 | 0.3113 |"
+        },
+        {
+          "label": "(a) Root",
+          "text": "**Sky** and **AirTemp** tie with 0.8113, the largest possible here. Either is correct. Take Sky: Sunny → Yes, Rainy → No."
+        },
+        {
+          "label": "(b) Predict",
+          "text": "Sky = Rainy ⇒ **No**."
+        },
+        {
+          "label": "(c) Counts",
+          "text": "Four training records are right: TP = 3, TN = 1. The new one is Yes but predicted No: FN = 1. FP = 0."
+        },
+        {
+          "label": "(c) Measures",
+          "text": "Accuracy 4/5 = **0.80**. Precision 3/3 = **1**. Recall 3/4 = **0.75**. F1 = 2(1)(0.75)/1.75 = **0.857**."
+        }
+      ],
+      "answer": "Root Sky (or AirTemp), gain 0.8113. Prediction: No. Accuracy 0.80, precision 1, recall 0.75, F1 0.857."
+    },
+    {
+      "title": "Information gain · Sample comprehensive paper Q6: crash severity (6 marks)",
+      "phase": "pre",
+      "tags": [
+        "Sample paper",
+        "Root node"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Weather",
+            "Driver",
+            "Violation",
+            "Belt",
+            "Crash"
+          ],
+          "rows": [
+            [
+              "Good",
+              "Alcohol",
+              "Speed",
+              "No",
+              "Major"
+            ],
+            [
+              "Bad",
+              "Sober",
+              "None",
+              "Yes",
+              "Minor"
+            ],
+            [
+              "Good",
+              "Sober",
+              "Red",
+              "Yes",
+              "Minor"
+            ],
+            [
+              "Good",
+              "Sober",
+              "Speed",
+              "Yes",
+              "Major"
+            ],
+            [
+              "Bad",
+              "Sober",
+              "Other",
+              "No",
+              "Major"
+            ],
+            [
+              "Good",
+              "Alcohol",
+              "Red",
+              "Yes",
+              "Minor"
+            ],
+            [
+              "Bad",
+              "Alcohol",
+              "None",
+              "Yes",
+              "Major"
+            ],
+            [
+              "Good",
+              "Sober",
+              "Other",
+              "Yes",
+              "Major"
+            ],
+            [
+              "Good",
+              "Alcohol",
+              "None",
+              "No",
+              "Major"
+            ],
+            [
+              "Bad",
+              "Sober",
+              "Other",
+              "No",
+              "Major"
+            ],
+            [
+              "Good",
+              "Alcohol",
+              "Speed",
+              "Yes",
+              "Major"
+            ],
+            [
+              "Bad",
+              "Sober",
+              "Red",
+              "Yes",
+              "Minor"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Violation: \"Red\" = red signal, \"Other\" = other rules. Using information gain, find the attribute for the root node. The class is Crash severity. [6]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy in binary Classification* (p. 21); *Information gain as entropy reduction* (p. 22)."
+        },
+        {
+          "label": "Parent",
+          "text": "8 Major, 4 Minor. Entropy = **0.9183**."
+        },
+        {
+          "label": "Weather",
+          "text": "| Value | Major | Minor | Entropy |\n|---|---|---|---|\n| Good | 5 | 2 | 0.8631 |\n| Bad | 3 | 2 | 0.971 |\n\nWeighted = (7/12)(0.8631) + (5/12)(0.971) = 0.908. Gain = 0.9183 − 0.908 = **0.0102**."
+        },
+        {
+          "label": "Driver",
+          "text": "| Value | Major | Minor | Entropy |\n|---|---|---|---|\n| Alcohol | 4 | 1 | 0.7219 |\n| Sober | 4 | 3 | 0.9852 |\n\nWeighted = (5/12)(0.7219) + (7/12)(0.9852) = 0.8755. Gain = 0.9183 − 0.8755 = **0.0428**."
+        },
+        {
+          "label": "Rule violation",
+          "text": "| Value | Major | Minor | Entropy |\n|---|---|---|---|\n| Speed | 3 | 0 | 0 |\n| None | 2 | 1 | 0.9183 |\n| Red signal | 0 | 3 | 0 |\n| Other rules | 3 | 0 | 0 |\n\nWeighted = (3/12)(0) + (3/12)(0.9183) + (3/12)(0) + (3/12)(0) = 0.2296. Gain = 0.9183 − 0.2296 = **0.6887**."
+        },
+        {
+          "label": "Seat belt",
+          "text": "| Value | Major | Minor | Entropy |\n|---|---|---|---|\n| No | 4 | 0 | 0 |\n| Yes | 4 | 4 | 1 |\n\nWeighted = (4/12)(0) + (8/12)(1) = 0.6667. Gain = 0.9183 − 0.6667 = **0.2516**."
+        },
+        {
+          "label": "Compare",
+          "text": "| Attribute | Gain |\n|---|---|\n| Weather | 0.0102 |\n| Driver | 0.0428 |\n| Rule violation | 0.6887 |\n| Seat belt | 0.2516 |"
+        }
+      ],
+      "answer": "Root: Rule violation, gain 0.6887."
+    },
+    {
+      "title": "Information gain · Mid-sem makeup, Jan 2026 Q2: is Income a good split? (6 marks)",
+      "phase": "pre",
+      "tags": [
+        "Mid-sem",
+        "Information gain"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "14 loan customers: 9 Repay, 5 Default. Income = High: 6 Repay, 2 Default. Income = Low: 3 Repay, 3 Default. Using information gain, decide whether Income Level is a good attribute to split on. [6]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy in binary Classification* (p. 21); *Information gain as entropy reduction* (p. 22)."
+        },
+        {
+          "label": "Parent (1.5)",
+          "text": "−(9/14)log₂(9/14) − (5/14)log₂(5/14) = **0.9403**."
+        },
+        {
+          "label": "Children (2)",
+          "text": "High: −(6/8)log₂(6/8) − (2/8)log₂(2/8) = **0.8113**. Low: 3 and 3, so **1**."
+        },
+        {
+          "label": "Weighted (1)",
+          "text": "(8/14)(0.8113) + (6/14)(1) = **0.8922**."
+        },
+        {
+          "label": "Gain (1)",
+          "text": "0.9403 − 0.8922 = **0.0481**."
+        },
+        {
+          "label": "Interpret (0.5)",
+          "text": "Only about 5% of the uncertainty is removed, so it is a **weak** split."
+        }
+      ],
+      "answer": "Gain 0.048: Income Level is not a good attribute to split on."
+    },
+    {
+      "title": "Information gain · Mid-sem makeup 2024 Q6: one split and its limits (5 marks)",
+      "phase": "mixed",
+      "tags": [
+        "Mid-sem",
+        "Information gain",
+        "Gain ratio"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "A node has {12, 8} objects of class 1 and class 2. Attribute B splits it into a left child {9, 1} and a right child {3, 7}. (a) Entropy of the parent and the children. [2] (b) Information gain of B. [1] (c) What are the limitations of information gain, and how can they be addressed? [2]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy in binary Classification* (p. 21); *Information gain as entropy reduction* (p. 22); *Limitation of Information Gain: Ways to tackle* (p. 58)."
+        },
+        {
+          "label": "(a) Parent",
+          "text": "p = 0.6 and 0.4: entropy = **0.9710**."
+        },
+        {
+          "label": "(a) Children",
+          "text": "{9, 1}: **0.4690**. {3, 7}: **0.8813**."
+        },
+        {
+          "label": "(b) Gain",
+          "text": "Weighted = 0.5 × 0.4690 + 0.5 × 0.8813 = 0.6751. Gain = 0.9710 − 0.6751 = **0.2958** (0.296)."
+        },
+        {
+          "label": "(c) Limitation",
+          "text": "It favours attributes with many distinct values, such as ID numbers. The branches are tiny and pure but do not generalise."
+        },
+        {
+          "label": "(c) Fix",
+          "text": "Use **gain ratio** = gain / split information. An ID with n values has split information log₂ n, which is a large penalty."
+        }
+      ],
+      "answer": "Parent 0.971; children 0.469 and 0.881; gain 0.296. Limitation: many-valued attributes; fix: gain ratio."
+    },
+    {
+      "title": "Information gain · Sourabh P6: product purchase, with gain ratio",
+      "phase": "mixed",
+      "tags": [
+        "Sourabh sir",
+        "Information gain",
+        "Gain ratio"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "GreenGrid Power builds an ID3 tree from these 12 records (class: Buys?)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "#",
+            "AgeGroup",
+            "Student",
+            "Coupon",
+            "Buys?"
+          ],
+          "rows": [
+            [
+              "1",
+              "Senior",
+              "Yes",
+              "Yes",
+              "No"
+            ],
+            [
+              "2",
+              "Senior",
+              "No",
+              "No",
+              "No"
+            ],
+            [
+              "3",
+              "Young",
+              "No",
+              "No",
+              "Yes"
+            ],
+            [
+              "4",
+              "Young",
+              "No",
+              "No",
+              "Yes"
+            ],
+            [
+              "5",
+              "Senior",
+              "Yes",
+              "No",
+              "No"
+            ],
+            [
+              "6",
+              "Middle",
+              "Yes",
+              "No",
+              "Yes"
+            ],
+            [
+              "7",
+              "Senior",
+              "Yes",
+              "No",
+              "Yes"
+            ],
+            [
+              "8",
+              "Young",
+              "No",
+              "No",
+              "Yes"
+            ],
+            [
+              "9",
+              "Middle",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "10",
+              "Young",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "11",
+              "Senior",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "12",
+              "Young",
+              "No",
+              "Yes",
+              "Yes"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Entropy of the full set. (b) Information gain of each attribute. (c) Which attribute is the root, and which of its branches are already pure? (d) Split information and gain ratio of AgeGroup."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy* (p. 20); *Information gain as entropy reduction* (p. 22); *An alternative measure: gain ratio* (p. 56)."
+        },
+        {
+          "label": "(a) Entropy",
+          "text": "Yes = 9, No = 3. H(S) = −(9/12) log₂(9/12) − (3/12) log₂(3/12) = **0.8113**."
+        },
+        {
+          "label": "(b) AgeGroup",
+          "text": "| Value | Yes | No | Entropy |\n|---|---|---|---|\n| Young | 5 | 0 | 0 |\n| Middle | 2 | 0 | 0 |\n| Senior | 2 | 3 | 0.971 |\n\nWeighted = (5/12)(0) + (2/12)(0) + (5/12)(0.971) = 0.4046. Gain = 0.8113 − 0.4046 = **0.4067**."
+        },
+        {
+          "label": "(b) Student",
+          "text": "| Value | Yes | No | Entropy |\n|---|---|---|---|\n| Yes | 3 | 2 | 0.971 |\n| No | 6 | 1 | 0.5917 |\n\nWeighted = (5/12)(0.971) + (7/12)(0.5917) = 0.7497. Gain = 0.8113 − 0.7497 = **0.0616**."
+        },
+        {
+          "label": "(b) Coupon",
+          "text": "| Value | Yes | No | Entropy |\n|---|---|---|---|\n| Yes | 4 | 1 | 0.7219 |\n| No | 5 | 2 | 0.8631 |\n\nWeighted = (5/12)(0.7219) + (7/12)(0.8631) = 0.8043. Gain = 0.8113 − 0.8043 = **0.007**."
+        },
+        {
+          "label": "(c) Root",
+          "text": "Largest gain: **AgeGroup** (0.4067). Already pure: **Young and Middle**."
+        },
+        {
+          "label": "(d) Gain ratio",
+          "text": "AgeGroup has branch sizes 5, 2, 5. SplitInformation = − (5/12) log₂(5/12) − (2/12) log₂(2/12) − (5/12) log₂(5/12) = **1.4834**. GainRatio = 0.4067/1.4834 = **0.2742**."
+        },
+        {
+          "label": "Watch",
+          "text": "Weight each child entropy by its branch size. Use log₂. Split information uses the branch sizes, not the class counts."
+        }
+      ],
+      "answer": "H = 0.8113; gains: AgeGroup 0.4067, Student 0.0616, Coupon 0.007; root AgeGroup (pure: Young, Middle); AgeGroup SplitInfo 1.4834, gain ratio 0.2742."
+    },
+    {
+      "title": "Information gain · Sourabh P7: customer churn, with gain ratio",
+      "phase": "mixed",
+      "tags": [
+        "Sourabh sir",
+        "Information gain",
+        "Gain ratio"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "NovaInsure builds an ID3 tree from these 12 records (class: Churn?)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "#",
+            "Plan",
+            "Complaints",
+            "Tenure",
+            "Churn?"
+          ],
+          "rows": [
+            [
+              "1",
+              "Standard",
+              "No",
+              "Long",
+              "No"
+            ],
+            [
+              "2",
+              "Basic",
+              "No",
+              "Short",
+              "Yes"
+            ],
+            [
+              "3",
+              "Basic",
+              "Yes",
+              "Short",
+              "Yes"
+            ],
+            [
+              "4",
+              "Standard",
+              "Yes",
+              "Short",
+              "Yes"
+            ],
+            [
+              "5",
+              "Basic",
+              "No",
+              "Long",
+              "No"
+            ],
+            [
+              "6",
+              "Standard",
+              "Yes",
+              "Long",
+              "No"
+            ],
+            [
+              "7",
+              "Premium",
+              "No",
+              "Long",
+              "No"
+            ],
+            [
+              "8",
+              "Premium",
+              "Yes",
+              "Short",
+              "Yes"
+            ],
+            [
+              "9",
+              "Standard",
+              "Yes",
+              "Long",
+              "Yes"
+            ],
+            [
+              "10",
+              "Premium",
+              "Yes",
+              "Short",
+              "Yes"
+            ],
+            [
+              "11",
+              "Premium",
+              "No",
+              "Long",
+              "No"
+            ],
+            [
+              "12",
+              "Basic",
+              "Yes",
+              "Short",
+              "Yes"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Entropy of the full set. (b) Information gain of each attribute. (c) Which attribute is the root, and which of its branches are already pure? (d) Split information and gain ratio of Plan."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy* (p. 20); *Information gain as entropy reduction* (p. 22); *An alternative measure: gain ratio* (p. 56)."
+        },
+        {
+          "label": "(a) Entropy",
+          "text": "Yes = 7, No = 5. H(S) = −(7/12) log₂(7/12) − (5/12) log₂(5/12) = **0.9799**."
+        },
+        {
+          "label": "(b) Plan",
+          "text": "| Value | Yes | No | Entropy |\n|---|---|---|---|\n| Basic | 3 | 1 | 0.8113 |\n| Standard | 2 | 2 | 1 |\n| Premium | 2 | 2 | 1 |\n\nWeighted = (4/12)(0.8113) + (4/12)(1) + (4/12)(1) = 0.9371. Gain = 0.9799 − 0.9371 = **0.0428**."
+        },
+        {
+          "label": "(b) Complaints",
+          "text": "| Value | Yes | No | Entropy |\n|---|---|---|---|\n| Yes | 6 | 1 | 0.5917 |\n| No | 1 | 4 | 0.7219 |\n\nWeighted = (7/12)(0.5917) + (5/12)(0.7219) = 0.6459. Gain = 0.9799 − 0.6459 = **0.3339**."
+        },
+        {
+          "label": "(b) Tenure",
+          "text": "| Value | Yes | No | Entropy |\n|---|---|---|---|\n| Short | 6 | 0 | 0 |\n| Long | 1 | 5 | 0.65 |\n\nWeighted = (6/12)(0) + (6/12)(0.65) = 0.325. Gain = 0.9799 − 0.325 = **0.6549**."
+        },
+        {
+          "label": "(c) Root",
+          "text": "Largest gain: **Tenure** (0.6549). Already pure: **Short**."
+        },
+        {
+          "label": "(d) Gain ratio",
+          "text": "Plan has branch sizes 4, 4, 4. SplitInformation = − (4/12) log₂(4/12) − (4/12) log₂(4/12) − (4/12) log₂(4/12) = **1.585**. GainRatio = 0.0428/1.585 = **0.027**."
+        },
+        {
+          "label": "Watch",
+          "text": "Weight each child entropy by its branch size. Use log₂. Split information uses the branch sizes, not the class counts."
+        }
+      ],
+      "answer": "H = 0.9799; gains: Plan 0.0428, Complaints 0.3339, Tenure 0.6549; root Tenure (pure: Short); Plan SplitInfo 1.585, gain ratio 0.027."
+    },
+    {
+      "title": "Gini and gain ratio · Slides: loan default, best binary split (p. 46–54)",
+      "phase": "post",
+      "tags": [
+        "Slides",
+        "Gini",
+        "Continuous attribute"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Owner",
+            "Marital",
+            "Income",
+            "Default"
+          ],
+          "rows": [
+            [
+              "Yes",
+              "Single",
+              "125K",
+              "No"
+            ],
+            [
+              "No",
+              "Married",
+              "100K",
+              "No"
+            ],
+            [
+              "No",
+              "Single",
+              "70K",
+              "No"
+            ],
+            [
+              "Yes",
+              "Married",
+              "120K",
+              "No"
+            ],
+            [
+              "No",
+              "Divorced",
+              "95K",
+              "Yes"
+            ],
+            [
+              "No",
+              "Single",
+              "60K",
+              "No"
+            ],
+            [
+              "Yes",
+              "Divorced",
+              "220K",
+              "No"
+            ],
+            [
+              "No",
+              "Single",
+              "85K",
+              "Yes"
+            ],
+            [
+              "No",
+              "Married",
+              "75K",
+              "No"
+            ],
+            [
+              "No",
+              "Single",
+              "90K",
+              "Yes"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Find the best first split using Gini, with binary splits on all three attributes."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Alternative to Entropy: Gini Index* (p. 46); *Splitting of Attributes – Gini Index : Binary Splits* (p. 48); *Splitting of Nominal Attributes* (p. 49); *Dealing with Continuous Values*, Way 2 (p. 52–54)."
+        },
+        {
+          "label": "Parent",
+          "text": "3 Yes, 7 No. Gini = 1 − 0.09 − 0.49 = **0.42**."
+        },
+        {
+          "label": "Home Owner",
+          "text": "Yes: (0, 3), Gini 0. No: (3, 4), Gini 0.4898. Weighted (7/10)(0.4898) = **0.3429**."
+        },
+        {
+          "label": "Marital Status",
+          "text": "Counts are (Yes, No).\n\n| Grouping | First group | Second group | Weighted Gini |\n|---|---|---|---|\n| {Single} vs {Married, Divorced} | 2, 3 | 1, 4 | 0.4 |\n| {Divorced} vs {Single, Married} | 1, 1 | 2, 6 | 0.4 |\n| {Married} vs {Single, Divorced} | 0, 3 | 3, 4 | 0.3429 |"
+        },
+        {
+          "label": "Income",
+          "text": "Sort the incomes and take midpoints. Counts are (Yes, No).\n\n| Cut | ≤ | > | Weighted Gini |\n|---|---|---|---|\n| 65 | 0, 1 | 3, 6 | 0.4 |\n| 72.5 | 0, 2 | 3, 5 | 0.375 |\n| 80 | 0, 3 | 3, 4 | 0.3429 |\n| 87.5 | 1, 3 | 2, 4 | 0.4167 |\n| 92.5 | 2, 3 | 1, 4 | 0.4 |\n| 97.5 | 3, 3 | 0, 4 | 0.3 |\n| 110 | 3, 4 | 0, 3 | 0.3429 |\n| 122.5 | 3, 5 | 0, 2 | 0.375 |\n| 172.5 | 3, 6 | 0, 1 | 0.4 |"
+        },
+        {
+          "label": "Choose",
+          "text": "| Split | Weighted Gini | Gain |\n|---|---|---|\n| Home Owner | 0.3429 | 0.0771 |\n| {Married} vs rest | 0.3429 | 0.0771 |\n| **Income ≤ 97.5K** | **0.3** | **0.12** |"
+        }
+      ],
+      "answer": "Income ≤ 97.5K: weighted Gini 0.30, gain 0.12."
+    },
+    {
+      "title": "Gini and gain ratio · Mid-sem (EC-2) Q6, from the Handbook: gain, then Gini (10 marks)",
+      "phase": "mixed",
+      "tags": [
+        "Mid-sem",
+        "Information gain",
+        "Gini",
+        "Continuous attribute"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "#",
+            "a1",
+            "a2",
+            "a3",
+            "Class"
+          ],
+          "rows": [
+            [
+              "1",
+              "T",
+              "T",
+              "1",
+              "+"
+            ],
+            [
+              "2",
+              "T",
+              "T",
+              "6",
+              "+"
+            ],
+            [
+              "3",
+              "T",
+              "F",
+              "5",
+              "−"
+            ],
+            [
+              "4",
+              "F",
+              "F",
+              "4",
+              "+"
+            ],
+            [
+              "5",
+              "F",
+              "T",
+              "7",
+              "−"
+            ],
+            [
+              "6",
+              "F",
+              "T",
+              "3",
+              "−"
+            ],
+            [
+              "7",
+              "F",
+              "F",
+              "8",
+              "−"
+            ],
+            [
+              "8",
+              "T",
+              "F",
+              "7",
+              "+"
+            ],
+            [
+              "9",
+              "F",
+              "T",
+              "5",
+              "−"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Entropy of the collection. [1] (b) Information gain of a1 and a2. Which is better? [4] (c) Using Gini, compare a2 with a3, where a3 is split at its mean. [5]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy in binary Classification* (p. 21); *Information gain as entropy reduction* (p. 22); *Alternative to Entropy: Gini Index* (p. 46); *Splitting of Attributes – Gini Index : Binary Splits* (p. 48)."
+        },
+        {
+          "label": "(a) Entropy",
+          "text": "4 positive, 5 negative: **0.9911**."
+        },
+        {
+          "label": "(b) a1",
+          "text": "| Value | + | − | Entropy |\n|---|---|---|---|\n| T | 3 | 1 | 0.8113 |\n| F | 1 | 4 | 0.7219 |\n\nWeighted = (4/9)(0.8113) + (5/9)(0.7219) = 0.7616. Gain = 0.9911 − 0.7616 = **0.2294**."
+        },
+        {
+          "label": "(b) a2",
+          "text": "| Value | + | − | Entropy |\n|---|---|---|---|\n| T | 2 | 3 | 0.971 |\n| F | 2 | 2 | 1 |\n\nWeighted = (5/9)(0.971) + (4/9)(1) = 0.9839. Gain = 0.9911 − 0.9839 = **0.0072**."
+        },
+        {
+          "label": "(b) Choose",
+          "text": "**a1**: 0.2294 against 0.0072."
+        },
+        {
+          "label": "(c) Parent",
+          "text": "1 − (4/9)² − (5/9)² = **0.4938**."
+        },
+        {
+          "label": "(c) a2",
+          "text": "T: (2, 3), Gini 0.48. F: (2, 2), Gini 0.5. Weighted (5/9)(0.48) + (4/9)(0.5) = **0.4889**."
+        },
+        {
+          "label": "(c) a3",
+          "text": "Mean = 46/9 = 5.11. ≤ 5.11: records 1, 3, 4, 6, 9, counts (2, 3), Gini 0.48. > 5.11: records 2, 5, 7, 8, counts (2, 2), Gini 0.5. Weighted = **0.4889**."
+        },
+        {
+          "label": "(c) Compare",
+          "text": "A **tie**: both gains are 0.4938 − 0.4889 = 0.0049, and both are very small. If forced, take a2, because it needs no threshold."
+        }
+      ],
+      "answer": "(a) 0.9911. (b) a1 0.2294, a2 0.0072: choose a1. (c) Tie at weighted Gini 0.4889."
+    },
+    {
+      "title": "Gini and gain ratio · Sourabh P8: best threshold for engine temperature",
+      "phase": "post",
+      "tags": [
+        "Sourabh sir",
+        "Gini",
+        "Continuous attribute"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "CargoLink wants a binary split on engine temperature (°C) to predict Fault or OK. Candidate thresholds are midpoints between adjacent sorted values where the class changes."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Temperature",
+            "Class"
+          ],
+          "rows": [
+            [
+              "25",
+              "Fault"
+            ],
+            [
+              "30",
+              "OK"
+            ],
+            [
+              "35",
+              "Fault"
+            ],
+            [
+              "40",
+              "Fault"
+            ],
+            [
+              "60",
+              "OK"
+            ],
+            [
+              "65",
+              "Fault"
+            ],
+            [
+              "90",
+              "Fault"
+            ],
+            [
+              "95",
+              "Fault"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Candidate thresholds and the parent Gini. (b) Weighted Gini of each split (≤ t / > t). (c) Chosen threshold and its Gini gain. (d) Training error rate if the tree stops after this split."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Alternative to Entropy: Gini Index* (p. 46); *Splitting of Attributes – Gini Index: Binary Splits* (p. 47–48); *Dealing with Continuous Values*, Way 2 (p. 53–54)."
+        },
+        {
+          "label": "(a) Thresholds",
+          "text": "The class changes at 25|30, 30|35, 40|60, 60|65 ⇒ **27.5, 32.5, 50, 62.5**."
+        },
+        {
+          "label": "(a) Parent",
+          "text": "6 Fault, 2 OK: Gini = 1 − (6/8)² − (2/8)² = **0.375**."
+        },
+        {
+          "label": "(b) Splits",
+          "text": "Left and right columns are Fault/OK counts.\n\n| t | Left | Gini L | Right | Gini R | Weighted |\n|---|---|---|---|---|---|\n| 27.5 | 1/0 | 0 | 5/2 | 0.4082 | 0.3571 |\n| 32.5 | 1/1 | 0.5 | 5/1 | 0.2778 | 0.3333 |\n| 50 | 3/1 | 0.375 | 3/1 | 0.375 | 0.375 |\n| 62.5 | 3/2 | 0.48 | 3/0 | 0 | 0.3 |"
+        },
+        {
+          "label": "(c) Choose",
+          "text": "Smallest weighted Gini: **t = 62.5**. Gain = 0.375 − 0.3 = **0.075**."
+        },
+        {
+          "label": "(d) Stump error",
+          "text": "Both sides predict Fault. Left has 2 OK, right has 0: 2/8 = **0.25**."
+        },
+        {
+          "label": "Watch",
+          "text": "Only midpoints where the class changes can be best. Weight each side by its share of records. The gain is parent minus weighted Gini, not the weighted Gini itself."
+        }
+      ],
+      "answer": "Thresholds 27.5, 32.5, 50, 62.5; weighted Gini 0.3571, 0.3333, 0.375, 0.3; choose 62.5 (gain 0.075); error 0.25."
+    },
+    {
+      "title": "Gini and gain ratio · Slides: Gender, Car Type or Customer ID? (p. 58–60)",
+      "phase": "post",
+      "tags": [
+        "Slides",
+        "Gain ratio"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Attribute",
+            "Branches (C0, C1)"
+          ],
+          "rows": [
+            [
+              "Gender",
+              "M (6, 4), F (4, 6)"
+            ],
+            [
+              "Car Type",
+              "Family (1, 3), Sports (8, 0), Luxury (1, 7)"
+            ],
+            [
+              "Customer ID",
+              "20 branches with one customer each"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "20 customers, 10 in each class. Choose the best attribute by information gain, then by gain ratio."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy in binary Classification* (p. 21); *Information gain as entropy reduction* (p. 22); *An alternative measure: gain ratio* (p. 56)."
+        },
+        {
+          "label": "Parent",
+          "text": "10 and 10: entropy **1**."
+        },
+        {
+          "label": "Gender",
+          "text": "Each branch has entropy 0.971. Gain = **0.029**. Sizes 10, 10: split information 1. Ratio **0.029**."
+        },
+        {
+          "label": "Car Type",
+          "text": "Weighted = (4/20)(0.8113) + (8/20)(0) + (8/20)(0.5436) = 0.3797. Gain = **0.6203**. Sizes 4, 8, 8: split information 0.4644 + 0.5288 + 0.5288 = 1.5219. Ratio **0.4076**."
+        },
+        {
+          "label": "Customer ID",
+          "text": "Every branch is pure. Gain = **1**. Split information = log₂ 20 = 4.3219. Ratio **0.2314**."
+        },
+        {
+          "label": "Conclude",
+          "text": "Gain chooses Customer ID, which cannot generalise. Gain ratio chooses **Car Type**."
+        }
+      ],
+      "answer": "By gain: Customer ID (1). By gain ratio: Car Type (0.41)."
+    },
+    {
+      "title": "Gini and gain ratio · Slides practice exercise: discretise income, group marital status (p. 84)",
+      "phase": "post",
+      "tags": [
+        "Slides",
+        "Entropy",
+        "Continuous attribute"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Owner",
+            "Marital",
+            "Income",
+            "Default"
+          ],
+          "rows": [
+            [
+              "Yes",
+              "Single",
+              "125K",
+              "No"
+            ],
+            [
+              "No",
+              "Married",
+              "100K",
+              "No"
+            ],
+            [
+              "No",
+              "Single",
+              "70K",
+              "No"
+            ],
+            [
+              "Yes",
+              "Married",
+              "120K",
+              "No"
+            ],
+            [
+              "No",
+              "Divorced",
+              "95K",
+              "Yes"
+            ],
+            [
+              "No",
+              "Married",
+              "60K",
+              "No"
+            ],
+            [
+              "Yes",
+              "Divorced",
+              "220K",
+              "No"
+            ],
+            [
+              "No",
+              "Single",
+              "85K",
+              "Yes"
+            ],
+            [
+              "No",
+              "Married",
+              "75K",
+              "No"
+            ],
+            [
+              "No",
+              "Single",
+              "90K",
+              "Yes"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Which is better for Annual Income, by entropy: three ranges (≤ 85K, 85K to 200K, > 200K) or two (≤ 90K, > 90K)? (b) Which binary grouping of Marital Status is best? (c) Which attribute is the root? This table has record 6 as Married."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy in binary Classification* (p. 21); *Information gain as entropy reduction* (p. 22); *Methods for Expressing Attribute Test Conditions* (p. 16–17)."
+        },
+        {
+          "label": "Parent",
+          "text": "3 Yes, 7 No: entropy **0.8813**."
+        },
+        {
+          "label": "(a) Three ranges",
+          "text": "| Range | Yes | No | Entropy |\n|---|---|---|---|\n| 85K to 200K | 2 | 3 | 0.971 |\n| ≤ 85K | 1 | 3 | 0.8113 |\n| > 200K | 0 | 1 | 0 |\n\nWeighted = 0.81. Gain = **0.0713**."
+        },
+        {
+          "label": "(a) Two ranges",
+          "text": "| Range | Yes | No | Entropy |\n|---|---|---|---|\n| > 90K | 1 | 4 | 0.7219 |\n| ≤ 90K | 2 | 3 | 0.971 |\n\nWeighted = 0.8464. Gain = **0.0349**."
+        },
+        {
+          "label": "(a) Choose",
+          "text": "The **three ranges** have the larger gain. Both are weak."
+        },
+        {
+          "label": "(b) Marital Status",
+          "text": "Counts are (Yes, No).\n\n| Grouping | First group | Second group | Weighted entropy |\n|---|---|---|---|\n| {Single} vs {Married, Divorced} | 2, 2 | 1, 5 | 0.79 |\n| {Divorced} vs {Single, Married} | 1, 1 | 2, 6 | 0.849 |\n| {Married} vs {Single, Divorced} | 0, 4 | 3, 3 | 0.6 |\n\nBest: **{Married} vs {Single, Divorced}**, gain 0.8813 − 0.6 = **0.2813**."
+        },
+        {
+          "label": "(c) Root",
+          "text": "Home Owner: weighted (7/10)(0.9852) = 0.6897, gain 0.1916. Largest of the three: **Marital Status**."
+        }
+      ],
+      "answer": "(a) Three ranges, gain 0.0713 against 0.0349. (b) Married vs the rest, gain 0.2813. (c) Root: Marital Status."
+    },
+    {
+      "title": "Pruning and MDL · Slides practice exercise: full tree, then test it (p. 44–45)",
+      "phase": "mixed",
+      "tags": [
+        "Slides",
+        "ID3",
+        "Overfitting"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "**Training data**"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Shape",
+            "Colour",
+            "Size",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Round",
+              "Green",
+              "Small",
+              "Reject"
+            ],
+            [
+              "Square",
+              "Black",
+              "Big",
+              "Allow"
+            ],
+            [
+              "Square",
+              "Brown",
+              "Big",
+              "Allow"
+            ],
+            [
+              "Round",
+              "Brown",
+              "Small",
+              "Reject"
+            ],
+            [
+              "Square",
+              "Green",
+              "Big",
+              "Allow"
+            ],
+            [
+              "Square",
+              "Brown",
+              "Small",
+              "Reject"
+            ],
+            [
+              "Oval",
+              "Green",
+              "Big",
+              "Reject"
+            ],
+            [
+              "Oval",
+              "Brown",
+              "Small",
+              "Allow"
+            ],
+            [
+              "Oval",
+              "Green",
+              "Small",
+              "Reject"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "**Test data**"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Shape",
+            "Colour",
+            "Size",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Oval",
+              "Black",
+              "Small",
+              "Reject"
+            ],
+            [
+              "Round",
+              "Brown",
+              "Big",
+              "Allow"
+            ],
+            [
+              "Square",
+              "Brown",
+              "Big",
+              "Allow"
+            ],
+            [
+              "Oval",
+              "Green",
+              "Small",
+              "Allow"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Build the ID3 tree. (b) Can Object ID be used as a feature? (c) Confusion matrix, precision, recall and F-score on the test data. (d) Compare training and test accuracy."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Entropy in binary Classification* (p. 21); *Information gain as entropy reduction* (p. 22); p. 44–45."
+        },
+        {
+          "label": "(a) Parent",
+          "text": "4 Allow, 5 Reject: **0.9911**."
+        },
+        {
+          "label": "(a) Shape",
+          "text": "| Value | Allow | Reject | Entropy |\n|---|---|---|---|\n| Round | 0 | 2 | 0 |\n| Square | 3 | 1 | 0.8113 |\n| Oval | 1 | 2 | 0.9183 |\n\nWeighted = (2/9)(0) + (4/9)(0.8113) + (3/9)(0.9183) = 0.6667. Gain = 0.9911 − 0.6667 = **0.3244**."
+        },
+        {
+          "label": "(a) Colour",
+          "text": "| Value | Allow | Reject | Entropy |\n|---|---|---|---|\n| Green | 1 | 3 | 0.8113 |\n| Black | 1 | 0 | 0 |\n| Brown | 2 | 2 | 1 |\n\nWeighted = (4/9)(0.8113) + (1/9)(0) + (4/9)(1) = 0.805. Gain = 0.9911 − 0.805 = **0.1861**."
+        },
+        {
+          "label": "(a) Size",
+          "text": "| Value | Allow | Reject | Entropy |\n|---|---|---|---|\n| Small | 1 | 4 | 0.7219 |\n| Big | 3 | 1 | 0.8113 |\n\nWeighted = (5/9)(0.7219) + (4/9)(0.8113) = 0.7616. Gain = 0.9911 − 0.7616 = **0.2294**."
+        },
+        {
+          "label": "(a) Root",
+          "text": "**Shape**. Round is pure: Reject."
+        },
+        {
+          "label": "(a) Square",
+          "text": "3 Allow, 1 Reject (0.8113). Size gain 0.8113, Colour gain 0.3113. Split on **Size**: Big → Allow, Small → Reject."
+        },
+        {
+          "label": "(a) Oval",
+          "text": "1 Allow, 2 Reject (0.9183). Colour gain 0.9183, Size gain 0.2516. Split on **Colour**: Green → Reject, Brown → Allow."
+        },
+        {
+          "label": "(b) Object ID",
+          "text": "**No.** Every ID is unique, so the branches are pure (entropy 0) but only memorise the training data. A new object has a new ID."
+        },
+        {
+          "label": "(c) Predict",
+          "text": "| Test record | Actual | Predicted |\n|---|---|---|\n| Oval, Black, Small | Reject | Reject (Black was never seen, so use the Oval majority) |\n| Round, Brown, Big | Allow | Reject |\n| Square, Brown, Big | Allow | Allow |\n| Oval, Green, Small | Allow | Reject |"
+        },
+        {
+          "label": "(c) Measures",
+          "text": "Positive = Allow: TP 1, FN 2, FP 0, TN 1. Precision **1**. Recall 1/3 = **0.333**. F = 2(1)(0.333)/1.333 = **0.5**."
+        },
+        {
+          "label": "(d) Compare",
+          "text": "Training 9/9 = **100%**. Test 2/4 = **50%**. The tree **overfits**."
+        }
+      ],
+      "answer": "Shape → Round: Reject; Square → Size (Big: Allow, Small: Reject); Oval → Colour (Green: Reject, Brown: Allow). Test: precision 1, recall 0.333, F 0.5, accuracy 50%."
+    },
+    {
+      "title": "Pruning and MDL · Slides: pre-prune with gain ≤ 0.85 (p. 71–73)",
+      "phase": "post",
+      "tags": [
+        "Slides",
+        "Pre-pruning"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Shape",
+            "Colour",
+            "Size",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Round",
+              "Green",
+              "Small",
+              "Reject"
+            ],
+            [
+              "Square",
+              "Black",
+              "Big",
+              "Allow"
+            ],
+            [
+              "Square",
+              "Brown",
+              "Big",
+              "Allow"
+            ],
+            [
+              "Round",
+              "Brown",
+              "Small",
+              "Reject"
+            ],
+            [
+              "Square",
+              "Green",
+              "Big",
+              "Allow"
+            ],
+            [
+              "Square",
+              "Brown",
+              "Small",
+              "Reject"
+            ],
+            [
+              "Oval",
+              "Green",
+              "Big",
+              "Reject"
+            ],
+            [
+              "Oval",
+              "Brown",
+              "Small",
+              "Allow"
+            ],
+            [
+              "Oval",
+              "Green",
+              "Small",
+              "Reject"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "The root is Shape. Below the root, do not split a node whose best gain is ≤ 0.85. Give the pruned tree and its training accuracy."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Pre-pruning* (p. 70); *Pre-Pruning – Problem Type 8* (p. 71–73)."
+        },
+        {
+          "label": "Round",
+          "text": "2 Reject: pure. **Leaf: Reject**."
+        },
+        {
+          "label": "Square",
+          "text": "3 Allow, 1 Reject. Gains: Size 0.811, Colour 0.311. Best 0.811 ≤ 0.85, so do not split. Majority: **leaf Allow**."
+        },
+        {
+          "label": "Oval",
+          "text": "1 Allow, 2 Reject. Gains: Colour 0.918, Size 0.252. Best 0.918 > 0.85, so **split on Colour**: Green → Reject, Brown → Allow."
+        },
+        {
+          "label": "Training accuracy",
+          "text": "Only Square, Brown, Small (Reject) is now wrong: 8/9 = **88.9%**."
+        }
+      ],
+      "answer": "Shape → Round: Reject; Square: Allow; Oval → Colour (Green: Reject, Brown: Allow). Training accuracy 8/9."
+    },
+    {
+      "title": "Pruning and MDL · Slides: post-prune with a prune set (p. 75–76)",
+      "phase": "post",
+      "tags": [
+        "Slides",
+        "Post-pruning"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Full tree: Shape → Round: Reject; Square → Size (Big: Allow, Small: Reject); Oval → Colour (Green: Reject, Brown and others: Allow). The Square node holds 3 Allow, 1 Reject in training. The Oval node holds 1 Allow, 2 Reject."
+        },
+        {
+          "type": "p",
+          "text": "**Prune set**"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Shape",
+            "Colour",
+            "Size",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Oval",
+              "Black",
+              "Small",
+              "Allow"
+            ],
+            [
+              "Round",
+              "Brown",
+              "Big",
+              "Reject"
+            ],
+            [
+              "Square",
+              "Brown",
+              "Big",
+              "Allow"
+            ],
+            [
+              "Oval",
+              "Green",
+              "Small",
+              "Reject"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Decide whether to prune Size and whether to prune Colour."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Post-Pruning* (p. 74); *Post-Pruning – Problem Type 9* (p. 75–76)."
+        },
+        {
+          "label": "Rule",
+          "text": "Prune a node if the prune-set error does not increase."
+        },
+        {
+          "label": "If pruned",
+          "text": "Size becomes the Square majority, **Allow**. Colour becomes the Oval majority, **Reject**."
+        },
+        {
+          "label": "Predict",
+          "text": "| Prune record | Actual | Full tree | Prune Size | Prune Colour |\n|---|---|---|---|---|\n| Oval, Black, Small | Allow | Allow | Allow | **Reject** |\n| Round, Brown, Big | Reject | Reject | Reject | Reject |\n| Square, Brown, Big | Allow | Allow | Allow | Allow |\n| Oval, Green, Small | Reject | Reject | Reject | Reject |\n| **Errors** |  | 0/4 | 0/4 | 1/4 |"
+        },
+        {
+          "label": "Decide",
+          "text": "Size: error stays 0, so **prune**. Colour: error rises to 1/4, so **keep**."
+        }
+      ],
+      "answer": "Prune Size, keep Colour. Final tree: Shape → Round: Reject; Square: Allow; Oval → Colour."
+    },
+    {
+      "title": "Pruning and MDL · Slides: which tree has the shorter description? (p. 80–82)",
+      "phase": "post",
+      "tags": [
+        "Slides",
+        "MDL"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "The data has 16 binary attributes, 3 classes and n records. Tree (a): 2 internal nodes, 3 leaves, 7 errors. Tree (b): 4 internal nodes, 5 leaves, 4 errors. Which is better by the MDL principle?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Minimum Description Length Principle Problem Type 10* (p. 81–82)."
+        },
+        {
+          "label": "Prices",
+          "text": "Internal node: log₂ 16 = **4** bits. Leaf: ⌈log₂ 3⌉ = **2** bits. Error: **log₂ n** bits."
+        },
+        {
+          "label": "Tree (a)",
+          "text": "2 × 4 + 3 × 2 + 7 log₂ n = **14 + 7 log₂ n**."
+        },
+        {
+          "label": "Tree (b)",
+          "text": "4 × 4 + 5 × 2 + 4 log₂ n = **26 + 4 log₂ n**."
+        },
+        {
+          "label": "Compare",
+          "text": "(a) is shorter when 3 log₂ n < 12, so log₂ n < 4, so **n < 16**."
+        },
+        {
+          "label": "Check",
+          "text": "n = 8: (a) 35, (b) 38. n = 16: both 42. n = 1000: (a) 83.8, (b) 65.9."
+        }
+      ],
+      "answer": "(a) for n < 16, (b) for n > 16, a tie at n = 16."
+    }
+  ],
+  "labs": [],
+  "flashcards": [
+    {
+      "tag": "Prereq",
+      "front": "log₂(x) on a calculator?",
+      "back": "ln(x)/ln(2), or log₁₀(x)/log₁₀(2)."
+    },
+    {
+      "tag": "Prereq",
+      "front": "What is 0 · log₂ 0 in entropy?",
+      "back": "Take it as 0. A missing class adds nothing."
+    },
+    {
+      "tag": "Prereq",
+      "front": "How do you combine the impurity of several branches?",
+      "back": "Weighted average: (branch size / total) × branch impurity, added up."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Underfitting vs overfitting?",
+      "back": "Underfitting: training and test errors are both large. Overfitting: training error is small but test error is large (p. 66)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Root, internal node, leaf?",
+      "back": "Root: no incoming edge. Internal node: one incoming edge, two or more outgoing, and a test. Leaf: no outgoing edge, and a class label (p. 7)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Classification tree vs regression tree?",
+      "back": "Classification: each leaf gives a class. Regression: each leaf gives a number (p. 9)."
+    },
+    {
+      "tag": "Fact",
+      "front": "What logical form does a decision tree represent?",
+      "back": "A disjunction of conjunctions: each path is an AND, and the paths to one class are joined by OR (p. 14)."
+    },
+    {
+      "tag": "Exam",
+      "front": "What have decision trees been worth in the ML end-sems?",
+      "back": "9 of 200 marks over five papers (4.5%), asked in two of the five."
+    },
+    {
+      "tag": "Exam",
+      "front": "Which two tree questions were asked in the end-sems?",
+      "back": "2021 makeup Q4: information gain with a corrupted bit (7). Mar 2026 makeup Q8: which tree overfits and why (2)."
+    },
+    {
+      "tag": "Handout",
+      "front": "Which tree topics are post-mid?",
+      "back": "Everything after information gain: Gini, continuous values, gain ratio, overfitting, pruning, MDL, missing values."
+    },
+    {
+      "tag": "Formula",
+      "front": "Information gain?",
+      "back": "Entropy of the parent minus the weighted entropy of the branches (p. 22)."
+    },
+    {
+      "tag": "Trap",
+      "front": "Gain: pick the largest or smallest? Weighted Gini or entropy?",
+      "back": "Gain: the largest. Weighted impurity: the smallest. Both pick the same split."
+    },
+    {
+      "tag": "Definition",
+      "front": "Impurity?",
+      "back": "How mixed the class labels are in a node. Pure = 0. Evenly split = highest (p. 18)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Entropy?",
+      "back": "− Σ p log₂ p. 0 for a pure node, 1 for an even two-class node, at most log₂ k (p. 20, 35)."
+    },
+    {
+      "tag": "Method",
+      "front": "Information gain by hand?",
+      "back": "Entropy of the parent. Count classes in each branch. Entropy of each branch. Weighted average. Subtract."
+    },
+    {
+      "tag": "Meaning",
+      "front": "What does a gain of 0 mean?",
+      "back": "The split tells you nothing: the branches are as mixed as the parent."
+    },
+    {
+      "tag": "Method",
+      "front": "ID3 in three lines?",
+      "back": "Pure node: leaf. No attributes left: majority class. Otherwise split on the attribute with the largest gain and repeat (p. 33)."
+    },
+    {
+      "tag": "Fact",
+      "front": "Gains at the root of PlayTennis?",
+      "back": "Outlook 0.247, Humidity 0.151, Wind 0.048, Temperature 0.029. Root: Outlook (p. 29)."
+    },
+    {
+      "tag": "Exam",
+      "front": "When does ID3 stop splitting?",
+      "back": "All samples have one class; no attributes remain (majority vote); or no samples are left (p. 41)."
+    },
+    {
+      "tag": "Method",
+      "front": "A new record has a value the tree never saw. What do you do?",
+      "back": "Use the majority class of that node, and say so."
+    },
+    {
+      "tag": "Formula",
+      "front": "Gini index?",
+      "back": "1 − Σp². Pure 0; even two-class 0.5 (p. 46)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Entropy or Gini: which is better?",
+      "back": "They usually choose the same split. Gini needs no logarithm and is used by CART. Neither is better in general."
+    },
+    {
+      "tag": "Exam",
+      "front": "Why not grow a tree using classification error?",
+      "back": "It is less sensitive to changes in class proportions (p. 55)."
+    },
+    {
+      "tag": "Method",
+      "front": "Best threshold for a continuous attribute?",
+      "back": "Sort. Take midpoints of neighbours. Score each split by weighted impurity. Keep the lowest (p. 52–53)."
+    },
+    {
+      "tag": "Shortcut",
+      "front": "Which thresholds are enough to test?",
+      "back": "Midpoints where the class changes (p. 51)."
+    },
+    {
+      "tag": "Exam",
+      "front": "What is the weakness of information gain?",
+      "back": "It favours attributes with many values, such as an ID. Each tiny branch is pure, but the split predicts nothing new (p. 58)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Gain ratio?",
+      "back": "Gain divided by split information. Split information is the entropy of the branch sizes (p. 56)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Why do decision trees overfit?",
+      "back": "They keep splitting until each leaf is pure, so the last branches fit noise and outliers (p. 67–68)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Three ways to control overfitting in a tree?",
+      "back": "Pruning, a limit on depth, and a minimum number of records at a leaf (p. 68)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Pre-pruning?",
+      "back": "Stop growing early: gain below a threshold, too few samples, maximum depth, or no real improvement (p. 70)."
+    },
+    {
+      "tag": "Trap",
+      "front": "What class does a node get when you refuse to split it?",
+      "back": "The majority class of its training records (p. 73)."
+    },
+    {
+      "tag": "Method",
+      "front": "Post-pruning?",
+      "back": "Grow fully. From the bottom up, replace a node by its majority class and check the error on a prune set. Keep the cut if the error does not get worse (p. 74–76)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Pre-pruning vs post-pruning?",
+      "back": "Pre: stop early; cheap, but may stop too soon. Post: grow, then cut; needs a prune set and more work, but sees the whole tree first."
+    },
+    {
+      "tag": "Definition",
+      "front": "Minimum description length (MDL)?",
+      "back": "Choose the tree with the fewest total bits: bits for the tree plus bits for its errors (p. 77, 79)."
+    },
+    {
+      "tag": "Formula",
+      "front": "MDL price list?",
+      "back": "Each internal node log₂ m (m attributes), each leaf ⌈log₂ k⌉ (k classes), each error log₂ n (n records). Slide p. 82."
+    },
+    {
+      "tag": "Method",
+      "front": "Three ways to handle a missing attribute value?",
+      "back": "Most common value at the node; most common value among records of the same class; or send fractions down every branch (Mitchell 3.7.4)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Two strengths and two weaknesses of trees?",
+      "back": "Strengths: easy to interpret, very fast to classify. Weaknesses: greedy, so may miss the best tree; each boundary uses only one attribute (p. 34)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Order of work for \"find the root\"?",
+      "back": "Parent entropy → counts per value → branch entropies → weighted average → gain → compare → name the root."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "numeric",
+      "q": "log₂(0.75)?",
+      "answer": -0.415037,
+      "tolerance": 0.002,
+      "explain": "ln 0.75 / ln 2 = −0.2877/0.6931 = −0.415.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "−0.25 · log₂(0.25)?",
+      "answer": 0.5,
+      "tolerance": 0.001,
+      "explain": "log₂(1/4) = −2, so 0.25 × 2 = 0.5.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "Branch A: 5 records, entropy 0.971. Branch B: 4 records, entropy 0. Branch C: 5 records, entropy 0.971. Weighted entropy?",
+      "answer": 0.693536,
+      "tolerance": 0.002,
+      "explain": "(5/14)(0.971) + 0 + (5/14)(0.971) = 0.693 (slide p. 26).",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "mcq",
+      "q": "Training error 2%, test error 29%. This is",
+      "options": [
+        "underfitting",
+        "overfitting",
+        "a good fit",
+        "impossible"
+      ],
+      "answer": 1,
+      "explain": "Small training error, large test error (p. 66).",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "mcq",
+      "q": "In the tennis tree, Outlook = Rain and Wind = Weak gives",
+      "options": [
+        "No",
+        "Yes",
+        "Ask Humidity",
+        "Cannot say"
+      ],
+      "answer": 1,
+      "explain": "Follow Rain, then Weak: Yes (p. 11).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Hunt's algorithm makes a node a leaf when",
+      "options": [
+        "it has two branches",
+        "all its records have the same class",
+        "the root is reached",
+        "the gain is 1"
+      ],
+      "answer": 1,
+      "explain": "Step 1 on slide p. 10.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "The March 2026 tree question was about",
+      "options": [
+        "a long ID3 table",
+        "overfitting and stopping rules",
+        "MDL bits",
+        "regression trees"
+      ],
+      "answer": 1,
+      "explain": "Model A 99%/71% against Model B 86%/83%, 2 marks.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Which of these is pre-mid?",
+      "options": [
+        "Post-pruning",
+        "MDL",
+        "Information gain",
+        "Gain ratio"
+      ],
+      "answer": 2,
+      "explain": "The mid-sem stops at information gain.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "You have the weighted Gini of four splits. Choose the",
+      "options": [
+        "largest",
+        "smallest",
+        "one closest to 0.5",
+        "average"
+      ],
+      "answer": 1,
+      "explain": "Lowest impurity of the children = highest gain (p. 22, 49).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "A node has 9 Yes and 5 No. Entropy?",
+      "answer": 0.940286,
+      "tolerance": 0.003,
+      "explain": "−(9/14)log₂(9/14) − (5/14)log₂(5/14) = 0.940 (slide p. 26).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Four equally likely classes. Entropy?",
+      "answer": 2,
+      "tolerance": 0.001,
+      "explain": "log₂ 4 = 2 (p. 35).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "A node has 7 Yes and 0 No. Its entropy is",
+      "options": [
+        "0",
+        "0.5",
+        "0.7",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "A pure node has entropy 0 (p. 20).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Parent entropy 0.940, weighted branch entropy 0.693. Gain?",
+      "answer": 0.247,
+      "tolerance": 0.002,
+      "explain": "0.940 − 0.693 = 0.247 (Outlook, p. 26).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Parent {12, 8}, children {9, 1} and {3, 7}. Information gain?",
+      "answer": 0.295807,
+      "tolerance": 0.003,
+      "explain": "0.971 − (0.5 × 0.469 + 0.5 × 0.881) = 0.296 (2024 mid-sem makeup).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Gains are Outlook 0.247, Humidity 0.151, Wind 0.048. The root is",
+      "options": [
+        "Outlook",
+        "Humidity",
+        "Wind",
+        "Any of them"
+      ],
+      "answer": 0,
+      "explain": "Largest gain (p. 29).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "At Outlook = Sunny (2 Yes, 3 No), Humidity gives High (0, 3) and Normal (2, 0). Gain?",
+      "answer": 0.970951,
+      "tolerance": 0.002,
+      "explain": "Both branches are pure, so the gain is the whole 0.971 (p. 31).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "A node has no attributes left and holds 3 Yes, 2 No. Its label is",
+      "options": [
+        "No",
+        "Yes",
+        "Unknown",
+        "Split again"
+      ],
+      "answer": 1,
+      "explain": "Majority vote (p. 41).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "TP 3, FN 1, FP 0, TN 1. Accuracy?",
+      "answer": 0.8,
+      "tolerance": 0.001,
+      "explain": "(3 + 1)/5 = 0.8 (slide p. 43).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "A node has 3 Yes and 7 No. Gini?",
+      "answer": 0.42,
+      "tolerance": 0.001,
+      "explain": "1 − 0.09 − 0.49 = 0.42 (slide p. 48).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Children (0, 3) and (3, 4). Weighted Gini?",
+      "answer": 0.342857,
+      "tolerance": 0.002,
+      "explain": "(3/10)(0) + (7/10)(0.490) = 0.343 (slide p. 48).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "A node has 1 and 5 records of two classes. Classification error?",
+      "answer": 0.166667,
+      "tolerance": 0.002,
+      "explain": "1 − 5/6 = 0.167 (slide p. 55).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Sorted: 48 (No), 60 (Yes). Threshold between them?",
+      "answer": 54,
+      "tolerance": 0.001,
+      "explain": "(48 + 60)/2 = 54 (slide p. 51).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Left (3 Yes, 3 No), right (0 Yes, 4 No). Weighted Gini?",
+      "answer": 0.3,
+      "tolerance": 0.001,
+      "explain": "(6/10)(0.5) + (4/10)(0) = 0.30 (slide p. 54).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "20 customers, one branch each. Split information?",
+      "answer": 4.321928,
+      "tolerance": 0.005,
+      "explain": "log₂ 20 = 4.32 (slide p. 58, 60).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Gain 0.620, split information 1.522. Gain ratio?",
+      "answer": 0.407359,
+      "tolerance": 0.003,
+      "explain": "0.620/1.522 = 0.407 (slide p. 59).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "As a tree gets more nodes, its training error",
+      "options": [
+        "always rises",
+        "keeps falling, even to 0",
+        "stays the same",
+        "follows the test error"
+      ],
+      "answer": 1,
+      "explain": "Slide p. 62.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Model A: 99% train, 71% test. Model B: 86% train, 83% test. Choose",
+      "options": [
+        "A, higher training accuracy",
+        "B, higher test accuracy",
+        "Either",
+        "Neither can be judged"
+      ],
+      "answer": 1,
+      "explain": "Judge by unseen data. A overfits (Mar 2026 makeup Q8).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Rule: do not split if gain ≤ 0.85. Square has best gain 0.811 with 3 Allow, 1 Reject. Result?",
+      "options": [
+        "Split on Size",
+        "Leaf: Allow",
+        "Leaf: Reject",
+        "Remove the branch"
+      ],
+      "answer": 1,
+      "explain": "0.811 ≤ 0.85, so make a leaf with the majority class (p. 71–73).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Cutting the Size node leaves the prune-set error at 0/4. You should",
+      "options": [
+        "keep the node",
+        "cut it: simpler tree, same error",
+        "grow more",
+        "use the training set"
+      ],
+      "answer": 1,
+      "explain": "The slide cuts Size (p. 76). With equal error, prefer the simpler tree.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Cutting Colour makes 1 of 4 prune records wrong. Error rate?",
+      "answer": 0.25,
+      "tolerance": 0.001,
+      "explain": "1/4 = 0.25, so keep Colour.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "16 attributes. Bits per internal node?",
+      "answer": 4,
+      "tolerance": 0.001,
+      "explain": "log₂ 16 = 4 (slide p. 82).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Tree (a): 14 + 7 log₂ n. Cost for n = 8?",
+      "answer": 35,
+      "tolerance": 0.001,
+      "explain": "14 + 7 × 3 = 35.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "For n = 1000, which tree does MDL prefer?",
+      "options": [
+        "(a), fewer nodes",
+        "(b), fewer errors",
+        "Tie",
+        "Neither"
+      ],
+      "answer": 1,
+      "explain": "n > 16, so (b): 65.9 bits against 83.8.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "At a node, 6 records have A = 1 and 4 have A = 0. A record with A missing sends what fraction down A = 1?",
+      "answer": 0.6,
+      "tolerance": 0.001,
+      "explain": "6/10 = 0.6 (Mitchell 3.7.4).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "\"Which tree is better?\" First compare",
+      "options": [
+        "training accuracy",
+        "test accuracy",
+        "number of attributes",
+        "tree colour"
+      ],
+      "answer": 1,
+      "explain": "Use unseen data (p. 43, 65–66).",
+      "set": "Concepts"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Entropy",
+      "formula": "Entropy(t) = − Σ p(i∣t) log₂ p(i∣t)",
+      "note": "Slide: Entropy (p. 20)"
+    },
+    {
+      "name": "Entropy, two classes",
+      "formula": "− p₊ log₂ p₊ − p₋ log₂ p₋",
+      "note": "Slide: Entropy in binary Classification (p. 21)"
+    },
+    {
+      "name": "Information gain",
+      "formula": "Gain(S, A) = Entropy(S) − Σ (∣Sᵥ∣/∣S∣) Entropy(Sᵥ)",
+      "note": "Slide: Information gain as entropy reduction (p. 22)"
+    },
+    {
+      "name": "Largest possible entropy",
+      "formula": "log₂ k, for k classes",
+      "note": "Slide: Decision Trees – Problem Type 1 (p. 35)"
+    },
+    {
+      "name": "Gini index",
+      "formula": "Gini(t) = 1 − Σ p(i∣t)²",
+      "note": "Slide: Alternative to Entropy: Gini Index (p. 46)"
+    },
+    {
+      "name": "Weighted impurity of children",
+      "formula": "I(children) = Σ (N(vⱼ)/N) I(vⱼ)",
+      "note": "Slide: Splitting of Attributes – Gini Index : Binary Splits (p. 48)"
+    },
+    {
+      "name": "Gini gain",
+      "formula": "Gain = Gini(parent) − Gini(children)",
+      "note": "Slide: Splitting of Attributes – Gini Index : Binary Splits (p. 48)"
+    },
+    {
+      "name": "Threshold",
+      "formula": "midpoint of two neighbouring sorted values",
+      "note": "Slide: Dealing with Continuous Values – Problem Type 5 (p. 51, 53)"
+    },
+    {
+      "name": "Classification error",
+      "formula": "Error(t) = 1 − max pᵢ(t)",
+      "note": "Slide: Classification Error (p. 55)"
+    },
+    {
+      "name": "Split information",
+      "formula": "SplitInformation(S, A) = − Σ (∣Sᵢ∣/∣S∣) log₂(∣Sᵢ∣/∣S∣)",
+      "note": "Slide: An alternative measure: gain ratio (p. 56)"
+    },
+    {
+      "name": "Gain ratio",
+      "formula": "GainRatio(S, A) = Gain(S, A) / SplitInformation(S, A)",
+      "note": "Slide: An alternative measure: gain ratio (p. 56)"
+    },
+    {
+      "name": "MDL",
+      "formula": "minimise L(h) + L(D∣h)",
+      "note": "Slide: Minimum Description Length Principle (p. 79)"
+    },
+    {
+      "name": "MDL cost of a tree",
+      "formula": "(internal nodes) log₂ m + (leaves) ⌈log₂ k⌉ + (errors) log₂ n",
+      "note": "Slide: Minimum Description Length Principle Problem Type 10 (p. 82)"
+    }
+  ],
+  "families": [
+    {
+      "id": "ig",
+      "label": "Information gain",
+      "icon": "H",
+      "title": "Find the root by information gain",
+      "lead": "A table of categories and a class.",
+      "problems": [
+        "Information gain ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Root node\", \"ID3\", \"entropy\", \"which attribute is best\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Entropy of the whole table (p. 21).",
+            "For each attribute, count the classes in each branch.",
+            "Weighted entropy, then gain (p. 22).",
+            "Largest gain is the root. Repeat inside mixed branches."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Exam paper: [2021 makeup Q4](#/sem1/aiml-zg565/p-es-mkp-2021/worked/4) (7 marks)."
+        }
+      ]
+    },
+    {
+      "id": "gini",
+      "label": "Gini, gain ratio",
+      "icon": "G",
+      "title": "Gini, thresholds and gain ratio",
+      "lead": "A numeric column, binary splits, or an ID column.",
+      "problems": [
+        "Gini and gain ratio ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Gini\", \"CART\", \"threshold\", \"binary split\", \"gain ratio\", \"Customer ID\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Parent impurity (p. 46).",
+            "Numbers: sort, then midpoints where the class changes (p. 51).",
+            "Weighted impurity of each split; the lowest wins (p. 48).",
+            "Many-valued attribute: divide the gain by split information (p. 56)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prune",
+      "label": "Pruning, MDL",
+      "icon": "✂",
+      "title": "Overfitting, pruning and MDL",
+      "lead": "A tree that is too big, or two trees to compare.",
+      "problems": [
+        "Pruning and MDL ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Overfits\", \"maximum depth\", \"prune set\", \"gain threshold\", \"description length\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Compare training and test accuracy (p. 66).",
+            "Pre-pruning: best gain against the threshold; if too small, majority leaf (p. 70–73).",
+            "Post-pruning: prune-set error with and without the node (p. 74).",
+            "MDL: bits for nodes, leaves and errors (p. 82)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Exam paper: [Mar 2026 makeup Q8](#/sem1/aiml-zg565/p-es-mkp-2026/worked/8) (2 marks)."
+        }
+      ]
+    }
+  ]
+}

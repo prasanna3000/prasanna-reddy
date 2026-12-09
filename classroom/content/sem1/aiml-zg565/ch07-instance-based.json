@@ -1,0 +1,4047 @@
+{
+  "id": "ch07",
+  "title": "Instance-based Learning",
+  "subtitle": "Contact session 7 · kNN, distances for every data type, locally weighted regression, radial basis functions",
+  "lesson": [
+    {
+      "title": "Prerequisites: only three things",
+      "lead": "Each has its own part next (P1–P3). If you can do the quick check, skip them.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "**P1 · Attribute types and min–max scaling:** nominal, ordinal, numeric; squeezing a column into 0 to 1. Slides: `Lecture 9.pdf`, p. 11, 19, 24.",
+            "**P2 · e^{−x} and weighted averages:** turning distances into weights. Slides: p. 30.",
+            "**P3 · A line and one gradient step:** predict, find the error, update. Slides: `ML_CS 34_916 Aug 2026.pdf`, p. 54–55, 63. Needed only for locally weighted regression."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Quick check (2 minutes)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A column runs from 20 to 60. Min–max value of 30? → *Answer:* (30 − 20)/(60 − 20) = 0.25.",
+            "Weighted average of 10 and 20 with weights 3 and 1? → *Answer:* (30 + 20)/4 = 12.5.",
+            "Line ŷ = 1 + 2x at x = 3, when the true y is 9? → *Answer:* ŷ = 7, error y − ŷ = 2."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P1 · Attribute types and min–max scaling",
+      "lead": "Source: `Lecture 9.pdf` (Session PPTs), p. 11, 19, 24.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "**Numeric**",
+              "A measured number",
+              "Age, income"
+            ],
+            [
+              "**Nominal**",
+              "Names without order",
+              "Department, blood group"
+            ],
+            [
+              "**Ordinal**",
+              "Categories with an order",
+              "Poor < average < good"
+            ],
+            [
+              "**Binary**",
+              "Two states",
+              "Fever: yes or no"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Why scale at all"
+        },
+        {
+          "type": "p",
+          "text": "Two people differ by 30 years in age and by ₹500 in income. In a raw distance the 500 swamps the 30, although 30 years is a big gap and ₹500 is nothing."
+        },
+        {
+          "type": "formula",
+          "text": "x′ = {{x − min // max − min}}",
+          "caption": "Min–max to [0, 1]: the numeric part of Gower distance (p. 20), used on p. 24"
+        },
+        {
+          "type": "p",
+          "text": "Incomes 50,000 to 80,000: 60,000 becomes 10/30 = **0.33** and 70,000 becomes **0.67**. Slide p. 24 shows the same values."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Scale the query with the **training** min and max. Do not recompute them for the query alone."
+        }
+      ],
+      "check": {
+        "cards": [
+          0,
+          1
+        ],
+        "quiz": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "title": "P2 · From distance to weight: exp and weighted averages",
+      "lead": "How a distance turns into an influence.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Near neighbours should count more. So we need a number that is **big when the distance is small**. Two choices appear in the exam:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "d",
+            "1/d²",
+            "e^{−d²/2}"
+          ],
+          "rows": [
+            [
+              "0.5",
+              "4",
+              "0.8825"
+            ],
+            [
+              "1",
+              "1",
+              "0.6065"
+            ],
+            [
+              "2",
+              "0.25",
+              "0.1353"
+            ],
+            [
+              "3",
+              "0.1111",
+              "0.0111"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "formula",
+          "text": "weighted average = {{Σwᵢyᵢ // Σwᵢ}}",
+          "caption": "Slide: *K-Nearest Neighbor : Variation* (p. 30)"
+        },
+        {
+          "type": "p",
+          "text": "Values 10 and 8 with weights 2 and 0.5: (2 × 10 + 0.5 × 8)/(2 + 0.5) = 24/2.5 = **9.6**, pulled towards the heavier 10."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "On a calculator, work out d²/(2b²) first, then press e^ with a minus sign."
+        }
+      ],
+      "check": {
+        "cards": [
+          2,
+          3
+        ],
+        "quiz": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "title": "P3 · A line and one gradient step",
+      "lead": "Source: `ML_CS 34_916 Aug 2026.pdf`, p. 54–55, 63. Full version: [Linear Models for Regression](#/sem1/aiml-zg565/ch03/lesson/12).",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "**Predict:** ŷ = w₀ + w₁x.",
+            "**Error:** e = y − ŷ (actual minus predicted).",
+            "**Update:** w₀ ← w₀ + αΣe, and w₁ ← w₁ + αΣe·x."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: ŷ = 1 + 2x, one point (3, 9), α = 0.1. ŷ = 7, so e = 2. New w₀ = 1 + 0.1 × 2 = **1.2**. New w₁ = 2 + 0.1 × 2 × 3 = **2.6**. The new prediction is 1.2 + 7.8 = 9."
+        },
+        {
+          "type": "note",
+          "label": "The only change for LWR",
+          "text": "Locally weighted regression multiplies each error by that point's weight K before adding. Everything else is the same.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Find both updates from the **old** weights. Do not use the new w₀ while computing w₁."
+        }
+      ],
+      "check": {
+        "cards": [
+          4
+        ],
+        "quiz": [
+          4
+        ]
+      }
+    },
+    {
+      "title": "What instance-based learning is (p. 5–9)",
+      "lead": "\"If it walks like a duck and quacks like a duck, then it's probably a duck.\" (p. 7)",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Watch first"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ StatQuest · K-nearest neighbors, Clearly Explained](https://www.youtube.com/watch?v=HVXime0nQeI): the idea and the effect of k, in pictures. Start here.",
+            "[▶ Mahesh Huddar · KNN solved example, height and weight](https://www.youtube.com/watch?v=HZT0lxD5h6k): a distance table and a vote, as in the exam.",
+            "[▶ Stanford CS229 · Lecture 3, Locally Weighted & Logistic Regression (Autumn 2018)](https://www.youtube.com/watch?v=het9HFqo1TQ): watch from 05:38 to 21:32 for locally weighted regression."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Everyday version:** to guess the rent of a flat, you do not build an equation. You look at the three most similar flats nearby and take their average."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Instance-based (lazy)",
+            "Model-based (eager)"
+          ],
+          "rows": [
+            [
+              "Training",
+              "Just store the data",
+              "Fit a model, which takes time"
+            ],
+            [
+              "Prediction",
+              "Slow: compare with stored points",
+              "Quick: use the model"
+            ],
+            [
+              "What is kept",
+              "All the data",
+              "Only the model"
+            ],
+            [
+              "Examples",
+              "kNN, LWR",
+              "Linear regression, trees, SVM"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The family"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Method",
+            "What it does around the query",
+            "Slides"
+          ],
+          "rows": [
+            [
+              "**kNN**",
+              "Vote or average of the k nearest points",
+              "p. 7–34"
+            ],
+            [
+              "**Locally weighted regression**",
+              "Fits a small line near the query",
+              "p. 35–44"
+            ],
+            [
+              "**Radial basis functions**",
+              "Adds up fixed local bumps",
+              "Not on these slides; Mitchell p. 238"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          5,
+          6
+        ],
+        "quiz": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "title": "Previous-year questions: where 11% comes from",
+      "lead": "Every instance-based question in the five ML end-sem papers.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Q",
+            "Marks",
+            "What was asked",
+            "Solution"
+          ],
+          "rows": [
+            [
+              "2021 makeup",
+              "Q1",
+              "5",
+              "Classify one point with k = 3, 5 and 7",
+              "[Open Q1 →](#/sem1/aiml-zg565/p-es-mkp-2021/worked/1)"
+            ],
+            [
+              "Mar 2026 regular",
+              "Q2",
+              "6",
+              "Gower distance, weighted vote, tier as nominal",
+              "[Open Q2 →](#/sem1/aiml-zg565/p-es-reg-2026/worked/2)"
+            ],
+            [
+              "Mar 2026 makeup",
+              "Q3",
+              "6",
+              "4-NN regression, then one LWR step",
+              "[Open Q3 →](#/sem1/aiml-zg565/p-es-mkp-2026/worked/3)"
+            ],
+            [
+              "May 2026",
+              "Q1(a)",
+              "6 of 80",
+              "3-NN with Manhattan distance",
+              "[Problem 1 →](#/sem1/aiml-zg565/ch07/f-knn/1)"
+            ],
+            [
+              "May 2026",
+              "Q1(b)",
+              "4 of 80",
+              "How kNN predicts; effect of k",
+              "[Problem 15 →](#/sem1/aiml-zg565/ch07/f-theory/15)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How the percentage is worked out"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Paper",
+            "Marks",
+            "Paper total",
+            "Scaled to 40",
+            "Share of that paper"
+          ],
+          "rows": [
+            [
+              "2021 regular",
+              "0",
+              "40",
+              "0",
+              "0%"
+            ],
+            [
+              "2021 makeup",
+              "5",
+              "40",
+              "5",
+              "12.5%"
+            ],
+            [
+              "Mar 2026 regular",
+              "6",
+              "40",
+              "6",
+              "15%"
+            ],
+            [
+              "Mar 2026 makeup",
+              "6",
+              "40",
+              "6",
+              "15%"
+            ],
+            [
+              "May 2026",
+              "10",
+              "80",
+              "5",
+              "12.5%"
+            ],
+            [
+              "**All five**",
+              "",
+              "",
+              "**22 of 200**",
+              "**11%**"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Worth noticing",
+          "text": "The exam follows the slides closely. 2021 makeup Q1 is slide *Problem Type – 1* (p. 31) with the same points. Mar 2026 regular Q2 has the shape of *Problem Type – 2* (p. 32), and Mar 2026 makeup Q3 the shape of *Problem Type - 3* (p. 42).",
+          "color": "blue"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The May 2026 marks come from the question map in Sourabh sir's Handbook (p. 5).",
+            "Practice Paper 01 gives 6 marks to kNN regression and LWR: [Open Q2](#/sem1/aiml-zg565/p-pp01/worked/2).",
+            "The sample paper's Q5 gives 5 marks to kNN: [Problem 2](#/sem1/aiml-zg565/ch07/f-knn/2)."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          7,
+          8
+        ],
+        "quiz": [
+          7
+        ]
+      }
+    },
+    {
+      "title": "Syllabus map: the handout topics",
+      "lead": "CS 7 in the handout. The slides are in `Lecture 9.pdf`.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Handout topic",
+            "What it means",
+            "Parts in this chapter"
+          ],
+          "rows": [
+            [
+              "**k-Nearest Neighbor Learning**",
+              "Vote or average of the closest points",
+              "Distances · Categories · Gower · kNN · Choosing k · Weighted kNN"
+            ],
+            [
+              "**Locally Weighted Regression**",
+              "A new small line for every query",
+              "The idea · One step by hand · Exact solution"
+            ],
+            [
+              "**Radial Basis Functions**",
+              "A sum of local bumps with fixed centres",
+              "Radial basis functions"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "References",
+          "text": "Mitchell (T1), Ch. 8: kNN §8.2, p. 231; LWR §8.3, p. 236; RBF §8.4, p. 238."
+        },
+        {
+          "type": "h",
+          "text": "Every numerical type"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "What you are asked",
+            "Where"
+          ],
+          "rows": [
+            [
+              "Vote",
+              "Distances, ranking, class for several k",
+              "2021 mkp Q1; May 2026 Q1a; sample paper Q5"
+            ],
+            [
+              "Scaling",
+              "Neighbours before and after min–max",
+              "Sourabh P11–12"
+            ],
+            [
+              "Mixed attributes",
+              "Gower distance, 1/d² scores",
+              "Mar 2026 reg Q2; slides p. 21–24, 32–34; Sourabh P9–10"
+            ],
+            [
+              "Choosing k",
+              "Leave-one-out error for each k",
+              "Sourabh P15"
+            ],
+            [
+              "kNN regression and LWR",
+              "Mean, weighted mean, one gradient step",
+              "Mar 2026 mkp Q3; PP01 Q2; slides p. 42–44; Sourabh P13–14"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          9
+        ],
+        "quiz": [
+          8
+        ]
+      }
+    },
+    {
+      "title": "Slide formula sheet: every formula and its page",
+      "lead": "Page numbers are positions in `Lecture 9.pdf` (Session PPTs). In the exam, write the formula first, then substitute.",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to read this"
+        },
+        {
+          "type": "p",
+          "text": "Sums over attributes in the distance rows, and over the k neighbours in the prediction rows. In the binary rows: q = both 1, r and s = they differ, t = both 0."
+        },
+        {
+          "type": "table",
+          "head": [
+            "What",
+            "Formula",
+            "Slide (title, page)"
+          ],
+          "rows": [
+            [
+              "Minkowski distance",
+              "d(i, j) = (Σ ∣x_{if} − x_{jf}∣^{h})^{1/h}",
+              "*Minkowski Distance* (p. 15)"
+            ],
+            [
+              "Manhattan distance",
+              "d = Σ ∣x_{if} − x_{jf}∣",
+              "*Special Cases of Minkowski, h = 1* (p. 16)"
+            ],
+            [
+              "Euclidean distance",
+              "d = √(Σ (x_{if} − x_{jf})²)",
+              "*Special Cases of Minkowski, h = 2* (p. 16)"
+            ],
+            [
+              "Supremum distance",
+              "d = max ∣x_{if} − x_{jf}∣",
+              "*Special Cases of Minkowski, h → ∞* (p. 16)"
+            ],
+            [
+              "Nominal (simple matching)",
+              "d = (p − m)/p",
+              "*Nominal Attributes* (p. 11)"
+            ],
+            [
+              "Binary, symmetric",
+              "d = (r + s)/(q + r + s + t)",
+              "*Binary Attributes* (p. 12)"
+            ],
+            [
+              "Binary, asymmetric",
+              "d = (r + s)/(q + r + s)",
+              "*Binary Attributes* (p. 12)"
+            ],
+            [
+              "Jaccard similarity",
+              "sim = q/(q + r + s)",
+              "*Binary Attributes* (p. 13)"
+            ],
+            [
+              "Z-score",
+              "z = (x − μ)/σ",
+              "*Standardizing Numeric Data* (p. 18)"
+            ],
+            [
+              "Ordinal value",
+              "z = (rank − 1)/(M − 1)",
+              "*Ordinal Variables* (p. 19)"
+            ],
+            [
+              "Gower distance",
+              "d = Σ w_{c}δ_{c}d_{c} / Σ w_{c}δ_{c}",
+              "*Attributes of Mixed Type: Gower distance* (p. 20)"
+            ],
+            [
+              "kNN class",
+              "f̂(x_{q}) = class with the most votes among the k nearest",
+              "*K-Nearest Neighbor : Algorithm* (p. 26)"
+            ],
+            [
+              "kNN regression",
+              "f̂(x_{q}) = Σf(xᵢ)/k",
+              "*K-Nearest Neighbor : Algorithm* (p. 26)"
+            ],
+            [
+              "Rule of thumb for k",
+              "k = √N",
+              "*Hyper parameter \"K\"* (p. 27)"
+            ],
+            [
+              "Weighted vote",
+              "class with the largest Σwᵢ, where wᵢ = 1/d²",
+              "*K-Nearest Neighbor : Variation* (p. 30)"
+            ],
+            [
+              "Weighted regression",
+              "f̂(x_{q}) = Σwᵢf(xᵢ)/Σwᵢ",
+              "*K-Nearest Neighbor : Variation* (p. 30)"
+            ],
+            [
+              "LWR error (E₃)",
+              "E = ½ Σ_{k nearest} (f(x) − f̂(x))²·K(d(x_{q}, x))",
+              "*Locally weighted linear regression* (p. 39)"
+            ],
+            [
+              "LWR update",
+              "Δwⱼ = η Σ K(d(x_{q}, x))(f(x) − f̂(x))aⱼ(x)",
+              "*Locally weighted linear regression* (p. 40)"
+            ],
+            [
+              "Gaussian kernel",
+              "K = exp(−d²/(2b²))",
+              "*Problem Type - 3* (p. 42)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Not printed on these slides"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Result",
+            "What to write"
+          ],
+          "rows": [
+            [
+              "Exact LWR line",
+              "w₁ = ΣK(x − x̄)(y − ȳ)/ΣK(x − x̄)², w₀ = ȳ − w₁x̄, where x̄ and ȳ are K-weighted means"
+            ],
+            [
+              "RBF prediction",
+              "f̂(x) = w₀ + Σᵤ wᵤ·exp(−d²(xᵤ, x)/(2σᵤ²)) (Mitchell §8.4, p. 238–239)"
+            ]
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          10,
+          11
+        ],
+        "quiz": [
+          9
+        ]
+      }
+    },
+    {
+      "title": "Distances for numbers (p. 15–18)",
+      "lead": "kNN is only as good as its idea of \"near\".",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "d(i, j) = (Σ∣xᵢ − xⱼ∣^{h})^{1/h}",
+          "caption": "Slide: *Minkowski Distance* (p. 15)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "h",
+            "Name",
+            "In words",
+            "(1, 2) to (3, 5)"
+          ],
+          "rows": [
+            [
+              "1",
+              "Manhattan",
+              "Add the gaps",
+              "2 + 3 = **5**"
+            ],
+            [
+              "2",
+              "Euclidean",
+              "Straight line",
+              "√(4 + 9) = **3.61**"
+            ],
+            [
+              "∞",
+              "Supremum",
+              "Largest gap",
+              "max(2, 3) = **3**"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These match the matrices on slide p. 17."
+        },
+        {
+          "type": "h",
+          "text": "Z-score"
+        },
+        {
+          "type": "formula",
+          "text": "z = {{x − μ // σ}}",
+          "caption": "Slide: *Standardizing Numeric Data* (p. 18). How many standard deviations from the mean."
+        },
+        {
+          "type": "h",
+          "text": "Scaling can change the winner"
+        },
+        {
+          "type": "p",
+          "text": "In [Sourabh P11](#/sem1/aiml-zg565/p-50/worked/11) the three nearest say *Buyer* on raw data and *Non-buyer* after min–max, because income no longer drowns out age."
+        },
+        {
+          "type": "note",
+          "label": "Metric rules (p. 15)",
+          "text": "A distance is a metric if it is positive for different points, symmetric, and obeys the triangle inequality d(i, j) ≤ d(i, k) + d(k, j).",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Read which distance is asked. May 2026 Q1(a) wanted **Manhattan**."
+        }
+      ],
+      "check": {
+        "cards": [
+          12,
+          13
+        ],
+        "quiz": [
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "title": "Distances for categories (p. 11–14, 19)",
+      "lead": "How far is \"CSE\" from \"ECE\"?",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Nominal"
+        },
+        {
+          "type": "formula",
+          "text": "d = {{p − m // p}}",
+          "caption": "Slide: *Nominal Attributes* (p. 11). p attributes, m of them match."
+        },
+        {
+          "type": "h",
+          "text": "Binary"
+        },
+        {
+          "type": "p",
+          "text": "Count over all attributes: **q** both 1, **r** and **s** they differ, **t** both 0."
+        },
+        {
+          "type": "formula",
+          "text": "symmetric d = {{r + s // q + r + s + t}}     asymmetric d = {{r + s // q + r + s}}",
+          "caption": "Slide: *Binary Attributes* (p. 12)"
+        },
+        {
+          "type": "p",
+          "text": "**Symmetric:** both values matter equally. **Asymmetric:** only a 1 is informative, as with a positive test for a rare disease. Two people who both lack it are not similar for that reason, so t is dropped."
+        },
+        {
+          "type": "p",
+          "text": "Slide example (p. 14), using fever, cough and four tests: Jack and Mary share 2 positives and differ on 1, so d = 1/3 = **0.33**. Jack and Jim: 2/3 = **0.67**. Jim and Mary: 3/4 = **0.75**."
+        },
+        {
+          "type": "p",
+          "text": "**Jaccard similarity** = q/(q + r + s) (p. 13). It is 1 minus the asymmetric distance."
+        },
+        {
+          "type": "h",
+          "text": "Ordinal"
+        },
+        {
+          "type": "formula",
+          "text": "z = {{rank − 1 // M − 1}}",
+          "caption": "Slide: *Ordinal Variables* (p. 19). M = number of levels."
+        },
+        {
+          "type": "p",
+          "text": "Three tiers become 0, 0.5, 1. So neighbouring tiers are 0.5 apart and the ends are 1 apart."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Divide by M − 1, not M."
+        }
+      ],
+      "check": {
+        "cards": [
+          14,
+          15,
+          16
+        ],
+        "quiz": [
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "title": "Gower distance: mixed attributes (p. 20–24)",
+      "lead": "One distance for a table with numbers and categories. This is the Mar 2026 question.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "d(i, j) = {{Σ w_{c}δ_{c}d_{c} // Σ w_{c}δ_{c}}}",
+          "caption": "Slide: *Attributes of Mixed Type: Gower distance* (p. 20). One term per column c."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Column type",
+            "Column distance"
+          ],
+          "rows": [
+            [
+              "Numeric",
+              "Gap ÷ (max − min)"
+            ],
+            [
+              "Ordinal",
+              "Rank gap ÷ (M − 1)"
+            ],
+            [
+              "Nominal",
+              "0 if equal, 1 if not"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "δ = 0 only when a value is missing, or both are 0 in an asymmetric binary column. Otherwise it is 1. With equal weights, d is simply the **average of the column distances**."
+        },
+        {
+          "type": "h",
+          "text": "Slide example (p. 21–22): students A and B"
+        },
+        {
+          "type": "p",
+          "text": "Weights: department 0.3, satisfaction 0.3, age 0.4. A = (CSE, Good, 20), B = (CSE, Excellent, 24). Ages run from 20 to 30. Four satisfaction levels."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Department: same ⇒ 0.",
+            "Satisfaction: one level apart ⇒ 1/3.",
+            "Age: 4/10 = 0.4.",
+            "d = 0.3 × 0 + 0.3 × 1/3 + 0.4 × 0.4 = **0.26**."
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Sum or average?",
+          "text": "Slide p. 24 compares people using the **sum** of the columns. The p. 20 formula gives the **average**. The order is the same either way, but the numbers are not. The Mar 2026 marking scheme divides by 4, so write the average.",
+          "color": "blue"
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Ordinal or nominal changes the answer. Mar 2026 Q2(c) asked for both."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ MachineLearningInterview · Gower Distance for Mixed Data](https://www.youtube.com/watch?v=PHu8VoPv-o4): one distance for numbers and categories together."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          17,
+          18
+        ],
+        "quiz": [
+          16,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "title": "kNN: vote or average (p. 8, 26, 31)",
+      "lead": "The whole algorithm fits in four lines.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Find the distance from the query to **every** training point.",
+            "Sort from near to far.",
+            "Keep the first k.",
+            "**Class:** majority vote. **Number:** mean, Σf(xᵢ)/k."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Slide example: Problem Type – 1 (p. 31)"
+        },
+        {
+          "type": "p",
+          "text": "Classify (1, 1). The eight points, sorted by Euclidean distance:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "Distance",
+            "Class"
+          ],
+          "rows": [
+            [
+              "X2",
+              "1.000",
+              "+"
+            ],
+            [
+              "X5",
+              "1.000",
+              "+"
+            ],
+            [
+              "X6",
+              "1.000",
+              "+"
+            ],
+            [
+              "X3",
+              "1.414",
+              "−"
+            ],
+            [
+              "X7",
+              "1.414",
+              "−"
+            ],
+            [
+              "X1",
+              "2.000",
+              "−"
+            ],
+            [
+              "X4",
+              "2.000",
+              "−"
+            ],
+            [
+              "X8",
+              "2.236",
+              "+"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "table",
+          "head": [
+            "k",
+            "Votes",
+            "Class"
+          ],
+          "rows": [
+            [
+              "3",
+              "3 +, 0 −",
+              "**+**"
+            ],
+            [
+              "5",
+              "3 +, 2 −",
+              "**+**"
+            ],
+            [
+              "7",
+              "3 +, 4 −",
+              "**−**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Over the three values of k, + wins 2 to 1, so the final class is **positive**."
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "A bigger circle asks more neighbours",
+            "height": 330,
+            "xlim": [
+              -2.6,
+              4.6
+            ],
+            "ylim": [
+              -1.6,
+              3.6
+            ],
+            "xlabel": "x₁",
+            "ylabel": "x₂",
+            "caption": "Circles around the query (1, 1) reach the 3rd, 5th and 7th neighbour. They look oval because the two axes use different scales.",
+            "series": [
+              {
+                "kind": "dots",
+                "color": "blue",
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "label": "Positive"
+              },
+              {
+                "kind": "squares",
+                "color": "orange",
+                "points": [
+                  [
+                    -1,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "size": 6,
+                "label": "Negative"
+              },
+              {
+                "kind": "dots",
+                "color": "pink",
+                "radius": 8,
+                "points": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "label": "Query"
+              },
+              {
+                "px": "1+1*cos(t)",
+                "py": "1+1*sin(t)",
+                "kind": "line",
+                "color": "pink",
+                "dash": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "px": "1+1.414*cos(t)",
+                "py": "1+1.414*sin(t)",
+                "kind": "line",
+                "color": "pink",
+                "dash": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "px": "1+2*cos(t)",
+                "py": "1+2*sin(t)",
+                "kind": "line",
+                "color": "pink",
+                "dash": [
+                  5,
+                  5
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Choose neighbours by distance in **x**. Never sort by the target y."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Mahesh Huddar · KNN solved example, height and weight](https://www.youtube.com/watch?v=HZT0lxD5h6k): a distance table and a vote, as in the exam."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          19,
+          20
+        ],
+        "quiz": [
+          19,
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "title": "Choosing k: noise, bias and variance (p. 27–29, 54–56)",
+      "lead": "May 2026 gave 4 marks for exactly this, along with how kNN predicts.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Small k (1, 2)",
+            "Large k (10, 20)"
+          ],
+          "rows": [
+            [
+              "Boundary",
+              "Jagged",
+              "Smooth"
+            ],
+            [
+              "One noisy point",
+              "Decides the answer",
+              "Is outvoted"
+            ],
+            [
+              "Bias",
+              "Low",
+              "High"
+            ],
+            [
+              "Variance",
+              "High",
+              "Low"
+            ],
+            [
+              "Risk",
+              "Overfitting",
+              "Underfitting"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Memory hook",
+          "text": "k = N always predicts the overall majority class: the simplest model possible. So a **large** k means a **simple** model.",
+          "color": "blue"
+        },
+        {
+          "type": "h",
+          "text": "How to pick it"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Start** near k = √N (p. 27), odd for two classes.",
+            "**Plot** the validation error for several k and take the lowest point, or the bend where it flattens (p. 28).",
+            "**Cross-validate** (p. 54–56): average the error over several splits and keep the best k."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Leave one out (p. 55)"
+        },
+        {
+          "type": "p",
+          "text": "Hide one point, predict it from the others, and repeat for all. In [Sourabh P15](#/sem1/aiml-zg565/p-50/worked/15), k = 1 gets 5 of 8 wrong (0.625) and k = 3 gets 3 of 8 wrong (0.375), so choose **k = 3**."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Judge k on **validation** error. On the training data k = 1 scores 0 error, because each point is its own nearest neighbour. The line \"error drops to 0 as K approaches the number of instances\" (p. 28) fits the number of clusters in K-means, so do not quote it for kNN."
+        }
+      ],
+      "check": {
+        "cards": [
+          21,
+          22,
+          23
+        ],
+        "quiz": [
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "title": "Distance-weighted kNN (p. 30, 32–34)",
+      "lead": "Closer neighbours speak louder.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "class = largest Σwᵢ     number = {{Σwᵢf(xᵢ) // Σwᵢ}}     wᵢ = {{1 // d²}}",
+          "caption": "Slide: *K-Nearest Neighbor : Variation* (p. 30)"
+        },
+        {
+          "type": "p",
+          "text": "Example: class R at d = 1 and 1, class B at d = 2. Scores: R = 1 + 1 = 2, B = 1/4 = 0.25 ⇒ **R**, by a wide margin."
+        },
+        {
+          "type": "h",
+          "text": "When weighting flips the answer (slide p. 32–34)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Distance",
+            "1/d²",
+            "Class"
+          ],
+          "rows": [
+            [
+              "C0",
+              "0.97",
+              "1.06",
+              "L1"
+            ],
+            [
+              "C1",
+              "1.75",
+              "0.33",
+              "L2"
+            ],
+            [
+              "C2",
+              "0.97",
+              "1.06",
+              "L2"
+            ],
+            [
+              "C3",
+              "2.20",
+              "0.21",
+              "L2"
+            ],
+            [
+              "C5",
+              "1.00",
+              "1.00",
+              "L1"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Plain vote: L2 wins 3 to 2. Weighted: L1 = **2.06**, L2 = **1.59** ⇒ **L1**."
+        },
+        {
+          "type": "note",
+          "label": "Two distance recipes",
+          "text": "This slide adds a Euclidean part (income, locality) to a mismatch fraction (profession, region). The Mar 2026 marking scheme used the Gower average instead. Use the one the question names. If it names none, write \"Gower distance\" and show the columns.",
+          "color": "blue"
+        },
+        {
+          "type": "p",
+          "text": "With weights you can use **all** the training points: far ones add almost nothing. Mar 2026 regular Q2 asked for exactly that."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "Add the weights, not the distances. For a number, divide by Σw, not by k."
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Mahesh Huddar · Weighted KNN solved example](https://www.youtube.com/watch?v=kCNpLbCUo7g): the same question with weighted votes."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          24,
+          25,
+          26
+        ],
+        "quiz": [
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "title": "Locally weighted regression: the idea (p. 35–39, 41)",
+      "lead": "Do not fit one line to everything. Fit a small line around each question.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Problem:** one straight line cannot follow a curve. kNN can, but it gives steps. LWR fits a line that is only meant to be right **near the query**."
+        },
+        {
+          "type": "formula",
+          "text": "f̂(x) = w₀ + w₁a₁(x) + … + wₙaₙ(x)",
+          "caption": "Slide: *Locally weighted linear regression* (p. 38)"
+        },
+        {
+          "type": "h",
+          "text": "Whose errors count? (p. 39)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Choice",
+            "Points used",
+            "Weighted by K?"
+          ],
+          "rows": [
+            [
+              "E₁",
+              "k nearest",
+              "No"
+            ],
+            [
+              "E₂",
+              "All",
+              "Yes"
+            ],
+            [
+              "**E₃** (used in the exam)",
+              "k nearest",
+              "Yes"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "E₃ = ½ Σ_{k nearest} (f(x) − f̂(x))²·K(d(x_{q}, x))",
+          "caption": "Slide p. 39"
+        },
+        {
+          "type": "h",
+          "text": "The kernel decides how local"
+        },
+        {
+          "type": "widget",
+          "widget": "plot-figure",
+          "config": {
+            "title": "Gaussian kernel exp(−d²/(2b²))",
+            "height": 240,
+            "xlim": [
+              0,
+              6
+            ],
+            "ylim": [
+              0,
+              1.1
+            ],
+            "xlabel": "distance d",
+            "ylabel": "K",
+            "caption": "With b = 1 a point at d = 3 is nearly ignored. With b = 3 it still has weight 0.61.",
+            "series": [
+              {
+                "fx": "exp(-x*x/2)",
+                "domain": [
+                  0,
+                  6
+                ],
+                "kind": "line",
+                "color": "blue",
+                "label": "b = 1"
+              },
+              {
+                "fx": "exp(-x*x/8)",
+                "domain": [
+                  0,
+                  6
+                ],
+                "kind": "line",
+                "color": "orange",
+                "label": "b = 2"
+              },
+              {
+                "fx": "exp(-x*x/18)",
+                "domain": [
+                  0,
+                  6
+                ],
+                "kind": "line",
+                "color": "pink",
+                "label": "b = 3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "label": "Units matter",
+          "text": "In Mar 2026 makeup Q3 the distances were about 0.3 after scaling and b = 2, so every K was close to 1. That is fine: it only means the weighting hardly mattered.",
+          "color": "blue"
+        },
+        {
+          "type": "h",
+          "text": "Watch"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[▶ Stanford CS229 · Lecture 3, Locally Weighted & Logistic Regression (Autumn 2018)](https://www.youtube.com/watch?v=het9HFqo1TQ): watch from 05:38 to 21:32 for locally weighted regression."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          27,
+          28,
+          29
+        ],
+        "quiz": [
+          28,
+          29,
+          30
+        ]
+      }
+    },
+    {
+      "title": "One LWR step by hand (p. 40, 42–44)",
+      "lead": "The March 2026 makeup question, in small numbers.",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "wⱼ ← wⱼ + α Σ K(d(x_{q}, xᵢ))·(yᵢ − ŷᵢ)·xᵢⱼ",
+          "caption": "Slide: *Problem Type - 3* (p. 44) and p. 40. For w₀ use xᵢ₀ = 1."
+        },
+        {
+          "type": "p",
+          "text": "Example: points (2, 4), (3, 5), (5, 9). Query x = 4, b = 1. Start ŷ = 1 + x, α = 0.05."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Neighbours** and distances d.",
+            "**Kernel** K = exp(−d²/2).",
+            "**Error** e = y − ŷ with the starting line.",
+            "**Two products**, then add each column."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "y",
+            "d",
+            "K",
+            "ŷ",
+            "e",
+            "K·e",
+            "K·e·x"
+          ],
+          "rows": [
+            [
+              "2",
+              "4",
+              "2",
+              "0.1353",
+              "3",
+              "1",
+              "0.1353",
+              "0.2707"
+            ],
+            [
+              "3",
+              "5",
+              "1",
+              "0.6065",
+              "4",
+              "1",
+              "0.6065",
+              "1.8196"
+            ],
+            [
+              "5",
+              "9",
+              "1",
+              "0.6065",
+              "6",
+              "3",
+              "1.8196",
+              "9.0980"
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "**Sum**",
+              "**2.5615**",
+              "**11.1882**"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "steps",
+          "items": [
+            "w₀ = 1 + 0.05 × 2.5615 = **1.1281**.",
+            "w₁ = 1 + 0.05 × 11.1882 = **1.5594**.",
+            "Prediction at 4: before 1 + 4 = 5; after 1.1281 + 1.5594 × 4 = **7.37**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The neighbours at x = 3 and x = 5 have y = 5 and 9, so about 7 is sensible. One step moved the line most of the way."
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "The exponent is d² over **2b²**. Forgetting the 2, or writing 2b, is the usual slip. One step is not the final fit, so the answer may still look off: that is expected."
+        },
+        {
+          "type": "note",
+          "label": "If the question says \"why do kNN and LWR differ?\"",
+          "text": "kNN is a flat average. LWR fits a weighted line, and after one gradient step it has not converged yet.",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          30,
+          31
+        ],
+        "quiz": [
+          31,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "title": "The exact local line: weighted least squares",
+      "lead": "For \"fit the weighted line\" instead of \"one gradient step\". Derived from the p. 39 error; the final formula is not on the slides.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Set the derivatives of ½ΣK(y − w₀ − w₁x)² to zero. You get the usual slope and intercept, with every term weighted by K."
+        },
+        {
+          "type": "formula",
+          "text": "x̄ = {{ΣKx // ΣK}}     ȳ = {{ΣKy // ΣK}}     w₁ = {{ΣK(x − x̄)(y − ȳ) // ΣK(x − x̄)²}}     w₀ = ȳ − w₁x̄",
+          "caption": "Derivation from E (p. 39)"
+        },
+        {
+          "type": "p",
+          "text": "Example: points (1, 2), (2, 3), (4, 8), query 2, b = 1."
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "y",
+            "K",
+            "K·x",
+            "K·y"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "0.6065",
+              "0.6065",
+              "1.2131"
+            ],
+            [
+              "2",
+              "3",
+              "1.0000",
+              "2.0000",
+              "3.0000"
+            ],
+            [
+              "4",
+              "8",
+              "0.1353",
+              "0.5413",
+              "1.0827"
+            ],
+            [
+              "",
+              "**Sum**",
+              "1.7419",
+              "3.1479",
+              "5.2957"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "steps",
+          "items": [
+            "x̄ = 3.1479/1.7419 = **1.8072**, ȳ = 5.2957/1.7419 = **3.0403**.",
+            "w₁ = 1.9734/1.0831 = **1.8220**.",
+            "w₀ = 3.0403 − 1.8220 × 1.8072 = **−0.2524**.",
+            "Prediction at 2: **3.3916**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[Sourabh P14](#/sem1/aiml-zg565/p-50/worked/14) is this question with six points."
+        }
+      ],
+      "check": {
+        "cards": [
+          32
+        ],
+        "quiz": [
+          34
+        ]
+      }
+    },
+    {
+      "title": "Radial basis functions (Mitchell §8.4, p. 238–240)",
+      "lead": "In the handout for CS 7 but not in Lecture 9, and not asked in the five papers. Know the formula and the comparison.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Idea:** place a few bumps at fixed places. The prediction is a weighted sum of the bumps the input is close to."
+        },
+        {
+          "type": "formula",
+          "text": "f̂(x) = w₀ + Σᵤ wᵤ·exp(−d²(xᵤ, x)/(2σᵤ²))",
+          "caption": "Mitchell (T1), p. 238–239. xᵤ = centre, σᵤ = width, wᵤ = weight."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Stage 1:** choose the number of bumps, their centres and widths. One per training point, evenly spaced, or at cluster centres (the book uses EM).",
+            "**Stage 2:** keep them fixed and find the weights w by least squares. This is quick because the model is linear in w."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: w₀ = 1; centres 1 and 4 with σ = 1; weights 2 and 3. At x = 2 the bumps are e^{−0.5} = 0.6065 and e^{−2} = 0.1353. Output = 1 + 1.2131 + 0.4060 = **2.619**."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "kNN",
+            "LWR",
+            "RBF network"
+          ],
+          "rows": [
+            [
+              "Learner",
+              "Lazy",
+              "Lazy",
+              "Eager"
+            ],
+            [
+              "Near the query",
+              "Constant",
+              "Line",
+              "Sum of bumps"
+            ],
+            [
+              "Work at query time",
+              "Search",
+              "Search, then fit",
+              "Evaluate a formula"
+            ],
+            [
+              "Keeps",
+              "All data",
+              "All data",
+              "Centres, widths, weights"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Do not confuse",
+          "text": "The RBF **kernel** in SVM uses the same bump shape, but the SVM finds its own centres: the support vectors.",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          33,
+          34,
+          35
+        ],
+        "quiz": [
+          35,
+          36
+        ]
+      }
+    },
+    {
+      "title": "Strengths, limits, curse of dimensionality (p. 25, 45–46)",
+      "lead": "Short theory for one to three marks.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Good when (p. 45)",
+            "Trouble when (p. 46)"
+          ],
+          "rows": [
+            [
+              "Few features",
+              "Many features: distances stop meaning much"
+            ],
+            [
+              "Lots of training data",
+              "Queries must be quick: each compares with all N points"
+            ],
+            [
+              "The pattern is complicated or local",
+              "Storage is tight: all data must be kept"
+            ],
+            [
+              "Labels are noisy, with weighted kNN",
+              "k or the distance is badly chosen"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Curse of dimensionality (p. 25)"
+        },
+        {
+          "type": "p",
+          "text": "kNN uses **every** attribute. If only 2 of 20 matter, the other 18 add noise to each distance."
+        },
+        {
+          "type": "p",
+          "text": "To catch 10% of evenly spread data you need 10% of the range in 1-D, but 0.1^{1/10} = **79%** of every axis in 10-D. That is not a neighbourhood any more. (This calculation is from Sourabh sir's Handbook, p. 49.)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Fix 1:** weight the attributes: stretch the useful axes, shrink the others.",
+            "**Fix 2:** remove the least relevant attributes.",
+            "Choose both by cross-validation."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Speed and storage (p. 46)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**kd-tree:** sort the points into a structure that finds neighbours faster.",
+            "**Condensing:** drop redundant points that never change a decision."
+          ]
+        }
+      ],
+      "check": {
+        "cards": [
+          36,
+          37,
+          38
+        ],
+        "quiz": [
+          37,
+          38
+        ]
+      }
+    },
+    {
+      "title": "Exam playbook for kNN and LWR",
+      "lead": "What to write, in order, for each kind of question.",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Question says…",
+            "Write this"
+          ],
+          "rows": [
+            [
+              "\"Classify using k = …\"",
+              "Distance table → rank → votes → class (p. 26)"
+            ],
+            [
+              "\"Normalise first\"",
+              "Min and max of each column → scaled table → distances"
+            ],
+            [
+              "\"Mixed attributes\"",
+              "\"Gower distance\" → one column per attribute → average → 1/d² → class totals (p. 20, 30)"
+            ],
+            [
+              "\"Treat as nominal\"",
+              "Change only that column to 0 or 1 and redo the affected rows"
+            ],
+            [
+              "\"k-NN regression\"",
+              "Mean of the k targets; if weighted, Σwy/Σw (p. 26, 30)"
+            ],
+            [
+              "\"One iteration of LWR\"",
+              "Table K, ŷ, e, K·e, K·e·x → two or three sums → update → predict (p. 40, 44)"
+            ],
+            [
+              "\"Effect of k\"",
+              "Small: noise, low bias, high variance. Large: smooth, high bias, low variance"
+            ],
+            [
+              "\"Choose k\"",
+              "√N, validation plot, cross-validation (p. 27–28, 54–56)"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "State the distance and the kernel in your first line.",
+            "Keep 4 decimals in weights. 1/d² magnifies rounding when d is small.",
+            "If two distances tie at the cut-off, say how you broke the tie."
+          ]
+        },
+        {
+          "type": "trap",
+          "label": "Exam trap",
+          "text": "A tied vote: say so, then use the nearer neighbour or weighted votes."
+        },
+        {
+          "type": "note",
+          "label": "Also study",
+          "text": "- **Practise next:** [Mar 2026 regular Q2](#/sem1/aiml-zg565/p-es-reg-2026/worked/2), [Mar 2026 makeup Q3](#/sem1/aiml-zg565/p-es-mkp-2026/worked/3), [Practice Paper 01 Q2](#/sem1/aiml-zg565/p-pp01/worked/2).\n- **Sourabh sir:** Handbook p. 47–54, and the companion *Tell Me Who Your Neighbours Are*.",
+          "color": "blue"
+        }
+      ],
+      "check": {
+        "cards": [
+          39
+        ],
+        "quiz": [
+          39
+        ]
+      }
+    }
+  ],
+  "worked": [
+    {
+      "title": "kNN · May 2026 Q1(a): 3-NN with Manhattan distance (6 of 80 marks)",
+      "tags": [
+        "Past paper",
+        "kNN"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Point",
+            "x",
+            "y",
+            "Class"
+          ],
+          "rows": [
+            [
+              "A",
+              "1",
+              "2",
+              "Red"
+            ],
+            [
+              "B",
+              "2",
+              "3",
+              "Red"
+            ],
+            [
+              "C",
+              "3",
+              "3",
+              "Blue"
+            ],
+            [
+              "D",
+              "6",
+              "5",
+              "Blue"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Classify P = (2, 2) with k = 3 and Manhattan distance."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Special Cases of Minkowski*, h = 1 (p. 16); *K-Nearest Neighbor : Algorithm* (p. 26)."
+        },
+        {
+          "label": "Distances",
+          "text": "| Point | Gaps | d | Rank | Class |\n|---|---|---|---|---|\n| A | 1 + 0 | 1 | 1 | Red |\n| B | 0 + 1 | 1 | 1 | Red |\n| C | 1 + 1 | 2 | 3 | Blue |\n| D | 4 + 3 | 7 | 4 | Blue |"
+        },
+        {
+          "label": "3 nearest",
+          "text": "A, B and C."
+        },
+        {
+          "label": "Vote",
+          "text": "Red 2, Blue 1 ⇒ **Red**."
+        },
+        {
+          "label": "Extra line",
+          "text": "With weights 1/d² (p. 30): Red 1 + 1 = 2, Blue 1/4 = 0.25. Still Red. With k = 4 the vote would tie 2–2, which is why an odd k is preferred."
+        }
+      ],
+      "answer": "P is Red (2 votes to 1)."
+    },
+    {
+      "title": "kNN · Sample paper Q5: height and weight, k = 3 (5 marks)",
+      "tags": [
+        "Sample paper",
+        "kNN"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Weight (kg)",
+            "Height (cm)",
+            "Class"
+          ],
+          "rows": [
+            [
+              "61",
+              "190",
+              "Under-weight"
+            ],
+            [
+              "62",
+              "182",
+              "Normal"
+            ],
+            [
+              "57",
+              "185",
+              "Under-weight"
+            ],
+            [
+              "51",
+              "167",
+              "Under-weight"
+            ],
+            [
+              "69",
+              "176",
+              "Normal"
+            ],
+            [
+              "56",
+              "174",
+              "Under-weight"
+            ],
+            [
+              "60",
+              "173",
+              "Normal"
+            ],
+            [
+              "55",
+              "172",
+              "Normal"
+            ],
+            [
+              "65",
+              "172",
+              "Normal"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Classify a patient with weight 58 kg and height 180 cm using k = 3. [3] (b) Suggest ways to choose the best k. [2]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Special Cases of Minkowski*, Euclidean (p. 16); *K-Nearest Neighbor : Algorithm* (p. 26); *Hyper parameter \"K\"* (p. 27–28); *Cross-Validation techniques* (p. 55)."
+        },
+        {
+          "label": "(a) Distances",
+          "text": "| Patient | d² | d | Rank | Class |\n|---|---|---|---|---|\n| (61, 190) | 109 | 10.44 | 6 | Under-weight |\n| (62, 182) | 20 | 4.47 | 1 | Normal |\n| (57, 185) | 26 | 5.10 | 2 | Under-weight |\n| (51, 167) | 218 | 14.76 | 9 | Under-weight |\n| (69, 176) | 137 | 11.70 | 8 | Normal |\n| (56, 174) | 40 | 6.32 | 3 | Under-weight |\n| (60, 173) | 53 | 7.28 | 4 | Normal |\n| (55, 172) | 73 | 8.54 | 5 | Normal |\n| (65, 172) | 113 | 10.63 | 7 | Normal |"
+        },
+        {
+          "label": "(a) Vote",
+          "text": "(62, 182) Normal, (57, 185) Under-weight, (56, 174) Under-weight ⇒ 2 to 1 for **Under-weight**."
+        },
+        {
+          "label": "(b) Choosing k",
+          "text": "Any two: **k = √N** (here √9 = 3); **plot the validation error** against k and take the lowest point or the bend; **cross-validation** over a grid of k values."
+        }
+      ],
+      "answer": "(a) Under-weight. (b) √N, error plot, cross-validation."
+    },
+    {
+      "title": "kNN · Sourabh P11: with and without scaling, age and income",
+      "tags": [
+        "Sourabh sir",
+        "Scaling",
+        "Weighted kNN"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "AgriSense classifies record Q with kNN on two features: Age and Income (₹ thousand)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Age",
+            "Income (₹ thousand)",
+            "Class"
+          ],
+          "rows": [
+            [
+              "R1",
+              "59",
+              "360",
+              "Non-buyer"
+            ],
+            [
+              "R2",
+              "26",
+              "500",
+              "Buyer"
+            ],
+            [
+              "R3",
+              "47",
+              "870",
+              "Non-buyer"
+            ],
+            [
+              "R4",
+              "49",
+              "250",
+              "Buyer"
+            ],
+            [
+              "R5",
+              "32",
+              "860",
+              "Non-buyer"
+            ],
+            [
+              "R6",
+              "36",
+              "650",
+              "Non-buyer"
+            ],
+            [
+              "R7",
+              "34",
+              "660",
+              "Buyer"
+            ],
+            [
+              "Q",
+              "42",
+              "590",
+              "?"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) With raw Euclidean distance, find the 3 nearest neighbours and the 3-NN class. (b) Apply min–max normalisation with the training min and max and repeat. Does scaling change the prediction? (c) On normalised data, use the 5 nearest with w = 1/d². Give the class scores and prediction."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Special Cases of Minkowski*, Euclidean (p. 16); *Example*, min–max normalisation (p. 23–24); *K-Nearest Neighbor : Algorithm* (p. 26); *Variation*, weight 1/d² (p. 30)."
+        },
+        {
+          "label": "(a) Raw distances",
+          "text": "|  | d | Rank |\n|---|---|---|\n| R1 | 230.6274 | 4 |\n| R2 | 91.4112 | 3 |\n| R3 | 280.0446 | 6 |\n| R4 | 340.0721 | 7 |\n| R5 | 270.1851 | 5 |\n| R6 | 60.2993 | 1 |\n| R7 | 70.4557 | 2 |"
+        },
+        {
+          "label": "(a) Vote",
+          "text": "R6 (Non-buyer), R7 (Buyer), R2 (Buyer) ⇒ **Buyer**."
+        },
+        {
+          "label": "(b) Scale",
+          "text": "x′ = (x − min)/(max − min). Age: 26 to 59. Income: 250 to 870. Q becomes (0.4848, 0.5484).\n\n|  | x₁′ | x₂′ | d | Rank |\n|---|---|---|---|---|\n| R1 | 1 | 0.1774 | 0.6348 | 7 |\n| R2 | 0 | 0.4032 | 0.5061 | 4 |\n| R3 | 0.6364 | 1 | 0.4764 | 3 |\n| R4 | 0.697 | 0 | 0.588 | 6 |\n| R5 | 0.1818 | 0.9839 | 0.5305 | 5 |\n| R6 | 0.303 | 0.6452 | 0.206 | 1 |\n| R7 | 0.2424 | 0.6613 | 0.2674 | 2 |"
+        },
+        {
+          "label": "(b) Vote",
+          "text": "R6 (Non-buyer), R7 (Buyer), R3 (Non-buyer) ⇒ **Non-buyer**. Scaling changes the prediction."
+        },
+        {
+          "label": "(c) Weighted 5-NN",
+          "text": "|  | d | 1/d² | Class |\n|---|---|---|---|\n| R6 | 0.206 | 23.5721 | Non-buyer |\n| R7 | 0.2674 | 13.9828 | Buyer |\n| R3 | 0.4764 | 4.407 | Non-buyer |\n| R2 | 0.5061 | 3.904 | Buyer |\n| R5 | 0.5305 | 3.5527 | Non-buyer |\n\nBuyer = **17.8867**, Non-buyer = **31.5318** ⇒ **Non-buyer**."
+        },
+        {
+          "label": "Watch",
+          "text": "Scale Q with the **training** min and max. Use 1/d², not 1/d. Unscaled distance is driven almost entirely by the larger-range feature (income)."
+        }
+      ],
+      "answer": "Raw: R6, R7, R2 ⇒ Buyer. Scaled: R6, R7, R3 ⇒ Non-buyer. Weighted: Buyer 17.8867, Non-buyer 31.5318 ⇒ Non-buyer."
+    },
+    {
+      "title": "kNN · Sourabh P12: with and without scaling, tenure and bill",
+      "tags": [
+        "Sourabh sir",
+        "Scaling",
+        "Weighted kNN"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "Orbit Motors classifies record Q with kNN on two features: Tenure (months) and Monthly bill (₹)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Tenure (months)",
+            "Monthly bill (₹)",
+            "Class"
+          ],
+          "rows": [
+            [
+              "R1",
+              "49",
+              "590",
+              "Stay"
+            ],
+            [
+              "R2",
+              "55",
+              "320",
+              "Stay"
+            ],
+            [
+              "R3",
+              "21",
+              "440",
+              "Churn"
+            ],
+            [
+              "R4",
+              "36",
+              "420",
+              "Churn"
+            ],
+            [
+              "R5",
+              "25",
+              "460",
+              "Stay"
+            ],
+            [
+              "R6",
+              "46",
+              "270",
+              "Stay"
+            ],
+            [
+              "R7",
+              "37",
+              "470",
+              "Churn"
+            ],
+            [
+              "Q",
+              "21",
+              "590",
+              "?"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) With raw Euclidean distance, find the 3 nearest neighbours and the 3-NN class. (b) Apply min–max normalisation with the training min and max and repeat. Does scaling change the prediction? (c) On normalised data, use the 5 nearest with w = 1/d². Give the class scores and prediction."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Special Cases of Minkowski*, Euclidean (p. 16); *Example*, min–max normalisation (p. 23–24); *K-Nearest Neighbor : Algorithm* (p. 26); *Variation*, weight 1/d² (p. 30)."
+        },
+        {
+          "label": "(a) Raw distances",
+          "text": "|  | d | Rank |\n|---|---|---|\n| R1 | 28 | 1 |\n| R2 | 272.1323 | 6 |\n| R3 | 150 | 4 |\n| R4 | 170.6605 | 5 |\n| R5 | 130.0615 | 3 |\n| R6 | 320.9751 | 7 |\n| R7 | 121.062 | 2 |"
+        },
+        {
+          "label": "(a) Vote",
+          "text": "R1 (Stay), R7 (Churn), R5 (Stay) ⇒ **Stay**."
+        },
+        {
+          "label": "(b) Scale",
+          "text": "x′ = (x − min)/(max − min). Tenure: 21 to 55. Monthly bill: 270 to 590. Q becomes (0, 1).\n\n|  | x₁′ | x₂′ | d | Rank |\n|---|---|---|---|---|\n| R1 | 0.8235 | 1 | 0.8235 | 5 |\n| R2 | 1 | 0.1562 | 1.3084 | 7 |\n| R3 | 0 | 0.5312 | 0.4688 | 2 |\n| R4 | 0.4412 | 0.4688 | 0.6906 | 4 |\n| R5 | 0.1176 | 0.5938 | 0.4229 | 1 |\n| R6 | 0.7353 | 0 | 1.2412 | 6 |\n| R7 | 0.4706 | 0.625 | 0.6017 | 3 |"
+        },
+        {
+          "label": "(b) Vote",
+          "text": "R5 (Stay), R3 (Churn), R7 (Churn) ⇒ **Churn**. Scaling changes the prediction."
+        },
+        {
+          "label": "(c) Weighted 5-NN",
+          "text": "|  | d | 1/d² | Class |\n|---|---|---|---|\n| R5 | 0.4229 | 5.5903 | Stay |\n| R3 | 0.4688 | 4.5511 | Churn |\n| R7 | 0.6017 | 2.7618 | Churn |\n| R4 | 0.6906 | 2.097 | Churn |\n| R1 | 0.8235 | 1.4745 | Stay |\n\nChurn = **9.41**, Stay = **7.0648** ⇒ **Churn**."
+        },
+        {
+          "label": "Watch",
+          "text": "Scale Q with the **training** min and max. Use 1/d², not 1/d. Unscaled distance is driven almost entirely by the larger-range feature (monthly bill)."
+        }
+      ],
+      "answer": "Raw: R1, R7, R5 ⇒ Stay. Scaled: R5, R3, R7 ⇒ Churn. Weighted: Churn 9.41, Stay 7.0648 ⇒ Churn."
+    },
+    {
+      "title": "kNN · Sourabh P15: choosing k by leave-one-out",
+      "tags": [
+        "Sourabh sir",
+        "Choosing k",
+        "LOOCV"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "NovaInsure uses 1-D kNN on daily logins to label units Active or Dormant, and picks k from {1, 3} by leave-one-out cross-validation."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Logins",
+            "Label"
+          ],
+          "rows": [
+            [
+              "1",
+              "Dormant"
+            ],
+            [
+              "3",
+              "Dormant"
+            ],
+            [
+              "4",
+              "Active"
+            ],
+            [
+              "11",
+              "Dormant"
+            ],
+            [
+              "14",
+              "Active"
+            ],
+            [
+              "15",
+              "Active"
+            ],
+            [
+              "22",
+              "Active"
+            ],
+            [
+              "23",
+              "Dormant"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) LOOCV error for k = 1. (b) LOOCV error for k = 3. (c) Which k is chosen? Use it to classify a unit with 21.5 logins."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *K-Nearest Neighbor : Algorithm* (p. 26); *Cross-Validation techniques*, leave one out (p. 55)."
+        },
+        {
+          "label": "(a) k = 1",
+          "text": "| Held out | True | Neighbours | Predicted |  |\n|---|---|---|---|---|\n| 1 | Dormant | 3 | Dormant | ✓ |\n| 3 | Dormant | 4 | Active | ✗ |\n| 4 | Active | 3 | Dormant | ✗ |\n| 11 | Dormant | 14 | Active | ✗ |\n| 14 | Active | 15 | Active | ✓ |\n| 15 | Active | 14 | Active | ✓ |\n| 22 | Active | 23 | Dormant | ✗ |\n| 23 | Dormant | 22 | Active | ✗ |\n\n5 wrong ⇒ 5/8 = **0.625**."
+        },
+        {
+          "label": "(b) k = 3",
+          "text": "| Held out | True | Neighbours | Predicted |  |\n|---|---|---|---|---|\n| 1 | Dormant | 3, 4, 11 | Dormant | ✓ |\n| 3 | Dormant | 4, 1, 11 | Dormant | ✓ |\n| 4 | Active | 3, 1, 11 | Dormant | ✗ |\n| 11 | Dormant | 14, 15, 4 | Active | ✗ |\n| 14 | Active | 15, 11, 22 | Active | ✓ |\n| 15 | Active | 14, 11, 22 | Active | ✓ |\n| 22 | Active | 23, 15, 14 | Active | ✓ |\n| 23 | Dormant | 22, 15, 14 | Active | ✗ |\n\n3 wrong ⇒ 3/8 = **0.375**."
+        },
+        {
+          "label": "(c) Choose and classify",
+          "text": "Lower error ⇒ **k = 3**. Nearest to 21.5: 22 (Active), 23 (Dormant), 15 (Active) ⇒ **Active**."
+        },
+        {
+          "label": "Watch",
+          "text": "Remove the held-out point before looking for neighbours. Divide by 8, not 7. If two distances tie, say how you broke the tie."
+        }
+      ],
+      "answer": "k = 1: 5/8 = 0.625; k = 3: 3/8 = 0.375; choose k = 3; 21.5 ⇒ Active."
+    },
+    {
+      "title": "Mixed data · Slides: weighted Gower distance for four students (p. 21–22)",
+      "tags": [
+        "Slides",
+        "Gower"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Student",
+            "Department",
+            "Satisfaction",
+            "Age"
+          ],
+          "rows": [
+            [
+              "A",
+              "CSE",
+              "Good",
+              "20"
+            ],
+            [
+              "B",
+              "CSE",
+              "Excellent",
+              "24"
+            ],
+            [
+              "C",
+              "ECE",
+              "Average",
+              "30"
+            ],
+            [
+              "D",
+              "ME",
+              "Good",
+              "22"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Weights: department 0.3, satisfaction 0.3, age 0.4. Satisfaction levels: Poor, Average, Good, Excellent. Build the dissimilarity matrix."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Attributes of Mixed Type: Gower distance* (p. 20); *Ordinal Variables* (p. 19)."
+        },
+        {
+          "label": "Scale",
+          "text": "Satisfaction: Average 1/3, Good 2/3, Excellent 1. Age range: 30 − 20 = 10."
+        },
+        {
+          "label": "Every pair",
+          "text": "| Pair | Dept. | Satisf. | Age | d |\n|---|---|---|---|---|\n| AB | 0 | 1/3 | 0.4 | **0.26** |\n| AC | 1 | 1/3 | 1 | **0.80** |\n| AD | 1 | 0 | 0.2 | **0.38** |\n| BC | 1 | 2/3 | 0.6 | **0.74** |\n| BD | 1 | 1/3 | 0.2 | **0.48** |\n| CD | 1 | 1/3 | 0.8 | **0.72** |\n\nd = 0.3 × Dept. + 0.3 × Satisf. + 0.4 × Age. The weights add to 1, so there is nothing to divide by."
+        },
+        {
+          "label": "Matrix",
+          "text": "|  | A | B | C | D |\n|---|---|---|---|---|\n| A | 0 |  |  |  |\n| B | 0.26 | 0 |  |  |\n| C | 0.80 | 0.74 | 0 |  |\n| D | 0.38 | 0.48 | 0.72 | 0 |"
+        },
+        {
+          "label": "Read it",
+          "text": "Most similar: **A and B** (0.26). Most different: **A and C** (0.80)."
+        }
+      ],
+      "answer": "AB 0.26, AC 0.80, AD 0.38, BC 0.74, BD 0.48, CD 0.72."
+    },
+    {
+      "title": "Mixed data · Slides: most similar and most different person (p. 23–24)",
+      "tags": [
+        "Slides",
+        "Gower"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Name",
+            "Income",
+            "Profession",
+            "Tongue",
+            "Place"
+          ],
+          "rows": [
+            [
+              "Ram",
+              "70000",
+              "Doctor",
+              "Bengali",
+              "Village"
+            ],
+            [
+              "Balram",
+              "50000",
+              "Data Scientist",
+              "Hindi",
+              "Small Town"
+            ],
+            [
+              "Bharat",
+              "60000",
+              "Carpenter",
+              "Hindi",
+              "Suburban"
+            ],
+            [
+              "Kishan",
+              "80000",
+              "Doctor",
+              "Bhojpuri",
+              "Metropolitan"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Min–max the income. Profession and mother tongue are nominal. Native place is ordinal: Village, Small Town, Suburban, Metropolitan. Equal weights. Who are most similar, and most dissimilar?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Attributes of Mixed Type: Gower distance* (p. 20); *Ordinal Variables* (p. 19)."
+        },
+        {
+          "label": "Scale",
+          "text": "Income range 80000 − 50000 = 30000. Place ranks 1 to 4, so divide rank gaps by 3."
+        },
+        {
+          "label": "Every pair",
+          "text": "| Pair | Income | Prof. | Tongue | Place | Sum | ÷ 4 |\n|---|---|---|---|---|---|---|\n| Ram, Balram | 0.67 | 1 | 1 | 0.33 | 3.00 | 0.75 |\n| Ram, Bharat | 0.33 | 1 | 1 | 0.67 | 3.00 | 0.75 |\n| Ram, Kishan | 0.33 | 0 | 1 | 1.00 | 2.33 | 0.58 |\n| Balram, Bharat | 0.33 | 1 | 0 | 0.33 | 1.67 | 0.42 |\n| Balram, Kishan | 1.00 | 1 | 1 | 0.67 | 3.67 | 0.92 |\n| Bharat, Kishan | 0.67 | 1 | 1 | 0.33 | 3.00 | 0.75 |"
+        },
+        {
+          "label": "Read it",
+          "text": "The slide compares the Sum column; the Gower average is the last column. Both give the same order."
+        }
+      ],
+      "answer": "Most similar: Balram and Bharat. Most dissimilar: Balram and Kishan."
+    },
+    {
+      "title": "Mixed data · Slides: weighted kNN, Problem Type – 2 (p. 32–34)",
+      "tags": [
+        "Slides",
+        "Weighted kNN",
+        "Gower"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Income",
+            "Profession",
+            "Region",
+            "Locality",
+            "Class"
+          ],
+          "rows": [
+            [
+              "C0",
+              "60000",
+              "Doctor",
+              "Hindi",
+              "Village",
+              "L1"
+            ],
+            [
+              "C1",
+              "70000",
+              "Doctor",
+              "Bengali",
+              "Village",
+              "L2"
+            ],
+            [
+              "C2",
+              "60000",
+              "Carpenter",
+              "Hindi",
+              "Suburban",
+              "L2"
+            ],
+            [
+              "C3",
+              "80000",
+              "Doctor",
+              "Bhojpuri",
+              "Metropolitan",
+              "L2"
+            ],
+            [
+              "C5",
+              "80000",
+              "Data Scientist",
+              "Hindi",
+              "Small Town",
+              "L1"
+            ],
+            [
+              "C4",
+              "50000",
+              "Data Scientist",
+              "Hindi",
+              "Small Town",
+              "?"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Find the class of C4 using all the points with K(d) = 1/d². Min–max the income. Profession and region are nominal. Locality is ordinal: Village, Small Town, Suburban, Metropolitan. Equal weights."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Problem Type – 2*, distance rule (p. 33); *K-Nearest Neighbor : Variation* (p. 30); *Ordinal Variables* (p. 19); *Nominal Attributes*, (p − m)/p (p. 11)."
+        },
+        {
+          "label": "Scale",
+          "text": "Income from 50000 to 80000 (the slide includes C4 in the range). Locality: 0, 0.33, 0.67, 1. C4 becomes income 0, locality 0.33."
+        },
+        {
+          "label": "Distance rule on the slide",
+          "text": "Euclidean distance on (income, locality) **plus** the fraction of nominal attributes that differ. For C2: √(0.33² + 0.33²) + 1/2 = 0.47 + 0.5 = **0.97**."
+        },
+        {
+          "label": "All five",
+          "text": "|  | Numeric | Nominal | d | 1/d² | Class |\n|---|---|---|---|---|---|\n| C0 | 0.47 | 0.5 | 0.97 | 1.06 | L1 |\n| C1 | 0.75 | 1 | 1.75 | 0.33 | L2 |\n| C2 | 0.47 | 0.5 | 0.97 | 1.06 | L2 |\n| C3 | 1.20 | 1 | 2.20 | 0.21 | L2 |\n| C5 | 1.00 | 0 | 1.00 | 1.00 | L1 |"
+        },
+        {
+          "label": "Vote",
+          "text": "L1 = C0 + C5 = **2.06**. L2 = C1 + C2 + C3 = **1.59** ⇒ **L1**. A plain vote would give L2, 3 to 2."
+        },
+        {
+          "label": "Check with the Gower average",
+          "text": "|  | Gower d | 1/d² | Class |\n|---|---|---|---|\n| C0 | 0.4167 | 5.76 | L1 |\n| C1 | 0.7500 | 1.78 | L2 |\n| C2 | 0.4167 | 5.76 | L2 |\n| C3 | 0.9167 | 1.19 | L2 |\n| C5 | 0.2500 | 16.00 | L1 |\n\nL1 = 21.76, L2 = 8.73 ⇒ again **L1**."
+        }
+      ],
+      "answer": "C4 is L1 (2.06 against 1.59)."
+    },
+    {
+      "title": "Mixed data · Sourabh P9: Gower, weighted vote, tier as nominal",
+      "tags": [
+        "Sourabh sir",
+        "Gower",
+        "Weighted kNN"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "CloudNine Telecom assigns customers to risk class R1 (low) or R2 (high). Age and monthly spend (₹ thousand) are numeric, employment is nominal, city tier is ordinal (Tier-1 < Tier-2 < Tier-3). All attributes are equally important."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Age",
+            "Spend",
+            "Employment",
+            "Tier",
+            "Risk"
+          ],
+          "rows": [
+            [
+              "C1",
+              "38",
+              "85",
+              "Self-employed",
+              "Tier-3",
+              "R2"
+            ],
+            [
+              "C2",
+              "26",
+              "30",
+              "Business",
+              "Tier-2",
+              "R1"
+            ],
+            [
+              "C3",
+              "53",
+              "50",
+              "Business",
+              "Tier-1",
+              "R2"
+            ],
+            [
+              "C4",
+              "45",
+              "70",
+              "Business",
+              "Tier-1",
+              "R1"
+            ],
+            [
+              "C5",
+              "33",
+              "65",
+              "Self-employed",
+              "Tier-2",
+              "R2"
+            ],
+            [
+              "Q",
+              "27",
+              "60",
+              "Business",
+              "Tier-1",
+              "?"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Gower distance from Q to every customer: numeric differences over the training range, 0/1 for nominal, rank difference over (levels − 1) for ordinal. (b) Using all five with K(d) = 1/d², give the class scores and prediction, and compare with a plain majority vote. (c) Recompute treating city tier as nominal. Does the class change, and by how much does the winning score change?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Attributes of Mixed Type: Gower distance* (p. 20); *Ordinal Variables* (p. 19); *K-Nearest Neighbor : Variation*, weight 1/d² (p. 30)."
+        },
+        {
+          "label": "Ranges",
+          "text": "Age: 53 − 26 = 27. Spend: 85 − 30 = 55. Tier ranks 1, 2, 3, so divide by 3 − 1 = 2."
+        },
+        {
+          "label": "(a) Gower distances",
+          "text": "|  | Age | Spend | Emp. | Tier | d | 1/d² |\n|---|---|---|---|---|---|---|\n| C1 | 0.4074 | 0.4545 | 1 | 1 | 0.7155 | 1.9534 |\n| C2 | 0.037 | 0.5455 | 0 | 0.5 | 0.2706 | 13.6543 |\n| C3 | 0.963 | 0.1818 | 0 | 0 | 0.2862 | 12.2089 |\n| C4 | 0.6667 | 0.1818 | 0 | 0 | 0.2121 | 22.2245 |\n| C5 | 0.2222 | 0.0909 | 1 | 0.5 | 0.4533 | 4.867 |\n\nd is the average of the four columns (equal weights)."
+        },
+        {
+          "label": "(b) Weighted vote",
+          "text": "R1: 13.6543 + 22.2245 = **35.8788**. R2: 1.9534 + 12.2089 + 4.867 = **19.0293**. Predict **R1**."
+        },
+        {
+          "label": "(b) Plain majority",
+          "text": "R1 has 2 votes, R2 has 3 ⇒ R2. They differ because the weights let the closest customers dominate."
+        },
+        {
+          "label": "(c) Tier as nominal",
+          "text": "|  | New tier | New d | New 1/d² |\n|---|---|---|---|\n| C1 | 1 | 0.7155 | 1.9534 |\n| C2 | 1 | 0.3956 | 6.3891 |\n| C3 | 0 | 0.2862 | 12.2089 |\n| C4 | 0 | 0.2121 | 22.2245 |\n| C5 | 1 | 0.5783 | 2.9903 |\n\nR1 = **28.6136**, R2 = **17.1526** ⇒ still **R1**. The R1 score changes by −7.2653."
+        },
+        {
+          "label": "Watch",
+          "text": "Divide by the training range, not the maximum or the query value. Follow the question on ordinal or nominal. Add the weights 1/d² per class, not the distances."
+        }
+      ],
+      "answer": "d = 0.7155, 0.2706, 0.2862, 0.2121, 0.4533; R1 35.8788, R2 19.0293 ⇒ R1 (majority: R2); nominal tier: 28.6136 vs 17.1526, still R1 (change −7.2653)."
+    },
+    {
+      "title": "Mixed data · Sourabh P10: Gower, weighted vote, 3-NN check",
+      "tags": [
+        "Sourabh sir",
+        "Gower",
+        "Weighted kNN"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "FreshBasket assigns customers to risk class R1 (low) or R2 (high). Age and monthly spend (₹ thousand) are numeric, employment is nominal, city tier is ordinal (Tier-1 < Tier-2 < Tier-3). All attributes are equally important."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Age",
+            "Spend",
+            "Employment",
+            "Tier",
+            "Risk"
+          ],
+          "rows": [
+            [
+              "C1",
+              "42",
+              "70",
+              "Business",
+              "Tier-1",
+              "R2"
+            ],
+            [
+              "C2",
+              "37",
+              "55",
+              "Business",
+              "Tier-1",
+              "R2"
+            ],
+            [
+              "C3",
+              "30",
+              "80",
+              "Salaried",
+              "Tier-2",
+              "R1"
+            ],
+            [
+              "C4",
+              "51",
+              "70",
+              "Self-employed",
+              "Tier-1",
+              "R2"
+            ],
+            [
+              "C5",
+              "32",
+              "45",
+              "Self-employed",
+              "Tier-2",
+              "R1"
+            ],
+            [
+              "Q",
+              "33",
+              "60",
+              "Self-employed",
+              "Tier-2",
+              "?"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) Gower distance from Q to every customer: numeric differences over the training range, 0/1 for nominal, rank difference over (levels − 1) for ordinal. (b) Using all five with K(d) = 1/d², give the class scores and prediction, and compare with a plain majority vote. (c) With the same distances, what does unweighted 3-NN predict? Does it agree with (b)?"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Attributes of Mixed Type: Gower distance* (p. 20); *Ordinal Variables* (p. 19); *K-Nearest Neighbor : Variation*, weight 1/d² (p. 30)."
+        },
+        {
+          "label": "Ranges",
+          "text": "Age: 51 − 30 = 21. Spend: 80 − 45 = 35. Tier ranks 1, 2, 3, so divide by 3 − 1 = 2."
+        },
+        {
+          "label": "(a) Gower distances",
+          "text": "|  | Age | Spend | Emp. | Tier | d | 1/d² |\n|---|---|---|---|---|---|---|\n| C1 | 0.4286 | 0.2857 | 1 | 0.5 | 0.5536 | 3.2633 |\n| C2 | 0.1905 | 0.1429 | 1 | 0.5 | 0.4583 | 4.7603 |\n| C3 | 0.1429 | 0.5714 | 1 | 0 | 0.4286 | 5.4444 |\n| C4 | 0.8571 | 0.2857 | 0 | 0.5 | 0.4107 | 5.9282 |\n| C5 | 0.0476 | 0.4286 | 0 | 0 | 0.119 | 70.56 |\n\nd is the average of the four columns (equal weights)."
+        },
+        {
+          "label": "(b) Weighted vote",
+          "text": "R1: 5.4444 + 70.56 = **76.0044**. R2: 3.2633 + 4.7603 + 5.9282 = **13.9518**. Predict **R1**."
+        },
+        {
+          "label": "(b) Plain majority",
+          "text": "R1 has 2 votes, R2 has 3 ⇒ R2. They differ because the weights let the closest customers dominate."
+        },
+        {
+          "label": "(c) 3-NN",
+          "text": "Nearest: C5 (R1), C4 (R2), C3 (R1) ⇒ **R1**, which agrees with (b)."
+        },
+        {
+          "label": "Watch",
+          "text": "Divide by the training range, not the maximum or the query value. Follow the question on ordinal or nominal. Add the weights 1/d² per class, not the distances."
+        }
+      ],
+      "answer": "d = 0.5536, 0.4583, 0.4286, 0.4107, 0.119; R1 76.0044, R2 13.9518 ⇒ R1 (majority: R2); 3-NN also gives R1."
+    },
+    {
+      "title": "LWR · Slides: Problem Type - 3, price of a product of size 7 (p. 42–44)",
+      "tags": [
+        "Slides",
+        "LWR"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Size",
+            "Price",
+            "Size",
+            "Price"
+          ],
+          "rows": [
+            [
+              "10",
+              "5",
+              "30",
+              "9"
+            ],
+            [
+              "5",
+              "5",
+              "20",
+              "8"
+            ],
+            [
+              "2",
+              "2",
+              "6",
+              "9"
+            ],
+            [
+              "3",
+              "3",
+              "2",
+              "3"
+            ],
+            [
+              "5",
+              "5",
+              "10",
+              "9"
+            ],
+            [
+              "15",
+              "5",
+              "13",
+              "8"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Predict the price for size 7 with 5-NN and kernel K = exp(−d²/(2b²)), b = 1. Start with ŷ = 3.5 + 0.8x and learning rate 0.2. Do one gradient descent update."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Problem Type - 3*, kernel (p. 42) and update rule (p. 44); *Locally weighted linear regression* (p. 40)."
+        },
+        {
+          "label": "5 nearest",
+          "text": "Sizes 6 (d = 1), 5 and 5 (d = 2), 10 and 10 (d = 3). The next is 3, at d = 4."
+        },
+        {
+          "label": "Table",
+          "text": "| x | y | d | K | ŷ | e = y − ŷ | K·e | K·e·x |\n|---|---|---|---|---|---|---|---|\n| 6 | 9 | 1 | 0.6065 | 8.3 | 0.7 | 0.4246 | 2.5474 |\n| 5 | 5 | 2 | 0.1353 | 7.5 | −2.5 | −0.3383 | −1.6917 |\n| 5 | 5 | 2 | 0.1353 | 7.5 | −2.5 | −0.3383 | −1.6917 |\n| 10 | 5 | 3 | 0.0111 | 11.5 | −6.5 | −0.0722 | −0.7221 |\n| 10 | 9 | 3 | 0.0111 | 11.5 | −2.5 | −0.0278 | −0.2777 |\n\nΣK·e = **−0.3521**, ΣK·e·x = **−1.8358**."
+        },
+        {
+          "label": "Update",
+          "text": "w₀ = 3.5 + 0.2 × (−0.3521) = **3.43**. w₁ = 0.8 + 0.2 × (−1.8358) = **0.43**."
+        },
+        {
+          "label": "Predict",
+          "text": "Before: 3.5 + 0.8 × 7 = **9.1**. After: 3.4296 + 0.4328 × 7 = **6.46**."
+        },
+        {
+          "label": "Meaning",
+          "text": "The size-6 product is closest and dominates. The start line was too steep near 7, so the step flattens it."
+        }
+      ],
+      "answer": "w₀ = 3.43, w₁ = 0.43; prediction 9.1 before, 6.46 after."
+    },
+    {
+      "title": "LWR · Sourabh P13: kNN regression, then one gradient step",
+      "tags": [
+        "Sourabh sir",
+        "kNN regression",
+        "LWR"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "GreenGrid Power predicts delivery time (min) from distance in km (x) with instance-based regression. The query is x_{q} = 7.5."
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "1",
+            "3",
+            "8",
+            "9",
+            "10",
+            "11"
+          ],
+          "rows": [
+            [
+              "y",
+              "5",
+              "7",
+              "15",
+              "13",
+              "15",
+              "17"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) 3-NN regression (simple mean). (b) Distance-weighted 3-NN with wᵢ = 1/dᵢ. (c) Fit ŷ = θ₀ + θ₁x using only the 3 neighbours, Gaussian kernel weights (τ = 2) and θⱼ ← θⱼ + α Σ Kᵢ(yᵢ − ŷᵢ)xᵢⱼ. From θ₀ = θ₁ = 1 with α = 0.02, do one update and give the prediction at x_{q} before and after."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *K-Nearest Neighbor : Algorithm*, mean (p. 26); *Variation*, Σwᵢf(xᵢ)/Σwᵢ (p. 30); *Locally weighted linear regression*, update rule (p. 40); *Problem Type - 3*, kernel exp(−d²/2b²) with b = τ (p. 43)."
+        },
+        {
+          "label": "(a) Distances",
+          "text": "d = |x − x_{q}|.\n\n| x | y | d | Rank |\n|---|---|---|---|\n| 1 | 5 | 6.5 | 6 |\n| 3 | 7 | 4.5 | 5 |\n| 8 | 15 | 0.5 | 1 |\n| 9 | 13 | 1.5 | 2 |\n| 10 | 15 | 2.5 | 3 |\n| 11 | 17 | 3.5 | 4 |\n\nŷ = (15 + 13 + 15)/3 = **14.3333**."
+        },
+        {
+          "label": "(b) Weighted",
+          "text": "Weights 1/d: 2, 0.6667, 0.4, sum 3.0667. ŷ = (2 × 15 + 0.6667 × 13 + 0.4 × 15)/3.0667 = **14.5652**."
+        },
+        {
+          "label": "(c) Kernel and errors",
+          "text": "K = exp(−d²/(2τ²)) = exp(−d²/8), and ŷ = 1 + x.\n\n| x | y | K | ŷ | e = y − ŷ | K·e | K·e·x |\n|---|---|---|---|---|---|---|\n| 8 | 15 | 0.9692 | 9 | 6 | 5.8154 | 46.5232 |\n| 9 | 13 | 0.7548 | 10 | 3 | 2.2645 | 20.3807 |\n| 10 | 15 | 0.4578 | 11 | 4 | 1.8313 | 18.3133 |\n\nΣK·e = 9.9113, ΣK·e·x = 85.2172."
+        },
+        {
+          "label": "(c) Update",
+          "text": "θ₀ = 1 + 0.02 × 9.9113 = **1.1982**. θ₁ = 1 + 0.02 × 85.2172 = **2.7043**."
+        },
+        {
+          "label": "(c) Predict",
+          "text": "Before: 1 + 7.5 = **8.5**. After: 1.1982 + 2.7043 × 7.5 = **21.4808**."
+        },
+        {
+          "label": "Watch",
+          "text": "Choose neighbours by distance in x, not by y. Divide by Σw in weighted kNN. The exponent has 2τ², not 2τ."
+        }
+      ],
+      "answer": "(a) 14.3333. (b) 14.5652. (c) θ = (1.1982, 2.7043), ŷ 8.5 → 21.4808."
+    },
+    {
+      "title": "LWR · Sourabh P14: kNN regression, then the exact weighted line",
+      "tags": [
+        "Sourabh sir",
+        "kNN regression",
+        "LWR"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "SwiftPay predicts score (out of 20) from hours studied (x) with instance-based regression. The query is x_{q} = 6.5."
+        },
+        {
+          "type": "table",
+          "head": [
+            "x",
+            "2",
+            "4",
+            "5",
+            "8",
+            "11",
+            "12"
+          ],
+          "rows": [
+            [
+              "y",
+              "6",
+              "9",
+              "8",
+              "15",
+              "14",
+              "18"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "(a) 3-NN regression (simple mean). (b) Distance-weighted 3-NN with wᵢ = 1/dᵢ. (c) Fit a locally weighted line ŷ = β₀ + β₁x at x_{q} using all six points, Gaussian weights with τ = 3 and the weighted least-squares solution. Give β₀, β₁ and the prediction."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *K-Nearest Neighbor : Algorithm*, mean (p. 26); *Variation*, Σwᵢf(xᵢ)/Σwᵢ (p. 30); *Locally weighted linear regression*, kernel-weighted error (p. 39); *Problem Type - 3*, kernel exp(−d²/2b²) with b = τ (p. 43)."
+        },
+        {
+          "label": "(a) Distances",
+          "text": "d = |x − x_{q}|.\n\n| x | y | d | Rank |\n|---|---|---|---|\n| 2 | 6 | 4.5 | 4 |\n| 4 | 9 | 2.5 | 3 |\n| 5 | 8 | 1.5 | 1 |\n| 8 | 15 | 1.5 | 2 |\n| 11 | 14 | 4.5 | 5 |\n| 12 | 18 | 5.5 | 6 |\n\nŷ = (8 + 15 + 9)/3 = **10.6667**."
+        },
+        {
+          "label": "(b) Weighted",
+          "text": "Weights 1/d: 0.6667, 0.6667, 0.4, sum 1.7333. ŷ = (0.6667 × 8 + 0.6667 × 15 + 0.4 × 9)/1.7333 = **10.9231**."
+        },
+        {
+          "label": "(c) Kernel weights",
+          "text": "K = exp(−d²/(2τ²)) = exp(−d²/18).\n\n| x | y | K | K·x | K·y |\n|---|---|---|---|---|\n| 2 | 6 | 0.3247 | 0.6493 | 1.9479 |\n| 4 | 9 | 0.7066 | 2.8266 | 6.3598 |\n| 5 | 8 | 0.8825 | 4.4125 | 7.06 |\n| 8 | 15 | 0.8825 | 7.06 | 13.2375 |\n| 11 | 14 | 0.3247 | 3.5712 | 4.5451 |\n| 12 | 18 | 0.1863 | 2.2352 | 3.3529 |"
+        },
+        {
+          "label": "(c) Weighted means",
+          "text": "ΣK = 3.3072. x̄_{w} = ΣKx/ΣK = 6.2756. ȳ_{w} = ΣKy/ΣK = 11.0374."
+        },
+        {
+          "label": "(c) Slope, intercept",
+          "text": "Setting the derivatives of the p. 39 error to zero gives the usual slope, with every term weighted by K: β₁ = ΣK(x − x̄_{w})(y − ȳ_{w}) / ΣK(x − x̄_{w})² = 31.6861/27.0044 = **1.1734**. β₀ = 11.0374 − 1.1734 × 6.2756 = **3.6738**."
+        },
+        {
+          "label": "(c) Predict",
+          "text": "ŷ(6.5) = 3.6738 + 1.1734 × 6.5 = **11.3007**."
+        },
+        {
+          "label": "Watch",
+          "text": "Choose neighbours by distance in x, not by y. Divide by Σw in weighted kNN. The exponent has 2τ², not 2τ."
+        }
+      ],
+      "answer": "(a) 10.6667. (b) 10.9231. (c) β = (3.6738, 1.1734), ŷ = 11.3007."
+    },
+    {
+      "title": "LWR · Slides: additional exercise 1, size 12 with 7-NN (p. 47)",
+      "tags": [
+        "Slides",
+        "LWR",
+        "kNN regression"
+      ],
+      "problem": [
+        {
+          "type": "table",
+          "head": [
+            "Size",
+            "Price",
+            "Size",
+            "Price"
+          ],
+          "rows": [
+            [
+              "10",
+              "5",
+              "30",
+              "9"
+            ],
+            [
+              "5",
+              "5",
+              "20",
+              "8"
+            ],
+            [
+              "2",
+              "2",
+              "6",
+              "9"
+            ],
+            [
+              "3",
+              "3",
+              "2",
+              "3"
+            ],
+            [
+              "5",
+              "5",
+              "10",
+              "9"
+            ],
+            [
+              "15",
+              "5",
+              "13",
+              "8"
+            ]
+          ],
+          "keep": true
+        },
+        {
+          "type": "p",
+          "text": "Predict the price for size 12 with 7-NN, Manhattan distance and kernel 1/d². Start with ŷ = 2 + 1.5x and learning rate 0.6. Update the weights once."
+        },
+        {
+          "type": "p",
+          "text": "The slide also lists a rating for each product, but gives no rating for the query. **Assumption here:** use size only, as the line ŷ = 2 + 1.5x does."
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *Special Cases of Minkowski*, h = 1 (p. 16); *K-Nearest Neighbor : Algorithm* (p. 26); *K-Nearest Neighbor : Variation* (p. 30); *Locally weighted linear regression* (p. 40)."
+        },
+        {
+          "label": "7 nearest",
+          "text": "With one feature, Manhattan distance is the gap in size: 13 (1), 10 and 10 (2), 15 (3), 6 (6), 5 and 5 (7)."
+        },
+        {
+          "label": "kNN answers",
+          "text": "Plain mean: 46/7 = **6.57**. Weighted by 1/d²: **7.45**."
+        },
+        {
+          "label": "Table",
+          "text": "| x | y | d | K | ŷ | e | K·e | K·e·x |\n|---|---|---|---|---|---|---|---|\n| 13 | 8 | 1 | 1.0000 | 21.5 | −13.5 | −13.5000 | −175.5000 |\n| 10 | 5 | 2 | 0.2500 | 17.0 | −12.0 | −3.0000 | −30.0000 |\n| 10 | 9 | 2 | 0.2500 | 17.0 | −8.0 | −2.0000 | −20.0000 |\n| 15 | 5 | 3 | 0.1111 | 24.5 | −19.5 | −2.1667 | −32.5000 |\n| 6 | 9 | 6 | 0.0278 | 11.0 | −2.0 | −0.0556 | −0.3333 |\n| 5 | 5 | 7 | 0.0204 | 9.5 | −4.5 | −0.0918 | −0.4592 |\n| 5 | 5 | 7 | 0.0204 | 9.5 | −4.5 | −0.0918 | −0.4592 |\n\nΣK·e = **−20.91**, ΣK·e·x = **−259.25**."
+        },
+        {
+          "label": "Update",
+          "text": "w₀ = 2 + 0.6 × (−20.91) = **−10.54**. w₁ = 1.5 + 0.6 × (−259.25) = **−154.05**."
+        },
+        {
+          "label": "What this shows",
+          "text": "The start line predicts 20 at size 12. After the step it predicts −1859, which is far worse: with unscaled sizes, a learning rate of 0.6 overshoots. That is why the next exercise on the slide asks you to scale the features and repeat."
+        }
+      ],
+      "answer": "7-NN mean 6.57; after one step w₀ = −10.54, w₁ = −154.05 (size only)."
+    },
+    {
+      "title": "Theory · May 2026 Q1(b): how kNN predicts, and the effect of k (4 of 80 marks)",
+      "tags": [
+        "Past paper",
+        "Theory"
+      ],
+      "problem": [
+        {
+          "type": "p",
+          "text": "(b) Explain how the output is computed for a new instance in kNN. Then explain how a low k (1, 2) and a high k (10, 20) affect sensitivity to noise and the bias–variance trade-off. [4]"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Slide formulas",
+          "text": "Use: *K-Nearest Neighbor : Algorithm* (p. 26); *Hyper parameter \"K\"* (p. 27–28). The bias and variance wording is not on these slides."
+        },
+        {
+          "label": "How it predicts",
+          "text": "Store all the training points. For a new point, find its distance to every stored point, after scaling, and keep the k nearest. **Class:** the majority vote. **Number:** the mean of their values."
+        },
+        {
+          "label": "Noise",
+          "text": "**Low k:** one mislabelled point can decide the answer, so it is very sensitive. **High k:** a noisy point is outvoted, so it is much less sensitive."
+        },
+        {
+          "label": "Bias and variance",
+          "text": "|  | Low k | High k |\n|---|---|---|\n| Bias | Low | High |\n| Variance | High | Low |\n| Boundary | Jagged | Smooth |\n| Risk | Overfitting | Underfitting |"
+        },
+        {
+          "label": "Close with",
+          "text": "At k = N every query gets the overall majority class. Choose k in between by cross-validation."
+        }
+      ],
+      "answer": "Vote or mean of the k nearest. Low k: noisy, low bias, high variance. High k: smooth, high bias, low variance."
+    }
+  ],
+  "labs": [],
+  "flashcards": [
+    {
+      "tag": "Prereq",
+      "front": "Nominal vs ordinal attribute?",
+      "back": "Nominal: names with no order (colour, department). Ordinal: categories with an order (poor < average < good)."
+    },
+    {
+      "tag": "Prereq",
+      "front": "Min–max scaling?",
+      "back": "x′ = (x − min)/(max − min). The smallest value becomes 0 and the largest 1."
+    },
+    {
+      "tag": "Prereq",
+      "front": "What does a weighted average divide by?",
+      "back": "The sum of the weights, not the number of items."
+    },
+    {
+      "tag": "Prereq",
+      "front": "How does e^{−x} behave?",
+      "back": "It is 1 at x = 0 and falls towards 0 as x grows. It never becomes negative."
+    },
+    {
+      "tag": "Prereq",
+      "front": "One gradient step for a line, using e = y − ŷ?",
+      "back": "w₀ ← w₀ + αΣe and w₁ ← w₁ + αΣe·x. The sign is plus because the error is actual minus predicted."
+    },
+    {
+      "tag": "Definition",
+      "front": "Instance-based (lazy) learning?",
+      "back": "Store the training data and do the work only when a query arrives. No model is built beforehand (p. 5, 8)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Lazy vs eager learner?",
+      "back": "Lazy (kNN): quick training, slow prediction. Eager (regression, trees, SVM): slow training, quick prediction (p. 5)."
+    },
+    {
+      "tag": "Exam",
+      "front": "What has instance-based learning been worth in the ML end-sems?",
+      "back": "22 of 200 marks over five papers (11%): #5 of all ML chapters, asked in four of the five."
+    },
+    {
+      "tag": "Exam",
+      "front": "The three question types in this chapter?",
+      "back": "Distance table and vote; mixed attributes with weighted votes; kNN regression followed by one LWR step."
+    },
+    {
+      "tag": "Handout",
+      "front": "What does the handout list for CS 7?",
+      "back": "k-nearest neighbour learning, locally weighted regression, radial basis functions. Reading: Mitchell, Ch. 8."
+    },
+    {
+      "tag": "Formula",
+      "front": "LWR update rule on the slides?",
+      "back": "Δwⱼ = η Σ K(d)(f(x) − f̂(x))aⱼ(x), with a₀ = 1. Slide p. 40."
+    },
+    {
+      "tag": "Formula",
+      "front": "Kernels printed on slide p. 30?",
+      "back": "1/d²; 1/(d₀ + d)²; exp(−(d/σ₀)²)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Manhattan, Euclidean and supremum distance?",
+      "back": "Add the gaps; root of the summed squared gaps; the largest gap (p. 16)."
+    },
+    {
+      "tag": "Trap",
+      "front": "Features have different units. What comes before the distance?",
+      "back": "Scale them (min–max or z-score), otherwise the feature with big numbers decides."
+    },
+    {
+      "tag": "Formula",
+      "front": "Distance between nominal attributes?",
+      "back": "(p − m)/p: the fraction of attributes that do not match (p. 11)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Asymmetric binary distance?",
+      "back": "(r + s)/(q + r + s). Leave out the 0–0 matches (p. 12)."
+    },
+    {
+      "tag": "Formula",
+      "front": "How do you turn an ordinal value into a number?",
+      "back": "(rank − 1)/(number of levels − 1), giving 0 to 1 (p. 19)."
+    },
+    {
+      "tag": "Method",
+      "front": "Gower distance in three steps?",
+      "back": "Per column: numeric gap ÷ range, nominal 0 or 1, ordinal rank gap ÷ (M − 1). Then take the weighted average of the columns (p. 20)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Data mixes numbers, names and ordered categories. Which distance?",
+      "back": "Gower distance. Naming it earned 0.5 mark in March 2026."
+    },
+    {
+      "tag": "Method",
+      "front": "kNN in four steps?",
+      "back": "Distances from the query to every point, sort, keep the k smallest, then vote (class) or average (number). Slide p. 26."
+    },
+    {
+      "tag": "Fact",
+      "front": "Why prefer an odd k with two classes?",
+      "back": "An even k can give a tied vote."
+    },
+    {
+      "tag": "Exam",
+      "front": "Small k vs large k?",
+      "back": "Small k: jagged boundary, sensitive to noise, low bias, high variance (overfits). Large k: smooth, high bias, low variance (underfits)."
+    },
+    {
+      "tag": "Method",
+      "front": "Three ways to choose k?",
+      "back": "Start near √N, plot validation error against k, or use cross-validation and keep the lowest error."
+    },
+    {
+      "tag": "Method",
+      "front": "Leave-one-out cross-validation (LOOCV)?",
+      "back": "Hide one point, predict it from the rest, repeat for every point. Error = number wrong ÷ N."
+    },
+    {
+      "tag": "Method",
+      "front": "Distance-weighted vote?",
+      "back": "Give each neighbour w = 1/d², add the weights per class, and pick the larger total (p. 30)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Why can the class with fewer samples win in weighted kNN?",
+      "back": "Weights follow closeness, not count. One very near point can outweigh several far ones."
+    },
+    {
+      "tag": "Trap",
+      "front": "What if a neighbour has d = 0?",
+      "back": "1/d² is undefined. The query equals that point, so give its value (p. 30)."
+    },
+    {
+      "tag": "Definition",
+      "front": "Locally weighted regression: what does each word mean?",
+      "back": "Local: uses data near the query. Weighted: each point counts by its distance. Regression: predicts a number (p. 36)."
+    },
+    {
+      "tag": "Exam",
+      "front": "kNN regression vs LWR?",
+      "back": "kNN takes a flat average near the query. LWR fits a line there, so it can follow a local slope."
+    },
+    {
+      "tag": "Fact",
+      "front": "What does the bandwidth b (or τ) do?",
+      "back": "Small b: only very near points count, wiggly fit. Large b: all points count about equally, close to ordinary regression."
+    },
+    {
+      "tag": "Method",
+      "front": "One LWR step: the table columns?",
+      "back": "x, y, d, K, ŷ, e = y − ŷ, K·e, K·e·x. Add the last two columns (p. 40, 44)."
+    },
+    {
+      "tag": "Trap",
+      "front": "Sign in the LWR update?",
+      "back": "Plus with (actual − predicted), minus with (predicted − actual). Same result (p. 40)."
+    },
+    {
+      "tag": "Formula",
+      "front": "Exact LWR line for one feature?",
+      "back": "w₁ = ΣK(x − x̄)(y − ȳ)/ΣK(x − x̄)² and w₀ = ȳ − w₁x̄, with x̄ = ΣKx/ΣK and ȳ = ΣKy/ΣK."
+    },
+    {
+      "tag": "Definition",
+      "front": "Radial basis function network?",
+      "back": "f̂(x) = w₀ + Σ wᵤKᵤ(d(xᵤ, x)): a weighted sum of bumps at fixed centres xᵤ (Mitchell p. 238)."
+    },
+    {
+      "tag": "Method",
+      "front": "Two training stages of an RBF network?",
+      "back": "First choose the centres and widths, for example by clustering. Then find the weights by linear least squares."
+    },
+    {
+      "tag": "Exam",
+      "front": "kNN, LWR, RBF: lazy or eager?",
+      "back": "kNN and LWR are lazy. RBF is eager: the model is built before any query."
+    },
+    {
+      "tag": "Definition",
+      "front": "Curse of dimensionality for kNN?",
+      "back": "With many features, irrelevant ones swamp the distance, so the \"nearest\" points are not really similar (p. 25)."
+    },
+    {
+      "tag": "Exam",
+      "front": "Two fixes for the curse (slide p. 25)?",
+      "back": "Weight the attributes differently, or remove the least relevant ones. Choose by cross-validation."
+    },
+    {
+      "tag": "Exam",
+      "front": "Two costs of kNN and their fixes?",
+      "back": "Slow queries: kd-trees. Storing everything: condensing, i.e. removing redundant points (p. 46)."
+    },
+    {
+      "tag": "Trap",
+      "front": "Three easy ways to lose marks in this chapter?",
+      "back": "Wrong distance (Manhattan vs Euclidean), not scaling when asked, and 2b instead of 2b² in the kernel."
+    }
+  ],
+  "quiz": [
+    {
+      "type": "numeric",
+      "q": "Income runs from 50,000 to 80,000. Min–max value of 70,000?",
+      "answer": 0.666667,
+      "tolerance": 0.005,
+      "explain": "(70 − 50)/(80 − 50) = 0.667.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "mcq",
+      "q": "City tier (Tier-1, Tier-2, Tier-3) is usually",
+      "options": [
+        "nominal",
+        "ordinal",
+        "numeric",
+        "binary"
+      ],
+      "answer": 1,
+      "explain": "The tiers have an order. If the question says \"treat as nominal\", follow the question.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "e^{−0.5}, to 4 decimals?",
+      "answer": 0.606531,
+      "tolerance": 0.0006,
+      "explain": "0.6065. It appears whenever d = 1 and b = 1.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "Weighted mean of 10 and 8 with weights 2 and 0.5?",
+      "answer": 9.6,
+      "tolerance": 0.005,
+      "explain": "(20 + 4)/2.5 = 9.6.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "numeric",
+      "q": "ŷ = 1 + 2x, one point (3, 9), α = 0.1. New w₁ after one step?",
+      "answer": 2.6,
+      "tolerance": 0.001,
+      "explain": "e = 9 − 7 = 2; w₁ = 2 + 0.1 × 2 × 3 = 2.6.",
+      "set": "Prerequisites"
+    },
+    {
+      "type": "mcq",
+      "q": "Which is a lazy learner?",
+      "options": [
+        "Decision tree",
+        "Logistic regression",
+        "k-nearest neighbours",
+        "SVM"
+      ],
+      "answer": 2,
+      "explain": "kNN only stores the data until a query arrives.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "For kNN, most of the work happens",
+      "options": [
+        "during training",
+        "at query time",
+        "when choosing features",
+        "never"
+      ],
+      "answer": 1,
+      "explain": "It must compare the query with the stored points (p. 5, 46).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "What did both March 2026 papers have in common for this chapter?",
+      "options": [
+        "Plain majority vote only",
+        "Points weighted by distance",
+        "A proof",
+        "RBF networks"
+      ],
+      "answer": 1,
+      "explain": "The regular paper used 1/d², the makeup used a Gaussian kernel.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Which handout topic of CS 7 is not taught in Lecture 9?",
+      "options": [
+        "k-nearest neighbour",
+        "Locally weighted regression",
+        "Radial basis functions",
+        "None"
+      ],
+      "answer": 2,
+      "explain": "Use Mitchell §8.4, p. 238, for radial basis functions.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Which Gaussian kernel should you use in the exam?",
+      "options": [
+        "Always exp(−d²)",
+        "The one written in the question",
+        "Always 1/d²",
+        "Any of them"
+      ],
+      "answer": 1,
+      "explain": "Slide p. 30 has exp(−(d/σ₀)²) and p. 42 has exp(−d²/(2b²)). They differ by the factor 2, so copy the one in the question.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Manhattan distance between (1, 2) and (3, 5)?",
+      "answer": 5,
+      "tolerance": 0.001,
+      "explain": "2 + 3 = 5 (slide p. 17).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Supremum distance between (1, 2) and (4, 5)?",
+      "answer": 3,
+      "tolerance": 0.001,
+      "explain": "max(3, 3) = 3.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Euclidean distance between (3, 5) and (2, 0)?",
+      "answer": 5.09902,
+      "tolerance": 0.01,
+      "explain": "√(1 + 25) = 5.10 (slide p. 17).",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Two objects match on 3 of 5 nominal attributes. Distance?",
+      "answer": 0.4,
+      "tolerance": 0.001,
+      "explain": "(5 − 3)/5 = 0.4.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Levels: poor, average, good, excellent. Scaled value of \"good\"?",
+      "answer": 0.666667,
+      "tolerance": 0.005,
+      "explain": "(3 − 1)/(4 − 1) = 0.667.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Asymmetric binary: q = 2, r = 0, s = 1, t = 3. Distance?",
+      "answer": 0.333333,
+      "tolerance": 0.005,
+      "explain": "(0 + 1)/(2 + 0 + 1) = 0.33: Jack and Mary on slide p. 14.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Column distances are 0.2, 0.4, 1 and 0, equally weighted. Gower distance?",
+      "answer": 0.4,
+      "tolerance": 0.001,
+      "explain": "1.6/4 = 0.4.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Tier-1 vs Tier-3 as an ordinal attribute with 3 levels: column distance?",
+      "answer": 1,
+      "tolerance": 0.001,
+      "explain": "(3 − 1)/(3 − 1) = 1.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Tier-1 vs Tier-2 as a nominal attribute: column distance?",
+      "answer": 1,
+      "tolerance": 0.001,
+      "explain": "Different names cost 1. As ordinal it would be 0.5.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "The 4 nearest neighbours have prices 10, 12, 7.5 and 10.5. 4-NN prediction?",
+      "answer": 10,
+      "tolerance": 0.001,
+      "explain": "40/4 = 10 (Mar 2026 makeup Q3a).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Neighbours in order: +, +, +, −, −, −, −. Class with k = 5?",
+      "options": [
+        "+",
+        "−",
+        "Tie",
+        "Cannot say"
+      ],
+      "answer": 0,
+      "explain": "3 plus against 2 minus.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Same list with k = 7?",
+      "options": [
+        "+",
+        "−",
+        "Tie",
+        "Cannot say"
+      ],
+      "answer": 1,
+      "explain": "3 plus against 4 minus. A larger k changed the answer.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "k = N, all training points, unweighted. The prediction is",
+      "options": [
+        "always the overall majority class",
+        "the nearest class",
+        "random",
+        "always a tie"
+      ],
+      "answer": 0,
+      "explain": "Every query sees the same votes: the simplest possible model.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "Rule-of-thumb k for 49 training points?",
+      "answer": 7,
+      "tolerance": 0.001,
+      "explain": "√49 = 7 (p. 27).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Going from k = 1 to k = 25 usually",
+      "options": [
+        "raises variance",
+        "lowers variance and raises bias",
+        "lowers both",
+        "changes nothing"
+      ],
+      "answer": 1,
+      "explain": "More averaging gives a smoother, more biased model.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "A class has neighbours at d = 0.5 and d = 2, with w = 1/d². Its score?",
+      "answer": 4.25,
+      "tolerance": 0.001,
+      "explain": "4 + 0.25 = 4.25.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "Neighbours y = 10, 10, 8 at d = 0.5, 0.5, 1.5, with w = 1/d. Prediction?",
+      "answer": 9.714286,
+      "tolerance": 0.005,
+      "explain": "Weights 2, 2, 0.6667: 45.333/4.6667 = 9.714.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "With w = 1/d², a point twice as far away counts",
+      "options": [
+        "half as much",
+        "a quarter as much",
+        "the same",
+        "twice as much"
+      ],
+      "answer": 1,
+      "explain": "1/(2d)² = ¼ · 1/d².",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "In LWR the weights w are found",
+      "options": [
+        "once for all queries",
+        "again for every query",
+        "never",
+        "only for k = 1"
+      ],
+      "answer": 1,
+      "explain": "\"We need to solve a new regression problem for every query point\" (p. 40).",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "K = exp(−d²/(2b²)) at d = 2, b = 2?",
+      "answer": 0.606531,
+      "tolerance": 0.001,
+      "explain": "exp(−4/8) = 0.6065.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "As b becomes very large, LWR on all the data becomes",
+      "options": [
+        "1-NN",
+        "ordinary linear regression",
+        "K-means",
+        "a constant"
+      ],
+      "answer": 1,
+      "explain": "Every K tends to 1.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "ΣK·e = 2.5, w₀ = 1, α = 0.1. New w₀?",
+      "answer": 1.25,
+      "tolerance": 0.001,
+      "explain": "1 + 0.1 × 2.5.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "ΣK·e·x = −1.836, w₁ = 0.8, α = 0.2. New w₁?",
+      "answer": 0.4328,
+      "tolerance": 0.001,
+      "explain": "0.8 − 0.3672 = 0.4328 (slide p. 44: 0.43).",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "Two features x₁ and x₂. How many sums do you need?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explain": "ΣKe, ΣKe·x₁ and ΣKe·x₂, one per weight.",
+      "set": "Concepts"
+    },
+    {
+      "type": "numeric",
+      "q": "K = 1, 1, 0.5 at x = 1, 2, 4. Weighted mean x̄?",
+      "answer": 2,
+      "tolerance": 0.001,
+      "explain": "(1 + 2 + 2)/2.5 = 2.",
+      "set": "Numericals"
+    },
+    {
+      "type": "numeric",
+      "q": "RBF with w₀ = 1, centres 1 and 4 (σ = 1), weights 2 and 3. Output at x = 2?",
+      "answer": 2.619067,
+      "tolerance": 0.003,
+      "explain": "1 + 2e^{−0.5} + 3e^{−2} = 1 + 1.2131 + 0.4060 = 2.619.",
+      "set": "Numericals"
+    },
+    {
+      "type": "mcq",
+      "q": "An RBF network differs from LWR because",
+      "options": [
+        "it has no kernel",
+        "its centres and weights are fixed before the query",
+        "it only classifies",
+        "it needs k = 1"
+      ],
+      "answer": 1,
+      "explain": "It is an eager learner.",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "A kd-tree helps kNN by",
+      "options": [
+        "removing noise",
+        "finding neighbours faster",
+        "choosing k",
+        "scaling features"
+      ],
+      "answer": 1,
+      "explain": "It is a data structure for quick search (p. 46).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "kNN is least suitable for",
+      "options": [
+        "few features, lots of data",
+        "hundreds of mostly irrelevant features",
+        "a curved boundary",
+        "data that grows every day"
+      ],
+      "answer": 1,
+      "explain": "Irrelevant features spoil the distance (p. 25).",
+      "set": "Concepts"
+    },
+    {
+      "type": "mcq",
+      "q": "Ages 28–50 and spend 38k–90k, plus employment and city tier. First line of your answer?",
+      "options": [
+        "Euclidean distance on raw values",
+        "Mixed attributes, so Gower distance",
+        "Cosine similarity",
+        "K-means"
+      ],
+      "answer": 1,
+      "explain": "Naming the measure carries marks (Mar 2026 Q2).",
+      "set": "Concepts"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Minkowski distance",
+      "formula": "d(i, j) = (Σ |x_{if} − x_{jf}|^{h})^{1/h}",
+      "note": "Slide: Minkowski Distance (p. 15)"
+    },
+    {
+      "name": "Manhattan distance",
+      "formula": "d = Σ |x_{if} − x_{jf}|",
+      "note": "Slide: Special Cases of Minkowski, h = 1 (p. 16)"
+    },
+    {
+      "name": "Euclidean distance",
+      "formula": "d = √(Σ (x_{if} − x_{jf})²)",
+      "note": "Slide: Special Cases of Minkowski, h = 2 (p. 16)"
+    },
+    {
+      "name": "Supremum distance",
+      "formula": "d = max |x_{if} − x_{jf}|",
+      "note": "Slide: Special Cases of Minkowski, h → ∞ (p. 16)"
+    },
+    {
+      "name": "Nominal (simple matching)",
+      "formula": "d = (p − m)/p",
+      "note": "Slide: Nominal Attributes (p. 11)"
+    },
+    {
+      "name": "Binary, symmetric",
+      "formula": "d = (r + s)/(q + r + s + t)",
+      "note": "Slide: Binary Attributes (p. 12)"
+    },
+    {
+      "name": "Binary, asymmetric",
+      "formula": "d = (r + s)/(q + r + s)",
+      "note": "Slide: Binary Attributes (p. 12)"
+    },
+    {
+      "name": "Jaccard similarity",
+      "formula": "sim = q/(q + r + s)",
+      "note": "Slide: Binary Attributes (p. 13)"
+    },
+    {
+      "name": "Z-score",
+      "formula": "z = (x − μ)/σ",
+      "note": "Slide: Standardizing Numeric Data (p. 18)"
+    },
+    {
+      "name": "Ordinal value",
+      "formula": "z = (rank − 1)/(M − 1)",
+      "note": "Slide: Ordinal Variables (p. 19)"
+    },
+    {
+      "name": "Gower distance",
+      "formula": "d = Σ w_{c}δ_{c}d_{c} / Σ w_{c}δ_{c}",
+      "note": "Slide: Attributes of Mixed Type: Gower distance (p. 20)"
+    },
+    {
+      "name": "kNN class",
+      "formula": "f̂(x_{q}) = class with the most votes among the k nearest",
+      "note": "Slide: K-Nearest Neighbor : Algorithm (p. 26)"
+    },
+    {
+      "name": "kNN regression",
+      "formula": "f̂(x_{q}) = Σf(xᵢ)/k",
+      "note": "Slide: K-Nearest Neighbor : Algorithm (p. 26)"
+    },
+    {
+      "name": "Rule of thumb for k",
+      "formula": "k = √N",
+      "note": "Slide: Hyper parameter \"K\" (p. 27)"
+    },
+    {
+      "name": "Weighted vote",
+      "formula": "class with the largest Σwᵢ, where wᵢ = 1/d²",
+      "note": "Slide: K-Nearest Neighbor : Variation (p. 30)"
+    },
+    {
+      "name": "Weighted regression",
+      "formula": "f̂(x_{q}) = Σwᵢf(xᵢ)/Σwᵢ",
+      "note": "Slide: K-Nearest Neighbor : Variation (p. 30)"
+    },
+    {
+      "name": "LWR error (E₃)",
+      "formula": "E = ½ Σ_{k nearest} (f(x) − f̂(x))²·K(d(x_{q}, x))",
+      "note": "Slide: Locally weighted linear regression (p. 39)"
+    },
+    {
+      "name": "LWR update",
+      "formula": "Δwⱼ = η Σ K(d(x_{q}, x))(f(x) − f̂(x))aⱼ(x)",
+      "note": "Slide: Locally weighted linear regression (p. 40)"
+    },
+    {
+      "name": "Gaussian kernel",
+      "formula": "K = exp(−d²/(2b²))",
+      "note": "Slide: Problem Type - 3 (p. 42)"
+    }
+  ],
+  "families": [
+    {
+      "id": "knn",
+      "label": "kNN vote",
+      "icon": "◎",
+      "title": "kNN: distance table and vote",
+      "lead": "Points, a query and one or more values of k.",
+      "problems": [
+        "kNN ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Classify using k = 3\", \"does the class change if k…\", \"normalise and repeat\", \"leave-one-out error\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Scale the features if asked (training min and max).",
+            "Distance to every point (p. 16).",
+            "Rank, and keep the k smallest.",
+            "Vote (p. 26). Repeat only the vote for another k."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Past paper: [2021 makeup Q1](#/sem1/aiml-zg565/p-es-mkp-2021/worked/1)."
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "label": "Mixed data",
+      "icon": "⊞",
+      "title": "Mixed attributes: Gower distance and weighted votes",
+      "lead": "A table with numbers, names and ordered categories.",
+      "problems": [
+        "Mixed data ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Appropriate distance measure\", \"all attributes equally important\", \"treat tier as ordinal or nominal\", \"K(d) = 1/d²\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Write \"Gower distance\" and the range of each numeric column (p. 20).",
+            "One column per attribute: gap ÷ range, 0 or 1, rank gap ÷ (M − 1).",
+            "Average the columns.",
+            "w = 1/d², add per class, larger total wins (p. 30)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Past paper: [Mar 2026 regular Q2](#/sem1/aiml-zg565/p-es-reg-2026/worked/2)."
+        }
+      ]
+    },
+    {
+      "id": "lwr",
+      "label": "Regression, LWR",
+      "icon": "∿",
+      "title": "kNN regression and locally weighted regression",
+      "lead": "A number to predict, a kernel and a starting line.",
+      "problems": [
+        "LWR ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"k-NN mean\", \"kernel\", \"bandwidth\", \"one gradient descent step\", \"initial weights\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Find the k nearest by distance in x.",
+            "Mean, or Σwy/Σw if weighted (p. 26, 30).",
+            "Table: K, ŷ, e = y − ŷ, K·e, K·e·x (p. 44).",
+            "w ← w + α × column sum, for each weight (p. 40).",
+            "Predict at the query with the new line."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Past papers: [Mar 2026 makeup Q3](#/sem1/aiml-zg565/p-es-mkp-2026/worked/3), [Practice Paper 01 Q2](#/sem1/aiml-zg565/p-pp01/worked/2)."
+        }
+      ]
+    },
+    {
+      "id": "theory",
+      "label": "Theory",
+      "icon": "✎",
+      "title": "Theory: k, noise, bias and variance",
+      "lead": "Short written answers.",
+      "problems": [
+        "Theory ·"
+      ],
+      "blocks": [
+        {
+          "type": "h",
+          "text": "How to recognise it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Effect of k\", \"sensitivity to noise\", \"why does R1 win with fewer samples\", \"why do the two predictions differ\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Recipe"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Define the method in one line.",
+            "Give both ends: small k and large k.",
+            "Name bias and variance for each end.",
+            "Finish with how you would choose k."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Other theory parts: [Mar 2026 regular Q2](#/sem1/aiml-zg565/p-es-reg-2026/worked/2) (b), [Mar 2026 makeup Q3](#/sem1/aiml-zg565/p-es-mkp-2026/worked/3) (c)."
+        }
+      ]
+    }
+  ]
+}
