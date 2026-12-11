@@ -1050,8 +1050,8 @@
           "text": "The columns are of different kinds (numbers, names, an order), so first turn every difference into a value from 0 to 1, average them into one distance, then let close customers vote more strongly."
         },
         {
-          "label": "Slide formulas",
-          "text": "**Gower distance** · Lecture 9 slides, *Attributes of Mixed Type: Gower distance*, p. 20$$d(i,j)=\\frac{\\sum_{c=1}^{n}\\omega_c\\,\\delta_{ij}^{(c)}\\,d_{ij}^{(c)}}{\\sum_{c=1}^{n}\\omega_c\\,\\delta_{ij}^{(c)}}$$**One numeric column** · Lecture 9 slides, *Attributes of Mixed Type: Gower distance*, p. 20$$d_{ij}^{c}=\\frac{|\\text{row }i-\\text{row }j|}{\\max(\\text{column }c)-\\min(\\text{column }c)}$$**Ordinal column: rank to a 0–1 value** · Lecture 9 slides, *Ordinal Variables*, p. 19$$z_{if}=\\frac{r_{if}-1}{M_f-1}$$**Distance-weighted vote** · Lecture 9 slides, *K-Nearest Neighbor : Variation*, p. 30$$\\begin{gathered}\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}w_i\\,\\delta(v,f(x_i))\\\\ w_i=\\frac{1}{d(x_q,x_i)^2}\\end{gathered}$$A nominal column gives 0 if the two values are equal and 1 otherwise (same slide, p. 20). Nothing is missing here, so every δ = 1; all weights ω are equal, so the formula becomes the **plain average of the four column differences**."
+          "label": "Formulas (T1 Chapter 8)",
+          "text": "**Gower distance** · Lecture 9 slides, *Attributes of Mixed Type: Gower distance*, p. 20 · **T1:** 🔴 not in T1, use the slide$$d(i,j)=\\frac{\\sum_{c=1}^{n}\\omega_c\\,\\delta_{ij}^{(c)}\\,d_{ij}^{(c)}}{\\sum_{c=1}^{n}\\omega_c\\,\\delta_{ij}^{(c)}}$$**One numeric column** · Lecture 9 slides, *Attributes of Mixed Type: Gower distance*, p. 20 · **T1:** 🔴 not in T1, use the slide$$d_{ij}^{c}=\\frac{|\\text{row }i-\\text{row }j|}{\\max(\\text{column }c)-\\min(\\text{column }c)}$$**Ordinal column: rank to a 0–1 value** · Lecture 9 slides, *Ordinal Variables*, p. 19 · **T1:** 🔴 not in T1, use the slide$$z_{if}=\\frac{r_{if}-1}{M_f-1}$$**Distance-weighted vote** · **T1** §8.2.1, eqs 8.2–8.3, p 234$$\\begin{gathered}\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}w_i\\,\\delta(v,f(x_i))\\\\ w_i=\\frac{1}{d(x_q,x_i)^2}\\end{gathered}$$A nominal column gives 0 if the two values are equal and 1 otherwise (same slide, p. 20). Nothing is missing here, so every δ = 1; all weights ω are equal, so the formula becomes the **plain average of the four column differences**."
         },
         {
           "label": "Ranges and ranks",
@@ -1178,8 +1178,8 @@
           "text": "The columns are of different kinds (numbers, names, an order), so first turn every difference into a value from 0 to 1, average them into one distance, then let close customers vote more strongly."
         },
         {
-          "label": "Slide formulas",
-          "text": "**Gower distance** · Lecture 9 slides, *Attributes of Mixed Type: Gower distance*, p. 20$$d(i,j)=\\frac{\\sum_{c=1}^{n}\\omega_c\\,\\delta_{ij}^{(c)}\\,d_{ij}^{(c)}}{\\sum_{c=1}^{n}\\omega_c\\,\\delta_{ij}^{(c)}}$$**One numeric column** · Lecture 9 slides, *Attributes of Mixed Type: Gower distance*, p. 20$$d_{ij}^{c}=\\frac{|\\text{row }i-\\text{row }j|}{\\max(\\text{column }c)-\\min(\\text{column }c)}$$**Ordinal column: rank to a 0–1 value** · Lecture 9 slides, *Ordinal Variables*, p. 19$$z_{if}=\\frac{r_{if}-1}{M_f-1}$$**Distance-weighted vote** · Lecture 9 slides, *K-Nearest Neighbor : Variation*, p. 30$$\\begin{gathered}\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}w_i\\,\\delta(v,f(x_i))\\\\ w_i=\\frac{1}{d(x_q,x_i)^2}\\end{gathered}$$A nominal column gives 0 if the two values are equal and 1 otherwise (same slide, p. 20). Nothing is missing here, so every δ = 1; all weights ω are equal, so the formula becomes the **plain average of the four column differences**."
+          "label": "Formulas (T1 Chapter 8)",
+          "text": "**Gower distance** · Lecture 9 slides, *Attributes of Mixed Type: Gower distance*, p. 20 · **T1:** 🔴 not in T1, use the slide$$d(i,j)=\\frac{\\sum_{c=1}^{n}\\omega_c\\,\\delta_{ij}^{(c)}\\,d_{ij}^{(c)}}{\\sum_{c=1}^{n}\\omega_c\\,\\delta_{ij}^{(c)}}$$**One numeric column** · Lecture 9 slides, *Attributes of Mixed Type: Gower distance*, p. 20 · **T1:** 🔴 not in T1, use the slide$$d_{ij}^{c}=\\frac{|\\text{row }i-\\text{row }j|}{\\max(\\text{column }c)-\\min(\\text{column }c)}$$**Ordinal column: rank to a 0–1 value** · Lecture 9 slides, *Ordinal Variables*, p. 19 · **T1:** 🔴 not in T1, use the slide$$z_{if}=\\frac{r_{if}-1}{M_f-1}$$**Distance-weighted vote** · **T1** §8.2.1, eqs 8.2–8.3, p 234$$\\begin{gathered}\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}w_i\\,\\delta(v,f(x_i))\\\\ w_i=\\frac{1}{d(x_q,x_i)^2}\\end{gathered}$$A nominal column gives 0 if the two values are equal and 1 otherwise (same slide, p. 20). Nothing is missing here, so every δ = 1; all weights ω are equal, so the formula becomes the **plain average of the four column differences**."
         },
         {
           "label": "Ranges and ranks",
@@ -1207,7 +1207,7 @@
         },
         {
           "label": "(c) Unweighted 3-NN",
-          "text": "Sort by d and take the three smallest: C5 (0.119, R1), C4 (0.4107, R2), C3 (0.4286, R1).\nVotes: R1 = 2, R2 = 1 ⇒ **R1**. It agrees with (b). The majority rule is on Lecture 9 slides, *K-Nearest Neighbor : Algorithm*, p. 26."
+          "text": "Sort by d and take the three smallest: C5 (0.119, R1), C4 (0.4107, R2), C3 (0.4286, R1).\nVotes: R1 = 2, R2 = 1 ⇒ **R1**. It agrees with (b). The majority rule is on **T1** Table 8.1, p 232."
         },
         {
           "label": "Where marks are lost",
@@ -1300,8 +1300,8 @@
           "text": "Classify Q by its neighbours twice: with the raw numbers, and after both features are put on the same 0–1 scale. Income has a much larger range than Age, so raw distance mostly ignores Age."
         },
         {
-          "label": "Slide formulas",
-          "text": "**Euclidean distance** · Lecture 9 slides, *Special Cases of Minkowski*, p. 16$$d(i,j)=\\sqrt{|x_{i1}-x_{j1}|^2+|x_{i2}-x_{j2}|^2+\\dots}$$**Plain majority vote** · Lecture 9 slides, *K-Nearest Neighbor : Algorithm*, p. 26$$\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}\\delta(v,f(x_i))$$**Distance-weighted vote** · Lecture 9 slides, *K-Nearest Neighbor : Variation*, p. 30$$\\begin{gathered}\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}w_i\\,\\delta(v,f(x_i))\\\\ w_i=\\frac{1}{d(x_q,x_i)^2}\\end{gathered}$$**Min–max scaling** is used on *Example*, p. 23–24 (income 70000 becomes 0.67 with min 50000 and max 80000), but the formula itself is not printed there. It is x′ = (x − min)/(max − min); the same max − min is the bottom of the Gower formula on p. 20."
+          "label": "Formulas (T1 Chapter 8)",
+          "text": "**Euclidean distance** · **T1** §8.2, eq 8.1, p 232$$d(i,j)=\\sqrt{|x_{i1}-x_{j1}|^2+|x_{i2}-x_{j2}|^2+\\dots}$$**Plain majority vote** · **T1** Table 8.1, p 232$$\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}\\delta(v,f(x_i))$$**Distance-weighted vote** · **T1** §8.2.1, eqs 8.2–8.3, p 234$$\\begin{gathered}\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}w_i\\,\\delta(v,f(x_i))\\\\ w_i=\\frac{1}{d(x_q,x_i)^2}\\end{gathered}$$**Min–max scaling** is used on *Example*, p. 23–24 (income 70000 becomes 0.67 with min 50000 and max 80000), but the formula itself is not printed there. It is x′ = (x − min)/(max − min); the same max − min is the bottom of the Gower formula on p. 20."
         },
         {
           "label": "(a) One raw distance in full",
@@ -1422,8 +1422,8 @@
           "text": "Classify Q by its neighbours twice: with the raw numbers, and after both features are put on the same 0–1 scale. Monthly bill has a much larger range than Tenure, so raw distance mostly ignores Tenure."
         },
         {
-          "label": "Slide formulas",
-          "text": "**Euclidean distance** · Lecture 9 slides, *Special Cases of Minkowski*, p. 16$$d(i,j)=\\sqrt{|x_{i1}-x_{j1}|^2+|x_{i2}-x_{j2}|^2+\\dots}$$**Plain majority vote** · Lecture 9 slides, *K-Nearest Neighbor : Algorithm*, p. 26$$\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}\\delta(v,f(x_i))$$**Distance-weighted vote** · Lecture 9 slides, *K-Nearest Neighbor : Variation*, p. 30$$\\begin{gathered}\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}w_i\\,\\delta(v,f(x_i))\\\\ w_i=\\frac{1}{d(x_q,x_i)^2}\\end{gathered}$$**Min–max scaling** is used on *Example*, p. 23–24 (income 70000 becomes 0.67 with min 50000 and max 80000), but the formula itself is not printed there. It is x′ = (x − min)/(max − min); the same max − min is the bottom of the Gower formula on p. 20."
+          "label": "Formulas (T1 Chapter 8)",
+          "text": "**Euclidean distance** · **T1** §8.2, eq 8.1, p 232$$d(i,j)=\\sqrt{|x_{i1}-x_{j1}|^2+|x_{i2}-x_{j2}|^2+\\dots}$$**Plain majority vote** · **T1** Table 8.1, p 232$$\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}\\delta(v,f(x_i))$$**Distance-weighted vote** · **T1** §8.2.1, eqs 8.2–8.3, p 234$$\\begin{gathered}\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}w_i\\,\\delta(v,f(x_i))\\\\ w_i=\\frac{1}{d(x_q,x_i)^2}\\end{gathered}$$**Min–max scaling** is used on *Example*, p. 23–24 (income 70000 becomes 0.67 with min 50000 and max 80000), but the formula itself is not printed there. It is x′ = (x − min)/(max − min); the same max − min is the bottom of the Gower formula on p. 20."
         },
         {
           "label": "(a) One raw distance in full",
@@ -1508,8 +1508,8 @@
           "text": "Predict a number three ways: the plain mean of 3 neighbours, a distance-weighted mean, and one gradient step on a line fitted only near the query."
         },
         {
-          "label": "Slide formulas",
-          "text": "**kNN for a number (the mean)** · Lecture 9 slides, *K-Nearest Neighbor : Algorithm*, p. 26$$\\hat f(x_q)\\leftarrow\\frac{\\sum_{i=1}^{k}f(x_i)}{k}$$**Weighted kNN for a number** · Lecture 9 slides, *K-Nearest Neighbor : Variation*, p. 30$$\\hat f(x_q)\\leftarrow\\frac{\\sum_{i=1}^{k}w_i f(x_i)}{\\sum_{i=1}^{k}w_i}$$**Gaussian kernel** · Lecture 9 slides, *Problem Type - 3*, p. 43$$K(d(x_q,x_i))=\\exp\\left(-\\frac{d(x_q,x_i)^2}{2b^2}\\right)$$**Update rule for the local line** · Lecture 9 slides, *Problem Type - 3*, p. 44$$\\begin{aligned}W_{j}^{new}=&\\ W_{j}^{old}\\\\&+\\alpha\\sum_{i=1}^{K}K(d(x_q,x_i))\\left(f(x_i)-\\hat f(x_i)\\right)a_j(x_i)\\end{aligned}$$The slide’s b is the question’s τ, and the slide’s W_{0}, W_{1} are θ₀, θ₁. a_{0} = 1 and a_{1} = x."
+          "label": "Formulas (T1 Chapter 8)",
+          "text": "**kNN for a number (the mean)** · **T1** §8.2, p 233 (mean of the k nearest)$$\\hat f(x_q)\\leftarrow\\frac{\\sum_{i=1}^{k}f(x_i)}{k}$$**Weighted kNN for a number** · **T1** §8.2.1, eq 8.4, p 234$$\\hat f(x_q)\\leftarrow\\frac{\\sum_{i=1}^{k}w_i f(x_i)}{\\sum_{i=1}^{k}w_i}$$**Gaussian kernel** · **T1** kernel §8.2.3, p 236; Gaussian form §8.4, p 239$$K(d(x_q,x_i))=\\exp\\left(-\\frac{d(x_q,x_i)^2}{2b^2}\\right)$$**Update rule for the local line** · **T1** §8.3.1, eq 8.7, p 238$$\\begin{aligned}W_{j}^{new}=&\\ W_{j}^{old}\\\\&+\\alpha\\sum_{i=1}^{K}K(d(x_q,x_i))\\left(f(x_i)-\\hat f(x_i)\\right)a_j(x_i)\\end{aligned}$$The slide’s b is the question’s τ, and the slide’s W_{0}, W_{1} are θ₀, θ₁. a_{0} = 1 and a_{1} = x."
         },
         {
           "label": "(a) Distances",
@@ -1594,8 +1594,8 @@
           "text": "Predict a number three ways: the mean of 3 neighbours, a distance-weighted mean, and the exact best line when near points count more than far ones."
         },
         {
-          "label": "Slide formulas",
-          "text": "**kNN for a number (the mean)** · Lecture 9 slides, *K-Nearest Neighbor : Algorithm*, p. 26$$\\hat f(x_q)\\leftarrow\\frac{\\sum_{i=1}^{k}f(x_i)}{k}$$**Weighted kNN for a number** · Lecture 9 slides, *K-Nearest Neighbor : Variation*, p. 30$$\\hat f(x_q)\\leftarrow\\frac{\\sum_{i=1}^{k}w_i f(x_i)}{\\sum_{i=1}^{k}w_i}$$**Gaussian kernel** · Lecture 9 slides, *Problem Type - 3*, p. 43$$K(d(x_q,x_i))=\\exp\\left(-\\frac{d(x_q,x_i)^2}{2b^2}\\right)$$**Error to minimise (criterion 2, all points)** · Lecture 9 slides, *Locally weighted linear regression*, p. 39$$E_2(x_q)\\equiv\\frac12\\sum_{x\\in D}\\left(f(x)-\\hat f(x)\\right)^2K(d(x_q,x))$$The slide’s b is the question’s τ. The slides minimise E₂ by gradient descent; this question asks for the exact solution, which is derived from E₂ in the step “Formula for the line”."
+          "label": "Formulas (T1 Chapter 8)",
+          "text": "**kNN for a number (the mean)** · **T1** §8.2, p 233 (mean of the k nearest)$$\\hat f(x_q)\\leftarrow\\frac{\\sum_{i=1}^{k}f(x_i)}{k}$$**Weighted kNN for a number** · **T1** §8.2.1, eq 8.4, p 234$$\\hat f(x_q)\\leftarrow\\frac{\\sum_{i=1}^{k}w_i f(x_i)}{\\sum_{i=1}^{k}w_i}$$**Gaussian kernel** · **T1** kernel §8.2.3, p 236; Gaussian form §8.4, p 239$$K(d(x_q,x_i))=\\exp\\left(-\\frac{d(x_q,x_i)^2}{2b^2}\\right)$$**Error to minimise (criterion 2, all points)** · **T1** §8.3.1, criterion 2, p 237$$E_2(x_q)\\equiv\\frac12\\sum_{x\\in D}\\left(f(x)-\\hat f(x)\\right)^2K(d(x_q,x))$$The slide’s b is the question’s τ. The slides minimise E₂ by gradient descent; this question asks for the exact solution, which is derived from E₂ in the step “Formula for the line”."
         },
         {
           "label": "(a) Distances",
@@ -1702,8 +1702,8 @@
           "text": "Try k = 1 and k = 3, test each point with a model that has not seen it, and keep the k with fewer mistakes."
         },
         {
-          "label": "Slide formulas",
-          "text": "Leave-one-out (a picture, no formula): each record is the test set once, the other n − 1 train · Lecture 9 slides, *Cross-Validation techniques*, p. 55\n**Plain majority vote** · Lecture 9 slides, *K-Nearest Neighbor : Algorithm*, p. 26$$\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}\\delta(v,f(x_i))$$Error = wrong predictions / 8, because each of the 8 points is tested exactly once. The distance is ∣difference in logins∣."
+          "label": "Formulas (T1 Chapter 8)",
+          "text": "Leave-one-out (a picture, no formula): each record is the test set once, the other n − 1 train · Lecture 9 slides, *Cross-Validation techniques*, p. 55 · **T1:** 🔴 not in T1, use the slide\n**Plain majority vote** · **T1** Table 8.1, p 232$$\\hat f(x_q)\\leftarrow\\underset{v\\in V}{\\arg\\max}\\sum_{i=1}^{k}\\delta(v,f(x_i))$$Error = wrong predictions / 8, because each of the 8 points is tested exactly once. The distance is ∣difference in logins∣."
         },
         {
           "label": "How one round works",
@@ -2206,7 +2206,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**The denominator with two classes** · Lecture 11 slides, *Generative models for classification*, p. 40$$p(x)=p(x|y{=}1)\\,p(y{=}1)+p(x|y{=}0)\\,p(y{=}0)$$In words: with more data, “the old posterior becomes a new prior” · Lecture 11 slides, *ML setting*, p. 21\n\nHere the hypothesis h is “has the disease” and the data is “flagged”."
+          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9 · **T1:** §6.2, p 156$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**The denominator with two classes** · Lecture 11 slides, *Generative models for classification*, p. 40 · **T1:** Table 6.1 (total probability), p 159$$p(x)=p(x|y{=}1)\\,p(y{=}1)+p(x|y{=}0)\\,p(y{=}0)$$In words: with more data, “the old posterior becomes a new prior” · Lecture 11 slides, *ML setting*, p. 21 · **T1:** §6.2, p 156–157\n\nHere the hypothesis h is “has the disease” and the data is “flagged”."
         },
         {
           "label": "Write down what is given",
@@ -2314,7 +2314,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**MAP hypothesis** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19$$h_{MAP}=\\underset{h\\in H}{\\arg\\max}\\;P(D|h)\\,P(h)$$**Bayes optimal** · Lecture 11 slides, *Bayes’ Optimal Classifier*, p. 22$$P(v_j|D)=\\sum_{h_i\\in H}P(v_j|h_i)\\,P(h_i|D)$$In words: draw one hypothesis at random using P(h | D), then classify with it · Lecture 11 slides, *Gibbs Classifier*, p. 25\n\nP(D) is the sum of P(D ∣ h)P(h) over all four hypotheses, so that the posteriors add to 1."
+          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9 · **T1:** §6.2, p 156$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**MAP hypothesis** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19 · **T1:** §6.2, eq 6.2, p 157$$h_{MAP}=\\underset{h\\in H}{\\arg\\max}\\;P(D|h)\\,P(h)$$**Bayes optimal** · Lecture 11 slides, *Bayes’ Optimal Classifier*, p. 22 · **T1:** §6.7, eq 6.18, p 175$$P(v_j|D)=\\sum_{h_i\\in H}P(v_j|h_i)\\,P(h_i|D)$$In words: draw one hypothesis at random using P(h | D), then classify with it · Lecture 11 slides, *Gibbs Classifier*, p. 25 · **T1:** §6.8, p 176\n\nP(D) is the sum of P(D ∣ h)P(h) over all four hypotheses, so that the posteriors add to 1."
         },
         {
           "label": "(a) Top: prior × likelihood",
@@ -2383,7 +2383,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$Log rules used: ln(ab) = ln a + ln b, ln(1/a) = −ln a, ln(a^{k}) = k ln a. “log” on the slide is ln here."
+          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10 · **T1:** h_ML §6.2, eq 6.3, p 157; log and differentiate as in §6.4, p 164–165$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$Log rules used: ln(ab) = ln a + ln b, ln(1/a) = −ln a, ln(a^{k}) = k ln a. “log” on the slide is ln here."
         },
         {
           "label": "(a) Log of one density",
@@ -2452,7 +2452,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$**The same three steps on a 4-value table** · Lecture 11 slides, *MLE – Discrete - PMF*, p. 30$$\\begin{aligned}LL(\\theta)&=5\\log\\theta+5\\log(1-\\theta)+\\text{const}\\\\ \\frac{d\\,LL}{d\\theta}&=\\frac5\\theta-\\frac5{1-\\theta}\\end{aligned}$$The slide problem (p. 28–30) is the same type: a table of probabilities with one unknown. Faces 1, 2 and 3 all contain the factor (1 − a)."
+          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10 · **T1:** h_ML §6.2, eq 6.3, p 157; log and differentiate as in §6.4, p 164–165$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$**The same three steps on a 4-value table** · Lecture 11 slides, *MLE – Discrete - PMF*, p. 30 · **T1:** 🔴 not in T1, so note it down$$\\begin{aligned}LL(\\theta)&=5\\log\\theta+5\\log(1-\\theta)+\\text{const}\\\\ \\frac{d\\,LL}{d\\theta}&=\\frac5\\theta-\\frac5{1-\\theta}\\end{aligned}$$The slide problem (p. 28–30) is the same type: a table of probabilities with one unknown. Faces 1, 2 and 3 all contain the factor (1 − a)."
         },
         {
           "label": "(a) Count the rolls",
@@ -2521,7 +2521,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Bernoulli MLE** · Lecture 11 slides, *MLE – Logistic Regression*, p. 16$$\\hat p=\\frac1n\\sum X_i=\\frac kn$$**MAP for a continuous θ: then differentiate and solve** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19$$f(\\theta|X)\\propto f(X|\\theta)\\,f(\\theta)$$**Not on the slides, so note it down:** the **Beta(a, b) prior**, p(θ) ∝ θ^{a−1}(1 − θ)^{b−1}, and the mean of a Beta(A, B) distribution, A/(A + B). The method (prior × likelihood, differentiate, solve) is the one on p. 19."
+          "text": "**Bernoulli MLE** · Lecture 11 slides, *MLE – Logistic Regression*, p. 16 · **T1:** §6.5, eqs 6.9–6.10, p 169$$\\hat p=\\frac1n\\sum X_i=\\frac kn$$**MAP for a continuous θ: then differentiate and solve** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19 · **T1:** 🔴 not in T1, so note it down (only the MAP rule, eq 6.2, p 157)$$f(\\theta|X)\\propto f(X|\\theta)\\,f(\\theta)$$**Not on the slides, so note it down:** the **Beta(a, b) prior**, p(θ) ∝ θ^{a−1}(1 − θ)^{b−1}, and the mean of a Beta(A, B) distribution, A/(A + B). The method (prior × likelihood, differentiate, solve) is the one on p. 19."
         },
         {
           "label": "(a) MLE",
@@ -2663,7 +2663,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Without smoothing** · Lecture 11 slides, *Smoothing*, p. 53$$P(A_i|C)=\\frac{N_{ic}}{N_c}$$**Laplace smoothing** · Lecture 11 slides, *Smoothing*, p. 53$$P(A_i|C)=\\frac{N_{ic}+1}{N_c+d}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{c} = rows in the class, N_{ic} = those rows that have the value, d = number of different values of that attribute."
+          "text": "**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9, eq 6.20, p 177$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Without smoothing** · Lecture 11 slides, *Smoothing*, p. 53 · **T1:** §6.9.1, nc/n, p 179$$P(A_i|C)=\\frac{N_{ic}}{N_c}$$**Laplace smoothing** · Lecture 11 slides, *Smoothing*, p. 53 · **T1:** m-estimate, eq 6.22, p 179: Laplace is m = number of values, p = 1/m$$P(A_i|C)=\\frac{N_{ic}+1}{N_c+d}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{c} = rows in the class, N_{ic} = those rows that have the value, d = number of different values of that attribute."
         },
         {
           "label": "Priors",
@@ -2792,7 +2792,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Mean and sample variance in a class** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61$$\\mu_{ik}=\\frac1{N_k}\\sum x_i,\\qquad \\sigma^2_{ik}=\\frac1{N_k-1}\\sum(x_i-\\mu_{ik})^2$$**Gaussian density** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61$$P(X_i{=}x|Y{=}y_k)=\\frac1{\\sqrt{2\\pi\\sigma_{ik}^2}}\\exp\\left(-\\frac{(x-\\mu_{ik})^2}{2\\sigma_{ik}^2}\\right)$$**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$The question asks for the **sample** variance, so divide by N_{k} − 1, as on the slide."
+          "text": "**Mean and sample variance in a class** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61 · **T1:** 🔴 not in T1, so note it down$$\\mu_{ik}=\\frac1{N_k}\\sum x_i,\\qquad \\sigma^2_{ik}=\\frac1{N_k-1}\\sum(x_i-\\mu_{ik})^2$$**Gaussian density** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61 · **T1:** Table 5.4, p 139$$P(X_i{=}x|Y{=}y_k)=\\frac1{\\sqrt{2\\pi\\sigma_{ik}^2}}\\exp\\left(-\\frac{(x-\\mu_{ik})^2}{2\\sigma_{ik}^2}\\right)$$**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9, eq 6.20, p 177$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$The question asks for the **sample** variance, so divide by N_{k} − 1, as on the slide."
         },
         {
           "label": "Split by class",
@@ -2898,7 +2898,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Multinomial: chance of a word** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84$$\\frac{N_{iy}+\\alpha}{N_y+\\alpha|V|}$$**Multinomial: score of a document** · Lecture 11 slides, *Example 2*, p. 77$$P(C_k|D)\\propto P(C_k)\\prod_{j=1}^{len(D)}P(u_j|C_k)$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{iy} = count of the word in the class, N_{y} = all words in the class (the Total column), ∣V∣ = 5 different words, α = 1."
+          "text": "**Multinomial: chance of a word** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84 · **T1:** Table 6.2, (nₖ + 1)/(n + ∣Vocabulary∣), p 183$$\\frac{N_{iy}+\\alpha}{N_y+\\alpha|V|}$$**Multinomial: score of a document** · Lecture 11 slides, *Example 2*, p. 77 · **T1:** §6.10, v_NB over word positions, p 182$$P(C_k|D)\\propto P(C_k)\\prod_{j=1}^{len(D)}P(u_j|C_k)$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{iy} = count of the word in the class, N_{y} = all words in the class (the Total column), ∣V∣ = 5 different words, α = 1."
         },
         {
           "label": "Priors",
@@ -2990,7 +2990,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Bernoulli: chance that a word is present** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84$$p=\\frac{N_{iy}+\\alpha}{N_y+2\\alpha}$$**Bernoulli: score uses every word in the vocabulary** · Lecture 11 slides, *Example 3*, p. 81$$\\begin{aligned}P(C_k|b)\\propto P(C_k)\\prod_{t=1}^{|V|}\\big[&b_tP(w_t|C_k)\\\\&+(1-b_t)(1-P(w_t|C_k))\\big]\\end{aligned}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{iy} = messages of the class that contain the word, N_{y} = messages in the class, α = 1. So the bottom is N_{y} + 2, for the two outcomes present and absent. b_{t} = 1 if word t is in the message, else 0."
+          "text": "**Bernoulli: chance that a word is present** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84 · **T1:** 🔴 not in T1, so note it down$$p=\\frac{N_{iy}+\\alpha}{N_y+2\\alpha}$$**Bernoulli: score uses every word in the vocabulary** · Lecture 11 slides, *Example 3*, p. 81 · **T1:** 🔴 not in T1, so note it down$$\\begin{aligned}P(C_k|b)\\propto P(C_k)\\prod_{t=1}^{|V|}\\big[&b_tP(w_t|C_k)\\\\&+(1-b_t)(1-P(w_t|C_k))\\big]\\end{aligned}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{iy} = messages of the class that contain the word, N_{y} = messages in the class, α = 1. So the bottom is N_{y} + 2, for the two outcomes present and absent. b_{t} = 1 if word t is in the message, else 0."
         },
         {
           "label": "Priors",
@@ -3051,7 +3051,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "In words: each model gives one vote and the majority wins (**hard voting**); or average the class probabilities and keep the highest (**soft voting**) · CS 12–13 slides, *Bagging*, p. 23\n**Weighted vote** · CS 12–13 slides, *Boosting*, p. 34$$f_{ensemble}(x)=\\sum c_i\\,f_i(x)$$**Not on the slides, so note it down:** the chance that a majority is right when each of n independent models is right with probability p. It is the binomial sum$$P=\\sum_{k>n/2}\\binom nk p^k(1-p)^{n-k}$$"
+          "text": "In words: each model gives one vote and the majority wins (**hard voting**); or average the class probabilities and keep the highest (**soft voting**) · CS 12–13 slides, *Bagging*, p. 23 · **T1:** 🔴 not in T1, so note it down\n**Weighted vote** · CS 12–13 slides, *Boosting*, p. 34 · **T1:** 🔴 not in T1, so note it down$$f_{ensemble}(x)=\\sum c_i\\,f_i(x)$$**Not on the slides, so note it down:** the chance that a majority is right when each of n independent models is right with probability p. It is the binomial sum$$P=\\sum_{k>n/2}\\binom nk p^k(1-p)^{n-k}$$"
         },
         {
           "label": "(a) Three voters",
@@ -3109,7 +3109,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "In words: samples are drawn independently, with replacement, and the new set has the same size as the old one · CS 12–13 slides, *Bootstrapping*, p. 16\nIn words: at each node only a random set of features is considered · CS 12–13 slides, *Random Forest*, p. 27\nIn words: each model gives one vote and the majority wins (**hard voting**); or average the class probabilities and keep the highest (**soft voting**) · CS 12–13 slides, *Bagging*, p. 23\n\nThe question itself gives √p for the number of features and the variance formula ρσ² + ((1 − ρ)/B)σ².\n\n**Not on the slides, so note it down:** the chance that a record is never drawn, (1 − 1/n)ⁿ. It follows from the p. 16 facts: n independent draws, each with replacement."
+          "text": "In words: samples are drawn independently, with replacement, and the new set has the same size as the old one · CS 12–13 slides, *Bootstrapping*, p. 16 · **T1:** 🔴 not in T1, so note it down\nIn words: at each node only a random set of features is considered · CS 12–13 slides, *Random Forest*, p. 27 · **T1:** 🔴 not in T1, so note it down\nIn words: each model gives one vote and the majority wins (**hard voting**); or average the class probabilities and keep the highest (**soft voting**) · CS 12–13 slides, *Bagging*, p. 23 · **T1:** 🔴 not in T1, so note it down\n\nThe question itself gives √p for the number of features and the variance formula ρσ² + ((1 − ρ)/B)σ².\n\n**Not on the slides, so note it down:** the chance that a record is never drawn, (1 − 1/n)ⁿ. It follows from the p. 16 facts: n independent draws, each with replacement."
         },
         {
           "label": "(a) Never drawn",
@@ -3174,7 +3174,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Weighted error of a stump** · CS 12–13 slides, *AdaBoost*, p. 51$$\\epsilon_1=\\sum_{i:\\,h_1(x_i)\\ne y_i}w_i^{(1)}$$**Weight of the learner (the slide’s β is the question’s α)** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42$$\\beta_t=\\frac12\\ln\\left(\\frac{1-\\epsilon_t}{\\epsilon_t}\\right)$$**New sample weights, then normalise** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42$$w_{t+1,i}=w_{t,i}\\exp(-\\beta_t\\,y_i\\,h_t(x_i))$$**Normalise** means divide by the total Z so that the weights add to 1 (*AdaBoost*, p. 52 works it out with numbers). In the update, y × h = +1 when right, so the weight is multiplied by e^{−α}; y × h = −1 when wrong, so it is multiplied by e^{+α}."
+          "text": "**Weighted error of a stump** · CS 12–13 slides, *AdaBoost*, p. 51 · **T1:** 🔴 not in T1, so note it down$$\\epsilon_1=\\sum_{i:\\,h_1(x_i)\\ne y_i}w_i^{(1)}$$**Weight of the learner (the slide’s β is the question’s α)** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42 · **T1:** 🔴 not in T1, so note it down$$\\beta_t=\\frac12\\ln\\left(\\frac{1-\\epsilon_t}{\\epsilon_t}\\right)$$**New sample weights, then normalise** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42 · **T1:** 🔴 not in T1, so note it down$$w_{t+1,i}=w_{t,i}\\exp(-\\beta_t\\,y_i\\,h_t(x_i))$$**Normalise** means divide by the total Z so that the weights add to 1 (*AdaBoost*, p. 52 works it out with numbers). In the update, y × h = +1 when right, so the weight is multiplied by e^{−α}; y × h = −1 when wrong, so it is multiplied by e^{+α}."
         },
         {
           "label": "Starting weights",
@@ -3243,7 +3243,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Weighted error of a stump** · CS 12–13 slides, *AdaBoost*, p. 51$$\\epsilon_1=\\sum_{i:\\,h_1(x_i)\\ne y_i}w_i^{(1)}$$**Weight of the learner (the slide’s β is the question’s α)** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42$$\\beta_t=\\frac12\\ln\\left(\\frac{1-\\epsilon_t}{\\epsilon_t}\\right)$$**New sample weights, then normalise** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42$$w_{t+1,i}=w_{t,i}\\exp(-\\beta_t\\,y_i\\,h_t(x_i))$$**Normalise** means divide by the total Z so that the weights add to 1 (*AdaBoost*, p. 52 works it out with numbers). In the update, y × h = +1 when right, so the weight is multiplied by e^{−α}; y × h = −1 when wrong, so it is multiplied by e^{+α}."
+          "text": "**Weighted error of a stump** · CS 12–13 slides, *AdaBoost*, p. 51 · **T1:** 🔴 not in T1, so note it down$$\\epsilon_1=\\sum_{i:\\,h_1(x_i)\\ne y_i}w_i^{(1)}$$**Weight of the learner (the slide’s β is the question’s α)** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42 · **T1:** 🔴 not in T1, so note it down$$\\beta_t=\\frac12\\ln\\left(\\frac{1-\\epsilon_t}{\\epsilon_t}\\right)$$**New sample weights, then normalise** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42 · **T1:** 🔴 not in T1, so note it down$$w_{t+1,i}=w_{t,i}\\exp(-\\beta_t\\,y_i\\,h_t(x_i))$$**Normalise** means divide by the total Z so that the weights add to 1 (*AdaBoost*, p. 52 works it out with numbers). In the update, y × h = +1 when right, so the weight is multiplied by e^{−α}; y × h = −1 when wrong, so it is multiplied by e^{+α}."
         },
         {
           "label": "Starting weights",
@@ -3308,7 +3308,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Weight of the learner (the slide’s β is the question’s α)** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42$$\\beta_t=\\frac12\\ln\\left(\\frac{1-\\epsilon_t}{\\epsilon_t}\\right)$$**Final classifier** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42$$H(x)=\\text{sign}\\left(\\sum_{t=1}^{T}\\beta_t\\,h_t(x)\\right)$$F(x) in the question is the sum inside sign( ). The worked vote on *AdaBoost*, p. 53 has the same layout."
+          "text": "**Weight of the learner (the slide’s β is the question’s α)** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42 · **T1:** 🔴 not in T1, so note it down$$\\beta_t=\\frac12\\ln\\left(\\frac{1-\\epsilon_t}{\\epsilon_t}\\right)$$**Final classifier** · CS 12–13 slides, *AdaBoost Algorithm*, p. 42 · **T1:** 🔴 not in T1, so note it down$$H(x)=\\text{sign}\\left(\\sum_{t=1}^{T}\\beta_t\\,h_t(x)\\right)$$F(x) in the question is the sum inside sign( ). The worked vote on *AdaBoost*, p. 53 has the same layout."
         },
         {
           "label": "(a) Voting weights",
@@ -3373,7 +3373,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Start from the mean of y (the slide’s own numbers)** · CS 12–13 slides, *XGBoost*, p. 60$$\\hat y^{(0)}=\\frac{10+20+30+40}{4}=25$$**Residuals** · CS 12–13 slides, *XGBoost*, p. 61$$r_i^{(1)}=y_i-\\hat y^{(0)},\\qquad r_i^{(2)}=y_i-\\hat y^{(1)}$$**Leaf output (here λ = 0, so it is the mean residual)** · CS 12–13 slides, *XGBoost*, p. 61$$\\gamma=\\frac{\\sum r_i}{N+\\lambda}$$**New prediction (the slide uses learning rate 0.3)** · CS 12–13 slides, *XGBoost*, p. 61$$\\hat y_i^{(1)}=\\hat y^{(0)}+0.3\\,\\gamma$$The steps in words are on *Gradient Boosting*, p. 39. The question’s names: F₀ is ŷ^{(0)}, h is the leaf output γ, and the learning rate is η = 0.2 instead of the slide’s 0.3."
+          "text": "**Start from the mean of y (the slide’s own numbers)** · CS 12–13 slides, *XGBoost*, p. 60 · **T1:** 🔴 not in T1, so note it down$$\\hat y^{(0)}=\\frac{10+20+30+40}{4}=25$$**Residuals** · CS 12–13 slides, *XGBoost*, p. 61 · **T1:** 🔴 not in T1, so note it down$$r_i^{(1)}=y_i-\\hat y^{(0)},\\qquad r_i^{(2)}=y_i-\\hat y^{(1)}$$**Leaf output (here λ = 0, so it is the mean residual)** · CS 12–13 slides, *XGBoost*, p. 61 · **T1:** 🔴 not in T1, so note it down$$\\gamma=\\frac{\\sum r_i}{N+\\lambda}$$**New prediction (the slide uses learning rate 0.3)** · CS 12–13 slides, *XGBoost*, p. 61 · **T1:** 🔴 not in T1, so note it down$$\\hat y_i^{(1)}=\\hat y^{(0)}+0.3\\,\\gamma$$The steps in words are on *Gradient Boosting*, p. 39. The question’s names: F₀ is ŷ^{(0)}, h is the leaf output γ, and the learning rate is η = 0.2 instead of the slide’s 0.3."
         },
         {
           "label": "(a) F₀ and residuals",
@@ -3484,7 +3484,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Start from the mean of y (the slide’s own numbers)** · CS 12–13 slides, *XGBoost*, p. 60$$\\hat y^{(0)}=\\frac{10+20+30+40}{4}=25$$**Residuals** · CS 12–13 slides, *XGBoost*, p. 61$$r_i^{(1)}=y_i-\\hat y^{(0)},\\qquad r_i^{(2)}=y_i-\\hat y^{(1)}$$**Leaf output (here λ = 0, so it is the mean residual)** · CS 12–13 slides, *XGBoost*, p. 61$$\\gamma=\\frac{\\sum r_i}{N+\\lambda}$$**New prediction (the slide uses learning rate 0.3)** · CS 12–13 slides, *XGBoost*, p. 61$$\\hat y_i^{(1)}=\\hat y^{(0)}+0.3\\,\\gamma$$The steps in words are on *Gradient Boosting*, p. 39. The question’s names: F₀ is ŷ^{(0)}, h is the leaf output γ, and the learning rate is η = 0.1 instead of the slide’s 0.3."
+          "text": "**Start from the mean of y (the slide’s own numbers)** · CS 12–13 slides, *XGBoost*, p. 60 · **T1:** 🔴 not in T1, so note it down$$\\hat y^{(0)}=\\frac{10+20+30+40}{4}=25$$**Residuals** · CS 12–13 slides, *XGBoost*, p. 61 · **T1:** 🔴 not in T1, so note it down$$r_i^{(1)}=y_i-\\hat y^{(0)},\\qquad r_i^{(2)}=y_i-\\hat y^{(1)}$$**Leaf output (here λ = 0, so it is the mean residual)** · CS 12–13 slides, *XGBoost*, p. 61 · **T1:** 🔴 not in T1, so note it down$$\\gamma=\\frac{\\sum r_i}{N+\\lambda}$$**New prediction (the slide uses learning rate 0.3)** · CS 12–13 slides, *XGBoost*, p. 61 · **T1:** 🔴 not in T1, so note it down$$\\hat y_i^{(1)}=\\hat y^{(0)}+0.3\\,\\gamma$$The steps in words are on *Gradient Boosting*, p. 39. The question’s names: F₀ is ŷ^{(0)}, h is the leaf output γ, and the learning rate is η = 0.1 instead of the slide’s 0.3."
         },
         {
           "label": "(a) F₀ and residuals",
@@ -3587,7 +3587,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**E-step: nearest centroid** · CS 14 slides, *K-Means Algorithm*, p. 8$$r_{nk}=\\begin{cases}1&\\text{if }k=\\arg\\min_j\\|x_n-\\mu_j\\|^2\\\\0&\\text{otherwise}\\end{cases}$$**M-step: mean of the cluster** · CS 14 slides, *K-Means Algorithm*, p. 9$$\\mu_k=\\frac{\\sum_nr_{nk}x_n}{\\sum_nr_{nk}}$$**SSE** · CS 14 slides, *Evaluating K-means Clusters*, p. 13$$SSE=\\sum_{i=1}^{K}\\sum_{x\\in C_i}dist^2(m_i,x)$$Comparing distances or squared distances gives the same nearest centre. The slide stops at “no change in cluster groups” (*Example*, p. 12)."
+          "text": "**E-step: nearest centroid** · CS 14 slides, *K-Means Algorithm*, p. 8 · **T1:** 🔴 not in T1, so note it down (only the soft version, §6.12.1, p 191–193)$$r_{nk}=\\begin{cases}1&\\text{if }k=\\arg\\min_j\\|x_n-\\mu_j\\|^2\\\\0&\\text{otherwise}\\end{cases}$$**M-step: mean of the cluster** · CS 14 slides, *K-Means Algorithm*, p. 9 · **T1:** 🟠 §6.12.1 Step 2, p 193 (mean weighted by E[zᵢⱼ])$$\\mu_k=\\frac{\\sum_nr_{nk}x_n}{\\sum_nr_{nk}}$$**SSE** · CS 14 slides, *Evaluating K-means Clusters*, p. 13 · **T1:** 🔴 not in T1, so note it down$$SSE=\\sum_{i=1}^{K}\\sum_{x\\in C_i}dist^2(m_i,x)$$Comparing distances or squared distances gives the same nearest centre. The slide stops at “no change in cluster groups” (*Example*, p. 12)."
         },
         {
           "label": "(a) Iteration 1: assign",
@@ -3649,7 +3649,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**E-step: nearest centroid** · CS 14 slides, *K-Means Algorithm*, p. 8$$r_{nk}=\\begin{cases}1&\\text{if }k=\\arg\\min_j\\|x_n-\\mu_j\\|^2\\\\0&\\text{otherwise}\\end{cases}$$**M-step: mean of the cluster** · CS 14 slides, *K-Means Algorithm*, p. 9$$\\mu_k=\\frac{\\sum_nr_{nk}x_n}{\\sum_nr_{nk}}$$**SSE** · CS 14 slides, *Evaluating K-means Clusters*, p. 13$$SSE=\\sum_{i=1}^{K}\\sum_{x\\in C_i}dist^2(m_i,x)$$A picture only: the clusters change as the centroids move from their start · CS 14 slides, *Importance of Choosing Initial Centroids*, p. 14\n\nOn a line with two centres there is a shortcut: points below the halfway value join the lower centre, points above it join the higher one."
+          "text": "**E-step: nearest centroid** · CS 14 slides, *K-Means Algorithm*, p. 8 · **T1:** 🔴 not in T1, so note it down (only the soft version, §6.12.1, p 191–193)$$r_{nk}=\\begin{cases}1&\\text{if }k=\\arg\\min_j\\|x_n-\\mu_j\\|^2\\\\0&\\text{otherwise}\\end{cases}$$**M-step: mean of the cluster** · CS 14 slides, *K-Means Algorithm*, p. 9 · **T1:** 🟠 §6.12.1 Step 2, p 193 (mean weighted by E[zᵢⱼ])$$\\mu_k=\\frac{\\sum_nr_{nk}x_n}{\\sum_nr_{nk}}$$**SSE** · CS 14 slides, *Evaluating K-means Clusters*, p. 13 · **T1:** 🔴 not in T1, so note it down$$SSE=\\sum_{i=1}^{K}\\sum_{x\\in C_i}dist^2(m_i,x)$$A picture only: the clusters change as the centroids move from their start · CS 14 slides, *Importance of Choosing Initial Centroids*, p. 14 · **T1:** 🔴 not in T1, so note it down\n\nOn a line with two centres there is a shortcut: points below the halfway value join the lower centre, points above it join the higher one."
         },
         {
           "label": "(a) Analyst A, start (2, 9)",
@@ -3748,7 +3748,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "In words: assign each point to the closest medoid; swap a medoid m with a non-medoid o and recompute the cost; undo the swap if the cost goes up · CS 14 slides, *From K-Means to K-Medoids*, p. 19\n**Manhattan distance** · Lecture 9 slides, *Special Cases of Minkowski*, p. 16$$d(i,j)=|x_{i1}-x_{j1}|+|x_{i2}-x_{j2}|+\\dots$$PAM is also described on *The K-Medoid Clustering Method*, CS 14 slides p. 62. The example on CS 14 p. 63–65 uses Euclidean distance; this question says **Manhattan**."
+          "text": "In words: assign each point to the closest medoid; swap a medoid m with a non-medoid o and recompute the cost; undo the swap if the cost goes up · CS 14 slides, *From K-Means to K-Medoids*, p. 19 · **T1:** 🔴 not in T1, so note it down\n**Manhattan distance** · Lecture 9 slides, *Special Cases of Minkowski*, p. 16 · **T1:** 🔴 not in T1, use the slide$$d(i,j)=|x_{i1}-x_{j1}|+|x_{i2}-x_{j2}|+\\dots$$PAM is also described on *The K-Medoid Clustering Method*, CS 14 slides p. 62. The example on CS 14 p. 63–65 uses Euclidean distance; this question says **Manhattan**."
         },
         {
           "label": "(a) Cost with medoids F and D",
@@ -3798,7 +3798,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Gaussian density in one dimension** · Lecture 11 slides, *The Gaussian Probability Distribution*, p. 60$$p(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$$**E-step: responsibility** · CS 14 slides, *EM algorithm for GMM*, p. 40$$\\gamma(z_k)=\\frac{\\pi_k\\,\\mathcal N(x|\\mu_k,\\Sigma_k)}{\\sum_{j=1}^{K}\\pi_j\\,\\mathcal N(x|\\mu_j,\\Sigma_j)}$$**Log-likelihood** · CS 14 slides, *EM algorithm for GMM*, p. 41$$\\ln p(X|\\pi,\\mu,\\Sigma)=\\sum_{n=1}^{N}\\ln\\left\\{\\sum_{k=1}^{K}\\pi_k\\,\\mathcal N(x_n|\\mu_k,\\Sigma_k)\\right\\}$$**M-step** · CS 14 slides, *EM algorithm for GMM*, p. 42$$\\begin{aligned}N_k&=\\sum_{n}\\gamma(z_{nk}),\\qquad \\pi_k^{new}=\\frac{N_k}{N}\\\\ \\mu_k^{new}&=\\frac1{N_k}\\sum_{n}\\gamma(z_{nk})\\,x_n\\\\ \\Sigma_k^{new}&=\\frac1{N_k}\\sum_{n}\\gamma(z_{nk})(x_n-\\mu_k^{new})(x_n-\\mu_k^{new})^T\\end{aligned}$$In one dimension Σ is just the variance σ². π is the mixing weight (how big each component is); the π inside √(2π) is the number 3.1416."
+          "text": "**Gaussian density in one dimension** · Lecture 11 slides, *The Gaussian Probability Distribution*, p. 60 · **T1:** Table 5.4, p 139$$p(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$$**E-step: responsibility** · CS 14 slides, *EM algorithm for GMM*, p. 40 · **T1:** 🟠 §6.12.1 Step 1, E[zᵢⱼ], p 193 (equal weights and variances only)$$\\gamma(z_k)=\\frac{\\pi_k\\,\\mathcal N(x|\\mu_k,\\Sigma_k)}{\\sum_{j=1}^{K}\\pi_j\\,\\mathcal N(x|\\mu_j,\\Sigma_j)}$$**Log-likelihood** · CS 14 slides, *EM algorithm for GMM*, p. 41 · **T1:** 🔴 not in T1, so note it down$$\\ln p(X|\\pi,\\mu,\\Sigma)=\\sum_{n=1}^{N}\\ln\\left\\{\\sum_{k=1}^{K}\\pi_k\\,\\mathcal N(x_n|\\mu_k,\\Sigma_k)\\right\\}$$**M-step** · CS 14 slides, *EM algorithm for GMM*, p. 42 · **T1:** 🟠 §6.12.1 Step 2, p 193 (mean weighted by E[zᵢⱼ])$$\\begin{aligned}N_k&=\\sum_{n}\\gamma(z_{nk}),\\qquad \\pi_k^{new}=\\frac{N_k}{N}\\\\ \\mu_k^{new}&=\\frac1{N_k}\\sum_{n}\\gamma(z_{nk})\\,x_n\\\\ \\Sigma_k^{new}&=\\frac1{N_k}\\sum_{n}\\gamma(z_{nk})(x_n-\\mu_k^{new})(x_n-\\mu_k^{new})^T\\end{aligned}$$In one dimension Σ is just the variance σ². π is the mixing weight (how big each component is); the π inside √(2π) is the number 3.1416."
         },
         {
           "label": "(a) The two weighted densities",
@@ -3868,7 +3868,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Gaussian density in one dimension** · Lecture 11 slides, *The Gaussian Probability Distribution*, p. 60$$p(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$$**E-step: responsibility** · CS 14 slides, *EM algorithm for GMM*, p. 40$$\\gamma(z_k)=\\frac{\\pi_k\\,\\mathcal N(x|\\mu_k,\\Sigma_k)}{\\sum_{j=1}^{K}\\pi_j\\,\\mathcal N(x|\\mu_j,\\Sigma_j)}$$**Log-likelihood** · CS 14 slides, *EM algorithm for GMM*, p. 41$$\\ln p(X|\\pi,\\mu,\\Sigma)=\\sum_{n=1}^{N}\\ln\\left\\{\\sum_{k=1}^{K}\\pi_k\\,\\mathcal N(x_n|\\mu_k,\\Sigma_k)\\right\\}$$**M-step** · CS 14 slides, *EM algorithm for GMM*, p. 42$$\\begin{aligned}N_k&=\\sum_{n}\\gamma(z_{nk}),\\qquad \\pi_k^{new}=\\frac{N_k}{N}\\\\ \\mu_k^{new}&=\\frac1{N_k}\\sum_{n}\\gamma(z_{nk})\\,x_n\\\\ \\Sigma_k^{new}&=\\frac1{N_k}\\sum_{n}\\gamma(z_{nk})(x_n-\\mu_k^{new})(x_n-\\mu_k^{new})^T\\end{aligned}$$In one dimension Σ is just the variance σ². π is the mixing weight (how big each component is); the π inside √(2π) is the number 3.1416."
+          "text": "**Gaussian density in one dimension** · Lecture 11 slides, *The Gaussian Probability Distribution*, p. 60 · **T1:** Table 5.4, p 139$$p(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$$**E-step: responsibility** · CS 14 slides, *EM algorithm for GMM*, p. 40 · **T1:** 🟠 §6.12.1 Step 1, E[zᵢⱼ], p 193 (equal weights and variances only)$$\\gamma(z_k)=\\frac{\\pi_k\\,\\mathcal N(x|\\mu_k,\\Sigma_k)}{\\sum_{j=1}^{K}\\pi_j\\,\\mathcal N(x|\\mu_j,\\Sigma_j)}$$**Log-likelihood** · CS 14 slides, *EM algorithm for GMM*, p. 41 · **T1:** 🔴 not in T1, so note it down$$\\ln p(X|\\pi,\\mu,\\Sigma)=\\sum_{n=1}^{N}\\ln\\left\\{\\sum_{k=1}^{K}\\pi_k\\,\\mathcal N(x_n|\\mu_k,\\Sigma_k)\\right\\}$$**M-step** · CS 14 slides, *EM algorithm for GMM*, p. 42 · **T1:** 🟠 §6.12.1 Step 2, p 193 (mean weighted by E[zᵢⱼ])$$\\begin{aligned}N_k&=\\sum_{n}\\gamma(z_{nk}),\\qquad \\pi_k^{new}=\\frac{N_k}{N}\\\\ \\mu_k^{new}&=\\frac1{N_k}\\sum_{n}\\gamma(z_{nk})\\,x_n\\\\ \\Sigma_k^{new}&=\\frac1{N_k}\\sum_{n}\\gamma(z_{nk})(x_n-\\mu_k^{new})(x_n-\\mu_k^{new})^T\\end{aligned}$$In one dimension Σ is just the variance σ². π is the mixing weight (how big each component is); the π inside √(2π) is the number 3.1416."
         },
         {
           "label": "(a) The two weighted densities",
@@ -3986,7 +3986,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**SSE** · CS 14 slides, *Evaluating K-means Clusters*, p. 13$$SSE=\\sum_{i=1}^{K}\\sum_{x\\in C_i}dist^2(m_i,x)$$**Silhouette (a = average distance to its own cluster, b = smallest average distance to another cluster)** · CS 14 slides, *Internal Measures: Silhouette Coefficient*, p. 72$$s=1-\\frac ab\\quad\\text{if }a<b$$WSS (cohesion) is the slide’s SSE. The question gives the formula for BSS.\n\n**Not on the slides, so note it down:** TSS = Σ‖x − μ‖², the squared distance of every point to the overall mean, and the identity WSS + BSS = TSS."
+          "text": "**SSE** · CS 14 slides, *Evaluating K-means Clusters*, p. 13 · **T1:** 🔴 not in T1, so note it down$$SSE=\\sum_{i=1}^{K}\\sum_{x\\in C_i}dist^2(m_i,x)$$**Silhouette (a = average distance to its own cluster, b = smallest average distance to another cluster)** · CS 14 slides, *Internal Measures: Silhouette Coefficient*, p. 72 · **T1:** 🔴 not in T1, so note it down$$s=1-\\frac ab\\quad\\text{if }a<b$$WSS (cohesion) is the slide’s SSE. The question gives the formula for BSS.\n\n**Not on the slides, so note it down:** TSS = Σ‖x − μ‖², the squared distance of every point to the overall mean, and the identity WSS + BSS = TSS."
         },
         {
           "label": "(a) Centroids and overall mean",
@@ -4074,7 +4074,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Accuracy** · CS 5–6 slides, *Evaluation of Classification Model*, p. 36$$Accuracy=\\frac{TP+TN}{TP+FN+FP+TN}$$**Precision and recall** · CS 5–6 slides, *Evaluation of Classification Model*, p. 36$$Precision=\\frac{TP}{TP+FP},\\qquad Recall=\\frac{TP}{TP+FN}$$**F1-score** · CS 15 slides, *Methods and Metrics for Model Evaluation*, p. 6$$F1=\\frac{2\\times Precision\\times Recall}{Precision+Recall}$$Positive = has the disease. A false alarm is an FP: a healthy person who is flagged. Check the rows: TP + FN = 500 and FP + TN = 3600 for both models ✓"
+          "text": "**Accuracy** · CS 5–6 slides, *Evaluation of Classification Model*, p. 36$$Accuracy=\\frac{TP+TN}{TP+FN+FP+TN}$$**Precision and recall** · CS 5–6 slides, *Evaluation of Classification Model*, p. 36$$Precision=\\frac{TP}{TP+FP},\\qquad Recall=\\frac{TP}{TP+FN}$$**F1-score** · CS 15 slides, *Methods and Metrics for Model Evaluation*, p. 6 · **T1:** 🔴 not in T1, so note it down$$F1=\\frac{2\\times Precision\\times Recall}{Precision+Recall}$$Positive = has the disease. A false alarm is an FP: a healthy person who is flagged. Check the rows: TP + FN = 500 and FP + TN = 3600 for both models ✓"
         },
         {
           "label": "(a) Four measures for M1",
@@ -4220,7 +4220,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "In words only: estimate a confidence interval, then test whether the difference is significant · CS 15 slides, *Comparing ML Models*, p. 7\n\n**Not on the slides, so note it down:** $$SE=\\sqrt{\\frac{e(1-e)}{n}}$$For two independent test sets the variances add:$$\\sigma_d=\\sqrt{\\frac{e_A(1-e_A)}{n_A}+\\frac{e_B(1-e_B)}{n_B}}$$95% interval = value ± 1.96 × its standard error. e is the error rate and n the size of that test set."
+          "text": "In words only: estimate a confidence interval, then test whether the difference is significant · CS 15 slides, *Comparing ML Models*, p. 7 · **T1:** §5.5 eq 5.13, p 144; paired t-test §5.6 eq 5.17, p 147\n\n**Not on the slides, so note it down:** $$SE=\\sqrt{\\frac{e(1-e)}{n}}$$For two independent test sets the variances add:$$\\sigma_d=\\sqrt{\\frac{e_A(1-e_A)}{n_A}+\\frac{e_B(1-e_B)}{n_B}}$$95% interval = value ± 1.96 × its standard error. e is the error rate and n the size of that test set."
         },
         {
           "label": "(a) Standard error of A",
@@ -4310,7 +4310,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "In words only: estimate a confidence interval, then test whether the difference is significant · CS 15 slides, *Comparing ML Models*, p. 7\n\nThe question gives t = d̄/(s_{d}/√5).\n\n**Not on the slides, so note it down:** the sample standard deviation$$s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}$$with n = number of folds."
+          "text": "In words only: estimate a confidence interval, then test whether the difference is significant · CS 15 slides, *Comparing ML Models*, p. 7 · **T1:** §5.5 eq 5.13, p 144; paired t-test §5.6 eq 5.17, p 147\n\nThe question gives t = d̄/(s_{d}/√5).\n\n**Not on the slides, so note it down:** the sample standard deviation$$s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}$$with n = number of folds."
         },
         {
           "label": "(a) Mean accuracies",
@@ -4390,7 +4390,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**True positive rate (recall)** · CS 5–6 slides, *Evaluation of Classification Model*, p. 36$$TP\\ Rate=\\frac{TP}{TP+FN}$$In words only: fairness is “the absence of bias towards an individual or a group” · CS 15 slides, *Fairness*, p. 13\n\n**Not on the slides, so note it down:** **selection rate** = (TP + FP)/(all in the group); **demographic-parity difference** = the gap between the selection rates; **disparate impact** = smaller rate/larger rate, which passes the 80% rule if it is ≥ 0.8; **equal-opportunity difference** = the gap between the two TP rates."
+          "text": "**True positive rate (recall)** · CS 5–6 slides, *Evaluation of Classification Model*, p. 36$$TP\\ Rate=\\frac{TP}{TP+FN}$$In words only: fairness is “the absence of bias towards an individual or a group” · CS 15 slides, *Fairness*, p. 13 · **T1:** 🔴 not in T1, so note it down\n\n**Not on the slides, so note it down:** **selection rate** = (TP + FP)/(all in the group); **demographic-parity difference** = the gap between the selection rates; **disparate impact** = smaller rate/larger rate, which passes the 80% rule if it is ≥ 0.8; **equal-opportunity difference** = the gap between the two TP rates."
         },
         {
           "label": "Group sizes",

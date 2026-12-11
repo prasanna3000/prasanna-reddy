@@ -1848,7 +1848,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**The denominator with two classes** · Lecture 11 slides, *Generative models for classification*, p. 40$$p(x)=p(x|y{=}1)\\,p(y{=}1)+p(x|y{=}0)\\,p(y{=}0)$$"
+          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9 · **T1:** §6.2, p 156$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**The denominator with two classes** · Lecture 11 slides, *Generative models for classification*, p. 40 · **T1:** Table 6.1 (total probability), p 159$$p(x)=p(x|y{=}1)\\,p(y{=}1)+p(x|y{=}0)\\,p(y{=}0)$$"
         },
         {
           "label": "(a) Write down what is given",
@@ -1900,7 +1900,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**The denominator with two classes** · Lecture 11 slides, *Generative models for classification*, p. 40$$p(x)=p(x|y{=}1)\\,p(y{=}1)+p(x|y{=}0)\\,p(y{=}0)$$In words: with more data, “the old posterior becomes a new prior” · Lecture 11 slides, *ML setting*, p. 21\n\nHere the hypothesis h is “has the disease” and the data is “flagged”."
+          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9 · **T1:** §6.2, p 156$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**The denominator with two classes** · Lecture 11 slides, *Generative models for classification*, p. 40 · **T1:** Table 6.1 (total probability), p 159$$p(x)=p(x|y{=}1)\\,p(y{=}1)+p(x|y{=}0)\\,p(y{=}0)$$In words: with more data, “the old posterior becomes a new prior” · Lecture 11 slides, *ML setting*, p. 21 · **T1:** §6.2, p 156–157\n\nHere the hypothesis h is “has the disease” and the data is “flagged”."
         },
         {
           "label": "Write down what is given",
@@ -1973,7 +1973,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**MAP hypothesis** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19$$h_{MAP}=\\underset{h\\in H}{\\arg\\max}\\;P(D|h)\\,P(h)$$**Bayes optimal** · Lecture 11 slides, *Bayes’ Optimal Classifier*, p. 22$$P(v_j|D)=\\sum_{h_i\\in H}P(v_j|h_i)\\,P(h_i|D)$$The slides solve this problem on *Problem 2 – Solution (a), (b)*, p. 36, and *Problem 2 – Solution (c), (d)*, p. 37."
+          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9 · **T1:** §6.2, p 156$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**MAP hypothesis** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19 · **T1:** §6.2, eq 6.2, p 157$$h_{MAP}=\\underset{h\\in H}{\\arg\\max}\\;P(D|h)\\,P(h)$$**Bayes optimal** · Lecture 11 slides, *Bayes’ Optimal Classifier*, p. 22 · **T1:** §6.7, eq 6.18, p 175$$P(v_j|D)=\\sum_{h_i\\in H}P(v_j|h_i)\\,P(h_i|D)$$The slides solve this problem on *Problem 2 – Solution (a), (b)*, p. 36, and *Problem 2 – Solution (c), (d)*, p. 37."
         },
         {
           "label": "(a) Likelihood of H, H, T",
@@ -2075,7 +2075,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**MAP hypothesis** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19$$h_{MAP}=\\underset{h\\in H}{\\arg\\max}\\;P(D|h)\\,P(h)$$**Bayes optimal** · Lecture 11 slides, *Bayes’ Optimal Classifier*, p. 22$$P(v_j|D)=\\sum_{h_i\\in H}P(v_j|h_i)\\,P(h_i|D)$$In words: draw one hypothesis at random using P(h | D), then classify with it · Lecture 11 slides, *Gibbs Classifier*, p. 25\n\nP(D) is the sum of P(D ∣ h)P(h) over all four hypotheses, so that the posteriors add to 1."
+          "text": "**Bayes’ theorem** · Lecture 11 slides, *Intuition of Bayes Theorem*, p. 9 · **T1:** §6.2, p 156$$P(h\\mid D)=\\frac{P(D\\mid h)\\,P(h)}{P(D)}$$**MAP hypothesis** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19 · **T1:** §6.2, eq 6.2, p 157$$h_{MAP}=\\underset{h\\in H}{\\arg\\max}\\;P(D|h)\\,P(h)$$**Bayes optimal** · Lecture 11 slides, *Bayes’ Optimal Classifier*, p. 22 · **T1:** §6.7, eq 6.18, p 175$$P(v_j|D)=\\sum_{h_i\\in H}P(v_j|h_i)\\,P(h_i|D)$$In words: draw one hypothesis at random using P(h | D), then classify with it · Lecture 11 slides, *Gibbs Classifier*, p. 25 · **T1:** §6.8, p 176\n\nP(D) is the sum of P(D ∣ h)P(h) over all four hypotheses, so that the posteriors add to 1."
         },
         {
           "label": "(a) Top: prior × likelihood",
@@ -2139,7 +2139,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$**Bernoulli MLE** · Lecture 11 slides, *MLE – Logistic Regression*, p. 16$$\\hat p=\\frac1n\\sum X_i=\\frac kn$$One toss has probability p^{x}(1 − p)^{1−x}, with x = 1 for heads and 0 for tails (same slide, p. 16)."
+          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10 · **T1:** h_ML §6.2, eq 6.3, p 157; log and differentiate as in §6.4, p 164–165$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$**Bernoulli MLE** · Lecture 11 slides, *MLE – Logistic Regression*, p. 16 · **T1:** §6.5, eqs 6.9–6.10, p 169$$\\hat p=\\frac1n\\sum X_i=\\frac kn$$One toss has probability p^{x}(1 − p)^{1−x}, with x = 1 for heads and 0 for tails (same slide, p. 16)."
         },
         {
           "label": "(a) Count",
@@ -2210,7 +2210,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$**The same three steps on a 4-value table** · Lecture 11 slides, *MLE – Discrete - PMF*, p. 30$$\\begin{aligned}LL(\\theta)&=5\\log\\theta+5\\log(1-\\theta)+\\text{const}\\\\ \\frac{d\\,LL}{d\\theta}&=\\frac5\\theta-\\frac5{1-\\theta}\\end{aligned}$$This is the slide problem itself, p. 28–30."
+          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10 · **T1:** h_ML §6.2, eq 6.3, p 157; log and differentiate as in §6.4, p 164–165$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$**The same three steps on a 4-value table** · Lecture 11 slides, *MLE – Discrete - PMF*, p. 30 · **T1:** 🔴 not in T1, so note it down$$\\begin{aligned}LL(\\theta)&=5\\log\\theta+5\\log(1-\\theta)+\\text{const}\\\\ \\frac{d\\,LL}{d\\theta}&=\\frac5\\theta-\\frac5{1-\\theta}\\end{aligned}$$This is the slide problem itself, p. 28–30."
         },
         {
           "label": "Count the observations",
@@ -2270,7 +2270,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$**The same three steps on a 4-value table** · Lecture 11 slides, *MLE – Discrete - PMF*, p. 30$$\\begin{aligned}LL(\\theta)&=5\\log\\theta+5\\log(1-\\theta)+\\text{const}\\\\ \\frac{d\\,LL}{d\\theta}&=\\frac5\\theta-\\frac5{1-\\theta}\\end{aligned}$$The slide problem (p. 28–30) is the same type: a table of probabilities with one unknown. Faces 1, 2 and 3 all contain the factor (1 − a)."
+          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10 · **T1:** h_ML §6.2, eq 6.3, p 157; log and differentiate as in §6.4, p 164–165$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$**The same three steps on a 4-value table** · Lecture 11 slides, *MLE – Discrete - PMF*, p. 30 · **T1:** 🔴 not in T1, so note it down$$\\begin{aligned}LL(\\theta)&=5\\log\\theta+5\\log(1-\\theta)+\\text{const}\\\\ \\frac{d\\,LL}{d\\theta}&=\\frac5\\theta-\\frac5{1-\\theta}\\end{aligned}$$The slide problem (p. 28–30) is the same type: a table of probabilities with one unknown. Faces 1, 2 and 3 all contain the factor (1 − a)."
         },
         {
           "label": "(a) Count the rolls",
@@ -2338,7 +2338,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$Log rules used: ln(ab) = ln a + ln b, ln(1/a) = −ln a, ln(a^{k}) = k ln a. “log” on the slide is ln here."
+          "text": "**MLE recipe: write LL, differentiate, solve** · Lecture 11 slides, *Maximum Likelihood Estimation (MLE)*, p. 10 · **T1:** h_ML §6.2, eq 6.3, p 157; log and differentiate as in §6.4, p 164–165$$\\begin{aligned}L(\\theta)&=\\prod_i f(X_i|\\theta)\\\\ LL(\\theta)&=\\sum_i\\log f(X_i|\\theta)\\end{aligned}$$Log rules used: ln(ab) = ln a + ln b, ln(1/a) = −ln a, ln(a^{k}) = k ln a. “log” on the slide is ln here."
         },
         {
           "label": "(a) Log of one density",
@@ -2402,7 +2402,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**MAP for a continuous θ: then differentiate and solve** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19$$f(\\theta|X)\\propto f(X|\\theta)\\,f(\\theta)$$This is the slide example, *Example*, p. 20."
+          "text": "**MAP for a continuous θ: then differentiate and solve** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19 · **T1:** 🔴 not in T1, so note it down (only the MAP rule, eq 6.2, p 157)$$f(\\theta|X)\\propto f(X|\\theta)\\,f(\\theta)$$This is the slide example, *Example*, p. 20."
         },
         {
           "label": "Likelihood of Y = 3",
@@ -2458,7 +2458,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Bernoulli MLE** · Lecture 11 slides, *MLE – Logistic Regression*, p. 16$$\\hat p=\\frac1n\\sum X_i=\\frac kn$$**MAP for a continuous θ: then differentiate and solve** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19$$f(\\theta|X)\\propto f(X|\\theta)\\,f(\\theta)$$**Not on the slides, so note it down:** the **Beta(a, b) prior**, p(θ) ∝ θ^{a−1}(1 − θ)^{b−1}, and the mean of a Beta(A, B) distribution, A/(A + B). The method (prior × likelihood, differentiate, solve) is the one on p. 19."
+          "text": "**Bernoulli MLE** · Lecture 11 slides, *MLE – Logistic Regression*, p. 16 · **T1:** §6.5, eqs 6.9–6.10, p 169$$\\hat p=\\frac1n\\sum X_i=\\frac kn$$**MAP for a continuous θ: then differentiate and solve** · Lecture 11 slides, *Maximum A Posteriori (MAP) Analysis*, p. 19 · **T1:** 🔴 not in T1, so note it down (only the MAP rule, eq 6.2, p 157)$$f(\\theta|X)\\propto f(X|\\theta)\\,f(\\theta)$$**Not on the slides, so note it down:** the **Beta(a, b) prior**, p(θ) ∝ θ^{a−1}(1 − θ)^{b−1}, and the mean of a Beta(A, B) distribution, A/(A + B). The method (prior × likelihood, differentiate, solve) is the one on p. 19."
         },
         {
           "label": "(a) MLE",
@@ -2560,7 +2560,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Without smoothing** · Lecture 11 slides, *Smoothing*, p. 53$$P(A_i|C)=\\frac{N_{ic}}{N_c}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$Naive Bayes assumes the attributes are independent **given the class**. That is why the probabilities can be multiplied."
+          "text": "**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9, eq 6.20, p 177$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Without smoothing** · Lecture 11 slides, *Smoothing*, p. 53 · **T1:** §6.9.1, nc/n, p 179$$P(A_i|C)=\\frac{N_{ic}}{N_c}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$Naive Bayes assumes the attributes are independent **given the class**. That is why the probabilities can be multiplied."
         },
         {
           "label": "Priors",
@@ -2662,7 +2662,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Without smoothing** · Lecture 11 slides, *Smoothing*, p. 53$$P(A_i|C)=\\frac{N_{ic}}{N_c}$$**Laplace smoothing** · Lecture 11 slides, *Smoothing*, p. 53$$P(A_i|C)=\\frac{N_{ic}+1}{N_c+d}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{c} = rows in the class, N_{ic} = those rows that have the value, d = number of different values of that attribute. The slides solve it on p. 57–58."
+          "text": "**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9, eq 6.20, p 177$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Without smoothing** · Lecture 11 slides, *Smoothing*, p. 53 · **T1:** §6.9.1, nc/n, p 179$$P(A_i|C)=\\frac{N_{ic}}{N_c}$$**Laplace smoothing** · Lecture 11 slides, *Smoothing*, p. 53 · **T1:** m-estimate, eq 6.22, p 179: Laplace is m = number of values, p = 1/m$$P(A_i|C)=\\frac{N_{ic}+1}{N_c+d}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{c} = rows in the class, N_{ic} = those rows that have the value, d = number of different values of that attribute. The slides solve it on p. 57–58."
         },
         {
           "label": "Priors",
@@ -2802,7 +2802,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Without smoothing** · Lecture 11 slides, *Smoothing*, p. 53$$P(A_i|C)=\\frac{N_{ic}}{N_c}$$**Laplace smoothing** · Lecture 11 slides, *Smoothing*, p. 53$$P(A_i|C)=\\frac{N_{ic}+1}{N_c+d}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{c} = rows in the class, N_{ic} = those rows that have the value, d = number of different values of that attribute."
+          "text": "**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9, eq 6.20, p 177$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Without smoothing** · Lecture 11 slides, *Smoothing*, p. 53 · **T1:** §6.9.1, nc/n, p 179$$P(A_i|C)=\\frac{N_{ic}}{N_c}$$**Laplace smoothing** · Lecture 11 slides, *Smoothing*, p. 53 · **T1:** m-estimate, eq 6.22, p 179: Laplace is m = number of values, p = 1/m$$P(A_i|C)=\\frac{N_{ic}+1}{N_c+d}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{c} = rows in the class, N_{ic} = those rows that have the value, d = number of different values of that attribute."
         },
         {
           "label": "Priors",
@@ -2919,7 +2919,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Mean and sample variance in a class** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61$$\\mu_{ik}=\\frac1{N_k}\\sum x_i,\\qquad \\sigma^2_{ik}=\\frac1{N_k-1}\\sum(x_i-\\mu_{ik})^2$$**Gaussian density** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61$$P(X_i{=}x|Y{=}y_k)=\\frac1{\\sqrt{2\\pi\\sigma_{ik}^2}}\\exp\\left(-\\frac{(x-\\mu_{ik})^2}{2\\sigma_{ik}^2}\\right)$$**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$The question asks for the **sample** variance, so divide by N_{k} − 1. The slides solve it on p. 68."
+          "text": "**Mean and sample variance in a class** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61 · **T1:** 🔴 not in T1, so note it down$$\\mu_{ik}=\\frac1{N_k}\\sum x_i,\\qquad \\sigma^2_{ik}=\\frac1{N_k-1}\\sum(x_i-\\mu_{ik})^2$$**Gaussian density** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61 · **T1:** Table 5.4, p 139$$P(X_i{=}x|Y{=}y_k)=\\frac1{\\sqrt{2\\pi\\sigma_{ik}^2}}\\exp\\left(-\\frac{(x-\\mu_{ik})^2}{2\\sigma_{ik}^2}\\right)$$**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9, eq 6.20, p 177$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$The question asks for the **sample** variance, so divide by N_{k} − 1. The slides solve it on p. 68."
         },
         {
           "label": "(a) Split by class",
@@ -3034,7 +3034,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Mean and sample variance in a class** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61$$\\mu_{ik}=\\frac1{N_k}\\sum x_i,\\qquad \\sigma^2_{ik}=\\frac1{N_k-1}\\sum(x_i-\\mu_{ik})^2$$**Gaussian density** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61$$P(X_i{=}x|Y{=}y_k)=\\frac1{\\sqrt{2\\pi\\sigma_{ik}^2}}\\exp\\left(-\\frac{(x-\\mu_{ik})^2}{2\\sigma_{ik}^2}\\right)$$**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$The question asks for the **sample** variance, so divide by N_{k} − 1, as on the slide."
+          "text": "**Mean and sample variance in a class** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61 · **T1:** 🔴 not in T1, so note it down$$\\mu_{ik}=\\frac1{N_k}\\sum x_i,\\qquad \\sigma^2_{ik}=\\frac1{N_k-1}\\sum(x_i-\\mu_{ik})^2$$**Gaussian density** · Lecture 11 slides, *Continuous Features : learning and prediction*, p. 61 · **T1:** Table 5.4, p 139$$P(X_i{=}x|Y{=}y_k)=\\frac1{\\sqrt{2\\pi\\sigma_{ik}^2}}\\exp\\left(-\\frac{(x-\\mu_{ik})^2}{2\\sigma_{ik}^2}\\right)$$**Pick the larger score** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9, eq 6.20, p 177$$\\hat Y\\leftarrow\\underset{y_k}{\\arg\\max}\\;P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$The question asks for the **sample** variance, so divide by N_{k} − 1, as on the slide."
         },
         {
           "label": "Split by class",
@@ -3142,7 +3142,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Multinomial: chance of a word** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84$$\\frac{N_{iy}+\\alpha}{N_y+\\alpha|V|}$$**Multinomial: score of a document** · Lecture 11 slides, *Example 2*, p. 77$$P(C_k|D)\\propto P(C_k)\\prod_{j=1}^{len(D)}P(u_j|C_k)$$**Bernoulli: chance that a word is present** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84$$p=\\frac{N_{iy}+\\alpha}{N_y+2\\alpha}$$**Bernoulli: score uses every word in the vocabulary** · Lecture 11 slides, *Example 3*, p. 81$$\\begin{aligned}P(C_k|b)\\propto P(C_k)\\prod_{t=1}^{|V|}\\big[&b_tP(w_t|C_k)\\\\&+(1-b_t)(1-P(w_t|C_k))\\big]\\end{aligned}$$α = 1 and ∣V∣ = 4. Multinomial: N_{y} = **words** in the class. Bernoulli: N_{y} = **documents** in the class. The slides solve it on p. 83."
+          "text": "**Multinomial: chance of a word** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84 · **T1:** Table 6.2, (nₖ + 1)/(n + ∣Vocabulary∣), p 183$$\\frac{N_{iy}+\\alpha}{N_y+\\alpha|V|}$$**Multinomial: score of a document** · Lecture 11 slides, *Example 2*, p. 77 · **T1:** §6.10, v_NB over word positions, p 182$$P(C_k|D)\\propto P(C_k)\\prod_{j=1}^{len(D)}P(u_j|C_k)$$**Bernoulli: chance that a word is present** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84 · **T1:** 🔴 not in T1, so note it down$$p=\\frac{N_{iy}+\\alpha}{N_y+2\\alpha}$$**Bernoulli: score uses every word in the vocabulary** · Lecture 11 slides, *Example 3*, p. 81 · **T1:** 🔴 not in T1, so note it down$$\\begin{aligned}P(C_k|b)\\propto P(C_k)\\prod_{t=1}^{|V|}\\big[&b_tP(w_t|C_k)\\\\&+(1-b_t)(1-P(w_t|C_k))\\big]\\end{aligned}$$α = 1 and ∣V∣ = 4. Multinomial: N_{y} = **words** in the class. Bernoulli: N_{y} = **documents** in the class. The slides solve it on p. 83."
         },
         {
           "label": "Priors",
@@ -3246,7 +3246,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Multinomial: chance of a word** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84$$\\frac{N_{iy}+\\alpha}{N_y+\\alpha|V|}$$**Multinomial: score of a document** · Lecture 11 slides, *Example 2*, p. 77$$P(C_k|D)\\propto P(C_k)\\prod_{j=1}^{len(D)}P(u_j|C_k)$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{iy} = count of the word in the class, N_{y} = all words in the class (the Total column), ∣V∣ = 5 different words, α = 1."
+          "text": "**Multinomial: chance of a word** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84 · **T1:** Table 6.2, (nₖ + 1)/(n + ∣Vocabulary∣), p 183$$\\frac{N_{iy}+\\alpha}{N_y+\\alpha|V|}$$**Multinomial: score of a document** · Lecture 11 slides, *Example 2*, p. 77 · **T1:** §6.10, v_NB over word positions, p 182$$P(C_k|D)\\propto P(C_k)\\prod_{j=1}^{len(D)}P(u_j|C_k)$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{iy} = count of the word in the class, N_{y} = all words in the class (the Total column), ∣V∣ = 5 different words, α = 1."
         },
         {
           "label": "Priors",
@@ -3336,7 +3336,7 @@
         },
         {
           "label": "Slide formulas",
-          "text": "**Bernoulli: chance that a word is present** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84$$p=\\frac{N_{iy}+\\alpha}{N_y+2\\alpha}$$**Bernoulli: score uses every word in the vocabulary** · Lecture 11 slides, *Example 3*, p. 81$$\\begin{aligned}P(C_k|b)\\propto P(C_k)\\prod_{t=1}^{|V|}\\big[&b_tP(w_t|C_k)\\\\&+(1-b_t)(1-P(w_t|C_k))\\big]\\end{aligned}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{iy} = messages of the class that contain the word, N_{y} = messages in the class, α = 1. So the bottom is N_{y} + 2, for the two outcomes present and absent. b_{t} = 1 if word t is in the message, else 0."
+          "text": "**Bernoulli: chance that a word is present** · Lecture 11 slides, *Naïve Bayes classifier: Summary Model*, p. 84 · **T1:** 🔴 not in T1, so note it down$$p=\\frac{N_{iy}+\\alpha}{N_y+2\\alpha}$$**Bernoulli: score uses every word in the vocabulary** · Lecture 11 slides, *Example 3*, p. 81 · **T1:** 🔴 not in T1, so note it down$$\\begin{aligned}P(C_k|b)\\propto P(C_k)\\prod_{t=1}^{|V|}\\big[&b_tP(w_t|C_k)\\\\&+(1-b_t)(1-P(w_t|C_k))\\big]\\end{aligned}$$**Turn scores into a probability** · Lecture 11 slides, *Naïve Bayes classifier: Prediction*, p. 45 · **T1:** §6.9.1 example (normalising), p 179$$P(Y{=}y_k|X)=\\frac{P(Y{=}y_k)\\prod_iP(X_i|Y{=}y_k)}{\\sum_jP(Y{=}y_j)\\prod_iP(X_i|Y{=}y_j)}$$N_{iy} = messages of the class that contain the word, N_{y} = messages in the class, α = 1. So the bottom is N_{y} + 2, for the two outcomes present and absent. b_{t} = 1 if word t is in the message, else 0."
         },
         {
           "label": "Priors",

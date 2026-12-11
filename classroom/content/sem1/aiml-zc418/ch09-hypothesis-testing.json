@@ -4848,6 +4848,533 @@
       ],
       "answer": 1,
       "explain": "Power is the probability of detecting a real difference. It rises with a bigger sample and a larger real gap."
+    },
+    {
+      "type": "mcq",
+      "q": "A sample of 50 deliveries has mean 3.4 days. The population σ is known to be 1.2. Is the mean different from 3 days?",
+      "options": [
+        "Chi-square goodness of fit",
+        "One-sample t-test",
+        "z-test for one mean",
+        "Paired t-test"
+      ],
+      "answer": 2,
+      "explain": "One mean, σ known, n ≥ 30 → **z** (CS-9 slide 35 · Page 111).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "10 car owners give a mean of 17352 km with sample sd 2012. Test the claimed mean of 18580 km.",
+      "options": [
+        "z-test for one mean",
+        "Unpaired t-test (pooled)",
+        "Chi-square goodness of fit",
+        "One-sample t-test"
+      ],
+      "answer": 3,
+      "explain": "One mean, σ **unknown**, n = 10 < 30 → **t**, df = 9 (CS-9 slide 35).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "n = 20, the population σ is **known** to be 4. Test whether μ = 50.",
+      "options": [
+        "One-sample t-test",
+        "z-test for one mean",
+        "F-test for two variances",
+        "Chi-square goodness of fit"
+      ],
+      "answer": 1,
+      "explain": "σ is known → **z**, even though n is small (CS-9 slide 35).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "n = 100, σ is unknown, s = 12. Which test is acceptable?",
+      "options": [
+        "Chi-square test of independence",
+        "F-test for two variances",
+        "z-test for one mean",
+        "Paired t-test"
+      ],
+      "answer": 2,
+      "explain": "n is large, so t ≈ z and z is accepted (CS-9 slide 35).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "9 trainees take an aptitude test **before and after** training. Did the scores change?",
+      "options": [
+        "z-test for difference of two means",
+        "Paired t-test",
+        "Unpaired t-test (pooled)",
+        "One-way ANOVA"
+      ],
+      "answer": 1,
+      "explain": "The **same people** measured twice → paired t, df = n − 1 (CS-9 slide 43 · Page 113).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "12 patients on diet A and 13 **different** patients on diet B. Compare mean weight loss (σ unknown).",
+      "options": [
+        "z-test for difference of two means",
+        "Chi-square test of independence",
+        "Unpaired t-test (pooled)",
+        "Paired t-test"
+      ],
+      "answer": 2,
+      "explain": "Two **separate** small groups → unpaired t, df = n₁ + n₂ − 2 = 23.",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "Two plants, 80 and 90 sampled items. Compare the **mean** weights.",
+      "options": [
+        "Paired t-test",
+        "Chi-square goodness of fit",
+        "z-test for difference of two proportions",
+        "z-test for difference of two means"
+      ],
+      "answer": 3,
+      "explain": "Two means, both samples large → z for difference of means.",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "18 of 20 patients survived. Is the survival rate more than 85%?",
+      "options": [
+        "z-test for difference of two proportions",
+        "z-test for one proportion",
+        "Chi-square goodness of fit",
+        "One-sample t-test"
+      ],
+      "answer": 1,
+      "explain": "A **count out of n** against one claimed percentage → one-proportion z (CS-9 slide 31 · Page 110).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "Judge 1 had 90 false positives in 3000 cases, judge 2 had 48 in 2500. Does judge 1 have a higher rate?",
+      "options": [
+        "z-test for difference of two means",
+        "Unpaired t-test (pooled)",
+        "z-test for difference of two proportions",
+        "z-test for one proportion"
+      ],
+      "answer": 2,
+      "explain": "**Two percentages** compared → difference of proportions (CS-9 slide 32).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "A 2 × 3 table of counts: smoking habit against hypertension. Are they related?",
+      "options": [
+        "Chi-square goodness of fit",
+        "z-test for difference of two proportions",
+        "Two-way ANOVA",
+        "Chi-square test of independence"
+      ],
+      "answer": 3,
+      "explain": "Two **categorical** variables, counts in a table → independence, df = (r − 1)(c − 1) (CS-9 slide 59 · Page 117).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "10000 digits are counted. Do the digits 0 to 9 occur equally often?",
+      "options": [
+        "z-test for one proportion",
+        "Chi-square goodness of fit",
+        "Chi-square test of independence",
+        "One-way ANOVA"
+      ],
+      "answer": 1,
+      "explain": "**One** variable, observed against expected counts → goodness of fit, df = n − 1 (CS-9 slide 60).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "Is machine A more **variable** than machine B? You have a sample from each.",
+      "options": [
+        "One-way ANOVA",
+        "Unpaired t-test (pooled)",
+        "Chi-square test of independence",
+        "F-test for two variances"
+      ],
+      "answer": 3,
+      "explain": "Comparing **two variances** → F-test (CS-10 slides 21–23 · Page 126).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "Compare the mean output of **3 machines**.",
+      "options": [
+        "Chi-square goodness of fit",
+        "F-test for two variances",
+        "One-way ANOVA",
+        "Unpaired t-test (pooled)"
+      ],
+      "answer": 2,
+      "explain": "**3 or more means**, one factor → one-way ANOVA (CS-10 slide 24).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "Output is recorded for 4 machines, each run by 3 operators. Test machines and operators.",
+      "options": [
+        "One-way ANOVA",
+        "Paired t-test",
+        "Two-way ANOVA",
+        "Chi-square test of independence"
+      ],
+      "answer": 2,
+      "explain": "**Two factors** (columns and blocks) → two-way ANOVA (CS-10 slide 37 · Page 130).",
+      "set": "Drill 1 · Which test?"
+    },
+    {
+      "type": "mcq",
+      "q": "\"The mean sodium content is **no more than** 920 mg.\" You test this claim. Which tail?",
+      "options": [
+        "Left-tailed",
+        "Right-tailed",
+        "Two-tailed"
+      ],
+      "answer": 1,
+      "explain": "H₀: μ ≤ 920, H₁: μ **>** 920 → right tail (CS-9 slide 20 · Page 107).",
+      "set": "Drill 2 · Which tail, which α?"
+    },
+    {
+      "type": "mcq",
+      "q": "\"The mean life of a bulb is **not less than** 750 hours.\" Which tail?",
+      "options": [
+        "Right-tailed",
+        "Left-tailed",
+        "Two-tailed"
+      ],
+      "answer": 1,
+      "explain": "H₀: μ ≥ 750, H₁: μ **<** 750 → left tail (CS-9 slide 21 · Page 107).",
+      "set": "Drill 2 · Which tail, which α?"
+    },
+    {
+      "type": "mcq",
+      "q": "\"Is the mean delivery time **different** from 3 days?\" Which tail?",
+      "options": [
+        "Two-tailed",
+        "Right-tailed",
+        "Left-tailed"
+      ],
+      "answer": 0,
+      "explain": "\"Different\" → H₁: μ ≠ 3 → two tails (CS-9 slide 16 · Page 106).",
+      "set": "Drill 2 · Which tail, which α?"
+    },
+    {
+      "type": "mcq",
+      "q": "\"Has the new drug **reduced** blood pressure below 140?\" Which tail?",
+      "options": [
+        "Left-tailed",
+        "Two-tailed",
+        "Right-tailed"
+      ],
+      "answer": 0,
+      "explain": "\"Reduced, below\" → H₁: μ < 140 → left.",
+      "set": "Drill 2 · Which tail, which α?"
+    },
+    {
+      "type": "mcq",
+      "q": "\"Has the coaching **improved** the average above 60?\" Which tail?",
+      "options": [
+        "Right-tailed",
+        "Left-tailed",
+        "Two-tailed"
+      ],
+      "answer": 0,
+      "explain": "\"Improved, above\" → H₁: μ > 60 → right.",
+      "set": "Drill 2 · Which tail, which α?"
+    },
+    {
+      "type": "mcq",
+      "q": "A claim says μ = 500 g. Test whether the claim is correct. Which H₁?",
+      "options": [
+        "μ = 500",
+        "μ ≠ 500",
+        "μ > 500",
+        "μ < 500"
+      ],
+      "answer": 1,
+      "explain": "No direction is asked → two-tailed. The = sign always stays in H₀.",
+      "set": "Drill 2 · Which tail, which α?"
+    },
+    {
+      "type": "mcq",
+      "q": "The question asks for a test at **99% confidence**. What is α?",
+      "options": [
+        "0.05",
+        "0.01",
+        "0.005",
+        "0.99"
+      ],
+      "answer": 1,
+      "explain": "α = 1 − confidence = 0.01.",
+      "set": "Drill 2 · Which tail, which α?"
+    },
+    {
+      "type": "mcq",
+      "q": "Two-tailed test at α = 0.05. How much area is in **each** tail?",
+      "options": [
+        "0.95",
+        "0.05",
+        "0.10",
+        "0.025"
+      ],
+      "answer": 3,
+      "explain": "Two tails share α: α/2 = 0.025.",
+      "set": "Drill 2 · Which tail, which α?"
+    },
+    {
+      "type": "mcq",
+      "q": "Right-tailed test at α = 0.05. How much area is in the right tail?",
+      "options": [
+        "0.05",
+        "0.10",
+        "0.025",
+        "0.95"
+      ],
+      "answer": 0,
+      "explain": "One tail gets all of α. Do not halve it.",
+      "set": "Drill 2 · Which tail, which α?"
+    },
+    {
+      "type": "numeric",
+      "q": "z critical value: **two-tailed**, α = 0.05. (Give the positive value.)",
+      "answer": 1.96,
+      "tolerance": 0.001,
+      "explain": "±1.96 (CS-9 slide 19 · Page 107)",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "z critical value: **right-tailed**, α = 0.05.",
+      "answer": 1.65,
+      "tolerance": 0.006,
+      "explain": "1.65 (also written 1.645) (CS-9 slide 19 · Page 107)",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "z critical value: **left-tailed**, α = 0.01. (Include the sign.)",
+      "answer": -2.33,
+      "tolerance": 0.006,
+      "explain": "Left tail → negative: −2.33 (CS-9 slide 19 · Page 107)",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "z critical value: **two-tailed**, α = 0.01. (Positive value.)",
+      "answer": 2.58,
+      "tolerance": 0.006,
+      "explain": "±2.58 (CS-9 slide 19 · Page 107)",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "z critical value: **right-tailed**, α = 0.10.",
+      "answer": 1.28,
+      "tolerance": 0.005,
+      "explain": "1.28 (CS-9 slide 19 · Page 107)",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "z critical value: **two-tailed**, α = 0.10. (Positive value.)",
+      "answer": 1.645,
+      "tolerance": 0.006,
+      "explain": "±1.645. Same number as one-tailed 5% (CS-9 slide 19 · Page 107)",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "t critical value: n = 10, **right-tailed**, α = 0.05.",
+      "answer": 1.833,
+      "tolerance": 0.002,
+      "explain": "df = 9, one-tail column 0.05 → 1.833 (t table: CS-9 slide 40 · Page 112).",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "t critical value: n = 10, **two-tailed**, α = 0.05. (Positive value.)",
+      "answer": 2.262,
+      "tolerance": 0.002,
+      "explain": "df = 9, two-tails column 0.05 → 2.262.",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "t critical value: unpaired test, n₁ = 12, n₂ = 13, **two-tailed**, α = 0.05.",
+      "answer": 2.069,
+      "tolerance": 0.002,
+      "explain": "df = 12 + 13 − 2 = 23 → 2.069 (CS-9 slide 42).",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "χ² critical value: independence test on a **2 × 3** table, α = 0.05.",
+      "answer": 5.991,
+      "tolerance": 0.01,
+      "explain": "df = (2 − 1)(3 − 1) = 2 → 5.99 (χ² table: CS-9 slide 54 · Page 116).",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "χ² critical value: goodness of fit with **10** categories, α = 0.05.",
+      "answer": 16.919,
+      "tolerance": 0.02,
+      "explain": "df = 10 − 1 = 9 → 16.919 (CS-9 slide 62).",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "numeric",
+      "q": "F critical value: one-way ANOVA, **3** groups, **15** observations, α = 0.05.",
+      "answer": 3.89,
+      "tolerance": 0.01,
+      "explain": "df = (k − 1, n − k) = (2, 12) → 3.89 (CS-10 slide 32 · Page 128).",
+      "set": "Drill 3 · Critical values"
+    },
+    {
+      "type": "mcq",
+      "q": "Right-tailed, α = 0.05, z = 1.84. Decision?",
+      "options": [
+        "Reject H₀",
+        "Do not reject H₀"
+      ],
+      "answer": 0,
+      "explain": "1.84 > 1.65, so it is in the rejection region (CS-9 slide 20).",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "mcq",
+      "q": "Left-tailed, α = 0.01, z = −0.5. Decision?",
+      "options": [
+        "Reject H₀",
+        "Do not reject H₀"
+      ],
+      "answer": 1,
+      "explain": "−0.5 is not below −2.33 (CS-9 slide 21).",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "mcq",
+      "q": "Two-tailed, α = 0.05, z = 2.36. Decision?",
+      "options": [
+        "Do not reject H₀",
+        "Reject H₀"
+      ],
+      "answer": 1,
+      "explain": "|2.36| > 1.96.",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "mcq",
+      "q": "Two-tailed, **α = 0.01**, z = 2.36. Decision?",
+      "options": [
+        "Do not reject H₀",
+        "Reject H₀"
+      ],
+      "answer": 0,
+      "explain": "|2.36| < 2.58. Same z, stricter α, different decision.",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "mcq",
+      "q": "Left-tailed, α = 0.05, z = −1.80. Decision?",
+      "options": [
+        "Do not reject H₀",
+        "Reject H₀"
+      ],
+      "answer": 1,
+      "explain": "−1.80 < −1.65.",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "mcq",
+      "q": "**Two-tailed**, α = 0.05, z = −1.80. Decision?",
+      "options": [
+        "Do not reject H₀",
+        "Reject H₀"
+      ],
+      "answer": 0,
+      "explain": "|−1.80| < 1.96. Same z as a left-tailed test, different decision.",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "mcq",
+      "q": "Right-tailed, α = 0.05, z = −2.50. Decision?",
+      "options": [
+        "Reject H₀",
+        "Do not reject H₀"
+      ],
+      "answer": 1,
+      "explain": "The rejection region is only on the right, above +1.65.",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "mcq",
+      "q": "Paired t-test, right-tailed, α = 0.05, df = 8... the calculated t = 1.629 and the table value is 1.860. Decision?",
+      "options": [
+        "Do not reject H₀",
+        "Reject H₀"
+      ],
+      "answer": 0,
+      "explain": "1.629 < 1.860.",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "mcq",
+      "q": "Independence test: χ² = 14.46, table value 5.99. Decision?",
+      "options": [
+        "Reject H₀",
+        "Do not reject H₀"
+      ],
+      "answer": 0,
+      "explain": "14.46 > 5.99 → the variables may be associated (CS-9 slide 59).",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "mcq",
+      "q": "One-way ANOVA: F calculated = 4, F table = 3.89. Decision?",
+      "options": [
+        "Do not reject H₀",
+        "Reject H₀"
+      ],
+      "answer": 1,
+      "explain": "4 > 3.89 → at least two means differ (CS-10 slide 32).",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "mcq",
+      "q": "p-value = 0.03, α = 0.05. Decision?",
+      "options": [
+        "Do not reject H₀",
+        "Reject H₀"
+      ],
+      "answer": 1,
+      "explain": "p ≤ α → reject (CS-9 slide 17 · Page 106).",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "numeric",
+      "q": "z = 2.00 in a **two-tailed** test. F(2) = 0.9773. What is the p-value?",
+      "answer": 0.0454,
+      "tolerance": 0.0005,
+      "explain": "p = 2 × (1 − 0.9773) = 0.0454 (CS-9 slide 16).",
+      "set": "Drill 4 · Reject or not?"
+    },
+    {
+      "type": "numeric",
+      "q": "z = −1.50 in a **left-tailed** test. F(1.5) = 0.9332. What is the p-value?",
+      "answer": 0.0668,
+      "tolerance": 0.0005,
+      "explain": "p = area left of −1.5 = 1 − 0.9332 = 0.0668 (CS-9 slide 14).",
+      "set": "Drill 4 · Reject or not?"
     }
   ],
   "formulas": [
