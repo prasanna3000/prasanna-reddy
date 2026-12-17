@@ -84,7 +84,7 @@
     if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
     else {
       const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
-      if (p && p.catch) p.catch(() => notify('Full screen was blocked', /Mac/.test(navigator.platform) ? 'Press Ctrl + Cmd + F instead.' : 'Press F11 instead.', 3000));
+      if (p && p.catch) p.catch(() => notify('Full screen got blocked 😤', /Mac/.test(navigator.platform) ? 'Press Ctrl + Cmd + F instead.' : 'Press F11 instead.', 3000));
     }
     return true;
   };
@@ -272,7 +272,7 @@
 
   if (os) {
     openWin($('#about'));
-    if (!store.get('pr-tip')) { setTimeout(() => notify('Welcome to my desktop', 'Open apps from the Dock. Drag windows by their title bar.', 5200), 700); store.set('pr-tip', '1'); }
+    if (!store.get('pr-tip')) { setTimeout(() => notify('Welcome to my corner of the internet ✨', 'Tap the Dock to open apps. Drag windows around, go wild.', 5200), 700); store.set('pr-tip', '1'); }
   } else {
     /* scrolling layout: menu bar name follows the window in view, windows slide in */
     const seen = new Map();
@@ -422,7 +422,7 @@
     if (!cmd) return;
     hist.push(line.trim()); hi = hist.length;
     const fn = CMDS[cmd.toLowerCase()];
-    const res = fn ? fn(args) : `zsh: command not found: ${esc(cmd)}`;
+    const res = fn ? fn(args) : `zsh: command not found: ${esc(cmd)}. not the vibe, try <b>help</b>`;
     if (res) print(res);
     ps.textContent = prompt();
   };
@@ -440,4 +440,29 @@
     } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); out.innerHTML = ''; }
   });
   term.addEventListener('click', (e) => { if (!e.target.closest('a') && !getSelection().toString()) input.focus(); });
+
+  /* ---------- cursor: a glowing accent ring that trails the pointer ---------- */
+  if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ring = document.createElement('div'); ring.className = 'cursor-ring'; document.body.appendChild(ring);
+    let x = -100, y = -100, rx = x, ry = y, raf = 0;
+    const HOT = 'a, button, .file, .wall, .swatch, .sb-item, summary, [role="button"]';
+    const tick = () => { rx += (x - rx) * 0.22; ry += (y - ry) * 0.22; ring.style.transform = `translate(${rx}px, ${ry}px)`;
+      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.3 ? requestAnimationFrame(tick) : 0; };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY; ring.classList.add('on');
+      const t = e.target.closest ? e.target : null;
+      ring.classList.toggle('hot', !!(t && t.closest(HOT)));
+      ring.classList.toggle('typing', !!(t && t.closest('input, textarea, .term')));
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      ring.classList.add('down');
+      const p = document.createElement('i'); p.className = 'cursor-pop'; p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
+      document.body.appendChild(p); setTimeout(() => p.remove(), 520);
+    });
+    addEventListener('pointerup', () => ring.classList.remove('down'));
+    document.documentElement.addEventListener('mouseleave', () => ring.classList.remove('on'));
+  }
 })();
