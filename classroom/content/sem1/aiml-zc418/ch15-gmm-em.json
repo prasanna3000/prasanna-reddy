@@ -1,0 +1,572 @@
+{
+ "id": "ch15",
+ "title": "Gaussian Mixture Models & EM",
+ "subtitle": "Lecture 15 · slides CS-15, Pages 195–205 of the 4-in-1",
+ "lesson": [
+  {
+   "title": "Lecture 15 at a glance",
+   "lead": "Gaussian mixture models and the EM algorithm: about 8 marks over the last 9 end-sems (2 papers), usually a 5-mark responsibility question.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[What a GMM is](#/sem1/aiml-zc418/ch15/lesson/1)",
+       "CS-15 slides 4, 5, 8, 9 · Page 195–197",
+       "Write p(x) with the numbers in"
+      ],
+      [
+       "2",
+       "[Responsibilities](#/sem1/aiml-zc418/ch15/lesson/2)",
+       "CS-15 slides 24, 36, 37 · Page 200–204",
+       "Which component generated x?"
+      ],
+      [
+       "3",
+       "[The EM algorithm](#/sem1/aiml-zc418/ch15/lesson/3)",
+       "CS-15 slides 12, 29, 31, 32, 33 · Page 197–203",
+       "One E-step and one M-step"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "The one idea",
+     "text": "Responsibility = (weight × density of this component) ÷ (sum of weight × density over all components). It is Bayes’ theorem with the Gaussians as likelihoods."
+    },
+    {
+     "type": "p",
+     "text": "Exam-style versions: [SPS P34](#/sem1/aiml-zc418/p-sps/worked/33), [P35](#/sem1/aiml-zc418/p-sps/worked/34), [P36 one EM iteration](#/sem1/aiml-zc418/p-sps/worked/35) and [regular end-sem 2026 Q6](#/sem1/aiml-zc418/p-es-reg-2026/worked/6)."
+    }
+   ]
+  },
+  {
+   "title": "What a Gaussian mixture model is (CS-15 slides 4, 5, 8, 9, 22 · Page 195–200)",
+   "lead": "Data that comes from several normal groups mixed together. Each group is one Gaussian component.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "p(x) = Σₖ πₖ 𝒩(x | μₖ, σₖ²),   Σₖ πₖ = 1,  0 ≤ πₖ ≤ 1",
+     "caption": "CS-15 slides 8, 22 · Page 196–200"
+    },
+    {
+     "type": "formula",
+     "text": "𝒩(x | μ, σ²) = {{ 1 // √(2π) σ }} exp(−{{ (x − μ)² // 2σ² }})",
+     "caption": "CS-15 slide 16 · Page 198"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Parameter",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "μₖ",
+       "Centre of component k"
+      ],
+      [
+       "σₖ² (Σₖ in d dimensions)",
+       "Spread, shape and orientation"
+      ],
+      [
+       "πₖ",
+       "Weight: the prior probability of component k"
+      ],
+      [
+       "K",
+       "Number of components, chosen in advance"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Slide example: share prices of company A ~ N(90, 2²) with 1000 points and company B ~ N(100, 2²) with 800 points. Mixed together they give two peaks, at 90 and 100."
+    },
+    {
+     "type": "note",
+     "label": "CS-15 slide 4 · Page 195",
+     "text": "**Soft** clustering: every point gets a probability for each cluster (clusters may overlap). K-means is **hard** clustering."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Use",
+      "How"
+     ],
+     "rows": [
+      [
+       "Clustering",
+       "Assign each point to its most responsible component"
+      ],
+      [
+       "Density estimation",
+       "p(x) models a many-peaked distribution"
+      ],
+      [
+       "Anomaly detection",
+       "Points with very low p(x) are unusual"
+      ]
+     ],
+     "keep": true
+    }
+   ]
+  },
+  {
+   "title": "Responsibilities (CS-15 slides 24, 36, 37 · Page 200–204)",
+   "lead": "Given a point x, how likely is it that component k produced it?",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "γₖ(x) = {{ πₖ 𝒩(x | μₖ, σₖ²) // Σⱼ πⱼ 𝒩(x | μⱼ, σⱼ²) }}",
+     "caption": "CS-15 slide 24 · Page 200"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "For each component, compute the density 𝒩(x | μₖ, σₖ²).",
+      "Multiply by its weight πₖ.",
+      "Add the products: that sum is p(x).",
+      "Divide each product by p(x). The γ values add to 1.",
+      "The component with the larger γ most likely generated x."
+     ]
+    },
+    {
+     "type": "note",
+     "label": "Shortcut",
+     "text": "Same σ for every component? The factor 1/(√(2π)σ) cancels, so only πₖ exp(−(x − μₖ)²/2σ²) matters."
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "If the question gives the **variance** (e.g. N(22, 16)), then σ = √16 = 4. Do not use 16 as σ."
+    }
+   ]
+  },
+  {
+   "title": "The EM algorithm (CS-15 slides 12, 29, 31, 32, 33 · Page 197–203)",
+   "lead": "The labels are hidden, so EM guesses them softly and refits, again and again.",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      "**Initialise** πₖ, μₖ, σₖ² and evaluate the log-likelihood.",
+      "**E-step**: compute every responsibility γₙₖ with the current parameters.",
+      "**M-step**: re-estimate the parameters with those responsibilities.",
+      "**Evaluate** the log-likelihood. Stop when it (or the parameters) barely changes; otherwise go back to the E-step."
+     ]
+    },
+    {
+     "type": "formula",
+     "text": "Nₖ = Σₙ γₙₖ,   πₖ = {{ Nₖ // N }},   μₖ = {{ Σₙ γₙₖ xₙ // Nₖ }},   σₖ² = {{ Σₙ γₙₖ (xₙ − μₖ)² // Nₖ }}",
+     "caption": "CS-15 slide 32 · Page 202"
+    },
+    {
+     "type": "formula",
+     "text": "ln p(X) = Σₙ ln ( Σₖ πₖ 𝒩(xₙ | μₖ, σₖ²) )",
+     "caption": "CS-15 slides 25, 33 · Page 201–203"
+    },
+    {
+     "type": "note",
+     "label": "CS-15 slides 25, 29 · Page 201–202",
+     "text": "Each EM cycle never decreases the likelihood. The sum inside the log is why there is no closed form."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Challenge",
+      "Fix"
+     ],
+     "rows": [
+      [
+       "Data may not be Gaussian",
+       "—"
+      ],
+      [
+       "K must be chosen first",
+       "Bayesian treatment / try several K"
+      ],
+      [
+       "Singularities (σ → 0 on one point)",
+       "Bayesian treatment"
+      ]
+     ],
+     "keep": true
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "Mixture density and responsibility · x = 95 (slides 34–37)",
+   "tags": [
+    "Slides",
+    "Responsibility",
+    "CS-15"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A dataset of one-dimensional observations is modelled as p(x) = π₁𝒩(x | μ₁, σ₁²) + π₂𝒩(x | μ₂, σ₂²) with π₁ = 0.6, π₂ = 0.4, μ₁ = 90, σ₁ = 5, μ₂ = 100, σ₂ = 5. (1) Write the explicit expression for p(x). (2) For x = 95, compute the responsibility of the first component."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Two components with the same σ = 5, so σ² = 25 and 2σ² = 50.\nWeights 0.6 and 0.4; means 90 and 100."
+    },
+    {
+     "label": "Formula (CS-15 slides 8, 16 · Page 196–198)",
+     "text": "p(x) = π₁𝒩(x | μ₁, σ₁²) + π₂𝒩(x | μ₂, σ₂²),   𝒩(x | μ, σ²) = (1/(√(2π)σ)) exp(−(x − μ)²/(2σ²))"
+    },
+    {
+     "label": "(1) Explicit p(x)",
+     "text": "p(x) = {{ 0.6 // √(2π) · 5 }} exp(−{{ (x − 90)² // 50 }}) + {{ 0.4 // √(2π) · 5 }} exp(−{{ (x − 100)² // 50 }})"
+    },
+    {
+     "label": "(2) Exponents at x = 95",
+     "text": "Component 1: (95 − 90)²/50 = 25/50 = 0.5\nComponent 2: (95 − 100)²/50 = 25/50 = 0.5\nBoth exponents are equal, so both exp terms are e^{−0.5} = 0.6065."
+    },
+    {
+     "label": "Densities",
+     "text": "1/(√(2π) × 5) = 1/12.533 = 0.07979\n𝒩(95 | 90, 25) = 0.07979 × 0.6065 = 0.04839\n𝒩(95 | 100, 25) = 0.07979 × 0.6065 = 0.04839"
+    },
+    {
+     "label": "Responsibility (CS-15 slide 37 · Page 204)",
+     "text": "γ₁ = {{ 0.6 × 0.04839 // 0.6 × 0.04839 + 0.4 × 0.04839 }} = {{ 0.6 // 0.6 + 0.4 }} = **0.6**\nx = 95 is exactly halfway, so only the weights decide."
+    }
+   ],
+   "answer": "γ₁(95) = 0.6"
+  },
+  {
+   "title": "One EM iteration · Points 92, 95, 98 (slides 38–41)",
+   "tags": [
+    "Slides",
+    "EM",
+    "CS-15"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A two-component GMM has initial parameters π₁ = 0.6, π₂ = 0.4, μ₁ = 90, μ₂ = 100, σ₁ = σ₂ = 5. The data points are x = {92, 95, 98}. (a) E-step: for each point compute the responsibility of component 1. (b) M-step: using these, update the mixing coefficients and the mean of the first component (one iteration only)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "N = 3 points. σ² = 25 for both, so 2σ² = 50 and the 1/(√(2π)σ) factor cancels."
+    },
+    {
+     "label": "E-step formula (CS-15 slide 32 · Page 202)",
+     "text": "γᵢ₁ = {{ π₁ exp(−(xᵢ − μ₁)²/50) // π₁ exp(−(xᵢ − μ₁)²/50) + π₂ exp(−(xᵢ − μ₂)²/50) }}"
+    },
+    {
+     "label": "x = 92",
+     "text": "(92 − 90)²/50 = 4/50 = 0.08 → e^{−0.08} = 0.9231\n(92 − 100)²/50 = 64/50 = 1.28 → e^{−1.28} = 0.2780\nγ₁₁ = {{ 0.6 × 0.9231 // 0.6 × 0.9231 + 0.4 × 0.2780 }} = {{ 0.5539 // 0.5539 + 0.1112 }} = {{ 0.5539 // 0.6651 }} = **0.83**"
+    },
+    {
+     "label": "x = 95",
+     "text": "Both exponents are 25/50 = 0.5, so they cancel.\nγ₂₁ = 0.6/(0.6 + 0.4) = **0.60**"
+    },
+    {
+     "label": "x = 98",
+     "text": "(98 − 90)²/50 = 1.28 → e^{−1.28} = 0.2780\n(98 − 100)²/50 = 0.08 → e^{−0.08} = 0.9231\nγ₃₁ = {{ 0.6 × 0.2780 // 0.6 × 0.2780 + 0.4 × 0.9231 }} = {{ 0.1668 // 0.1668 + 0.3692 }} = {{ 0.1668 // 0.5360 }} = **0.31**"
+    },
+    {
+     "label": "M-step: mixing coefficients (CS-15 slide 32 · Page 202)",
+     "text": "N₁ = 0.83 + 0.60 + 0.31 = 1.74\nπ₁ = N₁/N = 1.74/3 = **0.58**\nπ₂ = 1 − 0.58 = **0.42**"
+    },
+    {
+     "label": "M-step: mean of component 1",
+     "text": "μ₁ = {{ Σ γᵢ₁ xᵢ // N₁ }} = {{ 0.83 × 92 + 0.60 × 95 + 0.31 × 98 // 1.74 }}\n= {{ 76.36 + 57.00 + 30.38 // 1.74 }} = {{ 163.74 // 1.74 }} = **94.1**\n(The slide writes the points as 0.92, 0.95, 0.98; they are 92, 95, 98.)"
+    }
+   ],
+   "answer": "γ = 0.83, 0.60, 0.31; π₁ = 0.58, π₂ = 0.42; μ₁ = 94.1"
+  },
+  {
+   "title": "Practice · Finish that M-step (μ₂, σ₁², σ₂²)",
+   "tags": [
+    "Practice",
+    "EM",
+    "CS-15"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Continue the previous problem (x = {92, 95, 98}, γᵢ₁ = 0.8328, 0.6000, 0.3112). Update μ₂, σ₁² and σ₂²."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "γᵢ₁ from the E-step. Component 2 responsibilities are γᵢ₂ = 1 − γᵢ₁ = 0.1672, 0.4000, 0.6888.\nN₁ = 1.7440, N₂ = 3 − 1.7440 = 1.2560, μ₁ = 94.10."
+    },
+    {
+     "label": "Formulas (CS-15 slide 32 · Page 202)",
+     "text": "μ₂ = {{ Σ γᵢ₂ xᵢ // N₂ }},   σₖ² = {{ Σ γᵢₖ (xᵢ − μₖ)² // Nₖ }}"
+    },
+    {
+     "label": "μ₂",
+     "text": "Σ γᵢ₂ xᵢ = 0.1672 × 92 + 0.4000 × 95 + 0.6888 × 98 = 15.38 + 38.00 + 67.50 = 120.89\nμ₂ = 120.89/1.2560 = **96.25**"
+    },
+    {
+     "label": "σ₁²",
+     "text": "(92 − 94.10)² = 4.42,  (95 − 94.10)² = 0.81,  (98 − 94.10)² = 15.20\nΣ γᵢ₁(xᵢ − μ₁)² = 0.8328 × 4.42 + 0.6 × 0.81 + 0.3112 × 15.20 = 3.68 + 0.49 + 4.73 = 8.89\nσ₁² = 8.89/1.7440 = **5.10**"
+    },
+    {
+     "label": "σ₂²",
+     "text": "(92 − 96.25)² = 18.04,  (95 − 96.25)² = 1.55,  (98 − 96.25)² = 3.08\nΣ γᵢ₂(xᵢ − μ₂)² = 0.1672 × 18.04 + 0.4 × 1.55 + 0.6888 × 3.08 = 3.02 + 0.62 + 2.12 = 5.76\nσ₂² = 5.76/1.2560 = **4.58**"
+    },
+    {
+     "label": "Read the result",
+     "text": "Both means moved toward the data (90 → 94.10, 100 → 96.25) and both variances shrank from 25, because three points this close together have little spread."
+    }
+   ],
+   "answer": "μ₂ = 96.25, σ₁² = 5.10, σ₂² = 4.58"
+  },
+  {
+   "title": "Practice · Log-likelihood before EM",
+   "tags": [
+    "Practice",
+    "EM",
+    "CS-15"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "For the same data x = {92, 95, 98} and initial parameters (π₁ = 0.6, π₂ = 0.4, μ₁ = 90, μ₂ = 100, σ = 5), compute the initial log-likelihood ln p(X)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Now the 1/(√(2π)σ) = 0.07979 factor does **not** cancel, because we need p(x) itself."
+    },
+    {
+     "label": "Formula (CS-15 slides 25, 33 · Page 201–203)",
+     "text": "ln p(X) = Σₙ ln( π₁𝒩(xₙ | μ₁, σ²) + π₂𝒩(xₙ | μ₂, σ²) )"
+    },
+    {
+     "label": "x = 92",
+     "text": "p(92) = 0.07979 × (0.6 × 0.9231 + 0.4 × 0.2780) = 0.07979 × 0.6651 = 0.05307\nln 0.05307 = −2.936"
+    },
+    {
+     "label": "x = 95",
+     "text": "p(95) = 0.07979 × (0.6 × 0.6065 + 0.4 × 0.6065) = 0.07979 × 0.6065 = 0.04839\nln 0.04839 = −3.028"
+    },
+    {
+     "label": "x = 98",
+     "text": "p(98) = 0.07979 × (0.6 × 0.2780 + 0.4 × 0.9231) = 0.07979 × 0.5360 = 0.04277\nln 0.04277 = −3.152"
+    },
+    {
+     "label": "Add",
+     "text": "ln p(X) = −2.936 − 3.028 − 3.152 = **−9.116**"
+    }
+   ],
+   "answer": "ln p(X) ≈ −9.12"
+  },
+  {
+   "title": "Mixing weights from counts · Share prices (slide 5)",
+   "tags": [
+    "Slides",
+    "Responsibility",
+    "CS-15"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Company A’s share price ~ N(90, 2²) with 1000 sample points; company B’s ~ N(100, 2²) with 800 points. The samples are mixed. (a) Find the mixing coefficients. (b) For a price of Rs. 95, find the responsibility of company A. (c) Repeat (b) for Rs. 93."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "N = 1000 + 800 = 1800 points. Both σ = 2, so 2σ² = 8 and the normalising factor cancels."
+    },
+    {
+     "label": "(a) Weights",
+     "text": "π_A = 1000/1800 = **0.556**\nπ_B = 800/1800 = **0.444**"
+    },
+    {
+     "label": "(b) x = 95 (CS-15 slide 24 · Page 200)",
+     "text": "Exponents: (95 − 90)²/8 = 25/8 and (95 − 100)²/8 = 25/8, equal.\nγ_A = 0.556/(0.556 + 0.444) = **0.556**"
+    },
+    {
+     "label": "(c) x = 93",
+     "text": "(93 − 90)²/8 = 9/8 = 1.125 → e^{−1.125} = 0.3247\n(93 − 100)²/8 = 49/8 = 6.125 → e^{−6.125} = 0.002187\nγ_A = {{ 0.556 × 0.3247 // 0.556 × 0.3247 + 0.444 × 0.002187 }} = {{ 0.18053 // 0.18053 + 0.00097 }} = **0.9946**\nWith σ = 2 the peaks are narrow, so a point at 93 almost surely came from A."
+    }
+   ],
+   "answer": "(a) 0.556, 0.444  (b) 0.556  (c) 0.9946"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Formula",
+   "front": "GMM density (CS-15 slide 8 · Page 196)",
+   "back": "p(x) = Σₖ πₖ 𝒩(x | μₖ, σₖ²), with Σ πₖ = 1"
+  },
+  {
+   "tag": "Formula",
+   "front": "Responsibility (CS-15 slide 24 · Page 200)",
+   "back": "γₖ(x) = πₖ𝒩(x | μₖ, σₖ²) / Σⱼ πⱼ𝒩(x | μⱼ, σⱼ²)"
+  },
+  {
+   "tag": "Formula",
+   "front": "M-step weights (CS-15 slide 32 · Page 202)",
+   "back": "πₖ = Nₖ/N with Nₖ = Σₙ γₙₖ"
+  },
+  {
+   "tag": "Formula",
+   "front": "M-step mean (CS-15 slide 32 · Page 202)",
+   "back": "μₖ = Σₙ γₙₖ xₙ / Nₖ"
+  },
+  {
+   "tag": "Formula",
+   "front": "M-step variance (CS-15 slide 32 · Page 202)",
+   "back": "σₖ² = Σₙ γₙₖ (xₙ − μₖ)² / Nₖ"
+  },
+  {
+   "tag": "Concept",
+   "front": "Soft vs hard clustering",
+   "back": "Soft (GMM): probabilities for every cluster. Hard (k-means): one cluster per point."
+  },
+  {
+   "tag": "Concept",
+   "front": "Why EM, not a closed form?",
+   "back": "The sum over k sits inside the log, so the ML equations are coupled."
+  },
+  {
+   "tag": "Concept",
+   "front": "When does EM stop?",
+   "back": "When the log-likelihood (or the parameters) changes less than a threshold."
+  },
+  {
+   "tag": "Concept",
+   "front": "πₖ means…",
+   "back": "The prior probability of component k; γₖ is its posterior after seeing x."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "numeric",
+   "q": "π₁ = 0.6, π₂ = 0.4, μ = 90, 100, σ = 5 for both. γ₁ at x = 95?",
+   "answer": 0.6,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "Equal distances: only the weights matter.",
+   "set": "Responsibility"
+  },
+  {
+   "type": "numeric",
+   "q": "Same model. γ₁ at x = 92?",
+   "answer": 0.8328,
+   "tolerance": 0.003,
+   "unit": "",
+   "explain": "0.6e^{−0.08}/(0.6e^{−0.08} + 0.4e^{−1.28}).",
+   "set": "Responsibility"
+  },
+  {
+   "type": "numeric",
+   "q": "γ₁ = 0.83, 0.60, 0.31 for three points. Updated π₁?",
+   "answer": 0.58,
+   "tolerance": 0.005,
+   "unit": "",
+   "explain": "1.74/3.",
+   "set": "EM"
+  },
+  {
+   "type": "numeric",
+   "q": "Same. Updated μ₁ for points 92, 95, 98?",
+   "answer": 94.1,
+   "tolerance": 0.05,
+   "unit": "",
+   "explain": "163.74/1.74.",
+   "set": "EM"
+  },
+  {
+   "type": "mcq",
+   "q": "In EM, the responsibilities are computed in the…",
+   "options": [
+    "initialisation",
+    "E-step",
+    "M-step",
+    "convergence check"
+   ],
+   "answer": 1,
+   "explain": "E-step evaluates posteriors with the current parameters.",
+   "set": "EM"
+  },
+  {
+   "type": "mcq",
+   "q": "A GMM component is given as N(22, 16) with \"second argument = variance\". Its σ is…",
+   "options": [
+    "16",
+    "8",
+    "4",
+    "256"
+   ],
+   "answer": 2,
+   "explain": "√16 = 4.",
+   "set": "Responsibility"
+  },
+  {
+   "type": "mcq",
+   "q": "GMM clustering is…",
+   "options": [
+    "hard",
+    "soft",
+    "hierarchical",
+    "density-free"
+   ],
+   "answer": 1,
+   "explain": "Every point gets a probability per cluster.",
+   "set": "Concept"
+  },
+  {
+   "type": "numeric",
+   "q": "1000 points from A and 800 from B. π_A?",
+   "answer": 0.5556,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "1000/1800.",
+   "set": "Responsibility"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "GMM",
+   "formula": "p(x) = Σ πₖ 𝒩(x | μₖ, σₖ²)",
+   "note": "CS-15 slide 8 · Page 196"
+  },
+  {
+   "name": "Normal density",
+   "formula": "𝒩 = {{ 1 // √(2π)σ }} e^{−(x − μ)²/2σ²}",
+   "note": "CS-15 slide 16 · Page 198"
+  },
+  {
+   "name": "Responsibility",
+   "formula": "γₖ = {{ πₖ𝒩ₖ // Σⱼ πⱼ𝒩ⱼ }}",
+   "note": "CS-15 slide 24 · Page 200"
+  },
+  {
+   "name": "M-step",
+   "formula": "πₖ = Nₖ/N,  μₖ = Σγx/Nₖ,  σₖ² = Σγ(x − μₖ)²/Nₖ",
+   "note": "CS-15 slide 32 · Page 202"
+  },
+  {
+   "name": "Log-likelihood",
+   "formula": "Σₙ ln Σₖ πₖ𝒩(xₙ | μₖ, σₖ²)",
+   "note": "CS-15 slides 25, 33 · Page 201–203"
+  }
+ ]
+}

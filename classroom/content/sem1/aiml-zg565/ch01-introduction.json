@@ -1,0 +1,676 @@
+{
+ "id": "ch01",
+ "title": "Introduction",
+ "subtitle": "Session 1 · Machine Learning watermarked slides, Pages 2–57",
+ "lesson": [
+  {
+   "title": "Lecture 1 at a glance",
+   "lead": "What machine learning is, how a learning task is defined, and the types of learning.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[What ML is: T, P, E](#/sem1/aiml-zg565/ch01/lesson/1)",
+       "M1 s. 15, 16, 17 · Page 15–17",
+       "Define T, P and E for a task"
+      ],
+      [
+       "2",
+       "[Traditional programming vs ML](#/sem1/aiml-zg565/ch01/lesson/2)",
+       "M1 s. 15, 18, 19, 23, 24 · Page 15–24",
+       "When should ML be used?"
+      ],
+      [
+       "3",
+       "[Types of learning](#/sem1/aiml-zg565/ch01/lesson/3)",
+       "M1 s. 27, 31, 36, 37, 41, 47 · Page 27–47",
+       "Classify a problem as supervised, unsupervised or RL"
+      ],
+      [
+       "4",
+       "[Batch, online, instance- and model-based](#/sem1/aiml-zg565/ch01/lesson/4)",
+       "M1 s. 48, 49 · Page 48–49",
+       "Which training style fits?"
+      ],
+      [
+       "5",
+       "[The ML workflow](#/sem1/aiml-zg565/ch01/lesson/5)",
+       "M1 s. 54, 55 · Page 54–55",
+       "Steps for the car-price example"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "How it is asked",
+     "text": "Every exam question from this lecture asks you to **name** something: T/P/E, the type of learning, or a workflow step. Use the slide words."
+    },
+    {
+     "type": "p",
+     "text": "Before Lecture 3 you need: vectors and matrices, partial derivatives, Bayes’ rule, mean and maximum likelihood (M1 s. 7 · Page 7)."
+    }
+   ]
+  },
+  {
+   "title": "What machine learning is (M1 s. 15, 16, 17 · Page 15–17)",
+   "lead": "Tom Mitchell’s definition, used on the slides.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "A program learns from experience **E** with respect to task **T** and performance measure **P** if its performance at T, measured by P, improves with E.",
+     "caption": "M1 s. 15, 17 · Page 15–17"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Task T",
+      "Performance P",
+      "Experience E"
+     ],
+     "rows": [
+      [
+       "Recognising hand-written words",
+       "% of words correctly classified",
+       "Database of human-labelled images"
+      ],
+      [
+       "Spam vs legitimate email",
+       "% of emails correctly classified",
+       "Emails labelled by humans"
+      ],
+      [
+       "Playing checkers",
+       "% of games won against opponents",
+       "Games played against itself"
+      ],
+      [
+       "Driving on four-lane highways with vision sensors",
+       "Average distance travelled before an error",
+       "Images and steering commands recorded from a human driver"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "steps",
+     "items": [
+      "T is a verb phrase: *what the system does*.",
+      "P is a number you can measure: usually a percentage or an average.",
+      "E is the data the system learns from."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Traditional programming vs ML (M1 s. 15, 18, 19, 23, 24 · Page 15–24)",
+   "lead": "Traditional: Data + Program → Output. ML: Data + Output → Program.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "",
+      "Traditional spam filter",
+      "ML spam filter"
+     ],
+     "rows": [
+      [
+       "How rules come",
+       "A person writes rules for “4U”, “credit card”, “free”, “amazing”",
+       "Learns which words separate spam from ham"
+      ],
+      [
+       "Maintenance",
+       "Long list of rules; must be updated by hand",
+       "Shorter, easier to maintain, re-trains on new data"
+      ],
+      [
+       "Accuracy",
+       "Misses new spam patterns",
+       "Usually more accurate"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Use ML when human expertise does not exist (navigating on Mars), humans cannot explain their expertise (biometrics, recognising a handwritten 2 vs 7), or models must be customised (personalised medicine). Do **not** use it when the answer can be computed exactly (payroll)."
+    }
+   ]
+  },
+  {
+   "title": "Types of learning (M1 s. 27, 31, 36, 37, 41, 46, 47 · Page 27–47)",
+   "lead": "By the kind of feedback the learner gets.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Type",
+      "Feedback",
+      "Goal",
+      "Algorithms on the slides"
+     ],
+     "rows": [
+      [
+       "Supervised: classification",
+       "Labels (categorical y)",
+       "Assign unseen records a class",
+       "Logistic regression, Naïve Bayes, SVM, decision trees, random forest, neural networks"
+      ],
+      [
+       "Supervised: regression",
+       "Labels (real-valued y)",
+       "Assign unseen records a value",
+       "Linear regression"
+      ],
+      [
+       "Unsupervised",
+       "No feedback",
+       "Find hidden structure: small intra-cluster, large inter-cluster distances",
+       "k-means, hierarchical, EM; PCA, kernel PCA, LLE, t-SNE"
+      ],
+      [
+       "Reinforcement",
+       "Delayed reward or penalty",
+       "An agent learns actions by trial and error",
+       "—"
+      ],
+      [
+       "Semi-supervised",
+       "A few labels, many unlabelled",
+       "Combine both",
+       "Google Photos face grouping"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "Decision rule",
+     "text": "Is the target known and categorical → classification. Known and numeric → regression. No target → unsupervised. Reward after actions → reinforcement."
+    }
+   ]
+  },
+  {
+   "title": "How the training data is used (M1 s. 48, 49 · Page 48–49)",
+   "lead": "",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Style",
+      "Uses at a time"
+     ],
+     "rows": [
+      [
+       "Batch",
+       "All the training data"
+      ],
+      [
+       "Mini-batch",
+       "A subset"
+      ],
+      [
+       "Online (incremental)",
+       "One instance"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "table",
+     "head": [
+      "Style",
+      "How it predicts"
+     ],
+     "rows": [
+      [
+       "Instance-based",
+       "Compares a new point with the stored points (e.g. k-NN)"
+      ],
+      [
+       "Model-based",
+       "Builds a model from patterns in the data, then discards the data (e.g. linear regression)"
+      ]
+     ],
+     "keep": true
+    }
+   ]
+  },
+  {
+   "title": "The ML workflow (M1 s. 54, 55 · Page 54–55)",
+   "lead": "",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      "Should I use ML? Is there a pattern, can it be solved analytically, do I have data?",
+      "Gather and organise data.",
+      "Pre-process, clean, visualise.",
+      "Choose a model, loss and regularisation.",
+      "Optimise.",
+      "Search hyper-parameters.",
+      "Analyse performance and mistakes; iterate back to step 5."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The car-price example of slide 55 follows these steps; it is worked in full below."
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "Defining a learning task · Slides (slides 16–17)",
+   "tags": [
+    "Slides",
+    "T P E"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "For each system, state the task T, the performance measure P and the experience E: (a) a spam filter, (b) a checkers player, (c) a self-driving car on public four-lane highways."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Three systems. Mitchell’s definition: improve on T, measured by P, from E (M1 s. 17 · Page 17)."
+    },
+    {
+     "label": "(a) Spam filter",
+     "text": "T: categorise email messages as spam or legitimate\nP: percentage of emails correctly classified\nE: a database of emails with human-given labels"
+    },
+    {
+     "label": "(b) Checkers",
+     "text": "T: playing checkers\nP: percentage of games won against opponents\nE: games played against itself"
+    },
+    {
+     "label": "(c) Self-driving car",
+     "text": "T: drive on public four-lane highways using vision sensors\nP: average distance travelled before an error (as judged by a human overseer)\nE: a sequence of images and steering commands recorded while observing a human driver"
+    }
+   ],
+   "answer": "See the three T/P/E triples"
+  },
+  {
+   "title": "Choosing the type of learning · Slides (slides 28–30)",
+   "tags": [
+    "Slides",
+    "Types"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Name the type of learning for each slide example: (a) predicting whether a student gets a job offer from CGPA, communication, aptitude and programming skills; (b) predicting the price of a used car from brand, year, engine capacity, mileage, distance and cab status; (c) splitting a retailer’s customers into big and low spenders from income, visits, money spent and zip code."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Three data sets. Look at the target column (M1 s. 27 · Page 27)."
+    },
+    {
+     "label": "(a)",
+     "text": "Target “Job Offered?” is known and takes Yes/No → **supervised classification**."
+    },
+    {
+     "label": "(b)",
+     "text": "Target “Price (in Rs.)” is known and real-valued → **supervised regression**."
+    },
+    {
+     "label": "(c)",
+     "text": "No target column; groups are to be discovered → **unsupervised (clustering)**."
+    }
+   ],
+   "answer": "(a) classification (b) regression (c) clustering"
+  },
+  {
+   "title": "Employability data: features and target · Slides (slide 28)",
+   "tags": [
+    "Slides",
+    "Data"
+   ],
+   "problem": [
+    {
+     "type": "table",
+     "head": [
+      "S.No.",
+      "CGPA",
+      "Communication",
+      "Aptitude",
+      "Programming",
+      "Job Offered?"
+     ],
+     "rows": [
+      [
+       "1",
+       "9.1",
+       "Average",
+       "Good",
+       "Excellent",
+       "Yes"
+      ],
+      [
+       "2",
+       "8.4",
+       "Good",
+       "Good",
+       "Good",
+       "Yes"
+      ],
+      [
+       "3",
+       "8.3",
+       "Poor",
+       "Average",
+       "Average",
+       "No"
+      ],
+      [
+       "4",
+       "7.1",
+       "Average",
+       "Good",
+       "Average",
+       "No"
+      ],
+      [
+       "5",
+       "8.2",
+       "Good",
+       "Excellent",
+       "Excellent",
+       "No"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Identify the features, the target, the number of training examples and the type of each column."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "A table of 5 students."
+    },
+    {
+     "label": "Features (predictors)",
+     "text": "CGPA, Communication Skills, Aptitude, Programming Skills: **4 features**."
+    },
+    {
+     "label": "Target",
+     "text": "**Job Offered?** (Yes/No), so this is binary classification."
+    },
+    {
+     "label": "Training examples",
+     "text": "**5** rows; 2 Yes, 3 No."
+    },
+    {
+     "label": "Column types",
+     "text": "CGPA: continuous numeric (ratio).\nCommunication, Aptitude, Programming: ordinal categorical (Poor < Average < Good < Excellent).\nJob Offered?: binary categorical."
+    }
+   ],
+   "answer": "4 features, binary target, 5 examples"
+  },
+  {
+   "title": "Car price workflow and error · Slides (slide 55)",
+   "tags": [
+    "Slides",
+    "Workflow",
+    "Error"
+   ],
+   "problem": [
+    {
+     "type": "table",
+     "head": [
+      "Mileage X",
+      "Price Y",
+      "Prediction Ŷ = h₀",
+      "|Ŷ − Y|"
+     ],
+     "rows": [
+      [
+       "9.8",
+       "10.48",
+       "9",
+       "1.48"
+      ],
+      [
+       "9.12",
+       "1.75",
+       "8",
+       "6.25"
+      ],
+      [
+       "9.5",
+       "6.95",
+       "9",
+       "2.05"
+      ],
+      [
+       "10",
+       "2.51",
+       "9",
+       "6.49"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "(a) List the workflow steps the slide follows. (b) Compute the mean absolute error and the mean squared error of the hypothesis h₀ on these four cars."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Four cars with mileage, actual price and the prediction of hypothesis h₀."
+    },
+    {
+     "label": "(a) Workflow (M1 s. 55 · Page 55)",
+     "text": "1. Define the objective: predict car price from mileage.\n2. Gather data: survey, past purchase data.\n3. Pre-process: split into training and test sets; represent input X and output Y.\n4. Exploratory data analysis.\n5. Choose the form of the model: linear regression.\n6. Evaluate performance with an objective function (the error).\n7. Optimise the parameters.\n8. Evaluate on the test set: generalisation."
+    },
+    {
+     "label": "(b) Absolute errors",
+     "text": "|9 − 10.48| = 1.48\n|8 − 1.75| = 6.25\n|9 − 6.95| = 2.05\n|9 − 2.51| = 6.49"
+    },
+    {
+     "label": "(b) MAE",
+     "text": "MAE = (1.48 + 6.25 + 2.05 + 6.49)/4 = 16.27/4 = **4.0675**"
+    },
+    {
+     "label": "(b) Squared errors",
+     "text": "1.48² + 6.25² + 2.05² + 6.49² = 2.1904 + 39.0625 + 4.2025 + 42.1201 = 87.5755"
+    },
+    {
+     "label": "(b) MSE",
+     "text": "MSE = 87.5755/4 = **21.8939**"
+    }
+   ],
+   "answer": "MAE = 4.0675, MSE = 21.8939"
+  },
+  {
+   "title": "Batch, online, instance or model based · Practice (method of slides 48–49)",
+   "tags": [
+    "Practice",
+    "Types"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Which style fits? (a) A news site retrains its click model every time a reader clicks. (b) A bank retrains a credit model once a quarter on all its loan records. (c) A system labels a new flower with the class of the 3 most similar flowers it has stored. (d) A system fits y = θ₀ + θ₁x and then keeps only θ₀ and θ₁."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Four systems; slides 48–49 give the definitions."
+    },
+    {
+     "label": "(a)",
+     "text": "One instance at a time → **online (incremental)** learning."
+    },
+    {
+     "label": "(b)",
+     "text": "All data at once → **batch** learning."
+    },
+    {
+     "label": "(c)",
+     "text": "Compares new data with stored data → **instance-based** (k-NN)."
+    },
+    {
+     "label": "(d)",
+     "text": "Builds a model and discards the data → **model-based**."
+    }
+   ],
+   "answer": "(a) online (b) batch (c) instance-based (d) model-based"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Definition",
+   "front": "Machine learning (M1 s. 15 · Page 15)",
+   "back": "Learning from E for task T, measured by P"
+  },
+  {
+   "tag": "Example",
+   "front": "Checkers T/P/E",
+   "back": "T play; P % won; E games against itself"
+  },
+  {
+   "tag": "Concept",
+   "front": "Supervised",
+   "back": "Labelled data; classification (categorical) or regression (real)"
+  },
+  {
+   "tag": "Concept",
+   "front": "Unsupervised",
+   "back": "No labels; small intra-, large inter-cluster distance"
+  },
+  {
+   "tag": "Concept",
+   "front": "Reinforcement",
+   "back": "Agent; delayed reward or penalty; trial and error"
+  },
+  {
+   "tag": "Concept",
+   "front": "Semi-supervised",
+   "back": "Few labels + many unlabelled (Google Photos)"
+  },
+  {
+   "tag": "Concept",
+   "front": "Online learning",
+   "back": "One instance at a time"
+  },
+  {
+   "tag": "Concept",
+   "front": "Instance vs model based",
+   "back": "Compare with stored points vs build a model"
+  },
+  {
+   "tag": "Rule",
+   "front": "When not to use ML",
+   "back": "When the answer can be computed exactly (payroll)"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "q": "Predicting tomorrow’s temperature in °C from today’s readings is…",
+   "options": [
+    "Classification",
+    "Regression",
+    "Clustering",
+    "Reinforcement"
+   ],
+   "answer": 1,
+   "explain": "Real-valued target.",
+   "set": "Types"
+  },
+  {
+   "type": "mcq",
+   "q": "Grouping customers with no labels is…",
+   "options": [
+    "Classification",
+    "Regression",
+    "Unsupervised",
+    "Reinforcement"
+   ],
+   "answer": 2,
+   "explain": "No target.",
+   "set": "Types"
+  },
+  {
+   "type": "mcq",
+   "q": "For a spam filter, “% of emails correctly classified” is…",
+   "options": [
+    "T",
+    "P",
+    "E",
+    "A feature"
+   ],
+   "answer": 1,
+   "explain": "The performance measure.",
+   "set": "T P E"
+  },
+  {
+   "type": "mcq",
+   "q": "k-NN is…",
+   "options": [
+    "Model-based",
+    "Instance-based",
+    "Reinforcement",
+    "Batch only"
+   ],
+   "answer": 1,
+   "explain": "Compares with stored points.",
+   "set": "Types"
+  },
+  {
+   "type": "numeric",
+   "q": "Errors 1.48, 6.25, 2.05, 6.49. MAE?",
+   "answer": 4.0675,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "16.27/4.",
+   "set": "Error"
+  },
+  {
+   "type": "mcq",
+   "q": "A robot learns to walk from falls and successes. Type?",
+   "options": [
+    "Supervised",
+    "Unsupervised",
+    "Reinforcement",
+    "Semi-supervised"
+   ],
+   "answer": 2,
+   "explain": "Reward/penalty feedback.",
+   "set": "Types"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Mitchell’s definition",
+   "formula": "Improve on T, measured by P, from experience E",
+   "note": "M1 s. 17 · Page 17"
+  },
+  {
+   "name": "Mean absolute error",
+   "formula": "MAE = (1/n) Σ |Ŷᵢ − Yᵢ|",
+   "note": "M1 s. 55 · Page 55"
+  }
+ ]
+}

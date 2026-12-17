@@ -1,7 +1,9 @@
 /* The Classroom: a static, content-driven study site.
    Routes (hash based, so it works on any static host incl. GitHub Pages):
-     #/                                   dashboard: all semesters and courses
-     #/<sem>/<course>                     a classroom: the course's syllabus board
+     #/                                   Academics: the selected semester's courses
+     #/electives                          the AI/ML elective planning board (electives/board.html)
+     #/research                           research papers (selected semester)
+     #/<sem>/<course>[/papers|mocks|visuals]  a course: Academics (chapters) or one of its tabs
      #/<sem>/<course>/<chapter>/<tab>[/n] a lesson: lesson | worked | lab | cards | quiz | sheet
    All content comes from content/catalog.json and the chapter JSON files it points to. */
 (function () {
@@ -98,9 +100,14 @@
     }
     return catalog;
   }
+  const chapterLoads = {};
   async function loadChapter(meta) {
     if (!meta.file) return null;
-    if (!chapterCache[meta.file]) chapterCache[meta.file] = await getJSON(meta.file);
+    /* one request per file, shared by every caller while it is in flight */
+    if (!chapterCache[meta.file]) {
+      chapterLoads[meta.file] = chapterLoads[meta.file] || getJSON(meta.file).finally(() => { delete chapterLoads[meta.file]; });
+      chapterCache[meta.file] = await chapterLoads[meta.file];
+    }
     return chapterCache[meta.file];
   }
   function find(semId, courseId, chId) {
@@ -177,11 +184,11 @@
       <p>${esc(err.message || err)}</p>
       ${local ? `<p>This page reads its lessons from <code>content/content-bundle.js</code>. If you just added or edited content, rebuild the bundle in the classroom folder:</p>
       <div class="formula">python3 build-content.py</div><p>Then reload this page.</p>` : '<p>Check that the file path in <code>content/catalog.json</code> is right and the JSON is valid.</p>'}
-      <p><a class="btn btn-chalk" href="#/">Back to the dashboard</a></p></div></section>`;
+      <p><a class="btn btn-chalk" href="#/">Back to the home page</a></p></div></section>`;
   }
 
   /* helpers shared by the dashboard and course pages */
-  const courseColor = (c) => esc(c.color || '#4318FF');
+  const courseColor = (c) => esc(c.color || '#C2551A');
   function courseStats(sem, c) {
     const ready = c.chapters.filter((ch) => ch.file && !ch.comingSoon);
     const scores = ready.map((ch) => P.score(`${sem.id}/${c.id}/${ch.id}`, chapterCache[ch.file]));
@@ -298,41 +305,131 @@
   /* green blinking "Current" badge for the semester in progress (catalog: "current": true) */
   const liveBadge = () => '<span class="live-badge" title="Current semester"><span class="live-dot" aria-hidden="true"></span>Current</span>';
 
-  /* Dashboard: every problem flagged `revisit` in any loaded chapter, so nothing pending is missed */
-  function homePendingHTML(only) {
-    const items = [];
-    catalog.semesters.forEach((sem) => sem.courses.filter((c) => !only || c === only).forEach((c) => c.chapters.forEach((ch) => {
-      const data = ch.file && chapterCache[ch.file];
-      (data?.worked || []).forEach((w, i) => {
-        if (w.revisit) items.push({ course: c, href: `#/${sem.id}/${c.id}/${ch.id}/pending/${i + 1}`, where: ch.label || (ch.number != null ? `L${ch.number}` : ch.title), w });
-      });
-    })));
-    if (!items.length) return '';
-    const courses = [...new Set(items.map((x) => x.course))];
-    const opened = store.get('classroom.homePendingOpen', {}) || {};
-    return `<section class="pending-box home-pending" aria-label="Pending: problems to revisit">
-        <h3>Pending · revisit (${items.length})</h3>
-        ${courses.map((c) => { const its = items.filter((x) => x.course === c); return `<details class="hp-course" data-c="${esc(c.id)}"${only || opened[c.id] ? ' open' : ''}>
-          <summary><b>${esc(c.code || '')}</b> ${esc(c.title)} · ${its.length}</summary>
-          <ul>${its.map((x) => `<li><a href="${x.href}">${esc(x.where)} · ${md(x.w.title)}</a>${x.w.revisit.note ? `<span class="pending-why">${md(x.w.revisit.note)}</span>` : ''}</li>`).join('')}</ul></details>`; }).join('')}
-      </section>`;
+
+  /* ---------- home page (#/): the story so far, with a ball that does gradient descent ---------- */
+  const LN_QUOTES = [
+    'You are not stuck. You are at a saddle point with great potential.',
+    'Learning rate too high? Breathe. Too low? Take a bigger step.',
+    'Even transformers need attention. Take a break, then come back.',
+    'Dropout is a regulariser. Dropping out is not.',
+    'You don’t need to see the whole mountain. Only the next step downhill.',
+    'Underfitting today? Add more data: try again tomorrow.',
+    'Regularise your sleep, not your dreams.',
+    'p < 0.05: the evidence suggests you are doing great.',
+    'Every epoch counts, especially the boring ones.',
+    'Vanishing gradient? Add a skip connection back to why you started.'
+  ];
+  /* catalog.updates: [{ at: ISO time, items: [{ icon, text, href }] }], newest first: "Last added awesomeness" */
+  function viewLanding() {
+    setCrumbs([{ label: 'Home' }]); setTitle('');
+    const p = profile();
+    const all = Object.values(progress);
+    const sum = (f) => all.reduce((a, x) => a + (x[f]?.length || 0), 0);
+    const sems = catalog.semesters;
+    const done = sems.find((s) => !s.current && s.courses.length) || sems[0];
+    const next = sems.find((s) => s.current) || sems[sems.length - 1];
+    const ready = done.courses.reduce((a, c) => a + courseStats(done, c).ready, 0);
+    const now = new Date(), hr = now.getHours();
+    const hello = hr < 5 ? 'Still up? Iconic' : hr < 12 ? 'GM' : hr < 17 ? 'Hey bestie' : 'Evening grind mode';
+    const today = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const last = store.get('classroom.last', null);
+    const stats = [['📖', ready, 'chapters cooked'], ['✅', sum('worked'), 'problems ate'], ['🃏', sum('known'), 'cards locked in'], ['🏆', all.filter((x) => x.quizBest).length, 'quizzes slayed']];
+    const ref = done.courses.find((c) => c.chapters.some((ch) => ch.id === 'ref-tables'));
+    const apps = [
+      ['📚', 'Academics', `${done.title}: every course, no skips`, `#/${done.id}`, 'lav'],
+      ['🎓', 'AI/ML electives', 'NLP + Cyber Security era 🛡️', 'electives/board.html', 'peach'],
+      ['🔬', 'Research papers', 'Big-brain reads, by topic', '#/research', 'mint'],
+      ...(ref ? [['📐', 'Stats tables', 'z, t, χ², F: the cheat codes', `#/${done.id}/${ref.id}/ref-tables/lesson`, 'sky']] : []),
+      ['⏳', next.title, next.courses.length ? `${next.courses.length} courses` : 'Loading… don’t early-stop', `#/${next.id}`, 'pink']
+    ];
+    const loss = 'M 20 40 C 150 40, 220 210, 320 200 C 400 192, 420 130, 480 140 C 560 150, 620 270, 760 268 C 860 266, 920 228, 980 214';
+    const ups = (catalog.updates || []).slice().sort((x, y) => String(y.at).localeCompare(String(x.at)));
+    const when = (iso) => { const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
+    const feed = (u) => u.items.map((x) => `<li><span class="pt-feed-ic" aria-hidden="true">${esc(x.icon || '✨')}</span>${x.href ? `<a href="${esc(x.href)}">${md(x.text)}</a>` : `<span>${md(x.text)}</span>`}</li>`).join('');
+    const epochs = [
+      ['Random initialisation', 'Weights at random, a calendar with no free slots, and four courses walking in.'],
+      ['The vanishing-gradient nights', 'Eigenvalues that wouldn’t cooperate, a p-value of 0.06, and coffee that needed its own coffee.'],
+      ['Momentum', 'Small steps, many epochs. Yesterday’s effort refusing to stop.'],
+      ['The why', 'To teach machines to spot harassment, deepfakes and online abuse, so the internet is safer for women.'],
+      ['Next epoch, please', `Loading ${next.title}… please do not early-stop.`]
+    ];
+    app.innerHTML = `<div class="portal">
+      <section class="pt-welcome">
+        <div class="pt-welcome-text">
+          <p class="pt-date"><span class="pt-sticker pt-s1">main character arc 🎬</span> ${esc(today)}</p>
+          <h1>${hello}, ${esc(p.name)} <span class="pt-wave" aria-hidden="true">👋</span></h1>
+          <p class="pt-tag">Every expert was once a very confused gradient. ${done.title}: <b>trained ✓</b>. ${esc(next.title)}: <b>loading</b>. No cap. 🧢</p>
+          <div class="pt-stats">${stats.map(([i, n, l]) => `<span class="pt-stat"><span aria-hidden="true">${i}</span><b data-n="${n}">${n}</b> ${l}</span>`).join('')}</div>
+        </div>
+        <figure class="pt-curve">
+          <svg viewBox="0 0 1000 300" role="img" aria-label="A smiling ball rolls down a loss curve to the lowest point marked A+">
+            
+            <path id="lnPath" d="${loss}" fill="none" stroke="#B9A8F5" stroke-width="7" stroke-linecap="round"/>
+            <g class="ln-flag"><line x1="760" y1="268" x2="760" y2="196" stroke="#2A1A10" stroke-width="3"/><path d="M760 196 l44 12 l-44 12 z" fill="#8FD6B4"/><text x="772" y="214" class="ln-flag-t">A+</text></g>
+            <g class="ln-ball" tabindex="0" role="button" aria-label="Give the ball some momentum">
+              <animateMotion dur="11s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.25;0.33;0.4;0.48;0.56;0.78;1" keyPoints="0;0.36;0.32;0.36;0.33;0.46;0.79;0.79"><mpath href="#lnPath"/></animateMotion>
+              <g transform="translate(0,-21)"><circle r="20" fill="#FFD98A" stroke="#E8A33D" stroke-width="2"/>
+                <circle cx="-7" cy="-4" r="3.2" fill="#2A1A10"/><circle cx="7" cy="-4" r="3.2" fill="#2A1A10"/>
+                <path d="M-7 6 q7 7 14 0" fill="none" stroke="#2A1A10" stroke-width="2.4" stroke-linecap="round"/></g>
+            </g>
+          </svg>
+          <figcaption><span class="ln-bubble" id="ln-bubble" hidden>Wheee! Momentum ✨</span>Click the ball: it’s doing gradient descent, just like you.</figcaption>
+        </figure>
+      </section>
+
+      <div class="pt-ticker" aria-hidden="true"><div class="pt-ticker-in">${Array(2).fill(['p < 0.05 or it didn’t happen', 'gradient descent is my cardio', 'lowkey cracked at Bayes', 'touch grass after this chapter', 'it’s giving eigenvector', 'overfitting? not in this house', 'backprop and chill', 'σ is my love language']).flat().map((x) => `<span>✦ ${x}</span>`).join('')}</div></div>
+      ${last ? `<a class="pt-resume" href="${esc(last.href)}" style="--door:${esc(last.color || '#C2551A')}">
+        <span class="pt-resume-ic" aria-hidden="true">▶</span>
+        <span class="pt-resume-t"><small>pick up where you ghosted it 👻</small><b>${esc(last.title)}</b><span>${esc(last.course)}${last.tab ? ` · ${esc(last.tab)}` : ''}</span></span>
+        <span class="pt-resume-go">Let’s go →</span></a>` : ''}
+
+      <section class="pt-block" aria-label="Quick launch">
+        <h2 class="pt-h">Quick launch <span class="pt-sticker pt-s2">speedrun it ⚡</span></h2>
+        <div class="pt-apps">${apps.map(([i, t, d, h, c]) => `<a class="pt-app pt-${c}" href="${esc(h)}"${h.startsWith('#') ? '' : ' target="_blank" rel="noopener"'}><span class="pt-app-ic" aria-hidden="true">${i}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div>
+      </section>
+
+      <div class="pt-grid">
+        <aside class="pt-side">
+          ${ups.length ? `<section class="pt-block pt-notice" aria-label="Last added awesomeness">
+            <h2 class="pt-h">📌 Last added awesomeness <span class="pt-sticker pt-s3">fresh drops</span></h2>
+            <p class="pt-when">Updated ${when(ups[0].at)}</p>
+            ${(() => { const its = ups.flatMap((u) => u.items); return `<ul class="pt-feed">${feed({ items: its.slice(0, 5) })}</ul>${its.length > 5 ? `<details class="pt-older"><summary>Show ${its.length - 5} more</summary><ul class="pt-feed">${feed({ items: its.slice(5) })}</ul></details>` : ''}`; })()}
+          </section>` : ''}
+          <section class="pt-block pt-quote"><h2 class="pt-h">💬 Vibe check</h2><p id="ln-q">“${esc(LN_QUOTES[now.getDate() % LN_QUOTES.length])}”</p><button type="button" class="btn" id="ln-more">🎲 Reroll</button></section>
+        </aside>
+      </div>
+
+      <section class="pt-block" aria-label="My journey">
+        <h2 class="pt-h">The lore <span class="pt-sticker pt-s4">5 epochs, 0 skips 📜</span></h2>
+        <ol class="pt-journey">${epochs.map(([t, d], i) => `<li class="${i === 4 ? 'now' : ''}"><span class="pt-ep">Epoch ${i + 1}</span><b>${esc(t)}</b><span>${esc(d)}</span>${i === 3 ? '<a href="electives/board.html" target="_blank" rel="noopener">See the elective board →</a>' : ''}</li>`).join('')}</ol>
+      </section>
+    </div>`;
+    let q = now.getDate() % LN_QUOTES.length;
+    app.querySelector('#ln-more').addEventListener('click', () => { q = (q + 1 + Math.floor(Math.random() * (LN_QUOTES.length - 1))) % LN_QUOTES.length; const el = app.querySelector('#ln-q'); el.classList.remove('pop'); void el.offsetWidth; el.textContent = `“${LN_QUOTES[q]}”`; el.classList.add('pop'); });
+    const ball = app.querySelector('.ln-ball'), bub = app.querySelector('#ln-bubble');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { ball.querySelector('animateMotion')?.remove(); ball.setAttribute('transform', 'translate(760 268)'); }
+    const boing = () => { ball.classList.remove('boing'); void ball.getBoundingClientRect(); ball.classList.add('boing'); bub.hidden = false; clearTimeout(boing.t); boing.t = setTimeout(() => { bub.hidden = true; }, 1600); };
+    ball.addEventListener('click', boing);
+    ball.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); boing(); } });
   }
 
-  function viewHome() {
-    setCrumbs([{ label: 'Dashboard' }]); setTitle('');
+  function viewHome(sem0) {
+    const sem = sem0 || selectedSem();
+    setCrumbs([{ label: 'Home', href: '#/' }, { label: `Academics · ${sem.title}` }]); setTitle(`${sem.title} · Academics`);
     /* totals across every chapter you have touched */
     const all = Object.values(progress);
     const sum = (f) => all.reduce((a, p) => a + (p[f]?.length || 0), 0);
-    const courses = catalog.semesters.flatMap((sem) => sem.courses.map((c) => ({ sem, c, st: courseStats(sem, c) })));
+    const courses = sem.courses.map((c) => ({ sem, c, st: courseStats(sem, c) }));
     const chaptersReady = courses.reduce((a, x) => a + x.st.ready, 0);
     const overall = chaptersReady ? courses.reduce((a, x) => a + x.st.pct * x.st.ready, 0) / chaptersReady : 0;
-    const last = store.get('classroom.last', null);
+    const last0 = store.get('classroom.last', null);
+    const last = last0 && String(last0.href || '').startsWith(`#/${sem.id}/`) ? last0 : null;
     const tiles = [
       ['📚', courses.length, 'Courses'],
-      ['📖', chaptersReady, 'Chapters ready'],
-      ['✓', sum('worked'), 'Problems solved'],
-      ['🃏', sum('known'), 'Flashcards known'],
-      ['★', all.filter((p) => p.quizBest).length, 'Quizzes taken']
+      ['📖', chaptersReady, 'Chapters cooked'],
+      ['✅', sum('worked'), 'Problems ate'],
+      ['🃏', sum('known'), 'Cards locked in'],
+      ['🏆', all.filter((p) => p.quizBest).length, 'Quizzes slayed']
     ];
     app.innerHTML = `
       <section class="dash-hero">
@@ -342,23 +439,25 @@
           <p>${esc(catalog.school?.intro || 'Pick a course. Every chapter has a lesson, worked problems, a lab bench, flashcards, a pop quiz and a cheat sheet.')}</p>
         </div>
         <div class="dash-hero-side">
+          ${mascotHTML()}
           ${ring(overall, 'of all ready chapters done')}
           <span class="dash-hero-cap">overall progress</span>
         </div>
       </section>
-      ${last ? `<a class="continue-card" href="${esc(last.href)}" style="--door:${esc(last.color || '#4318FF')}">
+      ${last ? `<a class="continue-card" href="${esc(last.href)}" style="--door:${esc(last.color || '#C2551A')}">
         <span class="cc-icon" aria-hidden="true">▶</span>
-        <span class="cc-text"><span class="cc-label">Continue where you left off</span>
+        <span class="cc-text"><span class="cc-label">pick up where you ghosted it 👻</span>
           <span class="cc-title">${esc(last.title)}</span><span class="cc-sub">${esc(last.course)}${last.tab ? ` · ${esc(last.tab)}` : ''}</span></span>
-        <span class="cc-go">Resume →</span></a>` : ''}
-      ${weightageHTML(catalog.school?.schedule, 'home-schedule')}
+        <span class="cc-go">Let’s go →</span></a>` : ''}
+      ${weightageHTML(sem.schedule, `${sem.id}-schedule`)}
       <section class="stat-tiles">
         ${tiles.map(([i, n, l]) => `<div class="stat-tile"><span class="st-icon" aria-hidden="true">${i}</span><span class="st-num">${n}</span><span class="st-label">${l}</span></div>`).join('')}
       </section>
-      ${catalog.semesters.map((sem) => `
+      ${[sem].map((sem) => `
         <section class="dash-section">
           <div class="section-head"><h2>${esc(sem.title)}</h2>${sem.current ? liveBadge() : ''}${sem.subtitle ? `<span class="muted">${esc(sem.subtitle)}</span>` : ''}</div>
           ${weightageHTML(sem.overlap, `${sem.id}-overlap`)}
+          ${sem.courses.length ? '' : emptyHTML(sem, 'courses')}
           <div class="course-grid">
             ${sem.courses.map((c) => {
               const st = courseStats(sem, c);
@@ -369,15 +468,13 @@
                   ${c.teacher ? `<span class="cc-teacher">${esc(c.teacher)}</span>` : ''}
                   <span class="cc-meta"><span>${st.ready} of ${st.total} chapters ready</span><span>${Math.round(st.pct * 100)}%</span></span>
                   <span class="bar"><span style="width:${Math.round(st.pct * 100)}%"></span></span>
-                  <span class="cc-open">Open course →</span>
+                  <span class="cc-open">Let’s go →</span>
                 </span>
               </a>`;
             }).join('')}
           </div>
         </section>`).join('')}`;
-    app.querySelectorAll('details.hp-course').forEach((d) => d.addEventListener('toggle', () => {
-      const o = store.get('classroom.homePendingOpen', {}) || {}; o[d.dataset.c] = d.open; store.set('classroom.homePendingOpen', o);
-    }));
+    wireEmpty();
     /* optional catalog.school.schedule and sem.overlap (same shape as course.weightage) */
     app.querySelectorAll('details.weightage').forEach((d) => d.addEventListener('toggle', (ev) => {
       const all = store.get('classroom.wtOpen', {}) || {};
@@ -385,9 +482,7 @@
       store.set('classroom.wtOpen', all);
     }));
     // warm the cache so the progress bars fill in
-    catalog.semesters.forEach((s) => s.courses.forEach((c) => c.chapters.forEach((ch) => {
-      if (ch.file && !ch.comingSoon && !chapterCache[ch.file]) loadChapter(ch).then(() => { if (location.hash.replace(/^#\/?/, '') === '') viewHome(); }).catch(() => {});
-    })));
+    warm(sem.courses.flatMap((c) => c.chapters), () => { if (location.hash === `#/${sem.id}`) viewHome(sem); });
   }
 
   /* Optional table.chart draws the table as a chart; the table itself then folds into "Show the numbers".
@@ -495,19 +590,45 @@
     return `<div class="plan-list">${g.items.map((x, k) => `${k === 0 ? '<h3 class="plan-sub">Top five: study these first</h3>' : k === 5 ? '<h3 class="plan-sub">Then, if time is left</h3>' : ''}${row(x, k)}`).join('')}</div>`;
   }
 
-  function viewCourseInner(sem, course) {
-    setCrumbs([{ label: 'Dashboard', href: '#/' }, { label: course.title }]); setTitle(course.title);
-    /* chapters can set "group" (e.g. "Exam hall"); groups appear in order of first use */
-    const groups = [];
-    course.chapters.forEach((ch, i) => {
-      const name = ch.group || 'Chapters';
-      let g = groups.find((x) => x.name === name);
-      if (!g) { g = { name, intro: (course.groupIntros || {})[name], items: [] }; groups.push(g); }
-      g.items.push({ ch, i });
-    });
+  /* ---------- character: Gradi the mascot (the gradient-descent ball), confetti, sticker toasts ---------- */
+  const GRADI_QUIPS = [
+    'Lowkey proud of you rn ✨', 'One more step downhill 📉', 'Hydrate. Then derivate 💧', 'Main character study session 🎬',
+    'We don’t skip steps in this house 🙅', 'Your loss is literally going down 📈', 'Stats? Easy. Vibes? Immaculate 💅',
+    'Bestie, the exam fears YOU 😤', 'p-hacking is not self-care 🚫', 'Touch grass after this chapter 🌱',
+    'Eigen-cute, eigen-smart 💜', 'Backprop and chill 🧊', 'Slay the formula, not the formatting 💯', 'No cap, you got this 🧢'
+  ];
+  const quip = () => GRADI_QUIPS[Math.floor(Math.random() * GRADI_QUIPS.length)];
+  const gradiSVG = (size = 46) => `<svg viewBox="-24 -24 48 48" width="${size}" height="${size}" aria-hidden="true"><circle r="21" fill="#FFF0C9" stroke="#2A1A10" stroke-width="2.5"/><circle cx="-7" cy="-4" r="3.4" fill="#2A1A10"/><circle cx="7" cy="-4" r="3.4" fill="#2A1A10"/><circle cx="-5.8" cy="-5.2" r="1.1" fill="#fff"/><circle cx="8.2" cy="-5.2" r="1.1" fill="#fff"/><path d="M-7 6 q7 7 14 0" fill="none" stroke="#2A1A10" stroke-width="2.5" stroke-linecap="round"/><circle cx="-13" cy="4" r="3" fill="#FFD3A8"/><circle cx="13" cy="4" r="3" fill="#FFD3A8"/></svg>`;
+  const mascotHTML = (say) => `<button type="button" class="gradi" title="Gradi says hi. Click for another one."><span class="gradi-bub">${esc(say || quip())}</span>${gradiSVG()}</button>`;
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest?.('.gradi'); if (!g) return;
+    g.querySelector('.gradi-bub').textContent = quip();
+    g.classList.remove('hop'); void g.offsetWidth; g.classList.add('hop');
+  });
+  function confetti(n = 46) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+    const cols = ['#FFF0C9', '#FFD3A8', '#2A1A10', '#ffffff', '#F5B560', '#F5B560'];
+    box.innerHTML = Array.from({ length: n }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${cols[i % cols.length]};animation-delay:${Math.random() * .25}s;animation-duration:${1.1 + Math.random() * .9}s;--r:${Math.random() * 720 - 360}deg;--x:${Math.random() * 160 - 80}px;${i % 3 ? '' : 'border-radius:50%;'}"></i>`).join('');
+    document.body.appendChild(box); setTimeout(() => box.remove(), 2400);
+  }
+  function toast(msg) {
+    const el = document.createElement('div'); el.className = 'gz-toast'; el.setAttribute('role', 'status');
+    el.innerHTML = `${gradiSVG(30)}<span>${esc(msg)}</span>`;
+    document.body.appendChild(el); setTimeout(() => el.classList.add('out'), 2200); setTimeout(() => el.remove(), 2700);
+  }
+
+  /* chapter subtitle: source on line 1 (Module 9 · T1 Chapter 11), topics on line 2 */
+  function subtitleHTML(s) {
+    const parts = String(s).split(' · ');
+    const i = parts.findIndex((x, k) => k > 0 && x.includes(',') && !/slides|Pages|\.pdf|Webinar/i.test(x));
+    if (i < 1) return md(s);
+    return `<span class="rs-src">${md(parts.slice(0, i).join(' · '))}</span><span class="rs-topics">${md(parts.slice(i).join(' · '))}</span>`;
+  }
+
+  function courseBannerHTML(sem, course) {
     const st = courseStats(sem, course);
-    const winfo = weightInfo(course);
-    app.innerHTML = `
+    return `
       <section class="course-banner" style="--door:${courseColor(course)}">
         <div class="cb-text">
           <p class="eyebrow light">${esc([course.code, course.room, sem.title].filter(Boolean).join(' · '))}</p>
@@ -516,13 +637,47 @@
           ${course.exam ? `<p class="cb-exam">${md(course.exam)}</p>` : ''}
         </div>
         <div class="cb-stats">
+          ${mascotHTML()}
           ${ring(st.pct, 'of this course done')}
           <div class="cb-nums"><span><b>${st.ready}</b> / ${st.total} chapters ready</span><span><b>${st.done}</b> completed</span></div>
         </div>
-      </section>
-      ${homePendingHTML(course)}
+      </section>`;
+  }
+  /* every course has four tabs: Academics, Previous papers, Mock tests, Visualisations */
+  const COURSE_TABS = [
+    { id: '', label: 'Academics', icon: '📚' },
+    { id: 'papers', label: 'Previous papers', icon: '📝' },
+    { id: 'mocks', label: 'Mock tests', icon: '⏱️' },
+    { id: 'visuals', label: 'Visualisations', icon: '📊' }
+  ];
+  const COURSE_TAB_IDS = COURSE_TABS.map((t) => t.id).filter(Boolean);
+  const coursePapers = (c) => c.chapters.filter((ch) => isPaperGroup(ch.group));
+  const coursePractice = (c) => c.chapters.filter((ch) => isPracticeGroup(ch.group));
+  function courseTabsHTML(sem, course, active) {
+    const n = { papers: coursePapers(course).length, mocks: (course.mocks || []).length + coursePractice(course).length };
+    return `<nav class="course-tabs" aria-label="${esc(course.title)} sections">${COURSE_TABS.map((t) => `<a class="course-tab${t.id === active ? ' on' : ''}" href="#/${sem.id}/${course.id}${t.id ? '/' + t.id : ''}"${t.id === active ? ' aria-current="page"' : ''}><span aria-hidden="true">${t.icon}</span><span>${esc(t.label)}</span>${n[t.id] ? `<span class="ct-n">${n[t.id]}</span>` : ''}</a>`).join('')}</nav>`;
+  }
+  function courseTabCrumbs(sem, course, tab) {
+    const t = COURSE_TABS.find((x) => x.id === tab);
+    setCrumbs([{ label: 'Academics', href: `#/${sem.id}` }, { label: course.title, href: `#/${sem.id}/${course.id}` }, { label: t.label }]);
+    setTitle(`${t.label} · ${course.title}`);
+  }
+
+  function viewCourseInner(sem, course) {
+    setCrumbs([{ label: 'Academics', href: `#/${sem.id}` }, { label: course.title }]); setTitle(course.title);
+    /* chapters can set "group" (e.g. "Exam hall"); groups appear in order of first use.
+       Past papers live in the Previous papers tab, practice papers in Mock tests. */
+    const groups = [];
+    course.chapters.forEach((ch, i) => {
+      if (isPaperGroup(ch.group) || isPracticeGroup(ch.group)) return;
+      const name = ch.group || 'Chapters';
+      let g = groups.find((x) => x.name === name);
+      if (!g) { g = { name, intro: (course.groupIntros || {})[name], items: [] }; groups.push(g); }
+      g.items.push({ ch, i });
+    });
+    const winfo = weightInfo(course);
+    app.innerHTML = `${courseBannerHTML(sem, course)}${courseTabsHTML(sem, course, '')}
       ${targetHTML(course.target)}
-      ${mocksHTML(course.mocks)}
       ${weightageHTML(course.weightage, course.id)}
       ${course.description ? `<div class="info-card">${md(course.description)}</div>` : ''}
       ${groups.map((g) => `
@@ -555,11 +710,9 @@
       all[ev.target.dataset.course] = ev.target.open;
       store.set('classroom.wtOpen', all);
     });
-    course.chapters.forEach((ch) => {
-      if (ch.file && !ch.comingSoon && !chapterCache[ch.file]) loadChapter(ch).then(() => {
-        const parts = location.hash.replace(/^#\/?/, '').split('/');
-        if (parts.length === 2 && parts[1] === course.id) viewCourse(sem, course);
-      }).catch(() => {});
+    warm(course.chapters, () => {
+      const parts = location.hash.replace(/^#\/?/, '').split('/');
+      if (parts.length === 2 && parts[1] === course.id) viewCourse(sem, course);
     });
   }
 
@@ -578,11 +731,8 @@
     const tabs = TABS.filter((t) => t.has(ch));
     const fam = (ch.families || []).map((f) => ({ id: 'f-' + f.id, label: f.label, icon: f.icon || '◆' }));
     if (fam.length) tabs.splice(Math.max(1, tabs.findIndex((t) => t.id === 'lesson') + 1), 0, ...fam);
-    /* a red "Pending" tab first in the row while any problem is flagged `revisit` (not the default landing tab) */
-    const nPending = (ch.worked || []).filter((w) => w.revisit).length;
-    if (nPending) tabs.unshift({ id: 'pending', label: `Pending (${nPending})`, icon: '↻', cls: 'tab-pending' });
-    if (!tabs.find((t) => t.id === tab)) tab = tabs.find((t) => t.id !== 'pending')?.id;
-    setCrumbs([{ label: 'Dashboard', href: '#/' }, { label: course.title, href: `#/${sem.id}/${course.id}` }, { label: meta.label ? meta.title : `Ch ${meta.number ?? ''} · ${ch.title || meta.title}` }]);
+    if (!tabs.find((t) => t.id === tab)) tab = tabs[0]?.id;
+    setCrumbs([{ label: 'Academics', href: `#/${sem.id}` }, { label: course.title, href: `#/${sem.id}/${course.id}` }, { label: meta.label ? meta.title : `Ch ${meta.number ?? ''} · ${ch.title || meta.title}` }]);
     setTitle(ch.title || meta.title);
     store.set('classroom.last', { href: `${base}/${tab}`, title: ch.title || meta.title, course: course.title, color: course.color, tab: tabs.find((t) => t.id === tab)?.label });
 
@@ -591,10 +741,10 @@
         <div>
           <p class="eyebrow"><a href="#/${sem.id}/${course.id}" style="--door:${courseColor(course)}" class="eyebrow-course">${esc(course.code || course.title)}</a> · ${esc(meta.label || `Chapter ${meta.number ?? ''}`)} ${phaseHTML(meta.phase)}${meta.weight?.outOf ? ` <span class="eyebrow-weight ${weightLevel(meta.weight).cls}">End-sem: ${meta.weight.marks}/${meta.weight.outOf} marks · ${Math.round(meta.weight.marks / meta.weight.outOf * 1000) / 10}%</span>${perPaperHTML(meta.weight)}` : ''}</p>
           <h1 class="room-title">${esc(ch.title || meta.title)}</h1>
-          ${ch.subtitle ? `<div class="room-sub">${md(ch.subtitle)}${ch.readme ? ' ' + infoHTML(readmeHTML(ch.readme), 'How to read this chapter: pages, symbols, sources') : ''}</div>` : ''}
+          ${ch.subtitle ? `<div class="room-sub">${subtitleHTML(ch.subtitle)}${ch.readme ? ' ' + infoHTML(readmeHTML(ch.readme), 'How to read this chapter: pages, symbols, sources') : ''}</div>` : ''}
           ${needsHTML(meta, sem, course, true)}
         </div>
-        <div class="report-card" title="Your progress on this chapter">${reportCard(P.score(key, ch))}</div>
+        <div class="lh-side">${mascotHTML()}<div class="report-card" title="Your progress on this chapter">${reportCard(P.score(key, ch))}</div></div>
       </section>
       <nav class="desk-tabs" role="tablist">
         ${tabs.map((t) => `<a role="tab" class="desk-tab ${t.cls || ''} ${t.id === tab ? 'on' : ''}" aria-selected="${t.id === tab}" href="${base}/${t.id}"><span class="ti">${t.icon}</span>${t.label}</a>`).join('')}
@@ -603,7 +753,7 @@
     const body = document.getElementById('tab-body');
     const ctx = { ch, key, base, body, sub, course, meta };
     if (tab.startsWith('f-')) return tabFamily(ctx, ch.families.find((f) => 'f-' + f.id === tab));
-    ({ pending: tabPending, lesson: tabLesson, worked: tabWorked, lab: tabLab, cards: tabCards, quiz: tabQuiz, sheet: tabSheet })[tab](ctx);
+    ({ lesson: tabLesson, worked: tabWorked, lab: tabLab, cards: tabCards, quiz: tabQuiz, sheet: tabSheet })[tab](ctx);
   }
 
   const reportCard = (s) => `${ring(s, 'of this chapter done')}<span class="rc-text"><span class="rc-label">Your progress</span>${stars(s)}</span>`;
@@ -750,7 +900,7 @@
     const rest = ch.worked.map((_, i) => i).filter((i) => !inFamily.has(i));
     const picker = fams.length ? `<p class="tab-intro">The problems are grouped by test. Pick one:</p>
       <div class="btn-row family-links">${fams.map((f) => `<a class="btn btn-chalk" href="${base}/f-${f.id}">${esc(f.icon || '◆')} ${esc(f.label)} (${familyProblems(ch, f).length})</a>`).join('')}</div>` : '';
-    ctx.body.innerHTML = `${pendingHTML(ch, rest, (i) => `${base}/worked/${i + 1}`)}${t ? treeMap(t.board.title || 'Which test do I use?', t.tree, widgets) : ''}${picker}${rest.length ? '<div class="worked-list"></div>' : ''}`;
+    ctx.body.innerHTML = `${t ? treeMap(t.board.title || 'Which test do I use?', t.tree, widgets) : ''}${picker}${rest.length ? '<div class="worked-list"></div>' : ''}`;
     if (rest.length) renderWorked(ctx, ctx.body.querySelector('.worked-list'), fams.length ? rest : null);
   }
 
@@ -883,12 +1033,11 @@
       </section>` : ''}
       <div class="notebooks${mustOnly ? ' must-only' : ''}">
       ${idx.map((i) => [ch.worked[i], i]).map(([w, i]) => `
-        <article class="notebook${w.revisit ? ' nb-revisit' : ''}${w.sirPick ? ' nb-sirpick' : ''}${w.priority === 'optional' ? ' nb-optional' : ''}" data-i="${i}" data-phase="${phases[i]}"${visible(i) ? '' : ' hidden'}>
-          <header><span class="nb-num">Problem ${i + 1}</span>${prioHTML(w)}${phases[i] ? `<span class="tag tag-phase ph-${phases[i]}" title="${PHASE_TAG[phases[i]][1]}">${PHASE_TAG[phases[i]][0]}</span>` : ''}${timeHTML(w, ctx.course)}${w.revisit ? '<span class="tag tag-revisit">↻ Revisit</span>' : ''}${w.sirPick ? '<span class="tag tag-sirpick" title="Saurabh sir asked the class to solve this">👨‍🏫 Sir\'s pick</span>' : ''}${done.includes(i) ? '<span class="tick">✓ done</span>' : ''}
+        <article class="notebook${w.sirPick ? ' nb-sirpick' : ''}${w.priority === 'optional' ? ' nb-optional' : ''}" data-i="${i}" data-phase="${phases[i]}"${visible(i) ? '' : ' hidden'}>
+          <header><span class="nb-num">Problem ${i + 1}</span>${prioHTML(w)}${phases[i] ? `<span class="tag tag-phase ph-${phases[i]}" title="${PHASE_TAG[phases[i]][1]}">${PHASE_TAG[phases[i]][0]}</span>` : ''}${timeHTML(w, ctx.course)}${w.sirPick ? '<span class="tag tag-sirpick" title="Saurabh sir asked the class to solve this">👨‍🏫 Sir\'s pick</span>' : ''}${done.includes(i) ? '<span class="tick">✓ done</span>' : ''}
             ${(w.tags || []).filter((t) => !isPhaseTag(t)).map((t) => `<span class="tag${/^uses pre-mid/i.test(t) ? ' tag-premid' : ''}">${esc(t)}</span>`).join('')}</header>
           <h3>${md(w.title)}</h3>
           ${w.sirPick ? `<p class="sirpick-note"><b>Sir's pick:</b> ${md(typeof w.sirPick === 'string' ? w.sirPick : 'Saurabh sir asked the class to solve this one.')}</p>` : ''}
-          ${w.revisit?.note ? `<p class="revisit-note"><b>Revisit:</b> ${md(w.revisit.note)}</p>` : ''}
           <div class="nb-problem">${renderBlocks(w.problem, widgets)}</div>
           ${w.methods ? `<div class="nb-mtabs" role="tablist">${w.methods.map((m, k) => `<button class="nb-mtab${k === 0 ? ' on' : ''}" role="tab" aria-selected="${k === 0}" data-act="method" data-k="${k}" type="button">${md(m.name)}</button>`).join('')}</div>` : ''}
           ${(w.methods || [{ steps: w.steps, answer: w.answer }]).map((m, k) => solutionHTML(m, k, w.methods ? m.answer : w.answer)).join('')}
@@ -971,31 +1120,13 @@
       nb.querySelector('.fl-end')?.classList.toggle('done', all);
       nb.querySelector('.btn-row [data-act="next"]').disabled = all;
       if (all && !P.of(key).worked.includes(i)) {
-        P.mark(key, 'worked', i); refreshReportCard(ctx);
+        P.mark(key, 'worked', i); refreshReportCard(ctx); confetti(); toast(['Problem ate ✅', 'Another one down 💅', 'Big brain move 🧠', 'Step marks secured 🔒'][Math.floor(Math.random() * 4)]);
         card.querySelector('header').insertAdjacentHTML('beforeend', '<span class="tick">✓ done</span>');
       }
     });
   }
 
   /* --- Family tab: intuition + steps + the problems of one test type --- */
-  /* Problems flagged `revisit` in the chapter JSON: a red "Pending" list at the top of the tab. */
-  function pendingHTML(ch, idx, href) {
-    const list = idx.filter((i) => ch.worked[i].revisit);
-    if (!list.length) return '';
-    return `<section class="pending-box" aria-label="Pending: problems to revisit">
-        <h3>Pending · revisit (${list.length})</h3>
-        <ul>${list.map((i) => { const w = ch.worked[i]; return `<li><a href="${href(i)}">Problem ${i + 1} · ${md(w.title)}</a>${w.revisit.note ? `<span class="pending-why">${md(w.revisit.note)}</span>` : ''}</li>`; }).join('')}</ul>
-      </section>`;
-  }
-
-  /* --- Pending tab: every problem flagged to revisit, with its full solution --- */
-  function tabPending(ctx) {
-    const { ch, body } = ctx;
-    const idx = ch.worked.map((w, i) => (w.revisit ? i : -1)).filter((i) => i >= 0);
-    body.innerHTML = `${pendingHTML(ch, idx, (i) => `${ctx.base}/pending/${i + 1}`)}<div class="family-worked"></div>`;
-    renderWorked(ctx, body.querySelector('.family-worked'), idx);
-  }
-
   function tabFamily(ctx, f) {
     const { ch, body } = ctx;
     const widgets = [];
@@ -1003,7 +1134,6 @@
     const t = f.treeBranch && chapterTree(ch);
     const branch = t && findNode(t.tree.root, f.treeBranch);
     body.innerHTML = `
-      ${pendingHTML(ch, idx, (i) => `${ctx.base}/f-${f.id}/${i + 1}`)}
       ${branch ? treeMap(`Where ${esc(f.label)} sit in the tree`, { type: 'tree', root: { ...branch, kind: 'root' }, caption: t.tree.caption }, widgets) : ''}
       <article class="board big-board">
         <div class="board-inner">
@@ -1153,6 +1283,7 @@
       }
       const g = form.querySelector('.grade'); g.hidden = false;
       const pct = score / total;
+      if (pct >= 0.8) { confetti(70); toast(pct === 1 ? 'Full marks. Iconic 🏆' : 'Quiz slayed 🔥'); } else toast(pct >= 0.5 ? 'Mid. Reroll and retry 🎲' : 'Plot twist incoming. Try again 🌱');
       g.innerHTML = `<div class="grade-circle">${score}/${total}</div><p>${pct === 1 ? 'Full marks! Gold star.' : pct >= 0.7 ? 'Good work. Read the red feedback and try a new paper.' : 'Back to the chalkboard for the red ones, then try again.'}</p>`;
       g.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
@@ -1201,6 +1332,369 @@
       body.querySelectorAll('.cs-group').forEach((s) => { s.hidden = cur !== 'All' && s.dataset.g !== cur; });
       b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
+  }
+
+  /* ---------- sections, semester picker and profile (header, right) ----------
+     Root sections: Academics (#/) and Research papers (#/research), for the selected semester.
+     Previous papers, Mock tests and Visualisations are tabs on each course page. */
+  const SECTIONS = [
+    { id: '', label: 'Home', icon: '🏠' },
+    { id: '@sem', label: 'Academics', icon: '📚' },
+    { id: 'electives', label: 'AI/ML electives', icon: '🎓', ext: 'electives/board.html', noSide: true },
+    { id: 'research', label: 'Research papers', icon: '🔬' }
+  ];
+  const SECTION_IDS = SECTIONS.map((s) => s.id).filter((id) => id && id !== '@sem');
+  /* Home is #/, Academics is the selected semester's page (#/sem1), the rest are #/<id> */
+  /* ext: opens that standalone page in a new tab; noSide: not listed in the side menu */
+  const secHref = (s) => (s.ext ? s.ext : s.id === '@sem' ? `#/${selectedSem().id}` : `#/${s.id}`);
+  const secOnFor = (s, parts) => (s.id === '' ? !parts[0] : s.id === '@sem' ? catalog.semesters.some((x) => x.id === parts[0]) : parts[0] === s.id);
+  const SEM_KEY = 'classroom.sem', PROFILE_KEY = 'classroom.profile', DEFAULT_SEM = 'sem2';
+  /* chapter groups that are past papers move to "Previous papers"; everything else stays in Academics */
+  const isPaperGroup = (g) => /exam hall|previous paper|past paper/i.test(g || '');
+  const isPracticeGroup = (g) => /try it on your own/i.test(g || '');
+  function selectedSem() {
+    const id = store.get(SEM_KEY, DEFAULT_SEM);
+    return catalog.semesters.find((s) => s.id === id) || catalog.semesters.find((s) => s.id === DEFAULT_SEM) || catalog.semesters[0];
+  }
+  const semOfRoute = (parts) => catalog.semesters.find((s) => s.id === parts[0]) || selectedSem();
+
+  /* random "cool" avatars: a seeded little character (blob, cat, robot, alien or ghost) on a gradient */
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function avatarSVG(seed, size) {
+    const r = rng(seed), pick = (a) => a[Math.floor(r() * a.length)];
+    const h1 = Math.floor(r() * 360), h2 = (h1 + 40 + Math.floor(r() * 90)) % 360;
+    const kind = pick(['blob', 'cat', 'robot', 'alien', 'ghost']);
+    const skin = kind === 'robot' ? pick(['#cfd8e3', '#b9c6d6', '#e3e8f0'])
+      : kind === 'alien' ? pick(['#8ee07a', '#6fd3b5', '#b18cf0'])
+      : kind === 'ghost' ? '#f7f8ff' : pick(['#ffd8b5', '#f1c08f', '#d79a6b', '#a86b45', '#ffe3c9']);
+    const eyes = pick(['dot', 'happy', 'shades', 'wink', 'big']);
+    const mouth = pick(['smile', 'grin', 'o', 'tongue', 'smirk']);
+    const acc = pick(['none', 'headphones', 'crown', 'beanie', 'sparkle', 'none']);
+    const id = `av${seed}x${size}`, ink = '#2A1A10', ey = 48, my = 63;
+    const head = {
+      robot: `<rect x="22" y="26" width="56" height="50" rx="12" fill="${skin}"/><line x1="50" y1="26" x2="50" y2="14" stroke="${ink}" stroke-width="3"/><circle cx="50" cy="12" r="4" fill="hsl(${h2} 90% 60%)"/>`,
+      cat: `<path d="M24 42 L27 15 L45 30 Z M76 42 L73 15 L55 30 Z" fill="${skin}"/><circle cx="50" cy="52" r="28" fill="${skin}"/>`,
+      alien: `<ellipse cx="50" cy="50" rx="27" ry="31" fill="${skin}"/>`,
+      ghost: `<path d="M24 80 V48 a26 26 0 0 1 52 0 V80 l-8.67 -6 l-8.67 6 l-8.67 -6 l-8.67 6 l-8.67 -6 l-8.65 6 Z" fill="${skin}"/>`,
+      blob: `<circle cx="50" cy="52" r="28" fill="${skin}"/>`
+    }[kind];
+    const E = {
+      dot: `<circle cx="40" cy="${ey}" r="3.6" fill="${ink}"/><circle cx="60" cy="${ey}" r="3.6" fill="${ink}"/>`,
+      big: `<circle cx="40" cy="${ey}" r="7" fill="#fff"/><circle cx="60" cy="${ey}" r="7" fill="#fff"/><circle cx="41.5" cy="${ey + 1}" r="3.5" fill="${ink}"/><circle cx="61.5" cy="${ey + 1}" r="3.5" fill="${ink}"/>`,
+      happy: `<path d="M35 ${ey + 1} q5 -6 10 0 M55 ${ey + 1} q5 -6 10 0" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+      wink: `<circle cx="40" cy="${ey}" r="3.6" fill="${ink}"/><path d="M55 ${ey} h10" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`,
+      shades: `<rect x="31" y="${ey - 6}" width="16" height="10" rx="4" fill="${ink}"/><rect x="53" y="${ey - 6}" width="16" height="10" rx="4" fill="${ink}"/><path d="M47 ${ey - 2} h6" stroke="${ink}" stroke-width="2.5"/><path d="M34 ${ey - 3} h4 M56 ${ey - 3} h4" stroke="#fff" stroke-width="1.5" opacity=".7"/>`
+    }[eyes];
+    const M = {
+      smile: `<path d="M41 ${my} q9 8 18 0" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+      grin: `<path d="M39 ${my - 2} h22 q-2 11 -11 11 q-9 0 -11 -11 z" fill="${ink}"/><path d="M42 ${my - 2} h16 v3 h-16z" fill="#fff"/>`,
+      o: `<ellipse cx="50" cy="${my + 1}" rx="4.5" ry="5.5" fill="${ink}"/>`,
+      tongue: `<path d="M41 ${my - 1} q9 9 18 0" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M47 ${my + 3} q3 6 6 0" fill="#ff6b8a"/>`,
+      smirk: `<path d="M42 ${my + 1} q9 4 16 -3" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    }[mouth];
+    const cheeks = kind === 'robot' ? '' : '<circle cx="33" cy="58" r="4" fill="#ff8fa3" opacity=".45"/><circle cx="67" cy="58" r="4" fill="#ff8fa3" opacity=".45"/>';
+    const A = {
+      none: '',
+      headphones: `<path d="M22 50 a28 28 0 0 1 56 0" stroke="${ink}" stroke-width="5" fill="none"/><rect x="16" y="46" width="10" height="16" rx="4" fill="hsl(${h2} 85% 55%)"/><rect x="74" y="46" width="10" height="16" rx="4" fill="hsl(${h2} 85% 55%)"/>`,
+      crown: '<path d="M34 27 l4 -12 l7 8 l5 -10 l5 10 l7 -8 l4 12 z" fill="#FFC83D" stroke="#E09A00" stroke-width="1.5"/>',
+      beanie: `<path d="M24 40 a26 22 0 0 1 52 0 z" fill="hsl(${h2} 80% 55%)"/><rect x="22" y="36" width="56" height="7" rx="3.5" fill="hsl(${h2} 70% 42%)"/><circle cx="50" cy="16" r="5" fill="#fff"/>`,
+      sparkle: '<path d="M80 22 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z M20 74 l1.5 3.5 l3.5 1.5 l-3.5 1.5 l-1.5 3.5 l-1.5 -3.5 l-3.5 -1.5 l3.5 -1.5 z" fill="#fff"/>'
+    }[acc];
+    return `<svg class="avatar" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h1} 85% 62%)"/><stop offset="1" stop-color="hsl(${h2} 85% 52%)"/></linearGradient><clipPath id="${id}c"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${id}c)"><rect width="100" height="100" fill="url(#${id})"/>${head}${cheeks}${E}${M}${A}</g></svg>`;
+  }
+  const newSeed = () => Math.floor(Math.random() * 2 ** 31);
+  /* cool default usernames: vibe + maths/ML noun */
+  const NAME_A = ['Sleepy', 'Caffeinated', 'Chaotic', 'Lowkey', 'Cosmic', 'Spicy', 'Sneaky', 'Turbo', 'Vibing', 'Feral', 'Iconic', 'Unbothered', 'Galaxy-brain', 'Overfitted', 'Stochastic', 'Cozy'];
+  const NAME_B = ['Sigmoid', 'Gradient', 'Eigenvalue', 'Tensor', 'Kernel', 'Neuron', 'Bayesian', 'Outlier', 'Epoch', 'Softmax', 'Transformer', 'Centroid', 'Hessian', 'p-value', 'Perceptron', 'Logit'];
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const coolName = () => `${pick(NAME_A)} ${pick(NAME_B)}`;
+  function profile() {
+    const p = store.get(PROFILE_KEY, null) || {};
+    if (!p.seed || !p.name) { p.seed = p.seed || newSeed(); p.name = p.name || coolName(); store.set(PROFILE_KEY, p); }
+    return p;
+  }
+
+  const sectionsNav = document.getElementById('sections');
+  const hdrRight = document.getElementById('hdr-right');
+  function renderHeader(parts) {
+    if (!catalog) return;
+    sectionsNav.innerHTML = SECTIONS.map((s) => { const on = secOnFor(s, parts); return `<a href="${secHref(s)}"${s.ext ? ' target="_blank" rel="noopener"' : ''} class="sec-tab${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}><span aria-hidden="true">${s.icon}</span><span>${esc(s.label)}</span></a>`; }).join('');
+    const p = profile(), sem = semOfRoute(parts);
+    const grid = () => Array.from({ length: 8 }, newSeed).map((s) => `<button type="button" class="wm-av" data-seed="${s}" title="Use this avatar">${avatarSVG(s, 46)}</button>`).join('');
+    hdrRight.innerHTML = `<div class="who">
+      <label class="sem-pick" title="Semester"><span class="visually-hidden">Semester</span>
+        <select id="sem-select">${catalog.semesters.map((s) => `<option value="${esc(s.id)}"${s === sem ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}</select></label>
+      <button type="button" class="who-btn" id="who-btn" aria-haspopup="true" aria-expanded="false" aria-controls="who-menu" title="Profile">${avatarSVG(p.seed, 32)}<span class="who-name">${esc(p.name)}</span><span class="who-caret" aria-hidden="true">▾</span></button>
+      <div class="who-menu" id="who-menu" hidden>
+        <div class="wm-head"><span class="wm-big">${avatarSVG(p.seed, 64)}</span>
+          <div class="wm-id"><span class="wm-namerow"><input class="wm-name" id="wm-name" value="${esc(p.name)}" maxlength="24" aria-label="Your username"><button type="button" class="wm-dice" id="wm-dice" title="Give me a random cool name" aria-label="Random username">🎲</button></span><span class="wm-sem">${esc(sem.title)}</span></div></div>
+        <div class="wm-label">Pick an avatar</div>
+        <div class="wm-grid" id="wm-grid">${grid()}</div>
+        <div class="wm-foot"><button type="button" class="btn" id="wm-shuffle">🎲 Shuffle</button><span class="muted small">Saved in this browser</span></div>
+      </div></div>`;
+    const btn = hdrRight.querySelector('#who-btn'), menuEl = hdrRight.querySelector('#who-menu');
+    const setOpen = (o) => { menuEl.hidden = !o; btn.setAttribute('aria-expanded', String(o)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(menuEl.hidden); });
+    menuEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const av = e.target.closest('.wm-av');
+      if (av) { store.set(PROFILE_KEY, { ...profile(), seed: +av.dataset.seed }); renderHeader(parts); hdrRight.querySelector('#who-btn').click(); }
+      if (e.target.closest('#wm-shuffle')) hdrRight.querySelector('#wm-grid').innerHTML = grid();
+      if (e.target.closest('#wm-dice')) { const n = coolName(); store.set(PROFILE_KEY, { ...profile(), name: n }); hdrRight.querySelector('#wm-name').value = n; hdrRight.querySelector('.who-name').textContent = n; }
+    });
+    hdrRight.querySelector('#wm-name').addEventListener('input', (e) => {
+      const name = e.target.value.trim() || profile().name;
+      store.set(PROFILE_KEY, { ...profile(), name });
+      hdrRight.querySelector('.who-name').textContent = name;
+    });
+    hdrRight.querySelector('#sem-select').addEventListener('change', (e) => {
+      store.set(SEM_KEY, e.target.value);
+      if (catalog.semesters.some((x) => x.id === parts[0])) location.hash = `#/${e.target.value}`; else route();
+    });
+  }
+  document.addEventListener('click', () => { const m = document.getElementById('who-menu'); if (m && !m.hidden) { m.hidden = true; document.getElementById('who-btn')?.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = document.getElementById('who-menu'); if (m && !m.hidden) { m.hidden = true; document.getElementById('who-btn')?.focus(); } } });
+
+  /* ---------- section pages ---------- */
+  const SECTION_INTRO = {
+    research: 'Papers worth reading: what each one is about, and the chapter it connects to.'
+  };
+  function sectionHero(id, sem) {
+    const s = SECTIONS.find((x) => x.id === id);
+    return `<section class="sec-hero"><span class="sec-hero-icon" aria-hidden="true">${s.icon}</span>
+      <div><p class="eyebrow">${esc(sem.title)}${sem.subtitle ? ` · ${esc(sem.subtitle)}` : ''}</p><h1 class="room-title">${esc(s.label)}</h1>
+      <p class="muted">${esc(SECTION_INTRO[id] || '')}</p></div></section>`;
+  }
+  function emptyHTML(sem, what) {
+    const other = catalog.semesters.filter((s) => s !== sem && s.courses.length);
+    return `<div class="empty-card"><span class="empty-icon" aria-hidden="true">🗂️</span><div><h3>No ${esc(what)} for ${esc(sem.title)} yet</h3>
+      <p class="muted">They will show up here as soon as they are added.${other.length ? ' Switch semester to see earlier work:' : ''}</p>
+      ${other.map((s) => `<button type="button" class="btn" data-sem="${esc(s.id)}">Open ${esc(s.title)}</button>`).join(' ')}</div></div>`;
+  }
+  function wireEmpty() {
+    app.querySelectorAll('.empty-card [data-sem]').forEach((b) => b.addEventListener('click', () => { store.set(SEM_KEY, b.dataset.sem); if (location.hash.startsWith('#/sem')) location.hash = `#/${b.dataset.sem}`; else route(); }));
+  }
+  function paperCard(sem, c, ch) {
+    const ready = ch.file && !ch.comingSoon;
+    const s = ready ? P.score(`${sem.id}/${c.id}/${ch.id}`, chapterCache[ch.file]) : 0;
+    const inner = `<span class="ch-top"><span class="ch-num">✎</span>${status(s, ready)}</span>
+      ${ch.label ? `<span class="ch-label-row"><span class="ch-label">${esc(ch.label)}</span></span>` : ''}
+      <span class="ch-title">${esc(ch.title)}</span>${ch.blurb ? `<span class="ch-blurb">${esc(ch.blurb)}</span>` : ''}
+      ${ready ? `<span class="ch-foot"><span class="bar"><span style="width:${Math.round(s * 100)}%"></span></span>${stars(s)}</span>` : ''}`;
+    return ready ? `<a class="chapter-card" style="--door:${courseColor(c)}" href="#/${sem.id}/${c.id}/${ch.id}/lesson">${inner}</a>` : `<div class="chapter-card soon">${inner}</div>`;
+  }
+  /* load the given chapters once; redraw a single time when they have all arrived */
+  function warm(chs, again) {
+    const todo = chs.filter((ch) => ch.file && !ch.comingSoon && !chapterCache[ch.file]);
+    if (todo.length) Promise.allSettled(todo.map((ch) => loadChapter(ch))).then(again);
+  }
+
+  const tabEmpty = (what, tip) => `<div class="empty-card"><span class="empty-icon" aria-hidden="true">🗂️</span><div><h3>No ${esc(what)} for this course yet</h3><p class="muted">${esc(tip)}</p></div></div>`;
+  const TAB_INTRO = {
+    papers: 'Past end-sem and comprehensive papers for this course. Open one to see its questions and full solutions.',
+    mocks: 'Sit a paper against the clock. Use the exam timer for any paper, or open a ready-made timed mock.',
+    visuals: 'Every interactive lab and animation in this course, in one place. Play with it here or open it inside its chapter.'
+  };
+  const tabIntro = (tab) => `<p class="section-intro tab-intro">${esc(TAB_INTRO[tab])}</p>`;
+
+  function viewCoursePapers(sem, course) {
+    courseTabCrumbs(sem, course, 'papers');
+    const chs = coursePapers(course);
+    app.innerHTML = `${courseBannerHTML(sem, course)}${courseTabsHTML(sem, course, 'papers')}${tabIntro('papers')}
+      ${chs.length ? `<section class="dash-section">${(course.groupIntros || {})['Exam hall'] ? `<p class="section-intro">${md(course.groupIntros['Exam hall'])}</p>` : ''}
+        <div class="chapter-grid">${chs.map((ch) => paperCard(sem, course, ch)).join('')}</div></section>` : tabEmpty('previous papers', 'Past papers show up here as soon as they are added.')}`;
+    warm(chs, () => { if (location.hash === `#/${sem.id}/${course.id}/papers`) viewCoursePapers(sem, course); });
+  }
+
+  /* exam timer: survives reloads (end time kept in localStorage); chime at 10 min left, bell at 0 */
+  const TKEY = 'classroom.mockTimer';
+  let timerTick = null;
+  function tone(freqs, dur) {
+    try {
+      const ac = tone.ac || (tone.ac = new (window.AudioContext || window.webkitAudioContext)());
+      freqs.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + i * dur;
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur);
+      });
+    } catch (e) { /* no audio: the clock still turns red */ }
+  }
+  const hms = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  function timerHTML() {
+    const presets = [[30, '30 min'], [60, '1 h'], [90, '1 h 30'], [120, '2 h'], [150, '2 h 30'], [180, '3 h']];
+    return `<section class="mock-timer" aria-label="Exam timer">
+      <div class="mt-left"><h2 class="cork-title">Exam timer</h2>
+        <p class="muted">Pick the paper length, press Start and write. A chime plays at 10 minutes left and a bell at the end. It keeps counting if you reload the page.</p>
+        <div class="mt-presets">${presets.map(([m, l]) => `<button type="button" class="mt-preset" data-min="${m}">${l}</button>`).join('')}
+          <label class="mt-custom">Custom <input type="number" min="1" max="600" step="1" id="mt-min" aria-label="Minutes"> min</label></div></div>
+      <div class="mt-right"><div class="mt-clock" id="mt-clock" aria-live="off">0:00:00</div>
+        <div class="bar mt-bar"><span id="mt-bar"></span></div>
+        <div class="mt-meta muted" id="mt-meta"></div>
+        <div class="mt-btns"><button type="button" class="btn btn-chalk" id="mt-start">Start</button><button type="button" class="btn" id="mt-reset">Reset</button></div></div>
+    </section>`;
+  }
+  function wireTimer() {
+    const read = () => ({ total: 9000, left: 9000, endAt: null, chimed: false, rang: false, ...(store.get(TKEY, null) || {}) });
+    const save = (st) => store.set(TKEY, st);
+    const remaining = (st) => (st.endAt ? Math.max(0, Math.round((st.endAt - Date.now()) / 1000)) : st.left);
+    const $ = (id) => document.getElementById(id);
+    const paint = () => {
+      const st = read(), rem = remaining(st);
+      if (!$('mt-clock')) return;
+      $('mt-clock').textContent = hms(rem);
+      $('mt-clock').classList.toggle('low', rem <= 600 && rem > 0);
+      $('mt-clock').classList.toggle('done', rem === 0);
+      $('mt-bar').style.width = `${st.total ? Math.round((1 - rem / st.total) * 1000) / 10 : 0}%`;
+      $('mt-meta').textContent = rem === 0 ? 'Time is up. Pens down.' : `Elapsed ${hms(st.total - rem)} of ${hms(st.total)}`;
+      $('mt-start').textContent = st.endAt ? 'Pause' : rem < st.total ? 'Resume' : 'Start';
+      $('mt-min').value = Math.round(st.total / 60);
+      document.querySelectorAll('.mt-preset').forEach((b) => b.classList.toggle('on', +b.dataset.min * 60 === st.total));
+      if (st.endAt && rem <= 600 && !st.chimed) { st.chimed = true; save(st); tone([880, 1320], 0.35); }
+      if (st.endAt && rem === 0 && !st.rang) { st.rang = true; st.left = 0; st.endAt = null; save(st); tone([660, 880, 660, 880, 660], 0.45); }
+    };
+    const setTotal = (min) => { const st = read(); if (st.endAt) return; const t = Math.max(1, Math.min(600, Math.round(min))) * 60; save({ total: t, left: t, endAt: null, chimed: false, rang: false }); paint(); };
+    document.querySelectorAll('.mt-preset').forEach((b) => b.addEventListener('click', () => setTotal(+b.dataset.min)));
+    $('mt-min').addEventListener('change', (e) => setTotal(+e.target.value || 1));
+    $('mt-start').addEventListener('click', () => {
+      const st = read();
+      if (st.endAt) { st.left = remaining(st); st.endAt = null; } else if (remaining(st) > 0) { st.endAt = Date.now() + st.left * 1000; tone([660], 0.15); }
+      save(st); paint();
+    });
+    $('mt-reset').addEventListener('click', () => { const st = read(); save({ total: st.total, left: st.total, endAt: null, chimed: false, rang: false }); paint(); });
+    paint();
+    timerTick = setInterval(paint, 500);
+  }
+  function viewCourseMocks(sem, course) {
+    courseTabCrumbs(sem, course, 'mocks');
+    const mocks = course.mocks || [], practice = coursePractice(course);
+    app.innerHTML = `${courseBannerHTML(sem, course)}${courseTabsHTML(sem, course, 'mocks')}${tabIntro('mocks')}${timerHTML()}
+      ${mocks.length ? `<section class="dash-section"><div class="section-head"><h2 class="cork-title">Timed mocks</h2><span class="muted">${mocks.length} ${mocks.length === 1 ? 'mock' : 'mocks'}</span></div>${mocksHTML(mocks)}</section>` : ''}
+      ${practice.length ? `<section class="dash-section"><div class="section-head"><h2 class="cork-title">Try it on your own</h2><span class="muted">${practice.length} ${practice.length === 1 ? 'paper' : 'papers'}</span></div>
+        <p class="section-intro">${md((course.groupIntros || {})['Try it on your own'] || 'Practice papers to sit with the timer above, then check the full solutions.')}</p>
+        <div class="chapter-grid">${practice.map((ch) => paperCard(sem, course, ch)).join('')}</div></section>` : ''}
+      ${mocks.length || practice.length ? '' : tabEmpty('mock tests', 'Use the timer above with any previous paper until mocks are added.')}`;
+    wireTimer();
+    warm(practice, () => { if (location.hash === `#/${sem.id}/${course.id}/mocks`) viewCourseMocks(sem, course); });
+  }
+
+  /* sem.research: [{ title, authors, year, venue, href, course (course id), note, list, num, tag, pre: [href, label], chapter: [hash, label] }]
+     papers that share a "list" are grouped under one heading; catalog.researchLists[list] gives its intro and source */
+  function viewResearch(sem) {
+    const list = [...(catalog.research || []), ...(sem.research || [])]; // catalog.research: reading lists shown in every semester
+    const byId = Object.fromEntries(catalog.semesters.flatMap((s) => s.courses).map((c) => [c.id, c]));
+    const card = (r) => { const c = byId[r.course]; return `<article class="res-card"${c ? ` style="--door:${courseColor(c)}"` : ''}>
+        <div class="res-top">${r.num ? `<span class="res-num">${r.num}</span>` : ''}${r.tag ? `<span class="res-tag">${esc(r.tag)}</span>` : ''}${c ? `<span class="res-course">${esc(c.short || c.code || c.title)}</span>` : ''}</div>
+        <h3>${r.href ? `<a href="${esc(r.href)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}</h3>
+        <p class="res-meta">${esc([r.authors, r.venue, r.year].filter(Boolean).join(' · '))}</p>
+        ${r.note ? `<p class="res-note">${md(r.note)}</p>` : ''}
+        <div class="res-links">${r.pre ? `<a class="res-pre" href="${esc(r.pre[0])}" target="_blank" rel="noopener">▶ ${esc(r.pre[1])}</a>` : ''}${r.href ? `<a href="${esc(r.href)}" target="_blank" rel="noopener">📄 Read on arXiv</a>` : ''}${r.chapter ? `<a href="${esc(r.chapter[0])}">📚 ${esc(r.chapter[1])}</a>` : ''}</div></article>`; };
+    /* quest mode: papers become ranked quests (E to S); clearing one earns XP, saved in this browser */
+    const QKEY = 'classroom.quests';
+    const cleared = () => { try { return JSON.parse(localStorage.getItem(QKEY)) || {}; } catch (e) { return {}; } };
+    const RANKS = [['E', 'Rookie'], ['D', 'Apprentice'], ['C', 'Adept'], ['B', 'Elite'], ['A', 'Master'], ['S', 'Legend']];
+    const statusHTML = (items) => {
+      const done = cleared(), xp = items.reduce((s, r) => s + (done[r.href] ? r.xp || 0 : 0), 0), total = items.reduce((s, r) => s + (r.xp || 0), 0);
+      const n = items.filter((r) => done[r.href]).length, lvl = 1 + Math.floor(xp / 100);
+      const top = RANKS.filter(([k]) => items.some((r) => r.rank === k && done[r.href])).pop();
+      const title = n === items.length ? 'S-rank Legend' : top ? `${top[0]}-rank ${top[1]}` : 'Unranked';
+      return `<div class="q-status" role="status"><div class="q-st-head"><span class="q-st-tag">STATUS</span><span class="q-st-name">${esc(profile().name)}</span></div>
+        <div class="q-st-grid"><div><small>Level</small><b>${lvl}</b></div><div><small>Title</small><b>${esc(title)}</b></div><div><small>Quests cleared</small><b>${n} / ${items.length}</b></div></div>
+        <div class="q-xp"><span style="width:${total ? Math.round(xp / total * 100) : 0}%"></span></div><p class="q-xp-l">${xp} / ${total} XP</p></div>`;
+    };
+    const questCard = (r, items) => { const c = byId[r.course], done = cleared()[r.href];
+      const needs = (r.needs || []).map((k) => items.find((x) => x.num === k)).filter(Boolean);
+      const ready = needs.every((x) => cleared()[x.href]);
+      return `<article class="q-card rk-${esc(r.rank)}${done ? ' cleared' : ''}${!ready && !done ? ' warn' : ''}">
+        <div class="q-rank" aria-label="Rank ${esc(r.rank)}">${esc(r.rank)}</div>
+        <div class="q-body"><div class="res-top"><span class="q-no">Quest ${r.num}</span>${r.tag ? `<span class="res-tag">${esc(r.tag)}</span>` : ''}${c ? `<span class="res-course">${esc(c.short || c.code || c.title)}</span>` : ''}<span class="q-reward">+${r.xp} XP</span></div>
+        <h3><a href="${esc(r.href)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
+        <p class="res-meta">${esc([r.authors, r.venue, r.year].filter(Boolean).join(' · '))}</p>
+        ${r.why ? `<p class="q-why"><b>Why ${esc(r.rank)}-rank:</b> ${md(r.why)}</p>` : ''}
+        ${r.note ? `<p class="res-note">${md(r.note)}</p>` : ''}
+        ${needs.length ? `<p class="q-needs">${ready ? '🔓' : '🔒'} Recommended first: ${needs.map((x) => `Quest ${x.num}${cleared()[x.href] ? ' ✓' : ''}`).join(', ')}</p>` : ''}
+        <p class="q-skill">✨ Skill unlocked: <b>${esc(r.skill || '')}</b></p>
+        ${r.videos?.length ? `<div class="q-vids"><span class="q-vids-h">🎬 Watch</span>${r.videos.map((v) => `<a href="${esc(v.href)}" target="_blank" rel="noopener">▶ ${esc(v.title)}</a>`).join('')}</div>` : ''}
+        <div class="res-links">${r.pre ? `<a class="res-pre" href="${esc(r.pre[0])}" target="_blank" rel="noopener">▶ ${esc(r.pre[1])}</a>` : ''}<a href="${esc(r.href)}" target="_blank" rel="noopener">📄 Read on arXiv</a>${r.chapter ? `<a href="${esc(r.chapter[0])}">📚 ${esc(r.chapter[1])}</a>` : ''}
+          <button type="button" class="q-clear" data-q="${esc(r.href)}" aria-pressed="${done ? 'true' : 'false'}">${done ? '✅ Cleared' : '⚔️ Mark as cleared'}</button></div></div></article>`; };
+    const questHTML = (items) => `${statusHTML(items)}${RANKS.filter(([k]) => items.some((r) => r.rank === k)).map(([k, name]) => `<div class="q-gate rk-${k}"><span class="q-gate-badge">${k}</span><h3>${k}-rank gate <span class="muted">· ${name}</span></h3></div>
+      <div class="q-list">${items.filter((r) => r.rank === k).map((r) => questCard(r, items)).join('')}</div>`).join('')}`;
+    const groups = []; list.forEach((r) => { const k = r.list || ''; let g = groups.find((x) => x.k === k); if (!g) groups.push(g = { k, items: [] }); g.items.push(r); });
+    const meta = catalog.researchLists || {};
+    app.innerHTML = `${sectionHero('research', sem)}
+      ${list.length ? groups.map((g) => `<section class="res-group">${g.k ? `<div class="section-head"><h2>${esc(g.k)}</h2>${meta[g.k]?.by ? `<span class="muted">list by ${esc(meta[g.k].by)}${meta[g.k].mode === 'quest' ? ', ranked by difficulty' : ''}</span>` : ''}</div>${meta[g.k]?.intro ? `<p class="section-intro">${md(meta[g.k].intro)}</p>` : ''}` : ''}
+        ${meta[g.k]?.mode === 'quest' ? `<div class="q-wrap" data-list="${esc(g.k)}">${questHTML(g.items)}</div>` : `<div class="res-grid">${g.items.map(card).join('')}</div>`}</section>`).join('') : emptyHTML(sem, 'research papers')}`;
+    wireEmpty();
+    app.querySelectorAll('.q-wrap').forEach((w) => w.addEventListener('click', (e) => {
+      const b = e.target.closest('.q-clear'); if (!b) return;
+      const d = cleared(), k = b.dataset.q, items = groups.find((g) => g.k === w.dataset.list).items, before = statusHTML(items);
+      if (d[k]) delete d[k]; else d[k] = Date.now();
+      localStorage.setItem(QKEY, JSON.stringify(d));
+      const y = window.scrollY; w.innerHTML = questHTML(items); window.scrollTo(0, y);
+      if (d[k]) { const r = items.find((x) => x.href === k); const lvlUp = before.match(/<b>(\d+)<\/b>/)[1] !== statusHTML(items).match(/<b>(\d+)<\/b>/)[1];
+        confetti(lvlUp ? 80 : 46); toast(Object.keys(d).length >= items.length ? 'All quests cleared. S-rank Legend 👑' : lvlUp ? `LEVEL UP! +${r.xp} XP ⬆️` : `Quest cleared! +${r.xp} XP ⚔️`); }
+    }));
+  }
+
+  /* every lab and interactive lesson widget of the semester (static figures are left out) */
+  const STATIC_WIDGETS = new Set(['plot-figure', 'tree-figure']);
+  async function viewCourseVisuals(sem, course) {
+    courseTabCrumbs(sem, course, 'visuals');
+    const head = `${courseBannerHTML(sem, course)}${courseTabsHTML(sem, course, 'visuals')}${tabIntro('visuals')}`;
+    const here = `#/${sem.id}/${course.id}/visuals`;
+    app.innerHTML = `${head}<div class="loading">Gathering the visualisations…</div>`;
+    const items = [];
+    const chs = course.chapters.filter((ch) => ch.file && !ch.comingSoon);
+    await Promise.allSettled(chs.map((ch) => loadChapter(ch)));
+    if (location.hash !== here) return;
+    for (const ch of chs) {
+      const d = chapterCache[ch.file]; if (!d) continue;
+      (d.labs || []).forEach((l) => items.push({ ch, kind: 'Lab bench', title: l.title, intro: l.intro, widget: l.widget, config: l.config, href: `#/${sem.id}/${course.id}/${ch.id}/lab` }));
+      (d.lesson || []).forEach((b, i) => {
+        const walk = (blocks) => (blocks || []).forEach((x) => {
+          if (x.type === 'widget' && x.widget && !STATIC_WIDGETS.has(x.widget)) items.push({ ch, kind: 'In the lesson', title: x.title || b.title || ch.title, intro: x.caption || '', widget: x.widget, config: x.config, href: `#/${sem.id}/${course.id}/${ch.id}/lesson/${i}` });
+          if (x.type === 'tabs') x.tabs.forEach((t) => walk(t.blocks));
+        });
+        walk(b.blocks);
+      });
+    }
+    app.innerHTML = `${head}
+      ${items.length ? `<div class="vis-grid">${items.map((x, k) => `<article class="vis-card" style="--door:${courseColor(course)}">
+          <div class="vis-top"><span class="vis-kind">${esc(x.kind)}</span><span class="vis-course">${esc(x.ch.label || x.ch.title)}</span></div>
+          <h3>${md(x.title)}</h3>${x.intro ? `<p class="muted small">${md(x.intro)}</p>` : ''}
+          <div class="vis-btns"><button type="button" class="btn btn-chalk" data-play="${k}">▶ Play here</button><a class="btn" href="${x.href}">Open in chapter →</a></div>
+          <div class="vis-slot" hidden></div></article>`).join('')}</div>` : tabEmpty('visualisations', 'Labs and animations from the chapters show up here.')}`;
+    app.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => {
+      const card = b.closest('.vis-card'), slot = card.querySelector('.vis-slot'), x = items[+b.dataset.play];
+      if (!slot.dataset.mounted) { slot.dataset.mounted = '1'; slot.hidden = false; try { Widgets.mount(x.widget, slot, x.config); } catch (e) { slot.textContent = 'This one only works inside its chapter.'; } }
+      else slot.hidden = !slot.hidden;
+      card.classList.toggle('open', !slot.hidden);
+      b.textContent = slot.hidden ? '▶ Play here' : '✕ Close';
+    }));
+  }
+
+  /* the elective planning board (electives/board.html, a standalone page) shown in a frame */
+  function viewElectives() {
+    app.innerHTML = `<section class="elective-frame">
+      <div class="ef-bar"><span class="muted small">Sem II–IV plan: NLP track + Cyber Security. Drag cards between columns; your board is saved in this browser.</span>
+        <a class="btn" href="electives/board.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+      <iframe src="electives/board.html" title="AI/ML elective board" scrolling="no"></iframe></section>`;
+  }
+  /* the board reports its full height; the frame grows to fit, so the page scrolls instead of the frame */
+  window.addEventListener('message', (e) => {
+    const h = e.data && e.data.electiveBoardHeight, f = app.querySelector('.elective-frame iframe');
+    if (f && h > 0 && e.source === f.contentWindow) f.style.height = `${h}px`;
+  });
+
+  function viewSection(id, sub) {
+    const sem = selectedSem();
+    setCrumbs([{ label: 'Home', href: '#/' }, { label: SECTIONS.find((s) => s.id === id).label }]);
+    setTitle(SECTIONS.find((s) => s.id === id).label);
+    if (id === 'electives') return viewElectives();
+    return viewResearch(sem);
   }
 
   /* ---------- router ---------- */
@@ -1260,15 +1754,17 @@
   function renderSideNav(parts) {
     if (!catalog) return;
     const [semId, courseId, chId] = parts;
-    sideNav.innerHTML = `<a class="sn-home${!semId ? ' on' : ''}" href="#/">⌂ Dashboard</a>
-      ${catalog.semesters.map((sem) => `
+    const sem = semOfRoute(parts);
+    sideNav.innerHTML = `<div class="sn-sections">${SECTIONS.filter((x) => !x.noSide).map((x) => `<a class="sn-home${secOnFor(x, parts) ? ' on' : ''}" href="${secHref(x)}"><span aria-hidden="true">${x.icon}</span> ${esc(x.label)}</a>`).join('')}</div>
         <div class="sn-sem">${esc(sem.title)}${sem.current ? liveBadge() : ''}</div>
+        ${sem.courses.length ? '' : '<p class="sn-empty">No courses added yet.</p>'}
         ${sem.courses.map((c) => {
           const here = sem.id === semId && c.id === courseId;
           return `<details class="sn-course"${here || !courseId ? ' open' : ''}>
-            <summary title="Show or hide the chapters"><span class="sn-dot" style="--door:${esc(c.color || '#4318FF')}"></span>
+            <summary title="Show or hide the chapters"><span class="sn-dot" style="--door:${esc(c.color || '#C2551A')}"></span>
               <span class="sn-name${here ? ' here' : ''}">${esc(c.title)}</span><span class="sn-caret" aria-hidden="true">▾</span></summary>
-            <ol><li><a href="#/${sem.id}/${c.id}" class="sn-overview${here && !chId ? ' on' : ''}"${here && !chId ? ' aria-current="page"' : ''}><span class="sn-num">⌂</span><span>Course overview</span></a></li>${sideNavOrder(c).map((ch) => {
+            <ol><li class="sn-acad"><a href="#/${sem.id}/${c.id}" class="sn-overview${here && !chId ? ' on' : ''}"${here && !chId ? ' aria-current="page"' : ''}><span class="sn-num" aria-hidden="true">📚</span><span>Academics</span></a>
+              <ol class="sn-sub">${sideNavOrder(c).filter((ch) => ch.topicHead || !(isPaperGroup(ch.group) || isPracticeGroup(ch.group))).map((ch) => {
               if (ch.topicHead) return `<li class="sn-topic" title="${esc(ch.tip)}"><span class="sn-topic-name">${esc(ch.topicHead)}</span><span class="sn-topic-meta">${esc(ch.meta)}</span></li>`;
               const ready = ch.file && !ch.comingSoon;
               /* side nav shows just the number: "Lecture 11" → "11" */
@@ -1277,9 +1773,9 @@
               return `<li>${ready
                 ? `<a href="#/${sem.id}/${c.id}/${ch.id}/lesson" class="${here && ch.id === chId ? 'on' : ''}"${here && ch.id === chId ? ' aria-current="page"' : ''}>${inner}</a>`
                 : `<span class="sn-soon" title="Coming soon">${inner}</span>`}</li>`;
-            }).join('')}</ol>
+            }).join('')}</ol></li>${COURSE_TABS.filter((t) => t.id).map((t) => `<li><a href="#/${sem.id}/${c.id}/${t.id}" class="sn-tab${here && chId === t.id ? ' on' : ''}"${here && chId === t.id ? ' aria-current="page"' : ''}><span class="sn-num" aria-hidden="true">${t.icon}</span><span>${esc(t.label)}</span></a></li>`).join('')}</ol>
           </details>`;
-        }).join('')}`).join('')}`;
+        }).join('')}`;
     sideNav.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
   }
 
@@ -1341,16 +1837,29 @@
     try {
       await loadCatalog();
       const [semId, courseId, chId, tab, sub] = parts;
-      if (!semId) return viewHome();
+      if (timerTick) { clearInterval(timerTick); timerTick = null; }
+      if (catalog.semesters.some((x) => x.id === semId)) store.set(SEM_KEY, semId);
+      if (!semId) return viewLanding();
+      if (!courseId && catalog.semesters.some((x) => x.id === semId)) return viewHome(catalog.semesters.find((x) => x.id === semId));
+      if (SECTION_IDS.includes(semId)) return viewSection(semId, courseId);
+      /* old links: #/papers/<course>, #/mocks, #/visuals → the course tab (or Academics) */
+      if (COURSE_TAB_IDS.includes(semId)) {
+        const c = courseId && catalog.semesters.flatMap((x) => x.courses.map((cc) => ({ x, cc }))).find((y) => y.cc.id === courseId);
+        location.replace(c ? `#/${c.x.id}/${c.cc.id}/${semId}` : '#/'); return;
+      }
       const { sem, course, ch } = find(semId, courseId, chId);
-      if (!sem || !course) return viewHome();
+      if (!sem || !course) return viewLanding();
       if (!chId) return viewCourse(sem, course);
+      if (chId === 'papers') return viewCoursePapers(sem, course);
+      if (chId === 'mocks') return viewCourseMocks(sem, course);
+      if (chId === 'visuals') return viewCourseVisuals(sem, course);
       if (!ch || !ch.file || ch.comingSoon) return viewCourse(sem, course);
       await viewChapter(sem, course, ch, tab || 'lesson', sub);
     } catch (err) {
       console.error(err); viewError(err);
     } finally {
       window.scrollTo({ top: 0 });
+      renderHeader(parts);
       renderSideNav(parts);
       updateFab();
     }

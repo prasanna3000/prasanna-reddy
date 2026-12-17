@@ -1,0 +1,1186 @@
+{
+ "id": "ch03",
+ "title": "Conditional & Total Probability",
+ "subtitle": "Contact session 3 · T1 & T2 · slides CS-3, Pages 24–36 of the 4-in-1",
+ "lesson": [
+  {
+   "title": "Lecture 3 at a glance",
+   "lead": "Conditional probability, independence and total probability: about 13 marks over the last 9 end-sems (3 papers).",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[Conditional probability](#/sem1/aiml-zc418/ch03/lesson/1)",
+       "CS-3 slides 6, 7 · Page 25",
+       "Read P(A | B) off a two-way table"
+      ],
+      [
+       "2",
+       "[Multiplication rule](#/sem1/aiml-zc418/ch03/lesson/2)",
+       "CS-3 slide 8 · Page 26",
+       "Draw two or three items without replacement"
+      ],
+      [
+       "3",
+       "[Independent events](#/sem1/aiml-zc418/ch03/lesson/3)",
+       "CS-3 slides 16, 17 · Page 28",
+       "Check P(A ∩ B) = P(A)·P(B)"
+      ],
+      [
+       "4",
+       "[Total probability](#/sem1/aiml-zc418/ch03/lesson/4)",
+       "CS-3 slides 25, 26, 27, 28 · Page 30–31",
+       "Weighted average over the branches of a tree"
+      ],
+      [
+       "5",
+       "[Reverse question (Bayes preview)](#/sem1/aiml-zc418/ch03/lesson/5)",
+       "CS-3 slides 31, 33, 45 · Page 31–35",
+       "“Given it is defective, which machine made it?”"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "The one idea",
+     "text": "Every question in this lecture is one of two shapes: **read a fraction off a table** (conditional probability), or **add up the branches of a tree** (total probability)."
+    }
+   ]
+  },
+  {
+   "title": "Conditional probability (CS-3 slides 6, 7 · Page 25)",
+   "lead": "P(B | A): the probability of B once we know A has happened. The sample space shrinks to A.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "P(B | A) = {{ P(A ∩ B) // P(A) }},   P(A) > 0",
+     "caption": "CS-3 slide 6 · Page 25"
+    },
+    {
+     "type": "formula",
+     "text": "P(A | B) = {{ P(A ∩ B) // P(B) }},   P(B) > 0",
+     "caption": "CS-3 slide 6 · Page 25"
+    },
+    {
+     "type": "formula",
+     "text": "P(A ∩ B) = P(A) · P(B | A) = P(B) · P(A | B)",
+     "caption": "CS-3 slide 7 · Page 25"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Name the events in words first: A = “middle-aged”, B = “did not default”.",
+      "The word after **given** (or “if”, “among”, “of those who”) is the condition: it goes in the **denominator**.",
+      "From a two-way table: P(B | A) = (count in both A and B) ÷ (total of row or column A). The grand total cancels."
+     ]
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "P(B | A) is not P(A | B). “Middle-aged **given** no default” divides by the no-default total; “no default **given** middle-aged” divides by the middle-aged total."
+    }
+   ]
+  },
+  {
+   "title": "The multiplication rule (CS-3 slide 8 · Page 26)",
+   "lead": "For things that happen one after another, multiply along the chain, updating the condition each time.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "P(A ∩ B ∩ C) = P(A) · P(B | A) · P(C | A ∩ B)",
+     "caption": "CS-3 slide 8 · Page 26"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Without replacement, every draw changes what is left: the numerator and the denominator both drop by one.",
+      "With replacement, nothing changes: the same fraction repeats.",
+      "“At least one” is quickest as 1 − P(none)."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Draw 2 red from 5 red of 13",
+      "Working",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "With replacement",
+       "(5/13) × (5/13) = 25/169",
+       "0.1479"
+      ],
+      [
+       "Without replacement",
+       "(5/13) × (4/12) = 20/156",
+       "0.1282"
+      ]
+     ],
+     "keep": true
+    }
+   ]
+  },
+  {
+   "title": "Independent events (CS-3 slides 16, 17, 23 · Page 28–29)",
+   "lead": "A and B are independent when knowing one tells us nothing about the other.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "P(A | B) = P(A),   P(B | A) = P(B)",
+     "caption": "CS-3 slide 16 · Page 28"
+    },
+    {
+     "type": "formula",
+     "text": "Independent  ⇔  P(A ∩ B) = P(A) · P(B)",
+     "caption": "CS-3 slide 16 · Page 28"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Work out P(A), P(B) and P(A ∩ B) separately.",
+      "Multiply P(A) · P(B).",
+      "Equal to P(A ∩ B)? Then independent. Not equal? Dependent."
+     ]
+    },
+    {
+     "type": "formula",
+     "text": "Independent:  P(A ∪ B) = P(A) + P(B) − P(A) P(B),   P(neither) = (1 − P(A))(1 − P(B))",
+     "caption": "CS-3 slide 21 · Page 29"
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "**Mutually exclusive is not independent.** If A and B cannot happen together, P(A ∩ B) = 0, which is not P(A)·P(B) (unless one of them is 0). Knowing A happened tells you B did not."
+    }
+   ]
+  },
+  {
+   "title": "Total probability (CS-3 slides 25, 26, 27, 28, 29 · Page 30–31)",
+   "lead": "When B can happen through several routes A₁, …, Aₖ that split the sample space, add the routes.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "P(B) = Σᵢ P(Aᵢ) · P(B | Aᵢ) = P(A₁)P(B | A₁) + P(A₂)P(B | A₂) + … + P(Aₖ)P(B | Aₖ)",
+     "caption": "CS-3 slides 25, 28 · Page 30–31"
+    },
+    {
+     "type": "p",
+     "text": "The Aᵢ must be a **partition**: they do not overlap (Aᵢ ∩ Aⱼ = ∅) and together they cover everything (A₁ ∪ … ∪ Aₖ = S)."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Draw the tree: first branches are the routes Aᵢ with P(Aᵢ); second branches are B with P(B | Aᵢ).",
+      "Check the first branches add to 1.",
+      "Multiply along each path: P(Aᵢ) × P(B | Aᵢ).",
+      "Add the paths that end in B."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Gas station",
+      "P(Aᵢ)",
+      "P(fill | Aᵢ)",
+      "Product"
+     ],
+     "rows": [
+      [
+       "Regular",
+       "0.40",
+       "0.30",
+       "0.120"
+      ],
+      [
+       "Plus",
+       "0.35",
+       "0.60",
+       "0.210"
+      ],
+      [
+       "Premium",
+       "0.25",
+       "0.50",
+       "0.125"
+      ],
+      [
+       "**Total**",
+       "1.00",
+       "",
+       "**0.455**"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "If a route is given as “the rest”, find it first: P(no rain) = 1 − P(rain)."
+    }
+   ]
+  },
+  {
+   "title": "The reverse question (CS-3 slides 31, 33, 45 · Page 31–35)",
+   "lead": "Total probability gives P(B). The reverse question asks which route it came from, given B happened.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "P(Aᵢ | B) = {{ P(Aᵢ) · P(B | Aᵢ) // P(B) }} = {{ path through Aᵢ // sum of all paths }}",
+     "caption": "CS-3 slide 45 · Page 35"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Do total probability first: that is the denominator.",
+      "The numerator is the one path you are asked about.",
+      "Divide. The answers over all i add to 1, a good check."
+     ]
+    },
+    {
+     "type": "note",
+     "label": "Next lecture",
+     "text": "This is Bayes’ theorem, the whole of [Lecture 4](#/sem1/aiml-zc418/ch04). Here it is just “one path ÷ all paths”."
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "Two-way table · Loan defaults by age (slides 9–11)",
+   "tags": [
+    "Slides",
+    "Conditional",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The table shows people who did and did not default on loans, by age group."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Loan default",
+      "Young",
+      "Middle-aged",
+      "Senior citizens",
+      "Total"
+     ],
+     "rows": [
+      [
+       "No",
+       "10503",
+       "27368",
+       "259",
+       "38130"
+      ],
+      [
+       "Yes",
+       "3586",
+       "4851",
+       "120",
+       "8557"
+      ],
+      [
+       "Total",
+       "14089",
+       "32219",
+       "379",
+       "46687"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "(a) What is the probability that a person will not default, given they are middle-aged?\n(b) What is the probability that a person is middle-aged, given they have not defaulted?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "A two-way table of counts, grand total 46687.\nLet A = “will not default” and B = “middle-aged” (the slide’s names).\nBoth parts are **conditional probabilities**: the word after “given” is the condition."
+    },
+    {
+     "label": "Formula (CS-3 slide 6 · Page 25)",
+     "text": "P(A | B) = {{ P(A ∩ B) // P(B) }}\nFrom a table the grand total cancels, so P(A | B) = {{ count in A and B // count in B }}"
+    },
+    {
+     "label": "Counts needed",
+     "text": "A ∩ B = not defaulted **and** middle-aged = **27368** (row No, column Middle-aged).\nB = all middle-aged = column total = **32219**.\nA = all who did not default = row total = **38130**."
+    },
+    {
+     "label": "(a) P(no default | middle-aged)",
+     "text": "The condition is “middle-aged”, so divide by the middle-aged total.\nP(A | B) = {{ 27368 // 32219 }}\n= **0.8494**"
+    },
+    {
+     "label": "(b) P(middle-aged | no default)",
+     "text": "Now the condition is “not defaulted”, so divide by the no-default total.\nP(B | A) = {{ 27368 // 38130 }}\n= **0.7178**"
+    },
+    {
+     "label": "Same answer through probabilities",
+     "text": "P(A ∩ B) = 27368/46687 = 0.5862 and P(B) = 32219/46687 = 0.6901.\nP(A | B) = 0.5862/0.6901 = 0.8494 ✓"
+    }
+   ],
+   "answer": "(a) 0.8494  (b) 0.7178"
+  },
+  {
+   "title": "Subset event · Repair shop (slide 12)",
+   "tags": [
+    "Slides",
+    "Conditional",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "For the next component brought in for repair, P(it is an audio component) = 0.6 and P(it is a compact disc player) = 0.05. Every compact disc player is an audio component. Given that the component is an audio component, what is the probability that it is a compact disc player?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "A = audio component, P(A) = 0.6.\nB = compact disc player, P(B) = 0.05.\nB ⊆ A: every CD player is an audio component."
+    },
+    {
+     "label": "Formula (CS-3 slide 6 · Page 25)",
+     "text": "P(B | A) = {{ P(A ∩ B) // P(A) }}"
+    },
+    {
+     "label": "Find P(A ∩ B)",
+     "text": "B sits inside A, so “A and B” is just B.\nA ∩ B = B\nP(A ∩ B) = P(B) = 0.05"
+    },
+    {
+     "label": "Divide",
+     "text": "P(B | A) = {{ 0.05 // 0.6 }}\n= **0.0833**"
+    }
+   ],
+   "answer": "P(B | A) = 0.0833"
+  },
+  {
+   "title": "Probabilities of events · Visa and MasterCard (slides 13–15)",
+   "tags": [
+    "Slides",
+    "Conditional",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A student is selected at random. A = has a Visa card, B = has a MasterCard. P(A) = 0.5, P(B) = 0.5 and P(A ∩ B) = 0.25. Find (a) P(B | A), (b) P(B′ | A), (c) P(A′ | B), (d) given that the student has at least one card, the probability that it is a Visa card."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(A) = 0.5, P(B) = 0.5, P(A ∩ B) = 0.25.\nA′ means “not A”, B′ means “not B”."
+    },
+    {
+     "label": "Formulas (CS-3 slides 6, 7 · Page 25)",
+     "text": "P(B | A) = {{ P(A ∩ B) // P(A) }}\nP(A ∩ B′) = P(A) − P(A ∩ B)  (A splits into “A with B” and “A without B”)\nP(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
+    },
+    {
+     "label": "(a) P(B | A)",
+     "text": "P(B | A) = {{ 0.25 // 0.5 }} = **0.5**\nHalf of the Visa holders also have a MasterCard."
+    },
+    {
+     "label": "(b) P(B′ | A)",
+     "text": "First the joint: P(A ∩ B′) = P(A) − P(A ∩ B) = 0.5 − 0.25 = 0.25\nP(B′ | A) = {{ 0.25 // 0.5 }} = **0.5**\nCheck: P(B | A) + P(B′ | A) = 0.5 + 0.5 = 1 ✓"
+    },
+    {
+     "label": "(c) P(A′ | B)",
+     "text": "P(A′ ∩ B) = P(B) − P(A ∩ B) = 0.5 − 0.25 = 0.25\nP(A′ | B) = {{ 0.25 // 0.5 }} = **0.5**"
+    },
+    {
+     "label": "(d) P(A | A ∪ B)",
+     "text": "“At least one card” is the event A ∪ B.\nP(A ∪ B) = 0.5 + 0.5 − 0.25 = 0.75\nA ∩ (A ∪ B) = A, because every Visa holder has at least one card.\nP(A | A ∪ B) = {{ P(A) // P(A ∪ B) }} = {{ 0.5 // 0.75 }} = **0.6667**"
+    }
+   ],
+   "answer": "(a) 0.5  (b) 0.5  (c) 0.5  (d) 0.6667"
+  },
+  {
+   "title": "Independent draws · Letters from two bags (slides 17–18)",
+   "tags": [
+    "Slides",
+    "Independence",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Bag 1 holds the letters I, L, J, A, U. Bag 2 holds L, R, H, E, C, A. Bala picks one card from each bag. Find the probability that (a) he picks J and R, (b) both letters are L, (c) both letters are vowels."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Bag 1: 5 cards, I L J A U. Vowels: I, A, U = 3.\nBag 2: 6 cards, L R H E C A. Vowels: E, A = 2.\nThe two picks come from different bags, so they are **independent**."
+    },
+    {
+     "label": "Formula (CS-3 slide 16 · Page 28)",
+     "text": "Independent: P(A ∩ B) = P(A) · P(B)"
+    },
+    {
+     "label": "(a) J and R",
+     "text": "P(J from bag 1) = 1/5 (one J among 5 cards).\nP(R from bag 2) = 1/6 (one R among 6 cards).\nP(J and R) = {{ 1 // 5 }} × {{ 1 // 6 }} = **1/30 = 0.0333**"
+    },
+    {
+     "label": "(b) Both L",
+     "text": "P(L from bag 1) = 1/5.\nP(L from bag 2) = 1/6.\nP(both L) = {{ 1 // 5 }} × {{ 1 // 6 }} = **1/30 = 0.0333**"
+    },
+    {
+     "label": "(c) Both vowels",
+     "text": "P(vowel from bag 1) = 3/5.\nP(vowel from bag 2) = 2/6.\nP(both vowels) = {{ 3 // 5 }} × {{ 2 // 6 }} = {{ 6 // 30 }} = **1/5 = 0.2**"
+    }
+   ],
+   "answer": "(a) 1/30  (b) 1/30  (c) 1/5"
+  },
+  {
+   "title": "With replacement · Right-handed adults (slides 19–20)",
+   "tags": [
+    "Slides",
+    "Independence",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "In a group of 300 adults, 272 are right-handed. Three adults are selected with replacement. Find (a) P(all 3 are right-handed), (b) P(all 3 are left-handed), (c) P(at least one is right-handed)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "300 adults, 272 right-handed, so 300 − 272 = 28 left-handed.\n“With replacement”: each pick starts from the same 300, so the three picks are **independent**."
+    },
+    {
+     "label": "Single-pick probabilities",
+     "text": "P(right) = {{ 272 // 300 }} = 0.9067\nP(left) = {{ 28 // 300 }} = 0.0933"
+    },
+    {
+     "label": "(a) All 3 right-handed (CS-3 slide 16 · Page 28)",
+     "text": "Independent, so multiply.\nP = (272/300) × (272/300) × (272/300) = (272/300)³\n= 0.9067³ = **0.7453**"
+    },
+    {
+     "label": "(b) All 3 left-handed",
+     "text": "P = (28/300)³ = 0.0933³\n= **0.000813**"
+    },
+    {
+     "label": "(c) At least one right-handed",
+     "text": "“At least one right-handed” is everything except “all three left-handed”.\nP = 1 − P(all 3 left-handed) = 1 − 0.000813 = **0.9992**"
+    }
+   ],
+   "answer": "(a) 0.7453  (b) 0.000813  (c) 0.9992"
+  },
+  {
+   "title": "Independent features · Spam email (slide 21)",
+   "tags": [
+    "Slides",
+    "Independence",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A spam model uses two independent features: A = the email contains the word \"offer\", P(A) = 0.6; B = the email has a suspicious link, P(B) = 0.4. Find the probability that an email has (a) both features, (b) at least one feature, (c) neither feature."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(A) = 0.6, P(B) = 0.4, A and B are **independent**.\nSo P(A′) = 1 − 0.6 = 0.4 and P(B′) = 1 − 0.4 = 0.6."
+    },
+    {
+     "label": "(a) Both (CS-3 slide 16 · Page 28)",
+     "text": "P(A ∩ B) = P(A) · P(B) = 0.6 × 0.4 = **0.24**"
+    },
+    {
+     "label": "(b) Either or both",
+     "text": "Addition rule (CS-2): P(A ∪ B) = P(A) + P(B) − P(A ∩ B)\n= 0.6 + 0.4 − 0.24 = **0.76**"
+    },
+    {
+     "label": "(c) Neither",
+     "text": "“Neither” is the complement of “at least one”.\nP(A′ ∩ B′) = 1 − P(A ∪ B) = 1 − 0.76 = **0.24**\nCheck: independence also gives P(A′)P(B′) = 0.4 × 0.6 = 0.24 ✓"
+    }
+   ],
+   "answer": "(a) 0.24  (b) 0.76  (c) 0.24"
+  },
+  {
+   "title": "Multiplication rule · Marbles, bulbs and airports (slide 23)",
+   "tags": [
+    "Slides",
+    "Multiplication rule",
+    "Independence",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "1. A jar has 5 red, 6 blue and 2 white marbles. Two are drawn. Find P(both red) (a) with replacement, (b) without replacement.\n2. In a batch of 6400 bulbs, 80 are defective. 12 are selected without replacement. Find P(all are good).\n3. Of 100 flights surveyed, 20 departed late. 45 departed from airport A, and 9 of those were late. Are “departs from A” and “departs late” independent?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "1. What is given",
+     "text": "Total marbles = 5 + 6 + 2 = 13, of which 5 are red."
+    },
+    {
+     "label": "1(a) With replacement",
+     "text": "The jar is the same for both draws.\nP(both red) = {{ 5 // 13 }} × {{ 5 // 13 }} = {{ 25 // 169 }} = **0.1479**"
+    },
+    {
+     "label": "1(b) Without replacement (CS-3 slide 8 · Page 26)",
+     "text": "After one red is taken, 4 red are left out of 12.\nP(both red) = P(R₁) · P(R₂ | R₁) = {{ 5 // 13 }} × {{ 4 // 12 }} = {{ 20 // 156 }} = **0.1282**"
+    },
+    {
+     "label": "2. What is given",
+     "text": "Good bulbs = 6400 − 80 = 6320. Draw 12 without replacement.\nEach good bulb drawn leaves one fewer good bulb and one fewer bulb."
+    },
+    {
+     "label": "2. Multiply the chain",
+     "text": "P(all good) = {{ 6320 // 6400 }} × {{ 6319 // 6399 }} × {{ 6318 // 6398 }} × … × {{ 6309 // 6389 }}  (12 factors)\nEach factor is about 0.9875, and they fall very slowly.\nProduct = **0.8601**\n(With replacement it would be (6320/6400)¹² = 0.9875¹² = 0.8600: almost the same, because the batch is huge.)"
+    },
+    {
+     "label": "3. What is given",
+     "text": "Let A = departs from airport A, L = departs late.\nP(A) = 45/100 = 0.45\nP(L) = 20/100 = 0.20\nP(A ∩ L) = 9/100 = 0.09"
+    },
+    {
+     "label": "3. Test (CS-3 slide 16 · Page 28)",
+     "text": "Independent ⇔ P(A ∩ L) = P(A) · P(L).\nP(A) · P(L) = 0.45 × 0.20 = 0.09\nP(A ∩ L) = 0.09\nThey are equal, so the events **are independent**.\nIn words: 9/45 = 20% of A’s flights are late, the same 20% as all flights."
+    }
+   ],
+   "answer": "1(a) 0.1479  1(b) 0.1282  2. 0.8601  3. Independent"
+  },
+  {
+   "title": "Total probability · Gas station (slides 29–30)",
+   "tags": [
+    "Slides",
+    "Total probability",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "At a gas station, 40% of customers use regular gas (A₁), 35% use plus (A₂) and 25% use premium (A₃). Of regular customers, 30% fill their tanks; of plus customers, 60%; of premium customers, 50%. What is the probability that the next customer fills the tank?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Routes (a partition): P(A₁) = 0.40, P(A₂) = 0.35, P(A₃) = 0.25.\nCheck: 0.40 + 0.35 + 0.25 = 1 ✓\nB = fills the tank: P(B | A₁) = 0.30, P(B | A₂) = 0.60, P(B | A₃) = 0.50."
+    },
+    {
+     "label": "Formula (CS-3 slides 28, 30 · Page 31)",
+     "text": "P(B) = Σ P(Aᵢ) · P(B | Aᵢ)"
+    },
+    {
+     "label": "Each path",
+     "text": "Regular: 0.40 × 0.30 = 0.120\nPlus: 0.35 × 0.60 = 0.210\nPremium: 0.25 × 0.50 = 0.125"
+    },
+    {
+     "label": "Add the paths",
+     "text": "P(B) = 0.120 + 0.210 + 0.125 = **0.455**"
+    }
+   ],
+   "answer": "P(fills tank) = 0.455"
+  },
+  {
+   "title": "Total probability and reverse · Binary channel (slides 31–33)",
+   "tags": [
+    "Slides",
+    "Total probability",
+    "Bayes",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A binary channel sends 0s and 1s. A 1 is transmitted 40% of the time. A transmitted 0 is received correctly with probability 0.90, and a transmitted 1 with probability 0.95. Find (a) the probability that a 1 is received, (b) given that a 1 is received, the probability that a 1 was transmitted."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "T₁ = 1 sent, T₀ = 0 sent: P(T₁) = 0.40, so P(T₀) = 1 − 0.40 = 0.60.\nR₁ = 1 received.\nP(R₁ | T₁) = 0.95 (a 1 arrives correctly).\nP(R₀ | T₀) = 0.90, so a 0 is flipped to 1 with P(R₁ | T₀) = 1 − 0.90 = **0.10**."
+    },
+    {
+     "label": "Formula (CS-3 slide 28 · Page 31)",
+     "text": "P(R₁) = P(T₁) · P(R₁ | T₁) + P(T₀) · P(R₁ | T₀)"
+    },
+    {
+     "label": "(a) Paths that end in “1 received”",
+     "text": "1 sent and received as 1: 0.40 × 0.95 = 0.38\n0 sent and flipped to 1: 0.60 × 0.10 = 0.06\nP(R₁) = 0.38 + 0.06 = **0.44**"
+    },
+    {
+     "label": "(b) Reverse question (CS-3 slide 45 · Page 35)",
+     "text": "P(T₁ | R₁) = {{ P(T₁) · P(R₁ | T₁) // P(R₁) }} = {{ 0.38 // 0.44 }} = **0.8636**\nSo about 86% of received 1s really were 1s."
+    }
+   ],
+   "answer": "(a) 0.44  (b) 0.8636"
+  },
+  {
+   "title": "Total probability · Clicks by device (slides 34–35)",
+   "tags": [
+    "Slides",
+    "Total probability",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Users are on a desktop with probability 0.5, a tablet 0.2 and a mobile 0.3. The probability of clicking an ad is 0.04 on desktop, 0.06 on tablet and 0.1 on mobile. What is the overall probability that a user clicks an ad?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(D) = 0.5, P(T) = 0.2, P(M) = 0.3 (sum = 1 ✓).\nP(C | D) = 0.04, P(C | T) = 0.06, P(C | M) = 0.10."
+    },
+    {
+     "label": "Formula (CS-3 slide 28 · Page 31)",
+     "text": "P(C) = P(D)P(C | D) + P(T)P(C | T) + P(M)P(C | M)"
+    },
+    {
+     "label": "Each path",
+     "text": "Desktop: 0.5 × 0.04 = 0.020\nTablet: 0.2 × 0.06 = 0.012\nMobile: 0.3 × 0.10 = 0.030"
+    },
+    {
+     "label": "Add",
+     "text": "P(C) = 0.020 + 0.012 + 0.030 = **0.062**"
+    }
+   ],
+   "answer": "P(click) = 0.062"
+  },
+  {
+   "title": "Total probability · Poisonous plants (slides 37–39)",
+   "tags": [
+    "Slides",
+    "Total probability",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Forest A covers 50% of a park and 20% of its plants are poisonous. Forest B covers 30% and 40% of its plants are poisonous. Forest C covers the remaining 20% and 70% of its plants are poisonous. A plant is picked at random. What is the probability that it is poisonous?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(B₁) = 0.50, P(B₂) = 0.30, P(B₃) = 0.20 (sum = 1 ✓).\nP(P | B₁) = 0.20, P(P | B₂) = 0.40, P(P | B₃) = 0.70."
+    },
+    {
+     "label": "Formula (CS-3 slide 39 · Page 33)",
+     "text": "P(P) = Σ P(P | Bᵢ) · P(Bᵢ)"
+    },
+    {
+     "label": "Each path",
+     "text": "Forest A: 0.20 × 0.50 = 0.10\nForest B: 0.40 × 0.30 = 0.12\nForest C: 0.70 × 0.20 = 0.14"
+    },
+    {
+     "label": "Add",
+     "text": "P(P) = 0.10 + 0.12 + 0.14 = **0.36**"
+    }
+   ],
+   "answer": "P(poisonous) = 0.36"
+  },
+  {
+   "title": "Total probability · Mining job and rain (slides 40–41)",
+   "tags": [
+    "Slides",
+    "Total probability",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A mining job is completed on time with probability 0.42 if it rains and 0.90 if it does not. The probability of rain is 0.45. What is the probability that the job is completed on time?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "A = completed on time, B = it rains.\nP(B) = 0.45, so P(B′) = 1 − 0.45 = **0.55** (the “rest” route).\nP(A | B) = 0.42, P(A | B′) = 0.90."
+    },
+    {
+     "label": "Formula (CS-3 slide 41 · Page 34)",
+     "text": "B and B′ partition the sample space, so\nP(A) = P(B) · P(A | B) + P(B′) · P(A | B′)"
+    },
+    {
+     "label": "Each path",
+     "text": "Rain: 0.45 × 0.42 = 0.189\nNo rain: 0.55 × 0.90 = 0.495"
+    },
+    {
+     "label": "Add",
+     "text": "P(A) = 0.189 + 0.495 = **0.684**"
+    }
+   ],
+   "answer": "P(on time) = 0.684"
+  },
+  {
+   "title": "Practice 1 · Misfiled reports (slide 45)",
+   "tags": [
+    "Practice set",
+    "Total probability",
+    "Bayes",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Four secretaries handle 20%, 60%, 15% and 5% of the files. Their misfiling probabilities are 0.05, 0.1, 0.1 and 0.05. A report is found misfiled. Find the probability that it can be blamed on the first secretary."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Routes: P(S₁) = 0.20, P(S₂) = 0.60, P(S₃) = 0.15, P(S₄) = 0.05 (sum = 1 ✓).\nM = misfiled: P(M | S₁) = 0.05, P(M | S₂) = 0.10, P(M | S₃) = 0.10, P(M | S₄) = 0.05.\nThe question is a **reverse** one: given misfiled, which secretary?"
+    },
+    {
+     "label": "Formulas (CS-3 slides 28, 45 · Page 31–35)",
+     "text": "P(M) = Σ P(Sᵢ) P(M | Sᵢ)\nP(S₁ | M) = {{ P(S₁) P(M | S₁) // P(M) }}"
+    },
+    {
+     "label": "Each path",
+     "text": "S₁: 0.20 × 0.05 = 0.0100\nS₂: 0.60 × 0.10 = 0.0600\nS₃: 0.15 × 0.10 = 0.0150\nS₄: 0.05 × 0.05 = 0.0025"
+    },
+    {
+     "label": "Total probability",
+     "text": "P(M) = 0.0100 + 0.0600 + 0.0150 + 0.0025 = **0.0875**"
+    },
+    {
+     "label": "Reverse",
+     "text": "P(S₁ | M) = {{ 0.0100 // 0.0875 }} = **0.1143**  (matches the slide)"
+    }
+   ],
+   "answer": "P(first secretary | misfiled) = 0.1143"
+  },
+  {
+   "title": "Practice 2 · Irregular students (slide 45)",
+   "tags": [
+    "Practice set",
+    "Total probability",
+    "Bayes",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "In a class, 70% are boys and 30% are girls. 5% of boys and 3% of girls are irregular. Find the probability that a student picked at random is irregular, and the probability that an irregular student is a girl."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(B) = 0.70, P(G) = 0.30.\nI = irregular: P(I | B) = 0.05, P(I | G) = 0.03."
+    },
+    {
+     "label": "Each path",
+     "text": "Boy and irregular: 0.70 × 0.05 = 0.035\nGirl and irregular: 0.30 × 0.03 = 0.009"
+    },
+    {
+     "label": "P(irregular) (CS-3 slide 28 · Page 31)",
+     "text": "P(I) = 0.035 + 0.009 = **0.044**"
+    },
+    {
+     "label": "P(girl | irregular) (CS-3 slide 45 · Page 35)",
+     "text": "P(G | I) = {{ 0.009 // 0.044 }} = **0.2045**\nThe slide’s second answer, 0.009, is the joint P(irregular and girl); the conditional is 0.2045."
+    }
+   ],
+   "answer": "P(I) = 0.044; P(I ∩ G) = 0.009; P(G | I) = 0.2045"
+  },
+  {
+   "title": "Practice 3 · Three machines (slide 46)",
+   "tags": [
+    "Practice set",
+    "Total probability",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Machines A, B and C make 60%, 30% and 10% of the items, with 2%, 3% and 4% defective. An item is selected at random. (i) Find the probability that the item was not defective and produced by machine C. (ii) What is the probability that the item was produced by machine C or B?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(A) = 0.60, P(B) = 0.30, P(C) = 0.10.\nD = defective: P(D | A) = 0.02, P(D | B) = 0.03, P(D | C) = 0.04.\nSo P(not D | C) = 1 − 0.04 = 0.96."
+    },
+    {
+     "label": "(i) Not defective and from C (CS-3 slide 7 · Page 25)",
+     "text": "Joint = P(C) · P(not D | C) = 0.10 × 0.96 = **0.096**  (matches the slide)"
+    },
+    {
+     "label": "(ii) From C or B",
+     "text": "C and B cannot both make the same item (mutually exclusive).\nP(B ∪ C) = P(B) + P(C) = 0.30 + 0.10 = **0.40**  (matches the slide)"
+    },
+    {
+     "label": "If the question means “given the item is defective”",
+     "text": "P(D) = 0.60 × 0.02 + 0.30 × 0.03 + 0.10 × 0.04 = 0.012 + 0.009 + 0.004 = 0.025\nP(B or C | D) = {{ 0.009 + 0.004 // 0.025 }} = {{ 0.013 // 0.025 }} = 0.52"
+    }
+   ],
+   "answer": "(i) 0.096  (ii) 0.40"
+  },
+  {
+   "title": "Practice 4 · Deck missing the ace of diamonds (slide 46)",
+   "tags": [
+    "Practice set",
+    "Independence",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A card is drawn from a deck from which the ace of diamonds is missing. (1) P(clubs)? (2) P(queen)? (3) Are “clubs” and “queen” independent?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "52 − 1 = **51** cards. All 13 clubs and all 4 queens are still there."
+    },
+    {
+     "label": "(1) Clubs",
+     "text": "P(C) = {{ 13 // 51 }} = 0.2549"
+    },
+    {
+     "label": "(2) Queen",
+     "text": "P(Q) = {{ 4 // 51 }} = 0.0784"
+    },
+    {
+     "label": "(3) Test independence (CS-3 slide 16 · Page 28)",
+     "text": "Clubs and queen = the queen of clubs, 1 card: P(C ∩ Q) = 1/51 = 0.019608\nP(C) · P(Q) = {{ 13 // 51 }} × {{ 4 // 51 }} = {{ 52 // 2601 }} = 0.019992\n0.019608 ≠ 0.019992, so they are **not independent**.\n(In a full deck they would be: 13/52 × 4/52 = 1/52.)"
+    }
+   ],
+   "answer": "13/51, 4/51, not independent"
+  },
+  {
+   "title": "Practice 5 · Share of tools from B and C (slide 47)",
+   "tags": [
+    "Practice set",
+    "Total probability",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Company A makes 30% of the tools and companies B and C make the remaining 70%. 98% of A’s, 95% of B’s and 97% of C’s tools are not defective. What share should B and C produce so that a random tool is non-defective with probability 0.96?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(A) = 0.30. Let B’s share be x, so C’s share is 0.70 − x.\nND = not defective: P(ND | A) = 0.98, P(ND | B) = 0.95, P(ND | C) = 0.97.\nTarget: P(ND) = 0.96."
+    },
+    {
+     "label": "Total probability (CS-3 slide 28 · Page 31)",
+     "text": "P(ND) = 0.30 × 0.98 + x × 0.95 + (0.70 − x) × 0.97"
+    },
+    {
+     "label": "Expand",
+     "text": "0.30 × 0.98 = 0.294\n(0.70 − x) × 0.97 = 0.679 − 0.97x\nP(ND) = 0.294 + 0.95x + 0.679 − 0.97x = 0.973 − 0.02x"
+    },
+    {
+     "label": "Solve",
+     "text": "0.973 − 0.02x = 0.96\n0.02x = 0.973 − 0.96 = 0.013\nx = 0.013 / 0.02 = **0.65**\nC’s share = 0.70 − 0.65 = **0.05**"
+    },
+    {
+     "label": "Check",
+     "text": "0.294 + 0.95 × 0.65 + 0.97 × 0.05 = 0.294 + 0.6175 + 0.0485 = 0.96 ✓\nThe slide prints “Ans: 0.164”, which does not fit this question; the working above satisfies the 96% condition."
+    }
+   ],
+   "answer": "B 65%, C 5%"
+  },
+  {
+   "title": "Practice 6 · Shopping survey (slide 48)",
+   "tags": [
+    "Practice set",
+    "Conditional",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "500 respondents were asked whether they enjoy shopping for clothing."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Enjoys shopping",
+      "Male",
+      "Female",
+      "Total"
+     ],
+     "rows": [
+      [
+       "Yes",
+       "136",
+       "224",
+       "360"
+      ],
+      [
+       "No",
+       "104",
+       "36",
+       "140"
+      ],
+      [
+       "Total",
+       "240",
+       "260",
+       "500"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "(a) A respondent is female. What is the probability that she does not enjoy shopping for clothing?\n(b) A respondent enjoys shopping for clothing. What is the probability that the person is male?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "A two-way table, grand total 500.\nBoth parts are conditional: divide by the total of the “given” group."
+    },
+    {
+     "label": "Formula (CS-3 slide 6 · Page 25)",
+     "text": "P(A | B) = {{ count in A and B // count in B }}"
+    },
+    {
+     "label": "(a) P(No | Female)",
+     "text": "Condition = female: total 260.\nFemale and No = 36.\nP = {{ 36 // 260 }} = **0.1385**  (slide: 0.1384)"
+    },
+    {
+     "label": "(b) P(Male | Yes)",
+     "text": "Condition = enjoys shopping: total 360.\nMale and Yes = 136.\nP = {{ 136 // 360 }} = **0.3778**\nThe slide prints 0.56; that is close to P(Yes | Male) = 136/240 = 0.5667, the other way round."
+    }
+   ],
+   "answer": "(a) 0.1385  (b) 0.3778"
+  },
+  {
+   "title": "Practice 7 · Two cards from a deck (slide 49)",
+   "tags": [
+    "Practice set",
+    "Multiplication rule",
+    "CS-3"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "You receive the first 2 cards of a well-shuffled 52-card deck, without replacement. (a) P(both queens)? (b) P(first is a 10 and second is a 5 or 6)? (c) Answer (a) with replacement."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "52 cards: 4 queens, 4 tens, 4 fives, 4 sixes."
+    },
+    {
+     "label": "(a) Both queens (CS-3 slide 8 · Page 26)",
+     "text": "P(Q₁) = 4/52. One queen gone: 3 queens left of 51.\nP(Q₁ ∩ Q₂) = {{ 4 // 52 }} × {{ 3 // 51 }} = {{ 12 // 2652 }} = **0.0045**"
+    },
+    {
+     "label": "(b) 10, then 5 or 6",
+     "text": "P(10 first) = 4/52.\nAfter a 10, all 4 fives and 4 sixes remain: 8 of 51.\nP = {{ 4 // 52 }} × {{ 8 // 51 }} = {{ 32 // 2652 }} = **0.0121**"
+    },
+    {
+     "label": "(c) With replacement",
+     "text": "The deck is restored: P = {{ 4 // 52 }} × {{ 4 // 52 }} = {{ 16 // 2704 }} = **0.0059**"
+    }
+   ],
+   "answer": "(a) 0.0045  (b) 0.0121  (c) 0.0059"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Formula",
+   "front": "Conditional probability (CS-3 slide 6 · Page 25)",
+   "back": "P(B | A) = P(A ∩ B) / P(A), for P(A) > 0"
+  },
+  {
+   "tag": "Formula",
+   "front": "Multiplication rule (CS-3 slide 8 · Page 26)",
+   "back": "P(A ∩ B ∩ C) = P(A) P(B | A) P(C | A ∩ B)"
+  },
+  {
+   "tag": "Formula",
+   "front": "Independence (CS-3 slide 16 · Page 28)",
+   "back": "P(A ∩ B) = P(A) P(B); equivalently P(A | B) = P(A)"
+  },
+  {
+   "tag": "Formula",
+   "front": "Total probability (CS-3 slide 28 · Page 31)",
+   "back": "P(B) = Σ P(Aᵢ) P(B | Aᵢ), with A₁, …, Aₖ a partition of S"
+  },
+  {
+   "tag": "Formula",
+   "front": "Reverse question (CS-3 slide 45 · Page 35)",
+   "back": "P(Aᵢ | B) = P(Aᵢ) P(B | Aᵢ) / P(B)"
+  },
+  {
+   "tag": "Concept",
+   "front": "What is a partition?",
+   "back": "Events that do not overlap and together cover the whole sample space; their probabilities add to 1."
+  },
+  {
+   "tag": "Concept",
+   "front": "Mutually exclusive vs independent",
+   "back": "Mutually exclusive: P(A ∩ B) = 0. Independent: P(A ∩ B) = P(A)P(B). With non-zero probabilities they cannot both hold."
+  },
+  {
+   "tag": "Trick",
+   "front": "“At least one”",
+   "back": "1 − P(none)"
+  },
+  {
+   "tag": "Trick",
+   "front": "Table question: which total goes in the denominator?",
+   "back": "The total of the group named after “given”."
+  },
+  {
+   "tag": "Trick",
+   "front": "With vs without replacement",
+   "back": "With: the same fraction repeats. Without: numerator and denominator drop by one each draw."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "numeric",
+   "q": "Loan table: 27368 middle-aged people did not default out of 32219 middle-aged. P(no default | middle-aged)?",
+   "answer": 0.8494,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "27368/32219 = 0.8494.",
+   "set": "Conditional"
+  },
+  {
+   "type": "numeric",
+   "q": "P(A) = 0.6, P(B) = 0.05 and B ⊆ A. P(B | A)?",
+   "answer": 0.0833,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "A ∩ B = B, so 0.05/0.6 = 0.0833.",
+   "set": "Conditional"
+  },
+  {
+   "type": "numeric",
+   "q": "P(A) = 0.5, P(B) = 0.5, P(A ∩ B) = 0.25. P(A | A ∪ B)?",
+   "answer": 0.6667,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "P(A ∪ B) = 0.75; 0.5/0.75 = 0.6667.",
+   "set": "Conditional"
+  },
+  {
+   "type": "numeric",
+   "q": "Two marbles without replacement from 5 red, 6 blue, 2 white. P(both red)?",
+   "answer": 0.1282,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "(5/13)(4/12) = 20/156 = 0.1282.",
+   "set": "Multiplication rule"
+  },
+  {
+   "type": "mcq",
+   "q": "P(A) = 0.45, P(L) = 0.2, P(A ∩ L) = 0.09. A and L are…",
+   "options": [
+    "Mutually exclusive",
+    "Independent",
+    "Dependent",
+    "Complements"
+   ],
+   "answer": 1,
+   "explain": "0.45 × 0.2 = 0.09 = P(A ∩ L), so independent.",
+   "set": "Independence"
+  },
+  {
+   "type": "mcq",
+   "q": "Two events with P(A) = 0.3 and P(B) = 0.4 are mutually exclusive. Are they independent?",
+   "options": [
+    "Yes",
+    "No",
+    "Only if P(A ∪ B) = 0.7",
+    "Cannot tell"
+   ],
+   "answer": 1,
+   "explain": "P(A ∩ B) = 0 but P(A)P(B) = 0.12, so not independent.",
+   "set": "Independence"
+  },
+  {
+   "type": "numeric",
+   "q": "Desktop 0.5, tablet 0.2, mobile 0.3; click rates 0.04, 0.06, 0.1. P(click)?",
+   "answer": 0.062,
+   "tolerance": 0.0005,
+   "unit": "",
+   "explain": "0.02 + 0.012 + 0.03 = 0.062.",
+   "set": "Total probability"
+  },
+  {
+   "type": "numeric",
+   "q": "Rain 0.45; on time 0.42 with rain, 0.90 without. P(on time)?",
+   "answer": 0.684,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "0.45 × 0.42 + 0.55 × 0.90 = 0.189 + 0.495.",
+   "set": "Total probability"
+  },
+  {
+   "type": "numeric",
+   "q": "1 sent 40% of the time; P(1 received | 1 sent) = 0.95, P(1 received | 0 sent) = 0.10. P(1 sent | 1 received)?",
+   "answer": 0.8636,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "P(R₁) = 0.38 + 0.06 = 0.44; 0.38/0.44.",
+   "set": "Reverse question"
+  },
+  {
+   "type": "numeric",
+   "q": "Secretaries: shares 0.2, 0.6, 0.15, 0.05; misfile rates 0.05, 0.1, 0.1, 0.05. P(first | misfiled)?",
+   "answer": 0.1143,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "P(M) = 0.0875; 0.01/0.0875.",
+   "set": "Reverse question"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Conditional probability",
+   "formula": "P(B | A) = {{ P(A ∩ B) // P(A) }}",
+   "note": "CS-3 slide 6 · Page 25"
+  },
+  {
+   "name": "Multiplication rule",
+   "formula": "P(A ∩ B ∩ C) = P(A) P(B | A) P(C | A ∩ B)",
+   "note": "CS-3 slide 8 · Page 26"
+  },
+  {
+   "name": "Independence",
+   "formula": "P(A ∩ B) = P(A) · P(B)",
+   "note": "CS-3 slide 16 · Page 28"
+  },
+  {
+   "name": "Total probability",
+   "formula": "P(B) = Σ P(Aᵢ) · P(B | Aᵢ)",
+   "note": "CS-3 slide 28 · Page 31"
+  },
+  {
+   "name": "Reverse (Bayes)",
+   "formula": "P(Aᵢ | B) = {{ P(Aᵢ) P(B | Aᵢ) // P(B) }}",
+   "note": "CS-3 slide 45 · Page 35"
+  }
+ ]
+}

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIML elective board</title>
+<meta name="claude:search" content="A kanban-style planning board for M.Tech AIML courses. Every course is a card with its code, units, track and a short summary; drag cards between a course pool, a shortlist and semester columns, or add your own cards. Live checks show units per semester, Semester II bucket clashes and which specialisation the picks earn. Pick up to two specialisations to place their mandatory courses and hide other tracks. Click a card for its syllabus topics, prerequisites, helpful background, dissertation ideas and handout. Looks like a GitHub project board on a map-blue ground.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#F4F7FE;--col:#ffffff;--card:#ffffff;--ink:#2B3674;--mute:#707EAE;--line:#E0E5F2;
+--acc:#4318FF;--accd:#4318FF;--nlp:#FFE1EA;--dl:#FFEBD6;--av:#DDF0FA;--gen:#E9E3FF;--core:#EEF1F7;
+--nlpd:#C2557C;--dld:#C27A3A;--avd:#3F8FB3;--gend:#7551FF;--cored:#8F9BBA;
+--shadow:14px 17px 40px 4px rgba(112,144,176,.08)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;display:flex;flex-direction:column;overflow-x:clip}
+header{padding:20px max(3vw,16px) 12px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0;font-weight:800;flex:1 1 280px}
+h1 small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:6px;line-height:1.4}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+:focus-visible{outline:3px solid var(--accd);outline-offset:2px}
+#q{width:200px}
+.status{padding:0 max(3vw,16px) 12px;display:flex;flex-wrap:wrap;gap:8px}
+.specs{padding:0 max(3vw,16px) 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.specs b{margin-right:4px}
+.specs button{border-color:var(--td);color:var(--ink)}
+.specs button[aria-pressed=true]{background:var(--t);border-color:var(--td)}
+.chip{border-radius:999px;padding:4px 12px;font-size:14px;background:var(--col);border:1px solid var(--line)}
+.chip.ok{border-color:#b9e0c8;background:#e8f6ed;color:#256b41}
+.chip.bad{border-color:#f1c3d3;background:#fdeef3;color:var(--accd)}
+.chip b{font-weight:800}
+main{flex:1;display:flex;gap:12px;overflow-x:auto;padding:0 max(3vw,16px) 20px;scroll-snap-type:x mandatory;align-items:stretch}
+.lane{flex:0 0 min(310px,86vw);background:var(--col);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;max-height:calc(100vh - 190px);min-height:300px;scroll-snap-align:start}
+.lane h2{font-size:16px;margin:0;padding:12px 14px 4px;display:flex;justify-content:space-between;gap:8px}
+.lane h2 span{color:var(--mute);font-weight:400}
+.lane p.note{margin:0;padding:0 14px 8px;font-size:13px;color:var(--mute)}
+.lane .warn{margin:0 10px 8px;padding:6px 10px;border-radius:8px;font-size:13px;background:#fdeef3;color:var(--accd)}
+.list{flex:1;overflow-y:auto;padding:4px 10px 12px;display:flex;flex-direction:column;gap:8px}
+.lane.over{outline:3px dashed var(--accd);outline-offset:-3px}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--t);border-radius:8px;padding:10px 12px;cursor:grab;box-shadow:0 1px 0 var(--line)}
+.card.drag{opacity:.4}
+.card .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.card h3{font-size:16px;line-height:1.25;margin:4px 0}
+.card p{margin:0;font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.tag{font-size:13px;padding:1px 8px;border-radius:999px;background:var(--t);color:var(--ink);font-weight:600}
+.tag.lt{background:none;color:var(--ink);border:1px solid var(--line);font-weight:400}
+.tag.m{background:none;color:var(--td);border:1px solid var(--td)}
+.card .ctl{display:flex;gap:6px;margin-top:8px}
+.card select{flex:1;padding:6px 8px;font-size:14px;min-height:36px}
+.card button{min-height:36px;padding:0 10px;font-size:14px}
+.card.hide{display:none}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(460px,92vw);padding:20px}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 12px;font-size:22px}
+dialog label{display:block;font-size:14px;font-weight:600;margin-top:10px}
+dialog input,dialog select,dialog textarea{width:100%;margin-top:4px}
+dialog .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+dialog .act{display:flex;justify-content:end;gap:8px;margin-top:16px}
+.card{cursor:pointer}
+#info h2{margin:0 0 4px}#info .meta{color:var(--mute);font-size:14px;margin:0 0 10px}
+#info h3{font-size:15px;margin:14px 0 4px}#info ul{margin:0;padding-left:20px}#info li{margin:2px 0}#info p{margin:0}
+#info .pre{padding:8px 10px;border-radius:8px;background:var(--col);border:1px solid var(--line)}
+#info a{color:var(--accd);font-weight:600}
+#info{width:min(620px,94vw);max-height:88vh}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+footer{padding:0 max(3vw,16px) 14px;font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+
+/* The Classroom theme: DM Sans, navy ink, white cards on the pale grey wall, brand-purple accents */
+h1{color:var(--ink);letter-spacing:-.02em}
+h1 small{color:var(--mute)}
+button{border-radius:12px;font-weight:700;color:var(--ink);transition:background .15s,box-shadow .15s}
+button:hover{background:#F4F7FE}
+button.pri{background:linear-gradient(135deg,#868CFF,#4318FF);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(67,24,255,.22)}
+button.pri:hover{background:linear-gradient(135deg,#7551FF,#4318FF)}
+input,select,textarea{border-radius:12px;border-color:var(--line)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#868CFF;box-shadow:0 0 0 3px #E9E3FF}
+.chip{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:var(--shadow)}
+.chip.ok{background:#E6F7EE;border-color:#BFE8D1;color:#1F7A4D}
+.chip.bad{background:#FFEEF1;border-color:#FFCDD6;color:#C0344F}
+.lane{background:var(--col);border:none;border-radius:20px;box-shadow:var(--shadow)}
+.lane h2{color:var(--ink);font-weight:800}
+.lane .warn{background:#FFEEF1;color:#C0344F;border-radius:12px}
+.lane.over{outline-color:#868CFF}
+.card{border:1px solid var(--line);border-left:6px solid var(--t);border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(112,144,176,.10)}
+.card:hover{box-shadow:0 8px 22px rgba(112,144,176,.18)}
+.card h3{color:var(--ink);font-weight:800}
+.tag{color:var(--ink)}
+dialog{border:none;border-radius:20px;box-shadow:0 24px 60px rgba(43,54,116,.25)}
+dialog::backdrop{background:rgba(27,37,75,.45)}
+#info .pre{background:#F4F7FE;border-color:var(--line);border-radius:12px}
+#info a{color:#4318FF}
+#toast{background:#2B3674;color:#fff;border-radius:12px}
+
+/* match The Classroom: tangerine & cream, cocoa ink outlines, hard offset shadows, handwritten text, flat fills */
+:root{--bg:#FFF9F1;--col:#FFF0C9;--card:#ffffff;--ink:#2A1A10;--mute:#6B5040;--line:#2A1A10;
+--acc:#FFD3A8;--accd:#C2551A;--nlp:#FFD6DF;--dl:#FFE6CC;--av:#D7F0E4;--gen:#FFD3A8;--core:#F3E9DE;
+--nlpd:#B4465F;--dld:#9A6B0E;--avd:#2F7A5A;--gend:#B5501A;--cored:#7A5A48;--hard:4px 4px 0 var(--k);--shadow:none}
+body{font:18px/1.55 "Patrick Hand","Comic Sans MS",cursive;letter-spacing:.01em}
+input,select,textarea,button{font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:17px}
+h1{font-family:Caveat,"Patrick Hand",cursive;font-weight:700;font-size:clamp(40px,5.5vw,58px);letter-spacing:0;flex:1 1 420px}
+h1 .ttl{text-decoration:underline wavy var(--edge);text-decoration-thickness:3px;text-underline-offset:10px;text-decoration-skip-ink:none}
+h1 small{font-family:"Patrick Hand",cursive;font-size:18px;text-decoration:none;margin-top:12px}
+h2,h3,.lane h2,.card h3,dialog h2{font-family:"Patrick Hand",cursive;font-weight:400;letter-spacing:.01em}
+.lane h2{font-size:21px}.card h3{font-size:19px}dialog h2{font-size:26px}
+button{border:2px solid var(--k);border-radius:12px;background:var(--card);box-shadow:3px 3px 0 var(--k);font-weight:400;transition:transform .12s,box-shadow .12s}
+button:hover{background:var(--col);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--k)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--k)}
+button.pri,button.pri:hover{background:var(--k);color:var(--card);border-color:var(--k);box-shadow:3px 3px 0 var(--edge)}
+input,select,textarea{border:2px solid var(--k);border-radius:12px;background:var(--card)}
+input:focus,select:focus,textarea:focus{border-color:var(--k);box-shadow:0 0 0 3px #FFD3A8}
+:focus-visible{outline:3px solid var(--edge)}
+.chip{background:var(--card);border:2px solid var(--k);box-shadow:2px 2px 0 var(--k);font-size:15px}
+.chip.ok{background:var(--av);border-color:var(--k);color:var(--okt)}
+.chip.bad{background:var(--nlp);border-color:var(--k);color:var(--badt)}
+.specs button[aria-pressed=true]{background:var(--t);border-color:var(--k)}
+.lane{background:var(--col);border:2.5px solid var(--k);border-radius:20px;box-shadow:var(--hard)}
+.lane:nth-child(even){background:var(--col2)}
+.lane p.note{font-size:15px}
+.lane .warn{background:var(--nlp);color:var(--badt);border:2px solid var(--k)}
+.lane.over{outline:3px dashed var(--accd)}
+.card{border:2px solid var(--k);border-left:8px solid var(--td,var(--k));border-radius:14px;background:var(--card);box-shadow:3px 3px 0 var(--k);transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:5px 5px 0 var(--k)}
+.card .top{font-size:14px}.card p{font-size:15px}
+.tag{font-size:14px;border:1.5px solid var(--k);font-weight:400}
+.tag.lt{border:1.5px solid var(--k)}
+.tag.m{border:1.5px solid var(--td)}
+dialog{border:2.5px solid var(--k);border-radius:20px;box-shadow:6px 6px 0 var(--k);background:var(--bg)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+#info .pre{background:var(--col);border:2px solid var(--k)}
+#info a{color:var(--accd)}
+#toast{background:var(--col);color:var(--k);border:2.5px solid var(--k);border-radius:999px;box-shadow:4px 4px 0 var(--k)}
+::selection{background:var(--col);color:var(--k)}
+html{--k:#2A1A10;--col2:#FFE6CC;--edge:#F5B560;--badt:#8E2F45;--okt:#1F5C42}
+/* inside The Classroom (iframe): fill the frame */
+html.embedded,html.embedded body{height:auto}
+html.embedded body{overflow:hidden}
+html.embedded main{align-items:flex-start}
+html.embedded .lane{max-height:none}
+html.embedded .list{overflow:visible}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="ttl">AIML elective board</span><small>Pick up to 2 specialisations: their mandatory courses are placed for you and other tracks are hidden. Then drag in the rest, or use each card's menu.</small></h1>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search courses" aria-label="Search courses">
+    <select id="tf" aria-label="Filter by track"><option value="">All tracks</option><option>NLP</option><option>DL</option><option>AV</option><option>General</option><option>Core</option></select>
+    <button class="pri" id="add">Add course</button>
+    <button id="undo">Undo</button>
+    <button id="reset">Reset</button>
+  </div>
+</header>
+<div class="specs" id="specs"></div>
+<div class="status" id="status"></div>
+<main id="board"></main>
+<footer>Course list from the programme page, Sem II buckets from October 2026. Summaries come from the official course handouts; click a card for topics, prerequisites, dissertation ideas and the handout link. Your board is saved in this browser.</footer>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dlgT">Add course</h2>
+    <label for="fT">Title</label><input id="fT" required>
+    <div class="row">
+      <div><label for="fC">Code</label><input id="fC" placeholder="ZG000"></div>
+      <div><label for="fU">Units</label><input id="fU" type="number" min="0" max="20" value="4"></div>
+      <div><label for="fS">Semester</label><select id="fS"><option value="2">II</option><option value="3">III</option><option value="4">IV</option><option value="0">Any</option></select></div>
+    </div>
+    <label for="fR">Track</label><select id="fR"><option>General</option><option>NLP</option><option>DL</option><option>AV</option><option>Core</option></select>
+    <label for="fD">What it teaches</label><textarea id="fD" rows="3"></textarea>
+    <div class="act"><button type="button" id="cancel">Cancel</button><button class="pri" id="save">Save</button></div>
+  </form>
+</dialog>
+<dialog id="info"><div id="infoB"></div><div class="act"><button type="button" id="infoX">Close</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const C=[
+['557','Artificial and Computational Intelligence',5,'Core',2,0,0,'Search (A*, adversarial), knowledge representation, probabilistic reasoning, fuzzy logic and genetic algorithms.'],
+['512','Deep Reinforcement Learning',4,'Core',2,0,0,'Markov decision processes, value and policy methods, policy gradients, DQN and actor-critic agents.'],
+['530','Natural Language Processing',4,'NLP',2,1,1,'Text processing, language models, POS tagging, parsing, word embeddings and transformer-based NLP.'],
+['567','AI and ML Techniques for Cyber Security',5,'General',2,2,0,'ML for intrusion, malware, phishing and fraud detection, anomaly detection and attacks on ML models.'],
+['525','Computer Vision',4,'AV',2,2,1,'Image formation, filtering, features, segmentation, object detection and CNN-based recognition.'],
+['509','Architecting AI Systems',4,'General',2,2,0,'Designing end-to-end AI systems: data flow, model serving, scalability, reliability and trade-offs.'],
+['516','ML System Optimization',4,'DL',2,3,0,'Making training and inference fast: hardware, parallelism, quantisation, pruning and efficient deployment.'],
+['526','Probabilistic Graphical Models',4,'General',2,3,0,'Bayesian networks, Markov random fields, exact and approximate inference, and learning with latent variables.'],
+['540','Video Analysis',4,'AV',2,3,0,'Motion and optical flow, tracking, action recognition and spatio-temporal deep models for video.'],
+['537','Information Retrieval',4,'NLP',2,4,0,'Indexing, ranking models (TF-IDF, BM25), evaluation, web search and neural / dense retrieval.'],
+['543','Multimodal Information Retrieval',4,'General',2,4,0,'Searching across text, images, audio and video using joint embeddings and cross-modal ranking.'],
+['529','Data Management for Machine Learning',4,'General',2,4,0,'Data collection, cleaning, labelling, versioning, feature stores and data quality for ML pipelines.'],
+['533','Unsupervised Deep Learning',4,'DL',2,4,1,'Autoencoders, VAEs, GANs, self-supervised and contrastive representation learning.'],
+['521','Conversational AI',4,'NLP',3,0,0,'Dialogue systems, intent and slot detection, dialogue state tracking and LLM-based chatbots.'],
+['536','Large Language Models for Generative AI',4,'NLP',3,0,0,'Transformer LLMs, pre-training, fine-tuning, prompting, RAG, alignment and evaluation of generative models.'],
+['519','NLP Applications',4,'NLP',3,0,0,'Applied NLP: summarisation, QA, information extraction, translation and sentiment in real systems.'],
+['522','Social Media Analytics',4,'NLP',3,0,0,'Mining posts and networks: sentiment, trends, influence, community detection and abuse/misinformation spread.'],
+['520','Speech Processing',4,'NLP',3,0,0,'Speech signals, acoustic features, speech recognition, speaker identification and text-to-speech.'],
+['578','Advanced Reasoning and Planning',4,'NLP',3,0,0,'Logical and probabilistic reasoning, automated planning, and reasoning and planning with LLMs.'],
+['518','Computational Learning Theory',4,'DL',3,0,0,'PAC learning, VC dimension, sample complexity, generalisation bounds and online learning.'],
+['534','Fair, Interpretable, Trustworthy ML',4,'DL',3,0,0,'Bias and fairness metrics, explainability (SHAP, LIME), robustness, privacy and responsible AI.'],
+['514','Graph Neural Networks',4,'DL',3,0,0,'Learning on graphs: message passing, GCN, GAT, node and link prediction, graph-level tasks.'],
+['535','Machine Learning on the Edge',4,'DL',3,0,0,'Running models on phones and IoT devices: compression, TinyML, on-device inference and federated learning.'],
+['515','Distributed Machine Learning',4,'DL',3,0,0,'Data and model parallelism, parameter servers, distributed training frameworks and large-scale ML.'],
+['539','Audio Analysis',4,'AV',3,0,1,'Audio signals, spectrograms, feature extraction, sound classification, music and environmental audio.'],
+['538','3D Computer Vision',4,'AV',3,0,0,'Camera geometry, stereo, structure from motion, point clouds, depth and 3D reconstruction.'],
+['541','Computational Photography',4,'AV',3,0,0,'HDR, panoramas, deblurring, denoising, image editing and learned camera pipelines.'],
+['542','Computational Imaging',4,'AV',3,0,0,'Image reconstruction from sensors: inverse problems, compressive sensing and medical / scientific imaging.'],
+['544','Contemporary Computer Graphics',4,'AV',3,0,0,'Rendering, shading, ray tracing, animation and neural graphics such as NeRFs.'],
+['580','Multimodal AI',4,'General',3,0,0,'Models joining text, image, audio and video: vision-language models, fusion and multimodal generation.'],
+['579','Agentic AI Systems',4,'General',3,0,0,'LLM agents with tools, memory and planning, multi-agent systems, orchestration and safety.'],
+['528','AI and ML for Robotics',4,'General',3,0,0,'Perception, localisation, motion planning, control and learning-based robot behaviour.'],
+['549','API Driven Cloud Native Solutions',5,'General',3,0,0,'Microservices, REST/gRPC APIs, containers, Kubernetes and serverless deployment of ML services.'],
+['523','MLOps',4,'General',3,0,0,'CI/CD for ML, experiment tracking, model registry, deployment, monitoring and drift handling.'],
+['545','Quantum Machine Learning',4,'General',3,0,0,'Qubits and circuits, variational quantum algorithms, quantum kernels and hybrid quantum-classical ML.'],
+['546','Software Engineering for Machine Learning',4,'General',3,0,0,'Requirements, testing, code quality, reproducibility and maintenance of ML-based software.'],
+['DIS','Dissertation',16,'Core',4,0,0,'Applied research project in your organisation: outline, mid-semester review, final report and viva.']
+].map(([id,t,u,tr,s,b,m,d])=>({id,code:id==='DIS'?'Sem IV':'AIML ZG'+id,t,u,tr,s,b,m,d}));
+const PDF='https://cms.wilp-connect.net/api/files/pdfs/';
+const H={
+'557':{s:'Classical AI: intelligent agents, search, logic-based reasoning, Bayesian networks, fuzzy logic, neural nets and genetic algorithms.',tp:['Agents and task environments','Uninformed, informed and local search; game playing; CSPs','Propositional and first-order logic: resolution, forward/backward chaining','Probabilistic reasoning with Bayesian networks','Fuzzy logic: membership, fuzzification, fuzzy classification','Hopfield nets, perceptrons, genetic algorithms and programming'],pr:'Core course, compulsory for everyone.',bg:'ISM (probability, Bayes), Machine Learning',ix:['Constraint-satisfaction scheduler for shifts or exams under hard rules','Fuzzy-logic risk scoring for unsafe-route alerts'],f:'ac533c7761fec828-aiml-zg557-course-handout-aci.pdf'},
+'512':{s:'Reinforcement learning from bandits and MDPs to deep RL: Q-learning, DQN, policy gradients, actor-critic and imitation learning.',tp:['Multi-armed bandits, exploration vs exploitation','Markov decision processes, dynamic programming','Monte Carlo, TD learning, Q-learning','Deep Q-networks and function approximation','Policy gradients, actor-critic','Imitation learning, batch RL, RL for architecture search'],pr:'Core course, compulsory for everyone.',bg:'MFML (gradients), ISM (probability), DNN',ix:['RL agent for adaptive content-moderation queue prioritisation','Bandit-based A/B testing for recommendation'],f:'b89f4f32a71ce84b-aiml-zg512-course-handout-drl.pdf'},
+'530':{s:'Foundations of NLP: n-gram and neural language models, embeddings, POS tagging, parsing, word sense, knowledge graphs, intro to LLMs and RAG.',tp:['N-gram and neural language models','Word2Vec (skip-gram, CBOW), BERT embeddings','POS tagging, parsing, word sense disambiguation','Semantic web and knowledge graphs','Intro to LLMs and prompt engineering','Intro to retrieval-augmented generation'],pr:'None in the handout. Mandatory for the NLP specialisation.',bg:'DNN (RNNs, attention, transformers), ISM (probability)',ix:['Abusive-language detection in code-mixed Hinglish or Telugu-English posts','Knowledge-graph Q&A over company policies'],f:'6cfedb63c3c6f8ea-aiml-zg530-course-handout-nlp.pdf'},
+'567':{s:'ML applied to security: vulnerability scoring, malware and phishing detection, network monitoring, behaviour anomalies, adversarial ML and LLMs in SOCs.',tp:['Threats, attack vectors and defences','Vulnerability management with gradient boosting','Code vulnerability detection; GNNs on call graphs and attack paths','Malware classification with supervised and deep learning','Phishing and email security with NLP and transformers','Network traffic analysis, UEBA with autoencoders','Adversarial ML, LLMs in security operations, RL for automated response'],pr:'None in the handout.',bg:'Machine Learning (boosting), DNN (autoencoders, transformers)',ix:['Detecting stalkerware and spyware apps from permissions and behaviour','Phishing and sextortion message detection with transformers'],f:'bca6795d8b7dd182-aiml-zg567-course-handout-aiml-cyber.pdf'},
+'525':{s:'Image understanding with deep learning: features, CNNs, detection, segmentation, ViT, GANs and diffusion, vision-language models, ethics.',tp:['Image features: edges, corners, keypoints','CNN classifiers (ResNet, EfficientNet), transfer learning','Object detection (YOLO, R-CNN), segmentation (U-Net, Mask R-CNN)','Vision transformers','Image generation with GANs and diffusion','Captioning, VQA, vision-language models, agentic vision, privacy'],pr:'None in the handout. Mandatory for the Audio and Vision specialisation.',bg:'DNN (CNNs, ViT)',ix:['Detecting morphed or non-consensual intimate images','Defect detection on a production line with few labels'],f:'8fb558cc0310d5dc-aiml-zg525-course-handout-computer-vision-2.pdf'},
+'540':{s:'Video understanding: motion and optical flow, 3D CNNs and video transformers, action recognition, tracking, anomaly and deepfake detection, video generation.',tp:['Video fundamentals, optical flow, spatio-temporal features','3D CNNs and video transformers','Action recognition and temporal detection','Video object detection and tracking, segmentation','Anomaly and deepfake detection','Captioning, video QA, summarisation, text-to-video'],pr:'None. The handout teaches detection with no prior knowledge assumed, so Computer Vision is not required.',bg:'DNN (CNNs, RNNs, transformers); Computer Vision helps',ix:['Deepfake video detection for face-swap abuse','Violence or harassment detection in CCTV footage'],f:'3c4a5e162945ea51-aiml-zg540-course-handout-video-analysis.pdf'},
+'509':{s:'Designing production AI systems: architecture styles and patterns, agentic architectures with MCP and A2A, scalability, resiliency and governance.',tp:['AI system components and lifecycle (ADLC)','Architectural styles and design patterns','Agentic AI architecture, MCP/A2A gateways, agent protocols','Scalability, performance and resiliency patterns','Domain blueprints, infrastructure integration','Production concerns and governance'],pr:'None in the handout.',bg:'Machine Learning; some software or system design experience',ix:['Reference architecture for a multi-agent support desk','Cost and latency trade-offs of RAG deployment patterns'],f:'c93356f358b018e0-aiml-zg509-architecting-ai-systems.docx.pdf'},
+'516':{s:'Making ML fast and efficient on CPUs, GPUs and clusters: parallelism, memory, compilers, inference efficiency and speed vs quality trade-offs.',tp:['Computational and memory performance of ML','Scaling on multi-core CPUs, GPUs and clusters','Data and model parallelism','Distributed frameworks for training throughput','Performance vs model quality trade-offs'],pr:'None in the handout.',bg:'ML, DNN; basic computer architecture or parallel programming helps',ix:['Speeding up transformer inference on one GPU','Profiling and optimising a training pipeline'],f:'0d5a20bb67cbdfe0-aimlzg516---ml-system-optimisation.pdf'},
+'526':{s:'Structured probabilistic models: Bayesian and Markov networks, HMMs, dynamic Bayesian networks, exact and approximate inference, parameter and structure learning.',tp:['Bayesian networks, d-separation','Markov random fields, Gibbs distributions','HMMs, dynamic and temporal Bayesian networks','Exact and approximate inference','Parameter and structure learning'],pr:'None in the handout.',bg:'ISM (probability, Bayes, EM, GMM): used heavily',ix:['Bayesian network for root-cause analysis of incidents','HMM-based detection of escalating harassment over a conversation'],f:'d84214f2099950ff-aiml-zg526-course-handout-pgm.pdf'},
+'537':{s:'Search engines from the inside: indexing, retrieval models and term scoring, web crawling, evaluation, cross-lingual and multimedia retrieval.',tp:['IR system components and indexing','Vector space, probabilistic and language-model retrieval','Term weighting and scoring','Search engines, crawlers, web search','Evaluation of search','Cross-lingual and multimedia retrieval'],pr:'None in the handout.',bg:'Data structures, ISM (probability)',ix:['Cross-lingual search over Indian-language documents','Hybrid keyword + dense retrieval for enterprise search'],f:'8fb7a96099b4838f-aiml-zg537-information-retrieval.pdf'},
+'543':{s:'Retrieval across text, images, audio and video: modality features, early and late fusion, cross-modal retrieval and deep shared embeddings.',tp:['IR foundations and evaluation','Text retrieval and preprocessing','Image, audio and video feature extraction and retrieval','Early fusion, late fusion, cross-modal retrieval','Deep shared embeddings, contrastive learning'],pr:'None in the handout. The FAQ calls it a natural next step after Information Retrieval, but both sit in Bucket 4, so you cannot take both.',bg:'DNN (embeddings); IR basics help',ix:['Finding re-uploads of abusive images across platforms','Text-to-image product search'],f:'ab4cdddf91eb2bcd-aiml-zg543-course-handout-multimodal-information-retrieval.pdf'},
+'529':{s:'Data engineering for ML: data models and query languages, pipelines, modern data platforms, feature management, metadata, observability and privacy.',tp:['Relational, NoSQL models; SQL and MapReduce','Data encoding and dataflow','Pipeline stages: ingestion, cleaning, versioning, features','Warehouses, lakes, orchestration tools','Model metadata, registry, ML observability','Data privacy and anonymity'],pr:'None in the handout.',bg:'SQL and databases help',ix:['Privacy-preserving data pipeline for sensitive reports','Data quality and drift monitoring for a production model'],f:'9e3ff074f10b8a33-aiml-zg529-course-handout-data-management-for-machine-learni.pdf'},
+'533':{s:'Learning without labels: representation learning, autoencoders, flows, autoregressive models, GANs, self- and semi-supervised learning, deep clustering.',tp:['Representation learning, PCA variants','Likelihood, flow and autoregressive models','Autoencoders, Boltzmann machines, latent variables','GANs and variants, style transfer','Self-supervised and semi-supervised learning','Deep clustering, time-series applications'],pr:'None in the handout. Mandatory for the Deep Learning specialisation.',bg:'DNN, MFML (PCA), ISM (likelihood, EM)',ix:['Anomaly detection in logs with autoencoders','Self-supervised pretraining for a low-label domain'],f:'a836c9f206550a77-aimlczg533-unsupervised-deep-learning.docx.pdf'},
+'521':{s:'Building conversational agents with LLMs: reasoning and planning, memory, tool use, retrieval, plus production security, cost and monitoring.',tp:['Architecture and lifecycle of conversational agents','LLMs, memory mechanisms, tool integration','Retrieval for grounded answers','Security, ethics and safeguards','Cost optimisation and performance monitoring','Deploying enterprise agents'],pr:'None in the handout.',bg:'NLP (ZG530): language models, RAG; LLM basics',ix:['Safe, private support chatbot for harassment victims','Enterprise helpdesk agent with tool calling'],f:'11c6ac438e9e83e2-aiml-zg521-course-handout-conversational-ai.pdf'},
+'536':{s:'LLMs end to end: foundations, pre-training, fine-tuning, alignment, prompting and reasoning, efficient serving, RAG, agents, evaluation, security.',tp:['LLM foundations and pre-trained models','Inference, decoding, serving optimisation','Fine-tuning and preference alignment','Prompt engineering and reasoning','Retrieval-augmented LLMs, LLMs as agents','Evaluation, security and privacy'],pr:'None in the handout.',bg:'NLP (ZG530), DNN (transformers)',ix:['Fine-tuned small LLM for code-mixed abuse moderation','Measuring and reducing RAG hallucination'],f:'38244b51c3432918-aiml-zg536-course-handout-llm-for-genai.pdf'},
+'519':{s:'Applied NLP systems: sentiment, machine translation (incl. Indic), QA and chat, information extraction, knowledge-graph RAG, scalable and ethical NLP.',tp:['Sentiment analysis and opinion mining','Machine translation, Indic languages','Question answering and conversational AI','Named entity and relation extraction','Knowledge graph and RAG applications','Security, privacy, efficient NLP systems'],pr:'NLP (ZG530). The FAQ calls it the prerequisite: you may take this without it, but it is not recommended.',bg:'NLP (ZG530)',ix:['Indic-language translation for safety helpline messages','Information extraction from police or complaint reports'],f:'1680398389f140e7-aiml-zg519-course-handout-nlp-applications.pdf'},
+'522':{s:'Analysing social media: data collection, network analysis, influencers, sentiment, information diffusion, and fake-account, bot, spam and misinformation detection.',tp:['Social media data collection and preprocessing','Social network analysis, communities, influencers','Sentiment and trend discovery','Information diffusion and user behaviour','Fake account, bot, spam and misinformation detection','Privacy, ethics and regulation'],pr:'None in the handout.',bg:'NLP (ZG530) and ML: the handout applies both',ix:['Detecting coordinated harassment campaigns against women','Bot-network detection on X or Instagram'],f:'1b1f002e6d9d5be3-aimlczg522-social-media-analytics-course-handout.docx.pdf'},
+'520':{s:'Statistical and neural speech: acoustic features, HMM and WFST models, language models, decoding for speech recognition, and speech synthesis.',tp:['Acoustic feature analysis','HMM and WFST acoustic modelling','Language models for ASR','Viterbi, beam and WFST decoding','Neural networks for speech recognition','Statistical and neural TTS'],pr:'None in the handout.',bg:'ISM (HMMs, probability), DNN; NLP helps for language models',ix:['Detecting threats and abuse in voice calls or voice notes','ASR for low-resource Indian languages'],f:'ac5b51ba9599e44c-aiml-zg520-course-handout-speech-processing.pdf'},
+'578':{s:'Reasoning and planning with LLMs: reasoning models, prompting, inference-time scaling, verification, RL for reasoning, memory, multi-LLM collaboration and safety.',tp:['LLM reasoning and large reasoning models','Reasoning-oriented prompting, inference-time scaling','Verification, RL for reasoning','Knowledge representation and memory','Hybrid reasoning, LLM-based planning','Multi-LLM collaboration, evaluation, safety'],pr:'None published: no handout on the programme page.',bg:'NLP (ZG530), DRL (Sem II core)',ix:['Verifier-guided reasoning for policy compliance checks','Planning agent for multi-step investigations'],f:''},
+'518':{s:'The theory of learning: PAC model, VC dimension, mistake bounds, regret, boosting, kernels and SVMs, Rademacher bounds and hardness results.',tp:['PAC learning, overfitting, Occam\'s razor','Online mistake-bound model, experts, regret','Perceptron, margins, kernels, SVMs','Uniform convergence, VC dimension, Rademacher bounds','Boosting, statistical query model, hardness','Differential privacy, semi-supervised learning'],pr:'None in the handout.',bg:'MFML and ISM, heavily; ML (SVM, boosting). The most maths-heavy elective',ix:['Sample-complexity study of a fairness constraint','Regret analysis of an online moderation policy'],f:'0eeb1ab6399fc9e3-aiml-zg518-course-handout-computational-learning-theory.pdf'},
+'534':{s:'Responsible ML: bias and fairness, fair representations, interpretability of deep nets, robustness and adversarial defence, auditing and privacy.',tp:['Bias and fairness metrics','Fair representation learning, input manipulation','Interpretability and transparency methods','Interpreting deep neural networks','Fair NLP and vision','Robustness, adversarial attacks, auditing, privacy'],pr:'None in the handout.',bg:'Machine Learning, DNN',ix:['Auditing toxicity classifiers for bias against women and dialects','Explainable moderation decisions for appeals'],f:'a6267a8e66a6a16b-aimlzg534-fair-interpretable-trustworthy-machine-learning.pdf'},
+'514':{s:'Deep learning on graphs: node embeddings, label propagation, graph convolutions, GNN stability and transferability, graph RNNs, knowledge-graph reasoning.',tp:['Graph basics, ML on graphs, node embeddings','Link analysis, label propagation','Graph convolutional filters and GNN theory','Graph RNNs, algebraic neural networks','Recommendation, communities, subgraph mining','Generative graph models, knowledge graph embeddings'],pr:'None in the handout.',bg:'DNN, MFML (linear algebra)',ix:['GNN for fraud or fake-account rings','Detecting harassment networks from interaction graphs'],f:'9abf43238d7e0db7-aiml-zg514-course-handout-gnn.pdf'},
+'535':{s:'AI on small devices: edge hardware, quantisation, pruning, distillation, efficient architectures, small language models, TinyML, security and benchmarking.',tp:['Edge AI ecosystem and hardware (MCUs, TPUs)','Quantisation, pruning, knowledge distillation','NAS, MobileNet, EfficientNet, small LMs','Frameworks and model conversion','TinyML deployment on microcontrollers','Edge security, privacy, latency and power'],pr:'None in the handout.',bg:'DNN; ML System Optimization (Sem II) overlaps',ix:['On-device abuse filter that keeps messages private','Wearable panic-detection model on a microcontroller'],f:'9ce1e737ce0560c1-aiml-zg535-course-handout-ml-on-edge.pdf'},
+'515':{s:'Scaling ML across machines: data vs model parallelism, distributed classic ML, synchronous and asynchronous SGD variants, federated learning, hyperparameter tuning.',tp:['Parallel and distributed computation models','Data vs model parallelism; consistency, fault tolerance','Distributed k-means, DBSCAN, regression','Sync/async SGD, Hogwild, local and quantised SGD','Federated learning, privacy and security','Hyperparameter optimisation'],pr:'None in the handout.',bg:'ML, DNN, MFML (SGD)',ix:['Federated harassment classifier across apps without sharing data','Communication-efficient training on a small cluster'],f:'1025134f7eec9ed6-aiml-zg515-distributed-machine-learning.docx.pdf'},
+'539':{s:'Audio understanding: features, CNN/RNN/transformer audio models, classification and tagging, ASR and TTS, music analysis, audio-language models and generation.',tp:['Digital audio and feature extraction','Acoustic AI: health, industrial, ultrasound','CNNs, RNNs, audio transformers','Classification, tagging, music analysis','Speech-language and audio-language models','Audio generation, agentic audio, ethics'],pr:'None in the handout. Mandatory for the Audio and Vision specialisation.',bg:'DNN; Fourier and signal basics help',ix:['Distress-sound detection (screams, calls for help)','Machine fault detection from sound'],f:'ad0b9fd143876331-aiml-zg539-course-handout-audio-analysis.pdf'},
+'538':{s:'Geometry and 3D understanding: camera models, stereo, depth, optical and scene flow, 6D pose, tracking and 3D reconstruction with deep learning.',tp:['Cameras and projection models','Filtering, edges, segmentation','Stereo and shape reconstruction','Depth estimation, optical/scene flow','Recognition, face detection, motion categorisation','6D pose estimation and tracking'],pr:'None in the handout.',bg:'Computer Vision (ZG525) strongly helps',ix:['Monocular depth for indoor navigation','3D reconstruction from phone video'],f:'8fcd0a3feb5b3696-aiml-zg538-course-handout-3d-computer-vision-1.pdf'},
+'541':{s:'How cameras turn RAW data into images, and how computation improves them: ISP pipeline, HDR, noise, focus and light fields, stereo, time-of-flight.',tp:['Optics and image processing pipeline','Exposure, HDR, noise','Colour and image editing','Focus, light fields, coded photography','Photometric stereo, structured light','Time-of-flight, light transport'],pr:'None in the handout.',bg:'Computer Vision helps; image processing basics',ix:['Low-light enhancement for safety cameras','Learned ISP for a phone camera'],f:'33d128674a72de0f-aiml-zg541-course-handout-computational-photography.pdf'},
+'542':{s:'Imaging as computation: image formation, inverse problems, compressive sensing, light-field, spectral and tomographic imaging, deep learning for imaging.',tp:['Image formation and pipeline','Inverse problems, proximal gradient methods','Multiview, 3D and light-field imaging','Compressive sensing, single-pixel imaging','Spectral, tomographic imaging, microscopy','Deep learning for imaging'],pr:'None in the handout.',bg:'Computer Vision, MFML (optimisation)',ix:['Deep learning for low-dose CT reconstruction','Image restoration for document forensics'],f:'68c670a385298151-aiml-z542-computational-imaging.pdf'},
+'544':{s:'Modelling, rendering, animation and texture mapping, with AI for denoising, super-resolution and AR/VR scene reconstruction.',tp:['Modelling, rendering, animation','Texture mapping','GANs, ML denoising, super-resolution','AI for AR/VR reconstruction'],pr:'None published: no handout on the programme page.',bg:'Computer Vision; UDL (GANs) helps',ix:['Neural rendering for AR try-on','ML denoising for real-time ray tracing'],f:''},
+'580':{s:'Models that combine modalities: fusion, multimodal pretraining, cross-modal alignment, visual reasoning, generative multimodal AI, embodied AI and safety.',tp:['Input modalities, fusion and fission','Multimodal models and pretraining','Cross-modal alignment and grounding','Visual understanding and reasoning','Generative multimodal AI, temporal intelligence','Embodied AI, ethics and safety'],pr:'None published: no handout on the programme page.',bg:'Computer Vision and NLP help',ix:['Hateful-meme detection (image + text)','Detecting morphed photos paired with abusive captions'],f:''},
+'579':{s:'Building LLM agents: ReAct, plan-and-execute, reflexion, memory, knowledge grounding, multi-agent collaboration, safety, evaluation and deployment.',tp:['LLMs as autonomous agents, industry use cases','Prompting for agents: ReAct, plan-and-execute, reflexion','Memory and context management','Knowledge-grounded agents','Multi-agent systems','Safety, governance, evaluation, deployment'],pr:'None in the handout.',bg:'NLP or LLM basics, Python',ix:['Agent that collects evidence and files takedown requests','Multi-agent triage for security alerts'],f:'afbd521c24991efe-aiml-zg579-agentic-ai-systems.pdf'},
+'528':{s:'Probabilistic robotics: sensors and actuators, ROS, motion models, Kalman and particle filters, localisation, SLAM, path planning and RL-based control.',tp:['Robot types, sensors, actuators, ROS','Motion models, PID control','Bayes, Kalman, particle filters','Localisation and SLAM','Path planning, learning from demonstration','RL and DL for navigation and control'],pr:'None in the handout.',bg:'ISM (Bayes filters), DRL (Sem II core)',ix:['SLAM for a warehouse robot','RL navigation in crowded spaces'],f:'2b6faed6aa82a66c-aiml-zg528-course-handout-robotics.pdf'},
+'549':{s:'Building and deploying cloud-native AI apps: REST and GraphQL APIs, microservices, containers, serverless, AI assistants with RAG, IoT projects.',tp:['REST and GraphQL API design, versioning','DevOps, microservices, containers, serverless','APIs for end-to-end data science projects','AI assistants for NLP, speech and vision','RAG assistants on language models','IoT and analytics projects'],pr:'None in the handout.',bg:'Programming; basic cloud',ix:['Scalable reporting API for an online-safety app','Serverless RAG assistant'],f:'e9ec0aed3aba7617-cc-zg506-se-zg506-aiml-zg549---api-driven-cloud-native-solut.pdf'},
+'523':{s:'Running ML in production: deployment patterns, model CI/CD, serving, monitoring, lifecycle management, Docker and Kubernetes, edge and browser targets.',tp:['ML pipeline steps and stakeholders','Deployment patterns, model CI/CD','Model serving tools','Monitoring and observability','Containers, Docker, Kubernetes, FaaS','ML on cloud, edge and browser; ML-as-a-service'],pr:'None in the handout.',bg:'ML, Python; Docker helps',ix:['Drift monitoring for a moderation model as slang evolves','CI/CD pipeline for model retraining'],f:'6762801bf8bbf1a6-aiml-zg523-course-handout-mlops.pdf'},
+'545':{s:'Quantum computing for ML: maths of qubits, quantum algorithms for ML, data encoding, and comparing classical vs quantum approaches.',tp:['Mathematical foundations of quantum computing','Core quantum algorithms for ML','Quantum data encoding and preparation','Classical vs quantum ML comparison','Applications and evaluation'],pr:'None in the handout.',bg:'MFML (linear algebra), ML',ix:['Quantum kernel classifier vs classical SVM benchmark','Quantum feature encoding study'],f:'96dfe4a5fdac5b4b-aiml-zg545-quantum-machine-learning-handout-regular-v-3.0-06.pdf'},
+'546':{s:'Engineering ML-enabled software: requirements, architecture, code quality, testing ML, automation, security and responsible engineering.',tp:['From models to production systems','Requirements: when to use ML','Architecture, quality attributes, scaling','Good code, debugging, packaging, version control','Testing models, data and pipelines','Security, provenance, responsible ML'],pr:'None in the handout.',bg:'Programming experience',ix:['Test framework for an ML pipeline in your company','Reproducibility audit of a production model'],f:'ad9abca74f75b4ee-aiml-zg546-course-handout-se-for-ml.pdf'},
+'DIS':{s:'Applied research project in your organisation: outline, mid-semester review, final report and viva.',tp:['Outline / abstract: 10%','Mid-semester report and demo: 30% (Turnitin ≤ 25%)','Final report, presentation and viva: 60% (Turnitin ≤ 20%)','Supervisor (5+ years) and additional examiner, both from your organisation'],pr:'49 units of coursework, CGPA ≥ 5.5 and no E or RRA grades (CGPA ≥ 6.5 allows one backlog, with approval).',bg:'Choose Sem III electives that build toward your topic',ix:['See the specialisation ideas under Dissertation ideas'],f:''}
+};
+const SPI={
+NLP:{bits:['Conversational AI and chatbots','Question answering','Machine translation, including Indic languages','Sentiment and opinion analysis','Information extraction','Summarisation','Fake news and cyberbullying detection','Plagiarism detection','Fine-tuning small language models','RAG','Social media monitoring','NLP-based recommendations'],you:['Code-mixed harassment detection (Hinglish, Telugu-English, Tamil-English)','LLM moderation that explains its decisions to users','Helpline chatbot that guides victims to legal and safety resources']},
+DL:{bits:['Agentic AI and autonomous systems','Explainable AI for fintech','Federated learning for healthcare','GNNs for fraud detection','RL for robotics','MLOps for continuous deployment','Real-time streaming analytics','Feature store design','Data quality and drift monitoring','Generative AI for smart cities','Architecting AI systems'],you:['Federated abuse classifier trained across apps without sharing messages','GNN for detecting fake-account and harassment rings']},
+AV:{bits:['Medical image analysis','Video analysis and activity recognition','Multimodal emotion recognition','Multimodal information retrieval','3D reconstruction','Audio and speech recognition','Autonomous vehicle perception','Computational photography applications','AR/VR scene understanding','Multimodal AI systems'],you:['Deepfake and morphed-image detection','Distress detection from audio and video']},
+General:{bits:['AI for agriculture','Climate data analysis','Predictive maintenance','Traffic optimisation','Drug discovery','Personalised medicine','Algorithmic trading and risk','Cybersecurity: malware and intrusion detection','AI for energy efficiency','Demand forecasting'],you:['Stalkerware detection on Android','Phishing and sextortion message detection']}
+};
+
+C.forEach(c=>{if(H[c.id])c.d=H[c.id].s});
+
+const LANES=[['pool','Course pool','Every course not yet placed'],['short','Shortlist','Interesting, not decided'],['s2','Semester II','2 core + 2 electives, min 16 units'],['s3','Semester III','4 electives, min 16 units'],['s4','Semester IV','Dissertation, 16 units'],['no','Not for me','Ruled out']];
+const SEED={short:['536'],s2:['557','512','530','567'],s3:['522','521','545','528'],s4:['DIS']};
+const PLAN=2;
+const KEY='aiml-board-v1';
+const MAND={NLP:['530'],DL:['533'],AV:['525','539']};
+const TC={NLP:'--nlp',DL:'--dl',AV:'--av',General:'--gen',Core:'--core'};
+const tv=k=>`--t:var(${TC[k]||'--gen'});--td:var(${(TC[k]||'--gen')}d)`;
+const SPECS=[['NLP','NLP'],['DL','Deep Learning'],['AV','Audio and Vision']];
+const MSEM={'530':'s2','533':'s2','525':'s2','539':'s3'};
+const SEMS=['s2','s3','s4'];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function fresh(){const cols={};LANES.forEach(([k])=>cols[k]=[...(SEED[k]||[])]);const used=new Set(Object.values(SEED).flat());cols.pool=C.map(c=>c.id).filter(i=>!used.has(i));return{cols,custom:[],spec:['NLP'],plan:PLAN}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cols)return s}catch(e){}return null}
+let st=window.claude?.hot?.data?.cols?window.claude.hot.data:(load()||fresh());
+LANES.forEach(([k])=>st.cols[k]=st.cols[k]||[]);
+st.custom=st.custom||[];
+st.spec=Array.isArray(st.spec)?st.spec:['NLP'];
+if(st.plan!==PLAN){const f=fresh();const own=st.custom.map(c=>c.id).filter(id=>!f.cols.short.includes(id));f.cols.short.push(...own);st.cols=f.cols;st.spec=['NLP'];st.plan=PLAN;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+{const all=new Set(Object.values(st.cols).flat());C.forEach(c=>{if(!all.has(c.id))st.cols.pool.push(c.id)})}
+let hist=[];
+window.claude?.hot?.snapshot?.(()=>st);
+
+const byId=id=>C.find(c=>c.id===id)||st.custom.find(c=>c.id===id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const push=()=>{hist.push(JSON.stringify(st));if(hist.length>50)hist.shift()};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+
+function allowed(c,lane){
+  if(['pool','short','no'].includes(lane)||!c.s)return true;
+  return lane==='s'+c.s;
+}
+function move(id,lane,before){
+  const c=byId(id);if(!c)return;
+  if(!allowed(c,lane)){toast(c.t+' is offered in Semester '+['','','II','III','IV'][c.s]+' only');return}
+  push();
+  for(const k in st.cols)st.cols[k]=st.cols[k].filter(x=>x!==id);
+  const L=st.cols[lane];const i=before?L.indexOf(before):-1;
+  i<0?L.push(id):L.splice(i,0,id);
+  save();render();
+}
+
+function laneInfo(k){
+  const cs=st.cols[k].map(byId).filter(Boolean);
+  const u=cs.reduce((a,c)=>a+(+c.u||0),0);
+  const w=[];
+  if(k==='s2'){
+    const el=cs.filter(c=>c.tr!=='Core');
+    if(el.length!==2)w.push(el.length+' electives, need exactly 2');
+    const bs={};el.forEach(c=>{if(c.b){(bs[c.b]=bs[c.b]||[]).push(c.t)}});
+    Object.entries(bs).forEach(([b,t])=>{if(t.length>1)w.push('Bucket '+b+' clash: '+t.join(' + '))});
+    if(!cs.some(c=>c.id==='557')||!cs.some(c=>c.id==='512'))w.push('Both core courses are compulsory');
+    if(u<16)w.push('Only '+u+' units, need 16');
+  }
+  if(k==='s3'){const n=cs.filter(c=>c.tr!=='Core').length;if(n!==4)w.push(n+' electives, need 4');if(u<16)w.push('Only '+u+' units, need 16')}
+  return{cs,u,w};
+}
+
+function status(){
+  const picked=[...st.cols.s2,...st.cols.s3].map(byId).filter(c=>c&&c.tr!=='Core');
+  const ids=new Set(picked.map(c=>c.id));
+  const course=16+laneInfo('s2').u+laneInfo('s3').u;
+  let h=`<span class="chip ${course>=49?'ok':'bad'}">Coursework <b>${course}</b> / 49 units (Sem I counted as 16)</span>`;
+  let spec=[];
+  ['NLP','DL','AV'].forEach(t=>{
+    const n=picked.filter(c=>c.tr===t).length;const miss=MAND[t].filter(m=>!ids.has(m));
+    const ok=n>=3&&!miss.length;if(ok)spec.push(t);
+    if(n||st.spec.includes(t))h+=`<span class="chip ${ok?'ok':st.spec.includes(t)?'bad':''}">${t} track <b>${n}</b>/3${miss.length?' · needs '+miss.map(m=>byId(m).t).join(', '):ok?' · earned':' · add '+(3-n)+' more '+t+' course'+(3-n>1?'s':'')+' to Sem II or III'}</span>`;
+  });
+  const why=st.spec.filter(t=>!spec.includes(t));
+  const sp=st.spec.length;
+  h+=`<span class="chip">Electives: <b>6</b> slots in Sem II + III · <b>${3*sp}</b> for specialisation${sp===1?'':'s'} · <b>${6-3*sp}</b> free for General</span>`;
+  h+=`<span class="chip">Degree: <b>${spec.length>1?'M.Tech AIML, '+spec.join(' or ')+' specialisation (one is printed, your choice)':spec.length?'M.Tech AIML, '+spec[0]+' specialisation':'M.Tech AIML, no specialisation yet'}</b>${why.length?' · '+why.join(', ')+' picked but not earned yet: see the pink track chip':''}</span>`;
+  $('#status').innerHTML=h;
+}
+
+function card(c,lane){
+  const opts=LANES.filter(([k])=>k!==lane).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+  return `<article class="card" draggable="true" tabindex="0" aria-label="${esc(c.t)}: open details" data-id="${esc(c.id)}" style="${tv(c.tr)}">
+  <div class="top"><span>${esc(c.code)}</span><span>${esc(c.u)} units</span></div>
+  <h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>
+  <div class="tags"><span class="tag">${esc(c.tr)}</span>${c.m?'<span class="tag m">Mandatory for track</span>':''}${c.b?`<span class="tag lt">Bucket ${c.b}</span>`:''}${c.s?`<span class="tag lt">Sem ${['','','II','III','IV'][c.s]}</span>`:''}</div>
+  <div class="ctl"><select aria-label="Move ${esc(c.t)}" data-mv="${esc(c.id)}"><option value="">Move to…</option>${opts}</select>${c.own?`<button data-ed="${esc(c.id)}">Edit</button><button data-del="${esc(c.id)}">Delete</button>`:''}</div>
+</article>`;
+}
+
+function toggleSpec(t){
+  const on=st.spec.includes(t);
+  if(!on&&st.spec.length>=2){toast('You can pick at most 2 specialisations');return}
+  push();
+  if(on){st.spec=st.spec.filter(x=>x!==t);MAND[t].forEach(id=>{if(SEMS.some(k=>st.cols[k].includes(id))){for(const k in st.cols)st.cols[k]=st.cols[k].filter(x=>x!==id);st.cols.pool.unshift(id)}})}
+  else{st.spec.push(t);MAND[t].forEach(id=>{for(const k in st.cols)st.cols[k]=st.cols[k].filter(x=>x!==id);st.cols[MSEM[id]].push(id)});if(st.spec.length===2)toast('Two specialisations use all 6 elective slots. Only one is printed on the degree.')}
+  save();render();
+}
+function specBar(){
+  $('#specs').innerHTML='<b>Specialisation</b>'+SPECS.map(([k,n])=>`<button data-spec="${k}" aria-pressed="${st.spec.includes(k)}" style="${tv(k)}">${n}</button>`).join('')+`<button id="ideas">Dissertation ideas</button><span class="chip">${st.spec.length?'Showing '+st.spec.join(' + ')+' and General courses':'No specialisation: all courses shown'}</span>`+(st.spec.length===2?'<span class="chip bad">You can qualify for 2, but only 1 is printed on the degree: you choose at the end</span>':'');
+}
+function render(){
+  specBar();
+  $('#board').innerHTML=LANES.map(([k,n,note])=>{
+    const{cs,u,w}=laneInfo(k);
+    return `<section class="lane" data-lane="${k}"><h2>${n}<span>${cs.length} · ${u}u</span></h2><p class="note">${note}</p>${w.map(x=>`<p class="warn">${esc(x)}</p>`).join('')}<div class="list">${cs.map(c=>card(c,k)).join('')}</div></section>`;
+  }).join('');
+  filter();status();
+}
+
+function filter(){
+  const q=$('#q').value.trim().toLowerCase(),t=$('#tf').value;
+  document.querySelectorAll('.card').forEach(el=>{const c=byId(el.dataset.id);const lane=el.closest('.lane').dataset.lane;const other=st.spec.length&&MAND[c.tr]&&!st.spec.includes(c.tr)&&!SEMS.includes(lane);const hit=!other&&(!t||c.tr===t)&&(!q||(c.t+' '+c.code+' '+c.d).toLowerCase().includes(q));el.classList.toggle('hide',!hit)});
+}
+
+let dragId=null;
+const B=$('#board');
+B.addEventListener('dragstart',e=>{const el=e.target.closest('.card');if(!el)return;dragId=el.dataset.id;el.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(x){}});
+B.addEventListener('dragend',e=>{e.target.closest?.('.card')?.classList.remove('drag');document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
+B.addEventListener('dragover',e=>{const l=e.target.closest('.lane');if(!l||!dragId)return;e.preventDefault();document.querySelectorAll('.over').forEach(x=>x!==l&&x.classList.remove('over'));l.classList.add('over')});
+B.addEventListener('drop',e=>{const l=e.target.closest('.lane');if(!l||!dragId)return;e.preventDefault();const over=e.target.closest('.card');let before=null;if(over&&over.dataset.id!==dragId){const r=over.getBoundingClientRect();before=e.clientY<r.top+r.height/2?over.dataset.id:(over.nextElementSibling?.dataset.id||null)}const id=dragId;dragId=null;move(id,l.dataset.lane,before)});
+B.addEventListener('change',e=>{const s=e.target.closest('[data-mv]');if(s&&s.value)move(s.dataset.mv,s.value)});
+B.addEventListener('click',e=>{
+  const d=e.target.closest('[data-del]');if(d){push();const id=d.dataset.del;st.custom=st.custom.filter(c=>c.id!==id);for(const k in st.cols)st.cols[k]=st.cols[k].filter(x=>x!==id);save();render();toast('Deleted. Undo brings it back.');return}
+  const ed=e.target.closest('[data-ed]');if(ed){openDlg(byId(ed.dataset.ed));return}
+  if(e.target.closest('select,button'))return;
+  const cd=e.target.closest('.card');if(cd)showInfo(cd.dataset.id);
+});
+B.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('card'))showInfo(e.target.dataset.id)});
+const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+function showInfo(id){
+  const c=byId(id),h=H[id];if(!c)return;
+  const sem=['Any','','II','III','IV'][c.s||0];
+  let x=`<h2>${esc(c.t)}</h2><p class="meta">${esc(c.code)} · ${esc(c.u)} units · ${esc(c.tr)} · Sem ${sem}${c.b?' · Bucket '+c.b:''}</p><p>${esc(c.d)}</p>`;
+  if(h){
+    x+=`<h3>What you learn</h3>${li(h.tp)}<h3>Prerequisite</h3><p class="pre">${esc(h.pr)}</p><h3>Helpful background</h3><p>${esc(h.bg)}</p><h3>Dissertation ideas</h3>${li(h.ix)}`;
+    x+=h.f?`<h3>Handout</h3><p><a href="${PDF+h.f}" target="_blank" rel="noopener">Open the official course handout (PDF)</a></p>`:'<h3>Handout</h3><p>Not published on the programme page yet.</p>';
+  }
+  $('#infoB').innerHTML=x;$('#info').showModal();
+}
+function showIdeas(){
+  const ks=st.spec.length?[...st.spec,'General']:['NLP','DL','AV','General'];
+  const nm={NLP:'NLP',DL:'Deep Learning',AV:'Audio and Vision',General:'General electives'};
+  $('#infoB').innerHTML='<h2>Dissertation ideas</h2><p class="meta">Suggested research areas from the programme page, plus ideas around online safety</p>'+ks.map(k=>`<h3>${nm[k]}</h3><p><b>Suggested by BITS</b></p>${li(SPI[k].bits)}<p style="margin-top:6px"><b>Ideas for online safety</b></p>${li(SPI[k].you)}`).join('');
+  $('#info').showModal();
+}
+$('#infoX').addEventListener('click',()=>$('#info').close());
+
+let editing=null;
+const dlg=$('#dlg');
+function openDlg(c){editing=c||null;$('#dlgT').textContent=c?'Edit course':'Add course';$('#fT').value=c?.t||'';$('#fC').value=c?.code||'';$('#fU').value=c?.u??4;$('#fS').value=String(c?.s??0);$('#fR').value=c?.tr||'General';$('#fD').value=c?.d||'';dlg.showModal();$('#fT').focus()}
+$('#specs').addEventListener('click',e=>{if(e.target.closest('#ideas')){showIdeas();return}const b=e.target.closest('[data-spec]');if(b)toggleSpec(b.dataset.spec)});
+$('#add').addEventListener('click',()=>openDlg());
+$('#cancel').addEventListener('click',()=>dlg.close());
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();const t=$('#fT').value.trim();if(!t)return;
+  push();
+  const v={t,code:$('#fC').value.trim()||'Custom',u:Math.max(0,+$('#fU').value||0),s:+$('#fS').value,tr:$('#fR').value,d:$('#fD').value.trim(),b:0,m:0,own:1};
+  if(editing){Object.assign(editing,v)}else{const id='x'+Date.now();st.custom.push({id,...v});st.cols.short.unshift(id)}
+  save();dlg.close();render();toast(editing?'Saved':'Added to Shortlist');
+});
+$('#undo').addEventListener('click',()=>{const h=hist.pop();if(!h){toast('Nothing to undo');return}st=JSON.parse(h);save();render()});
+$('#reset').addEventListener('click',()=>{push();const c=st.custom;st=fresh();st.custom=c;st.cols.short.push(...c.map(x=>x.id));save();render();toast('Board reset to the saved plan. Undo to go back.')});
+$('#q').addEventListener('input',filter);
+$('#tf').addEventListener('change',filter);
+render();
+}
+</script>
+<script>
+if (document.documentElement.classList.contains('embedded')) {
+  const send = () => parent.postMessage({ electiveBoardHeight: Math.ceil(document.documentElement.scrollHeight) }, '*');
+  new ResizeObserver(send).observe(document.body); addEventListener('load', send); send();
+}
+</script>
+</body>
+</html>

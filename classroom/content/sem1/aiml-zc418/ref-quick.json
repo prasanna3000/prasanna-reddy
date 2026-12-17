@@ -1,0 +1,996 @@
+{
+ "id": "ref-quick",
+ "title": "Quick reference: trig, derivatives, roots",
+ "subtitle": "Reference · the floating cos√ card, in full",
+ "lesson": [
+  {
+   "title": "sin, cos, tan: the standard angles",
+   "lead": "Learn the first quadrant (0° to 90°); every other angle comes from it.",
+   "blocks": [
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "θ",
+      "radians",
+      "sin θ",
+      "cos θ",
+      "tan θ"
+     ],
+     "rows": [
+      [
+       "0°",
+       "0",
+       "0",
+       "1",
+       "0"
+      ],
+      [
+       "30°",
+       "π/6",
+       "1/2 = 0.5",
+       "√3/2 ≈ 0.866",
+       "1/√3 ≈ 0.577"
+      ],
+      [
+       "45°",
+       "π/4",
+       "1/√2 ≈ 0.707",
+       "1/√2 ≈ 0.707",
+       "1"
+      ],
+      [
+       "60°",
+       "π/3",
+       "√3/2 ≈ 0.866",
+       "1/2 = 0.5",
+       "√3 ≈ 1.732"
+      ],
+      [
+       "90°",
+       "π/2",
+       "1",
+       "0",
+       "undefined"
+      ],
+      [
+       "120°",
+       "2π/3",
+       "√3/2",
+       "−1/2",
+       "−√3"
+      ],
+      [
+       "135°",
+       "3π/4",
+       "1/√2",
+       "−1/√2",
+       "−1"
+      ],
+      [
+       "150°",
+       "5π/6",
+       "1/2",
+       "−√3/2",
+       "−1/√3"
+      ],
+      [
+       "180°",
+       "π",
+       "0",
+       "−1",
+       "0"
+      ],
+      [
+       "210°",
+       "7π/6",
+       "−1/2",
+       "−√3/2",
+       "1/√3"
+      ],
+      [
+       "225°",
+       "5π/4",
+       "−1/√2",
+       "−1/√2",
+       "1"
+      ],
+      [
+       "240°",
+       "4π/3",
+       "−√3/2",
+       "−1/2",
+       "√3"
+      ],
+      [
+       "270°",
+       "3π/2",
+       "−1",
+       "0",
+       "undefined"
+      ],
+      [
+       "300°",
+       "5π/3",
+       "−√3/2",
+       "1/2",
+       "−√3"
+      ],
+      [
+       "315°",
+       "7π/4",
+       "−1/√2",
+       "1/√2",
+       "−1"
+      ],
+      [
+       "330°",
+       "11π/6",
+       "−1/2",
+       "√3/2",
+       "−1/√3"
+      ],
+      [
+       "360°",
+       "2π",
+       "0",
+       "1",
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "label": "Memory trick",
+     "text": "sin 0°, 30°, 45°, 60°, 90° = √0/2, √1/2, √2/2, √3/2, √4/2. cos is the same list backwards. tan = sin/cos."
+    },
+    {
+     "type": "h",
+     "text": "Other useful angles"
+    },
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "θ",
+      "sin θ",
+      "cos θ",
+      "tan θ"
+     ],
+     "rows": [
+      [
+       "15°",
+       "(√6 − √2)/4 ≈ 0.2588",
+       "(√6 + √2)/4 ≈ 0.9659",
+       "2 − √3 ≈ 0.2679"
+      ],
+      [
+       "18°",
+       "(√5 − 1)/4 ≈ 0.3090",
+       "≈ 0.9511",
+       "≈ 0.3249"
+      ],
+      [
+       "22.5°",
+       "√(2 − √2)/2 ≈ 0.3827",
+       "√(2 + √2)/2 ≈ 0.9239",
+       "√2 − 1 ≈ 0.4142"
+      ],
+      [
+       "36°",
+       "≈ 0.5878",
+       "(√5 + 1)/4 ≈ 0.8090",
+       "≈ 0.7265"
+      ],
+      [
+       "37°",
+       "≈ 0.6018 (≈ 3/5)",
+       "≈ 0.7986 (≈ 4/5)",
+       "≈ 0.7536 (≈ 3/4)"
+      ],
+      [
+       "53°",
+       "≈ 0.7986 (≈ 4/5)",
+       "≈ 0.6018 (≈ 3/5)",
+       "≈ 1.3270 (≈ 4/3)"
+      ],
+      [
+       "67.5°",
+       "√(2 + √2)/2 ≈ 0.9239",
+       "√(2 − √2)/2 ≈ 0.3827",
+       "√2 + 1 ≈ 2.4142"
+      ],
+      [
+       "72°",
+       "≈ 0.9511",
+       "(√5 − 1)/4 ≈ 0.3090",
+       "≈ 3.0777"
+      ],
+      [
+       "75°",
+       "(√6 + √2)/4 ≈ 0.9659",
+       "(√6 − √2)/4 ≈ 0.2588",
+       "2 + √3 ≈ 3.7321"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Angle from its cosine (cos ω → ω)"
+    },
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "cos ω",
+      "ω"
+     ],
+     "rows": [
+      [
+       "1",
+       "0°"
+      ],
+      [
+       "0.9659",
+       "15°"
+      ],
+      [
+       "0.866",
+       "30°"
+      ],
+      [
+       "0.8",
+       "36.87°"
+      ],
+      [
+       "0.7071",
+       "45°"
+      ],
+      [
+       "0.6",
+       "53.13°"
+      ],
+      [
+       "0.5",
+       "60°"
+      ],
+      [
+       "0.2588",
+       "75°"
+      ],
+      [
+       "0",
+       "90°"
+      ],
+      [
+       "−0.5",
+       "120°"
+      ],
+      [
+       "−0.7071",
+       "135°"
+      ],
+      [
+       "−0.866",
+       "150°"
+      ],
+      [
+       "−1",
+       "180°"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Not in the list: use **cos⁻¹** on the calculator in **DEG** mode. cos ω = 0.4 → ω = cos⁻¹(0.4) = 66.42°."
+    }
+   ]
+  },
+  {
+   "title": "How to find sin, cos, tan of any angle",
+   "lead": "Four steps: reduce, find the quadrant, find the reference angle, apply the sign.",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      "**Reduce** to 0°–360°: add or subtract 360° as often as needed. 480° → 480 − 360 = 120°.",
+      "**Quadrant**: Q1 0°–90°, Q2 90°–180°, Q3 180°–270°, Q4 270°–360°.",
+      "**Reference angle** (the acute angle to the x-axis): Q1 θ · Q2 180° − θ · Q3 θ − 180° · Q4 360° − θ.",
+      "**Sign** by quadrant (**A**ll **S**tudents **T**ake **C**offee): Q1 all +, Q2 only sin +, Q3 only tan +, Q4 only cos +.",
+      "Value = sign × (table value of the reference angle)."
+     ]
+    },
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "Quadrant",
+      "Reference angle",
+      "sin",
+      "cos",
+      "tan"
+     ],
+     "rows": [
+      [
+       "Q1 (0°–90°)",
+       "θ",
+       "+",
+       "+",
+       "+"
+      ],
+      [
+       "Q2 (90°–180°)",
+       "180° − θ",
+       "+",
+       "−",
+       "−"
+      ],
+      [
+       "Q3 (180°–270°)",
+       "θ − 180°",
+       "−",
+       "−",
+       "+"
+      ],
+      [
+       "Q4 (270°–360°)",
+       "360° − θ",
+       "−",
+       "+",
+       "−"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Worked examples"
+    },
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "Angle",
+      "Quadrant",
+      "Reference",
+      "Sign",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "cos 120°",
+       "Q2",
+       "180 − 120 = 60°",
+       "cos − in Q2",
+       "−cos 60° = **−1/2**"
+      ],
+      [
+       "sin 210°",
+       "Q3",
+       "210 − 180 = 30°",
+       "sin − in Q3",
+       "−sin 30° = **−1/2**"
+      ],
+      [
+       "tan 300°",
+       "Q4",
+       "360 − 300 = 60°",
+       "tan − in Q4",
+       "−tan 60° = **−√3**"
+      ],
+      [
+       "cos 315°",
+       "Q4",
+       "360 − 315 = 45°",
+       "cos + in Q4",
+       "cos 45° = **1/√2**"
+      ],
+      [
+       "sin 480°",
+       "480 − 360 = 120° → Q2",
+       "60°",
+       "sin + in Q2",
+       "sin 60° = **√3/2**"
+      ],
+      [
+       "cos(−60°)",
+       "cos(−θ) = cos θ",
+       "60°",
+       "+",
+       "**1/2**"
+      ],
+      [
+       "sin(−30°)",
+       "sin(−θ) = −sin θ",
+       "30°",
+       "−",
+       "**−1/2**"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Angles not in the table: build them from two table angles"
+    },
+    {
+     "type": "formula",
+     "text": "sin(A ± B) = sin A cos B ± cos A sin B"
+    },
+    {
+     "type": "formula",
+     "text": "cos(A ± B) = cos A cos B ∓ sin A sin B"
+    },
+    {
+     "type": "formula",
+     "text": "tan(A ± B) = {{ tan A ± tan B // 1 ∓ tan A tan B }}"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "cos 15° = cos(45° − 30°) = cos 45° cos 30° + sin 45° sin 30°",
+      "= (1/√2)(√3/2) + (1/√2)(1/2) = (√3 + 1)/(2√2) = (√6 + √2)/4 ≈ **0.9659**",
+      "sin 75° = sin(45° + 30°) = sin 45° cos 30° + cos 45° sin 30° = (√6 + √2)/4 ≈ **0.9659**",
+      "sin 105° = sin(60° + 45°) = (√3/2)(1/√2) + (1/2)(1/√2) = (√6 + √2)/4 ≈ **0.9659**"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Double and half angles"
+    },
+    {
+     "type": "formula",
+     "text": "sin 2θ = 2 sin θ cos θ"
+    },
+    {
+     "type": "formula",
+     "text": "cos 2θ = cos²θ − sin²θ = 2cos²θ − 1 = 1 − 2sin²θ"
+    },
+    {
+     "type": "formula",
+     "text": "cos(θ/2) = ±√((1 + cos θ)/2),   sin(θ/2) = ±√((1 − cos θ)/2)"
+    },
+    {
+     "type": "p",
+     "text": "cos 22.5° = √((1 + cos 45°)/2) = √((1 + 0.7071)/2) = √0.8536 ≈ **0.9239**."
+    },
+    {
+     "type": "h",
+     "text": "Other identities"
+    },
+    {
+     "type": "list",
+     "items": [
+      "sin²θ + cos²θ = 1;  1 + tan²θ = sec²θ;  1 + cot²θ = csc²θ",
+      "sin(90° − θ) = cos θ;  cos(90° − θ) = sin θ;  tan(90° − θ) = cot θ",
+      "sin(180° − θ) = sin θ;  cos(180° − θ) = −cos θ",
+      "Radians: θ rad = θ° × π/180;  1 rad ≈ 57.2958°;  1° ≈ 0.01745 rad",
+      "Small x in radians: sin x ≈ x, cos x ≈ 1 − x²/2, tan x ≈ x"
+     ]
+    },
+    {
+     "type": "trap",
+     "text": "**RAD** for calculus (Taylor, derivatives): sin 0.2 = 0.19867. DEG gives 0.00349 (that is sin 0.2°). Use DEG only for angles written with °."
+    }
+   ]
+  },
+  {
+   "title": "Derivatives",
+   "lead": "The common ones, the rules that combine them, and the MLE derivatives used in ISM.",
+   "blocks": [
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "f(x)",
+      "f′(x)"
+     ],
+     "rows": [
+      [
+       "c (constant)",
+       "0"
+      ],
+      [
+       "x",
+       "1"
+      ],
+      [
+       "xⁿ",
+       "n·xⁿ⁻¹"
+      ],
+      [
+       "√x",
+       "1/(2√x)"
+      ],
+      [
+       "1/x",
+       "−1/x²"
+      ],
+      [
+       "1/xⁿ",
+       "−n/xⁿ⁺¹"
+      ],
+      [
+       "eˣ",
+       "eˣ"
+      ],
+      [
+       "e^{ax}",
+       "a·e^{ax}"
+      ],
+      [
+       "e^{−x}",
+       "−e^{−x}"
+      ],
+      [
+       "aˣ",
+       "aˣ·ln a"
+      ],
+      [
+       "ln x",
+       "1/x"
+      ],
+      [
+       "ln(ax)",
+       "1/x"
+      ],
+      [
+       "ln(1 + x)",
+       "1/(1 + x)"
+      ],
+      [
+       "log_{a} x",
+       "1/(x ln a)"
+      ],
+      [
+       "x ln x",
+       "ln x + 1"
+      ],
+      [
+       "sin x",
+       "cos x"
+      ],
+      [
+       "cos x",
+       "−sin x"
+      ],
+      [
+       "tan x",
+       "sec²x = 1 + tan²x"
+      ],
+      [
+       "cot x",
+       "−csc²x"
+      ],
+      [
+       "sec x",
+       "sec x tan x"
+      ],
+      [
+       "csc x",
+       "−csc x cot x"
+      ],
+      [
+       "sin(ax)",
+       "a cos(ax)"
+      ],
+      [
+       "cos(ax)",
+       "−a sin(ax)"
+      ],
+      [
+       "sin⁻¹ x",
+       "1/√(1 − x²)"
+      ],
+      [
+       "cos⁻¹ x",
+       "−1/√(1 − x²)"
+      ],
+      [
+       "tan⁻¹ x",
+       "1/(1 + x²)"
+      ],
+      [
+       "sinh x",
+       "cosh x"
+      ],
+      [
+       "cosh x",
+       "sinh x"
+      ],
+      [
+       "tanh x",
+       "1 − tanh²x"
+      ],
+      [
+       "σ(x) = 1/(1 + e^{−x})",
+       "σ(x)(1 − σ(x))"
+      ],
+      [
+       "softplus ln(1 + eˣ)",
+       "σ(x)"
+      ],
+      [
+       "ReLU max(0, x)",
+       "1 if x > 0, 0 if x < 0"
+      ],
+      [
+       "|x|",
+       "x/|x| (x ≠ 0)"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Rules"
+    },
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "Rule",
+      "Formula"
+     ],
+     "rows": [
+      [
+       "Constant multiple",
+       "(c·f)′ = c·f′"
+      ],
+      [
+       "Sum",
+       "(f ± g)′ = f′ ± g′"
+      ],
+      [
+       "Product",
+       "(fg)′ = f′g + fg′"
+      ],
+      [
+       "Quotient",
+       "(f/g)′ = (f′g − fg′)/g²"
+      ],
+      [
+       "Chain",
+       "(f(g(x)))′ = f′(g(x))·g′(x)"
+      ],
+      [
+       "Power of a function",
+       "([f(x)]ⁿ)′ = n[f(x)]ⁿ⁻¹·f′(x)"
+      ],
+      [
+       "Exponential of a function",
+       "(e^{f(x)})′ = e^{f(x)}·f′(x)"
+      ],
+      [
+       "Log of a function",
+       "(ln f(x))′ = f′(x)/f(x)"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Worked examples"
+    },
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "f(x)",
+      "Working",
+      "f′(x)"
+     ],
+     "rows": [
+      [
+       "ln(1 + x²)",
+       "chain: (1/(1 + x²))·2x",
+       "2x/(1 + x²)"
+      ],
+      [
+       "e^{x²}",
+       "chain: e^{x²}·2x",
+       "2x·e^{x²}"
+      ],
+      [
+       "(3x + 1)⁵",
+       "power: 5(3x + 1)⁴·3",
+       "15(3x + 1)⁴"
+      ],
+      [
+       "x²eˣ",
+       "product: 2x·eˣ + x²·eˣ",
+       "eˣ(x² + 2x)"
+      ],
+      [
+       "x/(1 + x)",
+       "quotient: (1·(1 + x) − x·1)/(1 + x)²",
+       "1/(1 + x)²"
+      ],
+      [
+       "sin(x²)",
+       "chain: cos(x²)·2x",
+       "2x cos(x²)"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Maximum likelihood: set d(ln L)/dθ = 0"
+    },
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "Model",
+      "Log-likelihood",
+      "Derivative = 0",
+      "Estimate"
+     ],
+     "rows": [
+      [
+       "Bernoulli / binomial",
+       "ln L = x ln p + (n − x) ln(1 − p)",
+       "x/p − (n − x)/(1 − p) = 0",
+       "p̂ = x/n"
+      ],
+      [
+       "Poisson",
+       "ln L = (Σxᵢ) ln λ − nλ − Σ ln xᵢ!",
+       "Σxᵢ/λ − n = 0",
+       "λ̂ = x̄"
+      ],
+      [
+       "Exponential",
+       "ln L = n ln λ − λΣxᵢ",
+       "n/λ − Σxᵢ = 0",
+       "λ̂ = 1/x̄"
+      ],
+      [
+       "Normal, mean",
+       "ln L = −(n/2) ln(2πσ²) − Σ(xᵢ − μ)²/(2σ²)",
+       "Σ(xᵢ − μ)/σ² = 0",
+       "μ̂ = x̄"
+      ],
+      [
+       "Normal, variance",
+       "same ln L, derivative in σ²",
+       "−n/(2σ²) + Σ(xᵢ − μ)²/(2σ⁴) = 0",
+       "σ̂² = Σ(xᵢ − x̄)²/n"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Partial derivatives and gradients"
+    },
+    {
+     "type": "list",
+     "items": [
+      "∂f/∂x: treat every other variable as a constant. f = x²y + 3y → ∂f/∂x = 2xy, ∂f/∂y = x² + 3.",
+      "Gradient ∇f = (∂f/∂x₁, …, ∂f/∂xₙ); a stationary point has ∇f = 0.",
+      "Second-derivative test (one variable): f′ = 0 and f″ < 0 → maximum; f″ > 0 → minimum."
+     ]
+    },
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "Expression",
+      "Gradient in x"
+     ],
+     "rows": [
+      [
+       "∇(aᵀx)",
+       "a"
+      ],
+      [
+       "∇(xᵀx)",
+       "2x"
+      ],
+      [
+       "∇(xᵀAx)",
+       "(A + Aᵀ)x = 2Ax if A symmetric"
+      ],
+      [
+       "∇‖Ax − b‖²",
+       "2Aᵀ(Ax − b)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Square roots, e and logs",
+   "lead": "Values to four decimals.",
+   "blocks": [
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "Root",
+      "Value"
+     ],
+     "rows": [
+      [
+       "√2",
+       "1.4142"
+      ],
+      [
+       "√3",
+       "1.7321"
+      ],
+      [
+       "√5",
+       "2.2361"
+      ],
+      [
+       "√6",
+       "2.4495"
+      ],
+      [
+       "√7",
+       "2.6458"
+      ],
+      [
+       "√8 = 2√2",
+       "2.8284"
+      ],
+      [
+       "√10",
+       "3.1623"
+      ],
+      [
+       "√11",
+       "3.3166"
+      ],
+      [
+       "√12 = 2√3",
+       "3.4641"
+      ],
+      [
+       "√13",
+       "3.6056"
+      ],
+      [
+       "√15",
+       "3.8730"
+      ],
+      [
+       "√17",
+       "4.1231"
+      ],
+      [
+       "√20 = 2√5",
+       "4.4721"
+      ],
+      [
+       "√21",
+       "4.5826"
+      ],
+      [
+       "1/√2",
+       "0.7071"
+      ],
+      [
+       "1/√3",
+       "0.5774"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "Expression",
+      "Value"
+     ],
+     "rows": [
+      [
+       "e",
+       "2.7183"
+      ],
+      [
+       "e^{0.1}",
+       "1.1052"
+      ],
+      [
+       "e^{0.5}",
+       "1.6487"
+      ],
+      [
+       "e²",
+       "7.3891"
+      ],
+      [
+       "e^{−1}",
+       "0.3679"
+      ],
+      [
+       "e^{−0.5}",
+       "0.6065"
+      ],
+      [
+       "e^{−2}",
+       "0.1353"
+      ],
+      [
+       "ln 2",
+       "0.6931"
+      ],
+      [
+       "ln 3",
+       "1.0986"
+      ],
+      [
+       "ln 5",
+       "1.6094"
+      ],
+      [
+       "ln 10",
+       "2.3026"
+      ],
+      [
+       "log₁₀ 2",
+       "0.3010"
+      ],
+      [
+       "log₁₀ 3",
+       "0.4771"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "ln(ab) = ln a + ln b;  ln(a/b) = ln a − ln b;  ln(aⁿ) = n ln a",
+      "e^{ln x} = x;  ln(eˣ) = x;  log_{a} x = ln x / ln a"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Small formulas",
+   "lead": "The rest of the floating quick-reference card.",
+   "blocks": [
+    {
+     "type": "table",
+     "keep": true,
+     "head": [
+      "What",
+      "Formula"
+     ],
+     "rows": [
+      [
+       "Angle between vectors",
+       "cos ω = ⟨x, y⟩ / (‖x‖‖y‖);  ⟨x, y⟩ = 0 ⇒ 90°"
+      ],
+      [
+       "2 × 2 determinant",
+       "det [[a, b], [c, d]] = ad − bc"
+      ],
+      [
+       "2 × 2 inverse",
+       "(1/(ad − bc)) [[d, −b], [−c, a]]"
+      ],
+      [
+       "2 × 2 eigenvalues",
+       "λ² − (tr)λ + det = 0;  λ = tr/2 ± √((tr/2)² − det)"
+      ],
+      [
+       "Quadratic formula",
+       "x = (−b ± √(b² − 4ac)) / 2a"
+      ],
+      [
+       "Cross product",
+       "a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁)"
+      ],
+      [
+       "3 × 3 determinant",
+       "a(ei − fh) − b(di − fg) + c(dh − eg)"
+      ],
+      [
+       "Sigmoid, tanh",
+       "σ(0) = 0.5, σ′ = σ(1 − σ);  tanh(0.5) ≈ 0.4621, tanh′ = 1 − tanh²"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

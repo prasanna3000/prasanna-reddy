@@ -1,0 +1,1033 @@
+{
+ "id": "ch07",
+ "title": "Sampling & Estimation",
+ "subtitle": "Contact session 7 · slides CS-7, Pages 87–102 of the 4-in-1",
+ "lesson": [
+  {
+   "title": "Lecture 7 at a glance",
+   "lead": "Sampling, the central limit theorem and confidence intervals: about 12 marks over the last 9 end-sems (4 papers).",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[Population, sample, sampling methods](#/sem1/aiml-zc418/ch07/lesson/1)",
+       "CS-7 slides 5, 7, 13, 14, 15 · Page 88–90",
+       "Stratified sample sizes; parameter vs statistic"
+      ],
+      [
+       "2",
+       "[Sampling distribution and the CLT](#/sem1/aiml-zc418/ch07/lesson/2)",
+       "CS-7 slides 22, 30, 31 · Page 92–94",
+       "P(x̄ between a and b)"
+      ],
+      [
+       "3",
+       "[Finite population correction](#/sem1/aiml-zc418/ch07/lesson/3)",
+       "CS-7 slides 36, 37 · Page 95–96",
+       "n/N ≥ 5%: shrink the standard error"
+      ],
+      [
+       "4",
+       "[Sample proportion](#/sem1/aiml-zc418/ch07/lesson/4)",
+       "CS-7 slides 39, 41, 42 · Page 96–97",
+       "P(p̂ ≥ 0.55)"
+      ],
+      [
+       "5",
+       "[Confidence interval for a mean](#/sem1/aiml-zc418/ch07/lesson/5)",
+       "CS-7 slides 49, 50, 51 · Page 99",
+       "x̄ ± z·σ/√n; sample size for a margin"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "The one idea",
+     "text": "Two formulas do almost everything: **z = (x̄ − μ)/(σ/√n)** for probabilities about a sample mean, and **x̄ ± z_{α/2} σ/√n** for an interval."
+    },
+    {
+     "type": "p",
+     "text": "Saurabh sir’s Solved Practice Set has more interval problems: start at [P1](#/sem1/aiml-zc418/p-sps/worked/1)."
+    }
+   ]
+  },
+  {
+   "title": "Population, sample and sampling methods (CS-7 slides 5, 7, 13, 14, 15 · Page 88–90)",
+   "lead": "We study a sample to estimate the population, because the whole population is too big, too costly or unknown.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "",
+      "Population",
+      "Sample"
+     ],
+     "rows": [
+      [
+       "Size",
+       "N (all units)",
+       "n (a subset)"
+      ],
+      [
+       "Measure",
+       "**Parameter**: μ, σ², P, ρ",
+       "**Statistic**: x̄, s², p̂, r"
+      ],
+      [
+       "Known?",
+       "Usually unknown",
+       "Computed from data"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "h",
+     "text": "Ways to pick a sample"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Probability sampling",
+      "Non-probability sampling"
+     ],
+     "rows": [
+      [
+       "Simple random: every unit equally likely",
+       "Purposive / judgement"
+      ],
+      [
+       "Systematic: random start, then every k-th unit, k = N/n",
+       "Convenience"
+      ],
+      [
+       "Stratified: split into similar groups, sample each in proportion",
+       "Quota"
+      ],
+      [
+       "Multistage",
+       "Snowball"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "formula",
+     "text": "Stratum sample = {{ stratum size // N }} × n",
+     "caption": "CS-7 slide 15 · Page 90"
+    },
+    {
+     "type": "p",
+     "text": "Slide example: strata of 2000, 6000 and 1000 (N = 9000), total sample 1500 → 2000 × 1500/9000 = **333**, 6000 × 1500/9000 = **1000**, 1000 × 1500/9000 = **167**."
+    },
+    {
+     "type": "note",
+     "label": "CS-7 slide 12 · Page 89",
+     "text": "Observed data = Truth + Bias + Random error. Sampling error shrinks as the sample grows."
+    }
+   ]
+  },
+  {
+   "title": "Sampling distribution and the central limit theorem (CS-7 slides 22, 29, 30, 31 · Page 92–94)",
+   "lead": "Different samples give different x̄. The spread of all those x̄ values is the sampling distribution.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "μ_{x̄} = μ,   σ_{x̄} = {{ σ // √n }}  (the standard error)",
+     "caption": "CS-7 slide 30 · Page 94"
+    },
+    {
+     "type": "formula",
+     "text": "z = {{ x̄ − μ // σ/√n }}",
+     "caption": "CS-7 slide 31 · Page 94"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "**CLT**: for n ≥ 30 the sample mean is approximately normal, whatever the shape of the population.",
+      "If the population is already normal, x̄ is normal for any n.",
+      "Bigger n → smaller standard error → x̄ sits closer to μ."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Recipe for P(a < x̄ < b)"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Standard error: SE = σ/√n.",
+      "z for each end: z = (value − μ)/SE.",
+      "Read Φ(z) from the [z table](#/sem1/aiml-zc418/ref-tables/lesson).",
+      "Between: Φ(z₂) − Φ(z₁). Above: 1 − Φ(z). Below: Φ(z)."
+     ]
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "Divide σ by **√n**, not by n. For one value use σ; for a mean of n values use σ/√n."
+    }
+   ]
+  },
+  {
+   "title": "Finite population correction (CS-7 slides 36, 37 · Page 95–96)",
+   "lead": "When the sample is a big slice of a small population, the standard error is smaller.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "z = {{ x̄ − μ // (σ/√n) · √((N − n)/(N − 1)) }}",
+     "caption": "CS-7 slide 36 · Page 95"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Compute n/N.",
+      "n/N < 0.05: ignore the correction.",
+      "n/N ≥ 0.05: multiply σ/√n by √((N − n)/(N − 1))."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Example: N = 350, n = 45, so n/N = 0.129 ≥ 0.05 → use it. √((350 − 45)/349) = √0.8739 = 0.9348."
+    }
+   ]
+  },
+  {
+   "title": "Sample proportion (CS-7 slides 39, 41, 42 · Page 96–97)",
+   "lead": "For yes/no data the statistic is p̂ = x/n, the share of the sample with the property.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "p̂ = {{ x // n }}",
+     "caption": "CS-7 slide 39 · Page 96"
+    },
+    {
+     "type": "formula",
+     "text": "σ_{p̂} = √({{ P(1 − P) // n }}),   z = {{ p̂ − P // √(PQ/n) }},  Q = 1 − P",
+     "caption": "CS-7 slides 41, 42 · Page 97"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Check nP > 5 and nQ > 5 (the slide also quotes 15) so the normal curve fits.",
+      "Use the **population** P in the standard error, not p̂.",
+      "Then read Φ(z) as for means."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Finite population: multiply by √((N − n)/(N − 1)) as before."
+    }
+   ]
+  },
+  {
+   "title": "Confidence interval for a mean (CS-7 slides 49, 50, 51 · Page 99)",
+   "lead": "A range that catches μ in 100(1 − α)% of samples.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "x̄ ± z_{α/2} · {{ σ // √n }}",
+     "caption": "CS-7 slide 50 · Page 99"
+    },
+    {
+     "type": "table",
+     "head": [
+      "α",
+      "1%",
+      "5%",
+      "10%"
+     ],
+     "rows": [
+      [
+       "α/2",
+       "0.005",
+       "0.025",
+       "0.05"
+      ],
+      [
+       "Area to the left = 1 − α/2",
+       "0.995",
+       "0.975",
+       "0.95"
+      ],
+      [
+       "z_{α/2}",
+       "2.58",
+       "1.96",
+       "1.645"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Other levels: 98% → z = 2.33; 80% → z = 1.28."
+    },
+    {
+     "type": "formula",
+     "text": "Margin of error E = z_{α/2} σ/√n;   sample size n = ({{ z_{α/2} σ // E }})², always round **up**",
+     "caption": "CS-7 slide 61 · Page 102"
+    },
+    {
+     "type": "formula",
+     "text": "Two means: (x̄₁ − x̄₂) ± z_{α/2} √({{ s₁² // n₁ }} + {{ s₂² // n₂ }})",
+     "caption": "CS-7 slide 51 · Page 99"
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "σ unknown and n small: use **t** with df = n − 1 in place of z (CS-6). Halving the margin needs **four times** the sample."
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "Sampling distribution · Vehicle ages (slide 32)",
+   "tags": [
+    "Slides",
+    "CLT",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The average age of a registered vehicle is 96 months, with standard deviation 16 months. A random sample of 36 vehicles is taken. Find the probability that their mean age is between 90 and 100 months."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Population mean μ = 96, population standard deviation σ = 16, sample size n = 36.\nThe question is about a **sample mean**, and n = 36 ≥ 30, so the CLT says x̄ is approximately normal."
+    },
+    {
+     "label": "Formula (CS-7 slides 30, 31 · Page 94)",
+     "text": "σ_{x̄} = {{ σ // √n }},   z = {{ x̄ − μ // σ/√n }}"
+    },
+    {
+     "label": "Standard error",
+     "text": "√36 = 6\nσ_{x̄} = {{ 16 // 6 }} = 2.6667"
+    },
+    {
+     "label": "z for each end",
+     "text": "z₁ = {{ 90 − 96 // 2.6667 }} = {{ −6 // 2.6667 }} = **−2.25**\nz₂ = {{ 100 − 96 // 2.6667 }} = {{ 4 // 2.6667 }} = **1.50**"
+    },
+    {
+     "label": "Read the z table",
+     "text": "Φ(1.50) = 0.9332\nΦ(−2.25) = 0.0122"
+    },
+    {
+     "label": "Between the two",
+     "text": "P(90 < x̄ < 100) = Φ(1.50) − Φ(−2.25) = 0.9332 − 0.0122 = **0.9210**"
+    }
+   ],
+   "answer": "P = 0.9210"
+  },
+  {
+   "title": "Sampling distribution · Tire store spending (slide 33)",
+   "tags": [
+    "Slides",
+    "CLT",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Mean spending per customer at a tire store is $85, with standard deviation $9. For a random sample of 40 customers, find the probability that the sample mean is $87 or more."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "μ = 85, σ = 9, n = 40 (≥ 30, so the CLT applies). Wanted: P(x̄ ≥ 87)."
+    },
+    {
+     "label": "Formula (CS-7 slide 31 · Page 94)",
+     "text": "z = {{ x̄ − μ // σ/√n }}"
+    },
+    {
+     "label": "Standard error",
+     "text": "√40 = 6.3246\nσ_{x̄} = {{ 9 // 6.3246 }} = 1.4230"
+    },
+    {
+     "label": "z",
+     "text": "z = {{ 87 − 85 // 1.4230 }} = {{ 2 // 1.4230 }} = **1.41**"
+    },
+    {
+     "label": "Right tail",
+     "text": "Φ(1.41) = 0.9207\nP(x̄ ≥ 87) = 1 − 0.9207 = **0.0793**"
+    }
+   ],
+   "answer": "P = 0.0793"
+  },
+  {
+   "title": "Sampling distribution · Shoppers per hour (slide 35)",
+   "tags": [
+    "Slides",
+    "CLT",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A store averages 448 shoppers an hour, with standard deviation 21. For a random sample of 49 hours, find the probability that the sample mean is between 441 and 446 shoppers."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "μ = 448, σ = 21, n = 49. Wanted: P(441 ≤ x̄ ≤ 446)."
+    },
+    {
+     "label": "Formula (CS-7 slide 31 · Page 94)",
+     "text": "z = {{ x̄ − μ // σ/√n }}"
+    },
+    {
+     "label": "Standard error",
+     "text": "√49 = 7\nσ_{x̄} = {{ 21 // 7 }} = 3"
+    },
+    {
+     "label": "z for each end",
+     "text": "z₁ = {{ 441 − 448 // 3 }} = {{ −7 // 3 }} = **−2.33**\nz₂ = {{ 446 − 448 // 3 }} = {{ −2 // 3 }} = **−0.67**"
+    },
+    {
+     "label": "Read the z table",
+     "text": "Φ(−0.67) = 0.2514\nΦ(−2.33) = 0.0099"
+    },
+    {
+     "label": "Between the two",
+     "text": "P = 0.2514 − 0.0099 = **0.2415**"
+    }
+   ],
+   "answer": "P = 0.2415"
+  },
+  {
+   "title": "Finite population · Employee ages (slide 38)",
+   "tags": [
+    "Slides",
+    "Finite correction",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A company’s 350 hourly employees average 37.6 years of age, with standard deviation 8.3 years. A random sample of 45 is taken. Find the probability that the sample mean age is less than 40 years."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "N = 350, n = 45, μ = 37.6, σ = 8.3. Wanted: P(x̄ < 40)."
+    },
+    {
+     "label": "Is the correction needed? (CS-7 slide 37 · Page 96)",
+     "text": "n/N = 45/350 = 0.129, which is more than 0.05, so **use the finite correction factor**."
+    },
+    {
+     "label": "Formula (CS-7 slide 36 · Page 95)",
+     "text": "z = {{ x̄ − μ // (σ/√n) · √((N − n)/(N − 1)) }}"
+    },
+    {
+     "label": "Correction factor",
+     "text": "(N − n)/(N − 1) = {{ 350 − 45 // 350 − 1 }} = {{ 305 // 349 }} = 0.8739\n√0.8739 = 0.9348"
+    },
+    {
+     "label": "Standard error",
+     "text": "σ/√n = 8.3/√45 = 8.3/6.7082 = 1.2373\nCorrected SE = 1.2373 × 0.9348 = 1.1567"
+    },
+    {
+     "label": "z",
+     "text": "z = {{ 40 − 37.6 // 1.1567 }} = {{ 2.4 // 1.1567 }} = **2.07**"
+    },
+    {
+     "label": "Read the z table",
+     "text": "P(x̄ < 40) = Φ(2.07) = **0.9808**"
+    }
+   ],
+   "answer": "P = 0.9808"
+  },
+  {
+   "title": "Sample proportion · New drug (slide 43)",
+   "tags": [
+    "Slides",
+    "Proportion",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "60% of cancer patients are cured by a new drug. What is the probability that, in a random sample of 120 patients, 50% or more are cured?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Population proportion P = 0.6, so Q = 1 − 0.6 = 0.4. n = 120. Wanted: P(p̂ ≥ 0.5)."
+    },
+    {
+     "label": "Normal check",
+     "text": "nP = 120 × 0.6 = 72 and nQ = 120 × 0.4 = 48, both large, so the normal curve fits."
+    },
+    {
+     "label": "Formula (CS-7 slide 42 · Page 97)",
+     "text": "z = {{ p̂ − P // √(PQ/n) }}"
+    },
+    {
+     "label": "Standard error",
+     "text": "PQ/n = (0.6 × 0.4)/120 = 0.24/120 = 0.002\n√0.002 = 0.04472"
+    },
+    {
+     "label": "z",
+     "text": "z = {{ 0.5 − 0.6 // 0.04472 }} = {{ −0.1 // 0.04472 }} = **−2.24**\n(Use the population P = 0.6 in the standard error. The slide’s middle line shows 0.5 × 0.5, but its −2.24 comes from 0.6 × 0.4.)"
+    },
+    {
+     "label": "Right of z",
+     "text": "Φ(−2.24) = 0.0125\nP(p̂ ≥ 0.5) = 1 − 0.0125 = **0.9875**"
+    }
+   ],
+   "answer": "P = 0.9875"
+  },
+  {
+   "title": "Confidence interval · Call minutes (slide 52)",
+   "tags": [
+    "Slides",
+    "Confidence interval",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "From a sample of 85 bills, the mean number of minutes called per user per month is 510. The population standard deviation is 46 minutes. Construct a 95% confidence interval for the population mean."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "x̄ = 510, σ = 46 (known), n = 85, confidence 95%.\nσ is known, so this is a **z-interval**."
+    },
+    {
+     "label": "Formula (CS-7 slide 50 · Page 99)",
+     "text": "x̄ ± z_{α/2} · {{ σ // √n }}"
+    },
+    {
+     "label": "Find z (CS-7 slide 49 · Page 99)",
+     "text": "| α | 1% | 5% | 10% |\n| α/2 | 0.005 | 0.025 | 0.05 |\n| Area to the left = 1 − α/2 | 0.995 | 0.975 | 0.95 |\n| z_{α/2} | 2.58 | 1.96 | 1.645 |\n95% → α = 0.05 → α/2 = 0.025 → area to the left 0.975 → z_{α/2} = **1.96**"
+    },
+    {
+     "label": "Standard error",
+     "text": "√85 = 9.2195\nSE = {{ 46 // 9.2195 }} = 4.9894"
+    },
+    {
+     "label": "Margin of error",
+     "text": "E = 1.96 × 4.9894 = **9.78**"
+    },
+    {
+     "label": "Interval",
+     "text": "Lower = 510 − 9.78 = 500.22\nUpper = 510 + 9.78 = 519.78\n**500.22 ≤ μ ≤ 519.78**"
+    }
+   ],
+   "answer": "500.22 to 519.78 minutes"
+  },
+  {
+   "title": "Confidence interval with correction · Engineers’ ages (slides 53, 55)",
+   "tags": [
+    "Slides",
+    "Confidence interval",
+    "Finite correction",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A company employs 800 engineers. A random sample of 50 has mean age 34.3 years. The population standard deviation is about 8 years. Construct a 98% confidence interval for the mean age of all engineers."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "N = 800, n = 50, x̄ = 34.3, σ = 8, confidence 98%."
+    },
+    {
+     "label": "Correction needed? (CS-7 slide 37 · Page 96)",
+     "text": "n/N = 50/800 = 0.0625 > 0.05, so multiply the standard error by √((N − n)/(N − 1))."
+    },
+    {
+     "label": "Formula (CS-7 slides 50, 55 · Page 99–100)",
+     "text": "x̄ ± z_{α/2} · {{ σ // √n }} · √((N − n)/(N − 1))"
+    },
+    {
+     "label": "Find z",
+     "text": "98% → α = 0.02 → α/2 = 0.01 → area to the left 0.99 → z_{α/2} = **2.33**"
+    },
+    {
+     "label": "Standard error",
+     "text": "σ/√n = 8/√50 = 8/7.0711 = 1.1314\n(N − n)/(N − 1) = 750/799 = 0.9387, √0.9387 = 0.9689\nSE = 1.1314 × 0.9689 = 1.0962"
+    },
+    {
+     "label": "Margin of error",
+     "text": "E = 2.33 × 1.0962 = **2.55**"
+    },
+    {
+     "label": "Interval",
+     "text": "34.3 − 2.55 = 31.75\n34.3 + 2.55 = 36.85\n**31.75 ≤ μ ≤ 36.85**"
+    }
+   ],
+   "answer": "31.75 to 36.85 years"
+  },
+  {
+   "title": "Confidence interval · Trading with India (slides 54, 55)",
+   "tags": [
+    "Slides",
+    "Confidence interval",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A random sample of 44 companies has been trading with firms in India for a mean of 10.455 years. The population standard deviation is 7.7 years. Construct a 90% confidence interval for the population mean."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "x̄ = 10.455, σ = 7.7, n = 44, confidence 90%."
+    },
+    {
+     "label": "Formula (CS-7 slide 50 · Page 99)",
+     "text": "x̄ ± z_{α/2} · {{ σ // √n }}"
+    },
+    {
+     "label": "Find z",
+     "text": "90% → α = 0.10 → α/2 = 0.05 → area to the left 0.95 → z_{α/2} = **1.645**"
+    },
+    {
+     "label": "Standard error",
+     "text": "√44 = 6.6332\nSE = {{ 7.7 // 6.6332 }} = 1.1608"
+    },
+    {
+     "label": "Margin of error",
+     "text": "E = 1.645 × 1.1608 = **1.910**"
+    },
+    {
+     "label": "Interval",
+     "text": "10.455 − 1.910 = 8.545\n10.455 + 1.910 = 12.365\n**8.545 ≤ μ ≤ 12.365**"
+    }
+   ],
+   "answer": "8.545 to 12.365 years"
+  },
+  {
+   "title": "Practice 1 · Restaurant bills (slide 56)",
+   "tags": [
+    "Practice set",
+    "Confidence interval",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A sample of 49 customers is taken. The population standard deviation of the dinner bill is $5. (a) At 95% confidence, what is the margin of error? (b) If the sample mean is $24.80, what is the 95% confidence interval?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 49, σ = 5, x̄ = 24.80, confidence 95% → z_{α/2} = 1.96."
+    },
+    {
+     "label": "(a) Margin of error (CS-7 slide 50 · Page 99)",
+     "text": "E = z_{α/2} · {{ σ // √n }} = 1.96 × {{ 5 // 7 }} = 1.96 × 0.7143 = **1.40**"
+    },
+    {
+     "label": "(b) Interval",
+     "text": "24.80 − 1.40 = 23.40\n24.80 + 1.40 = 26.20\n**$23.40 to $26.20**"
+    }
+   ],
+   "answer": "(a) $1.40  (b) $23.40 to $26.20"
+  },
+  {
+   "title": "Practice 2 · Bank teller time (slide 57)",
+   "tags": [
+    "Practice set",
+    "CLT",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Time per customer at a bank teller has mean 3.10 minutes and standard deviation 0.40 minutes. A sample of 16 customers is taken. (a) What is the probability that the mean time is at least 3 minutes? (b) There is an 85% chance that the sample mean is less than how many minutes? (c) For a sample of 64, there is an 85% chance that the sample mean is less than how many minutes?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "μ = 3.10, σ = 0.40, n = 16 (then 64)."
+    },
+    {
+     "label": "Standard error, n = 16",
+     "text": "σ_{x̄} = 0.40/√16 = 0.40/4 = **0.10**"
+    },
+    {
+     "label": "(a) P(x̄ ≥ 3)",
+     "text": "z = (3 − 3.10)/0.10 = −1.00\nP(x̄ ≥ 3) = 1 − Φ(−1.00) = 1 − 0.1587 = **0.8413**"
+    },
+    {
+     "label": "(b) Work backwards",
+     "text": "We need z with area 0.85 to its left: Φ(1.04) = 0.8508, so z = **1.04**.\nx̄ = μ + z · SE = 3.10 + 1.04 × 0.10 = **3.204 minutes**"
+    },
+    {
+     "label": "(c) n = 64",
+     "text": "SE = 0.40/√64 = 0.40/8 = 0.05\nx̄ = 3.10 + 1.04 × 0.05 = **3.152 minutes**"
+    }
+   ],
+   "answer": "(a) 0.8413  (b) 3.204  (c) 3.152"
+  },
+  {
+   "title": "Practice 3 · Election pollster (slides 58–59)",
+   "tags": [
+    "Practice set",
+    "Proportion",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A candidate is forecast to win if she gets at least 55% of the vote in a sample of 100 voters. Find the probability that she is forecast as the winner when her true share is (a) 50.1%, (b) 60%, (c) 49%. (d) Repeat for a sample of 400."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Forecast a win when p̂ ≥ 0.55. True share π changes in each part. n = 100, then 400."
+    },
+    {
+     "label": "Formula (CS-7 slides 41, 42 · Page 97)",
+     "text": "σ_{p̂} = √({{ π(1 − π) // n }}),   z = {{ 0.55 − π // σ_{p̂} }},   P(win forecast) = 1 − Φ(z)"
+    },
+    {
+     "label": "(a) π = 0.501, n = 100",
+     "text": "σ = √(0.501 × 0.499/100) = √0.0025 = 0.05\nz = (0.55 − 0.501)/0.05 = 0.049/0.05 = 0.98\nP = 1 − Φ(0.98) = 1 − 0.8365 = **0.1635**"
+    },
+    {
+     "label": "(b) π = 0.60, n = 100",
+     "text": "σ = √(0.6 × 0.4/100) = √0.0024 = 0.04899\nz = (0.55 − 0.60)/0.04899 = −1.02\nP = 1 − Φ(−1.02) = 1 − 0.1539 = **0.8461**"
+    },
+    {
+     "label": "(c) π = 0.49, n = 100",
+     "text": "σ = √(0.49 × 0.51/100) = √0.002499 = 0.04999\nz = (0.55 − 0.49)/0.04999 = 1.20\nP = 1 − Φ(1.20) = 1 − 0.8849 = **0.1151**"
+    },
+    {
+     "label": "(d) n = 400",
+     "text": "Four times the sample halves every standard error.\n(a) σ = 0.025, z = 0.049/0.025 = 1.96 → P = 1 − 0.9750 = **0.0250**\n(b) σ = 0.02449, z = −0.05/0.02449 = −2.04 → P = 1 − 0.0207 = **0.9793**\n(c) σ = 0.02499, z = 0.06/0.02499 = 2.40 → P = 1 − 0.9918 = **0.0082**"
+    }
+   ],
+   "answer": "n = 100: 0.1635, 0.8461, 0.1151; n = 400: 0.0250, 0.9793, 0.0082"
+  },
+  {
+   "title": "Practice 4 · Bounced cheque fees, σ unknown (slide 60)",
+   "tags": [
+    "Practice set",
+    "Confidence interval",
+    "t",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Bounced-cheque fees ($) at 23 banks: 26, 28, 20, 20, 21, 22, 25, 25, 18, 25, 15, 20, 18, 20, 25, 25, 22, 30, 30, 30, 15, 20, 29.\n(a) Construct a 95% confidence interval for the population mean fee. (b) Interpret it."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 23 values. σ is **not** given, so estimate it with s and use **t** with df = n − 1 = 22 (CS-6, t-distribution)."
+    },
+    {
+     "label": "Mean",
+     "text": "Σx = 529\nx̄ = 529/23 = **23**"
+    },
+    {
+     "label": "Standard deviation",
+     "text": "Σx² = 12633\ns² = {{ Σx² − n x̄² // n − 1 }} = {{ 12633 − 23 × 23² // 22 }} = {{ 12633 − 12167 // 22 }} = {{ 466 // 22 }} = 21.182\ns = √21.182 = **4.6024**"
+    },
+    {
+     "label": "Find t",
+     "text": "95% two-sided, df = 22 → t_{0.025, 22} = **2.074** ([t table](#/sem1/aiml-zc418/ref-tables/lesson/1))"
+    },
+    {
+     "label": "Standard error and margin",
+     "text": "SE = s/√n = 4.6024/√23 = 4.6024/4.7958 = 0.9597\nE = 2.074 × 0.9597 = **1.990**"
+    },
+    {
+     "label": "(a) Interval",
+     "text": "23 − 1.99 = 21.01\n23 + 1.99 = 24.99\n**$21.01 to $24.99**"
+    },
+    {
+     "label": "(b) Interpretation",
+     "text": "We are 95% confident that the population mean bounced-cheque fee lies between $21.01 and $24.99."
+    }
+   ],
+   "answer": "$21.01 to $24.99"
+  },
+  {
+   "title": "Practice 5 · Sample size for medical expenses (slide 61)",
+   "tags": [
+    "Practice set",
+    "Sample size",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Management wants to be 95% confident that the sample mean is within $50 of the population mean annual family medical expenses. A previous study gives σ ≈ $400. (a) How large a sample is needed? (b) What if they want to be within $25?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Margin E = 50 (then 25), σ = 400, 95% → z_{α/2} = 1.96."
+    },
+    {
+     "label": "Formula (CS-7 slide 50 · Page 99)",
+     "text": "E = z_{α/2} σ/√n  ⇒  n = ({{ z_{α/2} σ // E }})²"
+    },
+    {
+     "label": "(a) E = 50",
+     "text": "z σ/E = 1.96 × 400/50 = 784/50 = 15.68\nn = 15.68² = 245.86\nRound **up**: n = **246**"
+    },
+    {
+     "label": "(b) E = 25",
+     "text": "z σ/E = 784/25 = 31.36\nn = 31.36² = 983.45 → **984**\nHalving the margin needs about four times the sample."
+    }
+   ],
+   "answer": "(a) 246  (b) 984"
+  },
+  {
+   "title": "Stratified sampling · Sample sizes (slide 15)",
+   "tags": [
+    "Slides",
+    "Sampling",
+    "CS-7"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Three strata have 2000, 6000 and 1000 units. A sample of 1500 is taken with probability proportional to stratum size. How many come from each stratum?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Strata sizes 2000, 6000, 1000. N = 2000 + 6000 + 1000 = 9000. Total sample n = 1500."
+    },
+    {
+     "label": "Formula (CS-7 slide 15 · Page 90)",
+     "text": "nᵢ = {{ Nᵢ // N }} × n"
+    },
+    {
+     "label": "Each stratum",
+     "text": "Stratum 1: 2000 × 1500/9000 = 333.3 → **333**\nStratum 2: 6000 × 1500/9000 = **1000**\nStratum 3: 1000 × 1500/9000 = 166.7 → **167**\nCheck: 333 + 1000 + 167 = 1500 ✓"
+    }
+   ],
+   "answer": "333, 1000, 167"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Formula",
+   "front": "Standard error of the mean (CS-7 slide 30 · Page 94)",
+   "back": "σ_{x̄} = σ/√n"
+  },
+  {
+   "tag": "Formula",
+   "front": "z for a sample mean (CS-7 slide 31 · Page 94)",
+   "back": "z = (x̄ − μ)/(σ/√n)"
+  },
+  {
+   "tag": "Formula",
+   "front": "Finite correction (CS-7 slide 36 · Page 95)",
+   "back": "Multiply σ/√n by √((N − n)/(N − 1)) when n/N ≥ 0.05"
+  },
+  {
+   "tag": "Formula",
+   "front": "Standard error of a proportion (CS-7 slide 41 · Page 97)",
+   "back": "σ_{p̂} = √(P(1 − P)/n)"
+  },
+  {
+   "tag": "Formula",
+   "front": "Confidence interval (CS-7 slide 50 · Page 99)",
+   "back": "x̄ ± z_{α/2} σ/√n"
+  },
+  {
+   "tag": "Formula",
+   "front": "Sample size for margin E",
+   "back": "n = (z_{α/2} σ/E)², rounded up"
+  },
+  {
+   "tag": "Table",
+   "front": "z_{α/2} for 90%, 95%, 98%, 99%",
+   "back": "1.645, 1.96, 2.33, 2.58"
+  },
+  {
+   "tag": "Concept",
+   "front": "Central limit theorem (CS-7 slide 30 · Page 94)",
+   "back": "For n ≥ 30, x̄ is approximately normal with mean μ and SE σ/√n, whatever the population shape."
+  },
+  {
+   "tag": "Concept",
+   "front": "Parameter vs statistic",
+   "back": "Parameter: a population constant (μ, σ², P). Statistic: computed from the sample (x̄, s², p̂)."
+  },
+  {
+   "tag": "Concept",
+   "front": "Systematic sampling",
+   "back": "Random first unit, then every k-th unit with k = N/n."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "numeric",
+   "q": "μ = 96, σ = 16, n = 36. Standard error of x̄?",
+   "answer": 2.6667,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "16/√36 = 16/6.",
+   "set": "CLT"
+  },
+  {
+   "type": "numeric",
+   "q": "μ = 85, σ = 9, n = 40. P(x̄ ≥ 87)?",
+   "answer": 0.0793,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "SE = 1.423, z = 1.41, 1 − 0.9207.",
+   "set": "CLT"
+  },
+  {
+   "type": "numeric",
+   "q": "μ = 448, σ = 21, n = 49. z for x̄ = 441?",
+   "answer": -2.33,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "SE = 3; (441 − 448)/3.",
+   "set": "CLT"
+  },
+  {
+   "type": "mcq",
+   "q": "N = 350, n = 45. Use the finite correction?",
+   "options": [
+    "No, n < 30",
+    "Yes, n/N = 0.129 ≥ 0.05",
+    "No, n/N < 0.05",
+    "Only for proportions"
+   ],
+   "answer": 1,
+   "explain": "45/350 = 0.129.",
+   "set": "Finite correction"
+  },
+  {
+   "type": "numeric",
+   "q": "P = 0.6, n = 120. Standard error of p̂?",
+   "answer": 0.0447,
+   "tolerance": 0.0005,
+   "unit": "",
+   "explain": "√(0.24/120) = √0.002.",
+   "set": "Proportion"
+  },
+  {
+   "type": "numeric",
+   "q": "x̄ = 510, σ = 46, n = 85, 95%. Margin of error?",
+   "answer": 9.78,
+   "tolerance": 0.02,
+   "unit": "",
+   "explain": "1.96 × 46/√85 = 1.96 × 4.989.",
+   "set": "Confidence interval"
+  },
+  {
+   "type": "numeric",
+   "q": "z_{α/2} for a 98% interval?",
+   "answer": 2.33,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "Area to the left 0.99 → 2.33.",
+   "set": "Confidence interval"
+  },
+  {
+   "type": "numeric",
+   "q": "σ = 400, E = 50, 95%. Sample size?",
+   "answer": 246,
+   "tolerance": 0.5,
+   "unit": "",
+   "explain": "(1.96 × 400/50)² = 245.86 → 246.",
+   "set": "Sample size"
+  },
+  {
+   "type": "mcq",
+   "q": "To halve the margin of error you need…",
+   "options": [
+    "twice the sample",
+    "four times the sample",
+    "half the sample",
+    "the same sample at 99%"
+   ],
+   "answer": 1,
+   "explain": "E ∝ 1/√n, so n must grow 4×.",
+   "set": "Sample size"
+  },
+  {
+   "type": "numeric",
+   "q": "Strata of 2000, 6000, 1000; sample 1500 in proportion. Size from the 6000 stratum?",
+   "answer": 1000,
+   "tolerance": 0.5,
+   "unit": "",
+   "explain": "6000 × 1500/9000.",
+   "set": "Sampling"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Standard error",
+   "formula": "σ_{x̄} = {{ σ // √n }}",
+   "note": "CS-7 slide 30 · Page 94"
+  },
+  {
+   "name": "z for a mean",
+   "formula": "z = {{ x̄ − μ // σ/√n }}",
+   "note": "CS-7 slide 31 · Page 94"
+  },
+  {
+   "name": "Finite correction",
+   "formula": "× √((N − n)/(N − 1)) when n/N ≥ 0.05",
+   "note": "CS-7 slides 36, 37 · Page 95–96"
+  },
+  {
+   "name": "Proportion",
+   "formula": "z = {{ p̂ − P // √(PQ/n) }}",
+   "note": "CS-7 slide 42 · Page 97"
+  },
+  {
+   "name": "Interval for μ",
+   "formula": "x̄ ± z_{α/2} σ/√n",
+   "note": "CS-7 slide 50 · Page 99"
+  },
+  {
+   "name": "Sample size",
+   "formula": "n = ({{ z_{α/2} σ // E }})²",
+   "note": "CS-7 slide 61 · Page 102"
+  },
+  {
+   "name": "Two means",
+   "formula": "(x̄₁ − x̄₂) ± z_{α/2} √(s₁²/n₁ + s₂²/n₂)",
+   "note": "CS-7 slide 51 · Page 99"
+  }
+ ]
+}

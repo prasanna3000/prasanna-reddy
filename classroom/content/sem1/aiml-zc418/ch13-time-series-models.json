@@ -1,0 +1,953 @@
+{
+ "id": "ch13",
+ "title": "Time Series Models",
+ "subtitle": "Contact session 13 · slides CS-13, Pages 162–174, with the CS-14 models revision (Pages 191–194)",
+ "lesson": [
+  {
+   "title": "Lecture 13 at a glance",
+   "lead": "Models that forecast a series from its own past: autocorrelation, white noise, AR, MA, ARMA and ARIMA. The numeric forecasts come from the CS-14 models revision (slides 68–81).",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[Stationarity, autocovariance, ACF](#/sem1/aiml-zc418/ch13/lesson/1)",
+       "CS-13 slides 5, 7, 9, 11, 12 · Page 163–164",
+       "Compute r₁, r₂ for a short series"
+      ],
+      [
+       "2",
+       "[White noise and the ±2/√T bound](#/sem1/aiml-zc418/ch13/lesson/2)",
+       "CS-13 slides 18, 20, 21, 22 · Page 166–167",
+       "Is this series white noise?"
+      ],
+      [
+       "3",
+       "[PACF and choosing the order](#/sem1/aiml-zc418/ch13/lesson/3)",
+       "CS-13 slides 24, 25, 42 · Page 167–172",
+       "Read p from the PACF, q from the ACF"
+      ],
+      [
+       "4",
+       "[AR, MA, ARMA, ARIMA](#/sem1/aiml-zc418/ch13/lesson/4)",
+       "CS-13 slides 27, 37, 38, 40, 44 · Page 168–172",
+       "One- and two-step forecasts"
+      ],
+      [
+       "5",
+       "[Dickey–Fuller test](#/sem1/aiml-zc418/ch13/lesson/5)",
+       "CS-13 slides 33, 34 · Page 170",
+       "Unit root: H₀ δ = 0"
+      ],
+      [
+       "6",
+       "[Seasonal and multivariate models](#/sem1/aiml-zc418/ch13/lesson/6)",
+       "CS-14 slides 74, 76, 78, 80, 82 · Page 192–194",
+       "SARIMA, SARIMAX, VAR, VARMAX"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "The one idea",
+     "text": "Forecast = plug the last known values into the fitted equation, with every **future** error set to 0."
+    },
+    {
+     "type": "p",
+     "text": "Smoothing methods (SES, Holt) are in [Lecture 14](#/sem1/aiml-zc418/ch14/lesson); moving averages in [Lecture 12](#/sem1/aiml-zc418/ch12/lesson)."
+    }
+   ]
+  },
+  {
+   "title": "Stationarity, autocovariance and the ACF (CS-13 slides 5, 6, 7, 9, 11, 12 · Page 163–164)",
+   "lead": "A series is stationary when its behaviour does not depend on time: pairs of values the same lag apart always have the same joint distribution.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "γₕ = Cov(Yₜ, Yₜ₊ₕ) = E[(Yₜ − μ)(Yₜ₊ₕ − μ)]",
+     "caption": "CS-13 slide 7 · Page 163"
+    },
+    {
+     "type": "formula",
+     "text": "ρₕ = {{ γₕ // γ₀ }} = {{ Cov(Yₜ₊ₕ, Yₜ) // σ² }}",
+     "caption": "CS-13 slide 9 · Page 164"
+    },
+    {
+     "type": "formula",
+     "text": "Sample ACF: rₖ = {{ Σₜ₌ₖ₊₁ᵀ (yₜ − ȳ)(yₜ₋ₖ − ȳ) // Σₜ₌₁ᵀ (yₜ − ȳ)² }}",
+     "caption": "CS-13 slides 11, 12 · Page 164"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Find the mean ȳ.",
+      "Write every deviation yₜ − ȳ.",
+      "Denominator: add the squared deviations (all T of them).",
+      "Numerator for lag k: multiply each deviation by the one k steps earlier and add (T − k products).",
+      "Divide."
+     ]
+    },
+    {
+     "type": "note",
+     "label": "CS-13 slide 17 · Page 166",
+     "text": "A trending series has a large ACF that dies away slowly (the slide’s retail sales: r₁ = 0.874, r₂ = 0.779, …)."
+    }
+   ]
+  },
+  {
+   "title": "White noise (CS-13 slides 18, 19, 20, 21, 22 · Page 166–167)",
+   "lead": "A series with no autocorrelation: independent, identically distributed values with mean 0 and constant variance σ².",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "White-noise bounds for the ACF: ± {{ 2 // √T }}",
+     "caption": "CS-13 slides 20, 22 · Page 166–167"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Compute 2/√T for the series length T.",
+      "Count the ACF spikes outside ±2/√T.",
+      "If one or more spikes are large, or clearly more than 5% fall outside, the series is **not** white noise."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Example: T = 50 → 2/√50 = 0.283."
+    },
+    {
+     "type": "trap",
+     "label": "CS-13 slide 22 · Page 167",
+     "text": "The slide prints ±2.8 for T = 50. 2/√50 = 2/7.07 = 0.283."
+    }
+   ]
+  },
+  {
+   "title": "PACF and choosing the order (CS-13 slides 24, 25, 41, 42 · Page 167–172)",
+   "lead": "The partial autocorrelation at lag k is the correlation between Yₜ and Yₜ₋ₖ after removing the effect of the lags in between.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Lag-3 PACF = {{ Cov(Xₜ, Xₜ₋₃ | Xₜ₋₁, Xₜ₋₂) // √(Var(Xₜ | Xₜ₋₁, Xₜ₋₂) Var(Xₜ₋₃ | Xₜ₋₁, Xₜ₋₂)) }}",
+     "caption": "CS-13 slide 25 · Page 168"
+    },
+    {
+     "type": "note",
+     "label": "CS-13 slide 25 · Page 168",
+     "text": "The first PACF equals the first ACF."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Model",
+      "ACF",
+      "PACF"
+     ],
+     "rows": [
+      [
+       "AR(p)",
+       "Dies away gradually",
+       "**Cuts off after lag p**"
+      ],
+      [
+       "MA(q)",
+       "**Cuts off after lag q**",
+       "Dies away gradually"
+      ],
+      [
+       "ARMA(p, q)",
+       "Dies away",
+       "Dies away"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Slide 42: the ACF has 2 significant spikes → MA order 2; the PACF has 1 → AR order 1."
+    }
+   ]
+  },
+  {
+   "title": "AR, MA, ARMA and ARIMA (CS-13 slides 27, 37, 38, 40, 41, 44, 46 · Page 168–173)",
+   "lead": "The building blocks. εₜ is white noise.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "AR(p): Xₜ = c + φ₁Xₜ₋₁ + φ₂Xₜ₋₂ + … + φₚXₜ₋ₚ + εₜ",
+     "caption": "CS-13 slide 27 · Page 168"
+    },
+    {
+     "type": "formula",
+     "text": "MA(q): Xₜ = μ + εₜ + θ₁εₜ₋₁ + … + θ_qεₜ₋_q",
+     "caption": "CS-13 slides 37, 38 · Page 171"
+    },
+    {
+     "type": "formula",
+     "text": "ARMA(1, 1): Yₜ = φ₀ + φ₁Yₜ₋₁ + θ₁εₜ₋₁ + εₜ",
+     "caption": "CS-13 slide 40 · Page 171"
+    },
+    {
+     "type": "formula",
+     "text": "ARIMA(p, d, q): difference d times (wₜ = yₜ − yₜ₋₁ for d = 1), fit ARMA(p, q) to wₜ, then add back",
+     "caption": "CS-13 slides 44, 46 · Page 172–173"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Future errors are unknown, so set them to 0.",
+      "Past errors (residuals) are known from the fit: keep them.",
+      "An MA(q) term affects only the next q forecasts.",
+      "AR(1) forecasts decay towards the long-run mean c/(1 − φ₁)."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Selecting AR lags by regression (slides 29–30): regress Yₜ on its lags and keep those with p-value < 0.05. The slide keeps lags 1, 2, 3 and 5."
+    }
+   ]
+  },
+  {
+   "title": "Dickey–Fuller test for stationarity (CS-13 slides 33, 34, 35, 36 · Page 170)",
+   "lead": "Is there a unit root (φ₁ = 1)? A unit root means the series is non-stationary.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "AR(1): Yₜ = μ + φ₁Yₜ₋₁ + εₜ.  H₀: φ₁ = 1 (unit root) vs H₁: φ₁ < 1",
+     "caption": "CS-13 slide 33 · Page 170"
+    },
+    {
+     "type": "formula",
+     "text": "Rewrite: ΔYₜ = μ + δYₜ₋₁ + εₜ with δ = φ₁ − 1.  H₀: δ = 0 vs H₁: δ < 0",
+     "caption": "CS-13 slide 34 · Page 170"
+    },
+    {
+     "type": "formula",
+     "text": "Test statistic t_δ = {{ δ̂ // SE(δ̂) }}, compared with the Dickey–Fuller table",
+     "caption": "CS-13 slide 34 · Page 170"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "t_δ < critical value (p ≤ 0.05): reject H₀ → **stationary**.",
+      "t_δ > critical value (p > 0.05): fail to reject → **unit root, non-stationary**: difference the series (ARIMA)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Seasonal and multivariate models (CS-14 slides 74, 76, 78, 80, 82 · Page 192–194)",
+   "lead": "The CS-14 revision table.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Model",
+      "Series",
+      "Seasonal",
+      "Exogenous X",
+      "Order"
+     ],
+     "rows": [
+      [
+       "AR",
+       "Univariate",
+       "—",
+       "—",
+       "p"
+      ],
+      [
+       "ARMA",
+       "Univariate",
+       "—",
+       "—",
+       "p, q"
+      ],
+      [
+       "ARIMA",
+       "Univariate",
+       "—",
+       "—",
+       "p, d, q"
+      ],
+      [
+       "SARIMA",
+       "Univariate",
+       "Yes",
+       "—",
+       "(p, d, q)(P, D, Q)ₘ"
+      ],
+      [
+       "SARIMAX",
+       "Univariate",
+       "Yes",
+       "Yes",
+       "(p, d, q)(P, D, Q)ₘ"
+      ],
+      [
+       "VAR",
+       "Multivariate",
+       "—",
+       "—",
+       "p"
+      ],
+      [
+       "VARMAX",
+       "Multivariate",
+       "Optional",
+       "Yes",
+       "p, q"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "SARIMA uses the value one season back (yₜ₋₁₂ for monthly data). SARIMAX adds βXₜ. VAR regresses each series on the lags of **all** the series."
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "ACF by hand · Lags 1 and 2 (slides 12, 14–15)",
+   "tags": [
+    "Slides",
+    "ACF",
+    "CS-13"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "For the series 22, 24, 25, 25, 28, 29, 34, 37, 40, 44, 51, 48, 47, 50, 51 (T = 15), compute the autocorrelations r₁ and r₂. Then check whether the series could be white noise."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "T = 15 values in time order."
+    },
+    {
+     "label": "Formula (CS-13 slide 12 · Page 164)",
+     "text": "rₖ = {{ Σₜ₌ₖ₊₁ᵀ (yₜ − ȳ)(yₜ₋ₖ − ȳ) // Σₜ₌₁ᵀ (yₜ − ȳ)² }}"
+    },
+    {
+     "label": "Mean",
+     "text": "Σy = 555\nȳ = 555/15 = **37**"
+    },
+    {
+     "label": "Deviations yₜ − ȳ",
+     "text": "-15, -13, -12, -12, -9, -8, -3, 0, 3, 7, 14, 11, 10, 13, 14"
+    },
+    {
+     "label": "Denominator",
+     "text": "Σ(yₜ − ȳ)² = 225 + 169 + 144 + 144 + 81 + 64 + 9 + 0 + 9 + 49 + 196 + 121 + 100 + 169 + 196 = **1676**"
+    },
+    {
+     "label": "Lag-1 numerator (14 products)",
+     "text": "(-13)(-15) + (-12)(-13) + (-12)(-12) + (-9)(-12) + (-8)(-9) + (-3)(-8) + (0)(-3) + (3)(0) + (7)(3) + (14)(7) + (11)(14) + (10)(11) + (13)(10) + (14)(13)\n= 195 + 156 + 144 + 108 + 72 + 24 + 0 + 0 + 21 + 98 + 154 + 110 + 130 + 182\n= **1394**"
+    },
+    {
+     "label": "r₁",
+     "text": "r₁ = 1394/1676 = **0.8317**"
+    },
+    {
+     "label": "Lag-2 numerator (13 products)",
+     "text": "(-12)(-15) + (-12)(-13) + (-9)(-12) + (-8)(-12) + (-3)(-9) + (0)(-8) + (3)(-3) + (7)(0) + (14)(3) + (11)(7) + (10)(14) + (13)(11) + (14)(10)\n= 180 + 156 + 108 + 96 + 27 + 0 + -9 + 0 + 42 + 77 + 140 + 143 + 140\n= **1100**"
+    },
+    {
+     "label": "r₂",
+     "text": "r₂ = 1100/1676 = **0.6563**"
+    },
+    {
+     "label": "White-noise check (CS-13 slide 20 · Page 166)",
+     "text": "2/√15 = 2/3.873 = 0.516\nr₁ = 0.832 and r₂ = 0.656 are both above 0.516, so the series is **not** white noise (it has a clear upward trend)."
+    }
+   ],
+   "answer": "r₁ = 0.8317, r₂ = 0.6563; not white noise"
+  },
+  {
+   "title": "White-noise bounds (slides 16, 22)",
+   "tags": [
+    "Slides",
+    "White noise",
+    "CS-13"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "(a) For a series of length T = 50, find the 95% white-noise bounds for the ACF. (b) The 15-value series above has ACF 0.83174, 0.65632, 0.49105, 0.27864, 0.03103, −0.1653, −0.3037, −0.401, −0.4582, −0.4505 at lags 1–10. How many spikes are outside the bounds?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "(a) T = 50. (b) T = 15 and ten autocorrelations."
+    },
+    {
+     "label": "Rule (CS-13 slide 20 · Page 166)",
+     "text": "95% of spikes should lie within ±2/√T."
+    },
+    {
+     "label": "(a)",
+     "text": "2/√50 = 2/7.071 = **±0.283**\n(The slide prints ±2.8; the correct value is 0.283.)"
+    },
+    {
+     "label": "(b) Bound",
+     "text": "2/√15 = **±0.516**"
+    },
+    {
+     "label": "(b) Compare each lag",
+     "text": "|0.832| > 0.516 ✗\n|0.656| > 0.516 ✗\n|0.491|, |0.279|, |0.031|, |0.165|, |0.304|, |0.401|, |0.458|, |0.451| are all ≤ 0.516 ✓"
+    },
+    {
+     "label": "Conclude",
+     "text": "2 of 10 spikes (20%) lie outside, far more than 5%, so the series is **not white noise**."
+    }
+   ],
+   "answer": "(a) ±0.283  (b) 2 spikes outside; not white noise"
+  },
+  {
+   "title": "Choosing AR lags from regression output (slides 29–30)",
+   "tags": [
+    "Slides",
+    "AR",
+    "CS-13"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A 10-lag regression of Yₜ on its own lags gives the p-values below. Which lags should the AR model keep? A refit with lags 1, 2, 3 and 5 gives Yₜ = −288.389 − 0.11143 Xₜ₋₁ − 0.66093 Xₜ₋₂ + 0.388821 Xₜ₋₃ − 0.12262 Xₜ₋₅. Interpret it."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Lag",
+      "Coefficient",
+      "p-value"
+     ],
+     "rows": [
+      [
+       "1",
+       "−0.27739",
+       "0.000268"
+      ],
+      [
+       "2",
+       "−0.55811",
+       "1.09E−11"
+      ],
+      [
+       "3",
+       "0.356679",
+       "5.74E−05"
+      ],
+      [
+       "4",
+       "0.013823",
+       "0.8788"
+      ],
+      [
+       "5",
+       "−0.14453",
+       "0.1062"
+      ],
+      [
+       "6",
+       "−0.02001",
+       "0.7992"
+      ],
+      [
+       "7",
+       "0.048186",
+       "0.5199"
+      ],
+      [
+       "8",
+       "−0.01276",
+       "0.8597"
+      ],
+      [
+       "9",
+       "−0.04807",
+       "0.4044"
+      ],
+      [
+       "10",
+       "−0.04469",
+       "0.4347"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "One t-test per coefficient: H₀ βₖ = 0. Keep a lag when p < 0.05."
+    },
+    {
+     "label": "Significant lags",
+     "text": "Lag 1: 0.000268 < 0.05 ✓\nLag 2: 1.09 × 10⁻¹¹ < 0.05 ✓\nLag 3: 5.74 × 10⁻⁵ < 0.05 ✓\nLags 4, 6, 7, 8, 9, 10: p > 0.4 ✗\nLag 5: 0.106, borderline"
+    },
+    {
+     "label": "Refit",
+     "text": "The slide refits with lags 1, 2, 3 and 5. In the refit, lag 5 has p = 0.0471 < 0.05, so it stays; lag 1 (p = 0.0726) is just above 0.05, but the slide keeps it in the final equation."
+    },
+    {
+     "label": "Interpret",
+     "text": "Yₜ = −288.389 − 0.11143 Yₜ₋₁ − 0.66093 Yₜ₋₂ + 0.388821 Yₜ₋₃ − 0.12262 Yₜ₋₅\nThe strongest effect is lag 2 (coefficient −0.66, p ≈ 10⁻²¹). R² = 0.932 and the overall F = 521.76 (p ≈ 10⁻¹⁰⁸), so the model explains about 93% of the variation."
+    }
+   ],
+   "answer": "Keep lags 1, 2, 3, 5"
+  },
+  {
+   "title": "AR(1) forecast (CS-14 slides 68–69)",
+   "tags": [
+    "Slides",
+    "AR",
+    "Forecast",
+    "CS-14"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The fitted model is yₜ = 2 + 0.7 yₜ₋₁ + εₜ, and the last observed value is y₁₀₀ = 50. Forecast y₁₀₁, y₁₀₂ and y₁₀₃, and find the long-run mean."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "c = 2, φ₁ = 0.7, y₁₀₀ = 50. Future errors have E[ε] = 0."
+    },
+    {
+     "label": "Formula (CS-14 slide 68 · Page 191)",
+     "text": "ŷₜ = c + φ₁ ŷₜ₋₁"
+    },
+    {
+     "label": "t = 101",
+     "text": "ŷ₁₀₁ = 2 + 0.7 × 50 = 2 + 35 = **37**"
+    },
+    {
+     "label": "t = 102",
+     "text": "ŷ₁₀₂ = 2 + 0.7 × 37 = 2 + 25.9 = **27.9**"
+    },
+    {
+     "label": "t = 103",
+     "text": "ŷ₁₀₃ = 2 + 0.7 × 27.9 = 2 + 19.53 = **21.53**"
+    },
+    {
+     "label": "Long run",
+     "text": "ŷ → c/(1 − φ₁) = 2/0.3 = **6.67**. The forecasts decay towards it."
+    }
+   ],
+   "answer": "37, 27.9, 21.53 → 6.67"
+  },
+  {
+   "title": "ARMA(1, 1) forecast (CS-14 slides 70–71)",
+   "tags": [
+    "Slides",
+    "ARMA",
+    "Forecast",
+    "CS-14"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The fitted model is yₜ = 3 + 0.5 yₜ₋₁ + εₜ + 0.4 εₜ₋₁. The last value is y₁₀₀ = 10 and the last residual is ε₁₀₀ = 2. Forecast y₁₀₁ and y₁₀₂."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "c = 3, φ₁ = 0.5, θ₁ = 0.4, y₁₀₀ = 10, ε₁₀₀ = 2."
+    },
+    {
+     "label": "Formula (CS-13 slide 41 · Page 172)",
+     "text": "ŷₜ = c + φ₁ yₜ₋₁ + θ₁ εₜ₋₁  (εₜ itself is set to 0)"
+    },
+    {
+     "label": "t = 101",
+     "text": "ŷ₁₀₁ = 3 + 0.5 × 10 + 0.4 × 2 = 3 + 5 + 0.8 = **8.8**"
+    },
+    {
+     "label": "t = 102",
+     "text": "ε₁₀₁ is unknown → 0, so the MA term vanishes.\nŷ₁₀₂ = 3 + 0.5 × 8.8 = 3 + 4.4 = **7.4**"
+    }
+   ],
+   "answer": "8.8, 7.4"
+  },
+  {
+   "title": "ARIMA(1, 1, 1) forecast (CS-14 slides 72–73)",
+   "tags": [
+    "Slides",
+    "ARIMA",
+    "Forecast",
+    "CS-14"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The series is not stationary, so it is differenced once: wₜ = yₜ − yₜ₋₁. The model on wₜ is wₜ = 0.4 wₜ₋₁ + εₜ + 0.3 εₜ₋₁. Given y₉₉ = 115, y₁₀₀ = 120 and ε₁₀₀ = 1, forecast y₁₀₁ and y₁₀₂."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "d = 1, φ₁ = 0.4, θ₁ = 0.3, ε₁₀₀ = 1."
+    },
+    {
+     "label": "Last difference",
+     "text": "w₁₀₀ = y₁₀₀ − y₉₉ = 120 − 115 = 5"
+    },
+    {
+     "label": "Forecast the difference, t = 101",
+     "text": "ŵ₁₀₁ = 0.4 × 5 + 0.3 × 1 = 2 + 0.3 = 2.3"
+    },
+    {
+     "label": "Undo the difference",
+     "text": "ŷ₁₀₁ = y₁₀₀ + ŵ₁₀₁ = 120 + 2.3 = **122.3**"
+    },
+    {
+     "label": "t = 102",
+     "text": "ε₁₀₁ = 0, so ŵ₁₀₂ = 0.4 × 2.3 = 0.92\nŷ₁₀₂ = 122.3 + 0.92 = **123.22**"
+    }
+   ],
+   "answer": "122.3, 123.22"
+  },
+  {
+   "title": "SARIMA and SARIMAX forecasts (CS-14 slides 74–77)",
+   "tags": [
+    "Slides",
+    "SARIMA",
+    "Forecast",
+    "CS-14"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "(a) Monthly data, pure seasonal AR(1): yₜ = 5 + 0.8 yₜ₋₁₂ + εₜ. Last January was 200. Forecast this January and next January. (b) SARIMAX base model yₜ = 4 + 0.6 yₜ₋₁ + 8Xₜ + εₜ with y₁₀₀ = 50. Forecast y₁₀₁ with a promotion (X₁₀₁ = 1) and without (X₁₀₁ = 0)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "(a) m = 12, c = 5, Φ₁ = 0.8, y(Jan last year) = 200. (b) c = 4, φ₁ = 0.6, β = 8, y₁₀₀ = 50."
+    },
+    {
+     "label": "(a) This January",
+     "text": "ŷ = 5 + 0.8 × 200 = 5 + 160 = **165**"
+    },
+    {
+     "label": "(a) Next January",
+     "text": "One season further, using the forecast: ŷ = 5 + 0.8 × 165 = 5 + 132 = **137**"
+    },
+    {
+     "label": "(b) AR part",
+     "text": "0.6 × y₁₀₀ = 0.6 × 50 = 30"
+    },
+    {
+     "label": "(b) With a promotion",
+     "text": "ŷ₁₀₁ = 4 + 30 + 8 × 1 = **42**"
+    },
+    {
+     "label": "(b) Without",
+     "text": "ŷ₁₀₁ = 4 + 30 + 0 = **34**. The promotion adds exactly β = 8 units."
+    }
+   ],
+   "answer": "(a) 165, 137  (b) 42 vs 34"
+  },
+  {
+   "title": "VAR(1) and VARMAX forecasts (CS-14 slides 78–81)",
+   "tags": [
+    "Slides",
+    "VAR",
+    "Forecast",
+    "CS-14"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "GDP growth g and inflation π follow gₜ = 0.3 + 0.5 gₜ₋₁ + 0.1 πₜ₋₁ and πₜ = 0.2 + 0.2 gₜ₋₁ + 0.6 πₜ₋₁. Last quarter g₉₉ = 2.0%, π₉₉ = 3.0%. (a) Forecast g₁₀₀ and π₁₀₀. (b) VARMAX adds an interest-rate input with weight 0.05 (X₁₀₀ = 1.5%) and an MA(1) term 0.3 × ε_{g,99} with ε_{g,99} = 0.2 to the GDP equation. Forecast g₁₀₀."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Two equations; each uses the lags of **both** variables."
+    },
+    {
+     "label": "(a) GDP growth",
+     "text": "ĝ₁₀₀ = 0.3 + 0.5 × 2.0 + 0.1 × 3.0 = 0.3 + 1.0 + 0.3 = **1.6%**"
+    },
+    {
+     "label": "(a) Inflation",
+     "text": "π̂₁₀₀ = 0.2 + 0.2 × 2.0 + 0.6 × 3.0 = 0.2 + 0.4 + 1.8 = **2.4%**"
+    },
+    {
+     "label": "(b) Exogenous term",
+     "text": "B × X₁₀₀ = 0.05 × 1.5 = 0.075"
+    },
+    {
+     "label": "(b) MA term",
+     "text": "M₁₁ × ε_{g,99} = 0.3 × 0.2 = 0.06"
+    },
+    {
+     "label": "(b) Sum",
+     "text": "ĝ₁₀₀ = 1.6 + 0.075 + 0.06 = **1.735%**"
+    }
+   ],
+   "answer": "(a) 1.6%, 2.4%  (b) 1.735%"
+  },
+  {
+   "title": "Reading ACF and PACF plots (slide 42)",
+   "tags": [
+    "Slides",
+    "ARMA",
+    "CS-13"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "An ACF plot has 2 spikes outside the bounds (lags 1 and 2) and then cuts off. The PACF has 1 spike outside (lag 1) and then cuts off. Which ARMA order is suggested?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Significant ACF lags: 1, 2. Significant PACF lag: 1."
+    },
+    {
+     "label": "Rule (CS-13 slides 41, 42 · Page 172)",
+     "text": "The ACF cut-off gives the MA order q. The PACF cut-off gives the AR order p."
+    },
+    {
+     "label": "Read off",
+     "text": "ACF cuts off after lag 2 → q = 2\nPACF cuts off after lag 1 → p = 1"
+    },
+    {
+     "label": "Model",
+     "text": "**ARMA(1, 2)**: yₜ = φ₀ + φ₁yₜ₋₁ + εₜ + θ₁εₜ₋₁ + θ₂εₜ₋₂"
+    }
+   ],
+   "answer": "ARMA(1, 2)"
+  },
+  {
+   "title": "Practice · Dickey–Fuller decision (method of slides 33–36)",
+   "tags": [
+    "Practice",
+    "Dickey–Fuller",
+    "CS-13"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "For ΔYₜ = μ + δYₜ₋₁ + εₜ, a fit gives δ̂ = −0.42 with SE(δ̂) = 0.12. The 5% Dickey–Fuller critical value is −2.89. Is the series stationary?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "δ̂ = −0.42, SE = 0.12, critical value −2.89 (left-tailed)."
+    },
+    {
+     "label": "Hypotheses (CS-13 slide 34 · Page 170)",
+     "text": "H₀: δ = 0 (unit root, non-stationary)  vs  H₁: δ < 0 (stationary)"
+    },
+    {
+     "label": "Test statistic",
+     "text": "t_δ = δ̂/SE(δ̂) = −0.42/0.12 = **−3.5**"
+    },
+    {
+     "label": "Decide",
+     "text": "−3.5 < −2.89, so **reject H₀**: no unit root, the series is **stationary** and can be modelled with ARMA (d = 0)."
+    },
+    {
+     "label": "If it had failed",
+     "text": "Had t_δ been, say, −1.5 (> −2.89), we would fail to reject H₀, difference the series once and fit ARIMA(p, 1, q)."
+    }
+   ],
+   "answer": "t = −3.5 < −2.89 → stationary"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Formula",
+   "front": "ACF (CS-13 slide 9 · Page 164)",
+   "back": "ρₕ = γₕ/γ₀"
+  },
+  {
+   "tag": "Formula",
+   "front": "Sample rₖ (CS-13 slide 12 · Page 164)",
+   "back": "Σ(yₜ − ȳ)(yₜ₋ₖ − ȳ)/Σ(yₜ − ȳ)²"
+  },
+  {
+   "tag": "Rule",
+   "front": "White-noise bound (CS-13 slide 20 · Page 166)",
+   "back": "±2/√T; more than 5% outside → not white noise"
+  },
+  {
+   "tag": "Concept",
+   "front": "PACF (CS-13 slide 24 · Page 167)",
+   "back": "Correlation at lag k after removing the lags in between"
+  },
+  {
+   "tag": "Rule",
+   "front": "Order selection (CS-13 slide 42 · Page 172)",
+   "back": "AR p from the PACF cut-off; MA q from the ACF cut-off"
+  },
+  {
+   "tag": "Formula",
+   "front": "ARMA(1, 1) (CS-13 slide 40 · Page 171)",
+   "back": "Yₜ = φ₀ + φ₁Yₜ₋₁ + θ₁εₜ₋₁ + εₜ"
+  },
+  {
+   "tag": "Concept",
+   "front": "The I in ARIMA (CS-13 slide 44 · Page 172)",
+   "back": "Differencing to make the series stationary"
+  },
+  {
+   "tag": "Formula",
+   "front": "Dickey–Fuller (CS-13 slide 34 · Page 170)",
+   "back": "ΔYₜ = μ + δYₜ₋₁ + εₜ; H₀: δ = 0 (unit root)"
+  },
+  {
+   "tag": "Formula",
+   "front": "AR(1) long-run mean",
+   "back": "c/(1 − φ₁)"
+  },
+  {
+   "tag": "Rule",
+   "front": "Future errors in a forecast",
+   "back": "Set to 0; past residuals are kept"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "numeric",
+   "q": "T = 50. White-noise bound 2/√T?",
+   "answer": 0.283,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "2/7.071.",
+   "set": "White noise"
+  },
+  {
+   "type": "numeric",
+   "q": "yₜ = 2 + 0.7yₜ₋₁, y₁₀₀ = 50. ŷ₁₀₁?",
+   "answer": 37,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "2 + 35.",
+   "set": "AR"
+  },
+  {
+   "type": "numeric",
+   "q": "Same model. Long-run mean?",
+   "answer": 6.667,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "2/0.3.",
+   "set": "AR"
+  },
+  {
+   "type": "numeric",
+   "q": "yₜ = 3 + 0.5yₜ₋₁ + 0.4εₜ₋₁ + εₜ, y₁₀₀ = 10, ε₁₀₀ = 2. ŷ₁₀₁?",
+   "answer": 8.8,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "3 + 5 + 0.8.",
+   "set": "ARMA"
+  },
+  {
+   "type": "numeric",
+   "q": "ARIMA(1,1,1): w = 0.4w₋₁ + 0.3ε₋₁, y₉₉ = 115, y₁₀₀ = 120, ε₁₀₀ = 1. ŷ₁₀₁?",
+   "answer": 122.3,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "120 + 2.3.",
+   "set": "ARIMA"
+  },
+  {
+   "type": "mcq",
+   "q": "The PACF cuts off after lag 2 and the ACF dies away slowly. Model?",
+   "options": [
+    "MA(2)",
+    "AR(2)",
+    "ARMA(2, 2)",
+    "White noise"
+   ],
+   "answer": 1,
+   "explain": "PACF cut-off → AR order.",
+   "set": "Order"
+  },
+  {
+   "type": "mcq",
+   "q": "Dickey–Fuller: t_δ = −1.2, critical value −2.89. Conclusion?",
+   "options": [
+    "Stationary",
+    "Unit root: difference the series",
+    "White noise",
+    "Seasonal"
+   ],
+   "answer": 1,
+   "explain": "−1.2 > −2.89: fail to reject H₀.",
+   "set": "Dickey–Fuller"
+  },
+  {
+   "type": "numeric",
+   "q": "Series mean 37, Σ(y − ȳ)² = 1676, lag-1 cross-sum 1394. r₁?",
+   "answer": 0.8317,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "1394/1676.",
+   "set": "ACF"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Autocovariance",
+   "formula": "γₕ = Cov(Yₜ, Yₜ₊ₕ)",
+   "note": "CS-13 slide 7 · Page 163"
+  },
+  {
+   "name": "Sample ACF",
+   "formula": "rₖ = {{ Σ(yₜ − ȳ)(yₜ₋ₖ − ȳ) // Σ(yₜ − ȳ)² }}",
+   "note": "CS-13 slide 12 · Page 164"
+  },
+  {
+   "name": "White-noise bound",
+   "formula": "±2/√T",
+   "note": "CS-13 slide 20 · Page 166"
+  },
+  {
+   "name": "AR(p)",
+   "formula": "Xₜ = c + Σ φᵢXₜ₋ᵢ + εₜ",
+   "note": "CS-13 slide 27 · Page 168"
+  },
+  {
+   "name": "MA(q)",
+   "formula": "Xₜ = μ + εₜ + Σ θᵢεₜ₋ᵢ",
+   "note": "CS-13 slide 38 · Page 171"
+  },
+  {
+   "name": "ARMA(1, 1)",
+   "formula": "Yₜ = φ₀ + φ₁Yₜ₋₁ + θ₁εₜ₋₁ + εₜ",
+   "note": "CS-13 slide 40 · Page 171"
+  },
+  {
+   "name": "Dickey–Fuller",
+   "formula": "t_δ = δ̂/SE(δ̂),  H₀: δ = 0",
+   "note": "CS-13 slide 34 · Page 170"
+  }
+ ]
+}

@@ -1,0 +1,1486 @@
+{
+ "id": "ch05",
+ "title": "Random Variables",
+ "subtitle": "Contact session 5 · slides CS-5, Pages 55–69 of the 4-in-1",
+ "lesson": [
+  {
+   "title": "Lecture 5 at a glance",
+   "lead": "Random variables: discrete and continuous, expectation and variance, and joint distributions. About 11 marks over the last 9 end-sems.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[Discrete random variables](#/sem1/aiml-zc418/ch05/lesson/1)",
+       "CS-5 slides 4, 5, 8, 9 · Page 55–57",
+       "Find k; check a valid pmf"
+      ],
+      [
+       "2",
+       "[Expectation and variance](#/sem1/aiml-zc418/ch05/lesson/2)",
+       "CS-5 slides 11, 13 · Page 57–58",
+       "E(X), Var(X), fair game"
+      ],
+      [
+       "3",
+       "[Cumulative distribution function](#/sem1/aiml-zc418/ch05/lesson/3)",
+       "CS-5 slides 16, 17 · Page 58–59",
+       "Build F(x) from a table"
+      ],
+      [
+       "4",
+       "[Continuous random variables](#/sem1/aiml-zc418/ch05/lesson/4)",
+       "CS-5 slides 24, 25, 26 · Page 60–61",
+       "Find k, P(a < X < b), mean, variance"
+      ],
+      [
+       "5",
+       "[Joint, marginal and conditional](#/sem1/aiml-zc418/ch05/lesson/5)",
+       "CS-5 slides 36, 39, 41, 42, 43 · Page 63–65",
+       "Marginals, P(X | Y), independence"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "The one idea",
+     "text": "Discrete: **add** probabilities. Continuous: **integrate** the density. Every rule below has one version of each."
+    }
+   ]
+  },
+  {
+   "title": "Discrete random variables (CS-5 slides 4, 5, 8, 9 · Page 55–57)",
+   "lead": "A random variable gives each outcome a number. Discrete means it takes countable values (0, 1, 2, …).",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Discrete",
+      "Continuous"
+     ],
+     "rows": [
+      [
+       "Number of heads, books, goals, passengers",
+       "Weight, rainfall, time, temperature, length"
+      ],
+      [
+       "P(X = x) from a pmf",
+       "P(a < X < b) from a pdf (area)"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "formula",
+     "text": "Valid pmf:  P(X = x) ≥ 0  and  Σ P(X = x) = 1",
+     "caption": "CS-5 slide 8 · Page 56"
+    },
+    {
+     "type": "formula",
+     "text": "Discrete uniform:  f(x) = {{ 1 // n }}",
+     "caption": "CS-5 slide 9 · Page 57"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "List every value x the variable takes.",
+      "Check each probability is ≥ 0.",
+      "Add them; the total must be 1. If the pmf has k in it, set the total to 1 and solve for k."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Expectation and variance (CS-5 slides 11, 13 · Page 57–58)",
+   "lead": "The mean is the long-run average; the variance is the average squared distance from it.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "E(X) = μ = Σ x f(x)",
+     "caption": "CS-5 slide 11 · Page 57"
+    },
+    {
+     "type": "formula",
+     "text": "Var(X) = E(X²) − [E(X)]²,   E(X²) = Σ x² f(x),   σ = √Var(X)",
+     "caption": "CS-5 slide 13 · Page 58"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Rule",
+      "Result"
+     ],
+     "rows": [
+      [
+       "E(aX + b)",
+       "a E(X) + b"
+      ],
+      [
+       "Var(b)",
+       "0"
+      ],
+      [
+       "Var(aX + b)",
+       "a² Var(X)"
+      ],
+      [
+       "Var(aX + bY), X and Y independent",
+       "a² Var(X) + b² Var(Y)"
+      ],
+      [
+       "E(XY)",
+       "E(X) E(Y) only if independent"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "A game is **fair** when the expected gain is 0."
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "Var(aX + b) = a² Var(X): the constant b drops out, and a is squared."
+    }
+   ]
+  },
+  {
+   "title": "Cumulative distribution function (CS-5 slides 16, 17 · Page 58–59)",
+   "lead": "F(x) = P(X ≤ x): the running total of the probabilities.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "F(xᵢ) = f₁ + f₂ + … + fᵢ,   F(largest value) = 1",
+     "caption": "CS-5 slide 16 · Page 58"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Sort the values in increasing order.",
+      "Keep a running sum of the probabilities.",
+      "Below the smallest value F = 0; from the largest value on F = 1."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Continuous random variables (CS-5 slides 24, 25, 26 · Page 60–61)",
+   "lead": "For a continuous variable, probability is the **area** under the density curve.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "f(x) ≥ 0,   ∫ f(x) dx = 1 over all x,   P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx",
+     "caption": "CS-5 slide 25 · Page 61"
+    },
+    {
+     "type": "formula",
+     "text": "μ = ∫ x f(x) dx,   σ² = ∫ x² f(x) dx − μ²",
+     "caption": "CS-5 slide 26 · Page 61"
+    },
+    {
+     "type": "note",
+     "label": "Note",
+     "text": "P(X = a) = 0 for a continuous variable, so < and ≤ give the same answer."
+    },
+    {
+     "type": "p",
+     "text": "Useful integrals: ∫ λe^{−λx} dx from a to b = e^{−λa} − e^{−λb};  ∫ xⁿ dx = xⁿ⁺¹/(n + 1). See the [integration reference](#/sem1/aiml-zc418/ref-quick/lesson)."
+    }
+   ]
+  },
+  {
+   "title": "Joint, marginal and conditional distributions (CS-5 slides 36, 39, 41, 42, 43 · Page 63–65)",
+   "lead": "Two variables together: a table (discrete) or a surface (continuous).",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Joint pmf f(x, y) = P(X = x, Y = y),   Σₓ Σᵧ f(x, y) = 1",
+     "caption": "CS-5 slide 36 · Page 63"
+    },
+    {
+     "type": "formula",
+     "text": "Marginals: p(x) = Σᵧ f(x, y) (row totals),   p(y) = Σₓ f(x, y) (column totals)",
+     "caption": "CS-5 slide 39 · Page 64"
+    },
+    {
+     "type": "formula",
+     "text": "Conditional: P(X = x | Y = y) = {{ f(x, y) // p(y) }}",
+     "caption": "CS-5 slide 42 · Page 65"
+    },
+    {
+     "type": "formula",
+     "text": "Continuous: f_X(x) = ∫ f(x, y) dy,   f(y | x) = {{ f(x, y) // f_X(x) }}",
+     "caption": "CS-5 slide 43 · Page 65"
+    },
+    {
+     "type": "formula",
+     "text": "Independent ⇔ f(x, y) = p(x) · p(y) for **every** pair",
+     "caption": "CS-5 slide 41 · Page 65"
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "One matching cell does not prove independence. One cell that fails is enough to prove dependence."
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "Valid pmf · Driving test attempts (slide 10)",
+   "tags": [
+    "Slides",
+    "Discrete",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A student takes 1, 2 or 3 attempts to pass a driving test, with probability function f(x) = (4 − x)/6 for x = 1, 2, 3. Is this a valid probability function?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "X = number of attempts, values 1, 2, 3. f(x) = (4 − x)/6."
+    },
+    {
+     "label": "Rule (CS-5 slide 8 · Page 56)",
+     "text": "Valid when every f(x) ≥ 0 and Σ f(x) = 1."
+    },
+    {
+     "label": "Each probability",
+     "text": "f(1) = (4 − 1)/6 = 3/6\nf(2) = (4 − 2)/6 = 2/6\nf(3) = (4 − 3)/6 = 1/6\nAll are ≥ 0 ✓"
+    },
+    {
+     "label": "Total",
+     "text": "3/6 + 2/6 + 1/6 = 6/6 = 1 ✓\nSo f(x) **is** a valid probability function."
+    }
+   ],
+   "answer": "Yes, valid (total = 1)"
+  },
+  {
+   "title": "Expectation · Is the dice game fair? (slide 12)",
+   "tags": [
+    "Slides",
+    "Expectation",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A throws two dice. If the sum is 7 he wins $3 from B. If the sum is 8 he loses $2, and if the sum is 3 he loses $4. Otherwise no money changes hands. Is the game fair?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "X = A’s gain. Fair means E(X) = 0."
+    },
+    {
+     "label": "Probabilities of the sums that matter",
+     "text": "Two dice give 36 equally likely outcomes.\nSum 7: (1,6) (2,5) (3,4) (4,3) (5,2) (6,1) → 6/36\nSum 8: (2,6) (3,5) (4,4) (5,3) (6,2) → 5/36\nSum 3: (1,2) (2,1) → 2/36"
+    },
+    {
+     "label": "Formula (CS-5 slide 11 · Page 57)",
+     "text": "E(X) = Σ x f(x)"
+    },
+    {
+     "label": "Each term",
+     "text": "Sum 7: 3 × 6/36 = 18/36\nSum 8: (−2) × 5/36 = −10/36\nSum 3: (−4) × 2/36 = −8/36\nEvery other sum: 0 × f(x) = 0"
+    },
+    {
+     "label": "Add",
+     "text": "E(X) = 18/36 − 10/36 − 8/36 = 0/36 = **0**\nThe expected gain is 0, so the game **is fair**."
+    }
+   ],
+   "answer": "E(X) = 0, so the game is fair"
+  },
+  {
+   "title": "Mean and variance · Cars at the drive-thru (slides 14–15)",
+   "tags": [
+    "Slides",
+    "Expectation",
+    "Variance",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "X = number of cars in line when a customer arrives. Find the mean, variance and standard deviation."
+    },
+    {
+     "type": "table",
+     "head": [
+      "x",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "rows": [
+      [
+       "P(X = x)",
+       "0.10",
+       "0.30",
+       "0.40",
+       "0.15",
+       "0.05"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Values 0 to 4 with the probabilities in the table. Total = 0.10 + 0.30 + 0.40 + 0.15 + 0.05 = 1 ✓"
+    },
+    {
+     "label": "Formulas (CS-5 slides 11, 13 · Page 57–58)",
+     "text": "E(X) = Σ x f(x),   Var(X) = Σ (x − μ)² f(x) = E(X²) − μ²"
+    },
+    {
+     "label": "Mean",
+     "text": "Σ x f(x) = 0 × 0.10 + 1 × 0.30 + 2 × 0.40 + 3 × 0.15 + 4 × 0.05\n= 0 + 0.30 + 0.80 + 0.45 + 0.20 = **1.75**"
+    },
+    {
+     "label": "Squared distances × probability",
+     "text": "(0 − 1.75)² × 0.10 = 3.0625 × 0.10 = 0.30625\n(1 − 1.75)² × 0.30 = 0.5625 × 0.30 = 0.16875\n(2 − 1.75)² × 0.40 = 0.0625 × 0.40 = 0.025\n(3 − 1.75)² × 0.15 = 1.5625 × 0.15 = 0.234375\n(4 − 1.75)² × 0.05 = 5.0625 × 0.05 = 0.253125"
+    },
+    {
+     "label": "Variance",
+     "text": "Var(X) = 0.30625 + 0.16875 + 0.025 + 0.234375 + 0.253125 = **0.9875**"
+    },
+    {
+     "label": "Standard deviation",
+     "text": "σ = √0.9875 = **0.9937**"
+    }
+   ],
+   "answer": "μ = 1.75, σ² = 0.9875, σ = 0.9937"
+  },
+  {
+   "title": "pmf from counting · Diabetic patients (slides 18–19)",
+   "tags": [
+    "Slides",
+    "Discrete",
+    "Expectation",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A hospital has 4 patients: A and C are diabetic, B and D are not. Two patients are chosen at random. X = number of diabetic patients chosen. Find the pmf, E(X) and Var(X)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Choose 2 of 4: the sample space is {AB, AC, AD, BC, BD, CD}, 6 equally likely pairs."
+    },
+    {
+     "label": "Count diabetics in each pair",
+     "text": "AB → 1, AC → 2, AD → 1, BC → 1, BD → 0, CD → 1"
+    },
+    {
+     "label": "pmf",
+     "text": "P(X = 0) = 1/6 (BD)\nP(X = 1) = 4/6 (AB, AD, BC, CD)\nP(X = 2) = 1/6 (AC)\nTotal = 6/6 = 1 ✓"
+    },
+    {
+     "label": "Mean (CS-5 slide 11 · Page 57)",
+     "text": "E(X) = 0 × 1/6 + 1 × 4/6 + 2 × 1/6 = 0 + 4/6 + 2/6 = **1**"
+    },
+    {
+     "label": "Variance (CS-5 slide 13 · Page 58)",
+     "text": "E(X²) = 0² × 1/6 + 1² × 4/6 + 2² × 1/6 = 4/6 + 4/6 = 8/6 = 4/3\nVar(X) = E(X²) − [E(X)]² = 4/3 − 1² = **1/3**"
+    }
+   ],
+   "answer": "pmf 1/6, 4/6, 1/6; E(X) = 1; Var(X) = 1/3"
+  },
+  {
+   "title": "Find k · Table with k (slides 20–23)",
+   "tags": [
+    "Slides",
+    "Discrete",
+    "CDF",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A random variable X has this probability function. Find (i) k, (ii) P(X < 3), (iii) P(0 < X < 4), (iv) the distribution function of X, (v) E(X), (vi) Var(X)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "x",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "rows": [
+      [
+       "P(X = x)",
+       "k",
+       "2k",
+       "3k",
+       "2k",
+       "k"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Probabilities k, 2k, 3k, 2k, k for x = 0, 1, 2, 3, 4."
+    },
+    {
+     "label": "(i) Total must be 1 (CS-5 slide 8 · Page 56)",
+     "text": "k + 2k + 3k + 2k + k = 9k = 1\n**k = 1/9**"
+    },
+    {
+     "label": "(ii) P(X < 3)",
+     "text": "X < 3 means x = 0, 1, 2\nP = k + 2k + 3k = 6k = 6/9 = **2/3**"
+    },
+    {
+     "label": "(iii) P(0 < X < 4)",
+     "text": "0 < X < 4 means x = 1, 2, 3\nP = 2k + 3k + 2k = 7k = **7/9**"
+    },
+    {
+     "label": "(iv) Distribution function (CS-5 slide 16 · Page 58)",
+     "text": "| x | F(x) = P(X ≤ x) |\n| x < 0 | 0 |\n| 0 ≤ x < 1 | k = 1/9 |\n| 1 ≤ x < 2 | 3k = 3/9 |\n| 2 ≤ x < 3 | 6k = 6/9 |\n| 3 ≤ x < 4 | 8k = 8/9 |\n| x ≥ 4 | 9k = 1 |"
+    },
+    {
+     "label": "(v) E(X) (CS-5 slide 11 · Page 57)",
+     "text": "E(X) = 0·k + 1·2k + 2·3k + 3·2k + 4·k\n= 0 + 2k + 6k + 6k + 4k = 18k = 18/9 = **2**"
+    },
+    {
+     "label": "(vi) Var(X) (CS-5 slide 13 · Page 58)",
+     "text": "E(X²) = 0²·k + 1²·2k + 2²·3k + 3²·2k + 4²·k\n= 0 + 2k + 12k + 18k + 16k = 48k = 48/9 = 16/3\nVar(X) = 16/3 − 2² = 16/3 − 12/3 = **4/3**"
+    }
+   ],
+   "answer": "k = 1/9; 2/3; 7/9; E(X) = 2; Var(X) = 4/3"
+  },
+  {
+   "title": "CDF · Sum of two dice (slide 17)",
+   "tags": [
+    "Slides",
+    "CDF",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Two dice are rolled and X is the sum. Find the probability distribution and the cumulative distribution."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Two dice give 36 equally likely outcomes. X runs from 2 to 12."
+    },
+    {
+     "label": "Count the ways for each sum",
+     "text": "Sum 2: 1 way, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1\nTotal ways = 36 ✓"
+    },
+    {
+     "label": "Running total (CS-5 slides 16, 17 · Page 58–59)",
+     "text": "| x | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |\n| P(x) | 1/36 | 2/36 | 3/36 | 4/36 | 5/36 | 6/36 | 5/36 | 4/36 | 3/36 | 2/36 | 1/36 |\n| F(x) | 1/36 | 3/36 | 6/36 | 10/36 | 15/36 | 21/36 | 26/36 | 30/36 | 33/36 | 35/36 | 1 |"
+    },
+    {
+     "label": "Read off",
+     "text": "For example P(X ≤ 7) = F(7) = 21/36 = 0.5833."
+    }
+   ],
+   "answer": "F(2) = 1/36 up to F(12) = 1"
+  },
+  {
+   "title": "Continuous · Probabilities from 2e^{−2x} (slide 27)",
+   "tags": [
+    "Slides",
+    "Continuous",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "X has density f(x) = 2e^{−2x} for x > 0 and 0 otherwise. Find the probability that X is (a) between 1 and 3, (b) greater than 0.5."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "f(x) = 2e^{−2x} for x > 0. This is an exponential density with λ = 2."
+    },
+    {
+     "label": "Rule (CS-5 slide 25 · Page 61)",
+     "text": "P(a < X < b) = ∫ₐᵇ f(x) dx,  and ∫ 2e^{−2x} dx = −e^{−2x}"
+    },
+    {
+     "label": "(a) Between 1 and 3",
+     "text": "∫₁³ 2e^{−2x} dx = [−e^{−2x}]₁³ = −e^{−6} + e^{−2}\n= 0.135335 − 0.002479 = **0.133**"
+    },
+    {
+     "label": "(b) Greater than 0.5",
+     "text": "∫₀.₅^∞ 2e^{−2x} dx = [−e^{−2x}]₀.₅^∞ = 0 + e^{−1} = **0.368**"
+    }
+   ],
+   "answer": "(a) 0.133  (b) 0.368"
+  },
+  {
+   "title": "Continuous · Triangular density (slides 28–30)",
+   "tags": [
+    "Slides",
+    "Continuous",
+    "Expectation",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "f(x) = x for 0 < x < 1, f(x) = 2 − x for 1 ≤ x < 2, and 0 elsewhere. Find the mean, variance and standard deviation, P(0.2 < X < 0.8) and P(0.6 < X < 1.2)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Two pieces: x on (0, 1) and 2 − x on (1, 2). Every integral splits at x = 1."
+    },
+    {
+     "label": "Formulas (CS-5 slide 26 · Page 61)",
+     "text": "μ = ∫ x f(x) dx,   σ² = ∫ x² f(x) dx − μ²"
+    },
+    {
+     "label": "Mean",
+     "text": "μ = ∫₀¹ x · x dx + ∫₁² x(2 − x) dx\n∫₀¹ x² dx = [x³/3]₀¹ = 1/3\n∫₁² (2x − x²) dx = [x² − x³/3]₁² = (4 − 8/3) − (1 − 1/3) = 4/3 − 2/3 = 2/3\nμ = 1/3 + 2/3 = **1**"
+    },
+    {
+     "label": "E(X²)",
+     "text": "∫₀¹ x³ dx = [x⁴/4]₀¹ = 1/4\n∫₁² x²(2 − x) dx = [2x³/3 − x⁴/4]₁² = (16/3 − 4) − (2/3 − 1/4) = 4/3 − 5/12 = 11/12\nE(X²) = 1/4 + 11/12 = 3/12 + 11/12 = 14/12 = 7/6"
+    },
+    {
+     "label": "Variance and SD",
+     "text": "σ² = 7/6 − 1² = **1/6**\nσ = √(1/6) = **0.4082**"
+    },
+    {
+     "label": "P(0.2 < X < 0.8)",
+     "text": "Both ends are in the first piece, so f(x) = x.\n∫₀.₂^⁰·⁸ x dx = [x²/2]₀.₂^⁰·⁸ = (0.64 − 0.04)/2 = 0.60/2 = **0.3**"
+    },
+    {
+     "label": "P(0.6 < X < 1.2)",
+     "text": "Split at 1.\n∫₀.₆¹ x dx = (1 − 0.36)/2 = 0.32\n∫₁^¹·² (2 − x) dx = [2x − x²/2]₁^¹·² = (2.4 − 0.72) − (2 − 0.5) = 1.68 − 1.5 = 0.18\nTotal = 0.32 + 0.18 = **0.5**"
+    }
+   ],
+   "answer": "μ = 1, σ² = 1/6, σ = 0.4082; 0.3; 0.5"
+  },
+  {
+   "title": "Find k · Density kxe^{−4x²} (slide 31)",
+   "tags": [
+    "Slides",
+    "Continuous",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Find k so that f(x) = 0 for x ≤ 0 and f(x) = kxe^{−4x²} for x > 0 can serve as a probability density."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "f(x) = kxe^{−4x²} for x > 0. The total area must be 1."
+    },
+    {
+     "label": "Rule (CS-5 slide 25 · Page 61)",
+     "text": "∫₀^∞ kxe^{−4x²} dx = 1"
+    },
+    {
+     "label": "Substitute",
+     "text": "Let u = 4x², so du = 8x dx and x dx = du/8.\nWhen x = 0, u = 0; when x → ∞, u → ∞."
+    },
+    {
+     "label": "Integrate",
+     "text": "∫₀^∞ kxe^{−4x²} dx = k ∫₀^∞ e^{−u} du/8 = (k/8) [−e^{−u}]₀^∞ = (k/8)(0 + 1) = k/8"
+    },
+    {
+     "label": "Solve",
+     "text": "k/8 = 1 → **k = 8**"
+    }
+   ],
+   "answer": "k = 8"
+  },
+  {
+   "title": "Find k · Density kx² on [0, 2] (slide 32)",
+   "tags": [
+    "Slides",
+    "Continuous",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "f(x) = kx² for 0 ≤ x ≤ 2 and 0 otherwise. (a) Find k so that f is a valid density. (b) Find P(1 ≤ X ≤ 2)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "f(x) = kx² on [0, 2]."
+    },
+    {
+     "label": "(a) Total area = 1",
+     "text": "∫₀² kx² dx = k [x³/3]₀² = k × 8/3 = 1\n**k = 3/8**"
+    },
+    {
+     "label": "(b) Area from 1 to 2",
+     "text": "P(1 ≤ X ≤ 2) = ∫₁² (3/8)x² dx = (3/8)[x³/3]₁² = (3/8) × (8 − 1)/3 = (1/8) × 7 = **7/8**"
+    }
+   ],
+   "answer": "k = 3/8; P = 7/8"
+  },
+  {
+   "title": "Practice 2 · Laptop service life (slide 33)",
+   "tags": [
+    "Practice set",
+    "Continuous",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The years of satisfactory service of a laptop model has density f(x) = (1/4.5)e^{−x/4.5} for x > 0 and 0 otherwise. Find the probability that a laptop gives satisfactory service for (a) at most 2.5 years, (b) anywhere from 4 to 6 years, (c) at least 6.75 years."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Exponential density with λ = 1/4.5."
+    },
+    {
+     "label": "Area rule",
+     "text": "∫ₐᵇ (1/4.5)e^{−x/4.5} dx = e^{−a/4.5} − e^{−b/4.5}"
+    },
+    {
+     "label": "(a) At most 2.5",
+     "text": "P(X ≤ 2.5) = e^{0} − e^{−2.5/4.5} = 1 − e^{−0.5556} = 1 − 0.5738 = **0.4262**"
+    },
+    {
+     "label": "(b) From 4 to 6",
+     "text": "P = e^{−4/4.5} − e^{−6/4.5} = e^{−0.8889} − e^{−1.3333} = 0.4111 − 0.2636 = **0.1475**"
+    },
+    {
+     "label": "(c) At least 6.75",
+     "text": "P(X ≥ 6.75) = e^{−6.75/4.5} − 0 = e^{−1.5} = **0.2231**"
+    }
+   ],
+   "answer": "(a) 0.4262  (b) 0.1475  (c) 0.2231"
+  },
+  {
+   "title": "Practice 3 · Exponential with λ = 2 (slide 33)",
+   "tags": [
+    "Practice set",
+    "Continuous",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "X has density f(x) = λe^{−λx} for x ≥ 0, with λ = 2. Find (a) P(X ≤ 1), (b) P(1 < X < 3)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "f(x) = 2e^{−2x} for x ≥ 0."
+    },
+    {
+     "label": "(a) P(X ≤ 1)",
+     "text": "∫₀¹ 2e^{−2x} dx = [−e^{−2x}]₀¹ = 1 − e^{−2} = 1 − 0.1353 = **0.8647**"
+    },
+    {
+     "label": "(b) P(1 < X < 3)",
+     "text": "∫₁³ 2e^{−2x} dx = e^{−2} − e^{−6} = 0.1353 − 0.0025 = **0.1329**\nThe slide prints 1 − e^{−3} and e^{−3} − e^{−6}. With λ = 2 the exponents are 2 and 6, as worked here."
+    }
+   ],
+   "answer": "(a) 1 − e^{−2} = 0.8647  (b) e^{−2} − e^{−6} = 0.1329"
+  },
+  {
+   "title": "Practice 4 and 5 · Triangular mean; pmf kx (slide 34)",
+   "tags": [
+    "Practice set",
+    "Discrete",
+    "Continuous",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Problem 4: for f(x) = x on [0, 1], 2 − x on [1, 2), 0 otherwise, find the mean and variance. Problem 5: P(X = x) = kx for x = 1, 2, 3, 4, 5. Find (i) k, (ii) P(X is a prime number), (iii) P(1/2 < X < 5/2)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "Problem 4",
+     "text": "This is the triangular density worked above: mean = **1**, variance = **1/6**."
+    },
+    {
+     "label": "Problem 5 (i) k",
+     "text": "k(1 + 2 + 3 + 4 + 5) = 15k = 1 → **k = 1/15**"
+    },
+    {
+     "label": "(ii) Prime values",
+     "text": "The primes among 1–5 are 2, 3 and 5 (1 is not prime).\nP = 2k + 3k + 5k = 10k = 10/15 = **2/3**\nThe slide prints 11/15; 2 + 3 + 5 = 10 gives 10/15."
+    },
+    {
+     "label": "(iii) 1/2 < X < 5/2",
+     "text": "Whole numbers between 0.5 and 2.5 are 1 and 2.\nP = k + 2k = 3k = 3/15 = **1/5**"
+    }
+   ],
+   "answer": "Mean 1, variance 1/6; k = 1/15, 2/3, 1/5"
+  },
+  {
+   "title": "Joint table · Education and age (slides 37–39)",
+   "tags": [
+    "Slides",
+    "Joint",
+    "Marginal",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Joint probabilities of education X and age Y. Find P(X = 3, Y = 30), the marginal distributions, and P(X = 3 | Y = 30)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "X → / Y →",
+      "30",
+      "45",
+      "70"
+     ],
+     "rows": [
+      [
+       "None 0",
+       ".01",
+       ".02",
+       ".05"
+      ],
+      [
+       "Primary 1",
+       ".03",
+       ".06",
+       ".10"
+      ],
+      [
+       "Secondary 2",
+       ".18",
+       ".21",
+       ".15"
+      ],
+      [
+       "College 3",
+       ".07",
+       ".08",
+       ".04"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "A joint table: each cell is P(X = x and Y = y)."
+    },
+    {
+     "label": "Joint probability",
+     "text": "P(X = 3, Y = 30) = **0.07** (read the College row, 30 column)"
+    },
+    {
+     "label": "Row totals: p(x) (CS-5 slide 39 · Page 64)",
+     "text": "p(0) = .01 + .02 + .05 = .08\np(1) = .03 + .06 + .10 = .19\np(2) = .18 + .21 + .15 = .54\np(3) = .07 + .08 + .04 = .19"
+    },
+    {
+     "label": "Column totals: p(y)",
+     "text": "p(30) = .01 + .03 + .18 + .07 = .29\np(45) = .02 + .06 + .21 + .08 = .37\np(70) = .05 + .10 + .15 + .04 = .34\nCheck: .29 + .37 + .34 = 1 ✓"
+    },
+    {
+     "label": "Conditional (CS-5 slide 42 · Page 65)",
+     "text": "P(X = 3 | Y = 30) = {{ 0.07 // 0.29 }} = **0.2414**"
+    }
+   ],
+   "answer": "p(x) = .08, .19, .54, .19; p(y) = .29, .37, .34"
+  },
+  {
+   "title": "Conditional · Flu given fever (slides 44–45)",
+   "tags": [
+    "Slides",
+    "Conditional",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Joint distribution of disease D and symptom S. Compute P(D | S = Fever)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "D",
+      "S",
+      "P(D = d, S = s)"
+     ],
+     "rows": [
+      [
+       "Flu",
+       "Fever",
+       "0.30"
+      ],
+      [
+       "Flu",
+       "No Fever",
+       "0.10"
+      ],
+      [
+       "No Flu",
+       "Fever",
+       "0.10"
+      ],
+      [
+       "No Flu",
+       "No Fever",
+       "0.50"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Four joint probabilities; their total is 0.30 + 0.10 + 0.10 + 0.50 = 1 ✓"
+    },
+    {
+     "label": "Marginal of the condition",
+     "text": "P(S = Fever) = P(Flu, Fever) + P(No Flu, Fever) = 0.30 + 0.10 = 0.40"
+    },
+    {
+     "label": "Conditional (CS-5 slide 42 · Page 65)",
+     "text": "P(D = d | S = Fever) = {{ P(D = d, S = Fever) // P(S = Fever) }}"
+    },
+    {
+     "label": "Each value",
+     "text": "P(Flu | Fever) = {{ 0.30 // 0.40 }} = **0.75**\nP(No Flu | Fever) = {{ 0.10 // 0.40 }} = **0.25**\nCheck: 0.75 + 0.25 = 1 ✓"
+    }
+   ],
+   "answer": "P(Flu | Fever) = 0.75, P(No Flu | Fever) = 0.25"
+  },
+  {
+   "title": "Joint probabilities · Table in eighths (slides 46–47)",
+   "tags": [
+    "Slides",
+    "Joint",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Find (i) P(X = 1, Y = 2), (ii) P(X ≥ 1, Y ≥ 2), (iii) P(X ≤ 1, Y ≤ 2), (iv) P(X + Y ≥ 2), (v) P(X ≥ 1, Y ≤ 2)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "X ↓ / Y →",
+      "0",
+      "1",
+      "2",
+      "3"
+     ],
+     "rows": [
+      [
+       "0",
+       "0",
+       "1/8",
+       "1/4",
+       "1/8"
+      ],
+      [
+       "1",
+       "1/8",
+       "1/4",
+       "1/8",
+       "0"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "X ∈ {0, 1}, Y ∈ {0, 1, 2, 3}. Total = 4/8 + 4/8 = 1 ✓"
+    },
+    {
+     "label": "(i)",
+     "text": "P(X = 1, Y = 2) = **1/8**"
+    },
+    {
+     "label": "(ii) X ≥ 1 and Y ≥ 2",
+     "text": "X = 1 with Y = 2 or 3: P(1, 2) + P(1, 3) = 1/8 + 0 = **1/8**"
+    },
+    {
+     "label": "(iii) X ≤ 1 and Y ≤ 2",
+     "text": "All of rows 0 and 1, columns 0 to 2:\nP(0,0) + P(0,1) + P(0,2) + P(1,0) + P(1,1) + P(1,2)\n= 0 + 1/8 + 1/4 + 1/8 + 1/4 + 1/8 = **7/8**"
+    },
+    {
+     "label": "(iv) X + Y ≥ 2",
+     "text": "Pairs: (0,2), (0,3), (1,1), (1,2), (1,3)\nP = 1/4 + 1/8 + 1/4 + 1/8 + 0 = **3/4**"
+    },
+    {
+     "label": "(v) X ≥ 1 and Y ≤ 2",
+     "text": "X = 1 with Y = 0, 1, 2: 1/8 + 1/4 + 1/8 = **1/2**"
+    }
+   ],
+   "answer": "1/8, 1/8, 7/8, 3/4, 1/2"
+  },
+  {
+   "title": "Independence test · Two machines (slides 48–49)",
+   "tags": [
+    "Slides",
+    "Joint",
+    "Independence",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "X = defectives from machine A (0 or 1), Y = defectives from machine B (0, 1 or 2). (1) Find the marginals, (2) P(X = 1, Y = 2), (3) P(Y = 1 | X = 0), (4) E(X) and E(Y), (5) are X and Y independent?"
+    },
+    {
+     "type": "table",
+     "head": [
+      "X ↓ / Y →",
+      "0",
+      "1",
+      "2"
+     ],
+     "rows": [
+      [
+       "0",
+       "0.10",
+       "0.20",
+       "0.10"
+      ],
+      [
+       "1",
+       "0.10",
+       "0.30",
+       "0.20"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Total = 0.40 + 0.60 = 1 ✓"
+    },
+    {
+     "label": "(1) Marginals",
+     "text": "P(X = 0) = 0.10 + 0.20 + 0.10 = 0.40\nP(X = 1) = 0.10 + 0.30 + 0.20 = 0.60\nP(Y = 0) = 0.10 + 0.10 = 0.20\nP(Y = 1) = 0.20 + 0.30 = 0.50\nP(Y = 2) = 0.10 + 0.20 = 0.30"
+    },
+    {
+     "label": "(2)",
+     "text": "P(X = 1, Y = 2) = **0.20**"
+    },
+    {
+     "label": "(3) Conditional (CS-5 slide 42 · Page 65)",
+     "text": "P(Y = 1 | X = 0) = {{ P(X = 0, Y = 1) // P(X = 0) }} = {{ 0.20 // 0.40 }} = **0.5**"
+    },
+    {
+     "label": "(4) Expectations",
+     "text": "E(X) = 0 × 0.40 + 1 × 0.60 = **0.6**\nE(Y) = 0 × 0.20 + 1 × 0.50 + 2 × 0.30 = 0.50 + 0.60 = **1.10**"
+    },
+    {
+     "label": "(5) Independence (CS-5 slide 41 · Page 65)",
+     "text": "Cell (0, 1): P(X = 0)P(Y = 1) = 0.40 × 0.50 = 0.20 = P(0, 1) ✓\nCell (1, 0): P(X = 1)P(Y = 0) = 0.60 × 0.20 = 0.12, but P(1, 0) = 0.10 ✗\nOne cell fails, so X and Y are **not independent**."
+    }
+   ],
+   "answer": "0.20; 0.5; E(X) = 0.6, E(Y) = 1.10; not independent"
+  },
+  {
+   "title": "Joint from independent marginals (slide 50)",
+   "tags": [
+    "Slides",
+    "Joint",
+    "Independence",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "X and Y are independent, with these distributions. Find their joint distribution."
+    },
+    {
+     "type": "table",
+     "head": [
+      "x",
+      "1",
+      "2"
+     ],
+     "rows": [
+      [
+       "f(x)",
+       "0.7",
+       "0.3"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "table",
+     "head": [
+      "y",
+      "−2",
+      "5",
+      "8"
+     ],
+     "rows": [
+      [
+       "g(y)",
+       "0.3",
+       "0.5",
+       "0.2"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Independent, so every cell is a product."
+    },
+    {
+     "label": "Rule (CS-5 slide 41 · Page 65)",
+     "text": "f(x, y) = f(x) · g(y)"
+    },
+    {
+     "label": "Row x = 1",
+     "text": "0.7 × 0.3 = 0.21,  0.7 × 0.5 = 0.35,  0.7 × 0.2 = 0.14  (row total 0.7)"
+    },
+    {
+     "label": "Row x = 2",
+     "text": "0.3 × 0.3 = 0.09,  0.3 × 0.5 = 0.15,  0.3 × 0.2 = 0.06  (row total 0.3)"
+    },
+    {
+     "label": "Table",
+     "text": "| x ↓ / y → | −2 | 5 | 8 | f(x) |\n| 1 | 0.21 | 0.35 | 0.14 | 0.7 |\n| 2 | 0.09 | 0.15 | 0.06 | 0.3 |\n| g(y) | 0.3 | 0.5 | 0.2 | 1 |"
+    }
+   ],
+   "answer": "Cells 0.21, 0.35, 0.14 / 0.09, 0.15, 0.06"
+  },
+  {
+   "title": "Continuous joint density · 4xy on the unit square (slides 51–53)",
+   "tags": [
+    "Slides",
+    "Joint",
+    "Continuous",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The joint density of the proportions X and Y is printed as f(x, y) = 8xy for 0 ≤ x ≤ 1, 0 ≤ y ≤ 1. Verify it, find the marginals, P(X < 0.5, Y > 0.5), check independence, and find E(X), E(Y), E(XY)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Unit square 0 ≤ x ≤ 1, 0 ≤ y ≤ 1."
+    },
+    {
+     "label": "Check the printed 8xy",
+     "text": "∫₀¹∫₀¹ 8xy dy dx = 8 × (1/2) × (1/2) = 2, not 1. So 8xy is **not** valid on the square.\nThe slide’s solution uses **4xy**: ∫₀¹∫₀¹ 4xy dy dx = 4 × 1/2 × 1/2 = 1 ✓. Work with f(x, y) = 4xy."
+    },
+    {
+     "label": "Marginals (CS-5 slide 43 · Page 65)",
+     "text": "f_X(x) = ∫₀¹ 4xy dy = 4x [y²/2]₀¹ = **2x**,  0 ≤ x ≤ 1\nf_Y(y) = ∫₀¹ 4xy dx = 4y [x²/2]₀¹ = **2y**,  0 ≤ y ≤ 1"
+    },
+    {
+     "label": "P(X < 0.5, Y > 0.5)",
+     "text": "∫₀^⁰·⁵ ∫₀.₅¹ 4xy dy dx = 4 × [x²/2]₀^⁰·⁵ × [y²/2]₀.₅¹\n= 4 × 0.125 × 0.375 = **0.1875**"
+    },
+    {
+     "label": "Independence (CS-5 slide 41 · Page 65)",
+     "text": "f_X(x) · f_Y(y) = 2x · 2y = 4xy = f(x, y) for every point, so X and Y **are independent**."
+    },
+    {
+     "label": "Expectations",
+     "text": "E(X) = ∫₀¹ x · 2x dx = 2[x³/3]₀¹ = **2/3**\nE(Y) = ∫₀¹ y · 2y dy = **2/3** (same shape)\nIndependent, so E(XY) = E(X)E(Y) = 2/3 × 2/3 = **4/9 = 0.4444**"
+    }
+   ],
+   "answer": "f_X = 2x, f_Y = 2y; 0.1875; independent; 2/3, 2/3, 4/9"
+  },
+  {
+   "title": "Joint with c · f(x, y) = c(x² + y²) (slides 54–55)",
+   "tags": [
+    "Slides",
+    "Joint",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The joint pmf is f(x, y) = c(x² + y²) for x = −1, 0, 1, 3 and y = −1, 2, 3. Find (i) c, (ii) P(X = 0, Y ≤ 2), (iii) P(X ≤ 1, Y > 2), (iv) P(X ≥ 2 − Y)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Four x values × three y values = 12 cells, each c(x² + y²)."
+    },
+    {
+     "label": "Build the table",
+     "text": "| x ↓ / y → | −1 | 2 | 3 | row total |\n| −1 | 2c | 5c | 10c | 17c |\n| 0 | c | 4c | 9c | 14c |\n| 1 | 2c | 5c | 10c | 17c |\n| 3 | 10c | 13c | 18c | 41c |\n| column total | 15c | 27c | 47c | 89c |"
+    },
+    {
+     "label": "(i) c",
+     "text": "Total = 89c = 1 → **c = 1/89**"
+    },
+    {
+     "label": "(ii) X = 0, Y ≤ 2",
+     "text": "Y = −1 or 2: P(0, −1) + P(0, 2) = c + 4c = 5c = **5/89**"
+    },
+    {
+     "label": "(iii) X ≤ 1, Y > 2",
+     "text": "Y = 3 with x = −1, 0, 1: 10c + 9c + 10c = 29c = **29/89**"
+    },
+    {
+     "label": "(iv) X ≥ 2 − Y, i.e. X + Y ≥ 2",
+     "text": "Pairs with x + y ≥ 2:\n(−1, 3): 10c\n(0, 2): 4c, (0, 3): 9c\n(1, 2): 5c, (1, 3): 10c\n(3, −1): 10c, (3, 2): 13c, (3, 3): 18c\nSum = 10 + 4 + 9 + 5 + 10 + 10 + 13 + 18 = 79c = **79/89**"
+    }
+   ],
+   "answer": "c = 1/89; 5/89; 29/89; 79/89"
+  },
+  {
+   "title": "Practice set 2 · K(2x + 3y) (slide 56)",
+   "tags": [
+    "Practice set",
+    "Joint",
+    "Marginal",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The joint pmf is P(x, y) = K(2x + 3y) for x = 0, 1, 2 and y = 1, 2, 3. Find (i) K, (ii) the marginal pmfs of X and Y, (iii) P(X = 2, Y ≤ 2), (iv) P(X = 2)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "3 × 3 = 9 cells, each K(2x + 3y)."
+    },
+    {
+     "label": "Build the table",
+     "text": "| x ↓ / y → | 1 | 2 | 3 | row total |\n| 0 | 3K | 6K | 9K | 18K |\n| 1 | 5K | 8K | 11K | 24K |\n| 2 | 7K | 10K | 13K | 30K |\n| column total | 15K | 24K | 33K | 72K |"
+    },
+    {
+     "label": "(i) K",
+     "text": "72K = 1 → **K = 1/72**"
+    },
+    {
+     "label": "(ii) Marginals",
+     "text": "P(X = 0) = 18/72, P(X = 1) = 24/72, P(X = 2) = 30/72\nP(Y = 1) = 15/72, P(Y = 2) = 24/72, P(Y = 3) = 33/72"
+    },
+    {
+     "label": "(iii) X = 2, Y ≤ 2",
+     "text": "P(2, 1) + P(2, 2) = 7K + 10K = 17K = **17/72**"
+    },
+    {
+     "label": "(iv) X = 2",
+     "text": "Row total = **30/72**"
+    }
+   ],
+   "answer": "K = 1/72; 17/72; 30/72"
+  },
+  {
+   "title": "Practice set 2 · Show independence (slide 56)",
+   "tags": [
+    "Practice set",
+    "Independence",
+    "CS-5"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Show that X and Y are independent."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Y ↓ / X →",
+      "2",
+      "4"
+     ],
+     "rows": [
+      [
+       "1",
+       "0.10",
+       "0.15"
+      ],
+      [
+       "3",
+       "0.20",
+       "0.30"
+      ],
+      [
+       "5",
+       "0.10",
+       "0.15"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "X ∈ {2, 4}, Y ∈ {1, 3, 5}. Total = 1 ✓"
+    },
+    {
+     "label": "Marginals",
+     "text": "P(X = 2) = 0.10 + 0.20 + 0.10 = 0.40,  P(X = 4) = 0.15 + 0.30 + 0.15 = 0.60\nP(Y = 1) = 0.25,  P(Y = 3) = 0.50,  P(Y = 5) = 0.25"
+    },
+    {
+     "label": "Check every cell (CS-5 slide 41 · Page 65)",
+     "text": "0.40 × 0.25 = 0.10 ✓,  0.60 × 0.25 = 0.15 ✓\n0.40 × 0.50 = 0.20 ✓,  0.60 × 0.50 = 0.30 ✓\n0.40 × 0.25 = 0.10 ✓,  0.60 × 0.25 = 0.15 ✓"
+    },
+    {
+     "label": "Conclude",
+     "text": "All six cells equal the product of their marginals, so X and Y **are independent**."
+    }
+   ],
+   "answer": "Independent"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Formula",
+   "front": "Valid pmf (CS-5 slide 8 · Page 56)",
+   "back": "P(X = x) ≥ 0 and Σ P(X = x) = 1"
+  },
+  {
+   "tag": "Formula",
+   "front": "Expectation (CS-5 slide 11 · Page 57)",
+   "back": "E(X) = Σ x f(x); continuous: ∫ x f(x) dx"
+  },
+  {
+   "tag": "Formula",
+   "front": "Variance (CS-5 slide 13 · Page 58)",
+   "back": "Var(X) = E(X²) − [E(X)]²"
+  },
+  {
+   "tag": "Rule",
+   "front": "Var(aX + b)",
+   "back": "a² Var(X)"
+  },
+  {
+   "tag": "Rule",
+   "front": "E(aX + b)",
+   "back": "a E(X) + b"
+  },
+  {
+   "tag": "Concept",
+   "front": "Fair game",
+   "back": "Expected gain E(X) = 0"
+  },
+  {
+   "tag": "Formula",
+   "front": "CDF (CS-5 slide 16 · Page 58)",
+   "back": "F(x) = P(X ≤ x), a running total ending at 1"
+  },
+  {
+   "tag": "Formula",
+   "front": "Valid pdf (CS-5 slide 25 · Page 61)",
+   "back": "f(x) ≥ 0 and ∫ f(x) dx = 1; P(a < X < b) = area"
+  },
+  {
+   "tag": "Formula",
+   "front": "Marginal (CS-5 slide 39 · Page 64)",
+   "back": "p(x) = Σᵧ f(x, y): the row total"
+  },
+  {
+   "tag": "Formula",
+   "front": "Conditional (CS-5 slide 42 · Page 65)",
+   "back": "P(X = x | Y = y) = f(x, y)/p(y)"
+  },
+  {
+   "tag": "Rule",
+   "front": "Independence (CS-5 slide 41 · Page 65)",
+   "back": "f(x, y) = p(x)p(y) for every cell"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "numeric",
+   "q": "Probabilities k, 2k, 3k, 2k, k. Find k.",
+   "answer": 0.1111111111111111,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "9k = 1.",
+   "set": "Discrete"
+  },
+  {
+   "type": "numeric",
+   "q": "Cars: x = 0..4, p = .10 .30 .40 .15 .05. Find E(X).",
+   "answer": 1.75,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "Σ x p.",
+   "set": "Expectation"
+  },
+  {
+   "type": "numeric",
+   "q": "Same table. Var(X)?",
+   "answer": 0.9875,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "Σ (x − 1.75)² p.",
+   "set": "Variance"
+  },
+  {
+   "type": "numeric",
+   "q": "Var(X) = 4. Var(3X + 5)?",
+   "answer": 36,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "3² × 4; the +5 drops out.",
+   "set": "Variance"
+  },
+  {
+   "type": "numeric",
+   "q": "f(x) = kx² on [0, 2]. Find k.",
+   "answer": 0.375,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "k × 8/3 = 1.",
+   "set": "Continuous"
+  },
+  {
+   "type": "numeric",
+   "q": "f(x) = 2e^{−2x}. P(X > 0.5)?",
+   "answer": 0.368,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "e^{−1}.",
+   "set": "Continuous"
+  },
+  {
+   "type": "numeric",
+   "q": "Triangular f: x on (0,1), 2 − x on (1,2). Var(X)?",
+   "answer": 0.16666666666666666,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "E(X²) = 7/6, μ = 1.",
+   "set": "Continuous"
+  },
+  {
+   "type": "numeric",
+   "q": "P(Flu, Fever) = 0.30, P(No Flu, Fever) = 0.10. P(Flu | Fever)?",
+   "answer": 0.75,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "0.30/0.40.",
+   "set": "Conditional"
+  },
+  {
+   "type": "numeric",
+   "q": "f(x, y) = c(x² + y²), x ∈ {−1,0,1,3}, y ∈ {−1,2,3}. 1/c?",
+   "answer": 89,
+   "tolerance": 0.5,
+   "unit": "",
+   "explain": "Grand total 89c.",
+   "set": "Joint"
+  },
+  {
+   "type": "mcq",
+   "q": "P(X = 1) = 0.6, P(Y = 0) = 0.2, P(X = 1, Y = 0) = 0.10. X and Y are…",
+   "options": [
+    "independent",
+    "not independent",
+    "mutually exclusive",
+    "cannot tell"
+   ],
+   "answer": 1,
+   "explain": "0.6 × 0.2 = 0.12 ≠ 0.10.",
+   "set": "Independence"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Mean (discrete)",
+   "formula": "E(X) = Σ x f(x)",
+   "note": "CS-5 slide 11 · Page 57"
+  },
+  {
+   "name": "Variance",
+   "formula": "Var(X) = E(X²) − μ²",
+   "note": "CS-5 slide 13 · Page 58"
+  },
+  {
+   "name": "Linear rules",
+   "formula": "E(aX + b) = aE(X) + b,  Var(aX + b) = a²Var(X)",
+   "note": "CS-5 slides 11, 13 · Page 57–58"
+  },
+  {
+   "name": "CDF",
+   "formula": "F(x) = P(X ≤ x)",
+   "note": "CS-5 slide 16 · Page 58"
+  },
+  {
+   "name": "Valid pdf",
+   "formula": "∫ f(x) dx = 1",
+   "note": "CS-5 slide 25 · Page 61"
+  },
+  {
+   "name": "Mean and variance (continuous)",
+   "formula": "μ = ∫ x f dx,  σ² = ∫ x² f dx − μ²",
+   "note": "CS-5 slide 26 · Page 61"
+  },
+  {
+   "name": "Marginal",
+   "formula": "p(x) = Σᵧ f(x, y)",
+   "note": "CS-5 slide 39 · Page 64"
+  },
+  {
+   "name": "Conditional",
+   "formula": "P(X | Y) = {{ f(x, y) // p(y) }}",
+   "note": "CS-5 slide 42 · Page 65"
+  },
+  {
+   "name": "Independence",
+   "formula": "f(x, y) = p(x) p(y) for all x, y",
+   "note": "CS-5 slide 41 · Page 65"
+  }
+ ]
+}

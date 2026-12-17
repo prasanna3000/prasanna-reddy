@@ -2,8 +2,10 @@
 
 Personal website of Prasanna Reddy, live at **[prasannareddy.com](https://prasannareddy.com)**.
 
-The site is styled like a Reddit community (r/PrasannaReddy): career, projects, writing and life posts
-in a feed, plus **The Classroom**, an interactive study site for my M.Tech AIML courses.
+The homepage looks like a light macOS desktop: a menu bar, app windows with traffic-light buttons
+(About Me, Notes, Preview, Journey, Finder for projects, Terminal for the toolkit, Education, Writing,
+Mail, System Settings) and a dock. On screens 900px and wider the windows float and open from the Dock;
+on phones (or with Settings › Appearance › Scroll) they stack into one scrolling page. It also links to **The Classroom**, an interactive study site for my M.Tech AIML courses.
 
 Plain HTML, CSS and JavaScript. No build step, no framework, no server. Every page also works
 opened straight from disk (double-click `index.html`).
@@ -12,26 +14,25 @@ opened straight from disk (double-click `index.html`).
 
 | Path | What it is |
 |---|---|
-| `index.html` | The homepage: a Reddit-style feed (intro, career megathread, one post per project, AMA, education, Substack posts, gym, contact) |
-| `reddit.css` | All homepage styles, including light/dark theme and the phone/tablet layouts |
-| `script.js` | Homepage behaviour: Hot/New/Top sort, flair filter, search, votes, save, share, dark mode, mobile menu |
+| `index.html` | The homepage: one macOS-style window per section |
+| `portfolio.css` | All homepage styles, including the wallpaper, windows, dock and phone layout |
+| `portfolio.js` | Homepage behaviour: a small window manager (open from the Dock, drag, close, minimise, zoom), the typing Terminal (`help` lists commands), System Settings (wallpaper, accent colour, layout), Finder filters |
 | `assets/` | Images: `profile.jpeg` (avatar), `1.jpeg`, `2.jpeg`, `3.jpeg` |
 | `classroom/` | The Classroom. See [classroom/README.md](classroom/README.md) |
 | `CNAME` | Custom domain for GitHub Pages (`prasannareddy.com`) |
 
-The other `.css` files in the root (`styles.css`, `comic.css`, `history.css`, `neural.css`,
-`particles.css`, `personal.css`, `project-visuals.css`, `refresh.css`) are from the earlier design.
-Nothing loads them, so they can be deleted.
 
 ## Edit the homepage
 
-- **Add a post:** copy an `<article class="card post">` block in `index.html`. Set `data-flair`
-  (used by the flair filter), `data-date` (YYYY-MM-DD, for "New") and `data-score` (for "Top").
-- **Add a project:** copy one of the project link posts and change the title, description, tags and GitHub link.
-  Update the project count in the sidebar ("About community") too.
+- **Add a project:** copy an `<a class="file">` line in the Finder window. `data-k` sets the Finder filters
+  (`work`, `side`, `ml`; space-separated). Put `<i class="tag t-orange"></i>` (project lead) or `t-green` (in development) before the name for a Finder tag dot; the hover text is the `title`.
+  Update the project count in the About Me window and the Finder path bar.
+- **Add a role:** add a `sb-item` button and a matching `<article class="pane">` in the Journey window.
+- **Add a piece of writing:** copy an `<a class="li">` line in the Writing window.
+- **Add a window:** copy a `<section class="win">` block; give it an `id`, `data-app` (the menu-bar name)
+  and `data-dock`, and add a matching dock icon.
 - **Profile picture:** replace `assets/profile.jpeg`.
 
-Votes, saved posts and the theme choice are kept in the visitor's browser (`localStorage`) only.
 
 ## Edit The Classroom
 

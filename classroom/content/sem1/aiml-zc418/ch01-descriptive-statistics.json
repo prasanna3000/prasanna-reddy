@@ -1,0 +1,904 @@
+{
+ "id": "ch01",
+ "title": "Descriptive Statistics",
+ "subtitle": "Contact session 1 · slides CS-1, Pages 1–14, and Webinar 1 of the 4-in-1",
+ "lesson": [
+  {
+   "title": "Lecture 1 at a glance",
+   "lead": "Describing data with a few numbers: centre, spread, shape and outliers. About 5 marks over the last 9 end-sems, and the base for every later lecture.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[Types of data](#/sem1/aiml-zc418/ch01/lesson/1)",
+       "CS-1 slides 9, 10, 11 · Page 3",
+       "Nominal, ordinal, interval or ratio?"
+      ],
+      [
+       "2",
+       "[Mean, median, mode](#/sem1/aiml-zc418/ch01/lesson/2)",
+       "CS-1 slides 14, 18, 20, 23 · Page 4–6",
+       "Centre of a data set; skewness"
+      ],
+      [
+       "3",
+       "[Range, variance, SD](#/sem1/aiml-zc418/ch01/lesson/3)",
+       "CS-1 slides 29, 34, 38, 39 · Page 8–10",
+       "Sample variance with n − 1"
+      ],
+      [
+       "4",
+       "[Five-point summary, IQR, outliers](#/sem1/aiml-zc418/ch01/lesson/4)",
+       "CS-1 slides 43, 44, 45, 48 · Page 11–12",
+       "Quartiles, fences, box plot"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "The one idea",
+     "text": "Every question here follows one recipe: **sort → mean → s² → Q1, Q2, Q3 → IQR → fences**."
+    }
+   ]
+  },
+  {
+   "title": "Types of data (CS-1 slides 9, 10, 11 · Page 3)",
+   "lead": "The type of data decides which summaries make sense.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Level",
+      "Order?",
+      "Meaningful differences?",
+      "True zero?",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Nominal",
+       "No",
+       "No",
+       "No",
+       "Gender, marital status, party"
+      ],
+      [
+       "Ordinal",
+       "Yes",
+       "No",
+       "No",
+       "Satisfaction, grades, medals"
+      ],
+      [
+       "Interval",
+       "Yes",
+       "Yes",
+       "No",
+       "Temperature in °C/°F, months"
+      ],
+      [
+       "Ratio",
+       "Yes",
+       "Yes",
+       "Yes",
+       "Weight, age, salary"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "table",
+     "head": [
+      "Categorical (qualitative)",
+      "Numerical (quantitative)"
+     ],
+     "rows": [
+      [
+       "Defined categories: eye colour, party",
+       "Discrete: counted (children, defects/hour)"
+      ],
+      [
+       "",
+       "Continuous: measured (weight, voltage)"
+      ]
+     ],
+     "keep": true
+    }
+   ]
+  },
+  {
+   "title": "Mean, median and mode (CS-1 slides 14, 17, 18, 20, 23 · Page 4–6)",
+   "lead": "Three ways to say where the centre is.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "x̄ = {{ Σx // n }},   grouped: x̄ = {{ Σ f x // Σ f }}",
+     "caption": "CS-1 slide 14 · Page 4"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "**Median**: sort the data. Odd n → the middle value, at position (n + 1)/2. Even n → the average of the two middle values.",
+      "**Mode**: the most frequent value. There can be several (bimodal, multimodal) or none."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Measure",
+      "Affected by outliers?",
+      "Best for"
+     ],
+     "rows": [
+      [
+       "Mean",
+       "Yes",
+       "Symmetric numeric data"
+      ],
+      [
+       "Median",
+       "No",
+       "Skewed data, ordinal data"
+      ],
+      [
+       "Mode",
+       "No",
+       "Nominal data"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "formula",
+     "text": "Shape: left skew → mean < median < mode;  right skew → mean > median > mode;  symmetric → all equal",
+     "caption": "CS-1 slide 23 · Page 6"
+    },
+    {
+     "type": "formula",
+     "text": "Empirical rule for moderate skew:  Mode ≈ 3 Median − 2 Mean",
+     "caption": "CS-1 slide 23 · Page 6"
+    }
+   ]
+  },
+  {
+   "title": "Range, variance and standard deviation (CS-1 slides 29, 31, 34, 38, 39 · Page 8–10)",
+   "lead": "How far the values sit from the mean.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Range = max − min",
+     "caption": "CS-1 slide 29 · Page 8"
+    },
+    {
+     "type": "p",
+     "text": "Deviations from the mean always add to 0, so we **square** them first."
+    },
+    {
+     "type": "formula",
+     "text": "Population: σ² = {{ Σ(x − μ)² // N }},   Sample: s² = {{ Σ(x − x̄)² // n − 1 }}",
+     "caption": "CS-1 slides 34, 39 · Page 9–10"
+    },
+    {
+     "type": "formula",
+     "text": "Shortcut: s² = {{ Σx² − n x̄² // n − 1 }}",
+     "caption": "CS-1 slide 39 · Page 10"
+    },
+    {
+     "type": "p",
+     "text": "Slide example: 2, 8, 5, 3, 7, 8, 5, 2, 5 has mean 5 and SS = 44, so s = √(44/8) = 2.345. The set 1, 15, 5, 5, 6, 3, 5, 2, 3 has the same mean 5 but SS = 134, so s = 4.093: same centre, more spread."
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "Sample → divide by **n − 1**. Population → divide by N. A sample of 4 with SS = 24 has variance 24/3 = 8."
+    }
+   ]
+  },
+  {
+   "title": "Five-point summary, IQR and outliers (CS-1 slides 43, 44, 45, 46, 48 · Page 11–12)",
+   "lead": "Quartiles split the sorted data into four equal parts.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Position of Q1 = {{ n + 1 // 4 }},  Q2 = {{ 2(n + 1) // 4 }},  Q3 = {{ 3(n + 1) // 4 }}",
+     "caption": "CS-1 slide 44 · Page 11"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Sort the data.",
+      "Find the position. If it is a whole number, take that value.",
+      "If it falls between two values, go that fraction of the way between them (2.5 → halfway between the 2nd and 3rd)."
+     ]
+    },
+    {
+     "type": "formula",
+     "text": "IQR = Q3 − Q1,   QD = IQR/2",
+     "caption": "CS-1 slide 44 · Page 11"
+    },
+    {
+     "type": "formula",
+     "text": "Fences: Q1 − 1.5 IQR and Q3 + 1.5 IQR (major outliers beyond Q1 − 3 IQR, Q3 + 3 IQR)",
+     "caption": "CS-1 slides 46, 48 · Page 12"
+    },
+    {
+     "type": "p",
+     "text": "Slide example: 11, 12, 13, 16, 16, 17, 17, 18, 21 (n = 9). Q1 at 2.5 → 12.5; Q3 at 7.5 → 17.5; IQR = 5; QD = 2.5; fences 5 and 25: no outliers."
+    },
+    {
+     "type": "p",
+     "text": "Box plot: a box from Q1 to Q3 with a line at the median, whiskers to the smallest and largest values inside the fences, and dots for outliers."
+    },
+    {
+     "type": "note",
+     "label": "Webinar 1 slide 17 · Page 209",
+     "text": "Webinar 1 finds Q1 and Q3 as the medians of the lower and upper halves. For 5, 7, 8, 9, 10, 12, 13, 15, 18, 30 that gives Q1 = 8, Q3 = 15. Both methods are accepted; show which one you use."
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "Mean of ungrouped and grouped data (slides 15–16)",
+   "tags": [
+    "Slides",
+    "Mean",
+    "CS-1"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "(a) Time to get ready (minutes) on 10 days: 39, 29, 43, 52, 39, 44, 40, 31, 44, 35. Find the mean.\n(b) Hours of TV watched by children in Bengaluru: find the mean."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Hours (x)",
+      "1",
+      "2",
+      "3"
+     ],
+     "rows": [
+      [
+       "Frequency (f)",
+       "104",
+       "130",
+       "98"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "(a) n = 10 raw values. (b) A frequency table with N = 104 + 130 + 98 = 332 children."
+    },
+    {
+     "label": "Formula (CS-1 slide 14 · Page 4)",
+     "text": "x̄ = Σx/n;  grouped x̄ = Σfx/Σf"
+    },
+    {
+     "label": "(a) Mean",
+     "text": "Σx = 39 + 29 + 43 + 52 + 39 + 44 + 40 + 31 + 44 + 35 = 396\nx̄ = 396/10 = **39.6 minutes**"
+    },
+    {
+     "label": "(b) f × x",
+     "text": "1 × 104 = 104\n2 × 130 = 260\n3 × 98 = 294\nΣfx = 104 + 260 + 294 = 658"
+    },
+    {
+     "label": "(b) Mean",
+     "text": "x̄ = 658/332 = **1.98 hours**"
+    }
+   ],
+   "answer": "(a) 39.6 min  (b) 1.98 h"
+  },
+  {
+   "title": "Mode and median (slides 18, 22)",
+   "tags": [
+    "Slides",
+    "Median",
+    "Mode",
+    "CS-1"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "(a) Server failures per day for two weeks: 1, 3, 0, 3, 26, 2, 7, 4, 2, 3, 3, 6, 3. Find the mode. (b) Times to reach the office (sorted): 29, 31, 35, 39, 39, 40, 43, 44, 44, 52. Find the median."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "(a) 13 counts. (b) 10 sorted times."
+    },
+    {
+     "label": "(a) Mode (CS-1 slide 18 · Page 5)",
+     "text": "Count each value: 0 → 1, 1 → 1, 2 → 2, 3 → 5, 4 → 1, 6 → 1, 7 → 1, 26 → 1\n3 appears 5 times, more than any other: **mode = 3**"
+    },
+    {
+     "label": "(b) Median (CS-1 slides 20, 22 · Page 5–6)",
+     "text": "n = 10 is even, so average the 5th and 6th values.\n5th = 39, 6th = 40\nMedian = (39 + 40)/2 = **39.5**"
+    }
+   ],
+   "answer": "(a) 3  (b) 39.5"
+  },
+  {
+   "title": "Same mean, different spread (slides 24–37)",
+   "tags": [
+    "Slides",
+    "Variance",
+    "CS-1"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Group 1: 2, 8, 5, 3, 7, 8, 5, 2, 5. Group 2: 1, 15, 5, 5, 6, 3, 5, 2, 3. Find the mean, median, mode and sample SD of each, and explain why the mean alone is not enough."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Two samples of n = 9, each adding to 45."
+    },
+    {
+     "label": "Centre",
+     "text": "Group 1 sorted: 2, 2, 3, 5, 5, 5, 7, 8, 8 → mean 45/9 = 5, median (5th) = 5, mode = 5\nGroup 2 sorted: 1, 2, 3, 3, 5, 5, 5, 6, 15 → mean 45/9 = 5, median = 5, mode = 5"
+    },
+    {
+     "label": "Group 1 squared deviations",
+     "text": "(2 − 5)² = 9, (8 − 5)² = 9, (5 − 5)² = 0, (3 − 5)² = 4, (7 − 5)² = 4, (8 − 5)² = 9, 0, (2 − 5)² = 9, 0\nSS = 9 + 9 + 0 + 4 + 4 + 9 + 0 + 9 + 0 = 44"
+    },
+    {
+     "label": "Group 1 SD (CS-1 slide 36 · Page 9)",
+     "text": "s = √(44/8) = √5.5 = **2.345**"
+    },
+    {
+     "label": "Group 2 squared deviations",
+     "text": "(1 − 5)² = 16, (15 − 5)² = 100, 0, 0, (6 − 5)² = 1, (3 − 5)² = 4, 0, (2 − 5)² = 9, (3 − 5)² = 4\nSS = 16 + 100 + 0 + 0 + 1 + 4 + 0 + 9 + 4 = 134"
+    },
+    {
+     "label": "Group 2 SD (CS-1 slide 37 · Page 10)",
+     "text": "s = √(134/8) = √16.75 = **4.093**"
+    },
+    {
+     "label": "Conclusion",
+     "text": "Mean, median and mode are all 5 in both groups, yet group 2 is far more spread out (one value is 15). A measure of spread is needed as well."
+    }
+   ],
+   "answer": "Both centre at 5; s = 2.345 vs 4.093"
+  },
+  {
+   "title": "IQR and outliers (slides 44, 47)",
+   "tags": [
+    "Slides",
+    "Quartiles",
+    "CS-1"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Ordered data: 11, 12, 13, 16, 16, 17, 17, 18, 21. Find Q1, Q3, the IQR, the quartile deviation, and check for outliers."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 9, already sorted."
+    },
+    {
+     "label": "Quartiles (CS-1 slide 44 · Page 11)",
+     "text": "Q1 position = 1 × (9 + 1)/4 = 2.5 → halfway between the 2nd (12) and 3rd (13): **Q1 = 12.5**\nQ3 position = 3 × (9 + 1)/4 = 7.5 → halfway between the 7th (17) and 8th (18): **Q3 = 17.5**"
+    },
+    {
+     "label": "IQR and QD",
+     "text": "IQR = 17.5 − 12.5 = **5**\nQD = IQR/2 = **2.5**"
+    },
+    {
+     "label": "Fences (CS-1 slides 47, 48 · Page 12)",
+     "text": "Lower = 12.5 − 1.5 × 5 = 12.5 − 7.5 = 5\nUpper = 17.5 + 7.5 = 25\nAll values lie between 5 and 25: **no outliers**."
+    }
+   ],
+   "answer": "Q1 = 12.5, Q3 = 17.5, IQR = 5, QD = 2.5, no outliers"
+  },
+  {
+   "title": "Webinar 1 · IQ scores (slides 7–14)",
+   "tags": [
+    "Webinar",
+    "Five-point summary",
+    "CS-1"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "An IQ program gives 15 scores: 134, 136, 137, 138, 138, 143, 144, 144, 145, 146, 146, 146, 147, 148, 153. Find (i) mean, median and mode, (ii) range, variance and SD, (iii) the IQR, (v) potential outliers, (vi) a box plot."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 15 scores, already sorted. Treat them as a sample (the webinar also shows the population version)."
+    },
+    {
+     "label": "Sort the data",
+     "text": "n = 15\n134, 136, 137, 138, 138, 143, 144, 144, 145, 146, 146, 146, 147, 148, 153"
+    },
+    {
+     "label": "Mean (CS-1 slide 14 · Page 4)",
+     "text": "Σx = 2145\nx̄ = Σx/n = 2145/15 = **143**"
+    },
+    {
+     "label": "Variance and SD (CS-1 slides 38, 39 · Page 10)",
+     "text": "Σx² = 307125\ns² = {{ Σx² − n x̄² // n − 1 }} = {{ 307125 − 15 × 143² // 14 }} = {{ 390 // 14 }} = **27.8571**\ns = √27.8571 = **5.278**"
+    },
+    {
+     "label": "Quartiles (CS-1 slide 44 · Page 11)",
+     "text": "Q1: position = 0.25(n + 1) = 0.25 × 16 = 4 → the 4th value, **Q1 = 138**\nQ2 (median): position = 0.5(n + 1) = 0.5 × 16 = 8 → the 8th value, **Q2 (median) = 144**\nQ3: position = 0.75(n + 1) = 0.75 × 16 = 12 → the 12th value, **Q3 = 146**"
+    },
+    {
+     "label": "IQR",
+     "text": "IQR = Q3 − Q1 = 146 − 138 = **8**"
+    },
+    {
+     "label": "Outlier fences (CS-1 slide 48 · Page 12)",
+     "text": "Lower = Q1 − 1.5 × IQR = 138 − 12 = 126\nUpper = Q3 + 1.5 × IQR = 146 + 12 = 158\nEvery value lies inside the fences: **no outliers**."
+    },
+    {
+     "label": "Mode and range",
+     "text": "146 appears 3 times, more than any other: **mode = 146**\nRange = 153 − 134 = **19**"
+    },
+    {
+     "label": "Population version (webinar)",
+     "text": "SS = Σ(x − 143)² = 81 + 49 + 36 + 25 + 25 + 0 + 1 + 1 + 4 + 9 + 9 + 9 + 16 + 25 + 100 = 390\nσ² = 390/15 = 26, σ = 5.10"
+    },
+    {
+     "label": "(vi) Box plot",
+     "text": "Min = 134, Q1 = 138, Median = 144, Q3 = 146, Max = 153\nThe box runs from 138 to 146 with the median line at 144; the whiskers reach 134 and 153. Mean 143 < median 144: **negatively (left) skewed** (CS-1 slide 23 · Page 6)."
+    }
+   ],
+   "answer": "Mean 143, median 144, mode 146; s² = 27.857, s = 5.28; IQR = 8; no outliers"
+  },
+  {
+   "title": "Practice Q1 · Office noise levels (slide 50)",
+   "tags": [
+    "Practice set",
+    "Five-point summary",
+    "CS-1"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The noise levels (dBA) of 77 office workers are listed on the slide (55.3 up to 83.0). Find (a) the mean, SD, variance and IQR, (b) a box-and-whisker plot, (c) comment on outliers."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 77 values, already in increasing order on the slide. With 77 values use the shortcut s² = (Σx² − n x̄²)/(n − 1)."
+    },
+    {
+     "label": "Sort the data",
+     "text": "n = 77\n55.3, 55.3, 55.3, 55.9, 55.9, 55.9, 55.9, 56.1, 56.1, 56.1, 56.1, 56.1, 56.1, 56.8, 56.8, 57, 57, 57, 57.8, 57.8, 57.8, 57.9, 57.9, 57.9, 58.8, 58.8, 58.8, 59.8, 59.8, 59.8, 62.2, 62.2, 63.8, 63.8, 63.8, 63.9, 63.9, 63.9, 64.7, 64.7, 64.7, 65.1, 65.1, 65.1, 65.3, 65.3, 65.3, 65.3, 67.4, 67.4, 67.4, 67.4, 68.7, 68.7, 68.7, 68.7, 69, 70.4, 70.4, 71.2, 71.2, 71.2, 73, 73, 73.1, 73.1, 74.6, 74.6, 74.6, 74.6, 79.3, 79.3, 79.3, 79.3, 83, 83, 83"
+    },
+    {
+     "label": "Mean (CS-1 slide 14 · Page 4)",
+     "text": "Σx = 4996.3\nx̄ = Σx/n = 4996.3/77 = **64.887**"
+    },
+    {
+     "label": "Variance and SD (CS-1 slides 38, 39 · Page 10)",
+     "text": "Σx² = 328821.99\ns² = {{ Σx² − n x̄² // n − 1 }} = {{ 328821.99 − 77 × 64.887² // 76 }} = {{ 4627.007 // 76 }} = **60.8817**\ns = √60.8817 = **7.8027**"
+    },
+    {
+     "label": "Quartiles (CS-1 slide 44 · Page 11)",
+     "text": "Q1: position = 0.25(n + 1) = 0.25 × 78 = 19.5 → values 19 and 20 are both 57.8, so **Q1 = 57.8**\nQ2 (median): position = 0.5(n + 1) = 0.5 × 78 = 39 → the 39th value, **Q2 (median) = 64.7**\nQ3: position = 0.75(n + 1) = 0.75 × 78 = 58.5 → values 58 and 59 are both 70.4, so **Q3 = 70.4**"
+    },
+    {
+     "label": "IQR",
+     "text": "IQR = Q3 − Q1 = 70.4 − 57.8 = **12.6**"
+    },
+    {
+     "label": "Outlier fences (CS-1 slide 48 · Page 12)",
+     "text": "Lower = Q1 − 1.5 × IQR = 57.8 − 18.9 = 38.9\nUpper = Q3 + 1.5 × IQR = 70.4 + 18.9 = 89.3\nEvery value lies inside the fences: **no outliers**."
+    },
+    {
+     "label": "(b) Box plot",
+     "text": "Min = 55.3, Q1 = 57.8, Median = 64.7, Q3 = 70.4, Max = 83\nBox from 57.8 to 70.4, median line at 64.7, whiskers to 55.3 and 83.0."
+    },
+    {
+     "label": "(c) Comment",
+     "text": "No value is outside 38.9–89.3, so there are **no outliers**. Mean 64.887 > median 64.7: **positively (right) skewed** (CS-1 slide 23 · Page 6)."
+    }
+   ],
+   "answer": "x̄ = 64.89, s² = 60.88, s = 7.8, IQR = 12.6, no outliers"
+  },
+  {
+   "title": "Practice Q2 · Fat in chicken sandwiches (slide 52)",
+   "tags": [
+    "Practice set",
+    "Five-point summary",
+    "CS-1"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Total fat (g) of 20 chicken sandwiches: 7, 8, 4, 5, 16, 20, 20, 24, 19, 30, 23, 30, 25, 19, 29, 29, 30, 30, 40, 56. (a) Mean, median, Q1, Q3. (b) Variance, SD, range, IQR, outliers. (c) Is the data skewed? (d) Conclusion."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 20 values, not yet sorted."
+    },
+    {
+     "label": "Sort the data",
+     "text": "n = 20\n4, 5, 7, 8, 16, 19, 19, 20, 20, 23, 24, 25, 29, 29, 30, 30, 30, 30, 40, 56"
+    },
+    {
+     "label": "Mean (CS-1 slide 14 · Page 4)",
+     "text": "Σx = 464\nx̄ = Σx/n = 464/20 = **23.2**"
+    },
+    {
+     "label": "Variance and SD (CS-1 slides 38, 39 · Page 10)",
+     "text": "Σx² = 13680\ns² = {{ Σx² − n x̄² // n − 1 }} = {{ 13680 − 20 × 23.2² // 19 }} = {{ 2915.2 // 19 }} = **153.4316**\ns = √153.4316 = **12.3868**"
+    },
+    {
+     "label": "Quartiles (CS-1 slide 44 · Page 11)",
+     "text": "Q1: position = 0.25(n + 1) = 0.25 × 21 = 5.25 → between the 5th value (16) and the 6th (19)\nQ1 = 16 + 0.25 × (19 − 16) = **16.75**\nQ2 (median): position = 0.5(n + 1) = 0.5 × 21 = 10.5 → between the 10th value (23) and the 11th (24)\nQ2 (median) = 23 + 0.5 × (24 − 23) = **23.5**\nQ3: position = 0.75(n + 1) = 0.75 × 21 = 15.75 → values 15 and 16 are both 30, so **Q3 = 30**"
+    },
+    {
+     "label": "IQR",
+     "text": "IQR = Q3 − Q1 = 30 − 16.75 = **13.25**"
+    },
+    {
+     "label": "Outlier fences (CS-1 slide 48 · Page 12)",
+     "text": "Lower = Q1 − 1.5 × IQR = 16.75 − 19.875 = −3.125\nUpper = Q3 + 1.5 × IQR = 30 + 19.875 = 49.875\nOutliers: **56**"
+    },
+    {
+     "label": "Range",
+     "text": "Range = 56 − 4 = **52**"
+    },
+    {
+     "label": "(c) Skewness",
+     "text": "Mean 23.2 < median 23.5: **negatively (left) skewed** (CS-1 slide 23 · Page 6). The bulk sits at 19–30 g, with a long tail of low values (4, 5, 7, 8) and one very high value (56)."
+    },
+    {
+     "label": "(d) Conclusion",
+     "text": "A typical chicken sandwich has about 23–24 g of fat. Most have between about 17 and 30 g, and one (56 g) is an outlier."
+    }
+   ],
+   "answer": "x̄ = 23.2, median 23.5, Q1 = 16.75, Q3 = 30; s = 12.39; IQR = 13.25; 56 is an outlier"
+  },
+  {
+   "title": "Practice Q3 · Camera battery life (slide 53)",
+   "tags": [
+    "Practice set",
+    "Five-point summary",
+    "CS-1"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Battery life (shots) of 12 cameras: 300, 180, 85, 170, 380, 460, 260, 35, 380, 120, 110, 240. List the five-point summary."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 12 values, not yet sorted."
+    },
+    {
+     "label": "Sort the data",
+     "text": "n = 12\n35, 85, 110, 120, 170, 180, 240, 260, 300, 380, 380, 460"
+    },
+    {
+     "label": "Mean (CS-1 slide 14 · Page 4)",
+     "text": "Σx = 2720\nx̄ = Σx/n = 2720/12 = **226.6667**"
+    },
+    {
+     "label": "Variance and SD (CS-1 slides 38, 39 · Page 10)",
+     "text": "Σx² = 811850\ns² = {{ Σx² − n x̄² // n − 1 }} = {{ 811850 − 12 × 226.6667² // 11 }} = {{ 195316.6667 // 11 }} = **17756.0606**\ns = √17756.0606 = **133.2519**"
+    },
+    {
+     "label": "Quartiles (CS-1 slide 44 · Page 11)",
+     "text": "Q1: position = 0.25(n + 1) = 0.25 × 13 = 3.25 → between the 3rd value (110) and the 4th (120)\nQ1 = 110 + 0.25 × (120 − 110) = **112.5**\nQ2 (median): position = 0.5(n + 1) = 0.5 × 13 = 6.5 → between the 6th value (180) and the 7th (240)\nQ2 (median) = 180 + 0.5 × (240 − 180) = **210**\nQ3: position = 0.75(n + 1) = 0.75 × 13 = 9.75 → between the 9th value (300) and the 10th (380)\nQ3 = 300 + 0.75 × (380 − 300) = **360**"
+    },
+    {
+     "label": "IQR",
+     "text": "IQR = Q3 − Q1 = 360 − 112.5 = **247.5**"
+    },
+    {
+     "label": "Outlier fences (CS-1 slide 48 · Page 12)",
+     "text": "Lower = Q1 − 1.5 × IQR = 112.5 − 371.25 = −258.75\nUpper = Q3 + 1.5 × IQR = 360 + 371.25 = 731.25\nEvery value lies inside the fences: **no outliers**."
+    },
+    {
+     "label": "Five-point summary",
+     "text": "Min = 35, Q1 = 112.5, Median = 210, Q3 = 360, Max = 460"
+    }
+   ],
+   "answer": "Min = 35, Q1 = 112.5, Median = 210, Q3 = 360, Max = 460"
+  },
+  {
+   "title": "Practice Q4 · Quartiles and outliers (slide 53)",
+   "tags": [
+    "Practice set",
+    "Five-point summary",
+    "CS-1"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Data: 82, 45, 64, 80, 82, 74, 79, 80, 80, 78, 80, 80, 48, 73, 80, 79, 81, 70, 78, 73. (a) Quartiles, (b) IQR, (c) five-number summary, (d) potential outliers, (e) box plot."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 20 values, not yet sorted."
+    },
+    {
+     "label": "Sort the data",
+     "text": "n = 20\n45, 48, 64, 70, 73, 73, 74, 78, 78, 79, 79, 80, 80, 80, 80, 80, 80, 81, 82, 82"
+    },
+    {
+     "label": "Mean (CS-1 slide 14 · Page 4)",
+     "text": "Σx = 1486\nx̄ = Σx/n = 1486/20 = **74.3**"
+    },
+    {
+     "label": "Variance and SD (CS-1 slides 38, 39 · Page 10)",
+     "text": "Σx² = 112518\ns² = {{ Σx² − n x̄² // n − 1 }} = {{ 112518 − 20 × 74.3² // 19 }} = {{ 2108.2 // 19 }} = **110.9579**\ns = √110.9579 = **10.5337**"
+    },
+    {
+     "label": "Quartiles (CS-1 slide 44 · Page 11)",
+     "text": "Q1: position = 0.25(n + 1) = 0.25 × 21 = 5.25 → values 5 and 6 are both 73, so **Q1 = 73**\nQ2 (median): position = 0.5(n + 1) = 0.5 × 21 = 10.5 → values 10 and 11 are both 79, so **Q2 (median) = 79**\nQ3: position = 0.75(n + 1) = 0.75 × 21 = 15.75 → values 15 and 16 are both 80, so **Q3 = 80**"
+    },
+    {
+     "label": "IQR",
+     "text": "IQR = Q3 − Q1 = 80 − 73 = **7**"
+    },
+    {
+     "label": "Outlier fences (CS-1 slide 48 · Page 12)",
+     "text": "Lower = Q1 − 1.5 × IQR = 73 − 10.5 = 62.5\nUpper = Q3 + 1.5 × IQR = 80 + 10.5 = 90.5\nOutliers: **45, 48**"
+    },
+    {
+     "label": "(c) Five-number summary",
+     "text": "Min = 45, Q1 = 73, Median = 79, Q3 = 80, Max = 82"
+    },
+    {
+     "label": "(a), (b) Interpret",
+     "text": "A quarter of the values are at or below 73 and a quarter at or above 80. The middle half lies within just 7 points."
+    },
+    {
+     "label": "(e) Box plot",
+     "text": "A short box from 73 to 80 with the median at 79, near the top of the box. The whisker reaches 64; 45 and 48 are plotted as dots. Mean 74.3 < median 79: **negatively (left) skewed** (CS-1 slide 23 · Page 6)."
+    }
+   ],
+   "answer": "Q1 = 73, Q2 = 79, Q3 = 80, IQR = 7; outliers 45, 48"
+  },
+  {
+   "title": "Practice Q5 · Waiting times at two branches (slide 54)",
+   "tags": [
+    "Practice set",
+    "Five-point summary",
+    "CS-1"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Waiting times (minutes) for 15 customers at a commercial branch: 4.21, 5.55, 3.02, 5.13, 4.77, 2.34, 3.54, 3.20, 4.50, 6.10, 0.38, 5.12, 6.46, 6.19, 3.79. At a residential branch: 9.66, 5.90, 8.02, 5.79, 8.73, 3.82, 8.01, 8.35, 10.49, 6.68, 5.64, 4.08, 6.17, 9.91, 5.47. (a) Five-number summaries. (b) Box plots and shape. (c) Similarities and differences."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Two samples of n = 15. Quartile positions are whole numbers: Q1 at 16/4 = 4, Q2 at 8, Q3 at 12."
+    },
+    {
+     "label": "Sort the commercial branch",
+     "text": "0.38, 2.34, 3.02, 3.2, 3.54, 3.79, 4.21, 4.5, 4.77, 5.12, 5.13, 5.55, 6.1, 6.19, 6.46"
+    },
+    {
+     "label": "Commercial summary",
+     "text": "Q1 = 4th value, Q2 = 8th value, Q3 = 12th value\nMin = 0.38, Q1 = 3.2, Median = 4.5, Q3 = 5.55, Max = 6.46\nIQR = 2.35; fences -0.325 and 9.075: no outliers (0.38 is just inside)."
+    },
+    {
+     "label": "Sort the residential branch",
+     "text": "3.82, 4.08, 5.47, 5.64, 5.79, 5.9, 6.17, 6.68, 8.01, 8.02, 8.35, 8.73, 9.66, 9.91, 10.49"
+    },
+    {
+     "label": "Residential summary",
+     "text": "Min = 3.82, Q1 = 5.64, Median = 6.68, Q3 = 8.73, Max = 10.49\nIQR = 3.09; fences 1.005 and 13.365: no outliers."
+    },
+    {
+     "label": "(b) Shape",
+     "text": "Commercial: mean 4.2867 < median 4.5, long left whisker (down to 0.38): **left-skewed**.\nResidential: mean 7.1147 > median 6.68: **right-skewed**."
+    },
+    {
+     "label": "(c) Compare",
+     "text": "Both have 15 customers and no outliers. The residential branch waits are longer (median 6.68 vs 4.50) and more spread out (IQR 3.09 vs 2.35)."
+    }
+   ],
+   "answer": "Commercial: 0.38, 3.20, 4.50, 5.55, 6.46; Residential: 3.82, 5.64, 6.68, 8.73, 10.49"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Concept",
+   "front": "Four levels of measurement (CS-1 slide 10 · Page 3)",
+   "back": "Nominal < ordinal < interval < ratio (ratio has a true zero)."
+  },
+  {
+   "tag": "Formula",
+   "front": "Grouped mean (CS-1 slide 14 · Page 4)",
+   "back": "x̄ = Σfx / Σf"
+  },
+  {
+   "tag": "Rule",
+   "front": "Median position (CS-1 slide 20 · Page 5)",
+   "back": "(n + 1)/2; even n → average the two middle values"
+  },
+  {
+   "tag": "Rule",
+   "front": "Right skew (CS-1 slide 23 · Page 6)",
+   "back": "mean > median > mode"
+  },
+  {
+   "tag": "Formula",
+   "front": "Empirical relation",
+   "back": "Mode ≈ 3 Median − 2 Mean"
+  },
+  {
+   "tag": "Formula",
+   "front": "Sample variance (CS-1 slide 39 · Page 10)",
+   "back": "s² = Σ(x − x̄)²/(n − 1)"
+  },
+  {
+   "tag": "Formula",
+   "front": "Quartile positions (CS-1 slide 44 · Page 11)",
+   "back": "Q1 at (n + 1)/4, Q3 at 3(n + 1)/4"
+  },
+  {
+   "tag": "Formula",
+   "front": "Outlier fences (CS-1 slide 48 · Page 12)",
+   "back": "Q1 − 1.5 IQR and Q3 + 1.5 IQR"
+  },
+  {
+   "tag": "Concept",
+   "front": "Five-point summary",
+   "back": "Min, Q1, median, Q3, max"
+  },
+  {
+   "tag": "Concept",
+   "front": "Which centre for skewed data?",
+   "back": "The median: outliers do not move it."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "q": "Temperature in °C is measured on which scale?",
+   "options": [
+    "Nominal",
+    "Ordinal",
+    "Interval",
+    "Ratio"
+   ],
+   "answer": 2,
+   "explain": "Ordered with meaningful differences but no true zero.",
+   "set": "Types"
+  },
+  {
+   "type": "numeric",
+   "q": "Mean of 39, 29, 43, 52, 39, 44, 40, 31, 44, 35?",
+   "answer": 39.6,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "396/10.",
+   "set": "Mean"
+  },
+  {
+   "type": "numeric",
+   "q": "Median of 8, 10, 13, 15, 17, 21?",
+   "answer": 14,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "(13 + 15)/2.",
+   "set": "Median"
+  },
+  {
+   "type": "numeric",
+   "q": "A sample of 4 scores has SS = 24. Variance?",
+   "answer": 8,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "24/(4 − 1).",
+   "set": "Variance"
+  },
+  {
+   "type": "numeric",
+   "q": "n = 9 sorted: 11, 12, 13, 16, 16, 17, 17, 18, 21. Q1?",
+   "answer": 12.5,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "Position 2.5.",
+   "set": "Quartiles"
+  },
+  {
+   "type": "numeric",
+   "q": "Q1 = 73, Q3 = 80. Upper fence?",
+   "answer": 90.5,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "80 + 1.5 × 7.",
+   "set": "Outliers"
+  },
+  {
+   "type": "mcq",
+   "q": "Mean 23.2, median 23.5. The data is…",
+   "options": [
+    "right-skewed",
+    "slightly left-skewed",
+    "bimodal",
+    "uniform"
+   ],
+   "answer": 1,
+   "explain": "Mean below the median.",
+   "set": "Shape"
+  },
+  {
+   "type": "numeric",
+   "q": "Mean 50, median 48. Approximate mode by the empirical rule?",
+   "answer": 44,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "3 × 48 − 2 × 50.",
+   "set": "Shape"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Mean",
+   "formula": "x̄ = Σx/n,  grouped Σfx/Σf",
+   "note": "CS-1 slide 14 · Page 4"
+  },
+  {
+   "name": "Sample variance",
+   "formula": "s² = {{ Σ(x − x̄)² // n − 1 }}",
+   "note": "CS-1 slide 39 · Page 10"
+  },
+  {
+   "name": "Shortcut",
+   "formula": "s² = {{ Σx² − n x̄² // n − 1 }}",
+   "note": "CS-1 slide 39 · Page 10"
+  },
+  {
+   "name": "Quartile position",
+   "formula": "Qₖ at k(n + 1)/4",
+   "note": "CS-1 slide 44 · Page 11"
+  },
+  {
+   "name": "IQR and QD",
+   "formula": "IQR = Q3 − Q1,  QD = IQR/2",
+   "note": "CS-1 slide 44 · Page 11"
+  },
+  {
+   "name": "Fences",
+   "formula": "Q1 − 1.5 IQR,  Q3 + 1.5 IQR",
+   "note": "CS-1 slide 48 · Page 12"
+  },
+  {
+   "name": "Empirical relation",
+   "formula": "Mode = 3 Median − 2 Mean",
+   "note": "CS-1 slide 23 · Page 6"
+  }
+ ]
+}

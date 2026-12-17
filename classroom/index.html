@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Classroom</title>
   <meta name="description" content="An interactive classroom for my M.Tech courses: worked problems, labs, flashcards and quizzes.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="js/vendor/katex/katex.min.css?v=3f94e1b7">
-  <link rel="stylesheet" href="css/style.css?v=6e5a74d8">
+  <link rel="stylesheet" href="css/style.css?v=489594e6">
 </head>
 <body>
   <header class="site-header">
@@ -26,6 +27,9 @@
         <span class="brand-tag" id="school-tag">learn it, practise it, score it</span>
       </span>
     </a>
+    <!-- sections and the semester / profile picker (filled by js/app.js) -->
+    <nav class="sec-tabs" id="sections" aria-label="Sections"></nav>
+    <div class="hdr-right" id="hdr-right"></div>
   </header>
 
   <!-- left navigation: semesters, courses and chapters (filled by js/app.js) -->
@@ -49,7 +53,7 @@
 
   <footer class="site-footer">
     <div class="credits">
-      <div class="credit-line">Made with frustration, dedication and, most importantly, love <span class="heart" aria-hidden="true">♥</span> by <a href="../">Prasanna Reddy</a> and her Claude.</div>
+      <div class="credit-line">Made with frustration, dedication and, most importantly, love <span class="heart" aria-hidden="true">♥</span> by <a href="https://prasannareddy.com" target="_blank" rel="noopener">Prasanna Reddy</a> and her Claude.</div>
       <div class="credit-links">
         <a href="https://github.com/prasanna3000" target="_blank" rel="noopener">GitHub · prasanna3000</a>
         <a href="mailto:iprasannareddy536@gmail.com">iprasannareddy536@gmail.com</a>
@@ -93,8 +97,8 @@
   <script src="js/widgets/chisq-calc.js?v=17136973"></script>
   <script src="js/widgets/corr-calc.js?v=25c74ed3"></script>
   <!-- content: all lesson JSON bundled so the page works opened straight from disk (rebuild with: python3 build-content.py) -->
-  <script src="content/content-bundle.js?v=eabc1628"></script>
+  <script src="content/content-bundle.js?v=5d0aff26"></script>
   <!-- app -->
-  <script src="js/app.js?v=554d7440"></script>
+  <script src="js/app.js?v=8ba57194"></script>
 </body>
 </html>

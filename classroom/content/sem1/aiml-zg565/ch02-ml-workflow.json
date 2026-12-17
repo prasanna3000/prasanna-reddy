@@ -1,0 +1,1461 @@
+{
+ "id": "ch02",
+ "title": "Maths Preliminaries and ML Workflow",
+ "subtitle": "Session 2 · Machine Learning watermarked slides, Pages 59–124",
+ "lesson": [
+  {
+   "title": "Lecture 2 at a glance",
+   "lead": "Data: attribute types, data quality, pre-processing, sampling and feature engineering.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[Attributes and their types](#/sem1/aiml-zg565/ch02/lesson/1)",
+       "M2 s. 7, 8, 9, 10, 11, 12, 13 · Page 64–70",
+       "Classify each column: nominal, ordinal, interval, ratio"
+      ],
+      [
+       "2",
+       "[Data quality: noise, outliers, missing, duplicates](#/sem1/aiml-zg565/ch02/lesson/2)",
+       "M2 s. 23, 24, 25, 26, 27, 28, 34, 35 · Page 80–92",
+       "Spot the quality problems in a table"
+      ],
+      [
+       "3",
+       "[Outliers: IQR and 3σ](#/sem1/aiml-zg565/ch02/lesson/3)",
+       "M2 s. 37, 38, 39, 40 · Page 94–97",
+       "Find the outliers"
+      ],
+      [
+       "4",
+       "[Missing values](#/sem1/aiml-zg565/ch02/lesson/4)",
+       "M2 s. 27, 36 · Page 84–93",
+       "Impute by 0, last value, mean, interpolation"
+      ],
+      [
+       "5",
+       "[Sampling and partitioning](#/sem1/aiml-zg565/ch02/lesson/5)",
+       "M2 s. 41, 42, 43, 44, 45 · Page 98–102",
+       "Stratified split; imbalanced data"
+      ],
+      [
+       "6",
+       "[Feature scaling](#/sem1/aiml-zg565/ch02/lesson/6)",
+       "M2 s. 46, 47, 48 · Page 103–105",
+       "Min-max, z-score, decimal scaling"
+      ],
+      [
+       "7",
+       "[Feature engineering and encoding](#/sem1/aiml-zg565/ch02/lesson/7)",
+       "M2 s. 49, 51, 52, 53, 55, 56, 57 · Page 106–114",
+       "Binning; one-hot and label encoding"
+      ],
+      [
+       "8",
+       "[Inductive learning and hypotheses](#/sem1/aiml-zg565/ch02/lesson/8)",
+       "M2 s. 61, 62, 63, 64, 65, 66 · Page 118–123",
+       "Most general and most specific hypothesis"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "The maths prerequisites (vectors, matrices, derivatives, probability) are covered in MFML and ISM: [MFML](#/sem1/aiml-zc416), [ISM](#/sem1/aiml-zc418)."
+    }
+   ]
+  },
+  {
+   "title": "Attributes and their types (M2 s. 7, 8, 9, 10, 11, 12, 13 · Page 64–70)",
+   "lead": "An attribute (variable, field, feature) is a property of an object; a set of attributes describes an object (record, instance).",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Type",
+      "Properties",
+      "Examples",
+      "Operations"
+     ],
+     "rows": [
+      [
+       "Nominal",
+       "Distinctness = ≠",
+       "ID numbers, zip codes, eye colour, gender",
+       "Mode, entropy, χ² test"
+      ],
+      [
+       "Ordinal",
+       "+ order < >",
+       "Grades, rankings 1–10, {good, better, best}, {tall, medium, short}",
+       "Median, percentiles, rank correlation"
+      ],
+      [
+       "Interval",
+       "+ differences + −",
+       "Calendar dates, °C, °F",
+       "Mean, standard deviation, Pearson correlation, t and F tests"
+      ],
+      [
+       "Ratio",
+       "+ ratios × ÷",
+       "Kelvin, length, counts, elapsed time, income",
+       "Geometric mean, harmonic mean, % variation"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "M2 s. 11 · Page 68",
+     "text": "Nominal and ordinal are **categorical (qualitative)**; interval and ratio are **numeric (quantitative)**."
+    },
+    {
+     "type": "p",
+     "text": "Interval vs ratio: 10 °C is **not** twice as hot as 5 °C, because 0 °C is not “no heat”. 10 K **is** twice 5 K, because 0 K is a true zero (M2 s. 10 · Page 67)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Type",
+      "Allowed transformation"
+     ],
+     "rows": [
+      [
+       "Nominal",
+       "Any permutation (re-assigning IDs changes nothing)"
+      ],
+      [
+       "Ordinal",
+       "Any order-preserving function: {good, better, best} = {1, 2, 3} = {0.5, 1, 10}"
+      ],
+      [
+       "Interval",
+       "new = a × old + b (°C → °F)"
+      ],
+      [
+       "Ratio",
+       "new = a × old (metres → feet)"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "**Discrete**: finite or countably infinite values (zip codes, counts, binary). **Continuous**: real numbers (temperature, height, weight) (M2 s. 13 · Page 70)."
+    }
+   ]
+  },
+  {
+   "title": "Data quality (M2 s. 23, 24, 25, 26, 27, 28, 34, 35 · Page 80–92)",
+   "lead": "Quality data is correct, consistent, complete, interpretable, trustable and usable on demand.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Problem",
+      "What it is",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Noise",
+       "Modification of original values",
+       "Distorted voice on a poor phone line; Salary = “−10”"
+      ],
+      [
+       "Outlier",
+       "Values very different from the rest; noise or the goal itself",
+       "Income 10000K; credit-card fraud, intrusion detection"
+      ],
+      [
+       "Missing value",
+       "Not collected or not applicable",
+       "Age declined; income for children; Marital Status = NULL"
+      ],
+      [
+       "Inconsistent",
+       "Discrepancies in codes or names",
+       "Age = 42 but Birthday = 03/07/2010; ratings changed from 1, 2, 3 to A, B, C"
+      ],
+      [
+       "Duplicate",
+       "Same object more than once",
+       "Same person with two emails; Tid 9 Married and Tid 9 Single"
+      ],
+      [
+       "Intentional (disguised missing)",
+       "A default entered instead of the real value",
+       "Jan 1 as everyone’s birthday"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Pre-processing = **data engineering** (raw → prepared data) + **feature engineering** (prepared data → the features the model expects) (M2 s. 29 · Page 86). Its steps: aggregation, cleaning, instance selection and partitioning, feature tuning (M2 s. 31 · Page 88)."
+    },
+    {
+     "type": "p",
+     "text": "Aggregation combines attributes or objects (cities → regions, days → months): it reduces data, changes scale and gives more stable values (M2 s. 32 · Page 89)."
+    }
+   ]
+  },
+  {
+   "title": "Outliers: the IQR and 3σ rules (M2 s. 37, 38, 39, 40 · Page 94–97)",
+   "lead": "",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "IQR = Q3 − Q1.  Lower fence = Q1 − 1.5 × IQR, upper fence = Q3 + 1.5 × IQR",
+     "caption": "M2 s. 38 · Page 95"
+    },
+    {
+     "type": "formula",
+     "text": "3σ rule: lower = μ − 3σ, upper = μ + 3σ (99.7% of normal data lies inside)",
+     "caption": "M2 s. 40 · Page 97"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Sort the data.",
+      "Median Q2 of all values.",
+      "Q1 = median of the lower half; Q3 = median of the upper half (the slide’s method).",
+      "Compute IQR and the two fences.",
+      "Any value outside the fences is an outlier."
+     ]
+    },
+    {
+     "type": "note",
+     "label": "Two methods",
+     "text": "ISM Lecture 1 finds quartiles with the (n + 1)p position rule, which can give a slightly different Q3 (14.75 instead of 14.5 here). In this course follow the slide’s halves method."
+    }
+   ]
+  },
+  {
+   "title": "Missing values (M2 s. 27, 36 · Page 84–93)",
+   "lead": "Handle them by eliminating records or variables, estimating the value, or ignoring it during analysis.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Method",
+      "Fills a gap with"
+     ],
+     "rows": [
+      [
+       "Insert 0",
+       "0"
+      ],
+      [
+       "Last known value",
+       "The previous observed value"
+      ],
+      [
+       "Mean",
+       "The mean of the observed values"
+      ],
+      [
+       "Interpolation",
+       "A value between the neighbours (the slide uses splines; the linear version is the average of the two neighbours)"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Zero distorts the series badly; last value and interpolation keep the shape of a time series."
+    }
+   ]
+  },
+  {
+   "title": "Sampling and partitioning (M2 s. 41, 42, 43, 44, 45 · Page 98–102)",
+   "lead": "Split into training, validation and test sets. The training data must be representative of new cases.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A small sample gives **sampling noise**; a flawed process gives **sampling bias** even with a large sample. A sample is representative if it has about the same property of interest as the full data (M2 s. 41, 42 · Page 98–99)."
+    },
+    {
+     "type": "p",
+     "text": "**Simple random**, **stratified** (sample each class separately in proportion) and **clustered** sampling (M2 s. 44 · Page 101)."
+    },
+    {
+     "type": "p",
+     "text": "Random subsampling can break class balance: the slide’s Iris split puts 38/28/34 in training instead of 33/34/33 (M2 s. 43 · Page 100)."
+    },
+    {
+     "type": "p",
+     "text": "**Imbalanced classes**: under-sample the majority class or over-sample the rare class (M2 s. 45 · Page 102)."
+    }
+   ]
+  },
+  {
+   "title": "Feature scaling (M2 s. 46, 47, 48 · Page 103–105)",
+   "lead": "Maps values into a common range so features can be compared. The target is usually not scaled.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Min-max: v' = {{ v − min_A // max_A − min_A }} (new_max − new_min) + new_min",
+     "caption": "M2 s. 48 · Page 105"
+    },
+    {
+     "type": "formula",
+     "text": "Z-score: v' = {{ v − μ_A // σ_A }}",
+     "caption": "M2 s. 48 · Page 105"
+    },
+    {
+     "type": "formula",
+     "text": "Decimal scaling: v' = {{ v // 10ʲ }}, j = smallest integer with max |v'| < 1",
+     "caption": "M2 s. 48 · Page 105"
+    },
+    {
+     "type": "table",
+     "head": [
+      "",
+      "Normalisation (min-max)",
+      "Standardisation (z-score)"
+     ],
+     "rows": [
+      [
+       "Use when",
+       "Bounds are known; data roughly uniform (age); algorithm assumes no distribution (k-NN, neural nets)",
+       "Data is roughly normal; algorithm assumes normality"
+      ],
+      [
+       "Avoid on",
+       "Skewed attributes (income)",
+       "—"
+      ],
+      [
+       "Range",
+       "[0, 1] or [−1, 1]",
+       "Unbounded, mean 0, sd 1"
+      ]
+     ],
+     "keep": true
+    }
+   ]
+  },
+  {
+   "title": "Feature engineering and encoding (M2 s. 49, 51, 52, 53, 55, 56, 57 · Page 106–114)",
+   "lead": "",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Step",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "Extraction",
+       "Creates fewer new features (PCA) against the curse of dimensionality"
+      ],
+      [
+       "Selection",
+       "Keeps a useful subset: drop redundant, irrelevant and mostly-missing features"
+      ],
+      [
+       "Construction",
+       "Builds new features: polynomial expansion, feature crossing, business logic"
+      ],
+      [
+       "Transformation",
+       "Changes representation: discretisation, encoding"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "formula",
+     "text": "Equal-width binning: W = (B − A)/N, where A = min, B = max, N = number of bins",
+     "caption": "M2 s. 56 · Page 113"
+    },
+    {
+     "type": "p",
+     "text": "**Equal-depth (frequency)** binning puts about the same number of values in each bin. Equal width is simplest but outliers dominate and skew is not handled."
+    },
+    {
+     "type": "p",
+     "text": "**One-hot (dummy) encoding** turns a categorical attribute into one binary column per value. **Label encoding** maps categories to integers 0, 1, 2, … (M2 s. 57 · Page 114)."
+    }
+   ]
+  },
+  {
+   "title": "Inductive learning and hypotheses (M2 s. 61, 62, 63, 64, 65, 66 · Page 118–123)",
+   "lead": "Any hypothesis that approximates the target function well over a large enough training set will also approximate it well on unseen examples.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Target concept",
+      "f(x)",
+      "Learning type"
+     ],
+     "rows": [
+      [
+       "Discrete",
+       "{Yes, No, Maybe}",
+       "Classification"
+      ],
+      [
+       "Continuous",
+       "[20, 100]",
+       "Regression"
+      ],
+      [
+       "Probability",
+       "[0, 1]",
+       "Probability estimation"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Hypothesis notation for EnjoySport (Sky, AirTemp, Humidity, Wind, Water, Forecast): “?” = any value, “∅” = no value."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Hypothesis",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "(?, Cold, High, ?, ?, ?)",
+       "Positive only on cold, high-humidity days"
+      ],
+      [
+       "(?, ?, ?, ?, ?, ?)",
+       "Most general: every day is positive"
+      ],
+      [
+       "(∅, ∅, ∅, ∅, ∅, ∅)",
+       "Most specific: no day is positive"
+      ]
+     ],
+     "keep": true
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "Attribute types · Slides Case Study 1 (slide 22)",
+   "tags": [
+    "Slides",
+    "Attribute types"
+   ],
+   "problem": [
+    {
+     "type": "table",
+     "head": [
+      "Name",
+      "Gender",
+      "Service Rating",
+      "Is Priority Customer?",
+      "Card Type",
+      "Credit Score",
+      "Is Multiple Account Holder",
+      "Income Level",
+      "Region"
+     ],
+     "rows": [
+      [
+       "Jack",
+       "Male",
+       "5",
+       "Yes",
+       "Platinum",
+       "7.5",
+       "Yes",
+       "Upper",
+       "BGLR"
+      ],
+      [
+       "Jill",
+       "Female",
+       "2",
+       "Yes",
+       "Gold",
+       "8.2",
+       "No",
+       "Middle",
+       "DELHI"
+      ],
+      [
+       "John",
+       "Male",
+       "9",
+       "No",
+       "Gold",
+       "7",
+       "Yes",
+       "Lower",
+       "BGLR"
+      ],
+      [
+       "Mary",
+       "Female",
+       "6",
+       "No",
+       "Gold",
+       "6.0",
+       "No",
+       "Lower",
+       "BGLR"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "A bank wants to segment its customers. Identify the data type and attribute type of each column."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Nine columns of customer data. Types from M2 s. 8, 9, 11 · Page 65–68."
+    },
+    {
+     "label": "Name",
+     "text": "Only distinguishes customers → **nominal**, categorical (an identifier; not used as a feature)."
+    },
+    {
+     "label": "Gender",
+     "text": "Two values, no order → **nominal, binary** (symmetric)."
+    },
+    {
+     "label": "Service Rating",
+     "text": "A rating such as 1–10: order matters, but the gap 2→5 need not equal 6→9 → **ordinal**, discrete."
+    },
+    {
+     "label": "Is Priority Customer?",
+     "text": "Yes/No → **nominal, binary** (asymmetric: “Yes” is the interesting value)."
+    },
+    {
+     "label": "Card Type",
+     "text": "Platinum, Gold, … → **ordinal** (Gold < Platinum < Titanium in card tiers), categorical."
+    },
+    {
+     "label": "Credit Score",
+     "text": "Real number: differences and ratios meaningful → **ratio**, continuous numeric."
+    },
+    {
+     "label": "Is Multiple Account Holder",
+     "text": "Yes/No → **nominal, binary**."
+    },
+    {
+     "label": "Income Level",
+     "text": "Lower < Middle < Upper → **ordinal**, categorical."
+    },
+    {
+     "label": "Region",
+     "text": "BGLR, DELHI → **nominal**, categorical."
+    },
+    {
+     "label": "Data type",
+     "text": "Each row is one customer with a fixed set of attributes → **relational / record data**."
+    }
+   ],
+   "answer": "Nominal: Name, Gender, Priority, Multiple, Region. Ordinal: Service Rating, Card Type, Income Level. Ratio: Credit Score."
+  },
+  {
+   "title": "Data-quality problems · Slides (slide 35)",
+   "tags": [
+    "Slides",
+    "Data quality"
+   ],
+   "problem": [
+    {
+     "type": "table",
+     "head": [
+      "Tid",
+      "Refund",
+      "Marital Status",
+      "Taxable Income",
+      "Cheat"
+     ],
+     "rows": [
+      [
+       "1",
+       "Yes",
+       "Single",
+       "125K",
+       "No"
+      ],
+      [
+       "2",
+       "No",
+       "Married",
+       "100K",
+       "No"
+      ],
+      [
+       "3",
+       "No",
+       "Single",
+       "70K",
+       "No"
+      ],
+      [
+       "4",
+       "Yes",
+       "Married",
+       "120K",
+       "No"
+      ],
+      [
+       "5",
+       "No",
+       "Divorced",
+       "10000K",
+       "Yes"
+      ],
+      [
+       "6",
+       "No",
+       "NULL",
+       "60K",
+       "No"
+      ],
+      [
+       "7",
+       "Yes",
+       "Divorced",
+       "220K",
+       "NULL"
+      ],
+      [
+       "8",
+       "No",
+       "Single",
+       "85K",
+       "Yes"
+      ],
+      [
+       "9",
+       "No",
+       "Married",
+       "90K",
+       "No"
+      ],
+      [
+       "9",
+       "No",
+       "Single",
+       "90K",
+       "No"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Identify every data-quality problem and say how to handle it."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Ten records of tax data. Problem types from M2 s. 25, 26, 27, 28, 34 · Page 82–91."
+    },
+    {
+     "label": "Tid 5: income 10000K",
+     "text": "**Outlier**: “a mistake or a millionaire?” Check the source; if it is an error, correct or remove it; if genuine, keep it or cap it."
+    },
+    {
+     "label": "Tid 6: Marital Status NULL",
+     "text": "**Missing value** in a feature. Impute with the mode (Single or Married) or drop the record."
+    },
+    {
+     "label": "Tid 7: Cheat NULL",
+     "text": "**Missing value** in the target. The record cannot be used for training: remove it (or keep it only for prediction)."
+    },
+    {
+     "label": "Tid 9 twice",
+     "text": "**Inconsistent duplicate**: same Tid, Married vs Single. Keep one record after checking which is correct."
+    }
+   ],
+   "answer": "Outlier (Tid 5), missing feature (Tid 6), missing label (Tid 7), inconsistent duplicate (Tid 9)"
+  },
+  {
+   "title": "Outliers by the IQR rule · Slides Exercise (slide 39)",
+   "tags": [
+    "Slides",
+    "IQR",
+    "Outliers"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Find the outlier in 10, 12, 11, 15, 11, 14, 13, 17, 12, 22, 14, 11 using the inter-quartile range."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 12 values."
+    },
+    {
+     "label": "Formula (M2 s. 38 · Page 95)",
+     "text": "IQR = Q3 − Q1; fences Q1 − 1.5 IQR and Q3 + 1.5 IQR"
+    },
+    {
+     "label": "Sort",
+     "text": "10, 11, 11, 11, 12, 12, 13, 14, 14, 15, 17, 22"
+    },
+    {
+     "label": "Median Q2",
+     "text": "n = 12 is even, so Q2 = average of the 6th and 7th values = (12 + 13)/2 = **12.5**"
+    },
+    {
+     "label": "Q1",
+     "text": "Lower half: 10, 11, 11, 11, 12, 12\nQ1 = (11 + 11)/2 = **11**"
+    },
+    {
+     "label": "Q3",
+     "text": "Upper half: 13, 14, 14, 15, 17, 22\nQ3 = (14 + 15)/2 = **14.5**"
+    },
+    {
+     "label": "IQR",
+     "text": "IQR = 14.5 − 11 = **3.5**\n1.5 × IQR = 1.5 × 3.5 = 5.25"
+    },
+    {
+     "label": "Fences",
+     "text": "Lower = 11 − 5.25 = **5.75**\nUpper = 14.5 + 5.25 = **19.75**"
+    },
+    {
+     "label": "Check each value",
+     "text": "All values from 10 to 17 lie between 5.75 and 19.75.\n22 > 19.75 → **outlier**."
+    }
+   ],
+   "answer": "Q1 = 11, Q3 = 14.5, IQR = 3.5, fences 5.75 and 19.75; outlier 22"
+  },
+  {
+   "title": "Outliers by the 3σ rule · Slides (slide 40)",
+   "tags": [
+    "Slides",
+    "3σ",
+    "Outliers"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A variable is approximately normal with μ = 50 and σ = 5. Which values are outliers by the 3σ rule? Are 33, 47 and 66 outliers?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "μ = 50, σ = 5."
+    },
+    {
+     "label": "Formula (M2 s. 40 · Page 97)",
+     "text": "Lower = μ − 3σ, upper = μ + 3σ"
+    },
+    {
+     "label": "3σ",
+     "text": "3 × 5 = 15"
+    },
+    {
+     "label": "Bounds",
+     "text": "Lower = 50 − 15 = **35**\nUpper = 50 + 15 = **65**"
+    },
+    {
+     "label": "Rule",
+     "text": "Values < 35 or > 65 are outliers (99.7% of normal data lies in [35, 65])."
+    },
+    {
+     "label": "Check",
+     "text": "33 < 35 → outlier\n47 is in [35, 65] → not an outlier\n66 > 65 → outlier"
+    }
+   ],
+   "answer": "Outside [35, 65]; 33 and 66 are outliers"
+  },
+  {
+   "title": "Min-max and z-score scaling · Slides (slide 48)",
+   "tags": [
+    "Slides",
+    "Scaling"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Income ranges from $12,000 to $98,000, with mean $54,000 and standard deviation $16,000. Scale an income of $73,600 (a) by min-max normalisation to [0, 1], (b) by z-score."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "min = 12,000, max = 98,000, new range [0, 1], μ = 54,000, σ = 16,000, v = 73,600."
+    },
+    {
+     "label": "(a) Formula (M2 s. 48 · Page 105)",
+     "text": "v' = {{ v − min // max − min }} (new_max − new_min) + new_min"
+    },
+    {
+     "label": "(a) Numerator",
+     "text": "73,600 − 12,000 = 61,600"
+    },
+    {
+     "label": "(a) Denominator",
+     "text": "98,000 − 12,000 = 86,000"
+    },
+    {
+     "label": "(a) Result",
+     "text": "v' = 61,600/86,000 × (1.0 − 0) + 0 = **0.716**"
+    },
+    {
+     "label": "Slide note",
+     "text": "The slide text says $73,000 but the formula uses 73,600. For $73,000: 61,000/86,000 = 0.709."
+    },
+    {
+     "label": "(b) Formula (M2 s. 48 · Page 105)",
+     "text": "v' = {{ v − μ // σ }}"
+    },
+    {
+     "label": "(b) Result",
+     "text": "v' = (73,600 − 54,000)/16,000 = 19,600/16,000 = **1.225**"
+    }
+   ],
+   "answer": "(a) 0.716  (b) 1.225"
+  },
+  {
+   "title": "Decimal scaling · Practice (method of slide 48)",
+   "tags": [
+    "Practice",
+    "Scaling"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "An attribute takes values −986, 217, 45 and 917. Normalise them by decimal scaling."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Values −986, 217, 45, 917."
+    },
+    {
+     "label": "Formula (M2 s. 48 · Page 105)",
+     "text": "v' = v/10ʲ, j = smallest integer with max |v'| < 1"
+    },
+    {
+     "label": "Largest |v|",
+     "text": "max |v| = 986"
+    },
+    {
+     "label": "Find j",
+     "text": "j = 2: 986/100 = 9.86, not < 1\nj = 3: 986/1000 = 0.986 < 1 ✓ → **j = 3**"
+    },
+    {
+     "label": "Scale",
+     "text": "−986/1000 = **−0.986**\n217/1000 = **0.217**\n45/1000 = **0.045**\n917/1000 = **0.917**"
+    }
+   ],
+   "answer": "j = 3: −0.986, 0.217, 0.045, 0.917"
+  },
+  {
+   "title": "Imputing missing values · Slides (slide 36)",
+   "tags": [
+    "Slides",
+    "Missing values"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Monthly airline passengers (thousands), Jan 1949 – Mar 1950, with May, Jul and Nov 1949 missing:"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Month",
+      "JAN49",
+      "FEB49",
+      "MAR49",
+      "APR49",
+      "MAY49",
+      "JUN49",
+      "JUL49",
+      "AUG49",
+      "SEP49",
+      "OCT49",
+      "NOV49",
+      "DEC49",
+      "JAN50",
+      "FEB50",
+      "MAR50"
+     ],
+     "rows": [
+      [
+       "Passengers",
+       "112",
+       "118",
+       "132",
+       "129",
+       "—",
+       "135",
+       "—",
+       "148",
+       "136",
+       "119",
+       "—",
+       "118",
+       "115",
+       "126",
+       "141"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Fill the gaps by (a) zero, (b) last known value, (c) mean of the observed values, (d) linear interpolation between the neighbours."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "15 months, 12 observed values, gaps at MAY49, JUL49, NOV49. Methods from M2 s. 36 · Page 93."
+    },
+    {
+     "label": "(a) Zero",
+     "text": "MAY49 = 0, JUL49 = 0, NOV49 = 0"
+    },
+    {
+     "label": "(b) Last known value",
+     "text": "MAY49 ← APR49 = 129\nJUL49 ← JUN49 = 135\nNOV49 ← OCT49 = 119"
+    },
+    {
+     "label": "(c) Mean: sum",
+     "text": "Σ = 112 + 118 + 132 + 129 + 135 + 148 + 136 + 119 + 118 + 115 + 126 + 141 = 1529"
+    },
+    {
+     "label": "(c) Mean",
+     "text": "1529/12 = **127.42** for all three gaps"
+    },
+    {
+     "label": "Slide note",
+     "text": "The slide’s mean column shows 284.54, the mean of the full 1949–1960 series rather than of these 15 months."
+    },
+    {
+     "label": "(d) Linear interpolation",
+     "text": "MAY49 = (APR + JUN)/2 = (129 + 135)/2 = **132**\nJUL49 = (JUN + AUG)/2 = (135 + 148)/2 = **141.5**\nNOV49 = (OCT + DEC)/2 = (119 + 118)/2 = **118.5**"
+    },
+    {
+     "label": "Compare",
+     "text": "Zero badly distorts the series; last value and interpolation follow its shape. The slide’s spline column gives 128.3, 144.7, 116.2, close to linear interpolation."
+    }
+   ],
+   "answer": "Last value 129, 135, 119; mean 127.42; interpolation 132, 141.5, 118.5"
+  },
+  {
+   "title": "Stratified split of Iris · Slides (slide 43)",
+   "tags": [
+    "Slides",
+    "Sampling"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Iris has 50 Setosa, 50 Versicolor and 50 Virginica. A random 2/3–1/3 split gave training 38/28/34 and test 12/22/16. (a) What is wrong? (b) What would a stratified split give?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "150 flowers, 3 equal classes; train 100, test 50."
+    },
+    {
+     "label": "(a) Class shares in training",
+     "text": "Setosa 38/100 = 38%, Versicolor 28/100 = 28%, Virginica 34/100 = 34%\nThe full data has 33.3% each, so the training set is **not representative**: Versicolor is under-represented. The test set (12/22/16) is skewed the other way; train and test are not independent of each other."
+    },
+    {
+     "label": "(b) Stratified rule",
+     "text": "Sample 2/3 of **each class** separately (M2 s. 44 · Page 101)."
+    },
+    {
+     "label": "(b) Per class",
+     "text": "2/3 × 50 = 33.3 → 33 or 34 per class in training (e.g. 33, 34, 33 = 100)\nTest: 17, 16, 17 = 50"
+    }
+   ],
+   "answer": "Stratified: train ≈ 33/34/33, test ≈ 17/16/17"
+  },
+  {
+   "title": "Equal-width and equal-depth binning · Practice (method of slide 56)",
+   "tags": [
+    "Practice",
+    "Binning"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Discretise the prices 4, 8, 15, 21, 21, 24, 25, 28, 34 into 3 bins by (a) equal width, (b) equal depth."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 9 sorted values, N = 3 bins."
+    },
+    {
+     "label": "(a) Formula (M2 s. 56 · Page 113)",
+     "text": "W = (B − A)/N"
+    },
+    {
+     "label": "(a) Width",
+     "text": "A = 4, B = 34\nW = (34 − 4)/3 = 30/3 = **10**"
+    },
+    {
+     "label": "(a) Bin edges",
+     "text": "[4, 14), [14, 24), [24, 34]"
+    },
+    {
+     "label": "(a) Bins",
+     "text": "Bin 1: 4, 8\nBin 2: 15, 21, 21\nBin 3: 24, 25, 28, 34"
+    },
+    {
+     "label": "(b) Depth",
+     "text": "9 values / 3 bins = **3 values per bin**"
+    },
+    {
+     "label": "(b) Bins",
+     "text": "Bin 1: 4, 8, 15\nBin 2: 21, 21, 24\nBin 3: 25, 28, 34"
+    }
+   ],
+   "answer": "(a) {4, 8}, {15, 21, 21}, {24, 25, 28, 34}  (b) {4, 8, 15}, {21, 21, 24}, {25, 28, 34}"
+  },
+  {
+   "title": "One-hot and label encoding · Practice (method of slide 57)",
+   "tags": [
+    "Practice",
+    "Encoding"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Encode the Card Type column of Case Study 1 (Platinum, Gold, Gold, Gold) and the Region column (BGLR, DELHI, BGLR, BGLR) (a) by label encoding, (b) by one-hot encoding."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Card Type values {Gold, Platinum}; Region values {BGLR, DELHI}."
+    },
+    {
+     "label": "(a) Label encoding",
+     "text": "Assign integers in alphabetical order:\nCard Type: Gold = 0, Platinum = 1 → 1, 0, 0, 0\nRegion: BGLR = 0, DELHI = 1 → 0, 1, 0, 0"
+    },
+    {
+     "label": "(b) One-hot",
+     "text": "| Customer | Card_Gold | Card_Platinum | Region_BGLR | Region_DELHI |\n|---|---|---|---|---|\n| Jack | 0 | 1 | 1 | 0 |\n| Jill | 1 | 0 | 0 | 1 |\n| John | 1 | 0 | 1 | 0 |\n| Mary | 1 | 0 | 1 | 0 |"
+    },
+    {
+     "label": "When to use which",
+     "text": "Label encoding suits ordinal attributes (it implies an order). One-hot suits nominal attributes like Region, where no order exists."
+    }
+   ],
+   "answer": "See the encoded tables"
+  },
+  {
+   "title": "Preparing survey data · Slides Problem Type 3 (slide 58)",
+   "tags": [
+    "Slides",
+    "Pre-processing"
+   ],
+   "problem": [
+    {
+     "type": "table",
+     "head": [
+      "Features liked",
+      "Features to improve",
+      "Similar app?",
+      "Pay per month",
+      "Rate game (1–10)",
+      "Rate social media connect (1–5)",
+      "Shopping facility (1–10)",
+      "Recommend to a friend",
+      "Education"
+     ],
+     "rows": [
+      [
+       "Graphics",
+       "Usability",
+       "No",
+       "$35",
+       "8",
+       "5",
+       "4",
+       "High",
+       "School"
+      ],
+      [
+       "Interactive",
+       "More features",
+       "",
+       "Rs.500",
+       "8",
+       "3",
+       "6",
+       "Low",
+       "College"
+      ],
+      [
+       "Graphics",
+       "",
+       "Yes",
+       "Rs.250",
+       "7",
+       "5",
+       "6",
+       "Medium",
+       "School"
+      ],
+      [
+       "Cheap",
+       "Creativity",
+       "Yes",
+       "$20",
+       "7",
+       "5",
+       "8",
+       "High",
+       "College"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Question: Identify the basic preprocessing & data cleaning required for this case."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Four survey responses with nine columns. Steps from M2 s. 31, 34, 46, 57 · Page 88–114."
+    },
+    {
+     "label": "Missing values",
+     "text": "“Similar app?” is blank for row 2 and “Features to improve” is blank for row 3. Impute the mode (Yes) for the binary column; mark “None” or impute the mode for the text column."
+    },
+    {
+     "label": "Inconsistent units",
+     "text": "“Pay per month” mixes $ and Rs. Convert all to one currency (e.g. Rs., at a fixed rate) and store as a number."
+    },
+    {
+     "label": "Different rating scales",
+     "text": "Game and shopping are rated 1–10, social media 1–5. Rescale to a common range with min-max normalisation."
+    },
+    {
+     "label": "Encode ordinal columns",
+     "text": "“Recommend to a friend”: Low = 0, Medium = 1, High = 2 (label encoding). “Education”: School = 0, College = 1."
+    },
+    {
+     "label": "Encode nominal columns",
+     "text": "“Features liked” and “Features to improve” are nominal text → one-hot encoding. “Similar app?” → binary 0/1."
+    }
+   ],
+   "answer": "Impute blanks, unify currency, rescale ratings, label-encode ordinal, one-hot nominal"
+  },
+  {
+   "title": "Hypothesis space · Slides (slides 63–66)",
+   "tags": [
+    "Slides",
+    "Hypotheses"
+   ],
+   "problem": [
+    {
+     "type": "table",
+     "head": [
+      "Sky",
+      "AirTemp",
+      "Humidity",
+      "Wind",
+      "Water",
+      "Forecast",
+      "EnjoySport?"
+     ],
+     "rows": [
+      [
+       "Sunny",
+       "Warm",
+       "Normal",
+       "Strong",
+       "Warm",
+       "Same",
+       "Yes"
+      ],
+      [
+       "Sunny",
+       "Warm",
+       "High",
+       "Strong",
+       "Warm",
+       "Same",
+       "Yes"
+      ],
+      [
+       "Rainy",
+       "Cold",
+       "High",
+       "Strong",
+       "Warm",
+       "Change",
+       "No"
+      ],
+      [
+       "Sunny",
+       "Warm",
+       "High",
+       "Strong",
+       "Cool",
+       "Change",
+       "Yes"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "(a) What type of target concept is EnjoySport? (b) Write the most general and the most specific hypothesis. (c) Does h = (?, Cold, High, ?, ?, ?) classify the four days correctly?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Four days, six attributes, target Yes/No. Notation from M2 s. 66 · Page 123."
+    },
+    {
+     "label": "(a)",
+     "text": "f(x) ∈ {Yes, No} → **discrete**, so this is classification."
+    },
+    {
+     "label": "(b)",
+     "text": "Most general: **(?, ?, ?, ?, ?, ?)**, every day is positive.\nMost specific: **(∅, ∅, ∅, ∅, ∅, ∅)**, no day is positive."
+    },
+    {
+     "label": "(c) Apply h to each day",
+     "text": "Day 1: AirTemp Warm ≠ Cold → h says No; actual Yes ✗\nDay 2: Warm ≠ Cold → No; actual Yes ✗\nDay 3: Cold and High → Yes; actual No ✗\nDay 4: Warm ≠ Cold → No; actual Yes ✗"
+    },
+    {
+     "label": "(c) Conclude",
+     "text": "h gets **all 4 days wrong**; it is not consistent with the training data."
+    }
+   ],
+   "answer": "Discrete; (?,…,?) and (∅,…,∅); h misclassifies all 4 days"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Concept",
+   "front": "Nominal (M2 s. 9 · Page 66)",
+   "back": "Distinctness only: zip code, eye colour"
+  },
+  {
+   "tag": "Concept",
+   "front": "Ordinal",
+   "back": "Distinctness + order: grades, rankings"
+  },
+  {
+   "tag": "Concept",
+   "front": "Interval",
+   "back": "+ differences: °C, dates; no true zero"
+  },
+  {
+   "tag": "Concept",
+   "front": "Ratio",
+   "back": "+ ratios: Kelvin, length, counts, income"
+  },
+  {
+   "tag": "Formula",
+   "front": "IQR fences (M2 s. 38 · Page 95)",
+   "back": "Q1 − 1.5 IQR, Q3 + 1.5 IQR"
+  },
+  {
+   "tag": "Formula",
+   "front": "3σ rule (M2 s. 40 · Page 97)",
+   "back": "μ ± 3σ holds 99.7%"
+  },
+  {
+   "tag": "Formula",
+   "front": "Min-max (M2 s. 48 · Page 105)",
+   "back": "(v − min)/(max − min) × (new_max − new_min) + new_min"
+  },
+  {
+   "tag": "Formula",
+   "front": "Z-score",
+   "back": "(v − μ)/σ"
+  },
+  {
+   "tag": "Formula",
+   "front": "Decimal scaling",
+   "back": "v/10ʲ, smallest j with max |v′| < 1"
+  },
+  {
+   "tag": "Formula",
+   "front": "Equal-width bin (M2 s. 56 · Page 113)",
+   "back": "W = (B − A)/N"
+  },
+  {
+   "tag": "Concept",
+   "front": "Stratified sampling",
+   "back": "Sample each class in proportion"
+  },
+  {
+   "tag": "Concept",
+   "front": "One-hot vs label",
+   "back": "One-hot for nominal; label for ordinal"
+  },
+  {
+   "tag": "Concept",
+   "front": "Most general hypothesis",
+   "back": "(?, ?, ?, ?, ?, ?)"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "q": "Temperature in °C is…",
+   "options": [
+    "Nominal",
+    "Ordinal",
+    "Interval",
+    "Ratio"
+   ],
+   "answer": 2,
+   "explain": "Differences meaningful, no true zero.",
+   "set": "Types"
+  },
+  {
+   "type": "mcq",
+   "q": "Grades A, B, C are…",
+   "options": [
+    "Nominal",
+    "Ordinal",
+    "Interval",
+    "Ratio"
+   ],
+   "answer": 1,
+   "explain": "Ordered categories.",
+   "set": "Types"
+  },
+  {
+   "type": "numeric",
+   "q": "Q1 = 10, Q3 = 20. Upper IQR fence?",
+   "answer": 35,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "20 + 15.",
+   "set": "Outliers"
+  },
+  {
+   "type": "numeric",
+   "q": "μ = 50, σ = 5. Lower 3σ bound?",
+   "answer": 35,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "50 − 15.",
+   "set": "Outliers"
+  },
+  {
+   "type": "numeric",
+   "q": "Min-max to [0, 1]: v = 73,600, min 12,000, max 98,000.",
+   "answer": 0.716,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "61,600/86,000.",
+   "set": "Scaling"
+  },
+  {
+   "type": "numeric",
+   "q": "z-score: v = 73,600, μ = 54,000, σ = 16,000.",
+   "answer": 1.225,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "19,600/16,000.",
+   "set": "Scaling"
+  },
+  {
+   "type": "numeric",
+   "q": "Equal-width bins: min 4, max 34, N = 3. Width?",
+   "answer": 10,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "30/3.",
+   "set": "Binning"
+  },
+  {
+   "type": "mcq",
+   "q": "Region (BGLR, DELHI, MUMBAI) should be encoded by…",
+   "options": [
+    "Label encoding",
+    "One-hot encoding",
+    "Min-max",
+    "Binning"
+   ],
+   "answer": 1,
+   "explain": "Nominal, no order.",
+   "set": "Encoding"
+  },
+  {
+   "type": "mcq",
+   "q": "Over-sampling the rare class fixes…",
+   "options": [
+    "Missing values",
+    "Imbalanced training data",
+    "Outliers",
+    "Duplicates"
+   ],
+   "answer": 1,
+   "explain": "M2 s. 45 · Page 102",
+   "set": "Sampling"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "IQR fences",
+   "formula": "Q1 − 1.5 IQR,  Q3 + 1.5 IQR",
+   "note": "M2 s. 38 · Page 95"
+  },
+  {
+   "name": "3σ bounds",
+   "formula": "μ − 3σ,  μ + 3σ",
+   "note": "M2 s. 40 · Page 97"
+  },
+  {
+   "name": "Min-max",
+   "formula": "v' = {{ v − min // max − min }} (new_max − new_min) + new_min",
+   "note": "M2 s. 48 · Page 105"
+  },
+  {
+   "name": "Z-score",
+   "formula": "v' = {{ v − μ // σ }}",
+   "note": "M2 s. 48 · Page 105"
+  },
+  {
+   "name": "Decimal scaling",
+   "formula": "v' = v/10ʲ",
+   "note": "M2 s. 48 · Page 105"
+  },
+  {
+   "name": "Equal-width bin",
+   "formula": "W = (B − A)/N",
+   "note": "M2 s. 56 · Page 113"
+  }
+ ]
+}

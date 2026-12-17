@@ -1,79 +1,23 @@
 {
   "school": {
     "name": "The Classroom",
-    "tagline": "learn it, practise it, score it",
-    "welcome": "Welcome to class!",
-    "intro": "Pick a course to start. Every chapter has a lesson, worked problems you reveal step by step, a lab bench to play with, flashcards, a pop quiz and a printable cheat sheet. Your stars are saved in this browser.",
-    "schedule": {
-      "title": "📅 MFML first pass: 25–29 Nov",
-      "intro": "Every MFML chapter by Sunday 29 Nov, about 25 hours. Time follows the end-sem marks. P-numbers are Sourabh sir's Solved Practice Set. Start each day with 20 minutes of redoing yesterday's mistakes.",
-      "open": true,
-      "tables": [
-        {
-          "title": "Day by day",
-          "head": [
-            "Day",
-            "Hours",
-            "Chapters (marks in last 3 papers /120)",
-            "Practice set",
-            "Past papers"
-          ],
-          "leftCols": 3,
-          "rows": [
-            [
-              "Wed 25 Nov",
-              "2",
-              "Linear systems, rank, basis, subspace (17)",
-              "P1–P6",
-              "Sep 2025 Q1, Feb 2026 Q2"
-            ],
-            [
-              "Thu 26 Nov (leave)",
-              "8",
-              "Eigen/SVD/Cholesky (17) · Inner products, Gram–Schmidt (10) · Vector calculus (7) · Gradient descent and line search (11)",
-              "P12–P18, P7–P11, P19–P25, P26–P30",
-              "Feb 2026 Q1, Mar 2026 Q1–Q3, Feb 2026 Q3a, Q4"
-            ],
-            [
-              "Fri 27 Nov",
-              "3",
-              "Momentum and optimisers (11)",
-              "P31–P34",
-              "Sep 2025 Q4, Mar 2026 Q4"
-            ],
-            [
-              "Sat 28 Nov",
-              "6",
-              "Lagrange, KKT, dual (9) · PCA (10) · Hard-margin SVM",
-              "P35–P47",
-              "Feb 2026 Q3b–d, Q5, Mar 2026 Q5, Sep 2025 Q2–Q3"
-            ],
-            [
-              "Sun 29 Nov",
-              "6",
-              "Soft margin and kernels (SVM total 28) · full 40-mark mock",
-              "P48–P52, Practice Paper",
-              "Sep 2025 Q5–Q6, Mar 2026 Q6"
-            ]
-          ],
-          "note": "After the 29th, use the Math slots already in your timetable for timed papers: 1 Dec Feb 2026, 2 Dec Mar 2026 and Sep 2025, 5 Dec formula pages only."
-        }
-      ]
-    }
+    "tagline": "learn it. practise it. ate it.",
+    "welcome": "Academics era 📚✨",
+    "intro": "Pick a course and lock in. Every chapter has a lesson, worked problems you reveal step by step, a lab to mess around in, flashcards, a pop quiz and a cheat sheet. Your stars save in this browser: no login drama."
   },
   "semesters": [
     {
       "id": "sem1",
       "title": "Semester 1",
       "subtitle": "M.Tech AIML · BITS Pilani WILP · 2026",
-      "current": true,
+      "current": false,
       "courses": [
         {
           "id": "aiml-zg511",
           "code": "AIML ZG511",
           "title": "Deep Neural Networks",
           "room": "Room 511",
-          "color": "#4318FF",
+          "color": "#D9631E",
           "teacher": "Prof. Eht E Sham",
           "description": "- **Practise in this order:** Sham sir's question banks (with his solutions) → Sourabh sir's Solved Practice Set and Practice Paper\n- **Learn the method, not the numbers:** in Sham sir's bank only the numbers change\n- **No coding questions.** Write every step: step marking applies",
           "chapters": [
@@ -379,7 +323,7 @@
                     },
                     {
                       "name": "Past papers (average)",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     }
                   ],
                   "rows": [
@@ -492,7 +436,7 @@
                     },
                     {
                       "name": "Post-mid",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     }
                   ],
                   "rows": [
@@ -548,7 +492,7 @@
                     },
                     {
                       "name": "Only past papers",
-                      "color": "#4318FF",
+                      "color": "#5C3A21",
                       "items": [
                         "Linear layers without activations collapse into one · *forward & backprop*",
                         "Draw a computational graph · *forward & backprop*",
@@ -609,7 +553,7 @@
                     },
                     {
                       "name": "past papers",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     },
                     {
                       "name": "Sourabh sir",
@@ -1699,7 +1643,7 @@
                   "series": [
                     {
                       "name": "Marks in the last three papers (/110)",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     }
                   ],
                   "rows": [
@@ -1915,49 +1859,13 @@
                 ],
                 "note": "All three papers are solved step by step in the Exam hall. The Sep 2025 paper came with an official answer key and marking scheme; its numbers were re-checked.",
                 "more": true
-              },
-              {
-                "title": "The last two DNN days (from the study timetable)",
-                "head": [
-                  "Day",
-                  "Hours",
-                  "Topics",
-                  "Sham sir's bank",
-                  "Sourabh sir"
-                ],
-                "leftCols": 3,
-                "rows": [
-                  [
-                    "Thu 3 Dec (leave)",
-                    "8",
-                    "Optimization & Regularization (4 h) · RNN, LSTM, GRU (3 h) · formula pages (1 h)",
-                    "Concluding §1–11, then §12–15, with the Solutions PDF",
-                    "P41–P50, P21–P29"
-                  ],
-                  [
-                    "Fri 4 Dec (leave)",
-                    "8",
-                    "Attention & Transformers (3 h) · CNN + forward/backprop redo (2 h) · Sep 2025 paper timed (2 h) · formulas + printout check (1 h)",
-                    "Concluding §16–17, Transformer case studies; pre-mid Q36–Q49, Q15–Q35",
-                    "P30–P40"
-                  ],
-                  [
-                    "Sat 5 Dec",
-                    "",
-                    "**DNN exam, morning**",
-                    "",
-                    ""
-                  ]
-                ],
-                "note": "Solve from a blank page first, then open the solution. Write every step: Sham sir gives step marks.",
-                "more": true
               }
             ],
             "tiles": [
               {
                 "big": "5 × 8",
                 "label": "questions × marks, one per topic",
-                "color": "#4318FF"
+                "color": "#5C3A21"
               },
               {
                 "big": "60%",
@@ -1972,7 +1880,7 @@
               {
                 "big": "Sat 5 Dec",
                 "label": "open book · clean watermarked slides only",
-                "color": "#7551FF"
+                "color": "#A0522D"
               }
             ],
             "moreLabel": "More detail: who covers what, marks per chapter, every past question, the 3–4 Dec plan"
@@ -2056,7 +1964,7 @@
           "code": "AIML ZC418",
           "title": "Introduction to Statistical Methods",
           "room": "Room 418",
-          "color": "#7551FF",
+          "color": "#C9831F",
           "teacher": "Prof. Srinath R Naidu",
           "description": "- **Textbooks:** T1 Kaptein et al., *Statistics for Data Scientists*; T2 Devore, *Probability and Statistics for Engineering and the Sciences*; T3 Brockwell & Davis, *Introduction to Time Series and Forecasting*\n- **Exam:** EC-3 comprehensive\n- **Format:** open book · 40% of the course\n- **Pre-mid syllabus:** CS 1–7 (up to module 7; CS 8 is the review), on average 5.6 of 40 end-sem marks (14%); CS 9 onwards gives the other 34.4 (86%)",
           "chapters": [
@@ -2083,6 +1991,22 @@
               "title": "Exam formulas",
               "blurb": "Formulas to find fast in the exam, with their slide and page numbers.",
               "file": "content/sem1/aiml-zc418/exam-day.json"
+            },
+            {
+              "id": "ref-quick",
+              "group": "Reference",
+              "label": "cos√ card",
+              "title": "Quick reference: trig, derivatives, roots",
+              "blurb": "Any angle's sin, cos, tan; popular derivatives and rules; roots, e, logs.",
+              "file": "content/sem1/aiml-zc418/ref-quick.json"
+            },
+            {
+              "id": "ref-tables",
+              "group": "Reference",
+              "label": "Tables",
+              "title": "Statistical tables: z, t, χ², F",
+              "blurb": "How to read each one, then the full table.",
+              "file": "content/sem1/aiml-zc418/ref-tables.json"
             },
             {
               "id": "ch09",
@@ -2168,7 +2092,6 @@
               "number": 3,
               "title": "Conditional & Total Probability",
               "blurb": "Conditioning, independence, the law of total probability.",
-              "comingSoon": true,
               "weight": {
                 "marks": 13,
                 "outOf": 360,
@@ -2177,14 +2100,14 @@
               "phase": "pre",
               "needs": [
                 "ch02"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc418/ch03-conditional-probability.json"
             },
             {
               "id": "ch07",
               "number": 7,
               "title": "Sampling & Estimation",
               "blurb": "Sampling distributions, CLT, point and interval estimation.",
-              "comingSoon": true,
               "weight": {
                 "marks": 12,
                 "outOf": 360,
@@ -2193,14 +2116,14 @@
               "phase": "pre",
               "needs": [
                 "ch06"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc418/ch07-sampling-estimation.json"
             },
             {
               "id": "ch05",
               "number": 5,
               "title": "Random Variables",
               "blurb": "Discrete and continuous, expectation, variance, joint distributions.",
-              "comingSoon": true,
               "weight": {
                 "marks": 11,
                 "outOf": 360,
@@ -2209,14 +2132,14 @@
               "phase": "pre",
               "needs": [
                 "ch02"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc418/ch05-random-variables.json"
             },
             {
               "id": "ch15",
               "number": 15,
               "title": "Gaussian Mixture Models & EM",
               "blurb": "Soft clustering, mixtures of Gaussians, expectation-maximisation.",
-              "comingSoon": true,
               "weight": {
                 "marks": 8,
                 "outOf": 360,
@@ -2226,27 +2149,27 @@
               "needs": [
                 "ch06",
                 "ch10"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc418/ch15-gmm-em.json"
             },
             {
               "id": "ch01",
               "number": 1,
               "title": "Descriptive Statistics",
               "blurb": "Central tendency, spread, skew, outliers, five-number summary.",
-              "comingSoon": true,
               "weight": {
                 "marks": 5,
                 "outOf": 360,
                 "papers": "1 of 9"
               },
-              "phase": "pre"
+              "phase": "pre",
+              "file": "content/sem1/aiml-zc418/ch01-descriptive-statistics.json"
             },
             {
               "id": "ch04",
               "number": 4,
               "title": "Bayes' Theorem & Naïve Bayes",
               "blurb": "Bayes with proof, Naïve Bayes classification, Laplace smoothing.",
-              "comingSoon": true,
               "weight": {
                 "marks": 4,
                 "outOf": 360,
@@ -2255,27 +2178,27 @@
               "phase": "pre",
               "needs": [
                 "ch03"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc418/ch04-bayes-naive-bayes.json"
             },
             {
               "id": "ch02",
               "number": 2,
               "title": "Probability Basics",
               "blurb": "Axioms, addition rule, mutually exclusive vs independent events.",
-              "comingSoon": true,
               "weight": {
                 "marks": 3,
                 "outOf": 360,
                 "papers": "1 of 9"
               },
-              "phase": "pre"
+              "phase": "pre",
+              "file": "content/sem1/aiml-zc418/ch02-probability-basics.json"
             },
             {
               "id": "ch06",
               "number": 6,
               "title": "Probability Distributions",
               "blurb": "Bernoulli, Binomial, Poisson, Normal; t, F and χ² introduced.",
-              "comingSoon": true,
               "weight": {
                 "marks": 2,
                 "outOf": 360,
@@ -2284,14 +2207,14 @@
               "phase": "pre",
               "needs": [
                 "ch05"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc418/ch06-probability-distributions.json"
             },
             {
               "id": "ch13",
               "number": 13,
               "title": "Time Series Models",
               "blurb": "AR, MA, ARMA, ARIMA.",
-              "comingSoon": true,
               "weight": {
                 "marks": 0,
                 "outOf": 360,
@@ -2301,7 +2224,8 @@
               "needs": [
                 "ch12",
                 "ch11"
-              ]
+              ],
+              "file": "content/sem1/aiml-zc418/ch13-time-series-models.json"
             }
           ],
           "weightage": {
@@ -2312,7 +2236,7 @@
               {
                 "big": "34.4 of 40",
                 "label": "post-mid on average (86%): CS 9 onwards",
-                "color": "#4318FF"
+                "color": "#5C3A21"
               },
               {
                 "big": "5.6 of 40",
@@ -2327,7 +2251,7 @@
               {
                 "big": "3.7 of 40",
                 "label": "pre-mid in the three past make-ups",
-                "color": "#7551FF"
+                "color": "#A0522D"
               }
             ],
             "tables": [
@@ -2411,7 +2335,7 @@
                     },
                     {
                       "name": "Past papers (average)",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     }
                   ],
                   "rows": [
@@ -2776,7 +2700,7 @@
                   "series": [
                     {
                       "name": "Marks in nine papers",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     }
                   ],
                   "rows": [
@@ -3010,7 +2934,7 @@
                     },
                     {
                       "name": "Post-mid (CS 9–15)",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     }
                   ],
                   "rows": [
@@ -3415,7 +3339,8 @@
           "groupIntros": {
             "Solve first": "Saurabh sir's end-sem practice set. Start with hypothesis testing, then time series. Try each problem on paper before revealing the steps.",
             "On the day of the exam": "Formulas collected while studying.",
-            "Exam hall": "Past end-sem papers, solved with the slide formulas. Try each one with a 2-hour timer first."
+            "Exam hall": "Past end-sem papers, solved with the slide formulas. Try each one with a 2-hour timer first.",
+            "Reference": "Look-up pages: the floating cos√ card in full, and the z, t, χ² and F tables."
           }
         },
         {
@@ -3423,7 +3348,7 @@
           "code": "AIML ZG565",
           "title": "Machine Learning",
           "room": "Room 565",
-          "color": "#3965FF",
+          "color": "#A65A3C",
           "teacher": "Prof. Amit Sharma",
           "description": "- **Solved here from Sourabh sir:** [all 50 Solved Problems](#/sem1/aiml-zg565/p-50/worked) and [Practice Paper 01](#/sem1/aiml-zg565/p-pp01/worked)\n- **Sourabh sir's files:** `ML_ZG565_50_Solved_Practice_Problems.pdf` and `ML_ZG565_Practice_Paper_01.pdf` (Endsem Practice materials); `Machine Learning Handbook.pdf` and `ML_Practice_Set_Complete_Modules_1-5.pdf` (Companion PDFs)\n- **Textbook:** T1 Mitchell, *Machine Learning*\n- **Reference books:** R1 Bishop, *Pattern Recognition and Machine Learning*; R2 Tan, Steinbach and Kumar, *Introduction to Data Mining*\n- **Pre-mid syllabus:** everything up to information gain in decision trees (about 13% of end-sem marks)",
           "weightage": {
@@ -3438,7 +3363,7 @@
                   "series": [
                     {
                       "name": "Five end-sems (average)",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     },
                     {
                       "name": "Practice Paper 01",
@@ -3922,14 +3847,14 @@
               "label": "CS 1",
               "title": "Introduction",
               "blurb": "What ML is, how a learning system is designed, issues in ML.",
-              "comingSoon": true,
               "weight": {
                 "pattern": "5–10 for CS 1–6 together"
               },
               "phase": "pre",
               "sourabh": [
                 "**Handbook** p. 8–12 · **Practice Set** module 1"
-              ]
+              ],
+              "file": "content/sem1/aiml-zg565/ch01-introduction.json"
             },
             {
               "id": "ch02",
@@ -3937,14 +3862,14 @@
               "label": "CS 2",
               "title": "Maths Preliminaries and ML Workflow",
               "blurb": "Linear algebra, calculus, probability, information theory, data pre-processing.",
-              "comingSoon": true,
               "weight": {
                 "pattern": "5–10 for CS 1–6 together"
               },
               "phase": "pre",
               "sourabh": [
                 "**Handbook** p. 13–19 · **Practice Set** module 2"
-              ]
+              ],
+              "file": "content/sem1/aiml-zg565/ch02-ml-workflow.json"
             },
             {
               "id": "p-50",
@@ -4040,7 +3965,7 @@
           "code": "AIML ZC416",
           "title": "Mathematical Foundations for Machine Learning",
           "room": "Room 416",
-          "color": "#E3478B",
+          "color": "#C8553D",
           "teacher": "Prof. Saurabh",
           "description": "- **Textbooks:** T1 Deisenroth, Faisal & Ong, *Mathematics for Machine Learning*; T2 Aggarwal, *Linear Algebra and Optimization*\n- **Reference books:** R1 Hoffman & Kunze, *Linear Algebra*; R2 Kreyszig, *Advanced Engineering Mathematics*\n- **Pre-mid syllabus:** lectures 1–8 (up to module 8) (linear algebra, decompositions, vector calculus): 35–45% of the end-sem marks. Do not skip them.\n- **Lectures not written yet: read first, video only if stuck** (Lectures 9, 11–16 have this inside the card):\n| Lectures | Needs first | Read first (slides + Sourabh sir) | One video, only if stuck |\n| L1–2 Linear systems, rank, basis | nothing | `Lecture_1.pdf`, `Lecture_2.pdf`; `Lecture_1_Companion`, `Lecture_2_Companion`; P1–P6 | [Column space and null space](https://www.youtube.com/watch?v=uQhTuRlWMxw) |\n| L4–5 Eigenvalues, SVD | Ax = 0 (L1–2) | `Lecture_4.pdf`, `Lecture_5.pdf`; `Lecture_4_Companion`, `Lecture_5_Companion`; P12–P18 | [Eigenvectors and eigenvalues](https://www.youtube.com/watch?v=PFDu9oVAE-g); SVD only if stuck: [SVD overview](https://www.youtube.com/watch?v=gXbThCXjZFM) |\n| L3 Inner products, Gram–Schmidt | leading minors (L4) | `Lecture_3.pdf` p. 4–9, 13–25; `Lecture_3_Companion`; P7–P11 | [Gram–Schmidt (Oxford)](https://www.youtube.com/watch?v=RoI0InFNVSs) |\n| L6–8 Vector calculus | school derivatives | `Lecture_6.pdf`–`Lecture_8.pdf`; `Lecture_6_Companion`, `Lecture_7_Companion`, `lecture_8_Companion`; P19–P25 | [Positive definite and minima](https://www.youtube.com/watch?v=cfn2ZUuWPd0) (the Hessian test) |\n| L11, L14 Lagrange, KKT | gradient (L6–8) | `Lecture_11.pdf` p. 20–34; `Lecture_14.pdf` p. 3–11; `Lagrange-KKT-Duality-Practice-Set`; P35–P39 | [Visualizing KKT](https://www.youtube.com/watch?v=yDMlNumgZ9E) |",
           "chapters": [
@@ -4524,7 +4449,7 @@
                     },
                     {
                       "name": "Past papers (average)",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     }
                   ],
                   "rows": [
@@ -4605,7 +4530,7 @@
                   "series": [
                     {
                       "name": "Solved Practice Set (problems)",
-                      "color": "#7551FF"
+                      "color": "#A0522D"
                     }
                   ],
                   "rows": [
@@ -4784,7 +4709,7 @@
                     },
                     {
                       "name": "Post-mid (L9–16)",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     }
                   ],
                   "rows": [
@@ -4962,7 +4887,7 @@
                   "series": [
                     {
                       "name": "Marks in the last three papers (/120)",
-                      "color": "#4318FF"
+                      "color": "#5C3A21"
                     }
                   ],
                   "rows": [
@@ -5202,7 +5127,7 @@
               {
                 "big": "6 Q · 40",
                 "label": "questions · marks · 150 minutes, open book",
-                "color": "#4318FF"
+                "color": "#5C3A21"
               },
               {
                 "big": "28 of 40",
@@ -5217,7 +5142,7 @@
               {
                 "big": "Sun 6 Dec",
                 "label": "morning, the day after DNN",
-                "color": "#7551FF"
+                "color": "#A0522D"
               }
             ],
             "moreLabel": "More detail: marks per lecture, every 2026 question, gradient descent"
@@ -5376,7 +5301,493 @@
             "note": "SVM and PCA, which you are doing next in MFML, come back in ML Ch 9 and Ch 14."
           }
         ]
-      }
+      },
+      "research": []
+    },
+    {
+      "id": "sem2",
+      "title": "Semester 2",
+      "subtitle": "M.Tech AIML · BITS Pilani WILP · 2027",
+      "current": true,
+      "research": [],
+      "courses": []
+    }
+  ],
+  "updates": [
+    {
+      "at": "2026-12-16T16:48:25+05:30",
+      "items": [
+        {
+          "icon": "📌",
+          "text": "Last added awesomeness shows the 5 newest; tap Show more for the rest"
+        },
+        {
+          "icon": "👉",
+          "text": "Gradi and your progress now always sit on the right of every header",
+          "href": "#/sem1/aiml-zg511"
+        },
+        {
+          "icon": "🎬",
+          "text": "YouTube explainers added to every paper quest",
+          "href": "#/research"
+        },
+        {
+          "icon": "⚔️",
+          "text": "Paper quests: 10 AI papers ranked E to S, clear them for XP and level up",
+          "href": "#/research"
+        },
+        {
+          "icon": "🔬",
+          "text": "10 must-read AI papers, explained simply, in Research papers",
+          "href": "#/research"
+        },
+        {
+          "icon": "🎲",
+          "text": "Cool random usernames: roll one in your profile, or type your own"
+        },
+        {
+          "icon": "🎓",
+          "text": "AI/ML elective board now matches the Classroom look",
+          "href": "electives/board.html"
+        },
+        {
+          "icon": "📑",
+          "text": "Chapter subtitles split: source on one line, topics on the next"
+        },
+        {
+          "icon": "🍊",
+          "text": "New palette: tangerine & cream"
+        },
+        {
+          "icon": "🔠",
+          "text": "Bigger, easier-to-read text"
+        },
+        {
+          "icon": "✍️",
+          "text": "Handwritten text everywhere: Caveat titles, Patrick Hand for reading"
+        },
+        {
+          "icon": "🟢",
+          "text": "Meet Gradi: the mascot with a quip on every page head (click him)"
+        },
+        {
+          "icon": "🎉",
+          "text": "Confetti when you finish a problem or slay a quiz"
+        },
+        {
+          "icon": "💅",
+          "text": "Whole portal revamped: chunky outlines, hard shadows, pastel everything",
+          "href": "#/sem1"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T16:43:18+05:30",
+      "items": [
+        {
+          "icon": "🧃",
+          "text": "Home got a Gen-Z glow-up: chunky outlines, stickers, a vibe ticker",
+          "href": "#/"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T16:23:47+05:30",
+      "items": [
+        {
+          "icon": "🏛️",
+          "text": "New portal home: greeting, quick launch, notice board",
+          "href": "#/"
+        },
+        {
+          "icon": "🎨",
+          "text": "Flat pastel colours everywhere: no gradients"
+        },
+        {
+          "icon": "↔️",
+          "text": "Wider content area on big screens"
+        },
+        {
+          "icon": "🎓",
+          "text": "AI/ML electives opens in its own tab, from the header"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T16:11:22+05:30",
+      "items": [
+        {
+          "icon": "📈",
+          "text": "New chapter: ISM Time Series Models",
+          "href": "#/sem1/aiml-zc418/ch13/lesson"
+        },
+        {
+          "icon": "🎲",
+          "text": "New chapters: ISM Random Variables and Probability Distributions",
+          "href": "#/sem1/aiml-zc418/ch05/lesson"
+        },
+        {
+          "icon": "🧪",
+          "text": "New chapter: ISM GMM & EM",
+          "href": "#/sem1/aiml-zc418/ch15/lesson"
+        },
+        {
+          "icon": "📊",
+          "text": "New chapters: ISM Descriptive Statistics, Probability Basics, Bayes, Sampling",
+          "href": "#/sem1/aiml-zc418/ch01/lesson"
+        },
+        {
+          "icon": "🤖",
+          "text": "New chapters: ML Introduction and ML Workflow",
+          "href": "#/sem1/aiml-zg565/ch01/lesson"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T15:33:28+05:30",
+      "items": [
+        {
+          "icon": "🧽",
+          "text": "Pending and revisit lists are gone from every course and chapter: a clean slate."
+        },
+        {
+          "icon": "📏",
+          "text": "The elective board now opens at full height: no scrolling inside a box.",
+          "href": "#/electives"
+        },
+        {
+          "icon": "🪟",
+          "text": "Chapter page titles sit on a white card, like the rest of the page."
+        },
+        {
+          "icon": "🎢",
+          "text": "A new home page: the story so far in five epochs, with a ball that does gradient descent (click it).",
+          "href": "#/"
+        },
+        {
+          "icon": "🎓",
+          "text": "The AI/ML elective board now lives in the Classroom, in the Classroom look.",
+          "href": "#/electives"
+        },
+        {
+          "icon": "📐",
+          "text": "ISM Reference: the full cos√ card (any angle, popular derivatives) and the z, t, χ², F tables.",
+          "href": "#/sem1/aiml-zc418/ref-tables/lesson"
+        },
+        {
+          "icon": "🗂️",
+          "text": "Every course has tabs: Academics, Previous papers, Mock tests with an exam timer, Visualisations.",
+          "href": "#/sem1/aiml-zc416/mocks"
+        },
+        {
+          "icon": "🧑‍🚀",
+          "text": "A random avatar and a semester picker, top right."
+        },
+        {
+          "icon": "🧹",
+          "text": "Old day-by-day planners cleaned up; topic rankings kept."
+        }
+      ]
+    }
+  ],
+  "researchLists": {
+    "AI papers for software engineers": {
+      "by": "gkcs",
+      "mode": "quest",
+      "intro": "Ten papers, ranked from E to S by how hard they are. Clear a quest when you have read it to earn XP and level up."
+    }
+  },
+  "research": [
+    {
+      "title": "Neural Machine Translation of Rare Words with Subword Units",
+      "authors": "Sennrich, Haddow, Birch",
+      "venue": "ACL",
+      "year": 2016,
+      "href": "https://arxiv.org/abs/1508.07909",
+      "tag": "Tokenization",
+      "note": "Introduces **Byte-Pair Encoding (BPE)** for text: keep merging the most frequent pair of symbols until you have a fixed vocabulary of subwords. Rare and unseen words become pieces the model already knows. It is how GPT-style models turn text into tokens.",
+      "list": "AI papers for software engineers",
+      "num": 1,
+      "rank": "E",
+      "xp": 100,
+      "skill": "Subword tokenizer",
+      "why": "Warm-up: one simple merging algorithm you can run by hand. Every LLM reads text this way.",
+      "needs": [],
+      "videos": [
+        {
+          "href": "https://www.youtube.com/watch?v=BcxJk4WQVIw",
+          "title": "Byte Pair Encoding: how the BPE algorithm works, step by step"
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=O_Wl0OeKvAs",
+          "title": "Byte-Pair Encoding tutorial: the tokenizer behind GPT and RoBERTa"
+        }
+      ]
+    },
+    {
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "authors": "Wei, Wang, Schuurmans, Bosma, Ichter, Xia, Chi, Le, Zhou",
+      "venue": "NeurIPS",
+      "year": 2022,
+      "href": "https://arxiv.org/abs/2201.11903",
+      "tag": "Prompting",
+      "note": "Show the model a few examples that **write out the steps** before the answer, and big models start reasoning step by step too. Accuracy on maths word problems jumps, with no retraining. The ability only appears at large model sizes.",
+      "list": "AI papers for software engineers",
+      "num": 2,
+      "rank": "E",
+      "xp": 100,
+      "skill": "Step-by-step prompting",
+      "why": "No maths needed: it is about how you prompt. Instantly useful when you build with LLMs.",
+      "needs": [],
+      "videos": [
+        {
+          "href": "https://www.youtube.com/watch?v=bAzgTBIbFNU",
+          "title": "Chain of Thought Prompting Elicits Reasoning in LLMs: paper walkthrough"
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=uBjzYjCqo9U",
+          "title": "Chain of Thought Prompting (prompt engineering series)"
+        }
+      ]
+    },
+    {
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin",
+      "venue": "NeurIPS",
+      "year": 2017,
+      "href": "https://arxiv.org/abs/1706.03762",
+      "tag": "Transformers",
+      "note": "Drops recurrence entirely: the **Transformer** uses scaled dot-product attention, softmax(QKᵀ/√dₖ)V, multi-head attention and positional encoding in an encoder–decoder stack. Every modern LLM descends from this paper.",
+      "course": "aiml-zg511",
+      "chapter": [
+        "#/sem1/aiml-zg511/ch08/lesson",
+        "Ch 8 · Attention, Ch 9 · Transformers"
+      ],
+      "list": "AI papers for software engineers",
+      "num": 3,
+      "rank": "D",
+      "xp": 200,
+      "skill": "Self-attention",
+      "why": "The boss of the early game. Everything after this builds on the Transformer, and your DNN Ch 8–9 already covers most of it.",
+      "needs": [
+        1
+      ],
+      "videos": [
+        {
+          "href": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+          "title": "3Blue1Brown: Attention in transformers, visually explained"
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=g4LNOwWykqg",
+          "title": "Attention Is All You Need explained (Part 1): self-attention and Transformers"
+        }
+      ]
+    },
+    {
+      "title": "Distilling the Knowledge in a Neural Network",
+      "authors": "Hinton, Vinyals, Dean",
+      "venue": "NIPS Deep Learning Workshop",
+      "year": 2015,
+      "href": "https://arxiv.org/abs/1503.02531",
+      "tag": "Model compression",
+      "note": "Train a small **student** model on the softened output probabilities of a big **teacher** (softmax with a temperature T). The \"dark knowledge\" in the wrong-class probabilities teaches far more than hard labels. This is how small, cheap models are made from big ones.",
+      "course": "aiml-zg511",
+      "chapter": [
+        "#/sem1/aiml-zg511/ch04/lesson",
+        "Ch 4 · softmax and cross-entropy"
+      ],
+      "list": "AI papers for software engineers",
+      "num": 4,
+      "rank": "D",
+      "xp": 200,
+      "skill": "Knowledge distillation",
+      "why": "Short paper; needs softmax with temperature and cross-entropy, which you know from DNN Ch 4.",
+      "needs": [],
+      "videos": [
+        {
+          "href": "https://www.youtube.com/watch?v=g1r4Esohw-g",
+          "title": "Knowledge distillation in depth: soft labels and softmax temperature"
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=9guKFI_yVNc",
+          "title": "Dark knowledge: knowledge distillation explained and implemented"
+        }
+      ]
+    },
+    {
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "authors": "Devlin, Chang, Lee, Toutanova",
+      "venue": "NAACL",
+      "year": 2019,
+      "href": "https://arxiv.org/abs/1810.04805",
+      "tag": "Language models",
+      "note": "An **encoder-only** Transformer pre-trained by hiding 15% of words (**masked language modelling**) and guessing whether two sentences follow each other. Then fine-tune with one extra layer for each task. It set new records on 11 NLP benchmarks.",
+      "course": "aiml-zg511",
+      "chapter": [
+        "#/sem1/aiml-zg511/ch09/lesson",
+        "Ch 9 · Transformer families and fine-tuning"
+      ],
+      "list": "AI papers for software engineers",
+      "num": 5,
+      "rank": "C",
+      "xp": 300,
+      "skill": "Masked language modelling",
+      "why": "Needs the Transformer encoder. Adds pre-training objectives and the fine-tuning recipe.",
+      "needs": [
+        3
+      ],
+      "videos": [
+        {
+          "href": "https://www.youtube.com/watch?v=j9toSIRf4RI",
+          "title": "BERT: Pre-training of Deep Bidirectional Transformers (Paper Explained)"
+        }
+      ]
+    },
+    {
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "authors": "Dosovitskiy, Beyer, Kolesnikov, Weissenborn, Zhai, Unterthiner, et al.",
+      "venue": "ICLR",
+      "year": 2021,
+      "href": "https://arxiv.org/abs/2010.11929",
+      "tag": "Vision",
+      "note": "The **Vision Transformer (ViT)**: cut an image into 16×16 patches, flatten each one into a token, add position embeddings and a [CLS] token, and feed it to a plain Transformer encoder. With enough pre-training data it matches or beats CNNs.",
+      "course": "aiml-zg511",
+      "chapter": [
+        "#/sem1/aiml-zg511/ch09/lesson",
+        "Ch 9 · Transformers (ViT)"
+      ],
+      "list": "AI papers for software engineers",
+      "num": 6,
+      "rank": "C",
+      "xp": 300,
+      "skill": "Vision Transformer",
+      "why": "Needs the Transformer encoder. Adds patches, position embeddings and the pre-training-at-scale story.",
+      "needs": [
+        3
+      ],
+      "videos": [
+        {
+          "href": "https://www.youtube.com/watch?v=TrdevFK_am4",
+          "title": "An Image is Worth 16x16 Words (Paper Explained)"
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=pACwNasXgSQ",
+          "title": "Vision Transformer (ViT): overview"
+        }
+      ]
+    },
+    {
+      "title": "Learning Transferable Visual Models From Natural Language Supervision (CLIP)",
+      "authors": "Radford, Kim, Hallacy, Ramesh, Goh, Agarwal, et al.",
+      "venue": "ICML",
+      "year": 2021,
+      "href": "https://arxiv.org/abs/2103.00020",
+      "tag": "Multimodal",
+      "note": "Train an image encoder and a text encoder together on 400 million image–caption pairs so matching pairs land close in the same embedding space (**contrastive learning**). You can then classify images \"zero-shot\" just by writing the class names as text.",
+      "list": "AI papers for software engineers",
+      "num": 7,
+      "rank": "B",
+      "xp": 400,
+      "skill": "Contrastive embeddings",
+      "why": "Two encoders, one shared embedding space, a contrastive loss over huge batches. Needs ViT and Transformers.",
+      "needs": [
+        6
+      ],
+      "videos": [
+        {
+          "href": "https://www.youtube.com/watch?v=T9XSU0pKX2E",
+          "title": "OpenAI CLIP: Connecting Text and Images (Paper Explained)"
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=1n1by-pdSkw",
+          "title": "CLIP: PyTorch implementation walkthrough"
+        }
+      ]
+    },
+    {
+      "title": "Billion-scale Similarity Search with GPUs (FAISS)",
+      "authors": "Johnson, Douze, Jégou",
+      "venue": "IEEE Transactions on Big Data",
+      "year": 2019,
+      "href": "https://arxiv.org/abs/1702.08734",
+      "tag": "Vector search",
+      "note": "How to find the nearest neighbours among **billions of vectors** fast: compress vectors with product quantization and run k-selection on the GPU. It became the **FAISS** library, the engine under many vector databases and RAG systems.",
+      "pre": [
+        "https://www.youtube.com/watch?v=SKrHs03i08Q",
+        "Watch this video first"
+      ],
+      "list": "AI papers for software engineers",
+      "num": 8,
+      "rank": "B",
+      "xp": 400,
+      "skill": "Vector search at scale",
+      "why": "Systems-heavy: product quantization, inverted indexes and GPU k-selection. Watch the video first.",
+      "needs": [],
+      "videos": [
+        {
+          "href": "https://www.youtube.com/watch?v=PNVJvZEkuXo",
+          "title": "Product quantization in Faiss and from scratch"
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=BMYBwbkbVec",
+          "title": "Faiss: vector compression with PQ and IVFPQ (in Python)"
+        }
+      ]
+    },
+    {
+      "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+      "authors": "Shazeer, Mirhoseini, Maziarz, Davis, Le, Hinton, Dean",
+      "venue": "ICLR",
+      "year": 2017,
+      "href": "https://arxiv.org/abs/1701.06538",
+      "tag": "Scaling",
+      "note": "Instead of running every weight for every token, a small **gating network** picks a few \"expert\" sub-networks per input. Parameters grow over 1000×, but compute per token barely moves. This is the **Mixture-of-Experts** idea behind many of today's biggest LLMs.",
+      "list": "AI papers for software engineers",
+      "num": 9,
+      "rank": "A",
+      "xp": 500,
+      "skill": "Mixture of Experts",
+      "why": "Sparse gating, load-balancing losses and splitting experts across many machines. Hard but worth it.",
+      "needs": [],
+      "videos": [
+        {
+          "href": "https://www.youtube.com/watch?v=pLG6d3Yhnj8",
+          "title": "Outrageously Large Neural Networks: the Sparsely-Gated MoE explained"
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=E08nUBDPhIo",
+          "title": "Mixture of Experts (MoE) explained visually"
+        }
+      ]
+    },
+    {
+      "title": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)",
+      "authors": "Ouyang, Wu, Jiang, Almeida, Wainwright, Mishkin, et al.",
+      "venue": "NeurIPS",
+      "year": 2022,
+      "href": "https://arxiv.org/abs/2203.02155",
+      "tag": "Alignment",
+      "note": "The three-step recipe behind ChatGPT: **supervised fine-tuning** on human-written answers, a **reward model** trained on human rankings, then **RLHF** with PPO. A 1.3B InstructGPT was preferred by people over the 175B GPT-3.",
+      "list": "AI papers for software engineers",
+      "num": 10,
+      "rank": "S",
+      "xp": 700,
+      "skill": "RLHF",
+      "why": "Final boss: supervised fine-tuning, a reward model from human rankings, then PPO reinforcement learning. Pulls everything together.",
+      "needs": [
+        3,
+        5
+      ],
+      "videos": [
+        {
+          "href": "https://www.youtube.com/watch?v=EWM9wT3z2kY",
+          "title": "OpenAI InstructGPT: Training LMs to follow instructions with human feedback"
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=buLrWm9T5ME",
+          "title": "The InstructGPT three-stage RLHF pipeline"
+        }
+      ]
     }
   ]
 }

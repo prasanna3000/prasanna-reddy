@@ -1,0 +1,1025 @@
+{
+ "id": "ch02",
+ "title": "Probability Basics",
+ "subtitle": "Contact session 2 · slides CS-2, Pages 15–23, and Webinar 1 of the 4-in-1",
+ "lesson": [
+  {
+   "title": "Lecture 2 at a glance",
+   "lead": "The language of probability: experiments, sample spaces, events and the rules for combining them. About 3 marks directly, but every later lecture uses it.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[Experiments, sample spaces, events](#/sem1/aiml-zc418/ch02/lesson/1)",
+       "CS-2 slides 4, 6, 7, 8, 9 · Page 15–16",
+       "List S; complement, union, intersection"
+      ],
+      [
+       "2",
+       "[Definitions and axioms](#/sem1/aiml-zc418/ch02/lesson/2)",
+       "CS-2 slides 11, 12, 13 · Page 17",
+       "Is this assignment permissible?"
+      ],
+      [
+       "3",
+       "[Addition rule](#/sem1/aiml-zc418/ch02/lesson/3)",
+       "CS-2 slides 15, 16 · Page 18",
+       "P(both) from P(at least one)"
+      ],
+      [
+       "4",
+       "[Mutually exclusive vs independent](#/sem1/aiml-zc418/ch02/lesson/4)",
+       "CS-2 slides 10, 17, 18 · Page 17–19",
+       "Are A and B independent?"
+      ],
+      [
+       "5",
+       "[Counting](#/sem1/aiml-zc418/ch02/lesson/5)",
+       "CS-2 slide 31 · Page 22",
+       "Committees with ⁿCᵣ"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "The one idea",
+     "text": "Draw the Venn diagram. Almost every question is one of P(A ∪ B), P(A ∩ B), P(only A) or P(neither)."
+    }
+   ]
+  },
+  {
+   "title": "Experiments, sample spaces and events (CS-2 slides 4, 6, 7, 8, 9 · Page 15–16)",
+   "lead": "A random experiment is any action whose outcome is not known in advance.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Term",
+      "Meaning",
+      "Example (one die)"
+     ],
+     "rows": [
+      [
+       "Sample space S",
+       "All possible outcomes",
+       "{1, 2, 3, 4, 5, 6}"
+      ],
+      [
+       "Event A",
+       "A subset of S",
+       "Even = {2, 4, 6}"
+      ],
+      [
+       "Complement Aᶜ",
+       "Outcomes not in A",
+       "{1, 3, 5}"
+      ],
+      [
+       "A ∪ B",
+       "In A or B or both",
+       ""
+      ],
+      [
+       "A ∩ B",
+       "In both A and B",
+       ""
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "formula",
+     "text": "P(Aᶜ) = 1 − P(A)",
+     "caption": "CS-2 slide 8 · Page 16"
+    }
+   ]
+  },
+  {
+   "title": "Definitions and axioms (CS-2 slides 11, 12, 13, 14 · Page 17–18)",
+   "lead": "Three ways to define probability, and the rules any assignment must obey.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Approach",
+      "P(A) ="
+     ],
+     "rows": [
+      [
+       "Classical",
+       "favourable outcomes / total equally likely outcomes"
+      ],
+      [
+       "Empirical",
+       "times A happened / number of trials (in the long run)"
+      ],
+      [
+       "Axiomatic",
+       "any assignment that obeys the three axioms"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "steps",
+     "items": [
+      "**Axiom 1**: 0 ≤ P(A) ≤ 1 for every event.",
+      "**Axiom 2**: P(S) = 1.",
+      "**Axiom 3**: for mutually exclusive events, P(A ∪ B) = P(A) + P(B)."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "So an assignment over mutually exclusive outcomes is **permissible** only if every value is between 0 and 1 **and** they add to exactly 1."
+    }
+   ]
+  },
+  {
+   "title": "The addition rule (CS-2 slides 15, 16 · Page 18)",
+   "lead": "For any two events:",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+     "caption": "CS-2 slide 15 · Page 18"
+    },
+    {
+     "type": "formula",
+     "text": "Mutually exclusive: P(A ∪ B) = P(A) + P(B)",
+     "caption": "CS-2 slide 15 · Page 18"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Region",
+      "Probability"
+     ],
+     "rows": [
+      [
+       "Only A",
+       "P(A) − P(A ∩ B)"
+      ],
+      [
+       "Exactly one",
+       "P(A ∪ B) − P(A ∩ B) = P(A) + P(B) − 2P(A ∩ B)"
+      ],
+      [
+       "Neither",
+       "1 − P(A ∪ B)"
+      ],
+      [
+       "Not both",
+       "1 − P(A ∩ B)"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "De Morgan: P(Aᶜ ∩ Bᶜ) = 1 − P(A ∪ B) and P(Aᶜ ∪ Bᶜ) = 1 − P(A ∩ B)."
+    }
+   ]
+  },
+  {
+   "title": "Mutually exclusive vs independent (CS-2 slides 10, 17, 18 · Page 17–19)",
+   "lead": "Two different ideas that students often mix up.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "",
+      "Mutually exclusive",
+      "Independent"
+     ],
+     "rows": [
+      [
+       "Meaning",
+       "Cannot happen together",
+       "One gives no information about the other"
+      ],
+      [
+       "Test",
+       "P(A ∩ B) = 0",
+       "P(A ∩ B) = P(A) P(B)"
+      ],
+      [
+       "Example",
+       "Heads and tails on one flip",
+       "Heads on two separate flips"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "trap",
+     "label": "Webinar 1 slide 26 · Page 211",
+     "text": "If P(A) > 0 and P(B) > 0, mutually exclusive events are **never** independent: P(A ∩ B) = 0 but P(A)P(B) > 0."
+    }
+   ]
+  },
+  {
+   "title": "Counting (CS-2 slide 31 · Page 22)",
+   "lead": "With equally likely outcomes, probability = (ways for the event) / (total ways).",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "ⁿCᵣ = {{ n! // r! (n − r)! }}   (choose r from n, order does not matter)",
+     "caption": "CS-2 slide 31 · Page 22"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Count the total ways: ⁿCᵣ over everyone.",
+      "Split the event into cases (e.g. 1 man and 4 women, or 2 men and 3 women).",
+      "For each case multiply the choices from each group.",
+      "Add the cases and divide by the total."
+     ]
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "Permissible assignments (slides 19–20)",
+   "tags": [
+    "Slides",
+    "Axioms",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "An experiment has four mutually exclusive outcomes A, B, C, D. Are these assignments permissible? (a) 0.38, 0.16, 0.11, 0.35 (b) 0.31, 0.27, 0.28, 0.16 (c) 0.32, 0.27, −0.06, 0.47 (d) 1/2, 1/4, 1/8, 1/16 (e) 5/8, 1/6, 1/3, 2/9"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Four mutually exclusive outcomes that make up the whole sample space."
+    },
+    {
+     "label": "Rule (CS-2 slide 13 · Page 17)",
+     "text": "Permissible only if every value is between 0 and 1 **and** the values add to 1."
+    },
+    {
+     "label": "(a)",
+     "text": "0.38 + 0.16 + 0.11 + 0.35 = 1.00, all between 0 and 1 → **permissible**"
+    },
+    {
+     "label": "(b)",
+     "text": "0.31 + 0.27 + 0.28 + 0.16 = 1.02 ≠ 1 → **not permissible**"
+    },
+    {
+     "label": "(c)",
+     "text": "P(C) = −0.06 < 0 → **not permissible** (the total 1.00 does not save it)"
+    },
+    {
+     "label": "(d)",
+     "text": "1/2 + 1/4 + 1/8 + 1/16 = 8/16 + 4/16 + 2/16 + 1/16 = 15/16 ≠ 1 → **not permissible**"
+    },
+    {
+     "label": "(e)",
+     "text": "LCD 72: 45/72 + 12/72 + 24/72 + 16/72 = 97/72 > 1 → **not permissible**"
+    }
+   ],
+   "answer": "Only (a) is permissible"
+  },
+  {
+   "title": "Two dice (slides 21–24)",
+   "tags": [
+    "Slides",
+    "Classical",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Two dice are thrown. Find the probability that the sum is (a) greater than 8, (b) less than 6, (c) neither 7 nor 11."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "36 equally likely outcomes (6 × 6)."
+    },
+    {
+     "label": "Ways for each sum",
+     "text": "Sum 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1"
+    },
+    {
+     "label": "(a) Greater than 8",
+     "text": "Sums 9, 10, 11, 12: 4 + 3 + 2 + 1 = 10 ways\nP = 10/36 = **5/18**"
+    },
+    {
+     "label": "(b) Less than 6",
+     "text": "Sums 2, 3, 4, 5: 1 + 2 + 3 + 4 = 10 ways\nP = 10/36 = **5/18**"
+    },
+    {
+     "label": "(c) Neither 7 nor 11 (CS-2 slide 8 · Page 16)",
+     "text": "P(7 or 11) = (6 + 2)/36 = 8/36\nP(neither) = 1 − 8/36 = 28/36 = **7/9**"
+    }
+   ],
+   "answer": "(a) 5/18  (b) 5/18  (c) 7/9"
+  },
+  {
+   "title": "Addition rule · Statistics and mathematics exams (slide 25)",
+   "tags": [
+    "Slides",
+    "Addition rule",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The probability that a student passes statistics is 2/3, and the probability that he/she does not pass mathematics is 5/9. The probability of passing at least one is 4/5. Find the probability of passing both."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(S) = 2/3. P(not M) = 5/9, so P(M) = 1 − 5/9 = 4/9. P(S ∪ M) = 4/5."
+    },
+    {
+     "label": "Rule (CS-2 slide 15 · Page 18)",
+     "text": "P(S ∪ M) = P(S) + P(M) − P(S ∩ M)  ⇒  P(S ∩ M) = P(S) + P(M) − P(S ∪ M)"
+    },
+    {
+     "label": "Substitute",
+     "text": "LCD 45: 2/3 = 30/45, 4/9 = 20/45, 4/5 = 36/45\nP(S ∩ M) = 30/45 + 20/45 − 36/45 = **14/45**"
+    }
+   ],
+   "answer": "14/45"
+  },
+  {
+   "title": "Addition rule · Annuities and stocks (slide 26)",
+   "tags": [
+    "Slides",
+    "Addition rule",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "75% of investors invest in traditional annuities and 45% in the stock market. 85% invest in at least one. What percentage invest in both?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(A) = 0.75, P(B) = 0.45, P(A ∪ B) = 0.85."
+    },
+    {
+     "label": "Rule (CS-2 slide 15 · Page 18)",
+     "text": "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)"
+    },
+    {
+     "label": "Substitute",
+     "text": "P(A ∩ B) = 0.75 + 0.45 − 0.85 = **0.35**, i.e. 35%"
+    }
+   ],
+   "answer": "35%"
+  },
+  {
+   "title": "Complement · Cable lengths (slides 27–28)",
+   "tags": [
+    "Slides",
+    "Complement",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Cable specification: 2000 ± 10 mm. Too long (> 2010) and too short (< 1990) are equally likely. P(meets specification) = 0.99. (a) What is the probability that a cable is too large? (b) What is the probability that a cable is larger than 1990 mm?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(1990 ≤ L ≤ 2010) = 0.99. P(L > 2010) = P(L < 1990)."
+    },
+    {
+     "label": "Defective share",
+     "text": "P(defective) = 1 − 0.99 = 0.01, split equally between too long and too short."
+    },
+    {
+     "label": "(a) Too large",
+     "text": "P(L > 2010) = 0.01/2 = **0.005**"
+    },
+    {
+     "label": "(b) Larger than 1990",
+     "text": "P(L > 1990) = 1 − P(L < 1990) = 1 − 0.005 = **0.995**"
+    }
+   ],
+   "answer": "(a) 0.005  (b) 0.995"
+  },
+  {
+   "title": "Maximum of P(A)·P(B) (slide 29)",
+   "tags": [
+    "Slides",
+    "Axioms",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A and B are mutually exclusive with A ∪ B = S. What is the maximum value of P(A)·P(B)?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Mutually exclusive and together they make S, so P(A) + P(B) = P(S) = 1."
+    },
+    {
+     "label": "Write as one variable",
+     "text": "Let P(A) = p, so P(B) = 1 − p and P(A)P(B) = p(1 − p) = p − p²."
+    },
+    {
+     "label": "Maximise",
+     "text": "d/dp (p − p²) = 1 − 2p = 0 → p = 1/2\n(Equivalently: with a fixed sum, the product is largest when the two are equal.)"
+    },
+    {
+     "label": "Value",
+     "text": "P(A)P(B) = 1/2 × 1/2 = **1/4**"
+    }
+   ],
+   "answer": "1/4"
+  },
+  {
+   "title": "Independence test · Two dice events (slide 30)",
+   "tags": [
+    "Slides",
+    "Independence",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A pair of dice is thrown. A = {(1, 2), (2, 1), (2, 2)} and B = {(2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (3, 2), (4, 2), (5, 2), (6, 2)}. Are A and B independent?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "36 equally likely outcomes. A has 3 outcomes, B has 9."
+    },
+    {
+     "label": "Probabilities",
+     "text": "P(A) = 3/36, P(B) = 9/36\nA ∩ B = {(2, 2)}, so P(A ∩ B) = 1/36"
+    },
+    {
+     "label": "Test (CS-2 slide 17 · Page 18)",
+     "text": "P(A)P(B) = 3/36 × 9/36 = 27/1296 = 1/48 = 0.0208\nP(A ∩ B) = 1/36 = 0.0278\n0.0278 ≠ 0.0208, so A and B are **dependent**."
+    }
+   ],
+   "answer": "Dependent"
+  },
+  {
+   "title": "Counting · Committee with a majority of women (slide 31)",
+   "tags": [
+    "Slides",
+    "Counting",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A committee of 5 is chosen from 8 men and 4 women. What is the probability that it has a majority of women?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "12 people, choose 5. A majority of women means at least 3 women: (2 men, 3 women) or (1 man, 4 women). Only 4 women exist, so 5 women is impossible."
+    },
+    {
+     "label": "Total ways (CS-2 slide 31 · Page 22)",
+     "text": "¹²C₅ = 12!/(5! 7!) = 792"
+    },
+    {
+     "label": "1 man and 4 women",
+     "text": "⁸C₁ × ⁴C₄ = 8 × 1 = 8"
+    },
+    {
+     "label": "2 men and 3 women",
+     "text": "⁸C₂ × ⁴C₃ = 28 × 4 = 112"
+    },
+    {
+     "label": "Probability",
+     "text": "P = (8 + 112)/792 = 120/792 = **5/33** ≈ 0.1515"
+    }
+   ],
+   "answer": "5/33"
+  },
+  {
+   "title": "Practice Q1–Q3 · Accounts, truth-tellers, services (slides 32–33)",
+   "tags": [
+    "Practice set",
+    "Addition rule",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Q1: 40% of a bank’s accounts are savings, 35% current, the rest loan. Find P(loan), P(not savings), P(not current), P(current or loan). Q2: A speaks the truth in 80% of cases, B in 60%. In what percentage of cases do they contradict each other? Q3: 60% of households get Internet from the cable company, 80% get TV, 50% get both. Find P(at least one) and P(exactly one)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "Q1 What is given",
+     "text": "Three mutually exclusive types adding to 1: savings 0.40, current 0.35, loan = 1 − 0.40 − 0.35."
+    },
+    {
+     "label": "Q1 answers",
+     "text": "P(loan) = 1 − 0.75 = **0.25**\nP(not savings) = 1 − 0.40 = **0.60**\nP(not current) = 1 − 0.35 = **0.65**\nP(current or loan) = 0.35 + 0.25 = **0.60** (mutually exclusive, so just add)"
+    },
+    {
+     "label": "Q2 Contradiction",
+     "text": "They contradict when exactly one tells the truth. A and B are independent.\nA true, B false: 0.8 × 0.4 = 0.32\nA false, B true: 0.2 × 0.6 = 0.12\nP = 0.32 + 0.12 = **0.44** → 44% of cases"
+    },
+    {
+     "label": "Q3 At least one (CS-2 slide 15 · Page 18)",
+     "text": "P(I ∪ T) = 0.60 + 0.80 − 0.50 = **0.90**"
+    },
+    {
+     "label": "Q3 Exactly one",
+     "text": "Internet only = 0.60 − 0.50 = 0.10\nTV only = 0.80 − 0.50 = 0.30\nExactly one = 0.10 + 0.30 = **0.40**"
+    }
+   ],
+   "answer": "Q1: 0.25, 0.60, 0.65, 0.60; Q2: 0.44; Q3: 0.90, 0.40"
+  },
+  {
+   "title": "Practice Q4 · Capsule motors (slide 34)",
+   "tags": [
+    "Practice set",
+    "Counting",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Of 10 motors, 2 will not operate satisfactorily. 2 motors are chosen at random for a capsule. Find the probability that (a) both operate satisfactorily, (b) one does and the other does not."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "8 good, 2 bad. Choose 2 of 10."
+    },
+    {
+     "label": "Total ways (CS-2 slide 31 · Page 22)",
+     "text": "¹⁰C₂ = 10 × 9/2 = 45"
+    },
+    {
+     "label": "(a) Both good",
+     "text": "⁸C₂ = 8 × 7/2 = 28 → P = 28/45 = **0.6222**"
+    },
+    {
+     "label": "(b) One good, one bad",
+     "text": "⁸C₁ × ²C₁ = 8 × 2 = 16 → P = 16/45 = **0.3556**"
+    }
+   ],
+   "answer": "(a) 28/45  (b) 16/45"
+  },
+  {
+   "title": "Practice Q5–Q7 · Coffee, students, find P(A) (slides 34–35)",
+   "tags": [
+    "Practice set",
+    "Addition rule",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Q5: 55% of adults drink coffee, 45% soda, 70% at least one. Find P(both) and P(neither). Q6: Of 80 students, 30 take mathematics, 20 chemistry, 10 both. Find P(mathematics or chemistry). Q7: P(A ∪ B) = 7/8, P(A ∩ B) = 1/4, P(A′) = 5/8. Find P(A), P(B), P(A ∩ B′)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "Q5",
+     "text": "P(both) = 0.55 + 0.45 − 0.70 = **0.30**\nP(neither) = 1 − P(at least one) = 1 − 0.70 = **0.30**"
+    },
+    {
+     "label": "Q6",
+     "text": "P(M) = 30/80, P(C) = 20/80, P(M ∩ C) = 10/80\nP(M ∪ C) = (30 + 20 − 10)/80 = 40/80 = **0.5**"
+    },
+    {
+     "label": "Q7 P(A)",
+     "text": "P(A) = 1 − P(A′) = 1 − 5/8 = **3/8**"
+    },
+    {
+     "label": "Q7 P(B) (CS-2 slide 15 · Page 18)",
+     "text": "P(B) = P(A ∪ B) − P(A) + P(A ∩ B) = 7/8 − 3/8 + 2/8 = **6/8 = 3/4**"
+    },
+    {
+     "label": "Q7 P(A ∩ B′)",
+     "text": "A only = P(A) − P(A ∩ B) = 3/8 − 2/8 = **1/8**"
+    }
+   ],
+   "answer": "Q5: 0.30, 0.30; Q6: 0.5; Q7: 3/8, 3/4, 1/8"
+  },
+  {
+   "title": "Practice Q8 · Equal probabilities (slide 35)",
+   "tags": [
+    "Practice set",
+    "Addition rule",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Events A and B have P(A) = P(B) and P(A ∩ B) = P(Ā ∩ B̄) = 1/6. Find (a) P(A), (b) P(Ā ∪ B̄), (c) P(exactly one of A or B)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(A) = P(B) = p. P(A ∩ B) = 1/6. P(Ā ∩ B̄) = 1/6."
+    },
+    {
+     "label": "De Morgan",
+     "text": "P(Ā ∩ B̄) = 1 − P(A ∪ B), so P(A ∪ B) = 1 − 1/6 = 5/6"
+    },
+    {
+     "label": "(a) Addition rule (CS-2 slide 15 · Page 18)",
+     "text": "P(A ∪ B) = p + p − 1/6 = 5/6\n2p = 5/6 + 1/6 = 1 → **P(A) = 1/2**"
+    },
+    {
+     "label": "(b)",
+     "text": "P(Ā ∪ B̄) = 1 − P(A ∩ B) = 1 − 1/6 = **5/6**"
+    },
+    {
+     "label": "(c) Exactly one",
+     "text": "P(A ∪ B) − P(A ∩ B) = 5/6 − 1/6 = **2/3**"
+    }
+   ],
+   "answer": "(a) 1/2  (b) 5/6  (c) 2/3"
+  },
+  {
+   "title": "Practice Q9 · Insurance deductibles (slide 36)",
+   "tags": [
+    "Practice set",
+    "Joint table",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Proportions of policyholders by auto deductible (rows) and homeowner’s deductible (columns). Find: (a) P(medium auto and high homeowner’s), (b) P(low auto), P(low homeowner’s), (c) P(same category for both), (d) P(different categories), (e) P(at least one low), (f) P(neither low)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Auto ↓ / Home →",
+      "N",
+      "L",
+      "M",
+      "H"
+     ],
+     "rows": [
+      [
+       "L",
+       "0.04",
+       "0.06",
+       "0.05",
+       "0.03"
+      ],
+      [
+       "M",
+       "0.07",
+       "0.10",
+       "0.20",
+       "0.10"
+      ],
+      [
+       "H",
+       "0.02",
+       "0.03",
+       "0.15",
+       "0.15"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "A joint table. The slide prints the H/H cell as 0.1, but then the table adds to 0.95. The cell must be **0.15** for the total to be 1 (this is the textbook value). Row totals: L 0.18, M 0.47, H 0.35."
+    },
+    {
+     "label": "(a)",
+     "text": "P(auto M, home H) = **0.10**"
+    },
+    {
+     "label": "(b)",
+     "text": "P(auto L) = 0.04 + 0.06 + 0.05 + 0.03 = **0.18**\nP(home L) = 0.06 + 0.10 + 0.03 = **0.19**"
+    },
+    {
+     "label": "(c) Same category",
+     "text": "Only L, M and H exist for both: L–L 0.06 + M–M 0.20 + H–H 0.15 = **0.41**"
+    },
+    {
+     "label": "(d) Different",
+     "text": "1 − 0.41 = **0.59**"
+    },
+    {
+     "label": "(e) At least one low (CS-2 slide 15 · Page 18)",
+     "text": "P(auto L ∪ home L) = 0.18 + 0.19 − 0.06 = **0.31**"
+    },
+    {
+     "label": "(f) Neither low",
+     "text": "1 − 0.31 = **0.69**"
+    }
+   ],
+   "answer": "0.10; 0.18, 0.19; 0.41; 0.59; 0.31; 0.69"
+  },
+  {
+   "title": "Webinar 1 · Hard drive and backups (slide 23)",
+   "tags": [
+    "Webinar",
+    "Independence",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A hard drive crashes with probability 1%. It has two backups, each crashing with probability 2%, and all three are independent. The information is lost only if all three crash. What is the probability that the information is saved?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(drive crash) = 0.01, P(each backup crash) = 0.02, independent."
+    },
+    {
+     "label": "All three crash (CS-2 slide 17 · Page 18)",
+     "text": "Independent, so multiply: 0.01 × 0.02 × 0.02 = 0.000004"
+    },
+    {
+     "label": "Saved",
+     "text": "P(saved) = 1 − 0.000004 = **0.999996**"
+    }
+   ],
+   "answer": "0.999996"
+  },
+  {
+   "title": "Webinar 1 · Two constituencies (slides 24–25)",
+   "tags": [
+    "Webinar",
+    "Addition rule",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A leader contests constituencies A1 and A2 and wins them with probabilities 0.80 and 0.65. The probability of losing at least one is 0.35. What is the probability of winning exactly one?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(A1) = 0.80, P(A2) = 0.65, P(lose at least one) = 0.35."
+    },
+    {
+     "label": "Win both",
+     "text": "“Lose at least one” is the complement of “win both”.\nP(A1 ∩ A2) = 1 − 0.35 = 0.65"
+    },
+    {
+     "label": "Exactly one",
+     "text": "P(A1) + P(A2) − 2P(A1 ∩ A2) = 0.80 + 0.65 − 1.30 = **0.15**"
+    }
+   ],
+   "answer": "0.15"
+  },
+  {
+   "title": "Webinar 1 · Choose p (slide 27)",
+   "tags": [
+    "Webinar",
+    "Independence",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "P(A) = 0.4, P(B) = p and P(A ∪ B) = 0.7. (i) For what p are A and B mutually exclusive? (ii) For what p are they independent?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."
+    },
+    {
+     "label": "(i) Mutually exclusive",
+     "text": "P(A ∩ B) = 0, so 0.7 = 0.4 + p → **p = 0.3**"
+    },
+    {
+     "label": "(ii) Independent",
+     "text": "P(A ∩ B) = 0.4p, so 0.7 = 0.4 + p − 0.4p = 0.4 + 0.6p\n0.6p = 0.3 → **p = 0.5**"
+    }
+   ],
+   "answer": "(i) 0.3  (ii) 0.5"
+  },
+  {
+   "title": "Webinar 1 · Mutually exclusive A, B, C (slide 38)",
+   "tags": [
+    "Webinar",
+    "Axioms",
+    "CS-2"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A, B and C are mutually exclusive with S = A ∪ B ∪ C. P(A) = (1/5)P(B) and P(C) = 4P(A). Find P(B ∪ C)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Mutually exclusive and exhaustive, so P(A) + P(B) + P(C) = 1."
+    },
+    {
+     "label": "Write in terms of P(A)",
+     "text": "P(B) = 5P(A), P(C) = 4P(A)\nP(A) + 5P(A) + 4P(A) = 10P(A) = 1 → P(A) = 0.1"
+    },
+    {
+     "label": "Answer",
+     "text": "P(B) = 0.5, P(C) = 0.4\nP(B ∪ C) = 0.5 + 0.4 = **0.9** (= 1 − P(A))"
+    }
+   ],
+   "answer": "0.9"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Concept",
+   "front": "Sample space (CS-2 slide 6 · Page 16)",
+   "back": "The set of all possible outcomes."
+  },
+  {
+   "tag": "Concept",
+   "front": "Axioms (CS-2 slide 13 · Page 17)",
+   "back": "0 ≤ P(A) ≤ 1, P(S) = 1, additivity for mutually exclusive events"
+  },
+  {
+   "tag": "Formula",
+   "front": "Addition rule (CS-2 slide 15 · Page 18)",
+   "back": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
+  },
+  {
+   "tag": "Formula",
+   "front": "Exactly one of A, B",
+   "back": "P(A) + P(B) − 2P(A ∩ B)"
+  },
+  {
+   "tag": "Formula",
+   "front": "Neither A nor B",
+   "back": "1 − P(A ∪ B)"
+  },
+  {
+   "tag": "Rule",
+   "front": "Independent (CS-2 slide 17 · Page 18)",
+   "back": "P(A ∩ B) = P(A)P(B)"
+  },
+  {
+   "tag": "Rule",
+   "front": "Mutually exclusive (CS-2 slide 10 · Page 17)",
+   "back": "P(A ∩ B) = 0"
+  },
+  {
+   "tag": "Concept",
+   "front": "Can ME events be independent?",
+   "back": "Only if one has probability 0."
+  },
+  {
+   "tag": "Formula",
+   "front": "Combinations",
+   "back": "ⁿCᵣ = n!/(r!(n − r)!)"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "q": "Which assignment over 4 exclusive outcomes is permissible?",
+   "options": [
+    "0.31, 0.27, 0.28, 0.16",
+    "0.38, 0.16, 0.11, 0.35",
+    "1/2, 1/4, 1/8, 1/16",
+    "0.32, 0.27, −0.06, 0.47"
+   ],
+   "answer": 1,
+   "explain": "Only this one adds to 1 with no negatives.",
+   "set": "Axioms"
+  },
+  {
+   "type": "numeric",
+   "q": "Two dice. P(sum > 8)?",
+   "answer": 0.2777777777777778,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "10/36.",
+   "set": "Classical"
+  },
+  {
+   "type": "numeric",
+   "q": "P(A) = 0.75, P(B) = 0.45, P(A ∪ B) = 0.85. P(A ∩ B)?",
+   "answer": 0.35,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "0.75 + 0.45 − 0.85.",
+   "set": "Addition rule"
+  },
+  {
+   "type": "numeric",
+   "q": "P(I) = 0.6, P(T) = 0.8, P(both) = 0.5. P(exactly one)?",
+   "answer": 0.4,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "0.9 − 0.5.",
+   "set": "Addition rule"
+  },
+  {
+   "type": "numeric",
+   "q": "P(A) = 0.4, P(A ∪ B) = 0.7, A and B independent. P(B)?",
+   "answer": 0.5,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "0.3 = 0.6p.",
+   "set": "Independence"
+  },
+  {
+   "type": "numeric",
+   "q": "Committee of 5 from 8 men, 4 women. P(majority women)?",
+   "answer": 0.15151515151515152,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "120/792.",
+   "set": "Counting"
+  },
+  {
+   "type": "mcq",
+   "q": "P(A) = 0.3, P(B) = 0.4, A and B mutually exclusive. Are they independent?",
+   "options": [
+    "Yes",
+    "No",
+    "Only if P(A ∪ B) = 0.7",
+    "Cannot tell"
+   ],
+   "answer": 1,
+   "explain": "P(A ∩ B) = 0 ≠ 0.12.",
+   "set": "Independence"
+  },
+  {
+   "type": "numeric",
+   "q": "A tells the truth 80% of the time, B 60%. P(they contradict)?",
+   "answer": 0.44,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "0.8 × 0.4 + 0.2 × 0.6.",
+   "set": "Independence"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Complement",
+   "formula": "P(Aᶜ) = 1 − P(A)",
+   "note": "CS-2 slide 8 · Page 16"
+  },
+  {
+   "name": "Addition rule",
+   "formula": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+   "note": "CS-2 slide 15 · Page 18"
+  },
+  {
+   "name": "Independence",
+   "formula": "P(A ∩ B) = P(A)P(B)",
+   "note": "CS-2 slide 17 · Page 18"
+  },
+  {
+   "name": "Exactly one",
+   "formula": "P(A) + P(B) − 2P(A ∩ B)",
+   "note": "CS-2 slide 15 · Page 18"
+  },
+  {
+   "name": "De Morgan",
+   "formula": "P(Aᶜ ∩ Bᶜ) = 1 − P(A ∪ B)",
+   "note": "CS-2 slide 15 · Page 18"
+  },
+  {
+   "name": "Combinations",
+   "formula": "ⁿCᵣ = {{ n! // r!(n − r)! }}",
+   "note": "CS-2 slide 31 · Page 22"
+  }
+ ]
+}

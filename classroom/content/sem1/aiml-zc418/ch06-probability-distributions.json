@@ -1,0 +1,1269 @@
+{
+ "id": "ch06",
+ "title": "Probability Distributions",
+ "subtitle": "Contact session 6 · slides CS-6, Pages 70–86 of the 4-in-1",
+ "lesson": [
+  {
+   "title": "Lecture 6 at a glance",
+   "lead": "The named distributions: Bernoulli, binomial, Poisson and normal, plus a first look at χ², t and F. Directly about 2 marks, but used in every hypothesis test.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[Bernoulli and binomial](#/sem1/aiml-zc418/ch06/lesson/1)",
+       "CS-6 slides 3, 8, 9, 17 · Page 70–73",
+       "P(exactly / at most / at least k)"
+      ],
+      [
+       "2",
+       "[Poisson](#/sem1/aiml-zc418/ch06/lesson/2)",
+       "CS-6 slides 18, 21, 22, 24 · Page 74–75",
+       "Rare events at a rate; rescale λ"
+      ],
+      [
+       "3",
+       "[Normal and standard normal](#/sem1/aiml-zc418/ch06/lesson/3)",
+       "CS-6 slides 28, 30, 34, 35 · Page 76–78",
+       "P(a < X < b) with z"
+      ],
+      [
+       "4",
+       "[Normal approximation to the binomial](#/sem1/aiml-zc418/ch06/lesson/4)",
+       "CS-6 slides 42, 43 · Page 80",
+       "Continuity correction"
+      ],
+      [
+       "5",
+       "[χ², t and F](#/sem1/aiml-zc418/ch06/lesson/5)",
+       "CS-6 slides 46, 48, 50, 52, 53 · Page 81–82",
+       "Which distribution does a statistic follow?"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "The one idea",
+     "text": "Counting successes in n trials → **binomial**. Counting events in time or space at a rate → **Poisson**. A measurement → **normal**."
+    },
+    {
+     "type": "p",
+     "text": "Tables: [z, t, χ², F](#/sem1/aiml-zc418/ref-tables/lesson). Exam-style: [SPS P38](#/sem1/aiml-zc418/p-sps/worked/37)."
+    }
+   ]
+  },
+  {
+   "title": "Bernoulli and binomial (CS-6 slides 3, 5, 6, 8, 9, 17 · Page 70–73)",
+   "lead": "One trial with success probability p is Bernoulli. n independent such trials, counting successes, is binomial.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "Bernoulli: P(X = 1) = p, P(X = 0) = q = 1 − p;  E(X) = p,  Var(X) = pq",
+     "caption": "CS-6 slides 5, 6 · Page 70–71"
+    },
+    {
+     "type": "formula",
+     "text": "Binomial: P(X = x) = ⁿCₓ pˣ qⁿ⁻ˣ,  x = 0, 1, …, n",
+     "caption": "CS-6 slide 8 · Page 71"
+    },
+    {
+     "type": "formula",
+     "text": "E(X) = np,   Var(X) = npq",
+     "caption": "CS-6 slide 9 · Page 71"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "A fixed number of trials n.",
+      "Trials are independent.",
+      "Two outcomes per trial (success / failure).",
+      "The same p on every trial."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Fails: people catching Corona in one room (not independent); picking 3 of 20 projectors without replacement (p changes)."
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "“At least 3” is easiest as 1 − [P(0) + P(1) + P(2)]."
+    }
+   ]
+  },
+  {
+   "title": "Poisson (CS-6 slides 18, 21, 22, 24 · Page 74–75)",
+   "lead": "Counts of rare events in a fixed time or space, at an average rate λ.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "P(X = x) = {{ e^{−λ} λˣ // x! }},  x = 0, 1, 2, …",
+     "caption": "CS-6 slide 18 · Page 74"
+    },
+    {
+     "type": "formula",
+     "text": "E(X) = Var(X) = λ",
+     "caption": "CS-6 slide 21 · Page 74"
+    },
+    {
+     "type": "formula",
+     "text": "Rate over time t: λ = (rate per unit) × t",
+     "caption": "CS-6 slide 24 · Page 75"
+    },
+    {
+     "type": "formula",
+     "text": "Approximation to binomial: λ = np when n is large and p small (n ≥ 100, np ≤ 10)",
+     "caption": "CS-6 slide 22 · Page 75"
+    },
+    {
+     "type": "p",
+     "text": "Uses: arrivals at queues, defects per length or area, errors per page."
+    }
+   ]
+  },
+  {
+   "title": "Normal and standard normal (CS-6 slides 28, 29, 30, 34, 35 · Page 76–78)",
+   "lead": "The bell curve, set by its mean μ and standard deviation σ.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "f(x) = {{ 1 // σ√(2π) }} e^{−(x − μ)²/(2σ²)},  −∞ < x < ∞",
+     "caption": "CS-6 slide 28 · Page 76"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Symmetric about μ; mean = median = mode.",
+      "Total area 1.",
+      "Empirical rule: about 68% within 1σ, 95% within 2σ, 99.7% within 3σ."
+     ]
+    },
+    {
+     "type": "formula",
+     "text": "z = {{ x − μ // σ }} ~ N(0, 1)",
+     "caption": "CS-6 slides 34, 35 · Page 78"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Want",
+      "Use"
+     ],
+     "rows": [
+      [
+       "P(Z < a)",
+       "Φ(a)"
+      ],
+      [
+       "P(Z > a)",
+       "1 − Φ(a)"
+      ],
+      [
+       "P(a < Z < b)",
+       "Φ(b) − Φ(a)"
+      ],
+      [
+       "Φ(−a)",
+       "1 − Φ(a)"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "p",
+     "text": "Read Φ from the [z table](#/sem1/aiml-zc418/ref-tables/lesson)."
+    }
+   ]
+  },
+  {
+   "title": "Normal approximation to the binomial (CS-6 slides 42, 43 · Page 80)",
+   "lead": "When np and nq are both large, the binomial looks normal.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "If np ≥ 15 and nq ≥ 15:  μ = np,  σ = √(npq)",
+     "caption": "CS-6 slide 42 · Page 80"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Binomial",
+      "Normal with correction"
+     ],
+     "rows": [
+      [
+       "P(X ≤ k)",
+       "P(X ≤ k + 0.5)"
+      ],
+      [
+       "P(X < k)",
+       "P(X < k − 0.5)"
+      ],
+      [
+       "P(X ≥ k)",
+       "P(X ≥ k − 0.5)"
+      ],
+      [
+       "P(X > k)",
+       "P(X > k + 0.5)"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "CS-6 slide 43 · Page 80",
+     "text": "Continuity correction: the bar for k covers k − 0.5 to k + 0.5."
+    }
+   ]
+  },
+  {
+   "title": "χ², t and F distributions (CS-6 slides 46, 47, 48, 50, 51, 52, 53 · Page 81–82)",
+   "lead": "Built from normals; they are the reference curves for tests.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Distribution",
+      "Built as",
+      "Shape",
+      "Used for"
+     ],
+     "rows": [
+      [
+       "χ²ₖ",
+       "z₁² + … + zₖ² (k independent N(0, 1))",
+       "Right-skewed, x ≥ 0",
+       "Variance tests, goodness of fit"
+      ],
+      [
+       "tₖ",
+       "z / √(χ²ₖ/k)",
+       "Bell, heavier tails",
+       "Means with σ unknown, small n"
+      ],
+      [
+       "F(ν₁, ν₂)",
+       "(S₁²/σ₁²)/(S₂²/σ₂²)",
+       "Right-skewed, x ≥ 0",
+       "Comparing two variances, ANOVA"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "formula",
+     "text": "t = {{ x̄ − μ // s/√n }} with df = n − 1",
+     "caption": "CS-6 slide 49 · Page 81"
+    },
+    {
+     "type": "note",
+     "label": "CS-6 slide 52 · Page 82",
+     "text": "F depends on the **order** of its degrees of freedom: F(ν₁, ν₂) ≠ F(ν₂, ν₁)."
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "Bernoulli · Basketball shot (slide 4)",
+   "tags": [
+    "Slides",
+    "Bernoulli",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A basketball player scores a shot with probability 0.6. What is the probability that he misses?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "One trial. Success (score) P(X = 1) = p = 0.6."
+    },
+    {
+     "label": "Rule (CS-6 slide 5 · Page 70)",
+     "text": "P(X = 0) = q = 1 − p"
+    },
+    {
+     "label": "Answer",
+     "text": "P(miss) = 1 − 0.6 = **0.4**"
+    }
+   ],
+   "answer": "0.4"
+  },
+  {
+   "title": "Binomial · Water with the meal (slides 11–12)",
+   "tags": [
+    "Slides",
+    "Binomial",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "3 out of every 5 customers ask for water. For a random sample of 10 customers, find the probability that (i) exactly 6, (ii) less than 9, (iii) none, (iv) at most 2, (v) at least 3 ask for water."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 10, p = 3/5 = 0.6, q = 0.4. Independent customers, so binomial."
+    },
+    {
+     "label": "Formula (CS-6 slide 8 · Page 71)",
+     "text": "P(X = x) = ¹⁰Cₓ (0.6)ˣ (0.4)¹⁰⁻ˣ"
+    },
+    {
+     "label": "(i) Exactly 6",
+     "text": "¹⁰C₆ = 210\nP(6) = 210 × 0.6⁶ × 0.4⁴ = 210 × 0.046656 × 0.0256 = **0.2508**"
+    },
+    {
+     "label": "(ii) Less than 9",
+     "text": "P(9) = 10 × 0.6⁹ × 0.4 = 10 × 0.010078 × 0.4 = 0.0403\nP(10) = 0.6¹⁰ = 0.0060\nP(X < 9) = 1 − (0.0403 + 0.0060) = **0.9536**"
+    },
+    {
+     "label": "(iii) None",
+     "text": "P(0) = 0.4¹⁰ = **0.0001**"
+    },
+    {
+     "label": "(iv) At most 2",
+     "text": "P(1) = 10 × 0.6 × 0.4⁹ = 0.0016\nP(2) = 45 × 0.36 × 0.4⁸ = 0.0106\nP(X ≤ 2) = 0.0001 + 0.0016 + 0.0106 = **0.0123**"
+    },
+    {
+     "label": "(v) At least 3",
+     "text": "P(X ≥ 3) = 1 − P(X ≤ 2) = 1 − 0.0123 = **0.9877**"
+    }
+   ],
+   "answer": "0.2508, 0.9536, 0.0001, 0.0123, 0.9877"
+  },
+  {
+   "title": "Binomial · Ten coins (slide 13)",
+   "tags": [
+    "Slides",
+    "Binomial",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Ten coins are thrown. What is the probability of 3 or fewer heads?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 10, p = q = 0.5."
+    },
+    {
+     "label": "Formula (CS-6 slide 8 · Page 71)",
+     "text": "P(X ≤ 3) = Σₓ₌₀³ ¹⁰Cₓ (0.5)¹⁰"
+    },
+    {
+     "label": "Combinations",
+     "text": "¹⁰C₀ = 1, ¹⁰C₁ = 10, ¹⁰C₂ = 45, ¹⁰C₃ = 120 → total 176"
+    },
+    {
+     "label": "Answer",
+     "text": "(0.5)¹⁰ = 1/1024\nP(X ≤ 3) = 176/1024 = **0.1719**"
+    }
+   ],
+   "answer": "176/1024 = 0.1719"
+  },
+  {
+   "title": "Binomial · Product 6 on two dice (slide 14)",
+   "tags": [
+    "Slides",
+    "Binomial",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A pair of dice is rolled 5 times. Getting a product of 6 is a success. Find the probability of at least 4 successes."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 5. Product 6: (1, 6), (6, 1), (2, 3), (3, 2) → 4 of 36, so p = 4/36 = 1/9, q = 8/9."
+    },
+    {
+     "label": "At least 4",
+     "text": "P(X ≥ 4) = P(4) + P(5)"
+    },
+    {
+     "label": "P(4)",
+     "text": "⁵C₄ (1/9)⁴ (8/9) = 5 × 8/9⁵ = 40/59049"
+    },
+    {
+     "label": "P(5)",
+     "text": "(1/9)⁵ = 1/59049"
+    },
+    {
+     "label": "Add",
+     "text": "P(X ≥ 4) = 41/59049 = **0.000694**"
+    }
+   ],
+   "answer": "0.000694"
+  },
+  {
+   "title": "Binomial · Guessing a 5-question test (slides 15–16)",
+   "tags": [
+    "Slides",
+    "Binomial",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Each of 5 multiple-choice questions has 4 choices, one correct. A student guesses. Find the probability of (a) exactly 3 correct, (b) at most 3, (c) at least 1, (d) the mean and variance."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 5, p = 1/4, q = 3/4."
+    },
+    {
+     "label": "(a) Exactly 3",
+     "text": "⁵C₃ (1/4)³ (3/4)² = 10 × 1/64 × 9/16 = 90/1024 = **45/512 = 0.0879**"
+    },
+    {
+     "label": "(b) At most 3",
+     "text": "P(4) = 5 × (1/4)⁴ × 3/4 = 15/1024,  P(5) = (1/4)⁵ = 1/1024\nP(X ≤ 3) = 1 − 16/1024 = 1008/1024 = **63/64**"
+    },
+    {
+     "label": "(c) At least 1",
+     "text": "P(0) = (3/4)⁵ = 243/1024\nP(X ≥ 1) = 1 − 243/1024 = 781/1024 = **0.7627**"
+    },
+    {
+     "label": "(d) Mean and variance (CS-6 slide 9 · Page 71)",
+     "text": "E(X) = np = 5 × 1/4 = **5/4**\nVar(X) = npq = 5 × 1/4 × 3/4 = **15/16**"
+    }
+   ],
+   "answer": "45/512, 63/64, 0.7627; 5/4, 15/16"
+  },
+  {
+   "title": "Poisson · Switchboard calls in 9 minutes (slide 19)",
+   "tags": [
+    "Slides",
+    "Poisson",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Calls arrive at a switchboard at an average of 2 every 3 minutes. What is the probability of 5 or more calls in a 9-minute period?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Rate 2 per 3 minutes. 9 minutes is 3 such periods."
+    },
+    {
+     "label": "Rescale λ (CS-6 slide 24 · Page 75)",
+     "text": "λ = 2 × 3 = 6 calls per 9 minutes"
+    },
+    {
+     "label": "Formula (CS-6 slide 18 · Page 74)",
+     "text": "P(X ≥ 5) = 1 − [P(0) + P(1) + P(2) + P(3) + P(4)],  P(x) = e^{−6} 6ˣ/x!"
+    },
+    {
+     "label": "Terms",
+     "text": "e^{−6} = 0.002479\nP(0) = 0.0025, P(1) = 0.0149, P(2) = 0.0446, P(3) = 0.0892, P(4) = 0.1339\nSum = e^{−6}(1 + 6 + 18 + 36 + 54) = 115 × 0.002479 = 0.2851"
+    },
+    {
+     "label": "Answer",
+     "text": "P(X ≥ 5) = 1 − 0.2851 = **0.7149**"
+    }
+   ],
+   "answer": "0.7149"
+  },
+  {
+   "title": "Poisson · Defective units (slide 20)",
+   "tags": [
+    "Slides",
+    "Poisson",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "3% of units are defective. In a sample of 200, find the probability that fewer than 2 are defective."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 200 (large), p = 0.03 (small): use Poisson."
+    },
+    {
+     "label": "λ (CS-6 slide 22 · Page 75)",
+     "text": "λ = np = 200 × 0.03 = 6"
+    },
+    {
+     "label": "Fewer than 2",
+     "text": "P(X < 2) = P(0) + P(1) = e^{−6} + 6e^{−6}\n= 0.00248 + 0.01487 = **0.0174**"
+    }
+   ],
+   "answer": "0.0174"
+  },
+  {
+   "title": "Poisson approximation · Bindery (slide 23)",
+   "tags": [
+    "Slides",
+    "Poisson",
+    "Binomial",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "5% of books have defective bindings. Find the probability that 2 of 100 books are defective using (a) the binomial formula, (b) the Poisson approximation."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 100, p = 0.05, x = 2."
+    },
+    {
+     "label": "(a) Binomial (CS-6 slide 8 · Page 71)",
+     "text": "¹⁰⁰C₂ = 4950\nP(2) = 4950 × 0.05² × 0.95⁹⁸ = 4950 × 0.0025 × 0.00656 = **0.0812**"
+    },
+    {
+     "label": "(b) Poisson (CS-6 slide 22 · Page 75)",
+     "text": "λ = np = 5\nP(2) = e^{−5} × 5²/2! = 0.006738 × 12.5 = **0.0842**"
+    },
+    {
+     "label": "Compare",
+     "text": "The approximation is close (0.0842 vs 0.0812). np = 5 ≤ 10 and n = 100, so it is acceptable."
+    }
+   ],
+   "answer": "(a) 0.0812  (b) 0.0842"
+  },
+  {
+   "title": "Poisson over time · Consultant’s switchboard (slides 24–25)",
+   "tags": [
+    "Slides",
+    "Poisson",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A switchboard receives 0.6 calls per minute on average. Find the probability of (a) at least 1 call in a given minute, (b) at least 3 calls in a 4-minute interval."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Rate 0.6 per minute."
+    },
+    {
+     "label": "(a) λ = 0.6",
+     "text": "P(X ≥ 1) = 1 − P(0) = 1 − e^{−0.6} = 1 − 0.5488 = **0.4512**"
+    },
+    {
+     "label": "(b) λ = 0.6 × 4 = 2.4 (CS-6 slide 24 · Page 75)",
+     "text": "P(X ≥ 3) = 1 − [P(0) + P(1) + P(2)]\n= 1 − e^{−2.4}(1 + 2.4 + 2.4²/2) = 1 − 0.0907 × 6.28 = 1 − 0.5697 = **0.4303**"
+    }
+   ],
+   "answer": "(a) 0.4512  (b) 0.4303"
+  },
+  {
+   "title": "Standard normal areas (slide 37)",
+   "tags": [
+    "Slides",
+    "Normal",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Z is standard normal. Find the probability that Z is (a) less than 1.75, (b) less than −1.25, (c) greater than 2.06, (d) greater than −1.82."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Φ(z) = P(Z ≤ z) from the [z table](#/sem1/aiml-zc418/ref-tables/lesson)."
+    },
+    {
+     "label": "(a)",
+     "text": "P(Z < 1.75) = Φ(1.75) = **0.9599**"
+    },
+    {
+     "label": "(b)",
+     "text": "P(Z < −1.25) = 1 − Φ(1.25) = 1 − 0.8944 = **0.1056**"
+    },
+    {
+     "label": "(c)",
+     "text": "P(Z > 2.06) = 1 − Φ(2.06) = 1 − 0.9803 = **0.0197**"
+    },
+    {
+     "label": "(d)",
+     "text": "P(Z > −1.82) = 1 − Φ(−1.82) = 1 − 0.0344 = **0.9656**"
+    }
+   ],
+   "answer": "0.9599, 0.1056, 0.0197, 0.9656"
+  },
+  {
+   "title": "Normal · Test scores (slides 38–40)",
+   "tags": [
+    "Slides",
+    "Normal",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "(a) Scores ~ N(30, 4²). P(score < 40)? (b) Same test: P(score > 38)? (c) Scores ~ N(75, 4²). P(70 < score < 80)?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Normal scores; convert with z = (x − μ)/σ."
+    },
+    {
+     "label": "(a) (CS-6 slide 38 · Page 79)",
+     "text": "z = (40 − 30)/4 = 2.5\nP(X < 40) = Φ(2.5) = **0.9938**"
+    },
+    {
+     "label": "(b) (CS-6 slide 39 · Page 79)",
+     "text": "z = (38 − 30)/4 = 2\nP(X > 38) = 1 − Φ(2) = 1 − 0.9773 = **0.0227**"
+    },
+    {
+     "label": "(c) (CS-6 slide 40 · Page 79)",
+     "text": "z₁ = (70 − 75)/4 = −1.25, z₂ = (80 − 75)/4 = 1.25\nP = Φ(1.25) − Φ(−1.25) = 0.8944 − 0.1056 = **0.7888**"
+    }
+   ],
+   "answer": "0.9938, 0.0227, 0.7888"
+  },
+  {
+   "title": "Normal · Mean 30, SD 5 (slide 41)",
+   "tags": [
+    "Slides",
+    "Normal",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "X is normal with mean 30 and SD 5. Find (i) P(26 ≤ X ≤ 40), (ii) P(X ≥ 45)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "μ = 30, σ = 5."
+    },
+    {
+     "label": "(i) z values",
+     "text": "x = 26: z = (26 − 30)/5 = −0.8\nx = 40: z = (40 − 30)/5 = 2"
+    },
+    {
+     "label": "(i) Area",
+     "text": "P = Φ(2) − Φ(−0.8) = Φ(2) − (1 − Φ(0.8)) = 0.9773 − 1 + 0.7881 = **0.7654**"
+    },
+    {
+     "label": "(ii)",
+     "text": "z = (45 − 30)/5 = 3\nP(X ≥ 45) = 1 − Φ(3) = 1 − 0.9986 = **0.0014**"
+    }
+   ],
+   "answer": "(i) 0.7654  (ii) 0.0014"
+  },
+  {
+   "title": "Normal approximation · Can we use it? (slides 44–45)",
+   "tags": [
+    "Slides",
+    "Normal approximation",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Decide whether the normal distribution can approximate X: (1) 47% of heavy media users get fair or poor grades; 45 are selected. (2) 36% of people own a dog; 25 are selected."
+    }
+   ],
+   "steps": [
+    {
+     "label": "Rule (CS-6 slide 42 · Page 80)",
+     "text": "Need np ≥ 15 **and** nq ≥ 15."
+    },
+    {
+     "label": "(1)",
+     "text": "np = 45 × 0.47 = 21.15, nq = 45 × 0.53 = 23.85. Both ≥ 15 → **yes**."
+    },
+    {
+     "label": "(2)",
+     "text": "np = 25 × 0.36 = 9 < 15 (nq = 16) → **no**."
+    }
+   ],
+   "answer": "(1) Yes  (2) No"
+  },
+  {
+   "title": "Normal approximation · College plans (slide 46)",
+   "tags": [
+    "Slides",
+    "Normal approximation",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "31% of seniors plan to attend college. 50 are selected. Use the normal approximation to find the probability that fewer than 14 plan to attend."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 50, p = 0.31, q = 0.69."
+    },
+    {
+     "label": "Check (CS-6 slide 42 · Page 80)",
+     "text": "np = 15.5 ≥ 15 and nq = 34.5 ≥ 15 ✓"
+    },
+    {
+     "label": "Mean and SD",
+     "text": "μ = np = 15.5\nσ = √(npq) = √(50 × 0.31 × 0.69) = √10.695 = 3.27"
+    },
+    {
+     "label": "Continuity correction (CS-6 slide 43 · Page 80)",
+     "text": "P(X < 14) → P(X < 13.5)"
+    },
+    {
+     "label": "z and area",
+     "text": "z = (13.5 − 15.5)/3.27 = −0.61\nP = Φ(−0.61) = **0.2709**"
+    }
+   ],
+   "answer": "0.2709"
+  },
+  {
+   "title": "Normal approximation · Seeded clouds (slide 68)",
+   "tags": [
+    "Slides",
+    "Normal approximation",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "62% of seeded clouds show spectacular growth. Among 40 clouds, use the normal approximation to find the probability that at most 20 show it."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 40, p = 0.62, q = 0.38."
+    },
+    {
+     "label": "Check",
+     "text": "np = 24.8 ≥ 15 and nq = 15.2 ≥ 15 ✓"
+    },
+    {
+     "label": "Mean and SD",
+     "text": "μ = 24.8, σ² = npq = 9.424, σ = 3.0699"
+    },
+    {
+     "label": "Continuity correction (CS-6 slide 43 · Page 80)",
+     "text": "P(X ≤ 20) → P(X ≤ 20.5)"
+    },
+    {
+     "label": "z and area",
+     "text": "z = (20.5 − 24.8)/3.0699 = −1.40\nP = Φ(−1.40) = **0.0808**\nThe slide prints 0.808; Φ(−1.40) = 0.0808."
+    }
+   ],
+   "answer": "0.0808"
+  },
+  {
+   "title": "Normal · Valve flow coefficient (slide 67)",
+   "tags": [
+    "Slides",
+    "Normal",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Flow coefficient ~ N(496, 25²) Cv. Find the probability of (a) at least 450 Cv, (b) between 445.5 and 522 Cv."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "μ = 496, σ = 25."
+    },
+    {
+     "label": "(a)",
+     "text": "z = (450 − 496)/25 = −1.84\nP(X ≥ 450) = 1 − Φ(−1.84) = 1 − 0.0329 = **0.9671**"
+    },
+    {
+     "label": "(b)",
+     "text": "z₁ = (445.5 − 496)/25 = −2.02, z₂ = (522 − 496)/25 = 1.04\nP = Φ(1.04) − Φ(−2.02) = 0.8508 − 0.0217 = **0.8291**"
+    }
+   ],
+   "answer": "(a) 0.9671  (b) 0.8291"
+  },
+  {
+   "title": "Practice 1 · Machine breakdowns (slides 54–55)",
+   "tags": [
+    "Practice set",
+    "Poisson",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "8% of machines break down at least once a year. Using the Poisson approximation for 25 machines, find the probability that (a) 5 break down, (b) at least 4, (c) anywhere from 3 to 8 inclusive."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 25, p = 0.08 → λ = np = 2."
+    },
+    {
+     "label": "Poisson terms, λ = 2",
+     "text": "e^{−2} = 0.1353\nP(0) = 0.1353, P(1) = 0.2707, P(2) = 0.2707, P(3) = 0.1804, P(4) = 0.0902, P(5) = 0.0361, P(6) = 0.0120, P(7) = 0.0034, P(8) = 0.0009"
+    },
+    {
+     "label": "(a)",
+     "text": "P(5) = e^{−2} × 2⁵/5! = 0.1353 × 32/120 = **0.0361**"
+    },
+    {
+     "label": "(b)",
+     "text": "P(X ≥ 4) = 1 − [P(0) + P(1) + P(2) + P(3)] = 1 − 0.8571 = **0.1429**"
+    },
+    {
+     "label": "(c)",
+     "text": "P(3 ≤ X ≤ 8) = 0.1804 + 0.0902 + 0.0361 + 0.0120 + 0.0034 + 0.0009 = **0.3231**"
+    }
+   ],
+   "answer": "0.0361, 0.1429, 0.3231"
+  },
+  {
+   "title": "Practice 2 and 3 · Sheet metal; trucks (slides 56–57)",
+   "tags": [
+    "Practice set",
+    "Poisson",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Practice 2: sheet metal has 5 defects per 10 ft² on average. P(a 15 ft² sheet has at least 6 defects)? Practice 3: on average 12 trucks arrive a day. P(fewer than 9 trucks on a given day)?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "Practice 2 λ (CS-6 slide 24 · Page 75)",
+     "text": "λ = 5 × 15/10 = 7.5"
+    },
+    {
+     "label": "Practice 2 answer",
+     "text": "P(X ≤ 5) = e^{−7.5}(1 + 7.5 + 28.125 + 70.3125 + 131.836 + 197.754) = 0.000553 × 436.53 = 0.2414\nP(X ≥ 6) = 1 − 0.2414 = **0.7586**"
+    },
+    {
+     "label": "Practice 3 λ",
+     "text": "λ = 12"
+    },
+    {
+     "label": "Practice 3 answer",
+     "text": "P(X < 9) = P(X ≤ 8) = Σₓ₌₀⁸ e^{−12} 12ˣ/x!\nTerms: 0.00001, 0.00007, 0.00044, 0.00177, 0.00531, 0.01274, 0.02548, 0.04368, 0.06552\nSum = **0.1550**"
+    }
+   ],
+   "answer": "0.7586; 0.1550"
+  },
+  {
+   "title": "Practice 4 and 5 · Normal areas; instrument life (slides 58–60)",
+   "tags": [
+    "Practice set",
+    "Normal",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Practice 4: P(Z > 1.09), P(Z < −1.65), P(−1.00 < Z < 1.96), P(1.25 < Z < 2.75). Practice 5: life ~ N(12, 2²) months. P(less than 7 months), P(between 7 and 12 months)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "P(Z > 1.09)",
+     "text": "1 − Φ(1.09) = 1 − 0.8621 = **0.1379**"
+    },
+    {
+     "label": "P(Z < −1.65)",
+     "text": "Φ(−1.65) = 1 − 0.9505 = **0.0495**"
+    },
+    {
+     "label": "P(−1 < Z < 1.96)",
+     "text": "Φ(1.96) − Φ(−1) = 0.9750 − 0.1587 = **0.8163**"
+    },
+    {
+     "label": "P(1.25 < Z < 2.75)",
+     "text": "Φ(2.75) − Φ(1.25) = 0.9970 − 0.8944 = **0.1026**"
+    },
+    {
+     "label": "Practice 5 (a)",
+     "text": "z = (7 − 12)/2 = −2.5 → Φ(−2.5) = **0.0062**"
+    },
+    {
+     "label": "Practice 5 (b)",
+     "text": "z from −2.5 to 0 → Φ(0) − Φ(−2.5) = 0.5 − 0.0062 = **0.4938**"
+    }
+   ],
+   "answer": "0.1379, 0.0495, 0.8163, 0.1026; 0.0062, 0.4938"
+  },
+  {
+   "title": "Practice 6 · Computer crashes (slide 61)",
+   "tags": [
+    "Practice set",
+    "Poisson",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "A computer crashes on average once every 4 months. In a 4-month period, what is the probability that it crashes (a) 0 times, (b) once, (c) twice, (d) three times?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Once every 4 months → λ = 1 for a 4-month period.\n(The slide’s hint uses 4ˣe^{−4}/x!, i.e. λ = 4. That would mean 4 crashes per period, which does not match “once every 4 months”.)"
+    },
+    {
+     "label": "Formula (CS-6 slide 18 · Page 74)",
+     "text": "P(x) = e^{−1} 1ˣ/x! = 0.3679/x!"
+    },
+    {
+     "label": "Answers",
+     "text": "(a) P(0) = **0.3679**\n(b) P(1) = **0.3679**\n(c) P(2) = 0.3679/2 = **0.1839**\n(d) P(3) = 0.3679/6 = **0.0613**"
+    },
+    {
+     "label": "With the hint’s λ = 4",
+     "text": "P(0) = 0.0183, P(1) = 0.0733, P(2) = 0.1465, P(3) = 0.1954"
+    }
+   ],
+   "answer": "λ = 1: 0.3679, 0.3679, 0.1839, 0.0613"
+  },
+  {
+   "title": "Practice 7–9 and slide 63 · Binomial parameters (slides 62–63)",
+   "tags": [
+    "Practice set",
+    "Binomial",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "7: binomial mean 20 with n = 30: find the variance and SD. 8: P(hit) = 0.2. How many shots so that P(at least one hit) > 2/3? 9: 15% of candies are pink. P(exactly 4 pink out of 10)? Slide 63: find the binomial with mean 6 and variance 4."
+    }
+   ],
+   "steps": [
+    {
+     "label": "7 (CS-6 slide 9 · Page 71)",
+     "text": "np = 20 → p = 20/30 = 2/3, q = 1/3\nVar = npq = 20 × 1/3 = **6.667**, SD = √6.667 = **2.582**"
+    },
+    {
+     "label": "8",
+     "text": "P(at least one) = 1 − 0.8ⁿ > 2/3 → 0.8ⁿ < 1/3\nn = 4: 0.8⁴ = 0.4096 (not < 0.333)\nn = 5: 0.8⁵ = 0.3277 < 0.333 ✓ → **n = 5 shots**"
+    },
+    {
+     "label": "9",
+     "text": "¹⁰C₄ × 0.15⁴ × 0.85⁶ = 210 × 0.000506 × 0.3771 = **0.0401**"
+    },
+    {
+     "label": "Slide 63",
+     "text": "npq/np = q = 4/6 = 2/3, so p = 1/3\nn = 6/(1/3) = **18**: X ~ B(18, 1/3)"
+    }
+   ],
+   "answer": "6.667, 2.582; 5; 0.0401; B(18, 1/3)"
+  },
+  {
+   "title": "Binomial · Samples with at least 3 defectives (slide 64)",
+   "tags": [
+    "Slides",
+    "Binomial",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The mean number of defectives in a sample of 20 is 2. Out of 1000 samples, how many would have at least 3 defectives?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "n = 20, np = 2 → p = 0.1, q = 0.9."
+    },
+    {
+     "label": "Terms",
+     "text": "P(0) = 0.9²⁰ = 0.1216\nP(1) = 20 × 0.1 × 0.9¹⁹ = 0.2702\nP(2) = 190 × 0.01 × 0.9¹⁸ = 0.2852"
+    },
+    {
+     "label": "At least 3",
+     "text": "P(X ≥ 3) = 1 − (0.1216 + 0.2702 + 0.2852) = **0.3231**"
+    },
+    {
+     "label": "Out of 1000",
+     "text": "1000 × 0.3231 ≈ **323 samples**"
+    }
+   ],
+   "answer": "≈ 323 samples"
+  },
+  {
+   "title": "Poisson · Cafeteria arrivals (slides 65–66)",
+   "tags": [
+    "Slides",
+    "Poisson",
+    "CS-6"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Customers arrive at 0.3 per minute. Find (a) P(exactly 2 in 10 minutes), (b) P(2 or more in 10 minutes), (c) P(exactly 1 in a 5-minute span and exactly 1 in the next 5 minutes)."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Rate 0.3 per minute."
+    },
+    {
+     "label": "(a) λ = 3",
+     "text": "P(2) = e^{−3} × 3²/2 = 0.0498 × 4.5 = **0.2240**"
+    },
+    {
+     "label": "(b)",
+     "text": "P(X ≥ 2) = 1 − e^{−3}(1 + 3) = 1 − 0.1991 = **0.8009**"
+    },
+    {
+     "label": "(c) λ = 1.5 per 5 minutes",
+     "text": "P(1) = 1.5 e^{−1.5} = 1.5 × 0.2231 = 0.3347\nThe two 5-minute spans do not overlap, so they are independent:\nP = 0.3347 × 0.3347 = **0.1120**"
+    }
+   ],
+   "answer": "(a) 0.2240  (b) 0.8009  (c) 0.1120"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Formula",
+   "front": "Binomial pmf (CS-6 slide 8 · Page 71)",
+   "back": "ⁿCₓ pˣ qⁿ⁻ˣ"
+  },
+  {
+   "tag": "Formula",
+   "front": "Binomial mean, variance (CS-6 slide 9 · Page 71)",
+   "back": "np, npq"
+  },
+  {
+   "tag": "Formula",
+   "front": "Poisson pmf (CS-6 slide 18 · Page 74)",
+   "back": "e^{−λ}λˣ/x!"
+  },
+  {
+   "tag": "Formula",
+   "front": "Poisson mean, variance (CS-6 slide 21 · Page 74)",
+   "back": "Both λ"
+  },
+  {
+   "tag": "Rule",
+   "front": "Poisson ≈ binomial when…",
+   "back": "n ≥ 100, np ≤ 10; λ = np"
+  },
+  {
+   "tag": "Formula",
+   "front": "Standardise (CS-6 slide 35 · Page 78)",
+   "back": "z = (x − μ)/σ"
+  },
+  {
+   "tag": "Rule",
+   "front": "Empirical rule",
+   "back": "68%, 95%, 99.7% within 1, 2, 3 σ"
+  },
+  {
+   "tag": "Rule",
+   "front": "Normal ≈ binomial when… (CS-6 slide 42 · Page 80)",
+   "back": "np ≥ 15 and nq ≥ 15; μ = np, σ = √(npq)"
+  },
+  {
+   "tag": "Rule",
+   "front": "Continuity correction (CS-6 slide 43 · Page 80)",
+   "back": "P(X ≤ k) → P(X ≤ k + 0.5); P(X < k) → P(X < k − 0.5)"
+  },
+  {
+   "tag": "Concept",
+   "front": "t distribution (CS-6 slides 50, 51 · Page 82)",
+   "back": "z/√(χ²ₖ/k); heavier tails; σ unknown, small n"
+  },
+  {
+   "tag": "Concept",
+   "front": "F distribution (CS-6 slide 53 · Page 82)",
+   "back": "Ratio of two scaled variances; df order matters"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "numeric",
+   "q": "n = 10, p = 0.6. P(X = 6)?",
+   "answer": 0.2508,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "210 × 0.6⁶ × 0.4⁴.",
+   "set": "Binomial"
+  },
+  {
+   "type": "numeric",
+   "q": "n = 5, p = 1/4. Variance?",
+   "answer": 0.9375,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "npq.",
+   "set": "Binomial"
+  },
+  {
+   "type": "numeric",
+   "q": "2 calls per 3 minutes. λ for 9 minutes?",
+   "answer": 6,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "2 × 3.",
+   "set": "Poisson"
+  },
+  {
+   "type": "numeric",
+   "q": "λ = 0.6. P(X ≥ 1)?",
+   "answer": 0.4512,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "1 − e^{−0.6}.",
+   "set": "Poisson"
+  },
+  {
+   "type": "numeric",
+   "q": "N(30, 4²). P(X > 38)?",
+   "answer": 0.0227,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "z = 2.",
+   "set": "Normal"
+  },
+  {
+   "type": "numeric",
+   "q": "N(75, 4²). P(70 < X < 80)?",
+   "answer": 0.7888,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "z = ±1.25.",
+   "set": "Normal"
+  },
+  {
+   "type": "mcq",
+   "q": "Binomial n = 25, p = 0.36. Normal approximation?",
+   "options": [
+    "Yes",
+    "No, np = 9 < 15",
+    "Only with correction",
+    "Always"
+   ],
+   "answer": 1,
+   "explain": "np must be ≥ 15.",
+   "set": "Normal approximation"
+  },
+  {
+   "type": "mcq",
+   "q": "Approximating P(X < 14) with a normal curve, use…",
+   "options": [
+    "P(X < 14.5)",
+    "P(X < 13.5)",
+    "P(X ≤ 14)",
+    "P(X > 13.5)"
+   ],
+   "answer": 1,
+   "explain": "X < k → k − 0.5.",
+   "set": "Normal approximation"
+  },
+  {
+   "type": "numeric",
+   "q": "Binomial mean 6, variance 4. n?",
+   "answer": 18,
+   "tolerance": 0.01,
+   "unit": "",
+   "explain": "q = 2/3, p = 1/3, n = 6/p.",
+   "set": "Binomial"
+  },
+  {
+   "type": "mcq",
+   "q": "A variable z/√(χ²ₖ/k) follows…",
+   "options": [
+    "χ²",
+    "t with k df",
+    "F",
+    "normal"
+   ],
+   "answer": 1,
+   "explain": "Definition of t.",
+   "set": "χ², t, F"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Bernoulli",
+   "formula": "E = p, Var = pq",
+   "note": "CS-6 slide 6 · Page 71"
+  },
+  {
+   "name": "Binomial",
+   "formula": "P(x) = ⁿCₓpˣqⁿ⁻ˣ;  np, npq",
+   "note": "CS-6 slides 8, 9 · Page 71"
+  },
+  {
+   "name": "Poisson",
+   "formula": "P(x) = {{ e^{−λ}λˣ // x! }};  mean = var = λ",
+   "note": "CS-6 slides 18, 21 · Page 74"
+  },
+  {
+   "name": "Normal pdf",
+   "formula": "{{ 1 // σ√(2π) }} e^{−(x − μ)²/2σ²}",
+   "note": "CS-6 slide 28 · Page 76"
+  },
+  {
+   "name": "Standardise",
+   "formula": "z = {{ x − μ // σ }}",
+   "note": "CS-6 slide 35 · Page 78"
+  },
+  {
+   "name": "Normal ≈ binomial",
+   "formula": "μ = np, σ = √(npq), ±0.5 correction",
+   "note": "CS-6 slides 42, 43 · Page 80"
+  },
+  {
+   "name": "t statistic",
+   "formula": "t = {{ x̄ − μ // s/√n }}, df n − 1",
+   "note": "CS-6 slide 49 · Page 81"
+  },
+  {
+   "name": "F statistic",
+   "formula": "F = {{ S₁²/σ₁² // S₂²/σ₂² }}",
+   "note": "CS-6 slide 53 · Page 82"
+  }
+ ]
+}

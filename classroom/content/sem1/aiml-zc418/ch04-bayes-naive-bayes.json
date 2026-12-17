@@ -1,0 +1,1194 @@
+{
+ "id": "ch04",
+ "title": "Bayes’ Theorem & Naïve Bayes",
+ "subtitle": "Contact session 4 · slides CS-4, Pages 37–54 of the 4-in-1",
+ "lesson": [
+  {
+   "title": "Lecture 4 at a glance",
+   "lead": "Bayes’ theorem turns P(evidence | cause) into P(cause | evidence). Naïve Bayes applies it to classify data. About 4 marks over the last 9 end-sems, and the basis of ML Bayesian learning.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Topic",
+      "Slides",
+      "Typical question"
+     ],
+     "rows": [
+      [
+       "1",
+       "[Bayes’ theorem](#/sem1/aiml-zc418/ch04/lesson/1)",
+       "CS-4 slides 5, 7, 14 · Page 37–40",
+       "Which cause is most likely, given the effect?"
+      ],
+      [
+       "2",
+       "[Naïve Bayes classifier](#/sem1/aiml-zc418/ch04/lesson/2)",
+       "CS-4 slides 24, 26, 29 · Page 42–43",
+       "Classify a new row from a table"
+      ],
+      [
+       "3",
+       "[Laplace smoothing](#/sem1/aiml-zc418/ch04/lesson/3)",
+       "CS-4 slides 34, 35, 46 · Page 45–48",
+       "A zero count kills the product"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "note",
+     "label": "The one idea",
+     "text": "Posterior ∝ prior × likelihood. Compute the product for every class, then divide by their sum."
+    },
+    {
+     "type": "p",
+     "text": "More on total probability: [Lecture 3](#/sem1/aiml-zc418/ch03/lesson). Exam-style: [SPS P37](#/sem1/aiml-zc418/p-sps/worked/36)."
+    }
+   ]
+  },
+  {
+   "title": "Bayes’ theorem (CS-4 slides 5, 7, 8, 14 · Page 37–40)",
+   "lead": "E₁, …, Eₙ are mutually exclusive causes that cover the sample space. A is the evidence we observe.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "P(A) = Σᵢ P(Eᵢ) P(A | Eᵢ)   (total probability)",
+     "caption": "CS-4 slide 7 · Page 38"
+    },
+    {
+     "type": "formula",
+     "text": "P(Eᵢ | A) = {{ P(Eᵢ) P(A | Eᵢ) // Σⱼ P(Eⱼ) P(A | Eⱼ) }}",
+     "caption": "CS-4 slides 5, 8 · Page 37–38"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Term",
+      "Name"
+     ],
+     "rows": [
+      [
+       "P(H)",
+       "Prior"
+      ],
+      [
+       "P(E | H)",
+       "Likelihood"
+      ],
+      [
+       "P(E)",
+       "Evidence (normalising constant)"
+      ],
+      [
+       "P(H | E)",
+       "Posterior"
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "steps",
+     "items": [
+      "List the causes and their priors P(Eᵢ). Check they add to 1.",
+      "List the likelihoods P(A | Eᵢ).",
+      "Multiply each pair: these are the tree’s branch products.",
+      "Add the products to get P(A).",
+      "Divide the product you want by P(A)."
+     ]
+    },
+    {
+     "type": "note",
+     "label": "CS-4 slide 14 · Page 40",
+     "text": "The posteriors over all causes always add to 1."
+    }
+   ]
+  },
+  {
+   "title": "Naïve Bayes classifier (CS-4 slides 24, 25, 26, 28, 29 · Page 42–43)",
+   "lead": "Classify a new item with features X₁, …, Xₙ by assuming the features are independent within each class.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "P(Y = yₖ | X₁, …, Xₙ) ∝ P(Y = yₖ) Πᵢ P(Xᵢ | Y = yₖ)",
+     "caption": "CS-4 slide 29 · Page 43"
+    },
+    {
+     "type": "formula",
+     "text": "Ŷ = argmax over yₖ of P(yₖ) Πᵢ P(Xᵢ | yₖ)   (the MAP class)",
+     "caption": "CS-4 slide 29 · Page 43"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "From the training table, find each class prior P(yₖ) = class count / total.",
+      "For each feature value in the new item, find P(value | class) = count in class / class count.",
+      "Multiply the prior by the feature probabilities, for every class.",
+      "The class with the largest product wins. To get real probabilities, divide each product by their sum."
+     ]
+    },
+    {
+     "type": "note",
+     "label": "CS-4 slides 27, 28 · Page 43",
+     "text": "“Naïve” = conditional independence: P(X₁, X₂ | Y) = P(X₁ | Y) P(X₂ | Y)."
+    }
+   ]
+  },
+  {
+   "title": "Laplace smoothing (CS-4 slides 34, 35, 46 · Page 45–48)",
+   "lead": "If one feature value never appears with a class, its probability is 0 and wipes out the whole product.",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "P(word | class) = {{ count(word, class) + 1 // total words in class + V }},   V = number of distinct words",
+     "caption": "CS-4 slides 46, 47 · Page 48"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Add 1 to every count in the frequency table.",
+      "Add V (the vocabulary size) to each class total.",
+      "Then apply Naïve Bayes as usual."
+     ]
+    },
+    {
+     "type": "trap",
+     "label": "Exam trap",
+     "text": "Without smoothing, “Lunch Money Money Money Money” scores 0 for Spam just because “Lunch” never appeared in spam: Naïve Bayes would call it Normal however often “Money” appears."
+    }
+   ]
+  }
+ ],
+ "worked": [
+  {
+   "title": "Bayes · Bonus scheme and managers (slides 9–10)",
+   "tags": [
+    "Slides",
+    "Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "The probabilities of X, Y and Z becoming managers are 4/9, 2/9 and 1/3. The probabilities that a bonus scheme is introduced if X, Y or Z becomes manager are 3/10, 1/2 and 4/5. (i) What is the probability that the bonus scheme is introduced? (ii) If it has been introduced, what is the probability that the manager is X?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Causes: X, Y, Z with P(X) = 4/9, P(Y) = 2/9, P(Z) = 1/3 (total 4/9 + 2/9 + 3/9 = 1 ✓).\nEvidence B = bonus introduced: P(B | X) = 3/10, P(B | Y) = 1/2, P(B | Z) = 4/5."
+    },
+    {
+     "label": "(i) Total probability (CS-4 slide 7 · Page 38)",
+     "text": "P(B) = P(X)P(B | X) + P(Y)P(B | Y) + P(Z)P(B | Z)"
+    },
+    {
+     "label": "Branch products",
+     "text": "X: 4/9 × 3/10 = 12/90 = 0.1333\nY: 2/9 × 1/2 = 2/18 = 0.1111\nZ: 1/3 × 4/5 = 4/15 = 0.2667"
+    },
+    {
+     "label": "Add",
+     "text": "P(B) = 0.1333 + 0.1111 + 0.2667 = **0.5111** (= 23/45)"
+    },
+    {
+     "label": "(ii) Bayes (CS-4 slide 8 · Page 38)",
+     "text": "P(X | B) = {{ P(X)P(B | X) // P(B) }} = {{ 12/90 // 23/45 }} = {{ 0.1333 // 0.5111 }} = **0.2609** (= 6/23)"
+    }
+   ],
+   "answer": "(i) 23/45 = 0.5111  (ii) 6/23 = 0.2609"
+  },
+  {
+   "title": "Bayes · Flu or measles from a rash (slides 11–12)",
+   "tags": [
+    "Slides",
+    "Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "In a neighbourhood, 90% of sick children have flu and 10% have measles, and no other disease. The probability of rashes is 0.95 for measles and 0.08 for flu. If a child develops rashes, find the probability that the child has flu."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(F) = 0.9, P(M) = 0.1. R = rash: P(R | F) = 0.08, P(R | M) = 0.95."
+    },
+    {
+     "label": "Total probability (CS-4 slide 7 · Page 38)",
+     "text": "P(R) = P(F)P(R | F) + P(M)P(R | M)\n= 0.9 × 0.08 + 0.1 × 0.95 = 0.072 + 0.095 = **0.167**"
+    },
+    {
+     "label": "Bayes (CS-4 slide 8 · Page 38)",
+     "text": "P(F | R) = {{ 0.072 // 0.167 }} = **0.4311**\nEven though flu is 9 times as common, a rash makes measles the more likely cause (1 − 0.4311 = 0.5689)."
+    }
+   ],
+   "answer": "P(Flu | Rash) = 0.4311"
+  },
+  {
+   "title": "Bayes · Spam filter false alarm (slides 13–14)",
+   "tags": [
+    "Slides",
+    "Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "50% of emails are spam. A filter detects 99% of spam, and its false-positive rate (non-spam flagged as spam) is 5%. If an email is flagged as spam, what is the probability that it is in fact non-spam?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(S) = 0.5, P(N) = 0.5. D = flagged: P(D | S) = 0.99, P(D | N) = 0.05."
+    },
+    {
+     "label": "Total probability",
+     "text": "P(D) = 0.5 × 0.99 + 0.5 × 0.05 = 0.495 + 0.025 = **0.52**"
+    },
+    {
+     "label": "Bayes (CS-4 slide 8 · Page 38)",
+     "text": "P(N | D) = {{ P(N)P(D | N) // P(D) }} = {{ 0.025 // 0.52 }} = **0.0481**"
+    }
+   ],
+   "answer": "0.0481"
+  },
+  {
+   "title": "Bayes · Spam given the word “offer” (slides 16–17)",
+   "tags": [
+    "Slides",
+    "Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "P(Spam) = 0.3 and P(Not Spam) = 0.7. 80% of spam emails contain the word “offer” and 10% of non-spam emails do. Find the probability that an email is spam given that it contains “offer”."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "H₁ = Spam, H₂ = Not Spam. E = contains “offer”.\nP(E | Spam) = 0.8, P(E | Not Spam) = 0.1."
+    },
+    {
+     "label": "Formula (CS-4 slide 14 · Page 40)",
+     "text": "P(Spam | E) = {{ P(E | Spam) P(Spam) // P(E) }}"
+    },
+    {
+     "label": "Evidence",
+     "text": "P(E) = 0.8 × 0.3 + 0.1 × 0.7 = 0.24 + 0.07 = **0.31**"
+    },
+    {
+     "label": "Posterior",
+     "text": "P(Spam | E) = {{ 0.24 // 0.31 }} = **0.774**\nAn email containing “offer” is spam with probability 77.4%."
+    }
+   ],
+   "answer": "0.774"
+  },
+  {
+   "title": "Bayes from a frequency table · Play if sunny? (slides 21–23)",
+   "tags": [
+    "Slides",
+    "Naïve Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "14 days of weather and whether the game was played. If the weather is sunny, will the player play?"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Weather",
+      "No",
+      "Yes",
+      "Total"
+     ],
+     "rows": [
+      [
+       "Sunny",
+       "2",
+       "3",
+       "5"
+      ],
+      [
+       "Overcast",
+       "0",
+       "4",
+       "4"
+      ],
+      [
+       "Rainy",
+       "3",
+       "2",
+       "5"
+      ],
+      [
+       "Total",
+       "5",
+       "9",
+       "14"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Frequency table from the 14 raw rows (slide 21)."
+    },
+    {
+     "label": "Probabilities from the table",
+     "text": "P(Yes) = 9/14, P(No) = 5/14, P(Sunny) = 5/14\nP(Sunny | Yes) = 3/9, P(Sunny | No) = 2/5"
+    },
+    {
+     "label": "Bayes for Yes (CS-4 slide 23 · Page 42)",
+     "text": "P(Yes | Sunny) = {{ P(Sunny | Yes) P(Yes) // P(Sunny) }} = {{ 3/9 × 9/14 // 5/14 }} = {{ 3/14 // 5/14 }} = **0.60**"
+    },
+    {
+     "label": "Bayes for No",
+     "text": "P(No | Sunny) = {{ 2/5 × 5/14 // 5/14 }} = {{ 2/14 // 5/14 }} = **0.40**"
+    },
+    {
+     "label": "Decide",
+     "text": "P(Yes | Sunny) = 0.60 > P(No | Sunny) = 0.40, so the player **will play**."
+    }
+   ],
+   "answer": "Play (0.60 vs 0.40)"
+  },
+  {
+   "title": "Naïve Bayes · “Dear Friend” and smoothing (slides 30–35)",
+   "tags": [
+    "Slides",
+    "Naïve Bayes",
+    "Laplace",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Word counts from 24 training words in normal and spam messages. Classify (a) a message “Dear Friend” and (b) a message “Lunch Money Money Money Money”."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Word",
+      "Normal",
+      "Spam",
+      "Total"
+     ],
+     "rows": [
+      [
+       "Dear",
+       "8",
+       "2",
+       "10"
+      ],
+      [
+       "Friend",
+       "5",
+       "1",
+       "6"
+      ],
+      [
+       "Lunch",
+       "3",
+       "0",
+       "3"
+      ],
+      [
+       "Money",
+       "1",
+       "4",
+       "5"
+      ],
+      [
+       "Total",
+       "17",
+       "7",
+       "24"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Normal has 17 words, spam 7, total 24. P(N) = 17/24, P(S) = 7/24."
+    },
+    {
+     "label": "(a) Normal score (CS-4 slides 29, 33 · Page 43–44)",
+     "text": "P(N) P(Dear | N) P(Friend | N) = 17/24 × 8/17 × 5/17 = 0.7083 × 0.4706 × 0.2941 = **0.0980**"
+    },
+    {
+     "label": "(a) Spam score",
+     "text": "P(S) P(Dear | S) P(Friend | S) = 7/24 × 2/7 × 1/7 = 0.2917 × 0.2857 × 0.1429 = **0.0119**"
+    },
+    {
+     "label": "(a) Decide",
+     "text": "P(N | Dear, Friend) = {{ 0.0980 // 0.0980 + 0.0119 }} = **0.891**, so “Dear Friend” is **Normal**."
+    },
+    {
+     "label": "(b) Without smoothing (CS-4 slide 34 · Page 45)",
+     "text": "Normal: 17/24 × 3/17 × (1/17)⁴ = 0.000 001 5\nSpam: 7/24 × 0/7 × (4/7)⁴ = **0**, because “Lunch” never appears in spam.\nThe zero forces Normal however many times “Money” appears: that is the problem."
+    },
+    {
+     "label": "(b) Laplace smoothing (CS-4 slide 35 · Page 45)",
+     "text": "Add 1 to every count: Normal totals 17 + 4 = 21, Spam 7 + 4 = 11, grand total 32.\nNormal: Dear 9, Friend 6, Lunch 4, Money 2. Spam: Dear 3, Friend 2, Lunch 1, Money 5."
+    },
+    {
+     "label": "(b) Smoothed scores",
+     "text": "Normal: 21/32 × 4/21 × (2/21)⁴ = 0.125 × 0.0000823 = **0.0000103**\nSpam: 11/32 × 1/11 × (5/11)⁴ = 0.03125 × 0.04269 = **0.001334**"
+    },
+    {
+     "label": "(b) Decide",
+     "text": "0.001334 > 0.0000103, so “Lunch Money Money Money Money” is **Spam**."
+    }
+   ],
+   "answer": "(a) Normal (0.891)  (b) Spam after smoothing"
+  },
+  {
+   "title": "Naïve Bayes · Play tennis today? (slides 36–38)",
+   "tags": [
+    "Slides",
+    "Naïve Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Using the 14-day table (Outlook, Temp, Humidity, Windy → Play), will the player play when Today = (Sunny, Hot, Normal, False)?"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Day",
+      "Outlook",
+      "Temp",
+      "Humidity",
+      "Windy",
+      "Play"
+     ],
+     "rows": [
+      [
+       "1",
+       "Rainy",
+       "Hot",
+       "High",
+       "False",
+       "No"
+      ],
+      [
+       "2",
+       "Rainy",
+       "Hot",
+       "High",
+       "True",
+       "No"
+      ],
+      [
+       "3",
+       "Overcast",
+       "Hot",
+       "High",
+       "False",
+       "Yes"
+      ],
+      [
+       "4",
+       "Sunny",
+       "Mild",
+       "High",
+       "False",
+       "Yes"
+      ],
+      [
+       "5",
+       "Sunny",
+       "Cool",
+       "Normal",
+       "False",
+       "Yes"
+      ],
+      [
+       "6",
+       "Sunny",
+       "Cool",
+       "Normal",
+       "True",
+       "No"
+      ],
+      [
+       "7",
+       "Overcast",
+       "Cool",
+       "Normal",
+       "True",
+       "Yes"
+      ],
+      [
+       "8",
+       "Rainy",
+       "Mild",
+       "High",
+       "False",
+       "No"
+      ],
+      [
+       "9",
+       "Rainy",
+       "Cool",
+       "Normal",
+       "False",
+       "Yes"
+      ],
+      [
+       "10",
+       "Sunny",
+       "Mild",
+       "Normal",
+       "False",
+       "Yes"
+      ],
+      [
+       "11",
+       "Rainy",
+       "Mild",
+       "Normal",
+       "True",
+       "Yes"
+      ],
+      [
+       "12",
+       "Overcast",
+       "Mild",
+       "High",
+       "True",
+       "Yes"
+      ],
+      [
+       "13",
+       "Overcast",
+       "Hot",
+       "Normal",
+       "False",
+       "Yes"
+      ],
+      [
+       "14",
+       "Sunny",
+       "Mild",
+       "High",
+       "True",
+       "No"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "9 Yes days, 5 No days. P(Yes) = 9/14, P(No) = 5/14."
+    },
+    {
+     "label": "Count each feature value of Today",
+     "text": "Sunny: Yes days 4, 5, 10 → 3/9; No days 6, 14 → 2/5\nHot: Yes days 3, 13 → 2/9; No days 1, 2 → 2/5\nNormal: Yes days 5, 7, 9, 10, 11, 13 → 6/9; No day 6 → 1/5\nFalse: Yes days 3, 4, 5, 9, 10, 13 → 6/9; No days 1, 8 → 2/5"
+    },
+    {
+     "label": "Score for Yes (CS-4 slides 29, 38 · Page 43–46)",
+     "text": "P(Yes) × P(Sunny | Yes) × P(Hot | Yes) × P(Normal | Yes) × P(False | Yes)\n= 9/14 × 3/9 × 2/9 × 6/9 × 6/9 = **0.0212**"
+    },
+    {
+     "label": "Score for No",
+     "text": "5/14 × 2/5 × 2/5 × 1/5 × 2/5 = **0.0046**"
+    },
+    {
+     "label": "Decide",
+     "text": "Normalised: P(Yes | X) = 0.0212/(0.0212 + 0.0046) = 0.82.\n0.0212 > 0.0046, so the player **will play tennis**."
+    }
+   ],
+   "answer": "Play (0.0212 vs 0.0046)"
+  },
+  {
+   "title": "Naïve Bayes · Which species? (slides 39–41)",
+   "tags": [
+    "Slides",
+    "Naïve Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Classify the new instance {Colour = Green, Legs = 2, Height = Tall, Smelly = No}."
+    },
+    {
+     "type": "table",
+     "head": [
+      "No",
+      "Colour",
+      "Legs",
+      "Height",
+      "Smelly",
+      "Species"
+     ],
+     "rows": [
+      [
+       "1",
+       "White",
+       "3",
+       "Short",
+       "Yes",
+       "S1"
+      ],
+      [
+       "2",
+       "Green",
+       "2",
+       "Tall",
+       "No",
+       "S1"
+      ],
+      [
+       "3",
+       "Green",
+       "3",
+       "Short",
+       "Yes",
+       "S1"
+      ],
+      [
+       "4",
+       "White",
+       "3",
+       "Short",
+       "Yes",
+       "S1"
+      ],
+      [
+       "5",
+       "Green",
+       "2",
+       "Short",
+       "No",
+       "S2"
+      ],
+      [
+       "6",
+       "White",
+       "2",
+       "Tall",
+       "No",
+       "S2"
+      ],
+      [
+       "7",
+       "White",
+       "2",
+       "Tall",
+       "No",
+       "S2"
+      ],
+      [
+       "8",
+       "White",
+       "2",
+       "Short",
+       "Yes",
+       "S2"
+      ]
+     ],
+     "keep": true
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "4 rows of S1, 4 rows of S2. P(S1) = P(S2) = 4/8 = 0.5."
+    },
+    {
+     "label": "Conditional probabilities for S1 (rows 1–4)",
+     "text": "Green: rows 2, 3 → 2/4\nLegs 2: row 2 → 1/4\nTall: row 2 → 1/4 (the other three are Short)\nSmelly No: row 2 → 1/4"
+    },
+    {
+     "label": "Conditional probabilities for S2 (rows 5–8)",
+     "text": "Green: row 5 → 1/4\nLegs 2: all four → 4/4\nTall: rows 6, 7 → 2/4\nSmelly No: rows 5, 6, 7 → 3/4"
+    },
+    {
+     "label": "Scores",
+     "text": "S1: 0.5 × 2/4 × 1/4 × 1/4 × 1/4 = 0.5 × 0.0078 = **0.0039**\nS2: 0.5 × 1/4 × 4/4 × 2/4 × 3/4 = 0.5 × 0.0938 = **0.0469**"
+    },
+    {
+     "label": "Decide",
+     "text": "0.0469 > 0.0039, so the new instance is **S2**.\nThe slide’s table lists Tall | S1 as 3/4 and Short | S1 as 1/4; the data rows give Tall 1/4, Short 3/4. Either way S2 wins (S1 would be 0.0117)."
+    }
+   ],
+   "answer": "S2"
+  },
+  {
+   "title": "Naïve Bayes for text · “A very close game” (slides 43–47)",
+   "tags": [
+    "Slides",
+    "Naïve Bayes",
+    "Laplace",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Training sentences: “A great game” (Sports), “The election was over” (Not sports), “Very clean match” (Sports), “A clean but forgettable game” (Sports), “It was a close election” (Not sports). Which tag does “A very close game” get?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Sports: 3 sentences with 3 + 3 + 5 = 11 words. Not sports: 2 sentences with 4 + 5 = 9 words.\nP(Sports) = 3/5, P(Not sports) = 2/5.\nDistinct words V = 14: a, great, very, over, it, but, game, election, clean, close, the, was, forgettable, match."
+    },
+    {
+     "label": "Raw counts",
+     "text": "| word | in Sports | in Not sports |\n| a | 2 | 1 |\n| very | 1 | 0 |\n| close | 0 | 1 |\n| game | 2 | 0 |\n“close” never appears in Sports, so P(close | Sports) = 0 and the product would be 0."
+    },
+    {
+     "label": "Laplace smoothing (CS-4 slides 46, 47 · Page 48)",
+     "text": "P(word | Sports) = (count + 1)/(11 + 14) = (count + 1)/25\nP(word | Not sports) = (count + 1)/(9 + 14) = (count + 1)/23"
+    },
+    {
+     "label": "Smoothed probabilities",
+     "text": "| word | P(word | Sports) | P(word | Not sports) |\n| a | 3/25 | 2/23 |\n| very | 2/25 | 1/23 |\n| close | 1/25 | 2/23 |\n| game | 3/25 | 1/23 |"
+    },
+    {
+     "label": "Sports score",
+     "text": "3/25 × 2/25 × 1/25 × 3/25 × 3/5 = 0.0000461 × 0.6 = **2.76 × 10⁻⁵**"
+    },
+    {
+     "label": "Not-sports score",
+     "text": "2/23 × 1/23 × 2/23 × 1/23 × 2/5 = 0.0000143 × 0.4 = **0.572 × 10⁻⁵**"
+    },
+    {
+     "label": "Decide",
+     "text": "2.76 × 10⁻⁵ > 0.572 × 10⁻⁵, so “A very close game” is **Sports**."
+    }
+   ],
+   "answer": "Sports"
+  },
+  {
+   "title": "Naïve Bayes for text · Movie review (slides 48–53)",
+   "tags": [
+    "Slides",
+    "Naïve Bayes",
+    "Laplace",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Reviews: 1 “I loved the movie” (+), 2 “I hated the movie” (−), 3 “A great movie, good movie” (+), 4 “Poor acting” (−), 5 “Great acting, a good movie” (+). Classify “I hated the poor acting”."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Positive: 3 reviews, 4 + 5 + 5 = 14 words. Negative: 2 reviews, 4 + 2 = 6 words.\nP(+) = 3/5, P(−) = 2/5. Vocabulary V = 10: I, loved, the, movie, hated, a, great, poor, acting, good."
+    },
+    {
+     "label": "Counts for the new words",
+     "text": "| word | + | − |\n| I | 1 | 1 |\n| hated | 0 | 1 |\n| the | 1 | 1 |\n| poor | 0 | 1 |\n| acting | 1 | 1 |"
+    },
+    {
+     "label": "Laplace smoothing (CS-4 slides 51, 52 · Page 49)",
+     "text": "P(w | +) = (count + 1)/(14 + 10) = (count + 1)/24\nP(w | −) = (count + 1)/(6 + 10) = (count + 1)/16"
+    },
+    {
+     "label": "Smoothed probabilities",
+     "text": "Positive: I 2/24 = 0.0833, hated 1/24 = 0.0417, the 0.0833, poor 0.0417, acting 0.0833\nNegative: every word has count 1 → 2/16 = 0.125"
+    },
+    {
+     "label": "Positive score",
+     "text": "0.0833 × 0.0417 × 0.0833 × 0.0417 × 0.0833 × 3/5 = 1.005 × 10⁻⁶ × 0.6 = **6.03 × 10⁻⁷**"
+    },
+    {
+     "label": "Negative score",
+     "text": "0.125⁵ × 2/5 = 3.05 × 10⁻⁵ × 0.4 = **1.22 × 10⁻⁵**"
+    },
+    {
+     "label": "Decide",
+     "text": "1.22 × 10⁻⁵ > 6.03 × 10⁻⁷, so the review is **Negative**."
+    }
+   ],
+   "answer": "Negative"
+  },
+  {
+   "title": "Practice 1 · Board of directors (slides 58–59)",
+   "tags": [
+    "Practice set",
+    "Total probability",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Two sets of candidates compete for a board. The first set wins with probability 0.6 and the second with 0.4. If the first wins, a new product is introduced with probability 0.8; if the second wins, 0.3. What is the probability that the product is introduced?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(E₁) = 0.6, P(E₂) = 0.4. E = product introduced: P(E | E₁) = 0.8, P(E | E₂) = 0.3."
+    },
+    {
+     "label": "Total probability (CS-4 slide 7 · Page 38)",
+     "text": "P(E) = P(E₁)P(E | E₁) + P(E₂)P(E | E₂) = 0.6 × 0.8 + 0.4 × 0.3 = 0.48 + 0.12 = **0.60**"
+    }
+   ],
+   "answer": "0.60"
+  },
+  {
+   "title": "Practice 2 · Defective bolts (slides 60–62)",
+   "tags": [
+    "Practice set",
+    "Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Machines A, B and C make 25%, 35% and 40% of the bolts. 5%, 4% and 2% of their output is defective. A bolt drawn at random is defective. What is the probability that it was made by (i) machine A, (ii) machine B or C?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(A) = 0.25, P(B) = 0.35, P(C) = 0.40. D = defective: P(D | A) = 0.05, P(D | B) = 0.04, P(D | C) = 0.02."
+    },
+    {
+     "label": "Branch products",
+     "text": "A: 0.25 × 0.05 = 0.0125\nB: 0.35 × 0.04 = 0.0140\nC: 0.40 × 0.02 = 0.0080"
+    },
+    {
+     "label": "Total",
+     "text": "P(D) = 0.0125 + 0.0140 + 0.0080 = **0.0345**"
+    },
+    {
+     "label": "(i) Bayes (CS-4 slide 8 · Page 38)",
+     "text": "P(A | D) = 0.0125/0.0345 = **0.3623**"
+    },
+    {
+     "label": "(ii) B or C",
+     "text": "P(B | D) = 0.0140/0.0345 = 0.4058\nP(C | D) = 0.0080/0.0345 = 0.2319\nP(B or C | D) = 0.4058 + 0.2319 = **0.6377** (= 1 − 0.3623)"
+    }
+   ],
+   "answer": "(i) 0.36  (ii) 0.64"
+  },
+  {
+   "title": "Practice 3 · Cause of a fire (slides 63–64)",
+   "tags": [
+    "Practice set",
+    "Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "An investigation finds: P(short circuit) = 0.8, P(LPG cylinder explosion) = 0.2. The chance of a fire is 30% given a short circuit and 95% given an LPG explosion. What is the most probable cause of the fire? Justify statistically."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "E₁ = short circuit, E₂ = LPG explosion, E = fire.\nP(E₁) = 0.8, P(E₂) = 0.2, P(E | E₁) = 0.30, P(E | E₂) = 0.95."
+    },
+    {
+     "label": "Branch products",
+     "text": "E₁: 0.8 × 0.30 = 0.240\nE₂: 0.2 × 0.95 = 0.190\nP(E) = 0.240 + 0.190 = 0.430"
+    },
+    {
+     "label": "Posteriors (CS-4 slide 8 · Page 38)",
+     "text": "P(E₁ | E) = 0.240/0.430 = 24/43 = **0.558**\nP(E₂ | E) = 0.190/0.430 = 19/43 = **0.442**"
+    },
+    {
+     "label": "Conclude",
+     "text": "0.558 > 0.442, so a **short circuit** is the more probable cause."
+    }
+   ],
+   "answer": "Short circuit (24/43 vs 19/43)"
+  },
+  {
+   "title": "Practice 4 · Who became VC? (slides 65–66)",
+   "tags": [
+    "Practice set",
+    "Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "An academician, a businessman and a politician become Vice Chancellor with probabilities 0.5, 0.3 and 0.2. They promote research with probabilities 0.8, 0.6 and 0.4. Research has been promoted. What is the chance that the academician became VC?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Priors 0.5, 0.3, 0.2. X = research promoted, with likelihoods 0.8, 0.6, 0.4."
+    },
+    {
+     "label": "Total probability",
+     "text": "P(X) = 0.5 × 0.8 + 0.3 × 0.6 + 0.2 × 0.4 = 0.40 + 0.18 + 0.08 = **0.66**"
+    },
+    {
+     "label": "Bayes (CS-4 slide 8 · Page 38)",
+     "text": "P(Academician | X) = 0.40/0.66 = **0.6061**"
+    }
+   ],
+   "answer": "0.6061"
+  },
+  {
+   "title": "Practice 5 · Incomplete repairs (slides 67–68)",
+   "tags": [
+    "Practice set",
+    "Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Janet services 20% of breakdowns and makes an incomplete repair 1 time in 20; Tom 60%, 1 in 10; Georgia 15%, 1 in 10; Peter 5%, 1 in 20. A breakdown is traced to an incomplete repair. What is the probability that Janet made it?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "Priors: Janet 0.20, Tom 0.60, Georgia 0.15, Peter 0.05.\nA = incomplete: P(A | Janet) = 0.05, P(A | Tom) = 0.10, P(A | Georgia) = 0.10, P(A | Peter) = 0.05."
+    },
+    {
+     "label": "Branch products",
+     "text": "Janet: 0.20 × 0.05 = 0.0100\nTom: 0.60 × 0.10 = 0.0600\nGeorgia: 0.15 × 0.10 = 0.0150\nPeter: 0.05 × 0.05 = 0.0025"
+    },
+    {
+     "label": "Total",
+     "text": "P(A) = 0.0100 + 0.0600 + 0.0150 + 0.0025 = **0.0875**"
+    },
+    {
+     "label": "Bayes (CS-4 slide 8 · Page 38)",
+     "text": "P(Janet | A) = 0.0100/0.0875 = **0.114**\nJanet makes only 5% of her repairs incomplete, yet she is responsible for over 11% of the incomplete ones."
+    }
+   ],
+   "answer": "0.114"
+  },
+  {
+   "title": "Practice 6 · Missing aircraft (slides 69–70)",
+   "tags": [
+    "Practice set",
+    "Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "70% of light aircraft that disappear are later discovered. Of those discovered, 60% have an emergency locator; of those not discovered, 90% do not have one. (a) If an aircraft has a locator, find the probability that it will not be discovered. (b) If it has no locator, find the probability that it will be discovered."
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(D) = 0.7, P(D′) = 0.3. L = has a locator: P(L | D) = 0.6, so P(L′ | D) = 0.4; P(L′ | D′) = 0.9, so P(L | D′) = 0.1."
+    },
+    {
+     "label": "Four branch products",
+     "text": "D and L: 0.7 × 0.6 = 0.42\nD and L′: 0.7 × 0.4 = 0.28\nD′ and L: 0.3 × 0.1 = 0.03\nD′ and L′: 0.3 × 0.9 = 0.27\n(Total 1 ✓)"
+    },
+    {
+     "label": "(a) Has a locator",
+     "text": "P(L) = 0.42 + 0.03 = 0.45\nP(D′ | L) = 0.03/0.45 = **0.0667**"
+    },
+    {
+     "label": "(b) No locator",
+     "text": "P(L′) = 0.28 + 0.27 = 0.55\nP(D | L′) = 0.28/0.55 = **0.5091**"
+    }
+   ],
+   "answer": "(a) 0.0667  (b) 0.5091"
+  },
+  {
+   "title": "Practice 7 · Road-building bid (slides 71–72)",
+   "tags": [
+    "Practice set",
+    "Bayes",
+    "CS-4"
+   ],
+   "problem": [
+    {
+     "type": "p",
+     "text": "Firm V bids for a job. P(V gets it) = 3/4 if firm W does not bid. P(W bids) = 3/4, and if W bids, P(V gets it) = 1/3. (a) What is the probability that V gets the job? (b) If V gets the job, what is the probability that W did not bid?"
+    }
+   ],
+   "steps": [
+    {
+     "label": "What is given",
+     "text": "P(W) = 3/4, P(W′) = 1/4, P(V | W) = 1/3, P(V | W′) = 3/4."
+    },
+    {
+     "label": "(a) Total probability",
+     "text": "P(V) = 3/4 × 1/3 + 1/4 × 3/4 = 1/4 + 3/16 = 4/16 + 3/16 = **7/16 = 0.4375**"
+    },
+    {
+     "label": "(b) Bayes (CS-4 slide 8 · Page 38)",
+     "text": "P(W′ | V) = {{ 3/16 // 7/16 }} = **3/7 = 0.4286**"
+    }
+   ],
+   "answer": "(a) 7/16  (b) 3/7"
+  }
+ ],
+ "labs": [],
+ "flashcards": [
+  {
+   "tag": "Formula",
+   "front": "Total probability (CS-4 slide 7 · Page 38)",
+   "back": "P(A) = Σ P(Eᵢ) P(A | Eᵢ)"
+  },
+  {
+   "tag": "Formula",
+   "front": "Bayes’ theorem (CS-4 slide 8 · Page 38)",
+   "back": "P(Eᵢ | A) = P(Eᵢ)P(A | Eᵢ) / Σ P(Eⱼ)P(A | Eⱼ)"
+  },
+  {
+   "tag": "Concept",
+   "front": "Prior, likelihood, posterior",
+   "back": "P(H), P(E | H), P(H | E)"
+  },
+  {
+   "tag": "Formula",
+   "front": "Naïve Bayes rule (CS-4 slide 29 · Page 43)",
+   "back": "Ŷ = argmax P(y) Π P(xᵢ | y)"
+  },
+  {
+   "tag": "Concept",
+   "front": "Why “naïve”? (CS-4 slide 27 · Page 43)",
+   "back": "Features are assumed conditionally independent given the class."
+  },
+  {
+   "tag": "Formula",
+   "front": "Laplace smoothing (CS-4 slide 46 · Page 48)",
+   "back": "(count + 1)/(class total + V)"
+  },
+  {
+   "tag": "Concept",
+   "front": "Why smooth?",
+   "back": "One zero count makes the whole product zero."
+  },
+  {
+   "tag": "Concept",
+   "front": "MAP hypothesis",
+   "back": "The class with the largest posterior."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "numeric",
+   "q": "P(F) = 0.9, P(M) = 0.1, P(R | F) = 0.08, P(R | M) = 0.95. P(F | R)?",
+   "answer": 0.4311,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "0.072/0.167.",
+   "set": "Bayes"
+  },
+  {
+   "type": "numeric",
+   "q": "P(Spam) = 0.3, P(offer | Spam) = 0.8, P(offer | Not) = 0.1. P(Spam | offer)?",
+   "answer": 0.774,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "0.24/0.31.",
+   "set": "Bayes"
+  },
+  {
+   "type": "numeric",
+   "q": "Machines 25/35/40%, defective 5/4/2%. P(defective)?",
+   "answer": 0.0345,
+   "tolerance": 0.0002,
+   "unit": "",
+   "explain": "Σ products.",
+   "set": "Total probability"
+  },
+  {
+   "type": "numeric",
+   "q": "Same. P(A | defective)?",
+   "answer": 0.3623,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "0.0125/0.0345.",
+   "set": "Bayes"
+  },
+  {
+   "type": "numeric",
+   "q": "Priors 0.5, 0.3, 0.2; likelihoods 0.8, 0.6, 0.4. P(first | evidence)?",
+   "answer": 0.6061,
+   "tolerance": 0.002,
+   "unit": "",
+   "explain": "0.40/0.66.",
+   "set": "Bayes"
+  },
+  {
+   "type": "mcq",
+   "q": "A word never seen in class C makes P(C | text)…",
+   "options": [
+    "very large",
+    "zero, unless smoothed",
+    "unchanged",
+    "negative"
+   ],
+   "answer": 1,
+   "explain": "The product contains a zero.",
+   "set": "Laplace"
+  },
+  {
+   "type": "numeric",
+   "q": "Class has 11 words, vocabulary 14, word count 2. Smoothed P(word | class)?",
+   "answer": 0.12,
+   "tolerance": 0.001,
+   "unit": "",
+   "explain": "(2 + 1)/(11 + 14).",
+   "set": "Laplace"
+  },
+  {
+   "type": "mcq",
+   "q": "Naïve Bayes assumes the features are…",
+   "options": [
+    "identically distributed",
+    "conditionally independent given the class",
+    "normally distributed",
+    "mutually exclusive"
+   ],
+   "answer": 1,
+   "explain": "Conditional independence.",
+   "set": "Naïve Bayes"
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Total probability",
+   "formula": "P(A) = Σ P(Eᵢ)P(A | Eᵢ)",
+   "note": "CS-4 slide 7 · Page 38"
+  },
+  {
+   "name": "Bayes",
+   "formula": "P(Eᵢ | A) = {{ P(Eᵢ)P(A | Eᵢ) // Σ P(Eⱼ)P(A | Eⱼ) }}",
+   "note": "CS-4 slide 8 · Page 38"
+  },
+  {
+   "name": "Naïve Bayes",
+   "formula": "Ŷ = argmax P(y) Π P(xᵢ | y)",
+   "note": "CS-4 slide 29 · Page 43"
+  },
+  {
+   "name": "Laplace",
+   "formula": "P(w | c) = {{ n(w, c) + 1 // n(c) + V }}",
+   "note": "CS-4 slides 46, 47 · Page 48"
+  }
+ ]
+}
