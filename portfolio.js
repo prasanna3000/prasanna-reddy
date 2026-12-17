@@ -35,10 +35,14 @@
 
   /* ---------- wallpapers ---------- */
   const WALLS = [
-    ['ino-autumn', 'Inosuke · Autumn'], ['ino-halo', 'Inosuke · Halo'], ['ino-lanterns', 'Inosuke · Lanterns'],
-    ['ino-clash', 'Inosuke · Clash'], ['ino-rest', 'Inosuke · Rest'], ['ino-portrait', 'Inosuke · Portrait']
+    ['ino-halo', 'Inosuke · Halo'], ['ino-lanterns', 'Inosuke · Lanterns'],
+    ['ino-rest', 'Inosuke · Rest'], ['ino-waves', 'Inosuke · Waves'], ['ino-moon', 'Inosuke · Moon'],
+    ['ino-ceiling', 'Inosuke · Ceiling'],
+    ['ino-swords', 'Inosuke · Twin swords'], ['ino-starry', 'Inosuke · Starry night'],
+    ['ino-chibi', 'Inosuke · Chibi'], ['ino-bloodmoon', 'Inosuke · Blood moon'], ['ino-beast', 'Inosuke · Beast mode'], ['loki-roots', 'Loki · Yggdrasil'], ['loki-lightning', 'Loki · Lightning'],
   ];
-  const wallFile = (id) => `wp-${id}.jpg`;
+  const WALL_V = 2; /* bump when a wallpaper image is replaced, so browsers fetch the new file */
+  const wallFile = (id) => `wp-${id}.jpg?v=${WALL_V}`;
   const wallName = (id) => (WALLS.find((w) => w[0] === id) || WALLS[0])[1];
   const wallEl = $('#wallpaper');
   let wallRatio = 0;
@@ -65,8 +69,10 @@
     if (announce) notify(wallName(id), `Wallpaper ${WALLS.findIndex((w) => w[0] === id) + 1} of ${WALLS.length}`);
   };
   const loadWall = (id, announce) => { const img = new Image(); img.onload = () => setWall(id, announce); img.src = `assets/${wallFile(id)}`; };
-  const savedWall = store.get('pr-wallpaper');
-  setWall(WALLS.some((w) => w[0] === savedWall) ? savedWall : 'ino-halo');
+  /* a random wallpaper on every visit, never the same one twice in a row */
+  const lastWall = store.get('pr-wallpaper');
+  const pool = WALLS.filter((w) => w[0] !== lastWall);
+  setWall(pool[Math.floor(Math.random() * pool.length)][0]);
   const nextWall = () => {
     const cur = document.body.dataset.wp || 'ino-halo';
     loadWall(WALLS[(WALLS.findIndex((w) => w[0] === cur) + 1) % WALLS.length][0], true);
